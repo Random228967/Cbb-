@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>CBB High-Edge Engine</title>
+
+  <!-- iPhone Full-Screen Home Screen Web-App Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CBB Edge" />
+  <meta name="theme-color" content="#090d16" />
+
+  <!-- Custom Inline SVG App Icon & Apple Touch Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%23090d16'/%3E%3Crect x='8' y='8' width='164' height='164' rx='34' fill='none' stroke='%231f2937' stroke-width='4'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='url(%23g)' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72M64 51c16 14 16 36 0 50M116 51c-16 14-16 36 0 50' fill='none' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='138' cy='100' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%23090d16'/%3E%3Crect x='8' y='8' width='164' height='164' rx='34' fill='none' stroke='%231f2937' stroke-width='4'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='url(%23g)' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72M64 51c16 14 16 36 0 50M116 51c-16 14-16 36 0 50' fill='none' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='138' cy='100' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #0d1320;
+      --surface-3: #161f33;
+      --border: #1f2937;
+      --border-strong: #374151;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --dim: #6b7280;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.42);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.42);
+      --rose: #ef4444;
+      --rose-soft: rgba(239, 68, 68, 0.14);
+      --rose-border: rgba(239, 68, 68, 0.42);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --cyan-border: rgba(56, 189, 248, 0.4);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 13, 22, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(5,150,105,0.08));
+      border: 1px solid var(--emerald-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 2px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons & Badges */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-emerald {
+      background: linear-gradient(180deg, #10b981, #059669);
+      border-color: #34d399;
+      color: #04130d;
+      font-weight: 800;
+    }
+
+    .btn-emerald-soft {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald-bright);
+    }
+
+    .btn-amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: #fbbf24;
+    }
+
+    .btn-rose {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: #f87171;
+    }
+
+    .btn-cyan {
+      background: var(--cyan-soft);
+      border-color: var(--cyan-border);
+      color: #7dd3fc;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 11px;
+      min-height: 32px;
+      border-radius: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .badge-emerald {
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald-bright);
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #fbbf24;
+    }
+
+    .badge-rose {
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+      color: #f87171;
+    }
+
+    .badge-slate {
+      background: var(--surface-3);
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    /* Top KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-value {
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Controls Grid */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 14px;
+      font-family: var(--font-mono);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .textarea {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--emerald);
+    }
+
+    /* Pick Card */
+    .pick-card {
+      background: linear-gradient(180deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--emerald);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .pick-card.override-active {
+      border-left-color: var(--amber);
+    }
+
+    .pick-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pick-matchup {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .pick-selection {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pick-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .pick-angle {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #d1d5db;
+      background: rgba(9, 13, 22, 0.55);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+    }
+
+    .stake-box {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+    }
+
+    .stake-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stake-prefix {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      color: var(--emerald-bright);
+      font-size: 14px;
+    }
+
+    .stake-input {
+      width: 82px;
+      padding: 6px 8px;
+      font-size: 14px;
+      font-weight: 800;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 8px;
+      font-family: var(--font-mono);
+    }
+
+    .stake-input:focus {
+      border-color: var(--amber);
+      outline: none;
+    }
+
+    .payout-stat {
+      text-align: right;
+    }
+
+    .payout-stat .lbl {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .payout-stat .val {
+      font-size: 13px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      margin-top: 2px;
+    }
+
+    /* Audit Tray */
+    .audit-toggle {
+      width: 100%;
+      justify-content: space-between;
+      background: var(--surface-2);
+      border: 1px dashed var(--border-strong);
+      padding: 11px 13px;
+      border-radius: var(--radius);
+    }
+
+    .audit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .audit-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Tracker Items */
+    .tracker-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .grade-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(9, 13, 22, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      border-radius: 11px;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .nav-btn.active {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald-bright);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(3, 6, 14, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 620px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .api-section {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-120%);
+      z-index: 90;
+      background: var(--surface-3);
+      border: 1px solid var(--emerald-border);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 560px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .controls-grid { grid-template-columns: 1fr 1fr; }
+      .controls-grid .field:last-child { grid-column: span 2; }
+      .stake-box { grid-template-columns: 1fr; gap: 8px; }
+      .payout-stat { text-align: left; display: flex; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <!-- Sticky Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="#10b981" stroke-width="2.2"/>
+              <path d="M3 12h18M12 3v18" stroke="#10b981" stroke-width="1.6"/>
+              <path d="M6 17l4-3 3 1.5 5-4.5" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">CBB High-Edge Engine</h1>
+            <div class="brand-sub">
+              <span>Nov 27, 2026 &bull; 4:40 PM EST</span>
+              <span id="recordBadge" class="badge badge-slate mono">0-0-0 (0.0u)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-cyan btn-sm" id="btnOpenApiModal">
+            <span>API Setup</span>
+            <span id="apiDot" class="dot" style="color:#6b7280;"></span>
+          </button>
+          <button type="button" class="btn btn-sm" id="btnExport">Export</button>
+          <button type="button" class="btn btn-sm" id="btnOpenImport">Import</button>
+        </div>
+      </div>
+
+      <!-- Top 4-Card KPI Strip -->
+      <div class="kpi-strip">
+        <div class="kpi-pill">
+          <div class="kpi-label">Rolling Bankroll</div>
+          <div class="kpi-value" id="kpiBankroll" style="color:var(--emerald-bright);">$500.00</div>
+        </div>
+        <div class="kpi-pill">
+          <div class="kpi-label">Total Card Risk</div>
+          <div class="kpi-value" id="kpiCardRisk">$0.00</div>
+        </div>
+        <div class="kpi-pill">
+          <div class="kpi-label">Est. Net Profit</div>
+          <div class="kpi-value" id="kpiEstProfit" style="color:var(--emerald-bright);">+$0.00</div>
+        </div>
+        <div class="kpi-pill">
+          <div class="kpi-label">Remaining Budget</div>
+          <div class="kpi-value" id="kpiRemainingBudget">$100.00</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ==================== TAB 1: TODAY'S SLATE ==================== -->
+    <section id="tabSlate" class="tab-panel" style="display:flex;flex-direction:column;gap:14px;">
+      <!-- Bankroll & Sizing Controls -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span>Bankroll &amp; Allocation Engine</span>
+          </h2>
+          <span class="badge badge-emerald">
+            <span class="dot"></span>
+            Hard Floor: &gt;5.0% Edge Only
+          </span>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="inputStartingBankroll">Starting Bankroll ($)</label>
+            <input type="number" id="inputStartingBankroll" class="input" min="10" step="10" value="500" />
+          </div>
+          <div class="field">
+            <label for="inputDailyBudget">Daily Budget ($)</label>
+            <input type="number" id="inputDailyBudget" class="input" min="5" step="5" value="100" />
+          </div>
+          <div class="field">
+            <label for="selectSizingMode">Auto-Sizing Model</label>
+            <select id="selectSizingMode" class="select">
+              <option value="kelly">Half-Kelly / Edge-Weighted</option>
+              <option value="equal">Equal Split</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <button type="button" class="btn btn-cyan btn-sm" id="btnSyncLiveDk">Sync Live DraftKings Lines</button>
+          <button type="button" class="btn btn-amber btn-sm hidden" id="btnResetAllOverrides">Reset All Custom Stakes</button>
+        </div>
+      </div>
+
+      <!-- Qualified Picks Container -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div style="font-size:13px;font-weight:800;color:var(--emerald-bright);" id="qualifiedCountHeader">
+          Qualified Plays (&gt; 5.0% Edge)
+        </div>
+        <span class="mono" style="font-size:11px;color:var(--muted);">Edit any $ stake manually before locking</span>
+      </div>
+
+      <div id="qualifiedPicksContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+      <!-- Primary Lock & Log Action -->
+      <button type="button" class="btn btn-emerald" id="btnLockAndLog" style="width:100%;padding:13px;font-size:14px;">
+        Lock &amp; Log Today's Card to Tracker
+      </button>
+
+      <!-- Collapsible Audit Tray -->
+      <div class="card" style="padding:10px;">
+        <button type="button" class="btn audit-toggle" id="btnToggleAudit">
+          <span style="display:flex;align-items:center;gap:8px;">
+            <span class="badge badge-slate mono" id="auditCountBadge">4</span>
+            <span>Filtered Out / Locked Out Games</span>
+          </span>
+          <span class="mono" id="auditChevron" style="font-size:11px;color:var(--muted);">Show &#9662;</span>
+        </button>
+        <div id="auditListContainer" class="audit-list hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PICK TRACKER & CLV ==================== -->
+    <section id="tabTracker" class="tab-panel hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Season Performance &amp; CLV Ledger</h2>
+          <button type="button" class="btn btn-rose btn-sm" id="btnClearTracker">Clear Tracker</button>
+        </div>
+        <div class="kpi-strip" style="grid-template-columns:repeat(3,1fr);">
+          <div class="kpi-pill">
+            <div class="kpi-label">Record (W-L-P)</div>
+            <div class="kpi-value" id="trkRecord">0-0-0</div>
+          </div>
+          <div class="kpi-pill">
+            <div class="kpi-label">Net Profit ($)</div>
+            <div class="kpi-value" id="trkNetProfit">$0.00</div>
+          </div>
+          <div class="kpi-pill">
+            <div class="kpi-label">ROI (%)</div>
+            <div class="kpi-value" id="trkRoi">0.0%</div>
+          </div>
+          <div class="kpi-pill">
+            <div class="kpi-label">Avg Model Edge</div>
+            <div class="kpi-value" id="trkAvgEdge">0.0%</div>
+          </div>
+          <div class="kpi-pill">
+            <div class="kpi-label">Avg CLV (Pts)</div>
+            <div class="kpi-value" id="trkAvgClv">0.00 pts</div>
+          </div>
+          <div class="kpi-pill">
+            <div class="kpi-label">Rolling Bankroll</div>
+            <div class="kpi-value" id="trkRollingBankroll">$500.00</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="trackerListContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </section>
+
+    <!-- ==================== TAB 3: AI SYNC & BRIDGE ==================== -->
+    <section id="tabAiSync" class="tab-panel hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Direct Gemini 3.8 Flash Live Slate Engine</h2>
+          <span class="badge badge-emerald mono">gemini-3.8-flash</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.45;">
+          Runs live slate analysis using your stored <strong>gemini-3.8-flash</strong> API key and automatically enforces the strict <strong>&gt; 5.0% edge floor</strong> before loading games onto Today's Card.
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-emerald" id="btnRunGeminiLive">Run Gemini Live Slate Analysis</button>
+          <button type="button" class="btn" id="btnOpenApiFromSync">Configure API Keys</button>
+        </div>
+        <div id="geminiSyncStatus" class="mono" style="font-size:11.5px;color:var(--muted);margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Zero-Key Copy / Paste AI Bridge</h2>
+          <span class="badge badge-slate">No API Key Needed</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;line-height:1.45;">
+          Copy the structured prompt below into Gemini chat, then paste the returned JSON array here to update Today's Card and the Audit Tray.
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button type="button" class="btn btn-emerald-soft btn-sm" id="btnCopyPrompt">Copy Prompt for Gemini</button>
+          <button type="button" class="btn btn-sm" id="btnResetDefaultSlate">Restore Nov 27 Slate</button>
+        </div>
+        <textarea id="txtBridgeJson" class="textarea" placeholder='Paste JSON array from Gemini here, e.g. [{"matchup":"...","selection":"...","line":-3.5,"odds":-110,"edge":6.4,"fairLine":"...","tipTime":"7:00 PM ET","angle":"...","status":"upcoming"}]'></textarea>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button type="button" class="btn btn-cyan" id="btnLoadBridgeJson">Load JSON Slate</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <button type="button" class="nav-btn active" data-tab="tabSlate">
+        <span>Today's Card</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="tabTracker">
+        <span>Pick Tracker</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="tabAiSync">
+        <span>AI Sync &amp; Bridge</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== API CONNECTIONS & SELF-UPDATER MODAL ==================== -->
+  <div id="apiModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="modal-sheet">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h2 id="apiModalTitle" style="font-size:16px;font-weight:800;margin:0;">API Connections &amp; 1-Tap GitHub Deploy</h2>
+        <button type="button" class="btn btn-sm" id="btnCloseApiModal">&times; Close</button>
+      </div>
+
+      <p style="font-size:11.5px;color:var(--muted);margin:0;">
+        Keys and tokens are saved strictly in your iPhone's <code class="mono">localStorage</code> and are <strong>automatically stripped from all JSON exports</strong>.
+      </p>
+
+      <!-- 1. Google Gemini API Key -->
+      <div class="api-section">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:13px;">1. Google Gemini API Key (<span class="mono" style="color:var(--emerald-bright);">gemini-3.8-flash</span>)</strong>
+          <span id="badgeGeminiSaved" class="badge badge-slate">Not Saved</span>
+        </div>
+        <div class="input-row">
+          <input type="password" id="inputGeminiKey" class="input" placeholder="AIzaSy..." autocomplete="off" />
+          <button type="button" class="btn btn-sm" id="btnToggleGeminiVis">Show</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-emerald btn-sm" id="btnSaveKeys">Save Keys Locally</button>
+          <button type="button" class="btn btn-emerald-soft btn-sm" id="btnTestGemini">Test Gemini</button>
+        </div>
+        <div id="statusTestGemini" class="mono" style="font-size:11px;color:var(--muted);"></div>
+      </div>
+
+      <!-- 2. The Odds API Key -->
+      <div class="api-section">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:13px;">2. The Odds API Key (DraftKings NCAAB)</strong>
+          <span id="badgeOddsSaved" class="badge badge-slate">Not Saved</span>
+        </div>
+        <div class="input-row">
+          <input type="password" id="inputOddsKey" class="input" placeholder="32-char API key..." autocomplete="off" />
+          <button type="button" class="btn btn-sm" id="btnToggleOddsVis">Show</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-cyan btn-sm" id="btnTestOdds">Test Odds API</button>
+        </div>
+        <div id="statusTestOdds" class="mono" style="font-size:11px;color:var(--muted);"></div>
+      </div>
+
+      <!-- 3. 1-Tap GitHub Direct Deploy (Self-Updater) -->
+      <div class="api-section" style="border-color:var(--amber-border);">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:13px;color:#fbbf24;">3. 1-Tap GitHub Direct Deploy (Self-Updater)</strong>
+          <span id="badgeGithubSaved" class="badge badge-slate">Not Configured</span>
+        </div>
+        <p style="font-size:11.5px;color:var(--muted);margin:0;line-height:1.4;">
+          Save a fine-grained GitHub Personal Access Token (Contents: Read &amp; Write on <code class="mono">Cbb-</code>) to push future code updates directly to <code class="mono">index.html</code> without leaving the app.
+        </p>
+        <div class="input-row">
+          <input type="password" id="inputGithubToken" class="input" placeholder="github_pat_... or ghp_..." autocomplete="off" />
+          <button type="button" class="btn btn-sm" id="btnToggleGithubVis">Show</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+          <div class="field">
+            <label for="inputGhOwner">Owner</label>
+            <input type="text" id="inputGhOwner" class="input" value="Random228967" />
+          </div>
+          <div class="field">
+            <label for="inputGhRepo">Repo</label>
+            <input type="text" id="inputGhRepo" class="input" value="Cbb-" />
+          </div>
+          <div class="field">
+            <label for="inputGhPath">File Path</label>
+            <input type="text" id="inputGhPath" class="input" value="index.html" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="txtDeployHtml">Deploy Updated HTML to GitHub</label>
+          <textarea id="txtDeployHtml" class="textarea" placeholder="Paste full updated <!DOCTYPE html>... code here and tap Push to Live Site"></textarea>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-amber" id="btnPushGithub">Push to Live Site</button>
+        </div>
+        <div id="statusGithubDeploy" class="mono" style="font-size:11px;color:var(--muted);"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== IMPORT BACKUP MODAL ==================== -->
+  <div id="importModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+    <div class="modal-sheet">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h2 id="importModalTitle" style="font-size:16px;font-weight:800;margin:0;">Import Backup JSON</h2>
+        <button type="button" class="btn btn-sm" id="btnCloseImportModal">&times; Close</button>
+      </div>
+      <div class="field">
+        <label for="fileImportBackup">Choose <code class="mono">.json</code> Backup File</label>
+        <input type="file" id="fileImportBackup" accept=".json,application/json" class="input" />
+      </div>
+      <div class="field">
+        <label for="txtImportJson">Or Paste Backup JSON Directly</label>
+        <textarea id="txtImportJson" class="textarea" placeholder='{"version":2,"startingBankroll":500,"picks":[...]}'></textarea>
+      </div>
+      <button type="button" class="btn btn-emerald" id="btnConfirmImport">Restore Data</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONSTANTS & INITIAL SLATE (NOV 27, 2026 - 4:40 PM EST SNAPSHOT)
+    // =========================================================================
+    const STORAGE_KEY = 'cbb_edge_state_v2';
+    const SECRETS_KEY = 'cbb_edge_secrets_v2';
+    const HARD_EDGE_FLOOR = 5.0; // Strictly > 5.0% required
+    const GEMINI_MODEL = 'gemini-3.8-flash';
+
+    const DEFAULT_SLATE_NOV27 = [
+      {
+        id: 'wvu-unc-20261127',
+        matchup: 'West Virginia vs. North Carolina',
+        selection: 'West Virginia -2.5',
+        team: 'West Virginia',
+        opponent: 'North Carolina',
+        market: 'spread',
+        line: -2.5,
+        odds: -110,
+        edge: 7.4,
+        fairLine: 'WVU -5.8',
+        tipTime: '7:00 PM ET • Spectrum Center, Charlotte (ESPN)',
+        angle: 'WVU dominant rebounding margin against UNC outside top 250 in offensive/defensive rebounding rates; strong neutral-court physicality.',
+        status: 'upcoming'
+      },
+      {
+        id: 'lou-tenn-20261127',
+        matchup: 'Louisville vs. Tennessee',
+        selection: 'Louisville -3.5',
+        team: 'Louisville',
+        opponent: 'Tennessee',
+        market: 'spread',
+        line: -3.5,
+        odds: -110,
+        edge: 6.3,
+        fairLine: 'LOU -6.1',
+        tipTime: '9:00 PM ET',
+        angle: 'Louisville top-10 offensive rebounding vs. Tennessee 276th defensive rebounding; market moving toward -2.5/-3.',
+        status: 'upcoming'
+      },
+      {
+        id: 'nova-ku-20261127',
+        matchup: 'Villanova at #12 Kansas',
+        selection: 'Villanova +10.5',
+        team: 'Villanova',
+        opponent: 'Kansas',
+        market: 'spread',
+        line: 10.5,
+        odds: -104,
+        edge: 5.4,
+        fairLine: 'KU -7.9',
+        tipTime: '5:00 PM ET • Allen Fieldhouse (ESPN2)',
+        angle: 'Villanova forces 3rd-furthest average 2PT shot distance nationally against a KU offense heavy on mid-range jumpers.',
+        status: 'upcoming'
+      },
+      {
+        id: 'tex-smc-20261127',
+        matchup: "Texas vs. Saint Mary's",
+        selection: 'Texas -7.5',
+        team: 'Texas',
+        opponent: "Saint Mary's",
+        market: 'spread',
+        line: -7.5,
+        odds: -110,
+        edge: 3.8,
+        fairLine: 'TEX -9.1',
+        tipTime: '5:00 PM ET',
+        angle: 'Below >5.0% hard edge floor (+3.8% projected edge). Held out automatically.',
+        status: 'upcoming'
+      },
+      {
+        id: 'uva-xav-20261127',
+        matchup: 'Virginia vs. Xavier',
+        selection: 'Virginia -6.5',
+        team: 'Virginia',
+        opponent: 'Xavier',
+        market: 'spread',
+        line: -6.5,
+        odds: -110,
+        edge: 6.1,
+        fairLine: 'UVA -9.0',
+        tipTime: 'Final 83-71',
+        angle: 'Completed — Locked Out',
+        status: 'completed'
+      },
+      {
+        id: 'mem-wake-20261127',
+        matchup: 'Memphis vs. Wake Forest',
+        selection: 'Memphis +2.5',
+        team: 'Memphis',
+        opponent: 'Wake Forest',
+        market: 'spread',
+        line: 2.5,
+        odds: -110,
+        edge: 5.7,
+        fairLine: 'MEM -0.5',
+        tipTime: 'Final 88-85',
+        angle: 'Completed — Locked Out',
+        status: 'completed'
+      },
+      {
+        id: 'sju-isu-20261127',
+        matchup: "St. John's vs. Iowa State",
+        selection: "St. John's -3.5",
+        team: "St. John's",
+        opponent: 'Iowa State',
+        market: 'spread',
+        line: -3.5,
+        odds: -110,
+        edge: 5.9,
+        fairLine: 'SJU -6.0',
+        tipTime: '1:00 PM ET Tipoff',
+        angle: 'Started — Locked Out',
+        status: 'started'
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let appState = {
+      version: 2,
+      startingBankroll: 500,
+      dailyBudget: 100,
+      sizingMode: 'kelly',
+      slateDate: 'Nov 27, 2026',
+      slate: JSON.parse(JSON.stringify(DEFAULT_SLATE_NOV27)),
+      customStakes: {}, // { [gameId]: number }
+      picks: [],        // Logged tracker items
+      lastBackupAt: null,
+      picksSinceBackup: 0
+    };
+
+    let secrets = {
+      geminiKey: '',
+      oddsKey: '',
+      githubToken: '',
+      ghOwner: 'Random228967',
+      ghRepo: 'Cbb-',
+      ghPath: 'index.html'
+    };
+
+    let auditExpanded = false;
+
+    function loadPersistedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+          if (!Array.isArray(appState.slate) || appState.slate.length === 0) {
+            appState.slate = JSON.parse(JSON.stringify(DEFAULT_SLATE_NOV27));
+          }
+          if (!Array.isArray(appState.picks)) appState.picks = [];
+          if (!appState.customStakes || typeof appState.customStakes !== 'object') appState.customStakes = {};
+        }
+      } catch (err) {
+        console.warn('State load error:', err);
+      }
+
+      try {
+        const rawSec = localStorage.getItem(SECRETS_KEY);
+        if (rawSec) {
+          secrets = { ...secrets, ...JSON.parse(rawSec) };
+        }
+      } catch (err) {
+        console.warn('Secrets load error:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        showToast('Storage warning: unable to persist state locally.');
+      }
+    }
+
+    function saveSecrets() {
+      try {
+        localStorage.setItem(SECRETS_KEY, JSON.stringify(secrets));
+      } catch (err) {
+        showToast('Unable to save API keys locally.');
+      }
+    }
+
+    async function requestDurableStorage() {
+      try {
+        if (navigator.storage && navigator.storage.persist) {
+          await navigator.storage.persist();
+        }
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // ODDS, SIZING & CLV CALCULATIONS
+    // =========================================================================
+    function formatOdds(odds) {
+      const n = Number(odds);
+      if (Number.isNaN(n)) return '-110';
+      return n > 0 ? `+${n}` : `${n}`;
+    }
+
+    function formatLine(line) {
+      const n = Number(line);
+      if (Number.isNaN(n)) return '0';
+      return n > 0 ? `+${n}` : `${n}`;
+    }
+
+    function calcProfitFromAmerican(stake, odds) {
+      const s = Math.max(0, Number(stake) || 0);
+      const o = Number(odds) || -110;
+      if (o > 0) return s * (o / 100);
+      return s * (100 / Math.abs(o));
+    }
+
+    function impliedProbFromAmerican(odds) {
+      const o = Number(odds) || -110;
+      if (o > 0) return 100 / (o + 100);
+      return Math.abs(o) / (Math.abs(o) + 100);
+    }
+
+    function getQualifiedGames() {
+      return appState.slate.filter(g => g.status === 'upcoming' && Number(g.edge) > HARD_EDGE_FLOOR);
+    }
+
+    function getFilteredGames() {
+      return appState.slate.filter(g => !(g.status === 'upcoming' && Number(g.edge) > HARD_EDGE_FLOOR));
+    }
+
+    function computeAutoStakes(qualifiedGames) {
+      const budget = Math.max(0, Number(appState.dailyBudget) || 0);
+      const stakes = {};
+      if (qualifiedGames.length === 0 || budget <= 0) return stakes;
+
+      if (appState.sizingMode === 'equal') {
+        const each = Math.round((budget / qualifiedGames.length) * 100) / 100;
+        qualifiedGames.forEach(g => { stakes[g.id] = each; });
+        return stakes;
+      }
+
+      // Half-Kelly / Edge-Weighted allocation within Daily Budget
+      const weights = qualifiedGames.map(g => {
+        const imp = impliedProbFromAmerican(g.odds);
+        const winP = Math.min(0.92, Math.max(0.05, imp + (Number(g.edge) / 100)));
+        const b = Number(g.odds) > 0 ? Number(g.odds) / 100 : 100 / Math.abs(Number(g.odds) || 110);
+        const fullKelly = Math.max(0.01, (winP * b - (1 - winP)) / b);
+        return (fullKelly * 0.5) * Math.max(0.5, Number(g.edge) - 4.0);
+      });
+
+      const totalW = weights.reduce((a, b) => a + b, 0) || 1;
+      let allocated = 0;
+      qualifiedGames.forEach((g, idx) => {
+        if (idx === qualifiedGames.length - 1) {
+          stakes[g.id] = Math.max(0, Math.round((budget - allocated) * 100) / 100);
+        } else {
+          const raw = Math.round((budget * (weights[idx] / totalW)));
+          stakes[g.id] = raw;
+          allocated += raw;
+        }
+      });
+      return stakes;
+    }
+
+    function computeRollingBankroll() {
+      const realizedPnL = appState.picks.reduce((acc, p) => {
+        if (p.result === 'Win') return acc + calcProfitFromAmerican(p.stake, p.odds);
+        if (p.result === 'Loss') return acc - (Number(p.stake) || 0);
+        return acc;
+      }, 0);
+      return {
+        realizedPnL,
+        rollingBankroll: (Number(appState.startingBankroll) || 500) + realizedPnL
+      };
+    }
+
+    function computeClv(betLine, closingLine, market = 'spread') {
+      if (closingLine === '' || closingLine === null || closingLine === undefined) return null;
+      const b = Number(betLine);
+      const c = Number(closingLine);
+      if (Number.isNaN(b) || Number.isNaN(c)) return null;
+      // For spread: e.g. bet -2.5, closes -3.5 => +1.0 pt CLV; bet +10.5, closes +9.5 => +1.0 pt CLV
+      const pts = market === 'total_over' ? (c - b) : (b - c);
+      // ~2.7% estimated edge per half-point/point in CBB
+      const pctEdge = pts * 2.7;
+      return {
+        pts: Math.round(pts * 100) / 100,
+        pctEdge: Math.round(pctEdge * 10) / 10
+      };
+    }
+
+    // =========================================================================
+    // UI RENDERING
+    // =========================================================================
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function updateApiIndicators() {
+      const hasGem = Boolean(secrets.geminiKey.trim());
+      const hasOdds = Boolean(secrets.oddsKey.trim());
+      const hasGh = Boolean(secrets.githubToken.trim());
+
+      const dot = document.getElementById('apiDot');
+      dot.style.color = (hasGem || hasOdds) ? '#10b981' : '#6b7280';
+
+      const bGem = document.getElementById('badgeGeminiSaved');
+      bGem.className = `badge ${hasGem ? 'badge-emerald' : 'badge-slate'}`;
+      bGem.textContent = hasGem ? 'Saved Locally' : 'Not Saved';
+
+      const bOdds = document.getElementById('badgeOddsSaved');
+      bOdds.className = `badge ${hasOdds ? 'badge-emerald' : 'badge-slate'}`;
+      bOdds.textContent = hasOdds ? 'Saved Locally' : 'Not Saved';
+
+      const bGh = document.getElementById('badgeGithubSaved');
+      bGh.className = `badge ${hasGh ? 'badge-amber' : 'badge-slate'}`;
+      bGh.textContent = hasGh ? 'Token Saved' : 'Not Configured';
+
+      // Smart Backup Nudge on Export button
+      const btnExport = document.getElementById('btnExport');
+      const daysSince = appState.lastBackupAt
+        ? (Date.now() - Number(appState.lastBackupAt)) / (1000 * 60 * 60 * 24)
+        : 0;
+      const needsBackup = appState.picksSinceBackup >= 3 || (appState.picks.length > 0 && daysSince >= 3);
+      if (needsBackup) {
+        btnExport.classList.add('btn-amber');
+        btnExport.textContent = 'Export (!)';
+      } else {
+        btnExport.classList.remove('btn-amber');
+        btnExport.textContent = 'Export';
+      }
+    }
+
+    function renderAll() {
+      const qualified = getQualifiedGames();
+      const filtered = getFilteredGames();
+      const autoStakes = computeAutoStakes(qualified);
+      const { realizedPnL, rollingBankroll } = computeRollingBankroll();
+
+      // Sync top inputs
+      document.getElementById('inputStartingBankroll').value = appState.startingBankroll;
+      document.getElementById('inputDailyBudget').value = appState.dailyBudget;
+      document.getElementById('selectSizingMode').value = appState.sizingMode;
+
+      // Record & Units
+      let wins = 0, losses = 0, pushes = 0;
+      appState.picks.forEach(p => {
+        if (p.result === 'Win') wins++;
+        else if (p.result === 'Loss') losses++;
+        else if (p.result === 'Push') pushes++;
+      });
+      const unitSize = Math.max(1, (Number(appState.startingBankroll) || 500) * 0.02); // 1u = 2% of starting bankroll
+      const netUnits = realizedPnL / unitSize;
+      document.getElementById('recordBadge').textContent = `${wins}-${losses}-${pushes} (${netUnits >= 0 ? '+' : ''}${netUnits.toFixed(1)}u)`;
+
+      // Calculate Card Totals
+      let totalRisk = 0;
+      let totalEstProfit = 0;
+      qualified.forEach(g => {
+        const hasOverride = Object.prototype.hasOwnProperty.call(appState.customStakes, g.id);
+        const stake = hasOverride ? Math.max(0, Number(appState.customStakes[g.id]) || 0) : (autoStakes[g.id] || 0);
+        totalRisk += stake;
+        totalEstProfit += calcProfitFromAmerican(stake, g.odds);
+      });
+
+      const remaining = (Number(appState.dailyBudget) || 0) - totalRisk;
+      document.getElementById('kpiBankroll').textContent = `$${rollingBankroll.toFixed(2)}`;
+      document.getElementById('kpiCardRisk').textContent = `$${totalRisk.toFixed(2)}`;
+      document.getElementById('kpiEstProfit').textContent = `+$${totalEstProfit.toFixed(2)}`;
+      const remEl = document.getElementById('kpiRemainingBudget');
+      remEl.textContent = `${remaining < 0 ? '-' : ''}$${Math.abs(remaining).toFixed(2)}`;
+      remEl.style.color = remaining < 0 ? '#f87171' : '#f3f4f6';
+
+      // Reset All Custom Stakes visibility
+      const hasAnyOverride = qualified.some(g => Object.prototype.hasOwnProperty.call(appState.customStakes, g.id));
+      document.getElementById('btnResetAllOverrides').classList.toggle('hidden', !hasAnyOverride);
+
+      // Render Qualified Picks
+      document.getElementById('qualifiedCountHeader').textContent = `Qualified Plays (> 5.0% Edge) — ${qualified.length} Active`;
+      const qContainer = document.getElementById('qualifiedPicksContainer');
+      if (qualified.length === 0) {
+        qContainer.innerHTML = `
+          <div class="card" style="text-align:center;padding:24px;">
+            <div style="font-weight:800;font-size:14px;margin-bottom:4px;">No Active Games Above +5.0% Edge</div>
+            <div style="font-size:12px;color:var(--muted);">Strict discipline active. Sync live DraftKings lines or run Gemini 3.8 Flash analysis when new lines post.</div>
+          </div>
+        `;
+      } else {
+        qContainer.innerHTML = qualified.map(g => {
+          const hasOverride = Object.prototype.hasOwnProperty.call(appState.customStakes, g.id);
+          const autoVal = autoStakes[g.id] || 0;
+          const stake = hasOverride ? Math.max(0, Number(appState.customStakes[g.id]) || 0) : autoVal;
+          const estProfit = calcProfitFromAmerican(stake, g.odds);
+          const estPayout = stake + estProfit;
+
+          return `
+            <article class="pick-card ${hasOverride ? 'override-active' : ''}" data-game-id="${g.id}">
+              <div class="pick-top">
+                <div>
+                  <div class="pick-matchup">${escapeHtml(g.matchup)}</div>
+                  <div class="pick-selection">
+                    <span>${escapeHtml(g.selection)}</span>
+                    <span class="badge badge-slate mono">${formatOdds(g.odds)}</span>
+                    ${hasOverride ? `<span class="badge badge-amber">Manual Override</span>` : ''}
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                  <span class="badge badge-emerald mono" style="font-size:12px;">+${Number(g.edge).toFixed(1)}% Edge</span>
+                  <span class="mono" style="font-size:11px;color:var(--muted);">Fair: ${escapeHtml(g.fairLine || 'N/A')}</span>
+                </div>
+              </div>
+
+              <div class="pick-meta">
+                <span>${escapeHtml(g.tipTime)}</span>
+              </div>
+
+              <div class="pick-angle">${escapeHtml(g.angle)}</div>
+
+              <div class="stake-box">
+                <div>
+                  <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:4px;">
+                    $ Stake (Auto: $${autoVal.toFixed(0)})
+                  </div>
+                  <div class="stake-input-wrap">
+                    <span class="stake-prefix">$</span>
+                    <input
+                      type="number"
+                      class="stake-input"
+                      step="1"
+                      min="0"
+                      value="${stake}"
+                      data-stake-input="${g.id}"
+                      aria-label="Dollar stake for ${escapeHtml(g.selection)}"
+                    />
+                    <button type="button" class="btn btn-sm" data-reset-stake="${g.id}" title="Reset to model stake">Reset</button>
+                  </div>
+                </div>
+
+                <div class="payout-stat">
+                  <div class="lbl">Est. Profit</div>
+                  <div class="val" style="color:var(--emerald-bright);" data-profit-display="${g.id}">+$${estProfit.toFixed(2)}</div>
+                </div>
+
+                <div class="payout-stat">
+                  <div class="lbl">Est. Payout</div>
+                  <div class="val" data-payout-display="${g.id}">$${estPayout.toFixed(2)}</div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Render Audit Tray
+      document.getElementById('auditCountBadge').textContent = filtered.length;
+      const auditContainer = document.getElementById('auditListContainer');
+      auditContainer.classList.toggle('hidden', !auditExpanded);
+      document.getElementById('auditChevron').innerHTML = auditExpanded ? 'Hide &#9652;' : 'Show &#9662;';
+
+      auditContainer.innerHTML = filtered.map(g => {
+        const isLocked = g.status === 'completed' || g.status === 'started';
+        const badgeCls = isLocked ? 'badge-rose' : 'badge-amber';
+        const reason = g.status === 'completed'
+          ? `Completed — Locked Out (${g.tipTime})`
+          : g.status === 'started'
+            ? `Started — Locked Out (${g.tipTime})`
+            : `Edge +${Number(g.edge).toFixed(1)}% (<= 5.0% Floor)`;
+        return `
+          <div class="audit-row">
+            <div>
+              <div style="font-size:12.5px;font-weight:700;">${escapeHtml(g.matchup)} &mdash; <span class="mono">${escapeHtml(g.selection)}</span></div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px;">${escapeHtml(g.angle)}</div>
+            </div>
+            <span class="badge ${badgeCls}">${escapeHtml(reason)}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Render Tracker Tab
+      renderTracker(wins, losses, pushes, realizedPnL, rollingBankroll);
+      updateApiIndicators();
+    }
+
+    function renderTracker(wins, losses, pushes, realizedPnL, rollingBankroll) {
+      const settled = appState.picks.filter(p => p.result === 'Win' || p.result === 'Loss' || p.result === 'Push');
+      const totalStakedSettled = settled.reduce((a, p) => a + (Number(p.stake) || 0), 0);
+      const roi = totalStakedSettled > 0 ? (realizedPnL / totalStakedSettled) * 100 : 0;
+
+      const avgEdge = appState.picks.length > 0
+        ? appState.picks.reduce((a, p) => a + (Number(p.edge) || 0), 0) / appState.picks.length
+        : 0;
+
+      const clvVals = appState.picks
+        .map(p => computeClv(p.line, p.closingLine, p.market))
+        .filter(Boolean);
+      const avgClv = clvVals.length > 0
+        ? clvVals.reduce((a, c) => a + c.pts, 0) / clvVals.length
+        : 0;
+
+      document.getElementById('trkRecord').textContent = `${wins}-${losses}-${pushes}`;
+      const pnlEl = document.getElementById('trkNetProfit');
+      pnlEl.textContent = `${realizedPnL >= 0 ? '+' : '-'}$${Math.abs(realizedPnL).toFixed(2)}`;
+      pnlEl.style.color = realizedPnL >= 0 ? 'var(--emerald-bright)' : '#f87171';
+
+      const roiEl = document.getElementById('trkRoi');
+      roiEl.textContent = `${roi >= 0 ? '+' : ''}${roi.toFixed(1)}%`;
+      roiEl.style.color = roi >= 0 ? 'var(--emerald-bright)' : '#f87171';
+
+      document.getElementById('trkAvgEdge').textContent = `${avgEdge.toFixed(1)}%`;
+      const clvEl = document.getElementById('trkAvgClv');
+      clvEl.textContent = `${avgClv >= 0 ? '+' : ''}${avgClv.toFixed(2)} pts`;
+      clvEl.style.color = avgClv > 0 ? 'var(--emerald-bright)' : avgClv < 0 ? '#f87171' : 'var(--text)';
+      document.getElementById('trkRollingBankroll').textContent = `$${rollingBankroll.toFixed(2)}`;
+
+      const listEl = document.getElementById('trackerListContainer');
+      if (appState.picks.length === 0) {
+        listEl.innerHTML = `
+          <div class="card" style="text-align:center;padding:26px;">
+            <div style="font-weight:800;font-size:14px;margin-bottom:4px;">Tracker Clean (0-0-0)</div>
+            <div style="font-size:12px;color:var(--muted);">Lock &amp; Log your qualified &gt;5.0% edge plays from Today's Card to start tracking CLV and ROI.</div>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = appState.picks.map(p => {
+        const clv = computeClv(p.line, p.closingLine, p.market);
+        const resBadge = p.result === 'Win'
+          ? 'badge-emerald'
+          : p.result === 'Loss'
+            ? 'badge-rose'
+            : p.result === 'Push'
+              ? 'badge-amber'
+              : 'badge-slate';
+
+        const clvBadge = clv
+          ? `<span class="badge ${clv.pts >= 0 ? 'badge-emerald' : 'badge-rose'} mono">CLV: ${clv.pts >= 0 ? '+' : ''}${clv.pts} pts (${clv.pctEdge >= 0 ? '+' : ''}${clv.pctEdge}%)</span>`
+          : `<span class="badge badge-slate mono">CLV: Pending Close</span>`;
+
+        return `
+          <div class="tracker-item" data-pick-uid="${p.uid}">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <div>
+                <div style="font-size:11px;color:var(--muted);">${escapeHtml(p.date)} &bull; ${escapeHtml(p.matchup)}</div>
+                <div style="font-size:15px;font-weight:800;margin-top:2px;">
+                  ${escapeHtml(p.selection)} <span class="mono" style="color:var(--muted);font-size:12px;">(${formatOdds(p.odds)})</span>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="badge badge-emerald mono">+${Number(p.edge).toFixed(1)}%</span>
+                <span class="badge ${resBadge}">${escapeHtml(p.result)}</span>
+              </div>
+            </div>
+
+            <div class="tracker-grid">
+              <div class="field">
+                <label>Logged Stake ($)</label>
+                <input type="number" class="input" step="1" min="0" value="${p.stake}" data-trk-stake="${p.uid}" />
+              </div>
+              <div class="field">
+                <label>Bet Line</label>
+                <input type="text" class="input" value="${formatLine(p.line)}" disabled />
+              </div>
+              <div class="field">
+                <label>Closing Line</label>
+                <input type="number" class="input" step="0.5" placeholder="e.g. -3.5" value="${p.closingLine ?? ''}" data-trk-close="${p.uid}" />
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <div>${clvBadge}</div>
+              <div class="grade-bar">
+                <button type="button" class="btn btn-sm ${p.result === 'Pending' ? 'btn-cyan' : ''}" data-grade="${p.uid}:Pending">Pending</button>
+                <button type="button" class="btn btn-sm ${p.result === 'Win' ? 'btn-emerald' : ''}" data-grade="${p.uid}:Win">Win</button>
+                <button type="button" class="btn btn-sm ${p.result === 'Loss' ? 'btn-rose' : ''}" data-grade="${p.uid}:Loss">Loss</button>
+                <button type="button" class="btn btn-sm ${p.result === 'Push' ? 'btn-amber' : ''}" data-grade="${p.uid}:Push">Push</button>
+                <button type="button" class="btn btn-sm" data-delete-pick="${p.uid}" title="Delete pick">&times;</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // EVENT HANDLERS
+    // =========================================================================
+    function initEvents() {
+      // Bottom Tab Navigation
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const target = btn.dataset.tab;
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById(target).classList.remove('hidden');
+        });
+      });
+
+      // Bankroll, Daily Budget & Sizing Model
+      document.getElementById('inputStartingBankroll').addEventListener('input', e => {
+        appState.startingBankroll = Math.max(1, Number(e.target.value) || 500);
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('inputDailyBudget').addEventListener('input', e => {
+        appState.dailyBudget = Math.max(0, Number(e.target.value) || 0);
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('selectSizingMode').addEventListener('change', e => {
+        appState.sizingMode = e.target.value;
+        saveState();
+        renderAll();
+      });
+
+      // Live Per-Bet Stake Overrides (Delegated)
+      document.getElementById('qualifiedPicksContainer').addEventListener('input', e => {
+        const id = e.target.dataset.stakeInput;
+        if (!id) return;
+        const val = Math.max(0, Number(e.target.value) || 0);
+        appState.customStakes[id] = val;
+        saveState();
+
+        // Update inline payout/profit & top KPIs smoothly without losing input focus
+        const game = appState.slate.find(g => g.id === id);
+        if (game) {
+          const prof = calcProfitFromAmerican(val, game.odds);
+          const pay = val + prof;
+          const profEl = document.querySelector(`[data-profit-display="${id}"]`);
+          const payEl = document.querySelector(`[data-payout-display="${id}"]`);
+          if (profEl) profEl.textContent = `+$${prof.toFixed(2)}`;
+          if (payEl) payEl.textContent = `$${pay.toFixed(2)}`;
+        }
+        updateTotalsOnly();
+      });
+
+      document.getElementById('qualifiedPicksContainer').addEventListener('change', e => {
+        if (e.target.dataset.stakeInput) renderAll();
+      });
+
+      document.getElementById('qualifiedPicksContainer').addEventListener('click', e => {
+        const resetId = e.target.dataset.resetStake;
+        if (resetId) {
+          delete appState.customStakes[resetId];
+          saveState();
+          renderAll();
+          showToast('Stake reset to model allocation.');
+        }
+      });
+
+      document.getElementById('btnResetAllOverrides').addEventListener('click', () => {
+        appState.customStakes = {};
+        saveState();
+        renderAll();
+        showToast('All custom stake overrides cleared.');
+      });
+
+      // Lock & Log Today's Card to Tracker
+      document.getElementById('btnLockAndLog').addEventListener('click', () => {
+        const qualified = getQualifiedGames();
+        if (qualified.length === 0) {
+          showToast('No >5.0% edge plays available to log.');
+          return;
+        }
+        const autoStakes = computeAutoStakes(qualified);
+        let added = 0;
+
+        qualified.forEach(g => {
+          const hasOverride = Object.prototype.hasOwnProperty.call(appState.customStakes, g.id);
+          const stake = hasOverride ? Math.max(0, Number(appState.customStakes[g.id]) || 0) : (autoStakes[g.id] || 0);
+          if (stake <= 0) return;
+
+          const existingIdx = appState.picks.findIndex(p => p.gameId === g.id && p.date === appState.slateDate);
+          const entry = {
+            uid: existingIdx >= 0 ? appState.picks[existingIdx].uid : `${g.id}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            gameId: g.id,
+            date: appState.slateDate,
+            matchup: g.matchup,
+            selection: g.selection,
+            market: g.market || 'spread',
+            line: Number(g.line),
+            closingLine: existingIdx >= 0 ? appState.picks[existingIdx].closingLine : null,
+            odds: Number(g.odds),
+            edge: Number(g.edge),
+            stake,
+            result: existingIdx >= 0 ? appState.picks[existingIdx].result : 'Pending'
+          };
+
+          if (existingIdx >= 0) {
+            appState.picks[existingIdx] = entry;
+          } else {
+            appState.picks.unshift(entry);
+            added++;
+          }
+        });
+
+        appState.picksSinceBackup += added;
+        saveState();
+        renderAll();
+        showToast(added > 0 ? `Locked & logged ${added} pick(s) to Tracker!` : 'Updated existing logged picks with current stakes.');
+      });
+
+      // Audit Tray Toggle
+      document.getElementById('btnToggleAudit').addEventListener('click', () => {
+        auditExpanded = !auditExpanded;
+        renderAll();
+      });
+
+      // Tracker Interactions (Delegated)
+      document.getElementById('trackerListContainer').addEventListener('input', e => {
+        const stakeUid = e.target.dataset.trkStake;
+        if (stakeUid) {
+          const pick = appState.picks.find(p => p.uid === stakeUid);
+          if (pick) {
+            pick.stake = Math.max(0, Number(e.target.value) || 0);
+            saveState();
+          }
+        }
+        const closeUid = e.target.dataset.trkClose;
+        if (closeUid) {
+          const pick = appState.picks.find(p => p.uid === closeUid);
+          if (pick) {
+            pick.closingLine = e.target.value === '' ? null : Number(e.target.value);
+            saveState();
+          }
+        }
+      });
+
+      document.getElementById('trackerListContainer').addEventListener('change', e => {
+        if (e.target.dataset.trkStake || e.target.dataset.trkClose) renderAll();
+      });
+
+      document.getElementById('trackerListContainer').addEventListener('click', e => {
+        const gradeSpec = e.target.dataset.grade;
+        if (gradeSpec) {
+          const [uid, result] = gradeSpec.split(':');
+          const pick = appState.picks.find(p => p.uid === uid);
+          if (pick) {
+            pick.result = result;
+            saveState();
+            renderAll();
+            showToast(`Marked ${pick.selection} as ${result}.`);
+          }
+        }
+        const delUid = e.target.dataset.deletePick;
+        if (delUid) {
+          appState.picks = appState.picks.filter(p => p.uid !== delUid);
+          saveState();
+          renderAll();
+          showToast('Pick removed from tracker.');
+        }
+      });
+
+      document.getElementById('btnClearTracker').addEventListener('click', () => {
+        appState.picks = [];
+        appState.picksSinceBackup = 0;
+        saveState();
+        renderAll();
+        showToast('Tracker reset to 0-0-0.');
+      });
+
+      // API Modal Open / Close
+      const openApiModal = () => {
+        document.getElementById('inputGeminiKey').value = secrets.geminiKey;
+        document.getElementById('inputOddsKey').value = secrets.oddsKey;
+        document.getElementById('inputGithubToken').value = secrets.githubToken;
+        document.getElementById('inputGhOwner').value = secrets.ghOwner || 'Random228967';
+        document.getElementById('inputGhRepo').value = secrets.ghRepo || 'Cbb-';
+        document.getElementById('inputGhPath').value = secrets.ghPath || 'index.html';
+        updateApiIndicators();
+        document.getElementById('apiModal').classList.add('open');
+      };
+
+      document.getElementById('btnOpenApiModal').addEventListener('click', openApiModal);
+      document.getElementById('btnOpenApiFromSync').addEventListener('click', openApiModal);
+      document.getElementById('btnCloseApiModal').addEventListener('click', () => {
+        document.getElementById('apiModal').classList.remove('open');
+      });
+
+      // Show/Hide Password Toggles
+      const bindToggle = (btnId, inpId) => {
+        document.getElementById(btnId).addEventListener('click', () => {
+          const inp = document.getElementById(inpId);
+          const isPwd = inp.type === 'password';
+          inp.type = isPwd ? 'text' : 'password';
+          document.getElementById(btnId).textContent = isPwd ? 'Hide' : 'Show';
+        });
+      };
+      bindToggle('btnToggleGeminiVis', 'inputGeminiKey');
+      bindToggle('btnToggleOddsVis', 'inputOddsKey');
+      bindToggle('btnToggleGithubVis', 'inputGithubToken');
+
+      // Save Keys Locally
+      document.getElementById('btnSaveKeys').addEventListener('click', () => {
+        secrets.geminiKey = document.getElementById('inputGeminiKey').value.trim();
+        secrets.oddsKey = document.getElementById('inputOddsKey').value.trim();
+        secrets.githubToken = document.getElementById('inputGithubToken').value.trim();
+        secrets.ghOwner = document.getElementById('inputGhOwner').value.trim() || 'Random228967';
+        secrets.ghRepo = document.getElementById('inputGhRepo').value.trim() || 'Cbb-';
+        secrets.ghPath = document.getElementById('inputGhPath').value.trim() || 'index.html';
+        saveSecrets();
+        updateApiIndicators();
+        showToast('API keys & GitHub config saved locally on this device.');
+      });
+
+      // Test Gemini 3.8 Flash Connection
+      document.getElementById('btnTestGemini').addEventListener('click', async () => {
+        const key = document.getElementById('inputGeminiKey').value.trim();
+        const statusEl = document.getElementById('statusTestGemini');
+        if (!key) {
+          statusEl.style.color = '#fbbf24';
+          statusEl.textContent = 'Enter your Google Gemini API key first.';
+          return;
+        }
+        secrets.geminiKey = key;
+        saveSecrets();
+        updateApiIndicators();
+
+        statusEl.style.color = '#7dd3fc';
+        statusEl.textContent = `Testing ${GEMINI_MODEL}...`;
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(key)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: 'Reply with OK' }] }]
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data?.error?.message || `HTTP ${res.status}`);
+          }
+          statusEl.style.color = '#34d399';
+          statusEl.textContent = `Connected! ${GEMINI_MODEL} responded cleanly.`;
+          showToast('Gemini 3.8 Flash connected!');
+        } catch (err) {
+          statusEl.style.color = '#f87171';
+          statusEl.textContent = `Error: ${err.message}`;
+        }
+      });
+
+      // Test The Odds API Connection
+      document.getElementById('btnTestOdds').addEventListener('click', async () => {
+        const key = document.getElementById('inputOddsKey').value.trim();
+        const statusEl = document.getElementById('statusTestOdds');
+        if (!key) {
+          statusEl.style.color = '#fbbf24';
+          statusEl.textContent = 'Enter your The Odds API key first.';
+          return;
+        }
+        secrets.oddsKey = key;
+        saveSecrets();
+        updateApiIndicators();
+
+        statusEl.style.color = '#7dd3fc';
+        statusEl.textContent = 'Testing DraftKings NCAAB odds endpoint...';
+        try {
+          const url = `https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?regions=us&markets=spreads,totals&bookmakers=draftkings&oddsFormat=american&apiKey=${encodeURIComponent(key)}`;
+          const res = await fetch(url);
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data?.message || `HTTP ${res.status}`);
+          }
+          const rem = res.headers.get('x-requests-remaining');
+          statusEl.style.color = '#34d399';
+          statusEl.textContent = `Connected! ${Array.isArray(data) ? data.length : 0} live NCAAB games found${rem ? ` (${rem} requests left)` : ''}.`;
+          showToast('The Odds API connected!');
+        } catch (err) {
+          statusEl.style.color = '#f87171';
+          statusEl.textContent = `Error: ${err.message}`;
+        }
+      });
+
+      // Sync Live DraftKings Lines on Slate Tab
+      document.getElementById('btnSyncLiveDk').addEventListener('click', async () => {
+        const key = secrets.oddsKey.trim();
+        if (!key) {
+          openApiModal();
+          showToast('Add your The Odds API key to sync live DraftKings lines.');
+          return;
+        }
+        showToast('Fetching live DraftKings NCAAB lines...');
+        try {
+          const url = `https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?regions=us&markets=spreads,totals&bookmakers=draftkings&oddsFormat=american&apiKey=${encodeURIComponent(key)}`;
+          const res = await fetch(url);
+          const events = await res.json();
+          if (!res.ok) throw new Error(events?.message || `HTTP ${res.status}`);
+
+          let updatedCount = 0;
+          const now = Date.now();
+
+          appState.slate.forEach(g => {
+            const match = events.find(ev => {
+              const h = (ev.home_team || '').toLowerCase();
+              const a = (ev.away_team || '').toLowerCase();
+              const t = (g.team || '').toLowerCase();
+              return t && (h.includes(t) || a.includes(t));
+            });
+            if (!match) return;
+
+            if (match.commence_time && new Date(match.commence_time).getTime() <= now && g.status === 'upcoming') {
+              g.status = 'started';
+              g.angle = 'Started — Locked Out (Live tipoff detected)';
+              updatedCount++;
+            }
+
+            const dk = (match.bookmakers || []).find(b => b.key === 'draftkings');
+            const spreads = dk?.markets?.find(m => m.key === 'spreads');
+            const outcome = spreads?.outcomes?.find(o => (o.name || '').toLowerCase().includes((g.team || '').toLowerCase()));
+            if (outcome && outcome.point !== undefined) {
+              const oldLine = Number(g.line);
+              const newLine = Number(outcome.point);
+              const diff = newLine - oldLine;
+              g.line = newLine;
+              g.odds = Number(outcome.price) || g.odds;
+              g.selection = `${g.team} ${formatLine(newLine)}`;
+              // Adjust edge proportionally (~2.7% per point of line movement)
+              g.edge = Math.round((Number(g.edge) + diff * 2.7) * 10) / 10;
+              updatedCount++;
+            }
+          });
+
+          saveState();
+          renderAll();
+          showToast(`Synced live DraftKings feed (${updatedCount} line/status update(s)).`);
+        } catch (err) {
+          showToast(`Odds sync failed: ${err.message}`);
+        }
+      });
+
+      // 1-Tap GitHub Direct Deploy (Self-Updater)
+      document.getElementById('btnPushGithub').addEventListener('click', async () => {
+        const token = document.getElementById('inputGithubToken').value.trim();
+        const owner = document.getElementById('inputGhOwner').value.trim() || 'Random228967';
+        const repo = document.getElementById('inputGhRepo').value.trim() || 'Cbb-';
+        const path = document.getElementById('inputGhPath').value.trim() || 'index.html';
+        const htmlCode = document.getElementById('txtDeployHtml').value.trim();
+        const statusEl = document.getElementById('statusGithubDeploy');
+
+        if (!token) {
+          statusEl.style.color = '#fbbf24';
+          statusEl.textContent = 'Enter and save your GitHub Personal Access Token first.';
+          return;
+        }
+        if (!htmlCode || !htmlCode.includes('<html')) {
+          statusEl.style.color = '#fbbf24';
+          statusEl.textContent = 'Paste the complete updated HTML file first.';
+          return;
+        }
+
+        secrets.githubToken = token;
+        secrets.ghOwner = owner;
+        secrets.ghRepo = repo;
+        secrets.ghPath = path;
+        saveSecrets();
+        updateApiIndicators();
+
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}`;
+        const headers = {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        };
+
+        statusEl.style.color = '#7dd3fc';
+        statusEl.textContent = 'Fetching current file SHA from GitHub...';
+
+        try {
+          let sha = null;
+          const getRes = await fetch(apiUrl, { headers });
+          if (getRes.ok) {
+            const existing = await getRes.json();
+            sha = existing.sha;
+          } else if (getRes.status !== 404) {
+            const errData = await getRes.json();
+            throw new Error(errData?.message || `GET HTTP ${getRes.status}`);
+          }
+
+          statusEl.textContent = 'Committing updated index.html to main branch...';
+          // Safe UTF-8 to Base64 encoding
+          const bytes = new TextEncoder().encode(htmlCode);
+          let bin = '';
+          bytes.forEach(b => { bin += String.fromCharCode(b); });
+          const contentB64 = btoa(bin);
+
+          const body = {
+            message: `Update ${path} via CBB High-Edge Engine self-updater`,
+            content: contentB64
+          };
+          if (sha) body.sha = sha;
+
+          const putRes = await fetch(apiUrl, {
+            method: 'PUT',
+            headers,
+            body: JSON.stringify(body)
+          });
+          const putData = await putRes.json();
+          if (!putRes.ok) {
+            throw new Error(putData?.message || `PUT HTTP ${putRes.status}`);
+          }
+
+          statusEl.style.color = '#34d399';
+          statusEl.textContent = 'Success! Committed to GitHub. Pages will rebuild in ~45 seconds.';
+          document.getElementById('txtDeployHtml').value = '';
+          showToast('Pushed live update to GitHub!');
+        } catch (err) {
+          statusEl.style.color = '#f87171';
+          statusEl.textContent = `Deploy failed: ${err.message}`;
+        }
+      });
+
+      // Gemini 3.8 Flash Live Slate Analysis (Tab 3)
+      document.getElementById('btnRunGeminiLive').addEventListener('click', async () => {
+        const key = secrets.geminiKey.trim();
+        const statusEl = document.getElementById('geminiSyncStatus');
+        if (!key) {
+          openApiModal();
+          showToast('Add your Google Gemini API key first.');
+          return;
+        }
+
+        statusEl.style.color = '#7dd3fc';
+        statusEl.textContent = `Querying ${GEMINI_MODEL} for today's high-edge CBB slate...`;
+
+        const prompt = buildGeminiSlatePrompt();
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(key)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: 'application/json' }
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const parsed = extractJsonArray(text);
+          if (!parsed || parsed.length === 0) {
+            throw new Error('Model returned empty slate array.');
+          }
+          ingestSlateArray(parsed);
+          statusEl.style.color = '#34d399';
+          statusEl.textContent = `Loaded ${parsed.length} games (filtered strictly to >5.0% edge on Today's Card).`;
+          showToast('Gemini 3.8 Flash slate updated!');
+        } catch (err) {
+          statusEl.style.color = '#f87171';
+          statusEl.textContent = `Sync error: ${err.message}`;
+        }
+      });
+
+      // Copy/Paste AI Bridge
+      document.getElementById('btnCopyPrompt').addEventListener('click', async () => {
+        const prompt = buildGeminiSlatePrompt();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(prompt);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = prompt;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          showToast('Gemini slate prompt copied to clipboard!');
+        } catch (_) {
+          showToast('Copy failed — select prompt manually.');
+        }
+      });
+
+      document.getElementById('btnLoadBridgeJson').addEventListener('click', () => {
+        const raw = document.getElementById('txtBridgeJson').value.trim();
+        if (!raw) {
+          showToast('Paste JSON from Gemini first.');
+          return;
+        }
+        try {
+          const arr = extractJsonArray(raw);
+          if (!arr || arr.length === 0) throw new Error('No valid game objects found.');
+          ingestSlateArray(arr);
+          document.getElementById('txtBridgeJson').value = '';
+          showToast(`Loaded ${arr.length} games (>5.0% edge plays active).`);
+        } catch (err) {
+          showToast(`Invalid JSON: ${err.message}`);
+        }
+      });
+
+      document.getElementById('btnResetDefaultSlate').addEventListener('click', () => {
+        appState.slate = JSON.parse(JSON.stringify(DEFAULT_SLATE_NOV27));
+        appState.customStakes = {};
+        saveState();
+        renderAll();
+        showToast('Restored Nov 27, 2026 slate.');
+      });
+
+      // Export & Import JSON Backups (Never includes secrets)
+      document.getElementById('btnExport').addEventListener('click', () => {
+        const payload = {
+          app: 'CBB High-Edge Engine',
+          exportedAt: new Date().toISOString(),
+          version: appState.version,
+          startingBankroll: appState.startingBankroll,
+          dailyBudget: appState.dailyBudget,
+          sizingMode: appState.sizingMode,
+          slateDate: appState.slateDate,
+          slate: appState.slate,
+          customStakes: appState.customStakes,
+          picks: appState.picks
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateTag = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `cbb-edge-backup-${dateTag}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        appState.lastBackupAt = Date.now();
+        appState.picksSinceBackup = 0;
+        saveState();
+        updateApiIndicators();
+        showToast(`Exported cbb-edge-backup-${dateTag}.json`);
+      });
+
+      document.getElementById('btnOpenImport').addEventListener('click', () => {
+        document.getElementById('importModal').classList.add('open');
+      });
+      document.getElementById('btnCloseImportModal').addEventListener('click', () => {
+        document.getElementById('importModal').classList.remove('open');
+      });
+
+      document.getElementById('fileImportBackup').addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          document.getElementById('txtImportJson').value = ev.target?.result || '';
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('btnConfirmImport').addEventListener('click', () => {
+        const raw = document.getElementById('txtImportJson').value.trim();
+        if (!raw) {
+          showToast('Select a backup file or paste JSON first.');
+          return;
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          if (typeof parsed.startingBankroll === 'number') appState.startingBankroll = parsed.startingBankroll;
+          if (typeof parsed.dailyBudget === 'number') appState.dailyBudget = parsed.dailyBudget;
+          if (parsed.sizingMode) appState.sizingMode = parsed.sizingMode;
+          if (Array.isArray(parsed.slate) && parsed.slate.length > 0) appState.slate = parsed.slate;
+          if (parsed.customStakes && typeof parsed.customStakes === 'object') appState.customStakes = parsed.customStakes;
+          if (Array.isArray(parsed.picks)) appState.picks = parsed.picks;
+          appState.picksSinceBackup = 0;
+          saveState();
+          renderAll();
+          document.getElementById('importModal').classList.remove('open');
+          showToast('Backup restored successfully!');
+        } catch (err) {
+          showToast(`Import failed: ${err.message}`);
+        }
+      });
+    }
+
+    function updateTotalsOnly() {
+      const qualified = getQualifiedGames();
+      const autoStakes = computeAutoStakes(qualified);
+      let totalRisk = 0;
+      let totalEstProfit = 0;
+      qualified.forEach(g => {
+        const hasOverride = Object.prototype.hasOwnProperty.call(appState.customStakes, g.id);
+        const stake = hasOverride ? Math.max(0, Number(appState.customStakes[g.id]) || 0) : (autoStakes[g.id] || 0);
+        totalRisk += stake;
+        totalEstProfit += calcProfitFromAmerican(stake, g.odds);
+      });
+      const remaining = (Number(appState.dailyBudget) || 0) - totalRisk;
+      document.getElementById('kpiCardRisk').textContent = `$${totalRisk.toFixed(2)}`;
+      document.getElementById('kpiEstProfit').textContent = `+$${totalEstProfit.toFixed(2)}`;
+      const remEl = document.getElementById('kpiRemainingBudget');
+      remEl.textContent = `${remaining < 0 ? '-' : ''}$${Math.abs(remaining).toFixed(2)}`;
+      remEl.style.color = remaining < 0 ? '#f87171' : '#f3f4f6';
+    }
+
+    function buildGeminiSlatePrompt() {
+      const nowStr = new Date().toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' });
+      return `Analyze today's college basketball slate (${nowStr} ET). Return ONLY a valid JSON array of games with these exact keys:
+[
+  {
+    "id": "away-home-date",
+    "matchup": "Away Team vs. Home Team",
+    "selection": "Team -3.5",
+    "team": "Team",
+    "opponent": "Opponent",
+    "market": "spread",
+    "line": -3.5,
+    "odds": -110,
+    "edge": 6.4,
+    "fairLine": "TEAM -6.0",
+    "tipTime": "7:00 PM ET",
+    "angle": "Concise efficiency/rebounding/tempo edge summary.",
+    "status": "upcoming"
+  }
+]
+Rules:
+1. Exclude or mark status="started" / "completed" for any game already tipped off before ${nowStr} ET.
+2. Only bets with edge > 5.0 qualify; include borderline games (< 5.0) in the JSON so the app can audit-log them.`;
+    }
+
+    function extractJsonArray(rawText) {
+      const cleaned = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+      const start = cleaned.indexOf('[');
+      const end = cleaned.lastIndexOf(']');
+      if (start === -1 || end === -1) return JSON.parse(cleaned);
+      return JSON.parse(cleaned.slice(start, end + 1));
+    }
+
+    function ingestSlateArray(arr) {
+      appState.slate = arr.map((g, idx) => ({
+        id: g.id || `game-${Date.now()}-${idx}`,
+        matchup: g.matchup || 'Away vs. Home',
+        selection: g.selection || 'TBD',
+        team: g.team || (g.selection ? g.selection.split(' ')[0] : 'Team'),
+        opponent: g.opponent || 'Opponent',
+        market: g.market || 'spread',
+        line: Number(g.line) || 0,
+        odds: Number(g.odds) || -110,
+        edge: Number(g.edge) || 0,
+        fairLine: g.fairLine || 'N/A',
+        tipTime: g.tipTime || 'TBD',
+        angle: g.angle || 'Model projection edge.',
+        status: g.status || 'upcoming'
+      }));
+      appState.customStakes = {};
+      saveState();
+      renderAll();
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPersistedState();
+      requestDurableStorage();
+      initEvents();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
