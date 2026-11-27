@@ -312,10 +312,16 @@
       gap: 8px;
     }
 
-    /* Controls Grid */
+    /* Controls & Form Grids */
     .controls-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .manual-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
@@ -323,6 +329,10 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
+    }
+
+    .field.span-2 {
+      grid-column: span 2;
     }
 
     .field label {
@@ -342,6 +352,10 @@
       font-family: var(--font-mono);
       outline: none;
       transition: border-color 0.15s ease;
+    }
+
+    .input.sans-input {
+      font-family: var(--font-sans);
     }
 
     .textarea {
@@ -527,6 +541,17 @@
       flex-wrap: wrap;
     }
 
+    /* Manual Entry Drawer Card */
+    .manual-drawer {
+      background: linear-gradient(180deg, var(--surface-3), var(--surface-2));
+      border: 1px solid var(--emerald-border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
     /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
@@ -677,7 +702,7 @@
           <div>
             <h1 class="brand-title">CBB High-Edge Engine</h1>
             <div class="brand-sub">
-              <span>Nov 27, 2026 &bull; 4:40 PM EST</span>
+              <span id="liveClockBadge">Nov 27, 2026 &bull; 4:57 PM EST</span>
               <span id="recordBadge" class="badge badge-slate mono">0-0-0 (0.0u)</span>
             </div>
           </div>
@@ -748,9 +773,12 @@
           </div>
         </div>
 
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <button type="button" class="btn btn-cyan btn-sm" id="btnSyncLiveDk">Sync Live DraftKings Lines</button>
-          <button type="button" class="btn btn-amber btn-sm hidden" id="btnResetAllOverrides">Reset All Custom Stakes</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center;justify-content:space-between;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-cyan btn-sm" id="btnSyncLiveDk">Sync Live DraftKings Lines</button>
+            <button type="button" class="btn btn-amber btn-sm hidden" id="btnResetAllOverrides">Reset Custom Stakes</button>
+          </div>
+          <span class="mono" style="font-size:11px;color:var(--muted);" id="slateAvgEdgeTag">Avg Edge: +6.4%</span>
         </div>
       </div>
 
@@ -774,7 +802,7 @@
         <button type="button" class="btn audit-toggle" id="btnToggleAudit">
           <span style="display:flex;align-items:center;gap:8px;">
             <span class="badge badge-slate mono" id="auditCountBadge">4</span>
-            <span>Filtered Out / Locked Out Games</span>
+            <span>Filtered Out (&le;5.0% Edge or Started)</span>
           </span>
           <span class="mono" id="auditChevron" style="font-size:11px;color:var(--muted);">Show &#9662;</span>
         </button>
@@ -787,34 +815,120 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">Season Performance &amp; CLV Ledger</h2>
-          <button type="button" class="btn btn-rose btn-sm" id="btnClearTracker">Clear Tracker</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-emerald btn-sm" id="btnToggleManualForm">+ Log Manual Pick</button>
+            <button type="button" class="btn btn-rose btn-sm" id="btnClearTracker">Clear Tracker</button>
+          </div>
         </div>
+
         <div class="kpi-strip" style="grid-template-columns:repeat(3,1fr);">
           <div class="kpi-pill">
             <div class="kpi-label">Record (W-L-P)</div>
             <div class="kpi-value" id="trkRecord">0-0-0</div>
           </div>
           <div class="kpi-pill">
+            <div class="kpi-label">Net Units</div>
+            <div class="kpi-value" id="trkNetUnits">0.0u</div>
+          </div>
+          <div class="kpi-pill">
             <div class="kpi-label">Net Profit ($)</div>
             <div class="kpi-value" id="trkNetProfit">$0.00</div>
+          </div>
+          <div class="kpi-pill">
+            <div class="kpi-label">Current Bankroll</div>
+            <div class="kpi-value" id="trkRollingBankroll">$500.00</div>
           </div>
           <div class="kpi-pill">
             <div class="kpi-label">ROI (%)</div>
             <div class="kpi-value" id="trkRoi">0.0%</div>
           </div>
           <div class="kpi-pill">
-            <div class="kpi-label">Avg Model Edge</div>
-            <div class="kpi-value" id="trkAvgEdge">0.0%</div>
-          </div>
-          <div class="kpi-pill">
-            <div class="kpi-label">Avg CLV (Pts)</div>
-            <div class="kpi-value" id="trkAvgClv">0.00 pts</div>
-          </div>
-          <div class="kpi-pill">
-            <div class="kpi-label">Rolling Bankroll</div>
-            <div class="kpi-value" id="trkRollingBankroll">$500.00</div>
+            <div class="kpi-label">Avg CLV (Pts / %)</div>
+            <div class="kpi-value" id="trkAvgClv">0.00pt / 0.0%</div>
           </div>
         </div>
+      </div>
+
+      <!-- Expandable Inline "+ Log Manual Pick" Form -->
+      <div id="manualPickDrawer" class="manual-drawer hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <h3 style="font-size:14px;font-weight:800;margin:0;color:var(--emerald-bright);">Log Manual / Completed Pick</h3>
+          <button type="button" class="btn btn-sm" id="btnCloseManualForm">&times; Cancel</button>
+        </div>
+
+        <!-- 1-Tap Quick-Fill Preset for Virginia -6.5 vs. Xavier (Won 83-71) -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-amber btn-sm" id="btnQuickFillVirginia" style="width:100%;">
+            Quick-Fill: Virginia -6.5 vs. Xavier (Won 83-71)
+          </button>
+        </div>
+
+        <form id="formManualPick" class="manual-form-grid">
+          <div class="field">
+            <label for="mpDate">Date</label>
+            <input type="date" id="mpDate" class="input" value="2026-11-27" required />
+          </div>
+
+          <div class="field">
+            <label for="mpStatus">Result / Status</label>
+            <select id="mpStatus" class="select">
+              <option value="Pending">Pending</option>
+              <option value="W">W (Won)</option>
+              <option value="L">L (Lost)</option>
+              <option value="P">P (Push)</option>
+            </select>
+          </div>
+
+          <div class="field span-2">
+            <label for="mpMatchup">Matchup</label>
+            <input type="text" id="mpMatchup" class="input sans-input" placeholder="e.g., Virginia vs. Xavier" required />
+          </div>
+
+          <div class="field">
+            <label for="mpSelection">Pick &amp; Line</label>
+            <input type="text" id="mpSelection" class="input sans-input" placeholder="e.g., Virginia -6.5" required />
+          </div>
+
+          <div class="field">
+            <label for="mpMarket">Market</label>
+            <select id="mpMarket" class="select">
+              <option value="Spread">Spread</option>
+              <option value="Total">Total</option>
+              <option value="Moneyline">Moneyline</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="mpOdds">Odds (American)</label>
+            <input type="number" id="mpOdds" class="input" step="1" value="-110" required />
+          </div>
+
+          <div class="field">
+            <label for="mpEdge">Model Edge (%)</label>
+            <input type="number" id="mpEdge" class="input" step="0.1" value="6.2" required />
+          </div>
+
+          <div class="field">
+            <label for="mpStake">Stake ($)</label>
+            <input type="number" id="mpStake" class="input" step="1" min="1" value="35" required />
+          </div>
+
+          <div class="field">
+            <label for="mpClosingLine">Closing Line (Optional CLV)</label>
+            <input type="number" id="mpClosingLine" class="input" step="0.5" placeholder="e.g., -6.5" />
+          </div>
+
+          <div class="field span-2">
+            <label for="mpResultNote">Result / Score Note (Optional)</label>
+            <input type="text" id="mpResultNote" class="input sans-input" placeholder="e.g., Virginia 83, Xavier 71" />
+          </div>
+
+          <div class="field span-2" style="margin-top:4px;">
+            <button type="submit" class="btn btn-emerald" style="width:100%;padding:12px;font-size:13.5px;">
+              Save Pick to Tracker
+            </button>
+          </div>
+        </form>
       </div>
 
       <div id="trackerListContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
@@ -824,15 +938,16 @@
     <section id="tabAiSync" class="tab-panel hidden" style="display:flex;flex-direction:column;gap:14px;">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">Direct Gemini 3.8 Flash Live Slate Engine</h2>
+          <h2 class="card-title">Direct Live API Sync</h2>
           <span class="badge badge-emerald mono">gemini-3.8-flash</span>
         </div>
         <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.45;">
-          Runs live slate analysis using your stored <strong>gemini-3.8-flash</strong> API key and automatically enforces the strict <strong>&gt; 5.0% edge floor</strong> before loading games onto Today's Card.
+          Run live slate analysis using your stored <strong>gemini-3.8-flash</strong> API key or sync live DraftKings NCAAB spreads via <strong>The Odds API</strong>. All incoming slates automatically enforce the strict <strong>&gt; 5.0% edge floor</strong>.
         </p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-emerald" id="btnRunGeminiLive">Run Gemini Live Slate Analysis</button>
-          <button type="button" class="btn" id="btnOpenApiFromSync">Configure API Keys</button>
+          <button type="button" class="btn btn-emerald" id="btnRunGeminiLive">Sync Gemini 3.8 Flash Slate</button>
+          <button type="button" class="btn btn-cyan" id="btnRunOddsFromSync">Sync DraftKings Odds</button>
+          <button type="button" class="btn" id="btnOpenApiFromSync">API Setup &amp; Deploy</button>
         </div>
         <div id="geminiSyncStatus" class="mono" style="font-size:11.5px;color:var(--muted);margin-top:10px;"></div>
       </div>
@@ -840,18 +955,18 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">Zero-Key Copy / Paste AI Bridge</h2>
-          <span class="badge badge-slate">No API Key Needed</span>
+          <span class="badge badge-slate">Supports trackerAppend / slateReplace / gradeUpdates</span>
         </div>
         <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;line-height:1.45;">
-          Copy the structured prompt below into Gemini chat, then paste the returned JSON array here to update Today's Card and the Audit Tray.
+          Copy the structured prompt into Gemini chat, or paste any JSON payload (<code class="mono">trackerAppend</code>, <code class="mono">slateReplace</code>, <code class="mono">gradeUpdates</code>, or a raw slate array) below and tap <strong>Apply Payload</strong>.
         </p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
           <button type="button" class="btn btn-emerald-soft btn-sm" id="btnCopyPrompt">Copy Prompt for Gemini</button>
           <button type="button" class="btn btn-sm" id="btnResetDefaultSlate">Restore Nov 27 Slate</button>
         </div>
-        <textarea id="txtBridgeJson" class="textarea" placeholder='Paste JSON array from Gemini here, e.g. [{"matchup":"...","selection":"...","line":-3.5,"odds":-110,"edge":6.4,"fairLine":"...","tipTime":"7:00 PM ET","angle":"...","status":"upcoming"}]'></textarea>
+        <textarea id="txtBridgeJson" class="textarea" placeholder='Paste JSON payload here: {"trackerAppend":[...]} or {"slateReplace":[...]} or {"gradeUpdates":[...]}'></textarea>
         <div style="display:flex;gap:8px;margin-top:10px;">
-          <button type="button" class="btn btn-cyan" id="btnLoadBridgeJson">Load JSON Slate</button>
+          <button type="button" class="btn btn-cyan" id="btnLoadBridgeJson">Apply Payload</button>
         </div>
       </div>
     </section>
@@ -861,7 +976,7 @@
   <nav class="bottom-nav" aria-label="Primary Navigation">
     <div class="nav-inner">
       <button type="button" class="nav-btn active" data-tab="tabSlate">
-        <span>Today's Card</span>
+        <span>Today's Slate</span>
       </button>
       <button type="button" class="nav-btn" data-tab="tabTracker">
         <span>Pick Tracker</span>
@@ -876,7 +991,7 @@
   <div id="apiModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
     <div class="modal-sheet">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-        <h2 id="apiModalTitle" style="font-size:16px;font-weight:800;margin:0;">API Connections &amp; 1-Tap GitHub Deploy</h2>
+        <h2 id="apiModalTitle" style="font-size:16px;font-weight:800;margin:0;">API Setup &amp; 1-Tap GitHub Deploy</h2>
         <button type="button" class="btn btn-sm" id="btnCloseApiModal">&times; Close</button>
       </div>
 
@@ -969,7 +1084,7 @@
       </div>
       <div class="field">
         <label for="txtImportJson">Or Paste Backup JSON Directly</label>
-        <textarea id="txtImportJson" class="textarea" placeholder='{"version":2,"startingBankroll":500,"picks":[...]}'></textarea>
+        <textarea id="txtImportJson" class="textarea" placeholder='{"version":3,"startingBankroll":500,"picks":[...]}'></textarea>
       </div>
       <button type="button" class="btn btn-emerald" id="btnConfirmImport">Restore Data</button>
     </div>
@@ -977,7 +1092,7 @@
 
   <script>
     // =========================================================================
-    // CONSTANTS & INITIAL SLATE (NOV 27, 2026 - 4:40 PM EST SNAPSHOT)
+    // CONSTANTS & INITIAL SLATE (NOV 27, 2026)
     // =========================================================================
     const STORAGE_KEY = 'cbb_edge_state_v2';
     const SECRETS_KEY = 'cbb_edge_secrets_v2';
@@ -991,11 +1106,11 @@
         selection: 'West Virginia -2.5',
         team: 'West Virginia',
         opponent: 'North Carolina',
-        market: 'spread',
+        market: 'Spread',
         line: -2.5,
         odds: -110,
         edge: 7.4,
-        fairLine: 'WVU -5.8',
+        fairLine: 'WVU -5.1',
         tipTime: '7:00 PM ET • Spectrum Center, Charlotte (ESPN)',
         angle: 'WVU dominant rebounding margin against UNC outside top 250 in offensive/defensive rebounding rates; strong neutral-court physicality.',
         status: 'upcoming'
@@ -1006,13 +1121,13 @@
         selection: 'Louisville -3.5',
         team: 'Louisville',
         opponent: 'Tennessee',
-        market: 'spread',
+        market: 'Spread',
         line: -3.5,
         odds: -110,
         edge: 6.3,
-        fairLine: 'LOU -6.1',
-        tipTime: '9:00 PM ET',
-        angle: 'Louisville top-10 offensive rebounding vs. Tennessee 276th defensive rebounding; market moving toward -2.5/-3.',
+        fairLine: 'LOU -5.8',
+        tipTime: '9:00 PM ET • DraftKings -110',
+        angle: 'Louisville top-10 offensive rebounding vs. Tennessee 276th defensive rebounding; strong perimeter shot quality mismatch.',
         status: 'upcoming'
       },
       {
@@ -1021,11 +1136,11 @@
         selection: 'Villanova +10.5',
         team: 'Villanova',
         opponent: 'Kansas',
-        market: 'spread',
+        market: 'Spread',
         line: 10.5,
-        odds: -104,
+        odds: -110,
         edge: 5.4,
-        fairLine: 'KU -7.9',
+        fairLine: 'NOVA +8.3',
         tipTime: '5:00 PM ET • Allen Fieldhouse (ESPN2)',
         angle: 'Villanova forces 3rd-furthest average 2PT shot distance nationally against a KU offense heavy on mid-range jumpers.',
         status: 'upcoming'
@@ -1036,13 +1151,13 @@
         selection: 'Texas -7.5',
         team: 'Texas',
         opponent: "Saint Mary's",
-        market: 'spread',
+        market: 'Spread',
         line: -7.5,
         odds: -110,
         edge: 3.8,
         fairLine: 'TEX -9.1',
         tipTime: '5:00 PM ET',
-        angle: 'Below >5.0% hard edge floor (+3.8% projected edge). Held out automatically.',
+        angle: 'Below >5.0% hard edge floor (+3.8% edge — below >5.0% floor).',
         status: 'upcoming'
       },
       {
@@ -1051,13 +1166,13 @@
         selection: 'Virginia -6.5',
         team: 'Virginia',
         opponent: 'Xavier',
-        market: 'spread',
+        market: 'Spread',
         line: -6.5,
         odds: -110,
-        edge: 6.1,
+        edge: 6.2,
         fairLine: 'UVA -9.0',
-        tipTime: 'Final 83-71',
-        angle: 'Completed — Locked Out',
+        tipTime: 'Final: Virginia 83, Xavier 71',
+        angle: 'Final: Virginia 83, Xavier 71 — Started/Locked Out (Use + Log Manual Pick in Pick Tracker to record)',
         status: 'completed'
       },
       {
@@ -1066,13 +1181,13 @@
         selection: 'Memphis +2.5',
         team: 'Memphis',
         opponent: 'Wake Forest',
-        market: 'spread',
+        market: 'Spread',
         line: 2.5,
         odds: -110,
         edge: 5.7,
         fairLine: 'MEM -0.5',
-        tipTime: 'Final 88-85',
-        angle: 'Completed — Locked Out',
+        tipTime: 'Final: Memphis 88, Wake Forest 85',
+        angle: 'Completed — Started/Locked Out',
         status: 'completed'
       },
       {
@@ -1081,7 +1196,7 @@
         selection: "St. John's -3.5",
         team: "St. John's",
         opponent: 'Iowa State',
-        market: 'spread',
+        market: 'Spread',
         line: -3.5,
         odds: -110,
         edge: 5.9,
@@ -1096,14 +1211,14 @@
     // STATE MANAGEMENT
     // =========================================================================
     let appState = {
-      version: 2,
+      version: 3,
       startingBankroll: 500,
       dailyBudget: 100,
       sizingMode: 'kelly',
-      slateDate: 'Nov 27, 2026',
+      slateDate: '2026-11-27',
       slate: JSON.parse(JSON.stringify(DEFAULT_SLATE_NOV27)),
-      customStakes: {}, // { [gameId]: number }
-      picks: [],        // Logged tracker items
+      customStakes: {},
+      picks: [],
       lastBackupAt: null,
       picksSinceBackup: 0
     };
@@ -1119,6 +1234,14 @@
 
     let auditExpanded = false;
 
+    function normalizeStatus(status) {
+      const s = String(status || 'Pending').trim().toUpperCase();
+      if (s === 'W' || s === 'WIN' || s === 'WON') return 'W';
+      if (s === 'L' || s === 'LOSS' || s === 'LOST') return 'L';
+      if (s === 'P' || s === 'PUSH') return 'P';
+      return 'Pending';
+    }
+
     function loadPersistedState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1129,7 +1252,14 @@
             appState.slate = JSON.parse(JSON.stringify(DEFAULT_SLATE_NOV27));
           }
           if (!Array.isArray(appState.picks)) appState.picks = [];
-          if (!appState.customStakes || typeof appState.customStakes !== 'object') appState.customStakes = {};
+          appState.picks = appState.picks.map(p => ({
+            ...p,
+            selection: p.selection || p.pick || 'Pick',
+            result: normalizeStatus(p.result || p.status)
+          }));
+          if (!appState.customStakes || typeof appState.customStakes !== 'object') {
+            appState.customStakes = {};
+          }
         }
       } catch (err) {
         console.warn('State load error:', err);
@@ -1170,7 +1300,7 @@
     }
 
     // =========================================================================
-    // ODDS, SIZING & CLV CALCULATIONS
+    // ODDS, LINE PARSING, SIZING & CLV CALCULATIONS
     // =========================================================================
     function formatOdds(odds) {
       const n = Number(odds);
@@ -1179,9 +1309,15 @@
     }
 
     function formatLine(line) {
+      if (line === null || line === undefined || line === '') return 'PK';
       const n = Number(line);
-      if (Number.isNaN(n)) return '0';
+      if (Number.isNaN(n)) return String(line);
       return n > 0 ? `+${n}` : `${n}`;
+    }
+
+    function extractNumericLineFromText(text) {
+      const m = String(text || '').match(/([+-]?\d+(?:\.\d+)?)/);
+      return m ? Number(m[1]) : 0;
     }
 
     function calcProfitFromAmerican(stake, odds) {
@@ -1216,7 +1352,6 @@
         return stakes;
       }
 
-      // Half-Kelly / Edge-Weighted allocation within Daily Budget
       const weights = qualifiedGames.map(g => {
         const imp = impliedProbFromAmerican(g.odds);
         const winP = Math.min(0.92, Math.max(0.05, imp + (Number(g.edge) / 100)));
@@ -1241,8 +1376,9 @@
 
     function computeRollingBankroll() {
       const realizedPnL = appState.picks.reduce((acc, p) => {
-        if (p.result === 'Win') return acc + calcProfitFromAmerican(p.stake, p.odds);
-        if (p.result === 'Loss') return acc - (Number(p.stake) || 0);
+        const st = normalizeStatus(p.result);
+        if (st === 'W') return acc + calcProfitFromAmerican(p.stake, p.odds);
+        if (st === 'L') return acc - (Number(p.stake) || 0);
         return acc;
       }, 0);
       return {
@@ -1251,14 +1387,13 @@
       };
     }
 
-    function computeClv(betLine, closingLine, market = 'spread') {
+    function computeClv(betLine, closingLine, market = 'Spread', selection = '') {
       if (closingLine === '' || closingLine === null || closingLine === undefined) return null;
       const b = Number(betLine);
       const c = Number(closingLine);
       if (Number.isNaN(b) || Number.isNaN(c)) return null;
-      // For spread: e.g. bet -2.5, closes -3.5 => +1.0 pt CLV; bet +10.5, closes +9.5 => +1.0 pt CLV
-      const pts = market === 'total_over' ? (c - b) : (b - c);
-      // ~2.7% estimated edge per half-point/point in CBB
+      const isOver = String(market).toLowerCase().includes('total') && String(selection).toLowerCase().includes('over');
+      const pts = isOver ? (c - b) : (b - c);
       const pctEdge = pts * 2.7;
       return {
         pts: Math.round(pts * 100) / 100,
@@ -1277,13 +1412,30 @@
       el._timer = setTimeout(() => el.classList.remove('show'), 2800);
     }
 
+    function updateClockBadge() {
+      try {
+        const now = new Date();
+        const est = now.toLocaleString('en-US', {
+          timeZone: 'America/New_York',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit'
+        });
+        document.getElementById('liveClockBadge').textContent = `${est} EST`;
+      } catch (_) {
+        document.getElementById('liveClockBadge').textContent = 'Nov 27, 2026 • EST';
+      }
+    }
+
     function updateApiIndicators() {
       const hasGem = Boolean(secrets.geminiKey.trim());
       const hasOdds = Boolean(secrets.oddsKey.trim());
       const hasGh = Boolean(secrets.githubToken.trim());
 
       const dot = document.getElementById('apiDot');
-      dot.style.color = (hasGem || hasOdds) ? '#10b981' : '#6b7280';
+      dot.style.color = (hasGem || hasOdds || hasGh) ? '#10b981' : '#6b7280';
 
       const bGem = document.getElementById('badgeGeminiSaved');
       bGem.className = `badge ${hasGem ? 'badge-emerald' : 'badge-slate'}`;
@@ -1297,12 +1449,12 @@
       bGh.className = `badge ${hasGh ? 'badge-amber' : 'badge-slate'}`;
       bGh.textContent = hasGh ? 'Token Saved' : 'Not Configured';
 
-      // Smart Backup Nudge on Export button
+      // Smart Backup Nudge on Export button (>=5 new picks or >=3 days since last export)
       const btnExport = document.getElementById('btnExport');
       const daysSince = appState.lastBackupAt
         ? (Date.now() - Number(appState.lastBackupAt)) / (1000 * 60 * 60 * 24)
         : 0;
-      const needsBackup = appState.picksSinceBackup >= 3 || (appState.picks.length > 0 && daysSince >= 3);
+      const needsBackup = appState.picksSinceBackup >= 5 || (appState.picks.length > 0 && daysSince >= 3);
       if (needsBackup) {
         btnExport.classList.add('btn-amber');
         btnExport.textContent = 'Export (!)';
@@ -1318,7 +1470,6 @@
       const autoStakes = computeAutoStakes(qualified);
       const { realizedPnL, rollingBankroll } = computeRollingBankroll();
 
-      // Sync top inputs
       document.getElementById('inputStartingBankroll').value = appState.startingBankroll;
       document.getElementById('inputDailyBudget').value = appState.dailyBudget;
       document.getElementById('selectSizingMode').value = appState.sizingMode;
@@ -1326,11 +1477,12 @@
       // Record & Units
       let wins = 0, losses = 0, pushes = 0;
       appState.picks.forEach(p => {
-        if (p.result === 'Win') wins++;
-        else if (p.result === 'Loss') losses++;
-        else if (p.result === 'Push') pushes++;
+        const st = normalizeStatus(p.result);
+        if (st === 'W') wins++;
+        else if (st === 'L') losses++;
+        else if (st === 'P') pushes++;
       });
-      const unitSize = Math.max(1, (Number(appState.startingBankroll) || 500) * 0.02); // 1u = 2% of starting bankroll
+      const unitSize = Math.max(1, (Number(appState.startingBankroll) || 500) * 0.02);
       const netUnits = realizedPnL / unitSize;
       document.getElementById('recordBadge').textContent = `${wins}-${losses}-${pushes} (${netUnits >= 0 ? '+' : ''}${netUnits.toFixed(1)}u)`;
 
@@ -1344,6 +1496,11 @@
         totalEstProfit += calcProfitFromAmerican(stake, g.odds);
       });
 
+      const avgSlateEdge = qualified.length > 0
+        ? qualified.reduce((a, g) => a + (Number(g.edge) || 0), 0) / qualified.length
+        : 0;
+      document.getElementById('slateAvgEdgeTag').textContent = `Avg Edge: +${avgSlateEdge.toFixed(1)}%`;
+
       const remaining = (Number(appState.dailyBudget) || 0) - totalRisk;
       document.getElementById('kpiBankroll').textContent = `$${rollingBankroll.toFixed(2)}`;
       document.getElementById('kpiCardRisk').textContent = `$${totalRisk.toFixed(2)}`;
@@ -1352,7 +1509,6 @@
       remEl.textContent = `${remaining < 0 ? '-' : ''}$${Math.abs(remaining).toFixed(2)}`;
       remEl.style.color = remaining < 0 ? '#f87171' : '#f3f4f6';
 
-      // Reset All Custom Stakes visibility
       const hasAnyOverride = qualified.some(g => Object.prototype.hasOwnProperty.call(appState.customStakes, g.id));
       document.getElementById('btnResetAllOverrides').classList.toggle('hidden', !hasAnyOverride);
 
@@ -1387,7 +1543,7 @@
                 </div>
                 <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
                   <span class="badge badge-emerald mono" style="font-size:12px;">+${Number(g.edge).toFixed(1)}% Edge</span>
-                  <span class="mono" style="font-size:11px;color:var(--muted);">Fair: ${escapeHtml(g.fairLine || 'N/A')}</span>
+                  <span class="mono" style="font-size:11px;color:var(--muted);">Model Fair: ${escapeHtml(g.fairLine || 'N/A')}</span>
                 </div>
               </div>
 
@@ -1418,7 +1574,7 @@
                 </div>
 
                 <div class="payout-stat">
-                  <div class="lbl">Est. Profit</div>
+                  <div class="lbl">Est. Net Profit</div>
                   <div class="val" style="color:var(--emerald-bright);" data-profit-display="${g.id}">+$${estProfit.toFixed(2)}</div>
                 </div>
 
@@ -1442,10 +1598,10 @@
         const isLocked = g.status === 'completed' || g.status === 'started';
         const badgeCls = isLocked ? 'badge-rose' : 'badge-amber';
         const reason = g.status === 'completed'
-          ? `Completed — Locked Out (${g.tipTime})`
+          ? `${g.tipTime} — Started/Locked Out`
           : g.status === 'started'
             ? `Started — Locked Out (${g.tipTime})`
-            : `Edge +${Number(g.edge).toFixed(1)}% (<= 5.0% Floor)`;
+            : `+${Number(g.edge).toFixed(1)}% edge — below >5.0% floor`;
         return `
           <div class="audit-row">
             <div>
@@ -1458,84 +1614,100 @@
       }).join('');
 
       // Render Tracker Tab
-      renderTracker(wins, losses, pushes, realizedPnL, rollingBankroll);
+      renderTracker(wins, losses, pushes, realizedPnL, netUnits, rollingBankroll, unitSize);
       updateApiIndicators();
     }
 
-    function renderTracker(wins, losses, pushes, realizedPnL, rollingBankroll) {
-      const settled = appState.picks.filter(p => p.result === 'Win' || p.result === 'Loss' || p.result === 'Push');
+    function renderTracker(wins, losses, pushes, realizedPnL, netUnits, rollingBankroll, unitSize) {
+      const settled = appState.picks.filter(p => ['W', 'L', 'P'].includes(normalizeStatus(p.result)));
       const totalStakedSettled = settled.reduce((a, p) => a + (Number(p.stake) || 0), 0);
       const roi = totalStakedSettled > 0 ? (realizedPnL / totalStakedSettled) * 100 : 0;
 
-      const avgEdge = appState.picks.length > 0
-        ? appState.picks.reduce((a, p) => a + (Number(p.edge) || 0), 0) / appState.picks.length
-        : 0;
-
       const clvVals = appState.picks
-        .map(p => computeClv(p.line, p.closingLine, p.market))
+        .map(p => computeClv(p.line, p.closingLine, p.market, p.selection))
         .filter(Boolean);
-      const avgClv = clvVals.length > 0
+      const avgClvPts = clvVals.length > 0
         ? clvVals.reduce((a, c) => a + c.pts, 0) / clvVals.length
+        : 0;
+      const avgClvPct = clvVals.length > 0
+        ? clvVals.reduce((a, c) => a + c.pctEdge, 0) / clvVals.length
         : 0;
 
       document.getElementById('trkRecord').textContent = `${wins}-${losses}-${pushes}`;
+
+      const unitsEl = document.getElementById('trkNetUnits');
+      unitsEl.textContent = `${netUnits >= 0 ? '+' : ''}${netUnits.toFixed(2)}u`;
+      unitsEl.style.color = netUnits >= 0 ? 'var(--emerald-bright)' : '#f87171';
+
       const pnlEl = document.getElementById('trkNetProfit');
       pnlEl.textContent = `${realizedPnL >= 0 ? '+' : '-'}$${Math.abs(realizedPnL).toFixed(2)}`;
       pnlEl.style.color = realizedPnL >= 0 ? 'var(--emerald-bright)' : '#f87171';
+
+      document.getElementById('trkRollingBankroll').textContent = `$${rollingBankroll.toFixed(2)}`;
 
       const roiEl = document.getElementById('trkRoi');
       roiEl.textContent = `${roi >= 0 ? '+' : ''}${roi.toFixed(1)}%`;
       roiEl.style.color = roi >= 0 ? 'var(--emerald-bright)' : '#f87171';
 
-      document.getElementById('trkAvgEdge').textContent = `${avgEdge.toFixed(1)}%`;
       const clvEl = document.getElementById('trkAvgClv');
-      clvEl.textContent = `${avgClv >= 0 ? '+' : ''}${avgClv.toFixed(2)} pts`;
-      clvEl.style.color = avgClv > 0 ? 'var(--emerald-bright)' : avgClv < 0 ? '#f87171' : 'var(--text)';
-      document.getElementById('trkRollingBankroll').textContent = `$${rollingBankroll.toFixed(2)}`;
+      clvEl.textContent = `${avgClvPts >= 0 ? '+' : ''}${avgClvPts.toFixed(2)}pt / ${avgClvPct >= 0 ? '+' : ''}${avgClvPct.toFixed(1)}%`;
+      clvEl.style.color = avgClvPts > 0 ? 'var(--emerald-bright)' : avgClvPts < 0 ? '#f87171' : 'var(--text)';
 
       const listEl = document.getElementById('trackerListContainer');
       if (appState.picks.length === 0) {
         listEl.innerHTML = `
           <div class="card" style="text-align:center;padding:26px;">
             <div style="font-weight:800;font-size:14px;margin-bottom:4px;">Tracker Clean (0-0-0)</div>
-            <div style="font-size:12px;color:var(--muted);">Lock &amp; Log your qualified &gt;5.0% edge plays from Today's Card to start tracking CLV and ROI.</div>
+            <div style="font-size:12px;color:var(--muted);">Tap <strong>+ Log Manual Pick</strong> above to add Virginia -6.5 (Won 83-71), or lock today's slate from Tab 1.</div>
           </div>
         `;
         return;
       }
 
       listEl.innerHTML = appState.picks.map(p => {
-        const clv = computeClv(p.line, p.closingLine, p.market);
-        const resBadge = p.result === 'Win'
+        const st = normalizeStatus(p.result);
+        const clv = computeClv(p.line, p.closingLine, p.market, p.selection);
+        const resBadge = st === 'W'
           ? 'badge-emerald'
-          : p.result === 'Loss'
+          : st === 'L'
             ? 'badge-rose'
-            : p.result === 'Push'
+            : st === 'P'
               ? 'badge-amber'
               : 'badge-slate';
 
         const clvBadge = clv
-          ? `<span class="badge ${clv.pts >= 0 ? 'badge-emerald' : 'badge-rose'} mono">CLV: ${clv.pts >= 0 ? '+' : ''}${clv.pts} pts (${clv.pctEdge >= 0 ? '+' : ''}${clv.pctEdge}%)</span>`
-          : `<span class="badge badge-slate mono">CLV: Pending Close</span>`;
+          ? `<span class="badge ${clv.pts >= 0 ? 'badge-emerald' : 'badge-rose'} mono">CLV: ${clv.pts >= 0 ? '+' : ''}${clv.pts}pt (${clv.pctEdge >= 0 ? '+' : ''}${clv.pctEdge}%)</span>`
+          : `<span class="badge badge-slate mono">CLV: Enter Close</span>`;
+
+        let netDollar = 0;
+        if (st === 'W') netDollar = calcProfitFromAmerican(p.stake, p.odds);
+        else if (st === 'L') netDollar = -(Number(p.stake) || 0);
+        const netU = netDollar / unitSize;
+
+        const pnlBadge = st === 'Pending'
+          ? `<span class="badge badge-slate mono">Risk: $${Number(p.stake).toFixed(2)}</span>`
+          : `<span class="badge ${netDollar >= 0 ? 'badge-emerald' : 'badge-rose'} mono">${netDollar >= 0 ? '+' : '-'}$${Math.abs(netDollar).toFixed(2)} (${netU >= 0 ? '+' : ''}${netU.toFixed(2)}u)</span>`;
 
         return `
           <div class="tracker-item" data-pick-uid="${p.uid}">
             <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <div>
-                <div style="font-size:11px;color:var(--muted);">${escapeHtml(p.date)} &bull; ${escapeHtml(p.matchup)}</div>
+                <div style="font-size:11px;color:var(--muted);">${escapeHtml(p.date)} &bull; ${escapeHtml(p.matchup)} ${p.market ? `(${escapeHtml(p.market)})` : ''}</div>
                 <div style="font-size:15px;font-weight:800;margin-top:2px;">
                   ${escapeHtml(p.selection)} <span class="mono" style="color:var(--muted);font-size:12px;">(${formatOdds(p.odds)})</span>
                 </div>
+                ${p.resultScore ? `<div style="font-size:11px;color:var(--emerald-bright);margin-top:2px;">${escapeHtml(p.resultScore)}</div>` : ''}
               </div>
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                 <span class="badge badge-emerald mono">+${Number(p.edge).toFixed(1)}%</span>
-                <span class="badge ${resBadge}">${escapeHtml(p.result)}</span>
+                ${pnlBadge}
+                <span class="badge ${resBadge}">${st}</span>
               </div>
             </div>
 
             <div class="tracker-grid">
               <div class="field">
-                <label>Logged Stake ($)</label>
+                <label>Stake ($)</label>
                 <input type="number" class="input" step="1" min="0" value="${p.stake}" data-trk-stake="${p.uid}" />
               </div>
               <div class="field">
@@ -1544,17 +1716,17 @@
               </div>
               <div class="field">
                 <label>Closing Line</label>
-                <input type="number" class="input" step="0.5" placeholder="e.g. -3.5" value="${p.closingLine ?? ''}" data-trk-close="${p.uid}" />
+                <input type="number" class="input" step="0.5" placeholder="e.g. -6.5" value="${p.closingLine ?? ''}" data-trk-close="${p.uid}" />
               </div>
             </div>
 
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <div>${clvBadge}</div>
               <div class="grade-bar">
-                <button type="button" class="btn btn-sm ${p.result === 'Pending' ? 'btn-cyan' : ''}" data-grade="${p.uid}:Pending">Pending</button>
-                <button type="button" class="btn btn-sm ${p.result === 'Win' ? 'btn-emerald' : ''}" data-grade="${p.uid}:Win">Win</button>
-                <button type="button" class="btn btn-sm ${p.result === 'Loss' ? 'btn-rose' : ''}" data-grade="${p.uid}:Loss">Loss</button>
-                <button type="button" class="btn btn-sm ${p.result === 'Push' ? 'btn-amber' : ''}" data-grade="${p.uid}:Push">Push</button>
+                <button type="button" class="btn btn-sm ${st === 'Pending' ? 'btn-cyan' : ''}" data-grade="${p.uid}:Pending">Pending</button>
+                <button type="button" class="btn btn-sm ${st === 'W' ? 'btn-emerald' : ''}" data-grade="${p.uid}:W">W</button>
+                <button type="button" class="btn btn-sm ${st === 'L' ? 'btn-rose' : ''}" data-grade="${p.uid}:L">L</button>
+                <button type="button" class="btn btn-sm ${st === 'P' ? 'btn-amber' : ''}" data-grade="${p.uid}:P">P</button>
                 <button type="button" class="btn btn-sm" data-delete-pick="${p.uid}" title="Delete pick">&times;</button>
               </div>
             </div>
@@ -1605,7 +1777,7 @@
         renderAll();
       });
 
-      // Live Per-Bet Stake Overrides (Delegated)
+      // Live Per-Bet Stake Overrides
       document.getElementById('qualifiedPicksContainer').addEventListener('input', e => {
         const id = e.target.dataset.stakeInput;
         if (!id) return;
@@ -1613,7 +1785,6 @@
         appState.customStakes[id] = val;
         saveState();
 
-        // Update inline payout/profit & top KPIs smoothly without losing input focus
         const game = appState.slate.find(g => g.id === id);
         if (game) {
           const prof = calcProfitFromAmerican(val, game.odds);
@@ -1669,13 +1840,14 @@
             date: appState.slateDate,
             matchup: g.matchup,
             selection: g.selection,
-            market: g.market || 'spread',
+            market: g.market || 'Spread',
             line: Number(g.line),
             closingLine: existingIdx >= 0 ? appState.picks[existingIdx].closingLine : null,
             odds: Number(g.odds),
             edge: Number(g.edge),
             stake,
-            result: existingIdx >= 0 ? appState.picks[existingIdx].result : 'Pending'
+            result: existingIdx >= 0 ? normalizeStatus(appState.picks[existingIdx].result) : 'Pending',
+            resultScore: existingIdx >= 0 ? (appState.picks[existingIdx].resultScore || '') : ''
           };
 
           if (existingIdx >= 0) {
@@ -1696,6 +1868,85 @@
       document.getElementById('btnToggleAudit').addEventListener('click', () => {
         auditExpanded = !auditExpanded;
         renderAll();
+      });
+
+      // =====================================================================
+      // "+ LOG MANUAL PICK" INLINE FORM HANDLERS
+      // =====================================================================
+      const drawer = document.getElementById('manualPickDrawer');
+      const formManual = document.getElementById('formManualPick');
+
+      const resetManualFormDefaults = () => {
+        document.getElementById('mpDate').value = '2026-11-27';
+        document.getElementById('mpStatus').value = 'Pending';
+        document.getElementById('mpMatchup').value = '';
+        document.getElementById('mpSelection').value = '';
+        document.getElementById('mpMarket').value = 'Spread';
+        document.getElementById('mpOdds').value = '-110';
+        document.getElementById('mpEdge').value = '6.2';
+        document.getElementById('mpStake').value = '35';
+        document.getElementById('mpClosingLine').value = '';
+        document.getElementById('mpResultNote').value = '';
+      };
+
+      document.getElementById('btnToggleManualForm').addEventListener('click', () => {
+        drawer.classList.toggle('hidden');
+      });
+
+      document.getElementById('btnCloseManualForm').addEventListener('click', () => {
+        drawer.classList.add('hidden');
+      });
+
+      // 1-Tap Quick-Fill Preset: Virginia -6.5 vs. Xavier (Won 83-71)
+      document.getElementById('btnQuickFillVirginia').addEventListener('click', () => {
+        document.getElementById('mpDate').value = '2026-11-27';
+        document.getElementById('mpStatus').value = 'W';
+        document.getElementById('mpMatchup').value = 'Virginia vs. Xavier';
+        document.getElementById('mpSelection').value = 'Virginia -6.5';
+        document.getElementById('mpMarket').value = 'Spread';
+        document.getElementById('mpOdds').value = '-110';
+        document.getElementById('mpEdge').value = '6.2';
+        document.getElementById('mpStake').value = '35';
+        document.getElementById('mpClosingLine').value = '-6.5';
+        document.getElementById('mpResultNote').value = 'Virginia 83, Xavier 71';
+        showToast('Pre-filled Virginia -6.5 (Won 83-71). Adjust stake if needed & tap Save.');
+      });
+
+      formManual.addEventListener('submit', e => {
+        e.preventDefault();
+        const selection = document.getElementById('mpSelection').value.trim();
+        const matchup = document.getElementById('mpMatchup').value.trim();
+        if (!selection || !matchup) {
+          showToast('Enter both Matchup and Pick & Line.');
+          return;
+        }
+
+        const closeRaw = document.getElementById('mpClosingLine').value.trim();
+        const closingVal = closeRaw === '' ? null : Number(closeRaw);
+
+        const newPick = {
+          uid: `manual-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          gameId: `manual-${Date.now()}`,
+          date: document.getElementById('mpDate').value || '2026-11-27',
+          matchup,
+          selection,
+          market: document.getElementById('mpMarket').value || 'Spread',
+          line: extractNumericLineFromText(selection),
+          closingLine: Number.isNaN(closingVal) ? null : closingVal,
+          odds: Number(document.getElementById('mpOdds').value) || -110,
+          edge: Number(document.getElementById('mpEdge').value) || 5.1,
+          stake: Math.max(0, Number(document.getElementById('mpStake').value) || 0),
+          result: normalizeStatus(document.getElementById('mpStatus').value),
+          resultScore: document.getElementById('mpResultNote').value.trim()
+        };
+
+        appState.picks.unshift(newPick);
+        appState.picksSinceBackup += 1;
+        saveState();
+        resetManualFormDefaults();
+        drawer.classList.add('hidden');
+        renderAll();
+        showToast(`Saved ${newPick.selection} (${newPick.result}) to Pick Tracker!`);
       });
 
       // Tracker Interactions (Delegated)
@@ -1728,10 +1979,10 @@
           const [uid, result] = gradeSpec.split(':');
           const pick = appState.picks.find(p => p.uid === uid);
           if (pick) {
-            pick.result = result;
+            pick.result = normalizeStatus(result);
             saveState();
             renderAll();
-            showToast(`Marked ${pick.selection} as ${result}.`);
+            showToast(`Marked ${pick.selection} as ${pick.result}.`);
           }
         }
         const delUid = e.target.dataset.deletePick;
@@ -1769,7 +2020,6 @@
         document.getElementById('apiModal').classList.remove('open');
       });
 
-      // Show/Hide Password Toggles
       const bindToggle = (btnId, inpId) => {
         document.getElementById(btnId).addEventListener('click', () => {
           const inp = document.getElementById(inpId);
@@ -1792,7 +2042,7 @@
         secrets.ghPath = document.getElementById('inputGhPath').value.trim() || 'index.html';
         saveSecrets();
         updateApiIndicators();
-        showToast('API keys & GitHub config saved locally on this device.');
+        showToast('API keys & GitHub token saved locally.');
       });
 
       // Test Gemini 3.8 Flash Connection
@@ -1864,8 +2114,8 @@
         }
       });
 
-      // Sync Live DraftKings Lines on Slate Tab
-      document.getElementById('btnSyncLiveDk').addEventListener('click', async () => {
+      // Sync Live DraftKings Lines helper
+      const syncLiveDraftKings = async () => {
         const key = secrets.oddsKey.trim();
         if (!key) {
           openApiModal();
@@ -1907,7 +2157,6 @@
               g.line = newLine;
               g.odds = Number(outcome.price) || g.odds;
               g.selection = `${g.team} ${formatLine(newLine)}`;
-              // Adjust edge proportionally (~2.7% per point of line movement)
               g.edge = Math.round((Number(g.edge) + diff * 2.7) * 10) / 10;
               updatedCount++;
             }
@@ -1919,7 +2168,10 @@
         } catch (err) {
           showToast(`Odds sync failed: ${err.message}`);
         }
-      });
+      };
+
+      document.getElementById('btnSyncLiveDk').addEventListener('click', syncLiveDraftKings);
+      document.getElementById('btnRunOddsFromSync').addEventListener('click', syncLiveDraftKings);
 
       // 1-Tap GitHub Direct Deploy (Self-Updater)
       document.getElementById('btnPushGithub').addEventListener('click', async () => {
@@ -1970,7 +2222,6 @@
           }
 
           statusEl.textContent = 'Committing updated index.html to main branch...';
-          // Safe UTF-8 to Base64 encoding
           const bytes = new TextEncoder().encode(htmlCode);
           let bin = '';
           bytes.forEach(b => { bin += String.fromCharCode(b); });
@@ -2030,13 +2281,9 @@
           if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
 
           const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          const parsed = extractJsonArray(text);
-          if (!parsed || parsed.length === 0) {
-            throw new Error('Model returned empty slate array.');
-          }
-          ingestSlateArray(parsed);
+          applyBridgePayload(text);
           statusEl.style.color = '#34d399';
-          statusEl.textContent = `Loaded ${parsed.length} games (filtered strictly to >5.0% edge on Today's Card).`;
+          statusEl.textContent = 'Synced! Slate updated (strictly >5.0% edge plays active).';
           showToast('Gemini 3.8 Flash slate updated!');
         } catch (err) {
           statusEl.style.color = '#f87171';
@@ -2067,15 +2314,12 @@
       document.getElementById('btnLoadBridgeJson').addEventListener('click', () => {
         const raw = document.getElementById('txtBridgeJson').value.trim();
         if (!raw) {
-          showToast('Paste JSON from Gemini first.');
+          showToast('Paste JSON payload from Gemini first.');
           return;
         }
         try {
-          const arr = extractJsonArray(raw);
-          if (!arr || arr.length === 0) throw new Error('No valid game objects found.');
-          ingestSlateArray(arr);
+          applyBridgePayload(raw);
           document.getElementById('txtBridgeJson').value = '';
-          showToast(`Loaded ${arr.length} games (>5.0% edge plays active).`);
         } catch (err) {
           showToast(`Invalid JSON: ${err.message}`);
         }
@@ -2151,7 +2395,13 @@
           if (parsed.sizingMode) appState.sizingMode = parsed.sizingMode;
           if (Array.isArray(parsed.slate) && parsed.slate.length > 0) appState.slate = parsed.slate;
           if (parsed.customStakes && typeof parsed.customStakes === 'object') appState.customStakes = parsed.customStakes;
-          if (Array.isArray(parsed.picks)) appState.picks = parsed.picks;
+          if (Array.isArray(parsed.picks)) {
+            appState.picks = parsed.picks.map(p => ({
+              ...p,
+              selection: p.selection || p.pick || 'Pick',
+              result: normalizeStatus(p.result || p.status)
+            }));
+          }
           appState.picksSinceBackup = 0;
           saveState();
           renderAll();
@@ -2184,35 +2434,100 @@
 
     function buildGeminiSlatePrompt() {
       const nowStr = new Date().toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' });
-      return `Analyze today's college basketball slate (${nowStr} ET). Return ONLY a valid JSON array of games with these exact keys:
-[
-  {
-    "id": "away-home-date",
-    "matchup": "Away Team vs. Home Team",
-    "selection": "Team -3.5",
-    "team": "Team",
-    "opponent": "Opponent",
-    "market": "spread",
-    "line": -3.5,
-    "odds": -110,
-    "edge": 6.4,
-    "fairLine": "TEAM -6.0",
-    "tipTime": "7:00 PM ET",
-    "angle": "Concise efficiency/rebounding/tempo edge summary.",
-    "status": "upcoming"
-  }
-]
+      return `Analyze today's college basketball slate (${nowStr} ET). Return ONLY a valid JSON object or array using this structure:
+{
+  "slateReplace": [
+    {
+      "id": "away-home-date",
+      "matchup": "Away Team vs. Home Team",
+      "selection": "Team -3.5",
+      "team": "Team",
+      "opponent": "Opponent",
+      "market": "Spread",
+      "line": -3.5,
+      "odds": -110,
+      "edge": 6.4,
+      "fairLine": "TEAM -6.0",
+      "tipTime": "7:00 PM ET",
+      "angle": "Concise efficiency/rebounding/tempo edge summary.",
+      "status": "upcoming"
+    }
+  ]
+}
 Rules:
-1. Exclude or mark status="started" / "completed" for any game already tipped off before ${nowStr} ET.
-2. Only bets with edge > 5.0 qualify; include borderline games (< 5.0) in the JSON so the app can audit-log them.`;
+1. Mark status="started" or "completed" for any game already tipped off before ${nowStr} ET.
+2. Only bets with edge > 5.0 qualify; include borderline games (< 5.0) in the JSON so the app can log them in the Audit Tray.`;
     }
 
-    function extractJsonArray(rawText) {
+    function applyBridgePayload(rawText) {
       const cleaned = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
-      const start = cleaned.indexOf('[');
-      const end = cleaned.lastIndexOf(']');
-      if (start === -1 || end === -1) return JSON.parse(cleaned);
-      return JSON.parse(cleaned.slice(start, end + 1));
+      const parsed = JSON.parse(cleaned);
+
+      // Case 1: Direct array of slate games
+      if (Array.isArray(parsed)) {
+        ingestSlateArray(parsed);
+        showToast(`Loaded ${parsed.length} games (>5.0% edge plays active).`);
+        return;
+      }
+
+      let actions = [];
+
+      // Case 2: slateReplace
+      if (Array.isArray(parsed.slateReplace)) {
+        ingestSlateArray(parsed.slateReplace);
+        actions.push(`slate (${parsed.slateReplace.length} games)`);
+      }
+
+      // Case 3: trackerAppend (e.g., logging completed picks)
+      if (Array.isArray(parsed.trackerAppend)) {
+        parsed.trackerAppend.forEach(item => {
+          const sel = item.selection || item.pick || 'Pick';
+          appState.picks.unshift({
+            uid: `bridge-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            gameId: item.gameId || `bridge-${Date.now()}`,
+            date: item.date || '2026-11-27',
+            matchup: item.matchup || 'Away vs. Home',
+            selection: sel,
+            market: item.market || 'Spread',
+            line: item.line !== undefined ? Number(item.line) : extractNumericLineFromText(sel),
+            closingLine: item.closingLine !== undefined && item.closingLine !== '' ? extractNumericLineFromText(item.closingLine) : null,
+            odds: Number(item.odds) || -110,
+            edge: Number(item.edge) || 5.5,
+            stake: Math.max(0, Number(item.stake) || 0),
+            result: normalizeStatus(item.status || item.result),
+            resultScore: item.resultScore || ''
+          });
+          appState.picksSinceBackup += 1;
+        });
+        actions.push(`added ${parsed.trackerAppend.length} pick(s)`);
+      }
+
+      // Case 4: gradeUpdates
+      if (Array.isArray(parsed.gradeUpdates)) {
+        let graded = 0;
+        parsed.gradeUpdates.forEach(upd => {
+          const target = appState.picks.find(p =>
+            (upd.uid && p.uid === upd.uid) ||
+            (upd.selection && p.selection.toLowerCase() === String(upd.selection).toLowerCase()) ||
+            (upd.pick && p.selection.toLowerCase() === String(upd.pick).toLowerCase())
+          );
+          if (target) {
+            if (upd.status || upd.result) target.result = normalizeStatus(upd.status || upd.result);
+            if (upd.closingLine !== undefined) target.closingLine = Number(upd.closingLine);
+            if (upd.resultScore) target.resultScore = upd.resultScore;
+            graded++;
+          }
+        });
+        actions.push(`updated ${graded} pick(s)`);
+      }
+
+      if (actions.length === 0) {
+        throw new Error('JSON must contain slateReplace, trackerAppend, gradeUpdates, or a game array.');
+      }
+
+      saveState();
+      renderAll();
+      showToast(`Applied payload: ${actions.join(', ')}.`);
     }
 
     function ingestSlateArray(arr) {
@@ -2222,7 +2537,7 @@ Rules:
         selection: g.selection || 'TBD',
         team: g.team || (g.selection ? g.selection.split(' ')[0] : 'Team'),
         opponent: g.opponent || 'Opponent',
-        market: g.market || 'spread',
+        market: g.market || 'Spread',
         line: Number(g.line) || 0,
         odds: Number(g.odds) || -110,
         edge: Number(g.edge) || 0,
@@ -2240,6 +2555,8 @@ Rules:
     window.addEventListener('DOMContentLoaded', () => {
       loadPersistedState();
       requestDurableStorage();
+      updateClockBadge();
+      setInterval(updateClockBadge, 30000);
       initEvents();
       renderAll();
     });
