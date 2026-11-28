@@ -1,9 +1,817 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v6.1"><head>
+<html lang="en" data-build="v6.2"><head><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6IjExNjRiNzdiNDMzZDdhMDAyMWI4NjE4YjhjYTU3ZTMyZGI5MWUxMTMiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxMDI5OTIzNjQyNjcyODgzNTUxNiIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzBmNDgwYTI1M2YyNTc4ODJfaW5kZXguaHRtbC0yNzYifSwiZXhwIjoxNzk1ODk2OTg0LCJpYXQiOjE3OTU4OTMzODQsImFsZyI6IlJTMjU2In0.pJsEM7Lh7B33bRTk95vhIaKD8GjXYPwaZSAs6MI2_w84ZFBu7lhBRUA47uC-YQGYhZw3YZY0jmvyk6NhHFknSdBkQfwMF1hdK91bD4ZvqAVsVnYSstQY3mJcU3Hu6bHqv0hh4L-y1adyDS7HLvyr_lLzgIKoLnExv3rPN4HmRZkneKTXoaNGK48GOWj2QXkKs65AOkKcGHLyEdlxtiQYjxJW1WzN4B_5qMAB9wC8VlKE30Y2UtgTduzGvKzU6gC1Ehz550A-n7dIsS3VQRYnJrbfuPlQLT-1KtEkKQyz-ZYo8suijQM0wzQIetUfip_oNrtlN-BLn2ab26zrxdkXaA","c_0f480a253f257882_index.html-276")</script><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
+function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
+r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
+var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
+function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
+function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
+function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
+function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
+function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
+function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
+function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
+f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
+function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
+h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
+marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
+function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
+document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
+})();</script><script data-bard-client-injected="true">(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="app-version" content="v6.1">
-  <title>CBB Deep Edge Engine — v6.1</title>
+  <meta name="app-version" content="v6.2">
+  <title>CBB Deep Edge Engine — v6.2</title>
 
   <!-- iOS Safari Home Screen Standalone PWA Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,7 +833,6 @@
       --card: #0f172a;
       --card-elev: #152036;
       --border: #1e293b;
-      --border-soft: rgba(148, 163, 184, 0.16);
       --text: #f1f5f9;
       --text-dim: #94a3b8;
       --text-muted: #64748b;
@@ -46,14 +853,11 @@
       --red-border: rgba(239, 68, 68, 0.45);
       --radius: 16px;
       --radius-sm: 12px;
-      --radius-xs: 8px;
       --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -75,10 +879,7 @@
       padding-bottom: calc(84px + env(safe-area-inset-bottom));
     }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      color: inherit;
-    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
 
     button {
       cursor: pointer;
@@ -87,36 +888,14 @@
       transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    button:active:not(:disabled) {
-      transform: scale(0.97);
-    }
+    button:active:not(:disabled) { transform: scale(0.97); }
+    button:disabled { opacity: 0.48; cursor: not-allowed; }
+    .hidden { display: none !important; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
-    button:disabled {
-      opacity: 0.48;
-      cursor: not-allowed;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Scrollbars */
-    .thin-scroll::-webkit-scrollbar {
-      width: 5px;
-      height: 5px;
-    }
-    .thin-scroll::-webkit-scrollbar-track {
-      background: var(--bg-deep);
-    }
-    .thin-scroll::-webkit-scrollbar-thumb {
-      background: #273549;
-      border-radius: 999px;
-    }
+    .thin-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .thin-scroll::-webkit-scrollbar-track { background: var(--bg-deep); }
+    .thin-scroll::-webkit-scrollbar-thumb { background: #273549; border-radius: 999px; }
 
     /* ==================== GLOBAL DIAGNOSTIC BANNER & TOAST ==================== */
     .global-error-banner {
@@ -184,19 +963,9 @@
       pointer-events: none;
     }
 
-    .toast-bar.show {
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .toast-bar.warn {
-      border-color: var(--amber-border);
-      color: #fef3c7;
-    }
-
-    .toast-bar.err {
-      border-color: var(--red-border);
-      color: #fee2e2;
-    }
+    .toast-bar.show { transform: translateX(-50%) translateY(0); }
+    .toast-bar.warn { border-color: var(--amber-border); color: #fef3c7; }
+    .toast-bar.err { border-color: var(--red-border); color: #fee2e2; }
 
     /* ==================== STICKY TOP HEADER & UTILITY BAR ==================== */
     .app-header {
@@ -226,12 +995,7 @@
       flex-wrap: wrap;
     }
 
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
     .brand-icon {
       width: 38px;
@@ -245,27 +1009,9 @@
       justify-content: center;
     }
 
-    .brand-title-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .brand-title-line {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .brand-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-    }
+    .brand-title-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .brand-title-line { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .brand-title { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
 
     .version-glow-badge {
       display: inline-flex;
@@ -281,14 +1027,7 @@
       box-shadow: 0 0 12px rgba(16, 185, 129, 0.28);
     }
 
-    .brand-meta {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      font-size: 11px;
-      color: var(--text-dim);
-    }
+    .brand-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 11px; color: var(--text-dim); }
 
     .pill-mini {
       display: inline-flex;
@@ -301,37 +1040,12 @@
       font-weight: 700;
     }
 
-    .pill-emerald {
-      border: 1px solid var(--emerald-border);
-      background: var(--emerald-bg);
-      color: var(--emerald-bright);
-    }
+    .pill-emerald { border: 1px solid var(--emerald-border); background: var(--emerald-bg); color: var(--emerald-bright); }
+    .pill-sky { border: 1px solid var(--sky-border); background: var(--sky-bg); color: var(--sky); }
+    .pill-amber { border: 1px solid var(--amber-border); background: var(--amber-bg); color: var(--amber-bright); }
+    .pill-red { border: 1px solid var(--red-border); background: var(--red-bg); color: var(--red-bright); }
 
-    .pill-sky {
-      border: 1px solid var(--sky-border);
-      background: var(--sky-bg);
-      color: var(--sky);
-    }
-
-    .pill-amber {
-      border: 1px solid var(--amber-border);
-      background: var(--amber-bg);
-      color: var(--amber-bright);
-    }
-
-    .pill-red {
-      border: 1px solid var(--red-border);
-      background: var(--red-bg);
-      color: var(--red-bright);
-    }
-
-    /* Top Utility Pill Bar */
-    .utility-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .utility-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .util-pill {
       display: inline-flex;
@@ -349,28 +1063,10 @@
       white-space: nowrap;
     }
 
-    .util-pill:hover {
-      border-color: #334155;
-      background: var(--card-elev);
-    }
-
-    .util-pill-update {
-      border-color: var(--sky-border);
-      background: rgba(56, 189, 248, 0.1);
-      color: #bae6fd;
-    }
-
-    .util-pill-cache {
-      border-color: var(--amber-border);
-      background: rgba(245, 158, 11, 0.1);
-      color: #fde68a;
-    }
-
-    .util-pill-setup {
-      margin-left: auto;
-      border-color: var(--border);
-      background: var(--card);
-    }
+    .util-pill:hover { border-color: #334155; background: var(--card-elev); }
+    .util-pill-update { border-color: var(--sky-border); background: rgba(56, 189, 248, 0.1); color: #bae6fd; }
+    .util-pill-cache { border-color: var(--amber-border); background: rgba(245, 158, 11, 0.1); color: #fde68a; }
+    .util-pill-setup { margin-left: auto; border-color: var(--border); background: var(--card); }
 
     .status-dot {
       display: inline-block;
@@ -381,12 +1077,8 @@
       box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
     }
 
-    .status-dot.ready {
-      background: var(--emerald);
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
-    }
+    .status-dot.ready { background: var(--emerald); box-shadow: 0 0 8px rgba(16, 185, 129, 0.7); }
 
-    /* Update Banner inside Header */
     .update-banner {
       display: flex;
       align-items: center;
@@ -401,18 +1093,8 @@
       color: #e0f2fe;
     }
 
-    .update-banner.is-new {
-      border-color: var(--emerald-border);
-      background: rgba(16, 185, 129, 0.16);
-      color: #d1fae5;
-    }
-
-    .update-banner-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .update-banner.is-new { border-color: var(--emerald-border); background: rgba(16, 185, 129, 0.16); color: #d1fae5; }
+    .update-banner-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     /* ==================== MAIN WORKSPACE & CARDS ==================== */
     .workspace {
@@ -424,11 +1106,7 @@
       gap: 12px;
     }
 
-    .tab-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .tab-panel { display: flex; flex-direction: column; gap: 12px; }
 
     .card {
       background: var(--card);
@@ -438,13 +1116,8 @@
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
     }
 
-    .card-emerald {
-      border-color: var(--emerald-border);
-    }
-
-    .card-sky {
-      border-color: var(--sky-border);
-    }
+    .card-emerald { border-color: var(--emerald-border); }
+    .card-sky { border-color: var(--sky-border); }
 
     .card-head {
       display: flex;
@@ -455,31 +1128,12 @@
       margin-bottom: 10px;
     }
 
-    .card-title {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .card-sub {
-      margin: 3px 0 0;
-      font-size: 11.5px;
-      color: var(--text-dim);
-    }
+    .card-title { margin: 0; font-size: 14px; font-weight: 800; color: #fff; }
+    .card-sub { margin: 3px 0 0; font-size: 11.5px; color: var(--text-dim); }
 
     /* ==================== 4-CARD KPI GRID ==================== */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    @media (min-width: 600px) {
-      .kpi-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 600px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
     .kpi-card {
       background: var(--card);
@@ -492,9 +1146,7 @@
       gap: 3px;
     }
 
-    .kpi-card:hover {
-      border-color: var(--emerald-border);
-    }
+    .kpi-card:hover { border-color: var(--emerald-border); }
 
     .kpi-top {
       display: flex;
@@ -507,27 +1159,12 @@
       color: var(--text-dim);
     }
 
-    .kpi-edit-hint {
-      font-size: 9.5px;
-      color: var(--text-muted);
-    }
-
-    .kpi-val {
-      font-family: var(--font-mono);
-      font-size: 15px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
+    .kpi-edit-hint { font-size: 9.5px; color: var(--text-muted); }
+    .kpi-val { font-family: var(--font-mono); font-size: 15px; font-weight: 800; color: #fff; }
     .kpi-val.emerald { color: var(--emerald-bright); }
     .kpi-val.sky { color: var(--sky); }
     .kpi-val.amber { color: var(--amber-bright); }
-
-    .kpi-sub {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--text-dim);
-    }
+    .kpi-sub { font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); }
 
     /* ==================== BUTTON SYSTEM ==================== */
     .btn {
@@ -544,12 +1181,7 @@
       white-space: nowrap;
     }
 
-    .btn-sm {
-      min-height: 32px;
-      padding: 5px 10px;
-      border-radius: 9px;
-      font-size: 11px;
-    }
+    .btn-sm { min-height: 32px; padding: 5px 10px; border-radius: 9px; font-size: 11px; }
 
     .btn-primary {
       background: linear-gradient(180deg, #10b981 0%, #059669 100%);
@@ -558,57 +1190,17 @@
       box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
     }
 
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.18);
-      border: 1px solid var(--red-border);
-      color: #fecaca;
-    }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); border: 1px solid var(--red-border); color: #fecaca; }
+    .btn-sky { background: rgba(56, 189, 248, 0.16); border: 1px solid var(--sky-border); color: #bae6fd; }
+    .btn-amber { background: rgba(245, 158, 11, 0.16); border: 1px solid var(--amber-border); color: #fde68a; }
+    .btn-ghost { background: var(--bg-deep); border: 1px solid var(--border); color: #cbd5e1; }
 
-    .btn-sky {
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid var(--sky-border);
-      color: #bae6fd;
-    }
+    .hero-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hero-actions .btn-primary, .hero-actions .btn-danger { flex: 1 1 200px; min-height: 46px; font-size: 13px; }
 
-    .btn-amber {
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid var(--amber-border);
-      color: #fde68a;
-    }
-
-    .btn-ghost {
-      background: var(--bg-deep);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-    }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .hero-actions .btn-primary,
-    .hero-actions .btn-danger {
-      flex: 1 1 200px;
-      min-height: 46px;
-      font-size: 13px;
-    }
-
-    /* ==================== LIVE SSE STAGE PILLS & STREAM ==================== */
-    .stage-pills {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    @media (min-width: 640px) {
-      .stage-pills {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
+    /* ==================== STAGE PILLS & RESEARCH FEED ==================== */
+    .stage-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+    @media (min-width: 640px) { .stage-pills { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
     .stage-pill {
       background: var(--bg-deep);
@@ -620,102 +1212,48 @@
       gap: 2px;
     }
 
-    .stage-pill.active {
-      border-color: var(--sky-border);
-      background: rgba(56, 189, 248, 0.08);
-    }
+    .stage-pill.active { border-color: var(--sky-border); background: rgba(56, 189, 248, 0.08); }
+    .stage-pill.done { border-color: var(--emerald-border); background: rgba(16, 185, 129, 0.07); }
+    .stage-pill.fail { border-color: var(--red-border); background: rgba(239, 68, 68, 0.09); }
+    .stage-pill-name { font-size: 10.5px; font-weight: 800; color: #e2e8f0; }
+    .stage-pill-status { font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    .stage-pill.done {
-      border-color: var(--emerald-border);
-      background: rgba(16, 185, 129, 0.07);
-    }
-
-    .stage-pill.fail {
-      border-color: var(--red-border);
-      background: rgba(239, 68, 68, 0.09);
-    }
-
-    .stage-pill-name {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: #e2e8f0;
-    }
-
-    .stage-pill-status {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--text-dim);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .progress-wrap {
-      margin-top: 10px;
-    }
-
-    .progress-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 5px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-    }
-
-    .progress-track {
-      height: 7px;
-      width: 100%;
-      border-radius: 999px;
-      background: #1e293b;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #38bdf8, #10b981);
-      transition: width 0.3s ease;
-    }
+    .progress-wrap { margin-top: 10px; }
+    .progress-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; font-family: var(--font-mono); font-size: 11px; }
+    .progress-track { height: 7px; width: 100%; border-radius: 999px; background: #1e293b; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #10b981); transition: width 0.3s ease; }
 
     @keyframes pulseDot {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.4; transform: scale(0.85); }
     }
 
-    .pulse-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--sky);
-      animation: pulseDot 1.2s ease-in-out infinite;
+    .pulse-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--sky); animation: pulseDot 1.2s ease-in-out infinite; }
+
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+      max-height: 240px;
+      overflow-y: auto;
     }
 
-    .stream-box {
-      margin-top: 8px;
-      max-height: 210px;
-      overflow-y: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
+    .feed-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
       background: var(--bg-deep);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      line-height: 1.5;
-      color: #dbeafe;
+      font-size: 11.5px;
     }
 
-    .query-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 8px;
-    }
+    .feed-row.auditing { border-color: var(--sky-border); background: rgba(56, 189, 248, 0.08); }
+    .feed-row.passed { border-color: var(--emerald-border); background: rgba(16, 185, 129, 0.08); }
+    .feed-row.rejected { border-color: var(--border); opacity: 0.85; }
 
     .scan-err-box {
       margin-top: 10px;
@@ -740,26 +1278,9 @@
     }
 
     /* ==================== SECTION HEADERS & PICK CARDS ==================== */
-    .section-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding: 0 2px;
-    }
-
-    .section-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--emerald-bright);
-    }
-
-    .picks-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
+    .section-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 0 2px; }
+    .section-title { font-size: 13.5px; font-weight: 800; color: var(--emerald-bright); }
+    .picks-stack { display: flex; flex-direction: column; gap: 11px; }
 
     .empty-state {
       background: var(--card);
@@ -769,18 +1290,8 @@
       text-align: center;
     }
 
-    .empty-state h3 {
-      margin: 0 0 6px;
-      font-size: 14px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .empty-state p {
-      margin: 0;
-      font-size: 12px;
-      color: var(--text-dim);
-    }
+    .empty-state h3 { margin: 0 0 6px; font-size: 14px; font-weight: 800; color: #fff; }
+    .empty-state p { margin: 0; font-size: 12px; color: var(--text-dim); }
 
     .pick-card {
       background: var(--card);
@@ -793,60 +1304,13 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
     }
 
-    .pick-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pick-matchup {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-dim);
-    }
-
-    .pick-line-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 3px;
-    }
-
-    .pick-selection {
-      font-size: 16px;
-      font-weight: 900;
-      letter-spacing: -0.015em;
-      color: #ffffff;
-    }
-
-    .pick-odds {
-      padding: 2px 8px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: var(--bg-deep);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--emerald-bright);
-    }
-
-    .pick-badges {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-    }
-
-    .badge-row {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
+    .pick-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pick-matchup { font-size: 12px; font-weight: 600; color: var(--text-dim); }
+    .pick-line-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 3px; }
+    .pick-selection { font-size: 16px; font-weight: 900; letter-spacing: -0.015em; color: #fff; }
+    .pick-odds { padding: 2px 8px; border-radius: 8px; border: 1px solid #334155; background: var(--bg-deep); font-family: var(--font-mono); font-size: 12px; font-weight: 800; color: var(--emerald-bright); }
+    .pick-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .badge-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
 
     .edge-pill {
       padding: 3px 9px;
@@ -895,12 +1359,7 @@
       color: var(--text-dim);
     }
 
-    .sources-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 8px;
-    }
+    .sources-wrap { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
 
     .source-link {
       display: inline-flex;
@@ -927,18 +1386,9 @@
       padding: 10px;
     }
 
-    @media (min-width: 560px) {
-      .stake-box {
-        grid-template-columns: 1.35fr 1fr 1fr;
-      }
-    }
+    @media (min-width: 560px) { .stake-box { grid-template-columns: 1.35fr 1fr 1fr; } }
 
-    .stake-input-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 4px;
-    }
+    .stake-input-row { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
 
     .stake-input {
       width: 92px;
@@ -946,44 +1396,18 @@
       border-radius: 8px;
       border: 1px solid #334155;
       background: var(--card);
-      color: #ffffff;
+      color: #fff;
       font-family: var(--font-mono);
       font-size: 14px;
       font-weight: 800;
       outline: none;
     }
 
-    .stake-input:focus {
-      border-color: var(--amber);
-    }
-
-    .payout-cell {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    @media (min-width: 560px) {
-      .payout-cell {
-        display: block;
-        text-align: right;
-      }
-    }
-
-    .payout-lbl {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--text-dim);
-    }
-
-    .payout-val {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
+    .stake-input:focus { border-color: var(--amber); }
+    .payout-cell { display: flex; align-items: center; justify-content: space-between; }
+    @media (min-width: 560px) { .payout-cell { display: block; text-align: right; } }
+    .payout-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--text-dim); }
+    .payout-val { font-family: var(--font-mono); font-size: 14px; font-weight: 800; color: #fff; }
     .payout-val.emerald { color: var(--emerald-bright); }
 
     /* ==================== AUDIT / REJECTED TRAY ==================== */
@@ -1004,12 +1428,7 @@
       text-align: left;
     }
 
-    .audit-list {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
+    .audit-list { margin-top: 10px; display: flex; flex-direction: column; gap: 9px; }
 
     .audit-item {
       background: var(--bg-deep);
@@ -1021,52 +1440,15 @@
       gap: 6px;
     }
 
-    .audit-item-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .reject-reason {
-      font-size: 11.5px;
-      color: #fecaca;
-      line-height: 1.45;
-    }
+    .audit-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .reject-reason { font-size: 11.5px; color: #fecaca; line-height: 1.45; }
 
     /* ==================== FORM CONTROLS (TAB 2) ==================== */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 600px) {
-      .form-grid-2 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .form-grid-3 {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .field label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-dim);
-    }
-
-    .input-row {
-      display: flex;
-      gap: 6px;
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 600px) { .form-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 11px; font-weight: 700; color: var(--text-dim); }
+    .input-row { display: flex; gap: 6px; }
 
     .input, .select, .textarea {
       width: 100%;
@@ -1074,27 +1456,14 @@
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg-deep);
-      color: #ffffff;
+      color: #fff;
       font-size: 12px;
       outline: none;
     }
 
-    .input:focus, .select:focus, .textarea:focus {
-      border-color: var(--emerald);
-    }
-
-    .textarea {
-      font-family: var(--font-mono);
-      resize: vertical;
-      line-height: 1.45;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 10px;
-    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--emerald); }
+    .textarea { font-family: var(--font-mono); resize: vertical; line-height: 1.45; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
 
     .test-output {
       margin-top: 10px;
@@ -1124,7 +1493,7 @@
       color: #cbd5e1;
     }
 
-    /* ==================== FIXED 2-TAB BOTTOM NAV ==================== */
+    /* ==================== FIXED 2-TAB BOTTOM NAVIGATION ==================== */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -1138,13 +1507,7 @@
       -webkit-backdrop-filter: blur(14px);
     }
 
-    .bottom-nav-inner {
-      max-width: 820px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
+    .bottom-nav-inner { max-width: 820px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 
     .nav-btn {
       min-height: 48px;
@@ -1160,14 +1523,9 @@
       font-weight: 700;
     }
 
-    .nav-btn.active {
-      border-color: var(--emerald-border);
-      background: var(--emerald-bg);
-      color: var(--emerald-bright);
-      font-weight: 800;
-    }
+    .nav-btn.active { border-color: var(--emerald-border); background: var(--emerald-bg); color: var(--emerald-bright); font-weight: 800; }
 
-    /* ==================== MODALS (RISK EDITOR & CLEAR CACHE) ==================== */
+    /* ==================== MODALS ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1180,11 +1538,7 @@
       padding: 12px;
     }
 
-    @media (min-width: 600px) {
-      .modal-backdrop {
-        align-items: center;
-      }
-    }
+    @media (min-width: 600px) { .modal-backdrop { align-items: center; } }
 
     .modal-card {
       width: 100%;
@@ -1199,19 +1553,8 @@
       gap: 12px;
     }
 
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .modal-title {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 800;
-      color: #ffffff;
-    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .modal-title { margin: 0; font-size: 14px; font-weight: 800; color: #fff; }
   </style>
 </head>
 <body>
@@ -1226,7 +1569,7 @@
   </div>
 
   <!-- ==================== NON-BLOCKING TOAST ==================== -->
-  <div id="toastBar" class="toast-bar warn" role="status" aria-live="polite">Scan stopped.</div>
+  <div id="toastBar" class="toast-bar" role="status" aria-live="polite"></div>
 
   <!-- ==================== STICKY TOP HEADER & UTILITY BAR ==================== -->
   <header class="app-header">
@@ -1243,10 +1586,10 @@
           <div class="brand-title-wrap">
             <div class="brand-title-line">
               <h1 class="brand-title">CBB Deep Edge Engine</h1>
-              <span class="version-glow-badge">v6.1 • Market-First</span>
+              <span class="version-glow-badge">v6.2 • iOS Stability Fix</span>
             </div>
             <div class="brand-meta">
-              <span id="liveClock" class="mono">2:16 PM</span>
+              <span id="liveClock" class="mono">2:18 PM</span>
               <span id="headerFloorPill" class="pill-mini pill-emerald">Floor: &gt;5.0%</span>
               <span id="wakeLockPill" class="pill-mini pill-sky hidden">WakeLock On</span>
             </div>
@@ -1266,11 +1609,11 @@
         </button>
         <button type="button" id="btnQuickApiSetup" class="util-pill util-pill-setup">
           <span>API Setup</span>
-          <span id="apiKeyDot" class="status-dot ready" title="API Keys Status"></span>
+          <span id="apiKeyDot" class="status-dot" title="API Keys Status"></span>
         </button>
       </div>
 
-      <!-- Live Update Status Banner (Shown on Check for Update) -->
+      <!-- Live Update Status Banner -->
       <div id="updateBanner" class="update-banner hidden">
         <span id="updateBannerText">Checking latest build...</span>
         <div class="update-banner-actions">
@@ -1287,14 +1630,14 @@
     <!-- ==================== TAB 1: DEEP SCANNER ==================== -->
     <section id="tabScanner" class="tab-panel hidden">
 
-      <!-- 4-Card Compact KPI Grid (Tap any card to edit) -->
+      <!-- 4-Card Editable KPI Grid -->
       <div class="kpi-grid">
         <button type="button" class="kpi-card" data-open-risk="rollingBankroll">
           <div class="kpi-top">
-            <span>Rolling Bankroll</span>
+            <span>Bankroll</span>
             <span class="kpi-edit-hint">Edit</span>
           </div>
-          <div id="kpiBankroll" class="kpi-val emerald">$157.19</div>
+          <div id="kpiBankroll" class="kpi-val emerald">$100.00</div>
           <div class="kpi-sub">Active Capital</div>
         </button>
 
@@ -1326,56 +1669,56 @@
         </button>
       </div>
 
-      <!-- Hero Action & Live SSE Feed Panel -->
+      <!-- Hero Scanner Controls -->
       <div class="card card-emerald">
         <div class="card-head">
           <div>
-            <h2 class="card-title">Flagship Market-First Deep Scanner</h2>
+            <h2 class="card-title">Market-First Deep Scanner (Non-Streaming)</h2>
             <p class="card-sub">
               <span id="activeModelsLabel" class="mono" style="color:var(--sky);">gemini-3.8-flash → gemini-4-argon</span>
-              • Sharp-Line Price Check + 20+ Pt Chalk Penalty
+              • MEDIUM Reasoning + Sharp-Line &amp; 20+ Chalk Rules
             </p>
           </div>
-          <span id="scanStopwatch" class="pill-mini pill-emerald">485.8s</span>
+          <span id="scanStopwatch" class="pill-mini pill-emerald hidden">0.0s</span>
         </div>
 
         <div class="hero-actions">
-          <button type="button" id="btnRunDeepScan" class="btn btn-primary">⚡ Run Deep Scan</button>
+          <button type="button" id="btnRunDeepScan" class="btn btn-primary">⚡ Run Market-First Deep Scan</button>
           <button type="button" id="btnStopScan" class="btn btn-danger hidden">■ Stop Scan</button>
           <button type="button" id="btnClearCard" class="btn btn-ghost">Clear Card</button>
         </div>
 
         <!-- 4 Stage Pills -->
         <div class="stage-pills">
-          <div id="pillStage1" class="stage-pill done">
+          <div id="pillStage1" class="stage-pill">
             <span class="stage-pill-name">1. DK Pre-Tip Odds</span>
-            <span id="statusStage1" class="stage-pill-status">38 Pre-Tip</span>
+            <span id="statusStage1" class="stage-pill-status">Idle</span>
           </div>
-          <div id="pillStage2A" class="stage-pill done">
-            <span class="stage-pill-name">2A. Situational Triage</span>
-            <span id="statusStage2A" class="stage-pill-status">7 Shortlisted</span>
+          <div id="pillStage2A" class="stage-pill">
+            <span class="stage-pill-name">2A. Fast Math Triage</span>
+            <span id="statusStage2A" class="stage-pill-status">Idle</span>
           </div>
-          <div id="pillStage2B" class="stage-pill done">
+          <div id="pillStage2B" class="stage-pill">
             <span class="stage-pill-name">2B. News &amp; Injury Radar</span>
-            <span id="statusStage2B" class="stage-pill-status">3 News Hits</span>
+            <span id="statusStage2B" class="stage-pill-status">Idle</span>
           </div>
-          <div id="pillStage3" class="stage-pill fail">
-            <span class="stage-pill-name">3. Deep Audit (SSE)</span>
-            <span id="statusStage3" class="stage-pill-status">Stopped</span>
+          <div id="pillStage3" class="stage-pill">
+            <span class="stage-pill-name">3. Sequential Audit</span>
+            <span id="statusStage3" class="stage-pill-status">Ready</span>
           </div>
         </div>
 
         <!-- Live Progress Bar -->
-        <div id="progressWrap" class="progress-wrap">
+        <div id="progressWrap" class="progress-wrap hidden">
           <div class="progress-top">
             <span style="display:flex;align-items:center;gap:6px;color:var(--sky);font-weight:700;">
               <span id="progressPulse" class="pulse-dot"></span>
-              <span id="progressLabel">Scan stopped by user.</span>
+              <span id="progressLabel">Initializing...</span>
             </span>
-            <span id="progressPct" style="color:var(--text-dim);">100%</span>
+            <span id="progressPct" style="color:var(--text-dim);">0%</span>
           </div>
           <div class="progress-track">
-            <div id="progressFill" class="progress-fill" style="width: 100%;"></div>
+            <div id="progressFill" class="progress-fill"></div>
           </div>
         </div>
 
@@ -1393,27 +1736,16 @@
         </div>
       </div>
 
-      <!-- Live SSE Reasoning Feed (Visible during & after scan) -->
-      <div id="sseFeedCard" class="card card-sky">
-        <div class="card-head" style="margin-bottom:6px;">
+      <!-- Live Game-by-Game Research Feed -->
+      <div id="researchFeedCard" class="card card-sky hidden">
+        <div class="card-head" style="margin-bottom:4px;">
           <div style="display:flex;align-items:center;gap:7px;">
-            <span id="sseFeedDot" class="pulse-dot"></span>
-            <h3 id="sseFeedTitle" class="card-title" style="font-size:13px;color:#bae6fd;">Deep Audit (3/7): North Dakota St Bison at Drake Bulldogs</h3>
+            <span id="feedPulseDot" class="pulse-dot"></span>
+            <h3 id="researchFeedTitle" class="card-title" style="font-size:13px;color:#bae6fd;">Live Game-by-Game Research Feed</h3>
           </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span id="sseChunkBadge" class="pill-mini pill-sky">1 chunks</span>
-            <button type="button" id="btnToggleSseFeed" class="btn btn-sm btn-ghost">Hide</button>
-          </div>
+          <span id="feedCountBadge" class="pill-mini pill-sky">0 / 0</span>
         </div>
-        <div id="sseQueriesWrap" class="query-chips hidden"></div>
-        <div id="sseBodyWrap">
-          <div id="sseThoughtStream" class="stream-box thin-scroll">**Initiating the Audit**
-
-I'm diving into this market-first quantitative college basketball handicapping audit. It's November 28th, 2026, and I'm starting with a focus on the North Dakota St Bison. The tip-off was an hour and ten minutes ago. I'm ready to begin.
-
-
-</div>
-        </div>
+        <div id="researchFeedList" class="feed-list thin-scroll"></div>
       </div>
 
       <!-- Today's Verified Card Header -->
@@ -1426,18 +1758,18 @@ I'm diving into this market-first quantitative college basketball handicapping a
       </div>
 
       <!-- Verified Plays List -->
-      <div id="verifiedPicksList" class="picks-stack"><div class="empty-state"><h3>No Verified Plays Above &gt;5.0% Edge</h3><p>Tap <strong style="color:var(--emerald-bright);">Run Deep Scan</strong> above to run live DraftKings odds + Market-First flagship reasoning, or import a JSON card in <strong>Setup &amp; Bridge</strong>.</p></div></div>
+      <div id="verifiedPicksList" class="picks-stack"><div class="empty-state"><h3>No Verified Plays Above &gt;5.0% Edge</h3><p>Tap <strong style="color:var(--emerald-bright);">Run Market-First Deep Scan</strong> above to audit live DraftKings lines, or import a JSON card in <strong>Setup &amp; Bridge</strong>.</p></div></div>
 
       <!-- Collapsible Audit / Rejected Tray -->
       <div class="card" style="padding:10px;">
         <button type="button" id="btnToggleAudit" class="audit-toggle">
           <span style="display:flex;align-items:center;gap:8px;">
-            <span id="auditCountPill" class="pill-mini pill-red">2</span>
+            <span id="auditCountPill" class="pill-mini pill-red">0</span>
             <span>Audit / Rejected Tray (Market-First &amp; Floor Filters)</span>
           </span>
           <span id="auditArrow" class="mono" style="font-size:11px;color:var(--text-dim);">Show ▾</span>
         </button>
-        <div id="auditList" class="audit-list hidden"><div class="audit-item"><div class="audit-item-top"><div><div style="font-size:12.5px;font-weight:800;color:#e2e8f0;">Creighton Bluejays at Louisville Cardinals — <span class="mono">Audit Error (-110)</span></div><div class="mono" style="font-size:10.5px;color:var(--text-dim);margin-top:2px;">Model: 50.0% vs DK Imp: 52.4% • Fair: N/A</div></div><div class="badge-row"><span class="pill-mini pill-red">✗ Injury/Form Contradiction</span><span class="pill-mini pill-amber">+0.0%</span></div></div><div class="reject-reason"><strong>Reason:</strong> Load failed</div></div><div class="audit-item"><div class="audit-item-top"><div><div style="font-size:12.5px;font-weight:800;color:#e2e8f0;">Buffalo Bulls at Towson Tigers — <span class="mono">Audit Error (-110)</span></div><div class="mono" style="font-size:10.5px;color:var(--text-dim);margin-top:2px;">Model: 50.0% vs DK Imp: 52.4% • Fair: N/A</div></div><div class="badge-row"><span class="pill-mini pill-red">✗ Injury/Form Contradiction</span><span class="pill-mini pill-amber">+0.0%</span></div></div><div class="reject-reason"><strong>Reason:</strong> Empty model response</div></div></div>
+        <div id="auditList" class="audit-list hidden"><div style="text-align:center;font-size:12px;color:var(--text-dim);padding:10px;">No rejected finalists yet.</div></div>
       </div>
     </section>
 
@@ -1449,9 +1781,9 @@ I'm diving into this market-first quantitative college basketball handicapping a
         <div class="card-head">
           <div>
             <h2 class="card-title">Dual-Vault API Keys &amp; Auto-Migration</h2>
-            <p class="card-sub">Backed up in dual localStorage vaults so Clear Cache never erases your keys.</p>
+            <p class="card-sub">Preserved across Clear Cache and auto-migrated from v4.x, v5.x, v6.0, and v6.1.</p>
           </div>
-          <span id="vaultStatusBadge" class="pill-mini pill-emerald">Migrated ✓</span>
+          <span id="vaultStatusBadge" class="pill-mini pill-emerald">Vault Ready</span>
         </div>
 
         <div class="form-grid form-grid-2">
@@ -1482,7 +1814,7 @@ I'm diving into this market-first quantitative college basketball handicapping a
         <div class="card-head">
           <div>
             <h2 class="card-title">Two-Tier Models &amp; 3-Way API Tester</h2>
-            <p class="card-sub">Stage 2 uses <span class="mono" style="color:var(--sky);">thinkingLevel</span>; Stage 3 streams live Google Search + Market-First checks.</p>
+            <p class="card-sub">Non-streaming <span class="mono" style="color:var(--sky);">generateContent</span> with <span class="mono">thinkingLevel: "MEDIUM"</span> for iOS Safari stability.</p>
           </div>
         </div>
 
@@ -1497,11 +1829,11 @@ I'm diving into this market-first quantitative college basketball handicapping a
           </div>
 
           <div class="field">
-            <label for="selStage3Model">Stage 3 Flagship Deep Reasoning Model</label>
+            <label for="selStage3Model">Stage 3 Deep Audit Model</label>
             <select id="selStage3Model" class="select mono">
-              <option value="gemini-4-carbon">gemini-4-carbon (Default)</option>
-              <option value="gemini-4-neon">gemini-4-neon</option>
-              <option value="gemini-4-argon">gemini-4-argon</option>
+              <option value="gemini-4-argon">gemini-4-argon (Default)</option>
+              <option value="gemini-4-carbon">gemini-4-carbon</option>
+              <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
               <option value="gemini-3.8-flash">gemini-3.8-flash</option>
             </select>
           </div>
@@ -1509,8 +1841,8 @@ I'm diving into this market-first quantitative college basketball handicapping a
 
         <div class="btn-row">
           <button type="button" id="btnTestOddsApi" class="btn btn-sm btn-sky">Test Odds API</button>
-          <button type="button" id="btnTestStage2" class="btn btn-sm btn-sky">Test Stage 2 Model</button>
-          <button type="button" id="btnTestStage3" class="btn btn-sm btn-amber">Test Stage 3 Model</button>
+          <button type="button" id="btnTestStage2" class="btn btn-sm btn-sky">Test Stage 2 Gemini</button>
+          <button type="button" id="btnTestStage3" class="btn btn-sm btn-amber">Test Stage 3 Gemini</button>
         </div>
 
         <div id="apiTestLog" class="test-output hidden"></div>
@@ -1523,7 +1855,7 @@ I'm diving into this market-first quantitative college basketball handicapping a
             <h2 class="card-title">AI Sync &amp; DraftKings Bridge</h2>
             <p class="card-sub">Copy the full live pre-tip DraftKings slate in 1 tap or import a verified JSON card.</p>
           </div>
-          <span class="pill-mini pill-amber">Cached: <span id="cachedSlateCount">38</span></span>
+          <span class="pill-mini pill-amber">Cached: <span id="cachedSlateCount">0</span></span>
         </div>
 
         <div class="btn-row" style="margin-top:0;">
@@ -1549,7 +1881,7 @@ I'm diving into this market-first quantitative college basketball handicapping a
         <div class="card-head">
           <div>
             <h2 class="card-title">🚀 1-Tap GitHub Direct Deploy</h2>
-            <p class="card-sub">Push this exact <span class="mono">v6.1</span> HTML directly to GitHub Pages via Contents API.</p>
+            <p class="card-sub">Push this exact <span class="mono">v6.2</span> HTML directly to GitHub Pages via Contents API.</p>
           </div>
         </div>
 
@@ -1591,38 +1923,16 @@ I'm diving into this market-first quantitative college basketball handicapping a
         <div class="card-head" style="margin-bottom:0;">
           <button type="button" id="btnToggleTelemetry" style="display:flex;align-items:center;gap:8px;color:#fff;font-size:13.5px;font-weight:800;padding:0;">
             <span>Pipeline Telemetry &amp; Diagnostic Log</span>
-            <span id="telemetryChevron" class="mono" style="font-size:11px;color:var(--text-dim);">Hide ▴</span>
+            <span id="telemetryChevron" class="mono" style="font-size:11px;color:var(--text-dim);">Show ▾</span>
           </button>
           <div style="display:flex;gap:6px;">
             <button type="button" id="btnCopyTelemetry" class="btn btn-sm btn-ghost">Copy Log</button>
             <button type="button" id="btnClearTelemetry" class="btn btn-sm btn-ghost">Clear</button>
           </div>
         </div>
-        <div id="telemetryWrap" class="">
-          <div id="telemetryLog" class="log-box thin-scroll">[v6.1 Boot] Initializing Market-First Deep Edge Engine...
-[14:02:17] v6.1 ready. Zero external CDNs. Stage2=gemini-3.8-flash, Stage3=gemini-4-argon (Market-First Rules Active).
-[14:02:25] === START v6.1 MARKET-FIRST DEEP SCAN (November 28, 2026) ===
-[14:02:26] Stage 1 OK: 38 pre-tip DK games (1164ms, API left: 394)
-[14:02:26] Stage 2A Triage -&gt; gemini-3.8-flash [JSON]
-[14:02:50] Stage 2A OK: 7 candidates (24232ms via gemini-3.8-flash)
-[14:02:50] Stage 2B News Radar -&gt; gemini-3.8-flash [google_search]
-[14:03:10] Stage 2B OK: 3 news hits (19876ms, 4 search queries)
-[14:03:10] Stage 2 merged 7 finalist(s) for Stage 3 Market-First SSE audit.
-[14:03:10] Stage 3 SSE -&gt; gemini-4-argon (HIGH + google_search) | Creighton Bluejays at Louisville Cardinals
-[14:04:25] Stage 3 SSE failed on gemini-4-argon: Load failed
-[14:04:25] Stage 3 SSE -&gt; gemini-4-carbon (HIGH + google_search) | Creighton Bluejays at Louisville Cardinals
-[14:05:08] Stage 3 SSE failed on gemini-4-carbon: Load failed
-[14:05:08] Stage 3 SSE -&gt; gemini-4-neon (HIGH + google_search) | Creighton Bluejays at Louisville Cardinals
-[14:05:24] Stage 3 SSE failed on gemini-4-neon: Load failed
-[14:05:24] Stage 3 SSE -&gt; gemini-3.8-flash (HIGH + google_search) | Creighton Bluejays at Louisville Cardinals
-[14:05:38] Stage 3 SSE failed on gemini-3.8-flash: Load failed
-[14:05:38] Finalist error on Creighton Bluejays at Louisville Cardinals: Load failed
-[14:05:38] Stage 3 SSE -&gt; gemini-4-argon (HIGH + google_search) | Buffalo Bulls at Towson Tigers
-[14:07:12] Finalist error on Buffalo Bulls at Towson Tigers: Empty model response
-[14:07:12] Stage 3 SSE -&gt; gemini-4-argon (HIGH + google_search) | North Dakota St Bison at Drake Bulldogs
-[14:10:24] Stage 3 SSE failed on gemini-4-argon: SSE chunk watchdog timed out (65s idle) (gemini-4-argon)
-[14:10:24] Stage 3 SSE -&gt; gemini-4-carbon (HIGH + google_search) | North Dakota St Bison at Drake Bulldogs
-[14:10:31] Scan stopped by user.</div>
+        <div id="telemetryWrap" class="hidden">
+          <div id="telemetryLog" class="log-box thin-scroll">[v6.2 Boot] Initializing Market-First Deep Edge Engine (iOS Stability Fix)...
+[14:16:24] v6.2 ready (Non-Streaming Stage 3). Stage2=gemini-3.8-flash, Stage3=gemini-4-argon.</div>
         </div>
       </div>
     </section>
@@ -1653,7 +1963,7 @@ I'm diving into this market-first quantitative college basketball handicapping a
 
       <div class="form-grid form-grid-2">
         <div class="field">
-          <label for="mBankroll">Rolling Bankroll ($)</label>
+          <label for="mBankroll">Bankroll ($)</label>
           <input type="number" id="mBankroll" class="input mono" min="0" step="0.01">
         </div>
         <div class="field">
@@ -1661,7 +1971,7 @@ I'm diving into this market-first quantitative college basketball handicapping a
           <input type="number" id="mBudget" class="input mono" min="0" step="0.50">
         </div>
         <div class="field">
-          <label for="mMaxBet">Max Single Bet Cap ($)</label>
+          <label for="mMaxBet">Max Single Bet ($)</label>
           <input type="number" id="mMaxBet" class="input mono" min="0" step="0.50">
         </div>
         <div class="field">
@@ -1673,8 +1983,8 @@ I'm diving into this market-first quantitative college basketball handicapping a
           <input type="number" id="mRounding" class="input mono" min="0.01" max="25" step="0.01">
         </div>
         <div class="field">
-          <label for="mMaxFinalists">Max Finalists (4-8)</label>
-          <input type="number" id="mMaxFinalists" class="input mono" min="4" max="8" step="1">
+          <label for="mMaxFinalists">Max Finalists (4-7)</label>
+          <input type="number" id="mMaxFinalists" class="input mono" min="4" max="7" step="1">
         </div>
       </div>
 
@@ -1696,7 +2006,7 @@ I'm diving into this market-first quantitative college basketball handicapping a
         This will delete browser Cache Storage, unregister any Service Workers, wipe <span class="mono">sessionStorage</span> and cached slates/scans, and reload the freshest build from GitHub Pages.
       </p>
       <div style="padding:9px 11px;border-radius:10px;border:1px solid var(--emerald-border);background:var(--emerald-bg);font-size:12px;font-weight:700;color:#a7f3d0;">
-        ✓ Your API keys &amp; bankroll settings will be preserved.
+        ✓ Your Dual-Vault API keys &amp; bankroll settings will be preserved.
       </div>
       <div class="btn-row" style="margin-top:2px;">
         <button type="button" id="btnCancelClearCache2" class="btn btn-ghost" style="flex:1;">Cancel</button>
@@ -1734,24 +2044,24 @@ I'm diving into this market-first quantitative college basketball handicapping a
       };
 
       // =========================================================================
-      // 2. CONSTANTS, STORAGE KEYS & MODEL FALLBACK CHAINS
+      // 2. CONSTANTS, STORAGE KEYS & MODEL LISTS
       // =========================================================================
-      var APP_VERSION = 'v6.1';
+      var APP_VERSION = 'v6.2';
       var VAULT_PRIMARY_KEY = 'cbb_v6_vault';
       var VAULT_BACKUP_KEY = 'cbb_dual_vault_backup';
-      var SETTINGS_KEY = 'cbb_v6_1_settings';
-      var CARD_CACHE_KEY = 'cbb_v6_1_card_cache';
-      var RAW_DK_CACHE_KEY = 'cbb_v6_1_raw_dk_cache';
+      var SETTINGS_KEY = 'cbb_v6_2_settings';
+      var CARD_CACHE_KEY = 'cbb_v6_2_card_cache';
+      var RAW_DK_CACHE_KEY = 'cbb_v6_2_raw_dk_cache';
       var IDB_NAME = 'CBBHighEdgeVaultDB';
       var IDB_STORE = 'vault';
       var GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
       var DK_NCAAB_URL = 'https://sportsbook.draftkings.com/leagues/basketball/ncaab';
 
-      var STAGE2_FALLBACKS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
-      var STAGE3_FALLBACKS = ['gemini-4-carbon', 'gemini-4-neon', 'gemini-4-argon', 'gemini-3.8-flash'];
+      var STAGE2_MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
+      var STAGE3_MODELS = ['gemini-4-argon', 'gemini-4-carbon', 'gemini-4-hydrogen', 'gemini-3.8-flash'];
 
       var LEGACY_KEYS = [
-        'cbb_deep_engine_v6', 'cbb_engine_v5_1_1', 'cbb_engine_v5_1', 'cbb_engine_v5_0',
+        'cbb_v6_1_settings', 'cbb_deep_engine_v6', 'cbb_engine_v5_1_1', 'cbb_engine_v5_1', 'cbb_engine_v5_0',
         'cbb_engine_v4_5', 'cbb_engine_v4_4', 'cbb_engine_v4_3',
         'cbb_edge_state_v511', 'cbb_edge_state_v51', 'cbb_edge_state_v50',
         'cbb_edge_state_v45', 'cbb_edge_state_v44', 'cbb_edge_state_v43',
@@ -1767,9 +2077,9 @@ I'm diving into this market-first quantitative college basketball handicapping a
       var toastTimer = null;
       var lastUpToDateCheckMs = 0;
       var auditOpen = false;
-      var sseFeedOpen = true;
       var telemetryOpen = false;
       var cachedRawDkGames = [];
+      var researchFeedItems = [];
 
       function todayIsoDate() {
         var d = new Date();
@@ -1795,8 +2105,8 @@ I'm diving into this market-first quantitative college basketball handicapping a
       function createDefaultSettings() {
         return {
           stage2Model: 'gemini-3.8-flash',
-          stage3Model: 'gemini-4-carbon',
-          rollingBankroll: 157.19,
+          stage3Model: 'gemini-4-argon',
+          rollingBankroll: 100.00,
           dailyBudget: 90.00,
           maxSingleBet: 35.00,
           edgeFloor: 5.0,
@@ -1815,7 +2125,7 @@ I'm diving into this market-first quantitative college basketball handicapping a
       };
 
       // =========================================================================
-      // 3. UTILITIES: HTML ESCAPE, CLIPBOARD, TOAST, TELEMETRY, ODDS MATH
+      // 3. UTILITIES: ESCAPE, CLIPBOARD, TOAST, TELEMETRY, ODDS MATH
       // =========================================================================
       function escapeHtml(str) {
         return String(str === null || str === undefined ? '' : str)
@@ -1904,16 +2214,8 @@ I'm diving into this market-first quantitative college basketball handicapping a
         }
       }
 
-      // Gemini 3.8 / 4 models strictly use thinkingLevel (NEVER thinkingBudget)
       function supportsThinkingLevel(model) {
         return /^gemini-(4-|3\.8-|3\.6-)/i.test(String(model || '').trim());
-      }
-
-      function buildThinkingConfig(model, level, includeThoughts) {
-        if (!supportsThinkingLevel(model)) return null;
-        var cfg = { thinkingLevel: level || 'MEDIUM' };
-        if (includeThoughts) cfg.includeThoughts = true;
-        return cfg;
       }
 
       // =========================================================================
@@ -1923,7 +2225,6 @@ I'm diving into this market-first quantitative college basketball handicapping a
         var text = String(rawText || '').trim();
         if (!text) throw new Error('Empty model response');
 
-        // 1. Prefer last fenced ```json block
         var fenceRe = /```(?:json)?\s*([\s\S]*?)```/gi;
         var blocks = [];
         var m;
@@ -1934,10 +2235,8 @@ I'm diving into this market-first quantitative college basketball handicapping a
           try { return JSON.parse(blocks[i]); } catch (_) {}
         }
 
-        // 2. Direct parse
         try { return JSON.parse(text); } catch (_) {}
 
-        // 3. Balanced-brace scan honoring strings and escapes
         var candidates = [];
         for (var start = 0; start < text.length; start++) {
           var ch = text[start];
@@ -1973,7 +2272,7 @@ I'm diving into this market-first quantitative college basketball handicapping a
       }
 
       // =========================================================================
-      // 5. DUAL-VAULT STORAGE & AUTOMATIC MIGRATION FROM v4.x / v5.x / v6.0
+      // 5. DUAL-VAULT STORAGE & AUTOMATIC MIGRATION (v4.x / v5.x / v6.0 / v6.1)
       // =========================================================================
       function saveVaultAndSettings() {
         try {
@@ -1984,7 +2283,6 @@ I'm diving into this market-first quantitative college basketball handicapping a
         } catch (err) {
           logTelemetry('Vault save warning: ' + err.message);
         }
-        // Mirror to IndexedDB silently
         try {
           if (window.indexedDB) {
             var req = indexedDB.open(IDB_NAME, 1);
@@ -1995,7 +2293,7 @@ I'm diving into this market-first quantitative college basketball handicapping a
             req.onsuccess = function (e) {
               var db = e.target.result;
               var tx = db.transaction(IDB_STORE, 'readwrite');
-              tx.objectStore(IDB_STORE).put(vault, 'credentials_v6_1');
+              tx.objectStore(IDB_STORE).put(vault, 'credentials_v6_2');
             };
           }
         } catch (_) {}
@@ -2058,49 +2356,43 @@ I'm diving into this market-first quantitative college basketball handicapping a
       }
 
       function loadAndMigrateVaultSafe() {
-        var hadV61Vault = false;
-        var hadV61Settings = false;
+        var hadVault = false;
+        var hadSettings = false;
 
-        // 1. Load primary or backup Dual-Vault first (never overwrite existing v6.1 keys)
         try {
           var vRaw = localStorage.getItem(VAULT_PRIMARY_KEY) || localStorage.getItem(VAULT_BACKUP_KEY);
           if (vRaw) {
             var vParsed = JSON.parse(vRaw);
             if (vParsed && typeof vParsed === 'object') {
               Object.assign(vault, vParsed);
-              hadV61Vault = Boolean(vault.oddsApiKey && vault.geminiApiKey);
+              hadVault = Boolean(vault.oddsApiKey && vault.geminiApiKey);
             }
           }
         } catch (err) {
           logTelemetry('Vault read warning: ' + err.message);
         }
 
-        // 2. Load v6.1 settings
         try {
           var sRaw = localStorage.getItem(SETTINGS_KEY);
           if (sRaw) {
             var sParsed = JSON.parse(sRaw);
             if (sParsed && typeof sParsed === 'object') {
               Object.assign(settings, sParsed);
-              hadV61Settings = true;
+              hadSettings = true;
             }
           }
         } catch (_) {}
 
-        // 3. Auto-migrate missing keys (and settings on first boot) from prior v4.x/v5.x/v6.0 keys
-        if (!hadV61Vault || !hadV61Settings) {
+        if (!hadVault || !hadSettings) {
           var migrated = false;
           for (var i = 0; i < LEGACY_KEYS.length; i++) {
             try {
               var raw = localStorage.getItem(LEGACY_KEYS[i]);
               if (raw && raw.indexOf('{') >= 0) {
-                if (harvestLegacyObject(JSON.parse(raw), LEGACY_KEYS[i], !hadV61Settings)) {
-                  migrated = true;
-                }
+                if (harvestLegacyObject(JSON.parse(raw), LEGACY_KEYS[i], !hadSettings)) migrated = true;
               }
             } catch (_) {}
           }
-          // Broad localStorage scan for any custom prior key name
           try {
             for (var j = 0; j < localStorage.length; j++) {
               var k = localStorage.key(j);
@@ -2108,7 +2400,7 @@ I'm diving into this market-first quantitative college basketball handicapping a
               var val = localStorage.getItem(k) || '';
               if (val.indexOf('oddsApiKey') >= 0 || val.indexOf('geminiApiKey') >= 0 || val.indexOf('oddsKey') >= 0 || val.indexOf('geminiKey') >= 0) {
                 try {
-                  if (harvestLegacyObject(JSON.parse(val), k, !hadV61Settings)) migrated = true;
+                  if (harvestLegacyObject(JSON.parse(val), k, !hadSettings)) migrated = true;
                 } catch (_) {}
               }
             }
@@ -2120,14 +2412,12 @@ I'm diving into this market-first quantitative college basketball handicapping a
           }
         }
 
-        // Ensure model dropdown values are valid
-        if (STAGE2_FALLBACKS.indexOf(settings.stage2Model) === -1) settings.stage2Model = 'gemini-3.8-flash';
-        if (STAGE3_FALLBACKS.indexOf(settings.stage3Model) === -1) settings.stage3Model = 'gemini-4-carbon';
+        if (STAGE2_MODELS.indexOf(settings.stage2Model) === -1) settings.stage2Model = 'gemini-3.8-flash';
+        if (STAGE3_MODELS.indexOf(settings.stage3Model) === -1) settings.stage3Model = 'gemini-4-argon';
         if (!vault.ghRepo) vault.ghRepo = 'Random228967/Cbb-';
         if (!vault.ghBranch) vault.ghBranch = 'main';
         if (!vault.ghPath) vault.ghPath = 'index.html';
 
-        // 4. Load today's cached card & raw DK slate
         try {
           var cRaw = localStorage.getItem(CARD_CACHE_KEY);
           if (cRaw) {
@@ -2142,7 +2432,7 @@ I'm diving into this market-first quantitative college basketball handicapping a
         } catch (_) {}
 
         try {
-          var dkRaw = localStorage.getItem(RAW_DK_CACHE_KEY) || localStorage.getItem('cbb_deep_engine_v6_raw_dk');
+          var dkRaw = localStorage.getItem(RAW_DK_CACHE_KEY) || localStorage.getItem('cbb_v6_1_raw_dk_cache');
           if (dkRaw) {
             var arr = JSON.parse(dkRaw);
             if (Array.isArray(arr)) cachedRawDkGames = arr;
@@ -2155,7 +2445,6 @@ I'm diving into this market-first quantitative college basketball handicapping a
       // =========================================================================
       async function handleCheckForUpdate() {
         var now = Date.now();
-        // If user taps again within 6 seconds after seeing "latest build", force reload
         if (now - lastUpToDateCheckMs < 6000) {
           showToast('Forcing fresh cache-busted reload...');
           window.location.replace(window.location.pathname + '?v=' + Date.now());
@@ -2184,15 +2473,13 @@ I'm diving into this market-first quantitative college basketball handicapping a
             banner.classList.add('is-new');
             bannerTxt.textContent = 'New build detected (' + remoteBuild + ') — reloading...';
             showToast('New build detected (' + remoteBuild + ') — reloading...');
-            logTelemetry('Update detected: ' + APP_VERSION + ' -> ' + remoteBuild);
             setTimeout(function () {
               window.location.replace(window.location.pathname + '?v=' + Date.now());
             }, 900);
           } else {
             lastUpToDateCheckMs = Date.now();
-            bannerTxt.textContent = 'You are on the latest build (' + APP_VERSION + '). Tap again or Force Reload to refresh.';
+            bannerTxt.textContent = 'You are on the latest build (' + APP_VERSION + '). Tap Force Reload to refresh.';
             showToast('You are on the latest build (' + APP_VERSION + ')');
-            logTelemetry('Update check: running latest build (' + APP_VERSION + ').');
           }
         } catch (err) {
           banner.classList.remove('hidden', 'is-new');
@@ -2206,29 +2493,20 @@ I'm diving into this market-first quantitative college basketball handicapping a
 
       async function executeClearCache() {
         try {
-          // Ensure Dual-Vault & Settings are freshly persisted before wiping cached data
           saveVaultAndSettings();
 
-          // 1. Delete all Cache Storage buckets
           if (window.caches && typeof window.caches.keys === 'function') {
             var cacheNames = await window.caches.keys();
-            await Promise.all(cacheNames.map(function (name) {
-              return window.caches.delete(name);
-            }));
+            await Promise.all(cacheNames.map(function (name) { return window.caches.delete(name); }));
           }
 
-          // 2. Unregister any Service Workers
           if (navigator.serviceWorker && typeof navigator.serviceWorker.getRegistrations === 'function') {
             var regs = await navigator.serviceWorker.getRegistrations();
-            await Promise.all(regs.map(function (reg) {
-              return reg.unregister();
-            }));
+            await Promise.all(regs.map(function (reg) { return reg.unregister(); }));
           }
 
-          // 3. Clear sessionStorage
           try { sessionStorage.clear(); } catch (_) {}
 
-          // 4. Wipe ONLY cached scan/odds/slate keys in localStorage — strictly preserve Vault & Settings
           var preservedKeys = {};
           preservedKeys[VAULT_PRIMARY_KEY] = true;
           preservedKeys[VAULT_BACKUP_KEY] = true;
@@ -2243,7 +2521,6 @@ I'm diving into this market-first quantitative college basketball handicapping a
             try { localStorage.removeItem(k); } catch (_) {}
           });
 
-          // Re-verify vault & settings persisted cleanly
           saveVaultAndSettings();
           showToast('Cache cleared! API keys & bankroll preserved. Reloading...');
           setTimeout(function () {
@@ -2256,7 +2533,7 @@ I'm diving into this market-first quantitative college basketball handicapping a
       }
 
       // =========================================================================
-      // 7. SCREEN WAKE LOCK & EDGE-WEIGHTED STAKE SIZING
+      // 7. SCREEN WAKE LOCK & HALF-KELLY / EDGE-WEIGHTED STAKE SIZING
       // =========================================================================
       async function acquireWakeLock() {
         try {
@@ -2284,7 +2561,7 @@ I'm diving into this market-first quantitative college basketball handicapping a
         var map = {};
         if (!plays || !plays.length) return map;
 
-        var bankroll = Math.max(0, Number(settings.rollingBankroll) || 0);
+        var bankroll = Math.max(0, Number(settings.rollingBankroll) || 100);
         var budget = Math.min(bankroll, Math.max(0, Number(settings.dailyBudget) || 90));
         var maxBet = Math.max(0, Number(settings.maxSingleBet) || 35);
         var step = Number(settings.stakeRounding) > 0 ? Number(settings.stakeRounding) : 0.50;
@@ -2392,25 +2669,20 @@ I'm diving into this market-first quantitative college basketball handicapping a
       }
 
       // =========================================================================
-      // 9. GEMINI REST ENGINE (STANDARD + SSE STREAMING + THINKING-CONFIG RETRY)
+      // 9. NON-STREAMING GEMINI REST ENGINE (v6.2 iOS STABILITY FIX)
       // =========================================================================
-      function dedupeModels(preferred, chain) {
-        return [preferred].concat(chain).filter(function (m, idx, arr) {
-          return m && arr.indexOf(m) === idx;
-        });
-      }
-
       async function geminiGenerateOnce(opts) {
         var url = GEMINI_API_BASE + encodeURIComponent(opts.model) + ':generateContent?key=' + encodeURIComponent(opts.apiKey);
         var genCfg = { temperature: opts.temperature !== undefined ? opts.temperature : 0.2 };
 
-        // STRICT RULE: Never set responseMimeType when google_search tool is enabled
+        // STRICT RULE: Never set responseMimeType when google_search is enabled
         if (opts.expectJson && !opts.useSearch) {
           genCfg.responseMimeType = 'application/json';
         }
-        if (!opts.omitThinking) {
-          var tc = buildThinkingConfig(opts.model, opts.thinkingLevel, Boolean(opts.includeThoughts));
-          if (tc) genCfg.thinkingConfig = tc;
+
+        // v6.2 FIX: Strictly use thinkingLevel: "MEDIUM" and NEVER includeThoughts: true
+        if (!opts.omitThinking && supportsThinkingLevel(opts.model)) {
+          genCfg.thinkingConfig = { thinkingLevel: opts.thinkingLevel || 'MEDIUM' };
         }
 
         var payload = {
@@ -2421,7 +2693,7 @@ I'm diving into this market-first quantitative college basketball handicapping a
 
         var localCtrl = new AbortController();
         var timedOut = false;
-        var timeoutMs = opts.timeoutMs || 45000;
+        var timeoutMs = opts.timeoutMs || 60000;
         var timer = setTimeout(function () {
           timedOut = true;
           localCtrl.abort();
@@ -2453,7 +2725,7 @@ I'm diving into this market-first quantitative college basketball handicapping a
           if (!res.ok) {
             var errMsg = data && data.error && data.error.message ? data.error.message : res.statusText;
             if (res.status === 400 && !opts.omitThinking && /thinkingConfig|thinkingLevel/i.test(errMsg)) {
-              logTelemetry('HTTP 400 thinkingConfig on ' + opts.model + ' — retrying cleanly without thinkingConfig');
+              logTelemetry('HTTP 400 thinkingConfig on ' + opts.model + ' — retrying without thinkingConfig');
               clearTimeout(timer);
               return await geminiGenerateOnce(Object.assign({}, opts, { omitThinking: true }));
             }
@@ -2464,12 +2736,14 @@ I'm diving into this market-first quantitative college basketball handicapping a
 
           var cand = data && data.candidates && data.candidates[0] ? data.candidates[0] : {};
           var parts = (cand.content && cand.content.parts) || [];
-          var thoughts = '';
           var answer = '';
           parts.forEach(function (p) {
-            if (p.thought === true && p.text) thoughts += p.text;
-            else if (p.text) answer += p.text;
+            if (p && p.text && p.thought !== true) answer += p.text;
           });
+
+          if (!answer.trim()) {
+            throw new Error('Empty model response (' + opts.model + ')');
+          }
 
           var gm = cand.groundingMetadata || {};
           var queries = Array.isArray(gm.webSearchQueries) ? gm.webSearchQueries : [];
@@ -2484,7 +2758,6 @@ I'm diving into this market-first quantitative college basketball handicapping a
             model: opts.model,
             httpStatus: res.status,
             latencyMs: latencyMs,
-            thoughts: thoughts.trim(),
             answer: answer.trim(),
             queries: queries,
             sources: sources
@@ -2507,16 +2780,19 @@ I'm diving into this market-first quantitative college basketball handicapping a
         }
       }
 
-      async function callStage2WithFallback(opts) {
+      async function callStage2(opts) {
         var apiKey = (vault.geminiApiKey || '').trim();
         if (!apiKey) throw new Error('Missing Gemini API Key. Enter it in Setup & Bridge.');
 
-        var models = dedupeModels(settings.stage2Model, STAGE2_FALLBACKS);
+        var models = [settings.stage2Model, 'gemini-3.8-flash'].filter(function (m, idx, arr) {
+          return m && arr.indexOf(m) === idx;
+        });
+
         var lastErr = null;
         for (var i = 0; i < models.length; i++) {
           try {
             logTelemetry(opts.label + ' -> ' + models[i] + (opts.useSearch ? ' [google_search]' : ' [JSON]'));
-            return await geminiGenerateOnce(Object.assign({}, opts, { apiKey: apiKey, model: models[i] }));
+            return await geminiGenerateOnce(Object.assign({}, opts, { apiKey: apiKey, model: models[i], thinkingLevel: 'MEDIUM' }));
           } catch (err) {
             if (err.isUserAbort) throw err;
             lastErr = err;
@@ -2524,217 +2800,44 @@ I'm diving into this market-first quantitative college basketball handicapping a
             if (err.httpStatus === 401 || err.httpStatus === 403) throw err;
           }
         }
-        throw lastErr || new Error(opts.label + ' failed on all models');
+        throw lastErr || new Error(opts.label + ' failed');
       }
 
-      // Stage 3 SSE Streaming (1 Game at a Time, 65s Chunk Watchdog)
-      async function geminiStreamOnce(opts) {
-        var url = GEMINI_API_BASE + encodeURIComponent(opts.model) + ':streamGenerateContent?alt=sse&key=' + encodeURIComponent(opts.apiKey);
-        var genCfg = { temperature: 0.2 };
-
-        if (!opts.omitThinking) {
-          var tc = buildThinkingConfig(opts.model, 'HIGH', true);
-          if (tc) genCfg.thinkingConfig = tc;
-        }
-
-        var payload = {
-          contents: [{ parts: [{ text: opts.prompt }] }],
-          tools: [{ google_search: {} }],
-          generationConfig: genCfg
-        };
-
-        var localCtrl = new AbortController();
-        var abortMsg = '';
-        var chunkTimer = null;
-        var maxTimer = setTimeout(function () {
-          abortMsg = 'Max per-game duration (150s) exceeded';
-          localCtrl.abort();
-        }, 150000);
-
-        function bumpChunkWatchdog() {
-          clearTimeout(chunkTimer);
-          chunkTimer = setTimeout(function () {
-            abortMsg = 'SSE chunk watchdog timed out (65s idle)';
-            localCtrl.abort();
-          }, 65000);
-        }
-        bumpChunkWatchdog();
-
-        var onParentAbort = function () {
-          abortMsg = 'Scan stopped by user';
-          localCtrl.abort();
-        };
-        if (opts.signal) {
-          if (opts.signal.aborted) {
-            clearTimeout(maxTimer);
-            clearTimeout(chunkTimer);
-            var ab = new Error('Scan stopped by user');
-            ab.isUserAbort = true;
-            throw ab;
-          }
-          opts.signal.addEventListener('abort', onParentAbort, { once: true });
-        }
-
-        var gotFirstChunk = false;
-        var chunkCount = 0;
-        var thoughts = '';
-        var answer = '';
-        var querySet = {};
-        var sourceMap = {};
-        var t0 = performance.now();
-
-        try {
-          var res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-            signal: localCtrl.signal
-          });
-
-          if (!res.ok) {
-            var errText = '';
-            try { errText = await res.text(); } catch (_) {}
-            var errMsg = res.statusText;
-            try {
-              var parsed = JSON.parse(errText);
-              if (parsed && parsed.error && parsed.error.message) errMsg = parsed.error.message;
-            } catch (_) {
-              if (errText) errMsg = errText.slice(0, 220);
-            }
-            if (res.status === 400 && !opts.omitThinking && /thinkingConfig|thinkingLevel/i.test(errMsg)) {
-              logTelemetry('Stage 3 HTTP 400 thinkingConfig on ' + opts.model + ' — retrying without thinkingConfig');
-              clearTimeout(maxTimer);
-              clearTimeout(chunkTimer);
-              return await geminiStreamOnce(Object.assign({}, opts, { omitThinking: true }));
-            }
-            var httpErr = new Error('HTTP ' + res.status + ' (' + opts.model + '): ' + errMsg);
-            httpErr.httpStatus = res.status;
-            httpErr.beforeFirstByte = true;
-            throw httpErr;
-          }
-
-          if (!res.body || typeof res.body.getReader !== 'function') {
-            var noStream = new Error('ReadableStream unsupported');
-            noStream.beforeFirstByte = true;
-            throw noStream;
-          }
-
-          var reader = res.body.getReader();
-          var decoder = new TextDecoder('utf-8');
-          var buffer = '';
-
-          function handleSseLine(line) {
-            var trimmed = line.trim();
-            if (!trimmed || trimmed.indexOf('data:') !== 0) return;
-            var jsonStr = trimmed.slice(5).trim();
-            if (!jsonStr || jsonStr === '[DONE]') return;
-
-            var obj = null;
-            try { obj = JSON.parse(jsonStr); } catch (_) { return; }
-
-            gotFirstChunk = true;
-            chunkCount++;
-            var cand = obj && obj.candidates && obj.candidates[0] ? obj.candidates[0] : null;
-            if (!cand) return;
-
-            var parts = (cand.content && cand.content.parts) || [];
-            parts.forEach(function (p) {
-              if (!p || !p.text) return;
-              if (p.thought === true) {
-                thoughts += p.text;
-                if (opts.onThought) opts.onThought(thoughts, chunkCount);
-              } else {
-                answer += p.text;
-                if (opts.onAnswer) opts.onAnswer(answer, chunkCount);
-              }
-            });
-
-            var gm = cand.groundingMetadata;
-            if (gm) {
-              if (Array.isArray(gm.webSearchQueries)) {
-                var changed = false;
-                gm.webSearchQueries.forEach(function (q) {
-                  if (q && !querySet[q]) { querySet[q] = true; changed = true; }
-                });
-                if (changed && opts.onQueries) opts.onQueries(Object.keys(querySet));
-              }
-              if (Array.isArray(gm.groundingChunks)) {
-                gm.groundingChunks.forEach(function (ch) {
-                  if (ch && ch.web && ch.web.uri && !sourceMap[ch.web.uri]) {
-                    sourceMap[ch.web.uri] = { title: ch.web.title || ch.web.uri, uri: ch.web.uri };
-                  }
-                });
-              }
-            }
-          }
-
-          while (true) {
-            var step = await reader.read();
-            if (step.done) break;
-            bumpChunkWatchdog();
-            buffer += decoder.decode(step.value, { stream: true });
-            var lines = buffer.split(/\r?\n/);
-            buffer = lines.pop() || '';
-            for (var li = 0; li < lines.length; li++) handleSseLine(lines[li]);
-          }
-          buffer += decoder.decode();
-          if (buffer.trim()) buffer.split(/\r?\n/).forEach(handleSseLine);
-
-          return {
-            model: opts.model,
-            httpStatus: 200,
-            latencyMs: Math.round(performance.now() - t0),
-            chunkCount: chunkCount,
-            thoughts: thoughts.trim(),
-            answer: answer.trim(),
-            queries: Object.keys(querySet),
-            sources: Object.keys(sourceMap).map(function (k) { return sourceMap[k]; })
-          };
-        } catch (err) {
-          if (opts.signal && opts.signal.aborted) {
-            var uErr = new Error('Scan stopped by user');
-            uErr.isUserAbort = true;
-            throw uErr;
-          }
-          if (abortMsg) {
-            var wdErr = new Error(abortMsg + ' (' + opts.model + ')');
-            wdErr.httpStatus = 408;
-            wdErr.beforeFirstByte = !gotFirstChunk;
-            throw wdErr;
-          }
-          err.beforeFirstByte = !gotFirstChunk;
-          throw err;
-        } finally {
-          clearTimeout(maxTimer);
-          clearTimeout(chunkTimer);
-          if (opts.signal) opts.signal.removeEventListener('abort', onParentAbort);
-        }
-      }
-
-      async function callStage3SseWithFallback(opts) {
+      // v6.2 STREAMLINED STAGE 3 FALLBACK: Selected Model -> gemini-3.8-flash (No 4-model loops)
+      async function callStage3Audit(opts) {
         var apiKey = (vault.geminiApiKey || '').trim();
         if (!apiKey) throw new Error('Missing Gemini API Key.');
 
-        var models = dedupeModels(settings.stage3Model, STAGE3_FALLBACKS);
-        var lastErr = null;
+        var chain = [settings.stage3Model];
+        if (settings.stage3Model !== 'gemini-3.8-flash') chain.push('gemini-3.8-flash');
 
-        for (var i = 0; i < models.length; i++) {
-          var m = models[i];
+        var lastErr = null;
+        for (var i = 0; i < chain.length; i++) {
+          var m = chain[i];
           try {
-            logTelemetry('Stage 3 SSE -> ' + m + ' (HIGH + google_search) | ' + opts.matchup);
-            return await geminiStreamOnce(Object.assign({}, opts, { apiKey: apiKey, model: m }));
+            logTelemetry('Stage 3 Audit -> ' + m + ' (MEDIUM + google_search, non-streaming) | ' + opts.matchup);
+            return await geminiGenerateOnce({
+              apiKey: apiKey,
+              model: m,
+              prompt: opts.prompt,
+              expectJson: false,
+              useSearch: true,
+              thinkingLevel: 'MEDIUM',
+              timeoutMs: 60000,
+              signal: opts.signal
+            });
           } catch (err) {
             if (err.isUserAbort) throw err;
             lastErr = err;
-            logTelemetry('Stage 3 SSE failed on ' + m + ': ' + err.message);
+            logTelemetry('Stage 3 failed on ' + m + ': ' + err.message);
             if (err.httpStatus === 401 || err.httpStatus === 403) throw err;
           }
         }
-        throw lastErr || new Error('Stage 3 Deep Reasoning failed across all fallback models');
+        throw lastErr || new Error('Stage 3 audit failed on primary and fallback models');
       }
 
       // =========================================================================
-      // 10. EXACT DRAFTKINGS ODDS MATCHING & CLIENT-SIDE MARKET-FIRST ENFORCEMENT
+      // 10. EXACT DK ODDS MATCHING & MARKET-FIRST REJECTION BADGES
       // =========================================================================
       function matchExactDkOdds(gameObj, pickStr, marketType, fallbackOdds) {
         var sel = String(pickStr || '').toLowerCase();
@@ -2759,24 +2862,23 @@ I'm diving into this market-first quantitative college basketball handicapping a
         return Number.isFinite(n) && n !== 0 ? n : -110;
       }
 
-      function normalizeRejectTag(rawTag, edgePct, floor) {
-        var t = String(rawTag || '').toLowerCase();
-        if (t.indexOf('consensus') >= 0 || t.indexOf('worse') >= 0 || t.indexOf('price') >= 0) return 'Worse Than Consensus';
-        if (t.indexOf('20') >= 0 || t.indexOf('chalk') >= 0 || t.indexOf('favorite') >= 0) return '20+ Pt Chalk Penalty';
-        if (t.indexOf('injury') >= 0 || t.indexOf('form') >= 0 || t.indexOf('contradict') >= 0) return 'Injury/Form Contradiction';
-        if (Number(edgePct) <= Number(floor)) return 'Below ' + Number(floor).toFixed(1) + '% Floor';
-        return rawTag ? String(rawTag) : ('Below ' + Number(floor).toFixed(1) + '% Floor');
+      function resolveRejectTag(parsed, edgePct, floor) {
+        if (parsed.worse_than_consensus === true) return 'Worse Than Consensus';
+        if (parsed.chalk_penalty === true) return '20+ Pt Chalk Penalty';
+        var t = String(parsed.reject_tag || '').toLowerCase();
+        if (t.indexOf('consensus') >= 0 || t.indexOf('worse') >= 0) return 'Worse Than Consensus';
+        if (t.indexOf('20') >= 0 || t.indexOf('chalk') >= 0) return '20+ Pt Chalk Penalty';
+        if (t.indexOf('error') >= 0) return 'Error';
+        return '< ' + Number(floor).toFixed(1) + '% Edge';
       }
 
       // =========================================================================
-      // 11. 3-STAGE MARKET-FIRST DEEP SCANNER PIPELINE
+      // 11. 3-STAGE MARKET-FIRST DEEP SCANNER PIPELINE (v6.2)
       // =========================================================================
       function setStagePill(idSuffix, stateClass, statusText) {
         var pill = document.getElementById('pillStage' + idSuffix);
         var st = document.getElementById('statusStage' + idSuffix);
-        if (pill) {
-          pill.className = 'stage-pill' + (stateClass ? (' ' + stateClass) : '');
-        }
+        if (pill) pill.className = 'stage-pill' + (stateClass ? (' ' + stateClass) : '');
         if (st) st.textContent = statusText;
       }
 
@@ -2787,23 +2889,34 @@ I'm diving into this market-first quantitative college basketball handicapping a
         document.getElementById('progressFill').style.width = Math.min(100, Math.max(0, pct)) + '%';
       }
 
-      function resetSseFeed(title) {
-        document.getElementById('sseFeedCard').classList.remove('hidden');
-        document.getElementById('sseFeedTitle').textContent = title;
-        document.getElementById('sseChunkBadge').textContent = '0 chunks';
-        document.getElementById('sseThoughtStream').textContent = 'Streaming live Google Search + flagship reasoning...';
-        var qWrap = document.getElementById('sseQueriesWrap');
-        qWrap.innerHTML = '';
-        qWrap.classList.add('hidden');
-        document.getElementById('sseFeedDot').classList.add('pulse-dot');
-      }
+      function renderResearchFeed() {
+        var card = document.getElementById('researchFeedCard');
+        var list = document.getElementById('researchFeedList');
+        var badge = document.getElementById('feedCountBadge');
+        if (!researchFeedItems.length) {
+          card.classList.add('hidden');
+          return;
+        }
+        card.classList.remove('hidden');
+        var doneCount = researchFeedItems.filter(function (x) { return x.status === 'passed' || x.status === 'rejected' || x.status === 'error'; }).length;
+        badge.textContent = doneCount + ' / ' + researchFeedItems.length;
 
-      function renderSseQueries(queries) {
-        var qWrap = document.getElementById('sseQueriesWrap');
-        if (!queries || !queries.length) return;
-        qWrap.classList.remove('hidden');
-        qWrap.innerHTML = queries.slice(0, 6).map(function (q) {
-          return '<span class="pill-mini pill-sky">&#128269; ' + escapeHtml(q) + '</span>';
+        list.innerHTML = researchFeedItems.map(function (item) {
+          var badgeHtml = '<span class="pill-mini pill-sky">Queued</span>';
+          if (item.status === 'auditing') badgeHtml = '<span class="pill-mini pill-amber">Auditing...</span>';
+          else if (item.status === 'passed') badgeHtml = '<span class="pill-mini pill-emerald">&#10003; PASS ' + escapeHtml(item.detail) + '</span>';
+          else if (item.status === 'rejected') badgeHtml = '<span class="pill-mini pill-red">&#10007; ' + escapeHtml(item.detail) + '</span>';
+          else if (item.status === 'error') badgeHtml = '<span class="pill-mini pill-red">&#10007; Error</span>';
+
+          return '<div class="feed-row ' + escapeHtml(item.status) + '">' +
+            '<div style="min-width:0;">' +
+              '<div style="font-weight:700;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' +
+                (item.isNewsRadar ? '&#128225; ' : '') + escapeHtml(item.matchup) +
+              '</div>' +
+              '<div class="mono" style="font-size:10px;color:var(--text-dim);">' + escapeHtml(item.sub) + '</div>' +
+            '</div>' +
+            '<div style="flex-shrink:0;">' + badgeHtml + '</div>' +
+          '</div>';
         }).join('');
       }
 
@@ -2822,14 +2935,14 @@ I'm diving into this market-first quantitative college basketball handicapping a
         document.getElementById('btnRunDeepScan').classList.add('hidden');
         document.getElementById('btnStopScan').classList.remove('hidden');
         document.getElementById('scanErrorBox').classList.add('hidden');
+        document.getElementById('progressPulse').classList.add('pulse-dot');
+        document.getElementById('feedPulseDot').classList.add('pulse-dot');
 
-        // Reset stage pills
         setStagePill('1', '', 'Waiting');
         setStagePill('2A', '', 'Waiting');
         setStagePill('2B', '', 'Waiting');
         setStagePill('3', '', 'Waiting');
 
-        // Start stopwatch & Screen Wake Lock
         scanStartMs = performance.now();
         var sw = document.getElementById('scanStopwatch');
         sw.classList.remove('hidden');
@@ -2843,17 +2956,18 @@ I'm diving into this market-first quantitative college basketball handicapping a
           var todayIso = todayIsoDate();
           var todayHuman = todayHumanDate();
           var floor = Number(settings.edgeFloor) || 5.0;
-          var maxFin = Math.min(8, Math.max(4, Number(settings.maxFinalists) || 7));
+          var maxFin = Math.min(7, Math.max(4, Number(settings.maxFinalists) || 7));
 
-          // Reset today's card for fresh live streaming
           cardState.slateDate = todayIso;
           cardState.verifiedPicks = [];
           cardState.rejectedPicks = [];
           cardState.customStakes = {};
+          researchFeedItems = [];
           saveCardCache();
+          renderResearchFeed();
           renderAll();
 
-          logTelemetry('=== START v6.1 MARKET-FIRST DEEP SCAN (' + todayHuman + ') ===');
+          logTelemetry('=== START v6.2 MARKET-FIRST DEEP SCAN (' + todayHuman + ') ===');
 
           // ---------------- STAGE 1: DRAFTKINGS PRE-TIP ODDS ----------------
           setStagePill('1', 'active', 'Fetching...');
@@ -2875,30 +2989,27 @@ I'm diving into this market-first quantitative college basketball handicapping a
           dkGames.forEach(function (g) { gameMap[g.id] = g; });
           var compactBoard = dkGames.map(formatCompactGameRow).join('\n');
 
-          // ---------------- STAGE 2A: SITUATIONAL & PRICE TRIAGE ----------------
+          // ---------------- STAGE 2A: FAST MATH & SITUATIONAL TRIAGE ----------------
           setStagePill('2A', 'active', 'Screening...');
-          setProgress('Stage 2A • Situational & Reduced-Vig Triage (' + settings.stage2Model + ')...', 18);
+          setProgress('Stage 2A • Fast Math & Situational Triage (' + settings.stage2Model + ')...', 18);
 
           var prompt2A =
             'You are a sharp, market-first NCAA Division I men\'s college basketball handicapper.\n' +
-            'Today is ' + todayHuman + ' (2026-27 season). Scan ALL ' + dkGames.length + ' pre-tip DraftKings games below and shortlist the top 6 to ' + maxFin + ' highest-potential spread or total candidates.\n\n' +
-            'EXPLICITLY PRIORITIZE:\n' +
-            '1. Reduced-vig DraftKings outliers (-105, -104, -103, -106) that lower breakeven probability.\n' +
-            '2. Situational edges: MTE/tournament fatigue (3 games in 3 days, OT turnarounds from yesterday, neutral-site/venue familiarity).\n' +
-            '3. Structural total mismatches (dual-crawl tempo + low free-throw rate Unders, or extreme pace/shooting mismatches).\n' +
-            '4. Market overreactions and contrarian fades.\n' +
-            'EXPLICITLY DE-PRIORITIZE: 20.0+ point favorites unless there is an unmistakable pricing or structural anomaly.\n\n' +
+            'Today is ' + todayHuman + ' (2026-27 season). Scan ALL ' + dkGames.length + ' pre-tip DraftKings games below and shortlist the top 5 to ' + maxFin + ' highest-potential spread or total candidates.\n\n' +
+            'PRIORITIZE:\n' +
+            '1. Reduced-vig DraftKings outliers (-105, -104, -103, -106).\n' +
+            '2. MTE/tournament fatigue (3 games in 3 days, OT turnarounds from yesterday).\n' +
+            '3. Structural pace and free-throw rate mismatches.\n' +
+            'DE-PRIORITIZE: 20.0+ point favorites unless there is an unmistakable pricing or injury anomaly.\n\n' +
             'Return ONLY valid JSON:\n' +
             '{"candidates":[{"id":"exact_game_id","matchup":"Away at Home","lean":"Team +6.5 or Under 135.5","reason":"1 concise sentence"}]}\n\n' +
             'LIVE DRAFTKINGS PRE-TIP BOARD:\n' + compactBoard;
 
-          var res2A = await callStage2WithFallback({
+          var res2A = await callStage2({
             label: 'Stage 2A Triage',
-            preferredModel: settings.stage2Model,
             prompt: prompt2A,
             expectJson: true,
             useSearch: false,
-            thinkingLevel: 'MEDIUM',
             timeoutMs: 45000,
             signal: signal
           });
@@ -2910,26 +3021,24 @@ I'm diving into this market-first quantitative college basketball handicapping a
 
           // ---------------- STAGE 2B: GLOBAL NEWS & INJURY RADAR ----------------
           setStagePill('2B', 'active', 'Searching...');
-          setProgress('Stage 2B • Live CBB Injury, MTE Fatigue & Sharp Steam Radar...', 28);
+          setProgress('Stage 2B • Global News & Injury Radar (' + settings.stage2Model + ')...', 28);
 
           var matchupList = dkGames.map(function (g) { return g.id + ': ' + g.matchup; }).join('\n');
           var prompt2B =
             'Use Google Search right now to sweep NCAA men\'s college basketball news for ' + todayHuman + ': ' +
-            'injury reports, late scratches, key player returns, MTE schedule fatigue (OT games yesterday or 3 games in 3 days), and sharp sportsbook steam moves.\n' +
-            'Match your live findings ONLY to the exact DraftKings matchups below. Flag up to 3 games with verified material news/fatigue/steam (or empty array if none).\n\n' +
+            'injury reports, late scratches, key player returns, MTE fatigue (OT yesterday or 3-in-3), and sharp steam moves.\n' +
+            'Match your live findings ONLY to the exact DraftKings matchups below. Flag up to 3 games with verified material news/steam.\n\n' +
             'End your response with a fenced ```json block ONLY:\n' +
             '```json\n{"newsHits":[{"id":"exact_game_id","matchup":"Away at Home","newsSummary":"1-2 concrete sentences"}]}\n```\n\n' +
             'TODAY\'S DRAFTKINGS MATCHUPS:\n' + matchupList;
 
           var list2B = [];
           try {
-            var res2B = await callStage2WithFallback({
+            var res2B = await callStage2({
               label: 'Stage 2B News Radar',
-              preferredModel: settings.stage2Model,
               prompt: prompt2B,
               expectJson: false,
               useSearch: true,
-              thinkingLevel: 'LOW',
               timeoutMs: 45000,
               signal: signal
             });
@@ -2943,17 +3052,17 @@ I'm diving into this market-first quantitative college basketball handicapping a
             logTelemetry('Stage 2B non-fatal warning: ' + err2B.message);
           }
 
-          // Merge & Deduplicate Finalists (Promote Track 2B News hits first, cap at 8)
+          // Merge & Deduplicate Finalists (News hits first, hard cap 7)
           var finalists = [];
           var seen = {};
           list2B.forEach(function (h) {
-            if (!h || !gameMap[h.id] || seen[h.id] || finalists.length >= 8) return;
+            if (!h || !gameMap[h.id] || seen[h.id] || finalists.length >= maxFin) return;
             seen[h.id] = true;
             finalists.push({
               id: h.id,
               game: gameMap[h.id],
               isNewsRadar: true,
-              trigger: 'NEWS_RADAR: ' + (h.newsSummary || 'Breaking injury/fatigue/steam hit')
+              trigger: 'NEWS_RADAR: ' + (h.newsSummary || 'Breaking injury/steam hit')
             });
           });
           list2A.forEach(function (c) {
@@ -2973,9 +3082,13 @@ I'm diving into this market-first quantitative college basketball handicapping a
             });
           }
 
-          logTelemetry('Stage 2 merged ' + finalists.length + ' finalist(s) for Stage 3 Market-First SSE audit.');
+          researchFeedItems = finalists.map(function (f) {
+            return { id: f.id, matchup: f.game.matchup, isNewsRadar: f.isNewsRadar, status: 'queued', sub: f.game.tipTimeET, detail: '' };
+          });
+          renderResearchFeed();
+          logTelemetry('Stage 2 merged ' + finalists.length + ' finalist(s) for Stage 3 non-streaming audit.');
 
-          // ---------------- STAGE 3: 1-BY-1 FLAGSHIP DEEP REASONING & SHARP AUDIT ----------------
+          // ---------------- STAGE 3: 1-BY-1 NON-STREAMING DEEP AUDIT ----------------
           setStagePill('3', 'active', '0 / ' + finalists.length);
 
           for (var idx = 0; idx < finalists.length; idx++) {
@@ -2988,11 +3101,14 @@ I'm diving into this market-first quantitative college basketball handicapping a
             var fin = finalists[idx];
             var g = fin.game;
             var n = idx + 1;
-            var pct = 35 + Math.round((idx / finalists.length) * 62);
+            var pct = 34 + Math.round((idx / finalists.length) * 63);
+
+            researchFeedItems[idx].status = 'auditing';
+            researchFeedItems[idx].sub = 'Searching consensus & 2026-27 form...';
+            renderResearchFeed();
 
             setProgress('Stage 3 • Auditing ' + n + '/' + finalists.length + ': ' + g.matchup, pct);
             setStagePill('3', 'active', n + ' / ' + finalists.length);
-            resetSseFeed('Deep Audit (' + n + '/' + finalists.length + '): ' + g.matchup);
 
             var linesBlock =
               '- Away Spread: ' + (g.awaySpread ? (g.awaySpread.team + ' ' + (g.awaySpread.point > 0 ? '+' : '') + g.awaySpread.point + ' (' + formatAmericanOdds(g.awaySpread.price) + ')') : 'N/A') + '\n' +
@@ -3001,23 +3117,22 @@ I'm diving into this market-first quantitative college basketball handicapping a
               '- Under: ' + (g.under ? ('Under ' + g.under.point + ' (' + formatAmericanOdds(g.under.price) + ')') : 'N/A');
 
             var prompt3 =
-              'You are a strict, contrarian-informed, market-first quantitative college basketball handicapper.\n' +
+              'You are a strict, market-first quantitative college basketball handicapper.\n' +
               'Today is ' + todayHuman + ' (2026-27 NCAA D-I Men\'s Basketball Season).\n\n' +
               'MATCHUP: ' + g.matchup + '\n' +
               'TIP TIME: ' + g.tipTimeET + '\n' +
               'TRIGGER: ' + fin.trigger + '\n\n' +
               'EXACT DRAFTKINGS LINES & JUICE:\n' + linesBlock + '\n\n' +
-              'MANDATORY MARKET-FIRST AUDIT RULES (USE GOOGLE SEARCH THOROUGHLY):\n' +
-              '1. SHARP-LINE PRICE CHECK (AUTO-REJECT BAD NUMBERS): Search live consensus and sharp sportsbook lines (Circa, Pinnacle, FanDuel, BetMGM, Action Network / ESPN consensus) for this matchup. If DraftKings\' line/price on your candidate play is WORSE than market consensus (e.g., laying -22.5 when consensus is -20.5, or laying -111 against sharp buyback on the other side), you MUST set "pass": false and "reject_tag": "Worse Than Consensus".\n' +
-              '2. BIG-FAVORITE PENALTY (20+ POINTS): If the candidate play involves laying 20.0 or more points as a favorite, apply a strict garbage-time/backdoor variance penalty and set "pass": false, "reject_tag": "20+ Pt Chalk Penalty" UNLESS live search verifies a >= 1.5 point discount vs. market consensus OR a verified major injury/roster mismatch not priced into the line.\n' +
-              '3. SITUATIONAL & 2026-27 FORM VERIFICATION: Verify live 2026-27 team records, recent scores/margins, KenPom/BartTorvik efficiency, pace/tempo, free-throw rate profiles, MTE rest/OT fatigue (3-in-3 or OT yesterday), venue context, and live injury reports.\n' +
-              '4. STRICT EDGE MATH: Evaluate all 4 exact DraftKings markets above and pick the SINGLE best candidate. Compute true "model_fair_line", true "model_prob" (0-100), exact "dk_implied_prob" from DraftKings American odds, and "edge_pct" = model_prob - dk_implied_prob.\n' +
-              'Only set "pass": true if edge_pct > ' + floor.toFixed(1) + ' AND it passes Rules 1, 2, and 3.\n\n' +
-              'END your response with a strict fenced ```json block matching this EXACT schema:\n' +
+              'MANDATORY MARKET-FIRST AUDIT RULES (USE GOOGLE SEARCH):\n' +
+              '1. SHARP-LINE PRICE CHECK: Search live consensus/sharp lines (Circa, Pinnacle, FanDuel, BetMGM). If DraftKings\' line/price on your candidate play is WORSE than consensus, you MUST set "pass": false and "worse_than_consensus": true.\n' +
+              '2. 20+ PT CHALK PENALTY: If the candidate play lays 20.0 or more points as a favorite, you MUST set "pass": false and "chalk_penalty": true UNLESS live search verifies a >= 1.5 point discount vs. consensus OR a major unpriced injury mismatch.\n' +
+              '3. STRICT EDGE FLOOR: Verify live 2026-27 records, recent scores, pace/FT-rate, MTE fatigue, and injuries. Pick the SINGLE best DraftKings market above. Only set "pass": true if verified edge_pct > ' + floor.toFixed(1) + ' AND both Rules 1 and 2 pass.\n\n' +
+              'Return a strict fenced ```json block matching this EXACT schema:\n' +
               '```json\n' +
               '{\n' +
               '  "pass": true,\n' +
-              '  "reject_tag": "",\n' +
+              '  "worse_than_consensus": false,\n' +
+              '  "chalk_penalty": false,\n' +
               '  "matchup": "' + g.matchup.replace(/"/g, '') + '",\n' +
               '  "pick": "Exact Team +6.5 or Under 135.5",\n' +
               '  "market_type": "spread",\n' +
@@ -3026,33 +3141,18 @@ I'm diving into this market-first quantitative college basketball handicapping a
               '  "model_prob": 58.5,\n' +
               '  "dk_implied_prob": 51.2,\n' +
               '  "edge_pct": 7.3,\n' +
-              '  "consensus_note": "Beats Consensus (+6.0 / -110)" ,\n' +
-              '  "thesis": "2-3 concrete sentences covering sharp-line check, situational/rest/pace edge, and 2026-27 form.",\n' +
+              '  "consensus_note": "Beats Consensus (+6.0 / -110)",\n' +
+              '  "thesis": "2-3 concrete sentences covering sharp-line check, situational/pace edge, and 2026-27 form.",\n' +
               '  "injury_note": "Verified injury/lineup status",\n' +
               '  "rejection_reason": ""\n' +
               '}\n' +
               '```';
 
             try {
-              var s3 = await callStage3SseWithFallback({
+              var s3 = await callStage3Audit({
                 matchup: g.matchup,
                 prompt: prompt3,
-                signal: signal,
-                onThought: function (fullThoughts, chunks) {
-                  var box = document.getElementById('sseThoughtStream');
-                  box.textContent = fullThoughts;
-                  box.scrollTop = box.scrollHeight;
-                  document.getElementById('sseChunkBadge').textContent = chunks + ' chunks';
-                },
-                onAnswer: function (fullAns, chunks) {
-                  var box = document.getElementById('sseThoughtStream');
-                  if (!box.textContent || box.textContent.indexOf('Streaming live Google Search') === 0) {
-                    box.textContent = fullAns;
-                    box.scrollTop = box.scrollHeight;
-                  }
-                  document.getElementById('sseChunkBadge').textContent = chunks + ' chunks';
-                },
-                onQueries: renderSseQueries
+                signal: signal
               });
 
               var p = extractBalancedJson(s3.answer);
@@ -3065,8 +3165,8 @@ I'm diving into this market-first quantitative college basketball handicapping a
               modelProb = Number(modelProb.toFixed(1));
               var edgePct = Number((modelProb - dkImp).toFixed(1));
 
-              var passed = (p.pass === true) && (edgePct > floor);
-              var rejectTag = passed ? '' : normalizeRejectTag(p.reject_tag, edgePct, floor);
+              var passed = (p.pass === true) && (p.worse_than_consensus !== true) && (p.chalk_penalty !== true) && (edgePct > floor);
+              var rejectTag = passed ? '' : resolveRejectTag(p, edgePct, floor);
 
               var item = {
                 id: g.id,
@@ -3088,25 +3188,34 @@ I'm diving into this market-first quantitative college basketball handicapping a
                 isNewsRadar: fin.isNewsRadar,
                 modelUsed: s3.model,
                 latencyMs: s3.latencyMs,
-                chunkCount: s3.chunkCount,
                 sources: s3.sources || []
               };
 
               if (passed) {
                 cardState.verifiedPicks.push(item);
                 cardState.verifiedPicks.sort(function (a, b) { return b.edge_pct - a.edge_pct; });
-                logTelemetry('PASS (' + s3.model + ', ' + s3.chunkCount + ' chunks, ' + (s3.latencyMs / 1000).toFixed(1) + 's): ' + item.pick + ' (' + formatAmericanOdds(item.dk_odds) + ') +' + item.edge_pct.toFixed(1) + '%');
+                researchFeedItems[idx].status = 'passed';
+                researchFeedItems[idx].sub = item.pick + ' (' + formatAmericanOdds(item.dk_odds) + ') • ' + (s3.latencyMs / 1000).toFixed(1) + 's';
+                researchFeedItems[idx].detail = '+' + item.edge_pct.toFixed(1) + '%';
+                logTelemetry('PASS (' + s3.model + ', ' + (s3.latencyMs / 1000).toFixed(1) + 's): ' + item.pick + ' +' + item.edge_pct.toFixed(1) + '%');
               } else {
                 cardState.rejectedPicks.push(item);
                 cardState.rejectedPicks.sort(function (a, b) { return b.edge_pct - a.edge_pct; });
-                logTelemetry('REJECT [' + item.reject_tag + '] (' + s3.model + ', ' + (s3.latencyMs / 1000).toFixed(1) + 's): ' + item.matchup + ' — ' + item.rejection_reason);
+                researchFeedItems[idx].status = 'rejected';
+                researchFeedItems[idx].sub = s3.model + ' • ' + (s3.latencyMs / 1000).toFixed(1) + 's';
+                researchFeedItems[idx].detail = item.reject_tag;
+                logTelemetry('REJECT [' + item.reject_tag + '] (' + s3.model + ', ' + (s3.latencyMs / 1000).toFixed(1) + 's): ' + item.matchup);
               }
 
               saveCardCache();
+              renderResearchFeed();
               renderAll();
             } catch (gErr) {
               if (gErr.isUserAbort) throw gErr;
               logTelemetry('Finalist error on ' + g.matchup + ': ' + gErr.message);
+              researchFeedItems[idx].status = 'error';
+              researchFeedItems[idx].sub = gErr.message;
+              researchFeedItems[idx].detail = 'Error';
               cardState.rejectedPicks.push({
                 id: g.id,
                 matchup: g.matchup,
@@ -3119,16 +3228,17 @@ I'm diving into this market-first quantitative college basketball handicapping a
                 dk_implied_prob: 52.4,
                 edge_pct: 0.0,
                 consensus_note: 'Unverified',
-                thesis: 'Error during Stage 3 SSE audit.',
+                thesis: 'Error during Stage 3 audit.',
                 injury_note: 'Unverified',
                 pass: false,
-                reject_tag: 'Injury/Form Contradiction',
+                reject_tag: 'Error',
                 rejection_reason: gErr.message,
                 isNewsRadar: fin.isNewsRadar,
                 modelUsed: settings.stage3Model,
                 sources: []
               });
               saveCardCache();
+              renderResearchFeed();
               renderAll();
             }
           }
@@ -3136,9 +3246,9 @@ I'm diving into this market-first quantitative college basketball handicapping a
           var totalSec = ((performance.now() - scanStartMs) / 1000).toFixed(1);
           setStagePill('3', 'done', cardState.verifiedPicks.length + ' Passed • ' + cardState.rejectedPicks.length + ' Cut');
           setProgress('Deep Scan Complete in ' + totalSec + 's — ' + cardState.verifiedPicks.length + ' Verified Play(s)', 100);
-          document.getElementById('sseFeedDot').classList.remove('pulse-dot');
           document.getElementById('progressPulse').classList.remove('pulse-dot');
-          showToast('Scan complete: ' + cardState.verifiedPicks.length + ' verified play(s)!');
+          document.getElementById('feedPulseDot').classList.remove('pulse-dot');
+          showToast('Scan complete in ' + totalSec + 's: ' + cardState.verifiedPicks.length + ' verified play(s)!');
         } catch (err) {
           if (err.isUserAbort) {
             setStagePill('3', 'fail', 'Stopped');
@@ -3211,10 +3321,8 @@ I'm diving into this market-first quantitative college basketball handicapping a
             ? activePlays.reduce(function (acc, p) { return acc + Number(p.edge_pct); }, 0) / activePlays.length
             : 0;
 
-          // Header & KPI Strip
           var keysReady = Boolean(vault.oddsApiKey && vault.geminiApiKey);
-          var dot = document.getElementById('apiKeyDot');
-          dot.className = 'status-dot' + (keysReady ? ' ready' : '');
+          document.getElementById('apiKeyDot').className = 'status-dot' + (keysReady ? ' ready' : '');
 
           document.getElementById('headerFloorPill').textContent = 'Floor: >' + floor.toFixed(1) + '%';
           document.getElementById('kpiBankroll').textContent = '$' + Number(settings.rollingBankroll).toFixed(2);
@@ -3229,17 +3337,14 @@ I'm diving into this market-first quantitative college basketball handicapping a
           document.getElementById('slateDateBadge').textContent = 'Slate: ' + cardState.slateDate;
           document.getElementById('navPlayBadge').textContent = String(activePlays.length);
           document.getElementById('cachedSlateCount').textContent = String(cachedRawDkGames.length);
-          if (vault.migratedFrom) {
-            document.getElementById('vaultStatusBadge').textContent = 'Migrated ✓';
-          }
+          if (vault.migratedFrom) document.getElementById('vaultStatusBadge').textContent = 'Migrated ✓';
 
-          // Verified Plays
           var listEl = document.getElementById('verifiedPicksList');
           if (!activePlays.length) {
             listEl.innerHTML =
               '<div class="empty-state">' +
                 '<h3>No Verified Plays Above &gt;' + floor.toFixed(1) + '% Edge</h3>' +
-                '<p>Tap <strong style="color:var(--emerald-bright);">Run Deep Scan</strong> above to run live DraftKings odds + Market-First flagship reasoning, or import a JSON card in <strong>Setup &amp; Bridge</strong>.</p>' +
+                '<p>Tap <strong style="color:var(--emerald-bright);">Run Market-First Deep Scan</strong> above to audit live DraftKings lines, or import a JSON card in <strong>Setup &amp; Bridge</strong>.</p>' +
               '</div>';
           } else {
             listEl.innerHTML = activePlays.map(function (p) {
@@ -3308,10 +3413,9 @@ I'm diving into this market-first quantitative college basketball handicapping a
             }).join('');
           }
 
-          // Rejected / Audit Tray
           var fellBelow = cardState.verifiedPicks.filter(function (p) { return Number(p.edge_pct) <= floor; }).map(function (p) {
             return Object.assign({}, p, {
-              reject_tag: 'Below ' + floor.toFixed(1) + '% Floor',
+              reject_tag: '< ' + floor.toFixed(1) + '% Edge',
               rejection_reason: 'Edge +' + Number(p.edge_pct).toFixed(1) + '% is at or below current >' + floor.toFixed(1) + '% floor.'
             });
           });
@@ -3412,8 +3516,8 @@ I'm diving into this market-first quantitative college basketball handicapping a
             prompt: 'Reply ONLY with {"ok":true}',
             expectJson: true,
             useSearch: false,
-            thinkingLevel: 'LOW',
-            timeoutMs: 25000
+            thinkingLevel: 'MEDIUM',
+            timeoutMs: 30000
           });
           appendTestLine('[OK] Stage ' + tierNum + ' (' + r.model + '): HTTP ' + r.httpStatus + ' (' + r.latencyMs + 'ms)');
         } catch (err) {
@@ -3486,14 +3590,13 @@ I'm diving into this market-first quantitative college basketball handicapping a
       }
 
       // =========================================================================
-      // 14. BIND ALL UI LISTENERS CLEANLY INSIDE DOMContentLoaded
+      // 14. BIND ALL UI LISTENERS FIRST INSIDE DOMContentLoaded
       // =========================================================================
       function bindAllEvents() {
         document.getElementById('btnDismissGlobalError').addEventListener('click', function () {
           document.getElementById('globalErrorBanner').classList.add('hidden');
         });
 
-        // Header Utility Bar
         document.getElementById('btnCheckUpdate').addEventListener('click', handleCheckForUpdate);
         document.getElementById('btnForceReloadNow').addEventListener('click', function () {
           window.location.replace(window.location.pathname + '?v=' + Date.now());
@@ -3522,14 +3625,12 @@ I'm diving into this market-first quantitative college basketball handicapping a
           switchTab('tabSetup');
         });
 
-        // Bottom 2-Tab Navigation
         document.querySelectorAll('.nav-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
             switchTab(btn.getAttribute('data-tab'));
           });
         });
 
-        // KPI Cards -> Risk Modal
         document.querySelectorAll('[data-open-risk]').forEach(function (card) {
           card.addEventListener('click', function () {
             document.getElementById('mBankroll').value = settings.rollingBankroll;
@@ -3574,7 +3675,7 @@ I'm diving into this market-first quantitative college basketball handicapping a
           if (Number.isFinite(mb) && mb >= 0) settings.maxSingleBet = mb;
           if (Number.isFinite(ef) && ef >= 0) settings.edgeFloor = ef;
           if (Number.isFinite(rd) && rd > 0) settings.stakeRounding = rd;
-          if (Number.isFinite(mf)) settings.maxFinalists = Math.min(8, Math.max(4, mf));
+          if (Number.isFinite(mf)) settings.maxFinalists = Math.min(7, Math.max(4, mf));
 
           saveVaultAndSettings();
           renderAll();
@@ -3582,7 +3683,6 @@ I'm diving into this market-first quantitative college basketball handicapping a
           showToast('Bankroll & sizing rules updated!');
         });
 
-        // Scanner Hero Controls
         document.getElementById('btnRunDeepScan').addEventListener('click', runDeepScan);
         document.getElementById('btnRetryScan').addEventListener('click', runDeepScan);
         document.getElementById('btnErrorCopyDk').addEventListener('click', copyCachedDk);
@@ -3595,15 +3695,11 @@ I'm diving into this market-first quantitative college basketball handicapping a
           cardState.verifiedPicks = [];
           cardState.rejectedPicks = [];
           cardState.customStakes = {};
+          researchFeedItems = [];
           saveCardCache();
+          renderResearchFeed();
           renderAll();
           showToast('Today\'s Card & Audit Tray cleared.');
-        });
-
-        document.getElementById('btnToggleSseFeed').addEventListener('click', function () {
-          sseFeedOpen = !sseFeedOpen;
-          document.getElementById('sseBodyWrap').classList.toggle('hidden', !sseFeedOpen);
-          document.getElementById('btnToggleSseFeed').textContent = sseFeedOpen ? 'Hide' : 'Show';
         });
 
         document.getElementById('btnCopyCardSummary').addEventListener('click', function () {
@@ -3625,7 +3721,6 @@ I'm diving into this market-first quantitative college basketball handicapping a
           renderAll();
         });
 
-        // Delegated Events on Verified Picks
         var picksList = document.getElementById('verifiedPicksList');
         picksList.addEventListener('input', function (e) {
           var id = e.target.getAttribute('data-stake-id');
@@ -3660,7 +3755,6 @@ I'm diving into this market-first quantitative college basketball handicapping a
           }
         });
 
-        // Setup & Bridge Controls
         document.querySelectorAll('[data-toggle-secret]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var inp = document.getElementById(btn.getAttribute('data-toggle-secret'));
@@ -3776,7 +3870,6 @@ I'm diving into this market-first quantitative college basketball handicapping a
 
         document.getElementById('btnDeployGithub').addEventListener('click', deployToGithub);
 
-        // Telemetry Controls
         document.getElementById('btnToggleTelemetry').addEventListener('click', function () {
           telemetryOpen = !telemetryOpen;
           document.getElementById('telemetryWrap').classList.toggle('hidden', !telemetryOpen);
@@ -3816,7 +3909,7 @@ I'm diving into this market-first quantitative college basketball handicapping a
           updateClock();
           setInterval(updateClock, 15000);
           renderAll();
-          logTelemetry('v6.1 ready. Zero external CDNs. Stage2=' + settings.stage2Model + ', Stage3=' + settings.stage3Model + ' (Market-First Rules Active).');
+          logTelemetry('v6.2 ready (Non-Streaming Stage 3). Stage2=' + settings.stage2Model + ', Stage3=' + settings.stage3Model + '.');
         } catch (err) {
           showDiagnosticError('Initial Render Error: ' + err.message);
         }
