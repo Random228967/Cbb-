@@ -334,6 +334,18 @@
       gap: 10px;
     }
 
+    .pipeline-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(11, 15, 23, 0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
     .pipeline-steps {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -839,12 +851,24 @@
               <span class="badge badge-cyan mono">DraftKings API + gemini-3.8-flash</span>
             </div>
             <div style="font-size:12px;color:var(--muted);margin-top:3px;">
-              Fetches pre-tip DraftKings lines, scans last-12h injury reports &amp; Four Factors efficiency, and enforces the hard &gt;5.0% edge gate.
+              Filters pre-tip DraftKings lines, auto-batches 8 games/request for fast iOS Safari grounding, and enforces the hard &gt;5.0% edge gate.
             </div>
           </div>
           <button type="button" class="btn btn-emerald" id="btnMainRunAnalysis">
             &#9889; Run Full Live Analysis
           </button>
+        </div>
+
+        <!-- Slate Window & Auto-Batch Config Bar -->
+        <div class="pipeline-controls">
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+            <label for="selectSlateWindow" style="font-size:11.5px;font-weight:700;color:var(--muted);">Slate Window:</label>
+            <select id="selectSlateWindow" class="select" style="width:auto;padding:5px 9px;font-size:12px;">
+              <option value="24h">Next 24h Only (Recommended)</option>
+              <option value="all">All Upcoming Pre-Tip</option>
+            </select>
+          </div>
+          <span class="badge badge-slate mono" style="font-size:10.5px;">Auto-Batch: 8 games/req &bull; 35s timeout</span>
         </div>
 
         <div class="pipeline-steps">
@@ -853,14 +877,14 @@
               <span>Stage 1: DraftKings Odds</span>
               <span id="step1State" class="mono" style="color:var(--muted);">Ready</span>
             </div>
-            <div id="step1Detail" style="color:var(--muted);">Live NCAAB spreads, totals &amp; tipoff cutoff</div>
+            <div id="step1Detail" style="color:var(--muted);">Live NCAAB spreads, totals &amp; 24h tipoff filter</div>
           </div>
           <div class="step-box" id="step2Box">
             <div class="step-title">
               <span>Stage 2: Injury &amp; Model Scan</span>
               <span id="step2State" class="mono" style="color:var(--muted);">Ready</span>
             </div>
-            <div id="step2Detail" style="color:var(--muted);">GTD/Out starters, Four Factors &amp; travel spots</div>
+            <div id="step2Detail" style="color:var(--muted);">Auto-batched GTD/Out starters &amp; Four Factors</div>
           </div>
           <div class="step-box" id="step3Box">
             <div class="step-title">
@@ -871,13 +895,14 @@
           </div>
         </div>
 
-        <!-- Grounding Billing Fallback Banner -->
+        <!-- Grounding / Timeout Fallback & Partial Batch Retry Banner -->
         <div id="groundingFallbackBanner" class="hidden" style="background:rgba(245,158,11,0.12);border:1px solid var(--amber-border);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;">
           <div style="font-size:12px;color:#fbbf24;font-weight:700;" id="groundingFallbackMsg">
-            Google Search grounding on gemini-3.8-flash requires Pay-as-you-go billing in Google AI Studio.
+            Some batches encountered a timeout or grounding restriction.
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-amber btn-sm" id="btnFallbackNoSearch">Run Model Without Web Grounding</button>
+            <button type="button" class="btn btn-emerald-soft btn-sm hidden" id="btnRetryFailedBatches">&#128260; Retry Failed Batch(es)</button>
+            <button type="button" class="btn btn-amber btn-sm" id="btnFallbackNoSearch">Run Remaining Without Web Grounding</button>
             <button type="button" class="btn btn-cyan btn-sm" id="btnFallbackCopyBridge">Copy Enriched Prompt to AI Bridge</button>
           </div>
         </div>
@@ -1364,11 +1389,71 @@
 
     const MIN_EDGE = 5.0; // Hard floor: strictly > 5.0% required
     const GEMINI_MODEL = 'gemini-3.8-flash';
+    const BATCH_SIZE = 8; // 8 games per Gemini grounding call prevents iOS Safari 60s timeout
+    const BATCH_TIMEOUT_MS = 35000; // 35-second per-batch AbortController timeout
 
     // =========================================================================
-    // 2. LATE-NIGHT NOV 27, 2026 STARTER SLATE (10:34 PM EST)
+    // 2. SATURDAY NOV 28, 2026 STARTER SLATE (FRIDAY NIGHT NOV 27, 10:51 PM EST)
     // =========================================================================
-    const DEFAULT_SLATE_NOV27 = [
+    const DEFAULT_SLATE_NOV28 = [
+      {
+        id: 'prin-stthom-20261128',
+        matchup: 'Princeton vs. St. Thomas',
+        selection: 'Princeton +1.5',
+        team: 'Princeton',
+        opponent: 'St. Thomas',
+        market: 'Spread',
+        line: 1.5,
+        odds: -110,
+        fairProb: 59.3,
+        impliedProb: 52.4,
+        edge: 6.9,
+        fairLine: 'PRIN -1.8',
+        tipTime: 'Sat Nov 28 • 12:00 PM EST • Schoenecker Arena, St. Paul, MN',
+        injuryStatus: 'Clean — Verified',
+        injuryNotes: 'Full Tigers starting backcourt cleared; no late-week travel scratches reported.',
+        angle: 'Princeton\'s disciplined half-court motion offense and defensive rebounding rate neutralize St. Thomas\'s perimeter-heavy 3PT variance.',
+        status: 'upcoming'
+      },
+      {
+        id: 'lib-uncw-20261128',
+        matchup: 'Liberty vs. UNC Wilmington',
+        selection: 'Liberty -2.5',
+        team: 'Liberty',
+        opponent: 'UNC Wilmington',
+        market: 'Spread',
+        line: -2.5,
+        odds: -110,
+        fairProb: 58.6,
+        impliedProb: 52.4,
+        edge: 6.2,
+        fairLine: 'LIB -5.1',
+        tipTime: 'Sat Nov 28 • 3:00 PM EST • Trask Coliseum, Wilmington, NC',
+        injuryStatus: 'Clean — Verified',
+        injuryNotes: 'All primary rotation guards active for Liberty; UNCW frontcourt depth monitored.',
+        angle: 'Elite eFG% efficiency and low turnover rate give Liberty a clean possession advantage in a controlled-tempo road spot.',
+        status: 'upcoming'
+      },
+      {
+        id: 'unt-bsu-20261128',
+        matchup: 'North Texas vs. Boise State',
+        selection: 'Under 134.5',
+        team: 'Under',
+        opponent: 'Boise State',
+        market: 'Total',
+        line: 134.5,
+        odds: -110,
+        fairProb: 57.9,
+        impliedProb: 52.4,
+        edge: 5.5,
+        fairLine: 'Total 129.8',
+        tipTime: 'Sat Nov 28 • 3:30 PM EST • ExtraMile Arena, Boise, ID',
+        injuryStatus: 'Clean — Verified',
+        injuryNotes: 'Both defensive units at full strength; bottom-30 adjusted tempo matchup.',
+        angle: 'North Texas ranks bottom-15 nationally in pace and forces late-shot-clock possessions against Boise State\'s physical half-court defense.',
+        status: 'upcoming'
+      },
+      // Audit Tray Items (Filtered <= 5.0% or Completed Nov 27 Games)
       {
         id: 'ttu-sdsu-20261127',
         matchup: 'Texas Tech vs. San Diego State',
@@ -1378,54 +1463,15 @@
         market: 'Spread',
         line: -2.5,
         odds: -110,
-        fairProb: 59.1,
+        fairProb: 56.3,
         impliedProb: 52.4,
-        edge: 6.7,
-        fairLine: 'TTU -5.1',
+        edge: 3.9,
+        fairLine: 'TTU -4.1',
         tipTime: '11:30 PM EST • Michelob ULTRA Arena, Las Vegas, NV',
         injuryStatus: 'Clean — Verified',
-        injuryNotes: 'Full primary rotation cleared for late Vegas tipoff.',
-        angle: 'Half-court offensive efficiency and perimeter shooting edge against SDSU\'s transition-reliant defense in late-night neutral spot.',
+        injuryNotes: 'Full rotation active; line moved to -2.5 compressing edge below 5.0% floor.',
+        angle: '+3.9% edge — below hard >5.0% minimum floor.',
         status: 'upcoming'
-      },
-      // Audit Tray Items (Already Started / Completed Earlier on Nov 27, 2026)
-      {
-        id: 'wvu-unc-20261127',
-        matchup: 'West Virginia vs. North Carolina',
-        selection: 'West Virginia -2.5',
-        team: 'West Virginia',
-        opponent: 'North Carolina',
-        market: 'Spread',
-        line: -2.5,
-        odds: -110,
-        fairProb: 59.8,
-        impliedProb: 52.4,
-        edge: 7.4,
-        fairLine: 'WVU -5.8',
-        tipTime: '7:00 PM EST • Completed / Started',
-        injuryStatus: 'Locked',
-        injuryNotes: 'Tipped at 7:00 PM EST — use Refresh & Auto-Grade Scores in Pick Tracker.',
-        angle: 'Started / Completed earlier tonight (7:00 PM EST) — Locked Out.',
-        status: 'completed'
-      },
-      {
-        id: 'lou-tenn-20261127',
-        matchup: 'Louisville vs. Tennessee',
-        selection: 'Louisville -3.5',
-        team: 'Louisville',
-        opponent: 'Tennessee',
-        market: 'Spread',
-        line: -3.5,
-        odds: -110,
-        fairProb: 58.7,
-        impliedProb: 52.4,
-        edge: 6.3,
-        fairLine: 'LOU -6.4',
-        tipTime: '9:00 PM EST • In Progress',
-        injuryStatus: 'In Progress',
-        injuryNotes: 'Tipped at 9:00 PM EST — Locked Out.',
-        angle: 'In Progress / Started (9:00 PM EST) — Locked Out.',
-        status: 'started'
       },
       {
         id: 'uva-xav-20261127',
@@ -1440,10 +1486,10 @@
         impliedProb: 52.4,
         edge: 6.2,
         fairLine: 'UVA -9.0',
-        tipTime: 'Final: 83–71 W',
+        tipTime: 'Final: 83–71 W (Nov 27)',
         injuryStatus: 'Final',
-        injuryNotes: 'Completed earlier today.',
-        angle: 'Final (83–71 W — Completed Earlier Today; available via 1-tap quick-fill in Pick Tracker).',
+        injuryNotes: 'Completed Friday Nov 27.',
+        angle: 'Final (83–71 W — Completed; available via 1-tap quick-fill in Pick Tracker).',
         status: 'completed'
       }
     ];
@@ -1468,13 +1514,14 @@
       dailyBudget: initialBankrollDefaults.dailyBudget,
       unitPct: initialBankrollDefaults.unitPct,
       sizingMode: 'edge',
-      slateDate: '2026-11-27',
-      slate: JSON.parse(JSON.stringify(DEFAULT_SLATE_NOV27)),
+      slateWindow: '24h',
+      slateDate: '2026-11-28',
+      slate: JSON.parse(JSON.stringify(DEFAULT_SLATE_NOV28)),
       customStakes: {},
       picks: [],
       lastBackupAt: null,
       picksSinceBackup: 0,
-      lastScanAt: 'Nov 27, 2026 • 10:34 PM EST',
+      lastScanAt: 'Nov 27, 2026 • 10:51 PM EST',
       latestLiveOddsSnapshot: []
     };
 
@@ -1492,7 +1539,7 @@
     let auditExpanded = false;
     let isAnalysisRunning = false;
     let isAutoGrading = false;
-
+    let lastFailedBatchesState = null; // Stores { batches: Array<Array>, lockedGames: Array, successfulGames: Array } for 1-tap retry
     function normalizeStatus(status) {
       const s = String(status || 'Pending').trim().toUpperCase();
       if (s === 'W' || s === 'WIN' || s === 'WON') return 'W';
@@ -1596,8 +1643,9 @@
         appState.unitPct = DEFAULT_UNIT_PCT;
       }
       if (!Array.isArray(appState.slate) || appState.slate.length === 0) {
-        appState.slate = JSON.parse(JSON.stringify(DEFAULT_SLATE_NOV27));
+        appState.slate = JSON.parse(JSON.stringify(DEFAULT_SLATE_NOV28));
       }
+      if (!appState.slateWindow) appState.slateWindow = '24h';
       if (!Array.isArray(appState.picks)) appState.picks = [];
       appState.picks = appState.picks.map(p => ({
         ...p,
@@ -2167,6 +2215,8 @@
       document.getElementById('inputStartingBankroll').value = startingBankroll;
       document.getElementById('inputDailyBudget').value = appState.dailyBudget;
       document.getElementById('selectSizingMode').value = appState.sizingMode;
+      const winSel = document.getElementById('selectSlateWindow');
+      if (winSel) winSel.value = appState.slateWindow || '24h';
 
       document.getElementById('rulesStartingBankroll').value = startingBankroll;
       document.getElementById('rulesDailyBudget').value = appState.dailyBudget;
@@ -2474,11 +2524,11 @@
     }
 
     // =========================================================================
-    // 7. 3-STAGE LIVE QUANT PIPELINE (THE ODDS API + GEMINI 3.8 FLASH + GATE)
+    // 7. 3-STAGE LIVE QUANT PIPELINE (24H FILTER + AUTO-BATCHING + GATE)
     // =========================================================================
     async function fetchStage1DraftKingsOdds() {
       const key = secrets.oddsKey.trim();
-      if (!key) return { usedOddsApi: false, upcomingGames: [], lockedGames: [] };
+      if (!key) return { usedOddsApi: false, upcomingGames: [], lockedGames: [], deferredCount: 0 };
 
       const url = `https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?regions=us&markets=spreads,totals,h2h&oddsFormat=american&bookmakers=draftkings&apiKey=${encodeURIComponent(key)}`;
       const res = await fetch(url);
@@ -2488,13 +2538,24 @@
       }
 
       const nowMs = Date.now();
+      const cutoff24hMs = nowMs + (24 * 60 * 60 * 1000);
+      const filter24h = (appState.slateWindow || '24h') === '24h';
+
       const upcomingGames = [];
       const lockedGames = [];
+      let deferredCount = 0;
 
       (Array.isArray(events) ? events : []).forEach(ev => {
         const commenceMs = ev.commence_time ? new Date(ev.commence_time).getTime() : nowMs + 3600000;
         const tipEt = ev.commence_time
-          ? new Date(ev.commence_time).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + ' EST'
+          ? new Date(ev.commence_time).toLocaleString('en-US', {
+              timeZone: 'America/New_York',
+              weekday: 'short',
+              month: 'short',
+              day: 'numeric',
+              hour: 'numeric',
+              minute: '2-digit'
+            }) + ' EST'
           : 'TBD';
         const matchup = `${ev.away_team} vs. ${ev.home_team}`;
 
@@ -2546,9 +2607,11 @@
             tipTime: tipEt,
             injuryStatus: 'Started',
             injuryNotes: 'Game already tipped off prior to scan.',
-            angle: `Started — Locked Out (Tipped at ${tipEt})`,
+            angle: `Started — Locked Out (Tipped ${tipEt})`,
             status: 'started'
           });
+        } else if (filter24h && commenceMs > cutoff24hMs) {
+          deferredCount++;
         } else {
           upcomingGames.push(summaryObj);
         }
@@ -2556,10 +2619,18 @@
 
       appState.latestLiveOddsSnapshot = upcomingGames;
       saveState();
-      return { usedOddsApi: true, upcomingGames, lockedGames };
+      return { usedOddsApi: true, upcomingGames, lockedGames, deferredCount };
     }
 
-    function buildFullQuantPrompt(upcomingOddsGames) {
+    function chunkArray(arr, size) {
+      const chunks = [];
+      for (let i = 0; i < arr.length; i += size) {
+        chunks.push(arr.slice(i, i + size));
+      }
+      return chunks;
+    }
+
+    function buildFullQuantPrompt(batchGames, batchLabel = '') {
       const nowStr = new Date().toLocaleString('en-US', {
         timeZone: 'America/New_York',
         weekday: 'short',
@@ -2570,21 +2641,20 @@
         minute: '2-digit'
       });
 
-      const oddsContext = upcomingOddsGames && upcomingOddsGames.length > 0
-        ? `\nLIVE DRAFTKINGS UPCOMING SLATE (ALREADY FILTERED TO PRE-TIP GAMES):\n${JSON.stringify(upcomingOddsGames.slice(0, 28), null, 2)}\n`
-        : `\nFetch today's upcoming NCAA Division I men's basketball games tipping off AFTER ${nowStr} EST along with current DraftKings spreads/totals.\n`;
+      const oddsContext = batchGames && batchGames.length > 0
+        ? `\nLIVE DRAFTKINGS UPCOMING SLATE ${batchLabel} (PRE-TIP GAMES):\n${JSON.stringify(batchGames, null, 2)}\n`
+        : `\nFetch today's upcoming NCAA Division I men's basketball games tipping off within the next 24 hours AFTER ${nowStr} EST along with current DraftKings spreads/totals.\n`;
 
       return `You are an institutional college basketball quantitative analyst. Current time: ${nowStr} EST.
 ${oddsContext}
 TASK:
-1. Search live sports news, official team injury reports, beat reporters, and KenPom/EvanMiya/BartTorvik efficiency metrics from the last 12 hours for every upcoming matchup.
+1. Search live sports news, official team injury reports, beat reporters, and KenPom/EvanMiya/BartTorvik efficiency metrics from the last 12 hours for EVERY matchup listed above.
 2. Evaluate:
    - Injury & Availability Reports: questionable/out starters, minutes restrictions, transfer/eligibility updates.
    - Four Factors & Efficiency: AdjOE, AdjDE, eFG%, ORB%, TOV%, FTR, and pace/tempo mismatches.
    - Situational & Travel Spots: neutral-site courts, MTE back-to-back fatigue, rest disparities.
-3. Compute your model projected spread/total, fair win probability (%), DraftKings implied probability (%), and exact net edge % (fairProb - impliedProb).
-4. Strictly exclude any game already tipped off before ${nowStr} EST (or mark status="started").
-5. Return ONLY valid JSON (no markdown fences, no commentary) using this exact schema:
+3. Compute your model projected spread/total, fair win probability (%), DraftKings implied probability (%), and exact net edge % (fairProb - impliedProb) for the strongest market (Spread, Total, or Moneyline) on each game.
+4. Return ONLY valid JSON (no markdown fences, no extra text) using this exact schema:
 {
   "slateReplace": [
     {
@@ -2600,7 +2670,7 @@ TASK:
       "impliedProb": 52.4,
       "edge": 6.8,
       "fairLine": "TEAM -6.0",
-      "tipTime": "7:30 PM EST • Venue",
+      "tipTime": "Sat Nov 28 • 3:00 PM EST • Venue",
       "injuryStatus": "Clean — Verified",
       "injuryNotes": "Specific starter injury/lineup report summary from last 12h",
       "angle": "Concise Four Factors, tempo & situational edge rationale",
@@ -2608,10 +2678,118 @@ TASK:
     }
   ]
 }
-Include both >5.0% edge plays and borderline <=5.0% plays (with accurate edge <= 5.0 and pass reason in angle) so the deterministic >5.0% gate can audit them.`;
+Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pass reason in angle) so the deterministic >5.0% gate can audit them.`;
     }
 
-    async function runFullLiveAnalysis(useWebGrounding = true) {
+    async function fetchGeminiBatchWithTimeout(batchGames, batchIndex, totalBatches, useWebGrounding) {
+      const batchLabel = totalBatches > 0 ? `(Batch ${batchIndex + 1}/${totalBatches})` : '';
+      const prompt = buildFullQuantPrompt(batchGames, batchLabel);
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(secrets.geminiKey.trim())}`;
+
+      const reqBody = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: 'application/json' }
+      };
+      if (useWebGrounding) {
+        reqBody.tools = [{ google_search: {} }];
+      }
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), BATCH_TIMEOUT_MS);
+
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(reqBody),
+          signal: controller.signal
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data?.error?.message || `HTTP ${res.status}`);
+        }
+        const rawText = (data?.candidates?.[0]?.content?.parts || [])
+          .map(p => p.text || '')
+          .join('\n')
+          .trim();
+        if (!rawText) throw new Error('Empty response from Gemini');
+
+        const cleaned = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+        const parsed = JSON.parse(cleaned);
+        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed.slateReplace)) return parsed.slateReplace;
+        return [];
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          throw new Error(`Batch ${batchIndex + 1} timed out after ${BATCH_TIMEOUT_MS / 1000}s`);
+        }
+        throw err;
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    async function executeBatchedGeminiScan(batches, lockedGames, existingSuccessfulGames = [], useWebGrounding = true) {
+      const mergedGames = [...existingSuccessfulGames];
+      const failedBatches = [];
+      let fatalBillingMsg = null;
+
+      for (let i = 0; i < batches.length; i++) {
+        const batch = batches[i];
+        const statusMsg = `Scanning Batch ${i + 1}/${batches.length} (${batch.length} games)...`;
+        setStepStatus(2, 'active', `Batch ${i + 1}/${batches.length}`, statusMsg);
+        appendLog(`Stage 2: ${statusMsg}`);
+
+        let batchResult = null;
+        let lastErr = null;
+
+        // Up to 2 attempts per batch (initial + 1 automatic retry if Safari drops connection)
+        for (let attempt = 1; attempt <= 2; attempt++) {
+          try {
+            if (attempt === 2) {
+              appendLog(`Stage 2: Retrying Batch ${i + 1}/${batches.length} (attempt 2/2)...`);
+              setStepStatus(2, 'active', `Retry ${i + 1}/${batches.length}`, `Retrying Batch ${i + 1}/${batches.length}...`);
+            }
+            batchResult = await fetchGeminiBatchWithTimeout(batch, i, batches.length, useWebGrounding);
+            lastErr = null;
+            break;
+          } catch (err) {
+            lastErr = err;
+            const errStr = String(err.message || err).toLowerCase();
+            // Do not retry non-transient billing/quota/auth errors
+            if (errStr.includes('billing') || errStr.includes('quota') || errStr.includes('api key') || errStr.includes('403') || errStr.includes('400')) {
+              fatalBillingMsg = String(err.message || err);
+              break;
+            }
+          }
+        }
+
+        if (batchResult) {
+          mergedGames.push(...batchResult);
+          appendLog(`Stage 2: Batch ${i + 1}/${batches.length} complete (${batchResult.length} games analyzed).`);
+        } else {
+          const reason = lastErr ? (lastErr.message || String(lastErr)) : 'Unknown error';
+          appendLog(`Stage 2 Warning: Batch ${i + 1}/${batches.length} failed (${reason}).`);
+          failedBatches.push(batch);
+          if (fatalBillingMsg) {
+            // Queue remaining batches for fallback without grounding
+            for (let rem = i + 1; rem < batches.length; rem++) {
+              failedBatches.push(batches[rem]);
+            }
+            break;
+          }
+        }
+      }
+
+      // Apply all successful games immediately so partial progress is never lost
+      if (mergedGames.length > 0 || lockedGames.length > 0) {
+        ingestSlateArray(mergedGames, lockedGames);
+      }
+
+      return { mergedGames, failedBatches, fatalBillingMsg };
+    }
+
+    async function runFullLiveAnalysis(useWebGrounding = true, retryOnlyMode = false) {
       if (isAnalysisRunning) return;
       const hasGemini = Boolean(secrets.geminiKey.trim());
       const hasOdds = Boolean(secrets.oddsKey.trim());
@@ -2626,85 +2804,64 @@ Include both >5.0% edge plays and borderline <=5.0% plays (with accurate edge <=
       const btns = [
         document.getElementById('btnHeaderRunAnalysis'),
         document.getElementById('btnMainRunAnalysis'),
-        document.getElementById('btnSyncTabRunAnalysis')
+        document.getElementById('btnSyncTabRunAnalysis'),
+        document.getElementById('btnRetryFailedBatches')
       ];
       btns.forEach(b => { if (b) { b.disabled = true; b.classList.add('pulsing'); } });
       document.getElementById('groundingFallbackBanner').classList.add('hidden');
 
-      let stage1Data = { usedOddsApi: false, upcomingGames: [], lockedGames: [] };
-
       try {
-        // STAGE 1: Live DraftKings Odds
-        if (hasOdds) {
-          setStepStatus(1, 'active', 'Fetching...', 'Pulling DraftKings spreads, totals & h2h...');
-          appendLog('Stage 1: Querying The Odds API (draftkings, basketball_ncaab)...');
-          stage1Data = await fetchStage1DraftKingsOdds();
-          setStepStatus(
-            1,
-            'done',
-            `${stage1Data.upcomingGames.length} Pre-Tip`,
-            `${stage1Data.upcomingGames.length} upcoming, ${stage1Data.lockedGames.length} started locked out`
-          );
-          appendLog(`Stage 1 complete: ${stage1Data.upcomingGames.length} upcoming games, ${stage1Data.lockedGames.length} started games locked out.`);
+        let batches = [];
+        let lockedGames = [];
+        let existingGames = [];
+
+        if (retryOnlyMode && lastFailedBatchesState && lastFailedBatchesState.batches.length > 0) {
+          batches = lastFailedBatchesState.batches;
+          lockedGames = lastFailedBatchesState.lockedGames || [];
+          existingGames = lastFailedBatchesState.successfulGames || [];
+          appendLog(`Resuming ${batches.length} failed batch(es) (${batches.reduce((a, b) => a + b.length, 0)} games)...`);
         } else {
-          setStepStatus(1, 'warn', 'Skipped', 'No Odds API key — Gemini will search DK lines');
-          appendLog('Stage 1: No Odds API key saved; delegating line lookup to Gemini.');
+          lastFailedBatchesState = null;
+          let stage1Data = { usedOddsApi: false, upcomingGames: [], lockedGames: [], deferredCount: 0 };
+
+          // STAGE 1: Live DraftKings Odds + 24h Window Filter
+          if (hasOdds) {
+            setStepStatus(1, 'active', 'Fetching...', 'Pulling DraftKings lines & applying 24h filter...');
+            appendLog(`Stage 1: Querying The Odds API (window=${appState.slateWindow || '24h'})...`);
+            stage1Data = await fetchStage1DraftKingsOdds();
+            const defNote = stage1Data.deferredCount > 0 ? `, ${stage1Data.deferredCount} >24h deferred` : '';
+            setStepStatus(
+              1,
+              'done',
+              `${stage1Data.upcomingGames.length} In Window`,
+              `${stage1Data.upcomingGames.length} pre-tip, ${stage1Data.lockedGames.length} started${defNote}`
+            );
+            appendLog(`Stage 1 complete: ${stage1Data.upcomingGames.length} pre-tip games in window, ${stage1Data.lockedGames.length} started locked out${defNote}.`);
+          } else {
+            setStepStatus(1, 'warn', 'Skipped', 'No Odds API key — Gemini will search DK lines');
+            appendLog('Stage 1: No Odds API key saved; delegating line lookup to Gemini.');
+          }
+
+          if (!hasGemini) {
+            setStepStatus(2, 'warn', 'No Gemini Key', 'Add Gemini key in API Setup for injury/model scan');
+            appendLog('Stage 2 skipped: No Gemini API key saved.');
+            showToast('Stage 1 DraftKings lines synced. Add Gemini key for injury & edge scan.');
+            return;
+          }
+
+          lockedGames = stage1Data.lockedGames;
+          batches = stage1Data.upcomingGames.length > 0
+            ? chunkArray(stage1Data.upcomingGames, BATCH_SIZE)
+            : [[]]; // Single search batch if Odds API key wasn't provided
         }
 
-        // STAGE 2: Gemini 3.8 Flash Injury & Efficiency Grounding
-        if (!hasGemini) {
-          setStepStatus(2, 'warn', 'No Gemini Key', 'Add Gemini key in API Setup for injury/model scan');
-          appendLog('Stage 2 skipped: No Gemini API key saved.');
-          showToast('Stage 1 DraftKings lines synced. Add Gemini key for injury & edge scan.');
-          return;
-        }
-
-        setStepStatus(
-          2,
-          'active',
-          useWebGrounding ? 'Grounding...' : 'Modeling...',
-          useWebGrounding ? 'Scanning injury reports & Four Factors via Google Search...' : 'Running efficiency model without web search...'
+        // STAGE 2: Auto-Batched Gemini 3.8 Flash Injury & Efficiency Grounding
+        const { mergedGames, failedBatches, fatalBillingMsg } = await executeBatchedGeminiScan(
+          batches,
+          lockedGames,
+          existingGames,
+          useWebGrounding
         );
-        appendLog(`Stage 2: Sending ${stage1Data.upcomingGames.length || 'live'} matchups to ${GEMINI_MODEL} (google_search=${useWebGrounding})...`);
-
-        const prompt = buildFullQuantPrompt(stage1Data.upcomingGames);
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(secrets.geminiKey.trim())}`;
-
-        const reqBody = {
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: 'application/json' }
-        };
-        if (useWebGrounding) {
-          reqBody.tools = [{ google_search: {} }];
-        }
-
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(reqBody)
-        });
-        const data = await res.json();
-
-        if (!res.ok) {
-          const errMsg = data?.error?.message || `HTTP ${res.status}`;
-          throw new Error(errMsg);
-        }
-
-        const rawText = (data?.candidates?.[0]?.content?.parts || [])
-          .map(p => p.text || '')
-          .join('\n')
-          .trim();
-
-        if (!rawText) {
-          throw new Error('Empty response returned by Gemini.');
-        }
-
-        setStepStatus(2, 'done', 'Verified', 'Injuries, minutes & efficiency projections parsed');
-        appendLog('Stage 2 complete: Received structured injury & efficiency projections.');
-
-        // STAGE 3: Deterministic >5.0% Edge Gate
-        setStepStatus(3, 'active', 'Filtering...', 'Applying hard >5.0% edge gate & sizing...');
-        applyBridgePayload(rawText, stage1Data.lockedGames);
 
         const nowLabel = new Date().toLocaleString('en-US', {
           timeZone: 'America/New_York',
@@ -2718,22 +2875,47 @@ Include both >5.0% edge plays and borderline <=5.0% plays (with accurate edge <=
         saveState();
         renderAll();
 
+        // STAGE 3: Deterministic >5.0% Edge Gate
         const qCount = getQualifiedGames().length;
         const fCount = getFilteredGames().length;
         setStepStatus(3, 'done', `${qCount} Qualified`, `${qCount} >5.0% plays active • ${fCount} filtered out`);
-        appendLog(`Stage 3 complete: ${qCount} qualified (>5.0% edge) plays active; ${fCount} games filtered to Audit Tray.`);
-        showToast(`Live Analysis Complete: ${qCount} play(s) cleared >5.0% edge!`);
+
+        if (failedBatches.length === 0) {
+          lastFailedBatchesState = null;
+          setStepStatus(2, 'done', 'All Verified', `${mergedGames.length} games scanned across ${batches.length} batch(es)`);
+          appendLog(`Stage 3 complete: ${qCount} qualified (>5.0% edge) plays active; ${fCount} games in Audit Tray.`);
+          showToast(`Live Analysis Complete: ${qCount} play(s) cleared >5.0% edge!`);
+        } else {
+          lastFailedBatchesState = {
+            batches: failedBatches,
+            lockedGames,
+            successfulGames: mergedGames
+          };
+          const completedBatches = batches.length - failedBatches.length;
+          setStepStatus(
+            2,
+            'warn',
+            `${completedBatches}/${batches.length} Batches`,
+            `${failedBatches.length} batch(es) interrupted — tap Retry below`
+          );
+          const banner = document.getElementById('groundingFallbackBanner');
+          const retryBtn = document.getElementById('btnRetryFailedBatches');
+          retryBtn.classList.remove('hidden');
+
+          if (fatalBillingMsg) {
+            document.getElementById('groundingFallbackMsg').textContent =
+              `Google Search grounding blocked (${fatalBillingMsg}). Run remaining ${failedBatches.length} batch(es) without web grounding or copy prompt to AI Bridge:`;
+          } else {
+            document.getElementById('groundingFallbackMsg').textContent =
+              `Completed ${completedBatches}/${batches.length} batches (${mergedGames.length} games saved). ${failedBatches.length} batch(es) hit a transient connection drop—tap Retry Failed Batch(es):`;
+          }
+          banner.classList.remove('hidden');
+          showToast(`Saved ${mergedGames.length} games; ${failedBatches.length} batch(es) ready to retry.`);
+        }
       } catch (err) {
         const msg = String(err.message || err);
         appendLog(`Pipeline Error: ${msg}`);
         setStepStatus(2, 'warn', 'Attention', msg.slice(0, 68));
-
-        if (useWebGrounding && (msg.toLowerCase().includes('billing') || msg.toLowerCase().includes('grounding') || msg.toLowerCase().includes('search') || msg.toLowerCase().includes('quota') || msg.includes('403') || msg.includes('400') || msg.includes('429'))) {
-          const banner = document.getElementById('groundingFallbackBanner');
-          document.getElementById('groundingFallbackMsg').textContent =
-            `Google Search grounding blocked (${msg}). Run model without live web search or copy the enriched live-odds prompt to AI Bridge:`;
-          banner.classList.remove('hidden');
-        }
         showToast(`Analysis error: ${msg}`);
       } finally {
         isAnalysisRunning = false;
@@ -2760,24 +2942,24 @@ Include both >5.0% edge plays and borderline <=5.0% plays (with accurate edge <=
 
     function initEvents() {
       // Bottom 4-Tab Navigation
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const target = btn.dataset.tab;
-          document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-          document.getElementById(target).classList.remove('hidden');
-        });
+      // 1-Tap Run Full Live Analysis Buttons + Retry Failed Batches
+      document.getElementById('btnHeaderRunAnalysis').addEventListener('click', () => runFullLiveAnalysis(true, false));
+      document.getElementById('btnMainRunAnalysis').addEventListener('click', () => runFullLiveAnalysis(true, false));
+      document.getElementById('btnSyncTabRunAnalysis').addEventListener('click', () => runFullLiveAnalysis(true, false));
+      document.getElementById('btnRetryFailedBatches').addEventListener('click', () => runFullLiveAnalysis(true, true));
+      document.getElementById('btnFallbackNoSearch').addEventListener('click', () => runFullLiveAnalysis(false, Boolean(lastFailedBatchesState)));
+
+      document.getElementById('selectSlateWindow').addEventListener('change', e => {
+        appState.slateWindow = e.target.value || '24h';
+        saveState();
+        showToast(appState.slateWindow === '24h' ? 'Slate window set to Next 24h Only.' : 'Slate window set to All Upcoming Pre-Tip.');
       });
 
-      // 1-Tap Run Full Live Analysis Buttons
-      document.getElementById('btnHeaderRunAnalysis').addEventListener('click', () => runFullLiveAnalysis(true));
-      document.getElementById('btnMainRunAnalysis').addEventListener('click', () => runFullLiveAnalysis(true));
-      document.getElementById('btnSyncTabRunAnalysis').addEventListener('click', () => runFullLiveAnalysis(true));
-      document.getElementById('btnFallbackNoSearch').addEventListener('click', () => runFullLiveAnalysis(false));
-
       document.getElementById('btnFallbackCopyBridge').addEventListener('click', async () => {
-        const prompt = buildFullQuantPrompt(appState.latestLiveOddsSnapshot);
+        const targetGames = (lastFailedBatchesState && lastFailedBatchesState.batches.length > 0)
+          ? lastFailedBatchesState.batches.flat()
+          : appState.latestLiveOddsSnapshot;
+        const prompt = buildFullQuantPrompt(targetGames);
         await copyToClipboard(prompt);
         document.querySelector('[data-tab="tabAiSync"]').click();
         showToast('Enriched prompt with live odds copied! Paste into Gemini chat.');
@@ -3359,11 +3541,11 @@ Include both >5.0% edge plays and borderline <=5.0% plays (with accurate edge <=
       });
 
       document.getElementById('btnResetDefaultSlate').addEventListener('click', () => {
-        appState.slate = JSON.parse(JSON.stringify(DEFAULT_SLATE_NOV27));
+        appState.slate = JSON.parse(JSON.stringify(DEFAULT_SLATE_NOV28));
         appState.customStakes = {};
         saveState();
         renderAll();
-        showToast('Restored starter slate.');
+        showToast('Restored Saturday Nov 28 starter slate.');
       });
 
       // Export & Import Ledger Backups (Strictly excludes API keys & GitHub PAT)
