@@ -1,27 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v6.2.5">
+<html lang="en" data-build="v6.2.6">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="CBB Deep Edge" />
-  <meta name="theme-color" content="#070c14" />
-  <title>CBB Deep Edge Engine — v6.2.5</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23070c14'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='%2310b981' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23070c14'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='%2310b981' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>CBB Deep Edge Engine — v6.2.6</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230b1120'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='%2310b981' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230b1120'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='%2310b981' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
     /* =========================================================================
-       ZERO-DEPENDENCY iOS SAFARI MOBILE-FIRST DARK THEME
+       ZERO-CDN iOS SAFARI DARK MODE PWA THEME
        ========================================================================= */
     :root {
-      --bg: #070c14;
-      --bg-deep: #040810;
-      --card: #0f1724;
-      --card-elev: #152136;
-      --border: #1e293b;
-      --border-soft: #27364f;
-      --text: #f1f5f9;
+      --bg: #0b1120;
+      --bg-deep: #060a14;
+      --card: #111827;
+      --card-elev: #182235;
+      --border: #1f2937;
+      --border-soft: #334155;
+      --text: #f8fafc;
       --text-dim: #94a3b8;
       --text-muted: #64748b;
       --emerald: #10b981;
@@ -32,15 +32,15 @@
       --amber-bright: #fbbf24;
       --amber-bg: rgba(245, 158, 11, 0.14);
       --amber-border: rgba(245, 158, 11, 0.42);
-      --red: #ef4444;
-      --red-bright: #f87171;
-      --red-bg: rgba(239, 68, 68, 0.15);
-      --red-border: rgba(239, 68, 68, 0.45);
+      --rose: #f43f5e;
+      --rose-bright: #fb7185;
+      --rose-bg: rgba(244, 63, 94, 0.15);
+      --rose-border: rgba(244, 63, 94, 0.45);
       --cyan: #38bdf8;
       --cyan-bg: rgba(56, 189, 248, 0.13);
       --cyan-border: rgba(56, 189, 248, 0.4);
-      --radius: 15px;
-      --radius-sm: 11px;
+      --radius: 14px;
+      --radius-sm: 10px;
       --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
     }
@@ -83,14 +83,14 @@
 
     .thin-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
     .thin-scroll::-webkit-scrollbar-track { background: var(--bg-deep); }
-    .thin-scroll::-webkit-scrollbar-thumb { background: #2b3b54; border-radius: 999px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
 
-    /* ==================== STICKY TOP UTILITY BAR ==================== */
+    /* ==================== STICKY TOP HEADER ==================== */
     .top-bar {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(7, 12, 20, 0.94);
+      background: rgba(11, 17, 32, 0.94);
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -107,12 +107,7 @@
       flex-wrap: wrap;
     }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
+    .brand-group { display: flex; align-items: center; gap: 8px; min-width: 0; }
 
     .brand-logo {
       width: 30px;
@@ -148,12 +143,7 @@
       font-weight: 800;
     }
 
-    .util-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .util-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .util-pill {
       display: inline-flex;
@@ -210,7 +200,6 @@
     }
 
     .card-emerald { border-color: var(--emerald-border); }
-    .card-cyan { border-color: var(--cyan-border); }
 
     .card-head {
       display: flex;
@@ -226,8 +215,8 @@
 
     /* ==================== RUNTIME DIAGNOSTIC ERROR BANNER ==================== */
     .error-banner {
-      background: rgba(69, 10, 10, 0.94);
-      border: 1.5px solid var(--red);
+      background: rgba(76, 5, 25, 0.94);
+      border: 1.5px solid var(--rose);
       border-radius: var(--radius);
       padding: 11px 13px;
       display: flex;
@@ -242,15 +231,15 @@
       gap: 8px;
       font-size: 12px;
       font-weight: 800;
-      color: #fecaca;
+      color: #fecdd3;
     }
 
     .error-dismiss-btn {
       min-width: 28px;
       min-height: 28px;
       border-radius: 8px;
-      border: 1px solid rgba(254, 202, 202, 0.35);
-      background: rgba(127, 29, 29, 0.85);
+      border: 1px solid rgba(254, 205, 211, 0.35);
+      background: rgba(136, 19, 55, 0.85);
       color: #fff;
       font-size: 16px;
       font-weight: 800;
@@ -260,10 +249,10 @@
     .error-banner-body {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: #fee2e2;
+      color: #ffe4e6;
       white-space: pre-wrap;
       word-break: break-word;
-      max-height: 110px;
+      max-height: 120px;
       overflow-y: auto;
     }
 
@@ -299,20 +288,8 @@
       color: var(--text-dim);
     }
 
-    .kpi-edit {
-      font-size: 9.5px;
-      font-weight: 800;
-      color: var(--text-muted);
-      letter-spacing: 0.05em;
-    }
-
-    .kpi-val {
-      font-family: var(--font-mono);
-      font-size: 16px;
-      font-weight: 800;
-      color: #fff;
-    }
-
+    .kpi-edit { font-size: 9.5px; font-weight: 800; color: var(--text-muted); letter-spacing: 0.05em; }
+    .kpi-val { font-family: var(--font-mono); font-size: 16px; font-weight: 800; color: #fff; }
     .kpi-val.emerald { color: var(--emerald-bright); }
     .kpi-val.cyan { color: var(--cyan); }
     .kpi-val.amber { color: var(--amber-bright); }
@@ -334,7 +311,7 @@
     .pill-emerald { border: 1px solid var(--emerald-border); background: var(--emerald-bg); color: var(--emerald-bright); }
     .pill-cyan { border: 1px solid var(--cyan-border); background: var(--cyan-bg); color: var(--cyan); }
     .pill-amber { border: 1px solid var(--amber-border); background: var(--amber-bg); color: var(--amber-bright); }
-    .pill-red { border: 1px solid var(--red-border); background: var(--red-bg); color: var(--red-bright); }
+    .pill-rose { border: 1px solid var(--rose-border); background: var(--rose-bg); color: var(--rose-bright); }
     .pill-slate { border: 1px solid #334155; background: rgba(30, 41, 59, 0.7); color: #cbd5e1; }
 
     .btn {
@@ -360,8 +337,8 @@
     }
 
     .btn-danger {
-      background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
-      border: 1px solid #f87171;
+      background: linear-gradient(180deg, #f43f5e 0%, #be123c 100%);
+      border: 1px solid #fb7185;
       color: #fff;
     }
 
@@ -392,15 +369,11 @@
 
     .stage-tile.active { border-color: var(--cyan-border); background: rgba(56, 189, 248, 0.08); }
     .stage-tile.done { border-color: var(--emerald-border); background: rgba(16, 185, 129, 0.08); }
-    .stage-tile.fail { border-color: var(--red-border); background: rgba(239, 68, 68, 0.1); }
+    .stage-tile.fail { border-color: var(--rose-border); background: rgba(244, 63, 94, 0.1); }
     .stage-name { font-size: 11px; font-weight: 800; color: #e2e8f0; }
     .stage-status { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    .feed-box {
-      margin-top: 10px;
-      border-top: 1px solid var(--border);
-      padding-top: 9px;
-    }
+    .feed-box { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 9px; }
 
     .feed-toggle-row {
       display: flex;
@@ -438,7 +411,7 @@
     .feed-row.auditing { border-color: var(--cyan-border); background: rgba(56, 189, 248, 0.08); }
     .feed-row.verified { border-color: var(--emerald-border); background: rgba(16, 185, 129, 0.08); }
     .feed-row.rejected { border-color: var(--border); opacity: 0.9; }
-    .feed-row.error { border-color: var(--red-border); background: rgba(239, 68, 68, 0.08); }
+    .feed-row.error { border-color: var(--rose-border); background: rgba(244, 63, 94, 0.08); }
 
     @keyframes pulseDot {
       0%, 100% { opacity: 1; transform: scale(1); }
@@ -469,7 +442,7 @@
 
     .empty-card {
       background: var(--card);
-      border: 1px dashed #2b3b54;
+      border: 1px dashed #334155;
       border-radius: var(--radius);
       padding: 22px 15px;
       text-align: center;
@@ -489,14 +462,7 @@
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
     }
 
-    .play-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    .play-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .play-matchup { font-size: 12px; font-weight: 600; color: var(--text-dim); }
     .play-line-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 3px; }
     .play-selection { font-size: 16px; font-weight: 900; letter-spacing: -0.015em; color: #fff; }
@@ -512,12 +478,7 @@
       color: var(--emerald-bright);
     }
 
-    .play-badges {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-    }
+    .play-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 
     .edge-badge-lg {
       padding: 3px 10px;
@@ -558,7 +519,7 @@
     }
 
     .thesis-box {
-      background: rgba(4, 8, 16, 0.72);
+      background: rgba(6, 10, 20, 0.72);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 10px 11px;
@@ -567,12 +528,7 @@
       color: #e2e8f0;
     }
 
-    .source-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 8px;
-    }
+    .source-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
 
     .source-chip {
       display: inline-flex;
@@ -610,12 +566,7 @@
       text-align: left;
     }
 
-    .audit-list {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .audit-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
 
     .audit-card {
       background: var(--bg-deep);
@@ -627,26 +578,14 @@
       gap: 6px;
     }
 
-    .audit-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .audit-reason {
-      font-size: 11.5px;
-      color: #fecaca;
-      line-height: 1.45;
-    }
+    .audit-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .audit-reason { font-size: 11.5px; color: #fecdd3; line-height: 1.45; }
 
     /* ==================== FORM CONTROLS (TAB 2) ==================== */
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 600px) { .form-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field label { font-size: 11px; font-weight: 700; color: var(--text-dim); }
-    .field-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
     .input-row { display: flex; gap: 6px; }
 
     .input, .textarea {
@@ -701,7 +640,7 @@
       right: 0;
       bottom: 0;
       z-index: 60;
-      background: rgba(7, 12, 20, 0.96);
+      background: rgba(11, 17, 32, 0.96);
       border-top: 1px solid var(--border);
       padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
       backdrop-filter: blur(14px);
@@ -761,14 +700,14 @@
 
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
     .toast.warn { border-color: var(--amber-border); color: #fef3c7; }
-    .toast.err { border-color: var(--red-border); color: #fee2e2; }
+    .toast.err { border-color: var(--rose-border); color: #ffe4e6; }
 
     /* ==================== CUSTOM DARK MODALS ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 160;
-      background: rgba(2, 6, 14, 0.84);
+      background: rgba(6, 10, 20, 0.84);
       backdrop-filter: blur(6px);
       display: flex;
       align-items: flex-end;
@@ -797,7 +736,7 @@
 </head>
 <body>
 
-  <!-- ==================== STICKY TOP UTILITY BAR ==================== -->
+  <!-- ==================== STICKY TOP HEADER ==================== -->
   <header class="top-bar">
     <div class="top-bar-inner">
       <div class="brand-group">
@@ -809,7 +748,7 @@
           </svg>
         </div>
         <h1 class="brand-name">CBB Deep Edge</h1>
-        <span class="build-pill">v6.2.5</span>
+        <span class="build-pill">v6.2.6</span>
       </div>
 
       <div class="util-actions">
@@ -832,19 +771,19 @@
   <!-- ==================== MAIN WORKSPACE ==================== -->
   <main class="workspace">
 
+    <!-- ==================== RUNTIME DIAGNOSTIC ERROR BANNER ==================== -->
+    <div id="errorBanner" class="error-banner hidden" role="alert">
+      <div class="error-banner-head">
+        <span>&#9888;&#65039; Runtime Diagnostic Error</span>
+        <button type="button" id="btnDismissError" class="error-dismiss-btn" aria-label="Dismiss">&times;</button>
+      </div>
+      <div id="errorBannerText" class="error-banner-body thin-scroll"></div>
+    </div>
+
     <!-- ==================== TAB 1: DEEP SCANNER ==================== -->
     <section id="tabScanner" class="tab-panel">
 
-      <!-- 1. Runtime Diagnostic Error Banner -->
-      <div id="runtimeErrorBanner" class="error-banner hidden" role="alert">
-        <div class="error-banner-head">
-          <span>&#9888;&#65039; Runtime Diagnostic Error</span>
-          <button type="button" id="btnDismissError" class="error-dismiss-btn" aria-label="Dismiss">&times;</button>
-        </div>
-        <div id="runtimeErrorText" class="error-banner-body thin-scroll"></div>
-      </div>
-
-      <!-- 2. 2x2 Editable KPI Cards Grid -->
+      <!-- 2x2 Editable KPI Grid -->
       <div class="kpi-grid">
         <button type="button" class="kpi-card" data-open-risk="1">
           <div class="kpi-top">
@@ -883,7 +822,7 @@
         </div>
       </div>
 
-      <!-- 3. Market-First Deep Scanner Control Card -->
+      <!-- Market-First Deep Scanner Card -->
       <div class="card card-emerald">
         <div class="card-head">
           <div>
@@ -901,7 +840,7 @@
           <button type="button" id="btnClearCard" class="btn btn-ghost">Clear Card</button>
         </div>
 
-        <!-- 2x2 Live Pipeline Stage Tiles -->
+        <!-- 4-Stage Live Status Tiles -->
         <div class="stage-grid">
           <div id="stageTile1" class="stage-tile">
             <span class="stage-name">1. DK Pre-Tip Odds</span>
@@ -935,7 +874,7 @@
         </div>
       </div>
 
-      <!-- 4. Today's Verified Card Section -->
+      <!-- Today's Verified Card Section -->
       <div class="section-bar">
         <div id="verifiedHeaderTitle" class="section-title">Today's Verified Card (&gt;5.0% Edge) — 0 Plays</div>
         <div style="display:flex;align-items:center;gap:6px;">
@@ -946,11 +885,11 @@
 
       <div id="verifiedCardList" class="picks-stack"></div>
 
-      <!-- 5. Audit / Rejected Tray (Collapsible) -->
+      <!-- Collapsible Audit / Rejected Tray -->
       <div class="card" style="padding:10px;">
         <button type="button" id="btnToggleAudit" class="tray-toggle">
           <span style="display:flex;align-items:center;gap:8px;">
-            <span id="auditCountBadge" class="pill pill-red">0</span>
+            <span id="auditCountBadge" class="pill pill-rose">0</span>
             <span>Audit / Rejected Tray (Market-First &amp; Floor Filters)</span>
           </span>
           <span id="auditToggleLabel" class="mono" style="font-size:11px;color:var(--text-dim);">Show &#9662;</span>
@@ -962,12 +901,12 @@
     <!-- ==================== TAB 2: SETUP & BRIDGE ==================== -->
     <section id="tabSetup" class="tab-panel hidden">
 
-      <!-- 1. API Keys & Engine Configuration Card -->
+      <!-- 1. API & Engine Vault -->
       <div class="card card-emerald">
         <div class="card-head">
           <div>
-            <h2 class="card-title">API Keys &amp; Engine Configuration</h2>
-            <p class="card-sub">Stored in Dual-Vault &amp; preserved across Clear Cache.</p>
+            <h2 class="card-title">API &amp; Engine Vault</h2>
+            <p class="card-sub">Dual-Vault auto-migration (v4.x&ndash;v6.2.5) &bull; Preserved across Clear Cache.</p>
           </div>
           <span id="vaultMigrationPill" class="pill pill-emerald">Dual-Vault</span>
         </div>
@@ -1011,34 +950,34 @@
         </div>
 
         <div class="btn-row">
-          <button type="button" id="btnSaveVault" class="btn btn-primary" style="width:100%;">Save Vault Settings</button>
+          <button type="button" id="btnSaveVault" class="btn btn-primary" style="width:100%;">Save Vault</button>
         </div>
       </div>
 
-      <!-- 2. 3-Way API Diagnostic Tester Card -->
+      <!-- 2. 3-Way API Tester -->
       <div class="card">
         <div class="card-head">
           <div>
-            <h2 class="card-title">3-Way API Diagnostic Tester</h2>
-            <p class="card-sub">Verify Odds API quota, Stage 2 JSON, and Stage 3 live Google Search grounding.</p>
+            <h2 class="card-title">3-Way API Tester</h2>
+            <p class="card-sub">Verify DraftKings CBB quota, Stage 2 Flash JSON, and Stage 3 Google Search grounding.</p>
           </div>
         </div>
 
         <div class="btn-row" style="margin-top:0;">
-          <button type="button" id="btnTestOdds" class="btn btn-sm btn-cyan">1. Test Odds API</button>
-          <button type="button" id="btnTestStage2" class="btn btn-sm btn-cyan">2. Test Stage 2</button>
-          <button type="button" id="btnTestStage3" class="btn btn-sm btn-amber">3. Test Stage 3 + Search</button>
+          <button type="button" id="btnTestOdds" class="btn btn-sm btn-cyan">1. Test Odds API (DK CBB)</button>
+          <button type="button" id="btnTestStage2" class="btn btn-sm btn-cyan">2. Test Stage 2 Flash</button>
+          <button type="button" id="btnTestStage3" class="btn btn-sm btn-amber">3. Test Stage 3 + Google Search</button>
         </div>
 
         <div id="apiTestOutput" class="output-box hidden"></div>
       </div>
 
-      <!-- 3. Slate & JSON Bridge Card -->
+      <!-- 3. Raw Slate & JSON Bridge -->
       <div class="card">
         <div class="card-head">
           <div>
-            <h2 class="card-title">Slate &amp; JSON Bridge</h2>
-            <p class="card-sub">Copy the live DraftKings pre-tip slate or import a JSON card directly.</p>
+            <h2 class="card-title">Raw Slate &amp; JSON Bridge</h2>
+            <p class="card-sub">Copy the live pre-tip DraftKings slate or import a JSON card directly.</p>
           </div>
         </div>
 
@@ -1055,12 +994,12 @@
             <textarea id="txtImportJson" rows="5" class="textarea thin-scroll" placeholder='[{"matchup":"Creighton vs. Louisville","best_play":"Creighton +6.5","dk_odds":-105,"model_prob_pct":58.5,"edge_pct":7.3,"fair_line":"LOU -3.8","consensus_verdict":"Beats Consensus","reasoning":"..."}]'></textarea>
           </div>
           <div class="btn-row">
-            <button type="button" id="btnLoadJsonCard" class="btn btn-sm btn-primary">Load JSON Card</button>
+            <button type="button" id="btnLoadJsonCard" class="btn btn-sm btn-primary">Import JSON Card</button>
           </div>
         </div>
       </div>
 
-      <!-- 4. 1-Tap GitHub Direct Deploy Card -->
+      <!-- 4. 1-Tap GitHub Direct Deploy -->
       <div class="card">
         <div class="card-head">
           <div>
@@ -1072,8 +1011,13 @@
 
         <div class="form-grid form-grid-2">
           <div class="field">
-            <label for="inpGhRepo">Owner / Repo</label>
-            <input type="text" id="inpGhRepo" class="input mono" value="Random228967/Cbb-" />
+            <label for="inpGhOwner">Owner</label>
+            <input type="text" id="inpGhOwner" class="input mono" value="Random228967" />
+          </div>
+
+          <div class="field">
+            <label for="inpGhRepo">Repo</label>
+            <input type="text" id="inpGhRepo" class="input mono" value="Cbb-" />
           </div>
 
           <div class="field">
@@ -1082,10 +1026,12 @@
           </div>
 
           <div class="field">
-            <label for="inpGhPath">File Path</label>
+            <label for="inpGhPath">Path</label>
             <input type="text" id="inpGhPath" class="input mono" value="index.html" />
           </div>
+        </div>
 
+        <div class="form-grid form-grid-2" style="margin-top:8px;">
           <div class="field">
             <label for="inpGhPat">GitHub PAT (repo scope)</label>
             <div class="input-row">
@@ -1093,17 +1039,15 @@
               <button type="button" class="btn btn-sm btn-ghost" data-toggle-mask="inpGhPat">Show</button>
             </div>
           </div>
-        </div>
 
-        <div class="field" style="margin-top:8px;">
-          <label for="inpGhCommitMsg">Commit Message</label>
-          <input type="text" id="inpGhCommitMsg" class="input" value="Update CBB Deep Edge Engine v6.2.5" />
+          <div class="field">
+            <label for="inpGhCommitMsg">Commit Message</label>
+            <input type="text" id="inpGhCommitMsg" class="input" value="Update CBB Deep Edge Engine v6.2.6" />
+          </div>
         </div>
 
         <div class="field" style="margin-top:10px;">
-          <div class="field-head">
-            <label for="txtGhCode">Paste New Code (index.html)</label>
-          </div>
+          <label for="txtGhCode">Paste New Code (index.html)</label>
           <textarea id="txtGhCode" rows="7" class="textarea code-area thin-scroll" placeholder="Paste full index.html code here..." spellcheck="false"></textarea>
         </div>
 
@@ -1116,7 +1060,7 @@
         <div id="ghDeployOutput" class="output-box hidden"></div>
       </div>
 
-      <!-- 5. Pipeline Telemetry & Diagnostic Log (Collapsible) -->
+      <!-- 5. Pipeline Telemetry & Diagnostic Log -->
       <div class="card">
         <div class="card-head" style="margin-bottom:0;">
           <button type="button" id="btnToggleTelemetry" style="display:flex;align-items:center;gap:7px;color:#fff;font-size:13.5px;font-weight:800;padding:0;">
@@ -1197,7 +1141,7 @@
         <button type="button" id="btnCloseClearModal" class="btn btn-sm btn-ghost">&times;</button>
       </div>
       <p style="margin:0;font-size:12.5px;color:#cbd5e1;line-height:1.5;">
-        This clears browser Cache Storage, unregisters service workers, and wipes cached scan cards, then reloads a fresh copy from GitHub Pages.
+        Clears browser Cache Storage, unregisters service workers, and wipes cached scan cards, then reloads a fresh copy.
       </p>
       <div style="padding:9px 11px;border-radius:10px;border:1px solid var(--emerald-border);background:var(--emerald-bg);font-size:12px;font-weight:700;color:#a7f3d0;">
         &#10003; Strictly preserves your Dual-Vault API keys, bankroll, budget &amp; settings.
@@ -1224,18 +1168,297 @@
     </div>
   </div>
 
+  <!-- ==================== PRE-FLIGHT ERROR CATCHER (STANDALONE) ==================== -->
+  <script>
+    (function () {
+      function showPreFlightError(msg) {
+        try {
+          var banner = document.getElementById('errorBanner');
+          var textEl = document.getElementById('errorBannerText');
+          if (banner && textEl) {
+            textEl.textContent = String(msg || 'Unknown fatal error');
+            banner.classList.remove('hidden');
+          }
+        } catch (e) {}
+      }
+      window.__showFatalError = showPreFlightError;
+      window.onerror = function (message, source, lineno, colno) {
+        showPreFlightError('Fatal JS Error: ' + message + ' (line ' + lineno + ':' + colno + ')');
+        return false;
+      };
+      window.onunhandledrejection = function (event) {
+        var reason = event && event.reason ? (event.reason.message || String(event.reason)) : 'Unhandled Promise Rejection';
+        showPreFlightError('Async Rejection: ' + reason);
+      };
+    })();
+  </script>
+
+  <!-- ==================== MAIN APPLICATION ENGINE (v6.2.6) ==================== -->
   <script>
     (function () {
       'use strict';
 
-      // =========================================================================
-      // 1. CONSTANTS & APPLICATION STATE
-      // =========================================================================
-      var CURRENT_BUILD = 'v6.2.5';
+      var CURRENT_BUILD = 'v6.2.6';
       var VAULT_PRIMARY_KEY = 'cbb_deep_edge_vault_v6';
-// ... existing code ... -->
+      var VAULT_BACKUP_KEY = 'cbb_deep_edge_vault_backup';
+      var CARD_CACHE_KEY = 'cbb_deep_edge_card_cache_v6';
+
+      var vault = {
+        oddsApiKey: '',
+        geminiApiKey: '',
+        stage2Model: 'gemini-3.8-flash',
+        stage3Primary: 'gemini-4-argon',
+        stage3Fallback: 'gemini-3.8-flash',
+        maxFinalists: 12,
+        bankroll: 100.00,
+        dailyBudget: 90.00,
+        singleBetCap: 35.00,
+        edgeFloor: 5.0,
+        ghOwner: 'Random228967',
+        ghRepo: 'Cbb-',
+        ghBranch: 'main',
+        ghPath: 'index.html',
+        ghPat: ''
+      };
+
+      var cardCache = {
+        slateDate: '',
+        verified: [],
+        rejected: []
+      };
+
+      var telemetryLogs = [];
+      var researchFeed = [];
+      var scanRunning = false;
+      var scanAbortController = null;
+      var scanTimerHandle = null;
+      var scanStartMs = 0;
+      var wakeLockSentinel = null;
+      var toastTimerHandle = null;
+
+      // =========================================================================
+      // CORE HELPERS
+      // =========================================================================
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function escapeHtml(str) {
+        return String(str === null || str === undefined ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getTodayDateStr() {
+        var d = new Date();
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      function getNowTimeStr() {
+        var d = new Date();
+        return String(d.getHours()).padStart(2, '0') + ':' +
+          String(d.getMinutes()).padStart(2, '0') + ':' +
+          String(d.getSeconds()).padStart(2, '0');
+      }
+
+      function showRuntimeError(msg) {
+        if (typeof window.__showFatalError === 'function') {
+          window.__showFatalError(msg);
+        }
+        logTelemetry('ERROR: ' + msg);
+      }
+
+      function showToast(msg, type) {
+        var el = $('toastEl');
+        if (!el) return;
+        el.textContent = String(msg || '');
+        el.className = 'toast show' + (type === 'warn' ? ' warn' : type === 'err' ? ' err' : '');
+        if (toastTimerHandle) clearTimeout(toastTimerHandle);
+        toastTimerHandle = setTimeout(function () {
+          el.classList.remove('show');
+        }, 3200);
+      }
+
+      function logTelemetry(msg) {
+        var line = '[' + getNowTimeStr() + '] ' + String(msg || '');
+        telemetryLogs.push(line);
+        if (telemetryLogs.length > 350) telemetryLogs.shift();
+        var box = $('telemetryLogBox');
+        if (box) {
+          box.textContent = telemetryLogs.join('\n');
+          box.scrollTop = box.scrollHeight;
+        }
+      }
+
+      function copyToClipboardSafe(text) {
+        return new Promise(function (resolve) {
+          var str = String(text || '');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(str).then(function () {
+              resolve(true);
+            }).catch(function () {
+              resolve(fallbackCopy(str));
+            });
+          } else {
+            resolve(fallbackCopy(str));
+          }
+        });
+      }
+
+      function fallbackCopy(str) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = str;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return !!ok;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function utf8ToBase64(str) {
+        var bytes = new TextEncoder().encode(String(str || ''));
+        var binary = '';
+        var chunk = 0x8000;
+        for (var i = 0; i < bytes.length; i += chunk) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        }
+        return btoa(binary);
+      }
+
+      function americanToImplied(odds) {
+        var n = Number(odds);
+        if (!Number.isFinite(n) || n === 0) return 52.38;
+        if (n < 0) return ((-n) / ((-n) + 100)) * 100;
+        return (100 / (n + 100)) * 100;
+      }
+
+      function formatOdds(odds) {
+        var n = Math.round(Number(odds));
+        if (!Number.isFinite(n) || n === 0) return '-110';
+        return n > 0 ? ('+' + n) : String(n);
+      }
+
+      function formatTipTime(iso) {
+        try {
+          var d = new Date(iso);
+          if (isNaN(d.getTime())) return 'Today';
+          return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        } catch (e) {
+          return 'Today';
+        }
+      }
+
+      function roundToHalf(val) {
+        return Math.round(Number(val) * 2) / 2;
+      }
+
+      function clampNum(val, min, max, fallback) {
+        var n = Number(val);
+        if (!Number.isFinite(n)) return fallback;
+        return Math.max(min, Math.min(max, n));
+      }
+
+      // =========================================================================
+      // DUAL-VAULT LOAD / MIGRATION & CARD CACHE
+      // =========================================================================
+      function loadAndMigrateVaultSafe() {
+        var migrated = false;
+        var merged = {};
+
+        try {
+          var legacyKeys = [
+            'cbb_edge_vault_v4',
+            'cbb_edge_vault_v5',
+            'cbb_deep_edge_vault_v5',
+            'cbb_deep_edge_vault_v6_1',
+            'cbb_deep_edge_vault_v6_2',
+            VAULT_BACKUP_KEY,
+            VAULT_PRIMARY_KEY
+          ];
+
+          for (var i = 0; i < legacyKeys.length; i++) {
+            var raw = localStorage.getItem(legacyKeys[i]);
+            if (!raw) continue;
+            try {
+              var parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === 'object') {
+                Object.assign(merged, parsed);
+                if (legacyKeys[i] !== VAULT_PRIMARY_KEY) migrated = true;
+              }
+            } catch (e) {}
+          }
+
+          if (!merged.oddsApiKey) {
+            merged.oddsApiKey = localStorage.getItem('odds_api_key') || localStorage.getItem('cbb_odds_key') || '';
+          }
+          if (!merged.geminiApiKey) {
+            merged.geminiApiKey = localStorage.getItem('gemini_api_key') || localStorage.getItem('cbb_gemini_key') || '';
+          }
+          if (!merged.ghPat) {
+            merged.ghPat = localStorage.getItem('github_pat') || localStorage.getItem('cbb_gh_pat') || '';
+          }
+
+          if (merged.ghRepo && String(merged.ghRepo).indexOf('/') !== -1) {
+            var parts = String(merged.ghRepo).split('/');
+            vault.ghOwner = parts[0] || 'Random228967';
+            vault.ghRepo = parts[1] || 'Cbb-';
+          } else {
+            if (merged.ghOwner) vault.ghOwner = String(merged.ghOwner);
+            if (merged.ghRepo) vault.ghRepo = String(merged.ghRepo);
+          }
+
+          if (merged.oddsApiKey) vault.oddsApiKey = String(merged.oddsApiKey).trim();
+          if (merged.geminiApiKey) vault.geminiApiKey = String(merged.geminiApiKey).trim();
+          if (merged.stage2Model) vault.stage2Model = String(merged.stage2Model).trim();
+          if (merged.stage3Primary) vault.stage3Primary = String(merged.stage3Primary).trim();
+          if (merged.stage3Fallback) vault.stage3Fallback = String(merged.stage3Fallback).trim();
+          if (merged.ghBranch) vault.ghBranch = String(merged.ghBranch).trim();
+          if (merged.ghPath) vault.ghPath = String(merged.ghPath).trim();
+          if (merged.ghPat) vault.ghPat = String(merged.ghPat).trim();
+
+          vault.maxFinalists = clampNum(merged.maxFinalists, 4, 12, 12);
+          vault.bankroll = clampNum(merged.bankroll, 1, 1000000, 100.00);
+          vault.dailyBudget = clampNum(merged.dailyBudget, 1, 1000000, 90.00);
+          vault.singleBetCap = clampNum(merged.singleBetCap, 0.5, 100000, 35.00);
+          vault.edgeFloor = clampNum(merged.edgeFloor, 0, 35, 5.0);
+
+          saveVaultSafe();
+
+          var pill = $('vaultMigrationPill');
+          if (pill && migrated) {
+            pill.textContent = 'Migrated ✓';
+          }
+        } catch (err) {
+          showRuntimeError('Vault Load/Migration Error: ' + err.message);
+        }
+      }
+
+      function saveVaultSafe() {
+        try {
+          var serialized = JSON.stringify(vault);
+          localStorage.setItem(VAULT_PRIMARY_KEY, serialized);
+          localStorage.setItem(VAULT_BACKUP_KEY, serialized);
+        } catch (err) {
+          logTelemetry('Vault save warning: ' + err.message);
+        }
+      }
+
       function loadCardCache() {
         try {
+          cardCache.slateDate = getTodayDateStr();
           var raw = localStorage.getItem(CARD_CACHE_KEY);
           if (!raw) return;
           var parsed = JSON.parse(raw);
@@ -1249,33 +1472,45 @@
         }
       }
 
-      function pruneStartedGamesFromCard(silent) {
+      function saveCardCache() {
+        try {
+          cardCache.slateDate = getTodayDateStr();
+          localStorage.setItem(CARD_CACHE_KEY, JSON.stringify(cardCache));
+        } catch (err) {
+          logTelemetry('Card cache save warning: ' + err.message);
+        }
+      }
+
+      // =========================================================================
+      // LAYER 3 PRE-TIP GUARD: AUTO-PRUNE STARTED GAMES
+      // =========================================================================
+      function pruneStartedPlays(silent) {
         try {
           if (!Array.isArray(cardCache.verified) || !cardCache.verified.length) return 0;
           var nowMs = Date.now();
           var stillPreTip = [];
           var prunedCount = 0;
 
-          cardCache.verified.forEach(function (play) {
+          for (var i = 0; i < cardCache.verified.length; i++) {
+            var play = cardCache.verified[i];
             var tipMs = play && play.commence_time ? new Date(play.commence_time).getTime() : NaN;
             if (Number.isFinite(tipMs) && tipMs <= nowMs) {
               prunedCount++;
-              var moved = Object.assign({}, play, {
+              cardCache.rejected.unshift(Object.assign({}, play, {
                 status: 'rejected',
                 rejection_code: 'game_started',
                 reasoning: 'Game already started (auto-excluded from active pre-tip card).'
-              });
-              cardCache.rejected.unshift(moved);
+              }));
             } else {
               stillPreTip.push(play);
             }
-          });
+          }
 
           if (prunedCount > 0) {
             cardCache.verified = stillPreTip;
             saveCardCache();
             renderAll();
-            logTelemetry('Auto-Prune: Excluded ' + prunedCount + ' started game(s) from Verified Card.');
+            logTelemetry('Auto-Prune: Excluded ' + prunedCount + ' started game(s) from active Verified Card.');
             if (!silent) {
               showToast('Excluded ' + prunedCount + ' started game(s) from active card.', 'warn');
             }
@@ -1286,33 +1521,375 @@
           return 0;
         }
       }
-// ... existing code ... -->
-        var cutoffMs = Date.now() + 60000;
-        var games = [];
-        var excludedStarted = 0;
 
-        (Array.isArray(data) ? data : []).forEach(function (g) {
-          var tipMs = new Date(g.commence_time).getTime();
-          if (!Number.isFinite(tipMs) || tipMs <= cutoffMs) {
-            excludedStarted++;
-            return;
-          }
-// ... existing code ... -->
-        games.sort(function (a, b) {
-          return new Date(a.commence_time).getTime() - new Date(b.commence_time).getTime();
+      // =========================================================================
+      // STAKE ALLOCATION (HALF-KELLY / EDGE-WEIGHTED, $0.50 STEP, $35 CAP)
+      // =========================================================================
+      function computeEdgeWeightedStakes(plays) {
+        if (!Array.isArray(plays) || !plays.length) return [];
+        var budget = Math.min(vault.dailyBudget, vault.bankroll);
+        var cap = Math.min(vault.singleBetCap, budget);
+
+        var weights = plays.map(function (p) {
+          var edge = Math.max(0.5, Number(p.edge_pct) || 0.5);
+          return edge;
         });
 
-        return { games: games, excludedStarted: excludedStarted, latencyMs: latencyMs, remaining: remaining };
+        var totalWeight = weights.reduce(function (acc, w) { return acc + w; }, 0) || 1;
+        var stakes = weights.map(function (w) {
+          var raw = (w / totalWeight) * budget;
+          return Math.min(cap, Math.max(0.5, roundToHalf(raw)));
+        });
+
+        var allocated = stakes.reduce(function (acc, s) { return acc + s; }, 0);
+        if (allocated > budget) {
+          var ratio = budget / allocated;
+          stakes = stakes.map(function (s) {
+            return Math.max(0.5, roundToHalf(s * ratio));
+          });
+        }
+        return stakes;
       }
-// ... existing code ... -->
+
+      // =========================================================================
+      // ROBUST JSON & GROUNDING SOURCE EXTRACTORS
+      // =========================================================================
+      function extractJsonRobust(text) {
+        var str = String(text || '').trim();
+        if (!str) return null;
+
+        try { return JSON.parse(str); } catch (e1) {}
+
+        var fenceMatch = str.match(/```(?:json)?\s*([\s\S]*?)```/i);
+        if (fenceMatch && fenceMatch[1]) {
+          try { return JSON.parse(fenceMatch[1].trim()); } catch (e2) {}
+        }
+
+        var firstBrace = str.indexOf('{');
+        var lastBrace = str.lastIndexOf('}');
+        if (firstBrace !== -1 && lastBrace > firstBrace) {
+          try { return JSON.parse(str.slice(firstBrace, lastBrace + 1)); } catch (e3) {}
+        }
+
+        var firstBracket = str.indexOf('[');
+        var lastBracket = str.lastIndexOf(']');
+        if (firstBracket !== -1 && lastBracket > firstBracket) {
+          try { return JSON.parse(str.slice(firstBracket, lastBracket + 1)); } catch (e4) {}
+        }
+
+        return null;
+      }
+
+      function extractGroundingSources(apiResponse) {
+        var out = [];
+        var seen = {};
+        try {
+          var cand = apiResponse && apiResponse.candidates && apiResponse.candidates[0];
+          var meta = cand && cand.groundingMetadata;
+          var chunks = meta && meta.groundingChunks;
+          if (Array.isArray(chunks)) {
+            for (var i = 0; i < chunks.length; i++) {
+              var web = chunks[i] && chunks[i].web;
+              if (web && web.uri && !seen[web.uri]) {
+                seen[web.uri] = true;
+                out.push({
+                  title: String(web.title || web.uri).slice(0, 42),
+                  uri: String(web.uri)
+                });
+              }
+            }
+          }
+        } catch (e) {}
+        return out.slice(0, 6);
+      }
+
+      // =========================================================================
+      // SCREEN WAKE LOCK
+      // =========================================================================
+      async function acquireWakeLock() {
+        try {
+          if ('wakeLock' in navigator && navigator.wakeLock.request) {
+            wakeLockSentinel = await navigator.wakeLock.request('screen');
+            var b = $('wakeLockBadge');
+            if (b) b.classList.remove('hidden');
+          }
+        } catch (e) {}
+      }
+
+      async function releaseWakeLock() {
+        try {
+          if (wakeLockSentinel) {
+            await wakeLockSentinel.release();
+            wakeLockSentinel = null;
+          }
+        } catch (e) {}
+        var b = $('wakeLockBadge');
+        if (b) b.classList.add('hidden');
+      }
+
+      // =========================================================================
+      // STAGE 1: FETCH DRAFTKINGS PRE-TIP ODDS (STRICT > NOW + 60s)
+      // =========================================================================
+      async function fetchDraftKingsPreTipGames(parentSignal) {
+        if (!vault.oddsApiKey) {
+          throw new Error('Missing The Odds API Key. Add it in Setup & Bridge.');
+        }
+
+        var url = 'https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?apiKey=' +
+          encodeURIComponent(vault.oddsApiKey) +
+          '&regions=us&markets=h2h,spreads,totals&bookmakers=draftkings&oddsFormat=american';
+
+        var t0 = Date.now();
+        var ac = new AbortController();
+        var timer = setTimeout(function () { ac.abort(); }, 25000);
+        if (parentSignal) {
+          parentSignal.addEventListener('abort', function () { ac.abort(); }, { once: true });
+        }
+
+        try {
+          var resp = await fetch(url, { signal: ac.signal, cache: 'no-store' });
+          clearTimeout(timer);
+          if (!resp.ok) {
+            var errBody = await resp.text();
+            throw new Error('Odds API HTTP ' + resp.status + ': ' + errBody.slice(0, 140));
+          }
+
+          var remaining = resp.headers.get('x-requests-remaining') || '?';
+          var data = await resp.json();
+          var latencyMs = Date.now() - t0;
+          var cutoffMs = Date.now() + 60000;
+          var games = [];
+          var excludedStarted = 0;
+
+          var list = Array.isArray(data) ? data : [];
+          for (var i = 0; i < list.length; i++) {
+            var g = list[i];
+            var tipMs = new Date(g.commence_time).getTime();
+            if (!Number.isFinite(tipMs) || tipMs <= cutoffMs) {
+              excludedStarted++;
+              continue;
+            }
+
+            var bk = null;
+            if (Array.isArray(g.bookmakers)) {
+              for (var b = 0; b < g.bookmakers.length; b++) {
+                if (g.bookmakers[b].key === 'draftkings') {
+                  bk = g.bookmakers[b];
+                  break;
+                }
+              }
+            }
+            if (!bk || !Array.isArray(bk.markets) || !bk.markets.length) continue;
+
+            var spreadStr = '';
+            var totalStr = '';
+            var mlStr = '';
+
+            for (var m = 0; m < bk.markets.length; m++) {
+              var mk = bk.markets[m];
+              if (mk.key === 'spreads' && Array.isArray(mk.outcomes)) {
+                spreadStr = mk.outcomes.map(function (o) {
+                  var pt = Number(o.point) > 0 ? ('+' + o.point) : String(o.point);
+                  return o.name + ' ' + pt + ' (' + formatOdds(o.price) + ')';
+                }).join(' | ');
+              } else if (mk.key === 'totals' && Array.isArray(mk.outcomes)) {
+                totalStr = mk.outcomes.map(function (o) {
+                  return o.name + ' ' + o.point + ' (' + formatOdds(o.price) + ')';
+                }).join(' | ');
+              } else if (mk.key === 'h2h' && Array.isArray(mk.outcomes)) {
+                mlStr = mk.outcomes.map(function (o) {
+                  return o.name + ' (' + formatOdds(o.price) + ')';
+                }).join(' | ');
+              }
+            }
+
+            games.push({
+              id: g.id || ('dk-' + i),
+              away_team: g.away_team,
+              home_team: g.home_team,
+              matchup: g.away_team + ' at ' + g.home_team,
+              commence_time: g.commence_time,
+              tip_label: formatTipTime(g.commence_time),
+              spread: spreadStr || 'N/A',
+              total: totalStr || 'N/A',
+              ml: mlStr || 'N/A'
+            });
+          }
+
+          games.sort(function (a, b) {
+            return new Date(a.commence_time).getTime() - new Date(b.commence_time).getTime();
+          });
+
+          return {
+            games: games,
+            excludedStarted: excludedStarted,
+            latencyMs: latencyMs,
+            remaining: remaining
+          };
+        } catch (err) {
+          clearTimeout(timer);
+          if (err && err.name === 'AbortError') {
+            throw new Error(parentSignal && parentSignal.aborted ? 'Scan cancelled by user' : 'Odds API timed out after 25s');
+          }
+          throw err;
+        }
+      }
+
+      // =========================================================================
+      // NON-STREAMING GEMINI API CALLER (iOS SAFARI SAFE)
+      // =========================================================================
+      async function callGeminiGenerate(opts) {
+        if (!vault.geminiApiKey) {
+          throw new Error('Missing Google Gemini API Key. Add it in Setup & Bridge.');
+        }
+
+        var model = String(opts.model || 'gemini-3.8-flash').trim();
+        var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' +
+          encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(vault.geminiApiKey);
+
+        var genConfig = {
+          temperature: typeof opts.temperature === 'number' ? opts.temperature : 0.2
+        };
+
+        if (opts.jsonMode) {
+          genConfig.responseMimeType = 'application/json';
+        }
+        if (opts.thinkingLevel) {
+          genConfig.thinkingConfig = { thinkingLevel: opts.thinkingLevel };
+        }
+
+        var payload = {
+          contents: [{ role: 'user', parts: [{ text: String(opts.prompt || '') }] }],
+          generationConfig: genConfig
+        };
+
+        if (opts.useSearch) {
+          payload.tools = [{ google_search: {} }];
+        }
+
+        var timeoutMs = Number(opts.timeoutMs) || 60000;
+        var ac = new AbortController();
+        var timer = setTimeout(function () { ac.abort(); }, timeoutMs);
+        if (opts.signal) {
+          opts.signal.addEventListener('abort', function () { ac.abort(); }, { once: true });
+        }
+
+        var t0 = Date.now();
+        try {
+          var resp = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: ac.signal
+          });
+          clearTimeout(timer);
+
+          if (!resp.ok) {
+            var bodyTxt = await resp.text();
+            throw new Error('HTTP ' + resp.status + ' (' + model + '): ' + bodyTxt.slice(0, 160));
+          }
+
+          var data = await resp.json();
+          var cand = data && data.candidates && data.candidates[0];
+          var parts = cand && cand.content && cand.content.parts;
+          var textOut = '';
+          if (Array.isArray(parts)) {
+            for (var i = 0; i < parts.length; i++) {
+              if (parts[i] && typeof parts[i].text === 'string') {
+                textOut += parts[i].text;
+              }
+            }
+          }
+
+          if (!textOut.trim()) {
+            throw new Error('Empty model response (' + model + ')');
+          }
+
+          return {
+            text: textOut.trim(),
+            sources: extractGroundingSources(data),
+            latencyMs: Date.now() - t0,
+            model: model
+          };
+        } catch (err) {
+          clearTimeout(timer);
+          if (err && err.name === 'AbortError') {
+            if (opts.signal && opts.signal.aborted) {
+              throw new Error('Scan cancelled by user');
+            }
+            throw new Error('Timed out after ' + Math.round(timeoutMs / 1000) + 's (' + model + ')');
+          }
+          throw err;
+        }
+      }
+
+      // =========================================================================
+      // MAIN 3-STAGE MARKET-FIRST DEEP SCAN PIPELINE
+      // =========================================================================
+      async function runMarketFirstScan() {
+        if (scanRunning) return;
+        if (!vault.oddsApiKey || !vault.geminiApiKey) {
+          showToast('Add Odds API & Gemini API keys in Setup & Bridge.', 'warn');
+          switchTab('tabSetup');
+          return;
+        }
+
+        scanRunning = true;
+        scanAbortController = new AbortController();
+        var signal = scanAbortController.signal;
+        scanStartMs = Date.now();
+
+        updateScanControlsUI(true);
+        acquireWakeLock();
+
+        cardCache.slateDate = getTodayDateStr();
+        cardCache.verified = [];
+        cardCache.rejected = [];
+        researchFeed = [];
+        saveCardCache();
+        renderAll();
+
+        setStageTile('1', 'idle', 'Waiting');
+        setStageTile('2A', 'idle', 'Waiting');
+        setStageTile('2B', 'idle', 'Waiting');
+        setStageTile('3', 'idle', 'Waiting');
+
+        logTelemetry('=== START ' + CURRENT_BUILD + ' MARKET-FIRST DEEP SCAN (' + getTodayDateStr() + ') ===');
+
+        try {
           // -------------------- STAGE 1: DK PRE-TIP ODDS --------------------
-          setStageTile('1', 'active', 'Fetching...');
+          setStageTile('1', 'active', 'Fetching DK...');
           var dkRes = await fetchDraftKingsPreTipGames(signal);
           var dkGames = dkRes.games;
           setStageTile('1', 'done', dkGames.length + ' pre-tip');
-          logTelemetry('Stage 1 OK: ' + dkGames.length + ' pre-tip DK games (excluded ' + dkRes.excludedStarted + ' started/live | ' + dkRes.latencyMs + 'ms, Quota left: ' + dkRes.remaining + ')');
-// ... existing code ... -->
-          logTelemetry('Stage 2A -> ' + vault.stage2Model + ' [JSON, 90s timeout]');
+          logTelemetry('Stage 1 OK: ' + dkGames.length + ' pre-tip DK games (excluded ' + dkRes.excludedStarted + ' started/live | ' + dkRes.latencyMs + 'ms | Quota left: ' + dkRes.remaining + ')');
+
+          if (!dkGames.length) {
+            setStageTile('2A', 'done', '0 games');
+            setStageTile('2B', 'done', 'Skipped');
+            setStageTile('3', 'done', 'No pre-tip slate');
+            showToast('No pre-tip DraftKings NCAAB games available.', 'warn');
+            return;
+          }
+
+          // -------------------- STAGE 2A: FAST MATH TRIAGE --------------------
+          setStageTile('2A', 'active', 'Screening ' + dkGames.length + '...');
+          var slateLines = dkGames.map(function (g, idx) {
+            return (idx + 1) + '. [' + g.id + '] ' + g.matchup + ' (' + g.tip_label + ') | Spread: ' + g.spread + ' | Total: ' + g.total + ' | ML: ' + g.ml;
+          }).join('\n');
+
+          var prompt2A = 'You are an expert NCAAB quantitative triage engine.\n' +
+            'Select up to ' + vault.maxFinalists + ' highest-potential pre-tip DraftKings games from the slate below for deep Stage 3 audit.\n' +
+            'BALANCE your ' + vault.maxFinalists + ' slots across:\n' +
+            '1) Reduced-vig price outliers (-103 to -106)\n' +
+            '2) Structural totals / pace unders\n' +
+            '3) MTE / tournament fatigue or rest-disadvantage spots\n' +
+            '4) Standard -110 mid-major efficiency mismatches\n' +
+            'STRICT RULE: De-prioritize 20+ point favorites (heavy chalk rarely clears market-first rules).\n\n' +
+            'SLATE:\n' + slateLines + '\n\n' +
+            'Return ONLY valid JSON: {"finalists":[{"game_id":"...","target_play":"Team +X.X or Under XXX.X","reason":"short 1-line triage thesis"}]}';
+
+          logTelemetry('Stage 2A Triage -> ' + vault.stage2Model + ' [JSON, 90s timeout]');
           var res2A = await callGeminiGenerate({
             model: vault.stage2Model,
             prompt: prompt2A,
@@ -1322,24 +1899,89 @@
             timeoutMs: 90000,
             signal: signal
           });
-// ... existing code ... -->
-            logTelemetry('Stage 2B News Radar -> ' + vault.stage2Model + ' [MEDIUM + google_search, 60s timeout]');
+
+          var parsed2A = extractJsonRobust(res2A.text);
+          var rawFin = parsed2A && Array.isArray(parsed2A.finalists) ? parsed2A.finalists : [];
+          var gameById = {};
+          for (var gi = 0; gi < dkGames.length; gi++) {
+            gameById[dkGames[gi].id] = dkGames[gi];
+          }
+
+          var finalists = [];
+          var usedIds = {};
+          for (var fi = 0; fi < rawFin.length && finalists.length < vault.maxFinalists; fi++) {
+            var fItem = rawFin[fi];
+            var matchedGame = fItem && fItem.game_id ? gameById[fItem.game_id] : null;
+            if (matchedGame && !usedIds[matchedGame.id]) {
+              usedIds[matchedGame.id] = true;
+              finalists.push({
+                game: matchedGame,
+                target_play: String(fItem.target_play || ''),
+                triage_reason: String(fItem.reason || '')
+              });
+            }
+          }
+
+          if (!finalists.length) {
+            for (var fb = 0; fb < Math.min(vault.maxFinalists, dkGames.length); fb++) {
+              finalists.push({
+                game: dkGames[fb],
+                target_play: '',
+                triage_reason: 'Fallback selection'
+              });
+            }
+          }
+
+          setStageTile('2A', 'done', finalists.length + ' shortlisted');
+          logTelemetry('Stage 2A OK: ' + finalists.length + ' finalists (' + res2A.latencyMs + 'ms via ' + res2A.model + ')');
+
+          // -------------------- STAGE 2B: NEWS & INJURY RADAR --------------------
+          setStageTile('2B', 'active', 'Live search...');
+          var newsSummary = 'No breaking injury alerts found.';
+          try {
+            var matchupNames = finalists.map(function (f) { return f.game.matchup; }).join('; ');
+            var prompt2B = 'Search today (' + getTodayDateStr() + ') for breaking NCAAB injury, suspension, illness, or lineup news affecting these games: ' + matchupNames + '. Return a concise bulleted summary of confirmed absences or say "No major injuries reported."';
+
+            logTelemetry('Stage 2B News Radar -> ' + vault.stage2Model + ' [google_search, 60s timeout]');
             var res2B = await callGeminiGenerate({
               model: vault.stage2Model,
               prompt: prompt2B,
               temperature: 0.2,
               jsonMode: false,
               useSearch: true,
-              thinkingLevel: 'MEDIUM',
               timeoutMs: 60000,
               signal: signal
             });
-// ... existing code ... -->
+
+            newsSummary = res2B.text.slice(0, 1400);
+            setStageTile('2B', 'done', res2B.sources.length + ' sources');
+            logTelemetry('Stage 2B OK: ' + res2B.sources.length + ' news source(s) (' + res2B.latencyMs + 'ms)');
+          } catch (err2B) {
+            if (signal.aborted) throw err2B;
+            setStageTile('2B', 'fail', 'Non-fatal skip');
+            logTelemetry('Stage 2B warning (continuing): ' + err2B.message);
+          }
+
+          // Initialize Live Game-by-Game Research Feed
+          researchFeed = finalists.map(function (f) {
+            return {
+              matchup: f.game.matchup,
+              status: 'queued',
+              meta: f.game.tip_label + ' • Queued',
+              verdict: 'Pending'
+            };
+          });
+          renderResearchFeed(true);
+
+          // -------------------- STAGE 3: SEQUENTIAL MARKET-FIRST AUDIT --------------------
+          for (var idx = 0; idx < finalists.length; idx++) {
+            if (signal.aborted) throw new Error('Scan cancelled by user');
+
             var fin = finalists[idx];
             var g = fin.game;
-            setStageTile('3', 'active', 'Auditing ' + (idx + 1) + '/' + finalists.length + '...');
+            setStageTile('3', 'active', 'Audit ' + (idx + 1) + '/' + finalists.length);
 
-            // Just-in-Time Pre-Audit Check: skip if game tipped off during earlier stages
+            // LAYER 2 PRE-TIP GUARD: Just-in-Time check before auditing
             var jitTipMs = new Date(g.commence_time).getTime();
             if (Number.isFinite(jitTipMs) && jitTipMs <= Date.now()) {
               logTelemetry('[SKIPPED — GAME STARTED] | ' + g.matchup);
@@ -1354,9 +1996,8 @@
                 model_prob_pct: 50.0,
                 edge_pct: 0.0,
                 fair_line: 'N/A',
-                consensus_line: '',
-                consensus_verdict: 'Excluded',
-                reasoning: 'Game already started (excluded)',
+                consensus_verdict: 'Game Started',
+                reasoning: 'Game already started before Stage 3 audit (strict pre-tip guard).',
                 status: 'rejected',
                 rejection_code: 'game_started',
                 model_used: 'Pre-Tip Guard',
@@ -1372,64 +2013,916 @@
             }
 
             researchFeed[idx].status = 'auditing';
-// ... existing code ... -->
-              var record = {
-                id: g.id,
-                matchup: g.matchup,
-                commence_time: g.commence_time,
-                tip_label: g.tip_label,
-                best_play: String(p3.best_play || fin.target_play || 'No Play'),
-// ... existing code ... -->
+            researchFeed[idx].meta = vault.stage3Primary + ' • Live Search...';
+            researchFeed[idx].verdict = 'Auditing...';
+            renderResearchFeed(true);
+
+            var prompt3 = 'Perform a Market-First Deep Edge Audit on this NCAAB game today (' + getTodayDateStr() + '):\n' +
+              'Matchup: ' + g.matchup + ' (Tip: ' + g.tip_label + ')\n' +
+              'DraftKings Spread: ' + g.spread + '\n' +
+              'DraftKings Total: ' + g.total + '\n' +
+              'DraftKings ML: ' + g.ml + '\n' +
+              'Triage Focus: ' + (fin.target_play || 'Best market') + ' (' + fin.triage_reason + ')\n' +
+              'News Radar Context: ' + newsSummary + '\n\n' +
+              'MANDATORY MARKET-FIRST RULES:\n' +
+              '1) RULE 1 (Sharp-Line Consensus Check): Search live market consensus (FanDuel, BetMGM, Pinnacle/Circa). If DraftKings line/price is WORSE than consensus, you MUST REJECT with rejection_code: "worse_than_consensus".\n' +
+              '2) RULE 2 (20+ Point Chalk Penalty): If the play is a favorite laying 20.0 or more points (-20.0 or steeper), you MUST REJECT with rejection_code: "chalk_penalty".\n' +
+              '3) RULE 3 (Strict Edge Floor): Calculate true model_prob_pct vs dk_implied_pct. Edge = model_prob_pct - dk_implied_pct. Only PASS if edge_pct > ' + vault.edgeFloor.toFixed(1) + ' AND Rules 1 & 2 pass.\n\n' +
+              'Respond with ONLY a valid JSON object:\n' +
+              '{"status":"verified"|"rejected","rejection_code":"none"|"worse_than_consensus"|"chalk_penalty"|"below_floor","best_play":"Exact DK Pick & Line","dk_odds":-110,"model_prob_pct":58.5,"dk_implied_pct":52.4,"edge_pct":6.1,"fair_line":"Team -3.5 or Total 138.0","consensus_verdict":"Beats Consensus / Matches / Worse Than Consensus","reasoning":"Concise 2-3 sentence thesis with live stats, injuries, and consensus comparison."}';
+
+            var res3 = null;
+            try {
+              logTelemetry('Stage 3 Audit -> ' + vault.stage3Primary + ' (MEDIUM + google_search) | ' + g.matchup);
+              res3 = await callGeminiGenerate({
+                model: vault.stage3Primary,
+                prompt: prompt3,
+                temperature: 0.2,
+                jsonMode: false,
+                useSearch: true,
+                thinkingLevel: 'MEDIUM',
+                timeoutMs: 60000,
+                signal: signal
+              });
+            } catch (errPrimary) {
+              if (signal.aborted) throw errPrimary;
+              logTelemetry('Stage 3 primary failed (' + errPrimary.message + ') -> fallback ' + vault.stage3Fallback);
+              researchFeed[idx].meta = vault.stage3Fallback + ' fallback...';
+              renderResearchFeed(true);
+              try {
+                res3 = await callGeminiGenerate({
+                  model: vault.stage3Fallback,
+                  prompt: prompt3,
+                  temperature: 0.2,
+                  jsonMode: false,
+                  useSearch: true,
+                  thinkingLevel: 'MEDIUM',
+                  timeoutMs: 60000,
+                  signal: signal
+                });
+              } catch (errFallback) {
+                if (signal.aborted) throw errFallback;
+                logTelemetry('Stage 3 error on ' + g.matchup + ': ' + errFallback.message);
+                cardCache.rejected.push({
+                  id: g.id,
+                  matchup: g.matchup,
+                  commence_time: g.commence_time,
+                  tip_label: g.tip_label,
+                  best_play: 'Audit Error',
+                  dk_odds: -110,
+                  dk_implied_pct: 52.4,
+                  model_prob_pct: 50.0,
+                  edge_pct: 0.0,
+                  fair_line: 'N/A',
+                  consensus_verdict: 'Error',
+                  reasoning: errFallback.message,
+                  status: 'rejected',
+                  rejection_code: 'error',
+                  model_used: vault.stage3Fallback,
+                  latency_sec: '0.0s',
+                  sources: []
+                });
+                researchFeed[idx].status = 'error';
+                researchFeed[idx].meta = errFallback.message.slice(0, 48);
+                researchFeed[idx].verdict = '✗ Error';
+                saveCardCache();
+                renderAll();
+                continue;
+              }
+            }
+
+            var p3 = extractJsonRobust(res3.text);
+            var latSec = (res3.latencyMs / 1000).toFixed(1) + 's';
+
+            if (!p3 || typeof p3 !== 'object') {
               cardCache.rejected.push({
                 id: g.id,
                 matchup: g.matchup,
                 commence_time: g.commence_time,
                 tip_label: g.tip_label,
-                best_play: 'Audit Error',
-// ... existing code ... -->
+                best_play: 'Parse Error',
+                dk_odds: -110,
+                dk_implied_pct: 52.4,
+                model_prob_pct: 50.0,
+                edge_pct: 0.0,
+                fair_line: 'N/A',
+                consensus_verdict: 'Parse Error',
+                reasoning: 'Model returned non-JSON output.',
+                status: 'rejected',
+                rejection_code: 'error',
+                model_used: res3.model,
+                latency_sec: latSec,
+                sources: res3.sources
+              });
+              researchFeed[idx].status = 'error';
+              researchFeed[idx].meta = res3.model + ' • ' + latSec;
+              researchFeed[idx].verdict = '✗ Parse Err';
+              saveCardCache();
+              renderAll();
+              continue;
+            }
+
+            var oddsNum = Number(p3.dk_odds) || -110;
+            var impPct = Number.isFinite(Number(p3.dk_implied_pct)) ? Number(p3.dk_implied_pct) : americanToImplied(oddsNum);
+            var modPct = Number.isFinite(Number(p3.model_prob_pct)) ? Number(p3.model_prob_pct) : impPct;
+            var edgePct = Number.isFinite(Number(p3.edge_pct)) ? Number(p3.edge_pct) : (modPct - impPct);
+
+            var rejCode = String(p3.rejection_code || 'none').toLowerCase();
+            var isVerified = String(p3.status || '').toLowerCase() === 'verified' &&
+              rejCode === 'none' &&
+              edgePct > vault.edgeFloor;
+
+            if (!isVerified && rejCode === 'none') {
+              rejCode = 'below_floor';
+            }
+
+            var rec = {
+              id: g.id,
+              matchup: g.matchup,
+              commence_time: g.commence_time,
+              tip_label: g.tip_label,
+              best_play: String(p3.best_play || fin.target_play || 'No Play'),
+              dk_odds: oddsNum,
+              dk_implied_pct: Number(impPct.toFixed(1)),
+              model_prob_pct: Number(modPct.toFixed(1)),
+              edge_pct: Number(edgePct.toFixed(1)),
+              fair_line: String(p3.fair_line || 'N/A'),
+              consensus_verdict: String(p3.consensus_verdict || ''),
+              reasoning: String(p3.reasoning || ''),
+              status: isVerified ? 'verified' : 'rejected',
+              rejection_code: isVerified ? 'none' : rejCode,
+              model_used: res3.model,
+              latency_sec: latSec,
+              sources: res3.sources
+            };
+
+            if (isVerified) {
+              cardCache.verified.push(rec);
+              cardCache.verified.sort(function (a, b) { return b.edge_pct - a.edge_pct; });
+              researchFeed[idx].status = 'verified';
+              researchFeed[idx].meta = rec.best_play + ' (' + formatOdds(rec.dk_odds) + ') • ' + latSec;
+              researchFeed[idx].verdict = '✓ PASS +' + rec.edge_pct.toFixed(1) + '%';
+              logTelemetry('PASS (' + res3.model + ', ' + latSec + '): ' + rec.best_play + ' +' + rec.edge_pct.toFixed(1) + '%');
+            } else {
+              cardCache.rejected.push(rec);
+              researchFeed[idx].status = 'rejected';
+              researchFeed[idx].meta = res3.model + ' • ' + latSec;
+              researchFeed[idx].verdict = formatRejectionShort(rec.rejection_code, vault.edgeFloor);
+              logTelemetry('REJECT [' + rec.rejection_code + '] (' + res3.model + ', ' + latSec + '): ' + g.matchup);
+            }
+
+            saveCardCache();
+            renderAll();
+          }
+
+          setStageTile('3', 'done', cardCache.verified.length + ' Passed • ' + cardCache.rejected.length + ' Cut');
+          logTelemetry('=== SCAN COMPLETE: ' + cardCache.verified.length + ' Verified | ' + cardCache.rejected.length + ' Rejected ===');
+          showToast('Scan complete: ' + cardCache.verified.length + ' verified play(s).');
+        } catch (err) {
+          var msg = err && err.message ? err.message : String(err);
+          setStageTile('3', 'fail', 'Stopped');
+          if (msg.indexOf('cancelled') !== -1) {
+            showToast('Scan stopped.', 'warn');
+            logTelemetry('Scan cancelled by user.');
+          } else {
+            showRuntimeError('Scan Pipeline Error: ' + msg);
+          }
+        } finally {
+          scanRunning = false;
+          scanAbortController = null;
+          updateScanControlsUI(false);
+          releaseWakeLock();
+          renderResearchFeed(false);
+        }
+      }
+
+      // =========================================================================
+      // UI RENDERING
+      // =========================================================================
+      function updateScanControlsUI(running) {
+        var btnRun = $('btnRunScan');
+        var btnStop = $('btnStopScan');
+        var btnClear = $('btnClearCard');
+
+        if (btnRun) btnRun.classList.toggle('hidden', running);
+        if (btnStop) btnStop.classList.toggle('hidden', !running);
+        if (btnClear) btnClear.disabled = running;
+
+        if (scanTimerHandle) {
+          clearInterval(scanTimerHandle);
+          scanTimerHandle = null;
+        }
+
+        if (running && btnStop) {
+          btnStop.textContent = '■ Stop Scan (0s)';
+          scanTimerHandle = setInterval(function () {
+            var sec = Math.floor((Date.now() - scanStartMs) / 1000);
+            btnStop.textContent = '■ Stop Scan (' + sec + 's)';
+          }, 1000);
+        }
+      }
+
+      function setStageTile(key, state, text) {
+        var tile = $('stageTile' + key);
+        var st = $('stageStatus' + key);
+        if (tile) {
+          tile.className = 'stage-tile' + (state === 'active' ? ' active' : state === 'done' ? ' done' : state === 'fail' ? ' fail' : '');
+        }
+        if (st) st.textContent = String(text || '');
+      }
+
+      function renderResearchFeed(isLive) {
+        var box = $('researchFeedBox');
+        var list = $('researchFeedList');
+        var pill = $('feedCountPill');
+        var pulse = $('feedPulse');
+        if (!box || !list) return;
+
+        if (!researchFeed.length) {
+          box.classList.add('hidden');
+          return;
+        }
+
+        box.classList.remove('hidden');
+        if (pulse) pulse.classList.toggle('hidden', !isLive);
+
+        var doneCount = 0;
+        var html = '';
+        for (var i = 0; i < researchFeed.length; i++) {
+          var item = researchFeed[i];
+          if (item.status === 'verified' || item.status === 'rejected' || item.status === 'error') doneCount++;
+          var badgeClass = item.status === 'verified' ? 'pill-emerald' :
+            item.status === 'error' ? 'pill-rose' :
+            item.status === 'auditing' ? 'pill-cyan' : 'pill-slate';
+
+          html += '<div class="feed-row ' + escapeHtml(item.status) + '">' +
+            '<div style="min-width:0;">' +
+              '<div style="font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(item.matchup) + '</div>' +
+              '<div class="mono" style="font-size:10.5px;color:var(--text-dim);">' + escapeHtml(item.meta) + '</div>' +
+            '</div>' +
+            '<span class="pill ' + badgeClass + '">' + escapeHtml(item.verdict) + '</span>' +
+          '</div>';
+        }
+
+        if (pill) pill.textContent = doneCount + ' / ' + researchFeed.length;
+        list.innerHTML = html;
+      }
+
       function formatRejectionShort(code, floor) {
         if (code === 'worse_than_consensus') return '✗ Worse Than Consensus';
-        if (code === 'chalk_penalty') return '✗ 20+ Pt Chalk Penalty';
+        if (code === 'chalk_penalty') return '✗ 20+ Chalk Penalty';
         if (code === 'game_started') return '✗ Game Started';
         if (code === 'error') return '✗ Error';
         return '✗ < ' + Number(floor).toFixed(1) + '% Edge';
       }
-// ... existing code ... -->
-          if (code === 'worse_than_consensus') {
-            pillClass = 'pill-red';
-            pillText = '✗ Worse Than Consensus';
-          } else if (code === 'chalk_penalty') {
-            pillClass = 'pill-amber';
-            pillText = '✗ 20+ Pt Chalk Penalty';
-          } else if (code === 'game_started') {
-            pillClass = 'pill-slate';
-            pillText = '✗ Game Started';
-          } else if (code === 'error') {
-            pillClass = 'pill-red';
-            pillText = '✗ Error';
-          } else {
-            pillClass = 'pill-amber';
-            pillText = '✗ < ' + floor.toFixed(1) + '% Edge';
-          }
-// ... existing code ... -->
-            var norm = {
-              id: String(it.id || ('imp-' + Date.now() + '-' + idx)),
-              matchup: String(it.matchup || 'Matchup'),
-              commence_time: it.commence_time || '',
-              tip_label: String(it.tip_label || it.tipTime || 'Today'),
-// ... existing code ... -->
-        try {
-          loadCardCache();
-          pruneStartedGamesFromCard(true);
-        } catch (err) {
-          showRuntimeError('Card Cache Load Error: ' + err.message);
+
+      function renderAll() {
+        var verified = Array.isArray(cardCache.verified) ? cardCache.verified : [];
+        var rejected = Array.isArray(cardCache.rejected) ? cardCache.rejected : [];
+        var stakes = computeEdgeWeightedStakes(verified);
+        var totalAllocated = stakes.reduce(function (acc, s) { return acc + s; }, 0);
+        var avgEdge = verified.length ?
+          (verified.reduce(function (acc, p) { return acc + (Number(p.edge_pct) || 0); }, 0) / verified.length) : 0;
+
+        // API Dot & Subtitle
+        var dot = $('apiStatusDot');
+        if (dot) dot.classList.toggle('ready', !!(vault.oddsApiKey && vault.geminiApiKey));
+
+        var sub = $('scannerSubtitle');
+        if (sub) {
+          sub.textContent = vault.stage2Model + ' → ' + vault.stage3Primary + ' • MEDIUM Reasoning + Sharp-Line & 20+ Chalk Rules';
         }
 
-        // Auto-prune started games from the active Verified Card every 60 seconds
-        setInterval(function () {
-          pruneStartedGamesFromCard(false);
-        }, 60000);
+        // KPI Grid
+        if ($('kpiBankroll')) $('kpiBankroll').textContent = '$' + vault.bankroll.toFixed(2);
+        if ($('kpiDailyBudget')) $('kpiDailyBudget').textContent = '$' + vault.dailyBudget.toFixed(2);
+        if ($('kpiCapSub')) $('kpiCapSub').textContent = 'Cap $' + vault.singleBetCap.toFixed(0) + ' • $0.50 step';
+        if ($('kpiEdgeFloor')) $('kpiEdgeFloor').textContent = '> ' + vault.edgeFloor.toFixed(1) + '%';
+        if ($('kpiAllocated')) $('kpiAllocated').textContent = '$' + totalAllocated.toFixed(2);
+        if ($('kpiAllocatedSub')) $('kpiAllocatedSub').textContent = 'of $' + vault.dailyBudget.toFixed(2) + ' budget';
+        if ($('kpiAvgEdge')) $('kpiAvgEdge').textContent = '+' + avgEdge.toFixed(1) + '%';
+
+        // Nav Badge & Section Header
+        if ($('navVerifiedCount')) $('navVerifiedCount').textContent = String(verified.length);
+        if ($('slateDatePill')) $('slateDatePill').textContent = cardCache.slateDate || getTodayDateStr();
+        if ($('verifiedHeaderTitle')) {
+          $('verifiedHeaderTitle').textContent = "Today's Verified Card (>" + vault.edgeFloor.toFixed(1) + '% Edge) — ' + verified.length + (verified.length === 1 ? ' Play' : ' Plays');
+        }
+
+        // Verified Card List
+        var vList = $('verifiedCardList');
+        if (vList) {
+          if (!verified.length) {
+            vList.innerHTML = '<div class="empty-card">' +
+              '<h3>No Verified Plays Above &gt;' + vault.edgeFloor.toFixed(1) + '% Edge</h3>' +
+              '<p>Tap <strong>Run Market-First Deep Scan</strong> above to audit live pre-tip DraftKings lines, or import a JSON card in Setup &amp; Bridge.</p>' +
+            '</div>';
+          } else {
+            var vHtml = '';
+            for (var i = 0; i < verified.length; i++) {
+              var p = verified[i];
+              var stake = stakes[i] || 0;
+              var srcHtml = '';
+              if (Array.isArray(p.sources) && p.sources.length) {
+                srcHtml = '<div class="source-chips">' + p.sources.map(function (s) {
+                  return '<a class="source-chip" href="' + escapeHtml(s.uri) + '" target="_blank" rel="noopener noreferrer">&#128279; ' + escapeHtml(s.title) + '</a>';
+                }).join('') + '</div>';
+              }
+
+              vHtml += '<article class="play-card">' +
+                '<div class="play-top">' +
+                  '<div>' +
+                    '<div class="play-matchup">' + escapeHtml(p.matchup) + ' &bull; ' + escapeHtml(p.tip_label || 'Today') + '</div>' +
+                    '<div class="play-line-row">' +
+                      '<span class="play-selection">' + escapeHtml(p.best_play) + '</span>' +
+                      '<span class="odds-chip">' + escapeHtml(formatOdds(p.dk_odds)) + '</span>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="play-badges">' +
+                    '<span class="edge-badge-lg">+' + Number(p.edge_pct).toFixed(1) + '% Edge</span>' +
+                    (p.consensus_verdict ? '<span class="pill pill-cyan">' + escapeHtml(p.consensus_verdict) + '</span>' : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="metrics-grid">' +
+                  '<div><div style="color:var(--text-muted);font-size:9.5px;">MODEL FAIR</div><div style="font-weight:800;color:#fff;">' + escapeHtml(p.fair_line || 'N/A') + '</div></div>' +
+                  '<div class="m-center"><div style="color:var(--text-muted);font-size:9.5px;">MODEL vs IMP</div><div style="font-weight:800;color:var(--cyan);">' + Number(p.model_prob_pct).toFixed(1) + '% / ' + Number(p.dk_implied_pct).toFixed(1) + '%</div></div>' +
+                  '<div class="m-right"><div style="color:var(--text-muted);font-size:9.5px;">ENGINE</div><div style="font-weight:700;color:var(--text-dim);">' + escapeHtml(p.model_used || vault.stage3Primary) + '</div></div>' +
+                '</div>' +
+                '<div class="stake-strip">' +
+                  '<span style="font-size:11.5px;font-weight:800;color:#a7f3d0;">RECOMMENDED STAKE (HALF-KELLY / EDGE-WEIGHTED)</span>' +
+                  '<span class="mono" style="font-size:16px;font-weight:900;color:var(--emerald-bright);">$' + stake.toFixed(2) + '</span>' +
+                '</div>' +
+                '<div class="thesis-box">' +
+                  '<div>' + escapeHtml(p.reasoning || 'Verified market-first edge.') + '</div>' +
+                  srcHtml +
+                '</div>' +
+              '</article>';
+            }
+            vList.innerHTML = vHtml;
+          }
+        }
+
+        // Audit / Rejected Tray
+        if ($('auditCountBadge')) $('auditCountBadge').textContent = String(rejected.length);
+        var rList = $('auditTrayList');
+        if (rList) {
+          if (!rejected.length) {
+            rList.innerHTML = '<div style="font-size:11.5px;color:var(--text-muted);text-align:center;padding:8px;">No rejected games logged yet.</div>';
+          } else {
+            var rHtml = '';
+            for (var r = 0; r < rejected.length; r++) {
+              var rej = rejected[r];
+              var code = rej.rejection_code || 'below_floor';
+              var pillClass = code === 'worse_than_consensus' || code === 'error' ? 'pill-rose' :
+                code === 'game_started' ? 'pill-slate' : 'pill-amber';
+              var pillText = formatRejectionShort(code, vault.edgeFloor);
+
+              rHtml += '<div class="audit-card">' +
+                '<div class="audit-top">' +
+                  '<div>' +
+                    '<div style="font-size:12px;font-weight:800;color:#fff;">' + escapeHtml(rej.matchup) + ' &mdash; ' + escapeHtml(rej.best_play) + ' (' + escapeHtml(formatOdds(rej.dk_odds)) + ')</div>' +
+                    '<div class="mono" style="font-size:10.5px;color:var(--text-dim);">Model: ' + Number(rej.model_prob_pct || 50).toFixed(1) + '% vs DK Imp: ' + Number(rej.dk_implied_pct || 52.4).toFixed(1) + '% &bull; Fair: ' + escapeHtml(rej.fair_line || 'N/A') + '</div>' +
+                  '</div>' +
+                  '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+                    '<span class="pill ' + pillClass + '">' + escapeHtml(pillText) + '</span>' +
+                    '<span class="pill pill-slate">' + (Number(rej.edge_pct) >= 0 ? '+' : '') + Number(rej.edge_pct || 0).toFixed(1) + '%</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="audit-reason"><strong>Reason:</strong> ' + escapeHtml(rej.reasoning || 'Filtered out by Market-First rules.') + '</div>' +
+              '</div>';
+            }
+            rList.innerHTML = rHtml;
+          }
+        }
+      }
+
+      // =========================================================================
+      // SETUP FORM SYNC & TAB SWITCHING
+      // =========================================================================
+      function syncFormFromVault() {
+        if ($('inpOddsApiKey')) $('inpOddsApiKey').value = vault.oddsApiKey;
+        if ($('inpGeminiApiKey')) $('inpGeminiApiKey').value = vault.geminiApiKey;
+        if ($('inpStage2Model')) $('inpStage2Model').value = vault.stage2Model;
+        if ($('inpStage3Primary')) $('inpStage3Primary').value = vault.stage3Primary;
+        if ($('inpStage3Fallback')) $('inpStage3Fallback').value = vault.stage3Fallback;
+        if ($('inpMaxFinalists')) $('inpMaxFinalists').value = String(vault.maxFinalists);
+        if ($('inpGhOwner')) $('inpGhOwner').value = vault.ghOwner;
+        if ($('inpGhRepo')) $('inpGhRepo').value = vault.ghRepo;
+        if ($('inpGhBranch')) $('inpGhBranch').value = vault.ghBranch;
+        if ($('inpGhPath')) $('inpGhPath').value = vault.ghPath;
+        if ($('inpGhPat')) $('inpGhPat').value = vault.ghPat;
+      }
+
+      function switchTab(tabId) {
+        var s1 = $('tabScanner');
+        var s2 = $('tabSetup');
+        if (s1) s1.classList.toggle('hidden', tabId !== 'tabScanner');
+        if (s2) s2.classList.toggle('hidden', tabId !== 'tabSetup');
+
+        var navBtns = document.querySelectorAll('.nav-btn');
+        for (var i = 0; i < navBtns.length; i++) {
+          navBtns[i].classList.toggle('active', navBtns[i].getAttribute('data-tab') === tabId);
+        }
+      }
+
+      // =========================================================================
+      // 3-WAY API TESTER
+      // =========================================================================
+      async function runApiTest(mode) {
+        var out = $('apiTestOutput');
+        if (!out) return;
+        out.classList.remove('hidden');
+        out.textContent = 'Running ' + mode + ' test...';
 
         try {
-          syncFormFromVault();
-// ... existing code ... -->
+          if (mode === 'odds') {
+            var res = await fetchDraftKingsPreTipGames();
+            out.textContent = '✓ Odds API OK (' + res.latencyMs + 'ms)\nPre-tip DK NCAAB games: ' + res.games.length + '\nExcluded started/live: ' + res.excludedStarted + '\nQuota remaining: ' + res.remaining;
+            showToast('Odds API OK (' + res.games.length + ' pre-tip games).');
+          } else if (mode === 'stage2') {
+            var r2 = await callGeminiGenerate({
+              model: vault.stage2Model,
+              prompt: 'Return ONLY JSON: {"ok":true,"engine":"stage2"}',
+              jsonMode: true,
+              useSearch: false,
+              timeoutMs: 25000
+            });
+            out.textContent = '✓ Stage 2 OK (' + r2.latencyMs + 'ms via ' + r2.model + ')\nResponse: ' + r2.text;
+            showToast('Stage 2 Flash OK.');
+          } else if (mode === 'stage3') {
+            var r3 = await callGeminiGenerate({
+              model: vault.stage3Primary,
+              prompt: 'Search the web for today\'s (' + getTodayDateStr() + ') top NCAA men\'s basketball game and reply in 1 sentence.',
+              jsonMode: false,
+              useSearch: true,
+              thinkingLevel: 'MEDIUM',
+              timeoutMs: 45000
+            });
+            out.textContent = '✓ Stage 3 + Google Search OK (' + r3.latencyMs + 'ms via ' + r3.model + ')\nSources: ' + r3.sources.length + '\nResponse: ' + r3.text;
+            showToast('Stage 3 + Search OK (' + r3.sources.length + ' sources).');
+          }
+        } catch (err) {
+          out.textContent = '✗ Test Failed: ' + err.message;
+          showToast('API Test Failed.', 'err');
+        }
+      }
+
+      // =========================================================================
+      // GITHUB DIRECT DEPLOY & UPDATE CHECK / CLEAR CACHE
+      // =========================================================================
+      function updateGhCodeStats() {
+        var ta = $('txtGhCode');
+        var pill = $('ghCodeStats');
+        if (!ta || !pill) return;
+        var len = ta.value.length;
+        var kb = (new TextEncoder().encode(ta.value).length / 1024).toFixed(1);
+        pill.textContent = len.toLocaleString() + ' chars • ' + kb + ' KB';
+      }
+
+      async function pushCodeToGitHub() {
+        var out = $('ghDeployOutput');
+        var ta = $('txtGhCode');
+        if (!out || !ta) return;
+
+        var code = ta.value.trim();
+        if (!code || code.toLowerCase().indexOf('<!doctype html>') === -1 || code.toLowerCase().indexOf('</html>') === -1) {
+          out.classList.remove('hidden');
+          out.textContent = '✗ Safety Guard: Paste complete HTML (must include <!DOCTYPE html> and </html>) before pushing.';
+          showToast('Invalid or empty HTML code box.', 'err');
+          return;
+        }
+
+        var owner = ($('inpGhOwner') ? $('inpGhOwner').value.trim() : '') || vault.ghOwner;
+        var repo = ($('inpGhRepo') ? $('inpGhRepo').value.trim() : '') || vault.ghRepo;
+        var branch = ($('inpGhBranch') ? $('inpGhBranch').value.trim() : '') || 'main';
+        var path = ($('inpGhPath') ? $('inpGhPath').value.trim() : '') || 'index.html';
+        var pat = ($('inpGhPat') ? $('inpGhPat').value.trim() : '') || vault.ghPat;
+        var commitMsg = ($('inpGhCommitMsg') ? $('inpGhCommitMsg').value.trim() : '') || ('Update CBB Deep Edge Engine ' + CURRENT_BUILD);
+
+        if (!pat) {
+          out.classList.remove('hidden');
+          out.textContent = '✗ Missing GitHub PAT (repo scope).';
+          showToast('Enter your GitHub PAT first.', 'warn');
+          return;
+        }
+
+        vault.ghOwner = owner;
+        vault.ghRepo = repo;
+        vault.ghBranch = branch;
+        vault.ghPath = path;
+        vault.ghPat = pat;
+        saveVaultSafe();
+
+        out.classList.remove('hidden');
+        out.textContent = 'Fetching current SHA from ' + owner + '/' + repo + '@' + branch + '...';
+
+        var apiUrl = 'https://api.github.com/repos/' + encodeURIComponent(owner) + '/' +
+          encodeURIComponent(repo) + '/contents/' + path;
+        var headers = {
+          'Accept': 'application/vnd.github+json',
+          'Authorization': 'Bearer ' + pat,
+          'Content-Type': 'application/json'
+        };
+
+        try {
+          var sha = '';
+          var getResp = await fetch(apiUrl + '?ref=' + encodeURIComponent(branch), { headers: headers, cache: 'no-store' });
+          if (getResp.ok) {
+            var getJson = await getResp.json();
+            sha = getJson.sha || '';
+          }
+
+          out.textContent = 'Pushing ' + code.length.toLocaleString() + ' chars to GitHub...';
+          var bodyObj = {
+            message: commitMsg,
+            content: utf8ToBase64(code),
+            branch: branch
+          };
+          if (sha) bodyObj.sha = sha;
+
+          var putResp = await fetch(apiUrl, {
+            method: 'PUT',
+            headers: headers,
+            body: JSON.stringify(bodyObj)
+          });
+
+          if (!putResp.ok) {
+            var errTxt = await putResp.text();
+            throw new Error('GitHub HTTP ' + putResp.status + ': ' + errTxt.slice(0, 180));
+          }
+
+          var putJson = await putResp.json();
+          var newSha = putJson && putJson.commit && putJson.commit.sha ? putJson.commit.sha.slice(0, 7) : 'ok';
+          out.textContent = '✓ Deployed cleanly! Commit ' + newSha + ' on ' + owner + '/' + repo + '@' + branch + '.\nWait ~30-60s for GitHub Pages, then tap Update.';
+          showToast('Deployed to GitHub (' + newSha + ')!');
+        } catch (err) {
+          out.textContent = '✗ Deploy Failed: ' + err.message;
+          showToast('GitHub Deploy Failed.', 'err');
+        }
+      }
+
+      async function checkForUpdate() {
+        var lbl = $('lblCheckUpdate');
+        if (lbl) lbl.textContent = 'Checking...';
+        try {
+          var resp = await fetch(window.location.pathname + '?t=' + Date.now(), { cache: 'no-store' });
+          var html = await resp.text();
+          var match = html.match(/data-build="([^"]+)"/i);
+          var remoteBuild = match ? match[1] : CURRENT_BUILD;
+
+          var msgEl = $('updateModalMessage');
+          if (msgEl) {
+            if (remoteBuild !== CURRENT_BUILD) {
+              msgEl.textContent = 'New build detected on server: ' + remoteBuild + ' (current: ' + CURRENT_BUILD + '). Tap Reload Now to load the latest version.';
+            } else {
+              msgEl.textContent = 'You are running the latest build (' + CURRENT_BUILD + '). You can still force-reload if needed.';
+            }
+          }
+          if ($('updateModal')) $('updateModal').classList.remove('hidden');
+        } catch (err) {
+          showToast('Update check failed: ' + err.message, 'warn');
+        } finally {
+          if (lbl) lbl.textContent = 'Update';
+        }
+      }
+
+      async function executeClearCache() {
+        try {
+          localStorage.removeItem(CARD_CACHE_KEY);
+          if ('caches' in window) {
+            var keys = await caches.keys();
+            for (var i = 0; i < keys.length; i++) {
+              await caches.delete(keys[i]);
+            }
+          }
+          if ('serviceWorker' in navigator) {
+            var regs = await navigator.serviceWorker.getRegistrations();
+            for (var r = 0; r < regs.length; r++) {
+              await regs[r].unregister();
+            }
+          }
+        } catch (e) {}
+        window.location.href = window.location.pathname + '?cb=' + Date.now();
+      }
+
+      // =========================================================================
+      // NULL-SAFE DOM BINDINGS ON BOOT
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', function () {
+        loadAndMigrateVaultSafe();
+        loadCardCache();
+        pruneStartedPlays(true);
+        syncFormFromVault();
+        renderAll();
+
+        logTelemetry('[' + CURRENT_BUILD + ' Boot] Market-First Deep Edge Engine ready. Zero CDNs. Pre-Tip Guard active.');
+
+        // Auto-prune started games every 60 seconds
+        setInterval(function () {
+          pruneStartedPlays(false);
+        }, 60000);
+
+        // Error Banner Dismiss
+        if ($('btnDismissError')) {
+          $('btnDismissError').addEventListener('click', function () {
+            if ($('errorBanner')) $('errorBanner').classList.add('hidden');
+          });
+        }
+
+        // Top Bar Actions
+        if ($('btnCheckUpdate')) $('btnCheckUpdate').addEventListener('click', checkForUpdate);
+        if ($('btnClearCache')) {
+          $('btnClearCache').addEventListener('click', function () {
+            if ($('clearCacheModal')) $('clearCacheModal').classList.remove('hidden');
+          });
+        }
+        if ($('btnApiStatus')) {
+          $('btnApiStatus').addEventListener('click', function () { switchTab('tabSetup'); });
+        }
+
+        // Bottom Nav
+        var navBtns = document.querySelectorAll('.nav-btn');
+        for (var i = 0; i < navBtns.length; i++) {
+          navBtns[i].addEventListener('click', function () {
+            switchTab(this.getAttribute('data-tab'));
+          });
+        }
+
+        // Scanner Controls
+        if ($('btnRunScan')) $('btnRunScan').addEventListener('click', runMarketFirstScan);
+        if ($('btnStopScan')) {
+          $('btnStopScan').addEventListener('click', function () {
+            if (scanAbortController) scanAbortController.abort();
+          });
+        }
+        if ($('btnClearCard')) {
+          $('btnClearCard').addEventListener('click', function () {
+            cardCache.verified = [];
+            cardCache.rejected = [];
+            researchFeed = [];
+            saveCardCache();
+            renderResearchFeed(false);
+            renderAll();
+            showToast('Card cleared.');
+          });
+        }
+
+        // Copy Verified Card
+        if ($('btnCopyCard')) {
+          $('btnCopyCard').addEventListener('click', function () {
+            if (!cardCache.verified.length) {
+              showToast('No verified plays to copy.', 'warn');
+              return;
+            }
+            var stakes = computeEdgeWeightedStakes(cardCache.verified);
+            var lines = ['CBB Deep Edge Card (' + cardCache.slateDate + ') — ' + cardCache.verified.length + ' Plays'];
+            for (var idx = 0; idx < cardCache.verified.length; idx++) {
+              var p = cardCache.verified[idx];
+              lines.push((idx + 1) + '. ' + p.best_play + ' (' + formatOdds(p.dk_odds) + ') | Edge +' + p.edge_pct + '% | Stake $' + (stakes[idx] || 0).toFixed(2) + ' | ' + p.matchup);
+            }
+            copyToClipboardSafe(lines.join('\n')).then(function (ok) {
+              showToast(ok ? 'Verified card copied!' : 'Copy failed.', ok ? '' : 'err');
+            });
+          });
+        }
+
+        // Collapsible Research Feed, Audit Tray, Telemetry
+        if ($('btnToggleFeed')) {
+          $('btnToggleFeed').addEventListener('click', function () {
+            var list = $('researchFeedList');
+            var arr = $('feedArrow');
+            if (!list) return;
+            var hidden = list.classList.toggle('hidden');
+            if (arr) arr.innerHTML = hidden ? 'Show &#9662;' : 'Hide &#9652;';
+          });
+        }
+
+        if ($('btnToggleAudit')) {
+          $('btnToggleAudit').addEventListener('click', function () {
+            var list = $('auditTrayList');
+            var lbl = $('auditToggleLabel');
+            if (!list) return;
+            var hidden = list.classList.toggle('hidden');
+            if (lbl) lbl.innerHTML = hidden ? 'Show &#9662;' : 'Hide &#9652;';
+          });
+        }
+
+        if ($('btnToggleTelemetry')) {
+          $('btnToggleTelemetry').addEventListener('click', function () {
+            var wrap = $('telemetryWrap');
+            var arr = $('telemetryToggleArrow');
+            if (!wrap) return;
+            var hidden = wrap.classList.toggle('hidden');
+            if (arr) arr.innerHTML = hidden ? 'Show &#9662;' : 'Hide &#9652;';
+          });
+        }
+
+        if ($('btnCopyTelemetry')) {
+          $('btnCopyTelemetry').addEventListener('click', function () {
+            copyToClipboardSafe(telemetryLogs.join('\n')).then(function (ok) {
+              showToast(ok ? 'Telemetry log copied!' : 'Copy failed.', ok ? '' : 'err');
+            });
+          });
+        }
+
+        if ($('btnClearTelemetry')) {
+          $('btnClearTelemetry').addEventListener('click', function () {
+            telemetryLogs = [];
+            if ($('telemetryLogBox')) $('telemetryLogBox').textContent = '';
+            showToast('Telemetry log cleared.');
+          });
+        }
+
+        // Risk Modal Triggers
+        var riskOpeners = document.querySelectorAll('[data-open-risk]');
+        for (var r = 0; r < riskOpeners.length; r++) {
+          riskOpeners[r].addEventListener('click', function () {
+            if ($('mBankroll')) $('mBankroll').value = vault.bankroll.toFixed(2);
+            if ($('mDailyBudget')) $('mDailyBudget').value = vault.dailyBudget.toFixed(2);
+            if ($('mSingleBetCap')) $('mSingleBetCap').value = vault.singleBetCap.toFixed(2);
+            if ($('mEdgeFloor')) $('mEdgeFloor').value = vault.edgeFloor.toFixed(1);
+            if ($('mMaxFinalists')) $('mMaxFinalists').value = String(vault.maxFinalists);
+            if ($('riskModal')) $('riskModal').classList.remove('hidden');
+          });
+        }
+
+        function closeRiskModal() { if ($('riskModal')) $('riskModal').classList.add('hidden'); }
+        if ($('btnCloseRiskModal')) $('btnCloseRiskModal').addEventListener('click', closeRiskModal);
+        if ($('btnCancelRiskModal')) $('btnCancelRiskModal').addEventListener('click', closeRiskModal);
+        if ($('btnSaveRiskModal')) {
+          $('btnSaveRiskModal').addEventListener('click', function () {
+            vault.bankroll = clampNum($('mBankroll').value, 1, 1000000, vault.bankroll);
+            vault.dailyBudget = clampNum($('mDailyBudget').value, 1, 1000000, vault.dailyBudget);
+            vault.singleBetCap = clampNum($('mSingleBetCap').value, 0.5, 100000, vault.singleBetCap);
+            vault.edgeFloor = clampNum($('mEdgeFloor').value, 0, 35, vault.edgeFloor);
+            vault.maxFinalists = clampNum($('mMaxFinalists').value, 4, 12, vault.maxFinalists);
+            saveVaultSafe();
+            syncFormFromVault();
+            renderAll();
+            closeRiskModal();
+            showToast('Risk settings saved.');
+          });
+        }
+
+        // Clear Cache & Update Modals
+        function closeClearModal() { if ($('clearCacheModal')) $('clearCacheModal').classList.add('hidden'); }
+        if ($('btnCloseClearModal')) $('btnCloseClearModal').addEventListener('click', closeClearModal);
+        if ($('btnCancelClearModal')) $('btnCancelClearModal').addEventListener('click', closeClearModal);
+        if ($('btnConfirmClearCache')) $('btnConfirmClearCache').addEventListener('click', executeClearCache);
+
+        function closeUpdateModal() { if ($('updateModal')) $('updateModal').classList.add('hidden'); }
+        if ($('btnCloseUpdateModal')) $('btnCloseUpdateModal').addEventListener('click', closeUpdateModal);
+        if ($('btnDismissUpdateModal')) $('btnDismissUpdateModal').addEventListener('click', closeUpdateModal);
+        if ($('btnReloadBuild')) {
+          $('btnReloadBuild').addEventListener('click', function () {
+            window.location.href = window.location.pathname + '?v=' + Date.now();
+          });
+        }
+
+        // Password Mask Toggles
+        var maskBtns = document.querySelectorAll('[data-toggle-mask]');
+        for (var m = 0; m < maskBtns.length; m++) {
+          maskBtns[m].addEventListener('click', function () {
+            var targetId = this.getAttribute('data-toggle-mask');
+            var inp = $(targetId);
+            if (!inp) return;
+            var isPwd = inp.type === 'password';
+            inp.type = isPwd ? 'text' : 'password';
+            this.textContent = isPwd ? 'Hide' : 'Show';
+          });
+        }
+
+        // Save Vault Button
+        if ($('btnSaveVault')) {
+          $('btnSaveVault').addEventListener('click', function () {
+            if ($('inpOddsApiKey')) vault.oddsApiKey = $('inpOddsApiKey').value.trim();
+            if ($('inpGeminiApiKey')) vault.geminiApiKey = $('inpGeminiApiKey').value.trim();
+            if ($('inpStage2Model')) vault.stage2Model = $('inpStage2Model').value.trim() || 'gemini-3.8-flash';
+            if ($('inpStage3Primary')) vault.stage3Primary = $('inpStage3Primary').value.trim() || 'gemini-4-argon';
+            if ($('inpStage3Fallback')) vault.stage3Fallback = $('inpStage3Fallback').value.trim() || 'gemini-3.8-flash';
+            if ($('inpMaxFinalists')) vault.maxFinalists = clampNum($('inpMaxFinalists').value, 4, 12, 12);
+            if ($('inpGhOwner')) vault.ghOwner = $('inpGhOwner').value.trim() || 'Random228967';
+            if ($('inpGhRepo')) vault.ghRepo = $('inpGhRepo').value.trim() || 'Cbb-';
+            if ($('inpGhBranch')) vault.ghBranch = $('inpGhBranch').value.trim() || 'main';
+            if ($('inpGhPath')) vault.ghPath = $('inpGhPath').value.trim() || 'index.html';
+            if ($('inpGhPat')) vault.ghPat = $('inpGhPat').value.trim();
+            saveVaultSafe();
+            renderAll();
+            showToast('Vault saved securely.');
+          });
+        }
+
+        // 3-Way API Tester
+        if ($('btnTestOdds')) $('btnTestOdds').addEventListener('click', function () { runApiTest('odds'); });
+        if ($('btnTestStage2')) $('btnTestStage2').addEventListener('click', function () { runApiTest('stage2'); });
+        if ($('btnTestStage3')) $('btnTestStage3').addEventListener('click', function () { runApiTest('stage3'); });
+
+        // Raw Slate & JSON Import
+        if ($('btnFetchCopyRawSlate')) {
+          $('btnFetchCopyRawSlate').addEventListener('click', async function () {
+            var out = $('rawSlateOutput');
+            if (out) {
+              out.classList.remove('hidden');
+              out.textContent = 'Fetching live pre-tip DraftKings slate...';
+            }
+            try {
+              var res = await fetchDraftKingsPreTipGames();
+              var txt = res.games.map(function (g) {
+                return g.matchup + ' (' + g.tip_label + ') | Spread: ' + g.spread + ' | Total: ' + g.total + ' | ML: ' + g.ml;
+              }).join('\n');
+              var ok = await copyToClipboardSafe(txt);
+              if (out) out.textContent = '✓ Copied ' + res.games.length + ' pre-tip games (excluded ' + res.excludedStarted + ' started).';
+              showToast(ok ? 'Raw DK slate copied!' : 'Fetched, but clipboard blocked.', ok ? '' : 'warn');
+            } catch (err) {
+              if (out) out.textContent = '✗ Error: ' + err.message;
+              showToast('Slate fetch failed.', 'err');
+            }
+          });
+        }
+
+        if ($('btnToggleJsonImport')) {
+          $('btnToggleJsonImport').addEventListener('click', function () {
+            var wrap = $('jsonImportWrap');
+            if (wrap) wrap.classList.toggle('hidden');
+          });
+        }
+
+        if ($('btnLoadJsonCard')) {
+          $('btnLoadJsonCard').addEventListener('click', function () {
+            var ta = $('txtImportJson');
+            if (!ta) return;
+            var parsed = extractJsonRobust(ta.value);
+            if (!parsed) {
+              showToast('Invalid JSON format.', 'err');
+              return;
+            }
+            var arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.verified) ? parsed.verified : [parsed]);
+            var added = 0;
+            for (var k = 0; k < arr.length; k++) {
+              var it = arr[k];
+              if (!it || typeof it !== 'object') continue;
+              var oddsVal = Number(it.dk_odds || it.odds) || -110;
+              var impVal = Number(it.dk_implied_pct) || americanToImplied(oddsVal);
+              var modVal = Number(it.model_prob_pct || it.model_prob) || impVal;
+              var edgeVal = Number(it.edge_pct) || (modVal - impVal);
+              cardCache.verified.push({
+                id: String(it.id || ('imp-' + Date.now() + '-' + k)),
+                matchup: String(it.matchup || 'Imported Matchup'),
+                commence_time: it.commence_time || '',
+                tip_label: String(it.tip_label || 'Today'),
+                best_play: String(it.best_play || it.pick || 'Play'),
+                dk_odds: oddsVal,
+                dk_implied_pct: Number(impVal.toFixed(1)),
+                model_prob_pct: Number(modVal.toFixed(1)),
+                edge_pct: Number(edgeVal.toFixed(1)),
+                fair_line: String(it.fair_line || it.model_fair_line || 'N/A'),
+                consensus_verdict: String(it.consensus_verdict || 'Imported'),
+                reasoning: String(it.reasoning || it.thesis || ''),
+                status: 'verified',
+                rejection_code: 'none',
+                model_used: 'JSON Import',
+                latency_sec: '0.0s',
+                sources: []
+              });
+              added++;
+            }
+            saveCardCache();
+            renderAll();
+            showToast('Imported ' + added + ' play(s).');
+            switchTab('tabScanner');
+          });
+        }
+
+        // GitHub Direct Deploy Controls
+        if ($('txtGhCode')) $('txtGhCode').addEventListener('input', updateGhCodeStats);
+        if ($('btnPasteCode')) {
+          $('btnPasteCode').addEventListener('click', function () {
+            if (!navigator.clipboard || !navigator.clipboard.readText) {
+              showToast('Tap inside the code box and paste manually.', 'warn');
+              return;
+            }
+            navigator.clipboard.readText().then(function (txt) {
+              if ($('txtGhCode')) {
+                $('txtGhCode').value = txt;
+                updateGhCodeStats();
+                showToast('Pasted from clipboard.');
+              }
+            }).catch(function () {
+              showToast('Clipboard blocked—paste manually into box.', 'warn');
+            });
+          });
+        }
+        if ($('btnClearCode')) {
+          $('btnClearCode').addEventListener('click', function () {
+            if ($('txtGhCode')) {
+              $('txtGhCode').value = '';
+              updateGhCodeStats();
+            }
+          });
+        }
+        if ($('btnPushGitHub')) $('btnPushGitHub').addEventListener('click', pushCodeToGitHub);
+      });
+    })();
+  </script>
+</body>
+</html>
