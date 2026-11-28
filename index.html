@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>CBB High-Edge Engine</title>
 
-  <!-- iOS Safari Home Screen Full-Screen Web App Meta Tags -->
+  <!-- iOS Safari Home Screen Full-Screen PWA Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="CBB Edge" />
-  <meta name="theme-color" content="#0b0f17" />
+  <meta name="theme-color" content="#070b12" />
 
-  <!-- Inter Font -->
+  <!-- Inter Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -27,11 +27,11 @@
             mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
           },
           colors: {
-            terminal: {
-              bg: '#0b0f17',
-              surface: '#111827',
-              deep: '#0d1320',
-              elevated: '#161f33'
+            obsidian: {
+              bg: '#070b12',
+              surface: '#0f1623',
+              deep: '#0a0f1a',
+              elevated: '#162033'
             }
           }
         }
@@ -39,14 +39,15 @@
     };
   </script>
 
-  <!-- Custom Inline SVG App Icon & Apple Touch Icon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%230b0f17'/%3E%3Crect x='8' y='8' width='164' height='164' rx='34' fill='none' stroke='%231f2937' stroke-width='4'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='url(%23g)' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72M64 51c16 14 16 36 0 50M116 51c-16 14-16 36 0 50' fill='none' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='138' cy='100' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%230b0f17'/%3E%3Crect x='8' y='8' width='164' height='164' rx='34' fill='none' stroke='%231f2937' stroke-width='4'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='url(%23g)' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72M64 51c16 14 16 36 0 50M116 51c-16 14-16 36 0 50' fill='none' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='138' cy='100' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <!-- Inline SVG App Icon & Apple Touch Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%23070b12'/%3E%3Crect x='8' y='8' width='164' height='164' rx='34' fill='none' stroke='%231e293b' stroke-width='4'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='url(%23g)' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72M64 51c16 14 16 36 0 50M116 51c-16 14-16 36 0 50' fill='none' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='138' cy='100' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%23070b12'/%3E%3Crect x='8' y='8' width='164' height='164' rx='34' fill='none' stroke='%231e293b' stroke-width='4'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='url(%23g)' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72M64 51c16 14 16 36 0 50M116 51c-16 14-16 36 0 50' fill='none' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='138' cy='100' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
 
   <style>
+    /* Safe-area insets & tabular numerals for iOS PWA precision */
     body {
       padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      padding-bottom: calc(86px + env(safe-area-inset-bottom));
       -webkit-tap-highlight-color: transparent;
       font-variant-numeric: tabular-nums;
     }
@@ -55,7 +56,7 @@
     }
     .toast-bar {
       top: calc(14px + env(safe-area-inset-top));
-      transform: translateX(-50%) translateY(-160%);
+      transform: translateX(-50%) translateY(-180%);
       transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
     }
     .toast-bar.show {
@@ -63,66 +64,84 @@
     }
   </style>
 </head>
-<body class="bg-terminal-bg text-slate-100 font-sans min-h-screen overflow-x-hidden antialiased selection:bg-emerald-500/30">
+<body class="bg-obsidian-bg text-slate-100 font-sans min-h-screen overflow-x-hidden antialiased selection:bg-emerald-500/30">
 
-  <!-- Global Toast Notification -->
-  <div id="toast" class="toast-bar fixed left-1/2 z-[90] max-w-[92vw] rounded-full border border-emerald-500/40 bg-terminal-elevated px-4 py-2.5 text-center text-xs font-bold text-slate-100 shadow-2xl"></div>
+  <!-- Global Non-Blocking Toast Message Box -->
+  <div id="toast" class="toast-bar fixed left-1/2 z-[90] max-w-[92vw] rounded-full border border-emerald-500/40 bg-obsidian-elevated px-4 py-2.5 text-center text-xs font-bold text-slate-100 shadow-2xl"></div>
 
-  <!-- ==================== STICKY TOP FINANCIAL TERMINAL HEADER ==================== -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-terminal-bg/95 backdrop-blur-md">
+  <!-- ==================== STICKY TOP TERMINAL HEADER ==================== -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-obsidian-bg/95 backdrop-blur-md">
     <div class="mx-auto flex max-w-5xl flex-col gap-2.5 px-3 py-2.5">
-      <!-- Top Brand & Primary Actions Row -->
+      <!-- Brand & Primary Action Buttons -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
-          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/40 bg-gradient-to-br from-emerald-500/25 to-emerald-700/10">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/40 bg-gradient-to-br from-emerald-500/20 to-teal-700/10">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" stroke="#10b981" stroke-width="2.2"/>
-              <path d="M3 12h18M12 3v18" stroke="#10b981" stroke-width="1.6"/>
-              <path d="M6 17l4-3 3 1.5 5-4.5" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="9" stroke="#10b981" stroke-width="2.2" />
+              <path d="M3 12h18M12 3v18" stroke="#10b981" stroke-width="1.5" />
+              <path d="M6 17l4-3 3 1.5 5-4.5" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
           <div>
             <h1 class="text-base font-extrabold tracking-tight text-white leading-tight">CBB High-Edge Engine</h1>
             <div class="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
-              <span id="liveClockBadge" class="font-mono">Sat, Nov 28, 2026 &bull; 9:04 AM EST</span>
-              <span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold text-emerald-300">Floor: &gt;5.0%</span>
-              <span id="headerScopeBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-extrabold text-emerald-300">Today Only</span>
+              <span id="liveClockBadge" class="font-mono">--</span>
+              <span id="headerEdgeBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-extrabold text-emerald-300">Floor: &gt;5.0%</span>
+              <span id="headerScopeBadge" class="rounded-full border border-teal-500/40 bg-teal-500/15 px-2 py-0.5 font-mono text-[10px] font-extrabold text-teal-300">Today Only</span>
             </div>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" id="btnHeaderRunAnalysis" class="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-emerald-400 bg-gradient-to-b from-emerald-500 to-emerald-600 px-3 py-1.5 text-xs font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 active:scale-95 disabled:opacity-50">
+          <button type="button" id="btnHeaderRunAnalysis" class="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-xl border border-emerald-400 bg-gradient-to-b from-emerald-500 to-emerald-600 px-3 py-1.5 text-xs font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 active:scale-95 disabled:opacity-50">
             <span>&#9889; Run Live</span>
           </button>
-          <button type="button" id="btnOpenApiModal" class="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-bold text-sky-300 active:scale-95">
-            <span>API Setup</span>
-            <span id="apiDot" class="inline-block h-2 w-2 rounded-full bg-amber-400"></span>
+          <button type="button" id="btnClearCard" class="inline-flex min-h-[38px] items-center justify-center rounded-xl border border-rose-500/40 bg-rose-500/15 px-2.5 py-1.5 text-xs font-bold text-rose-300 active:scale-95">
+            Clear Card
           </button>
-          <button type="button" id="btnExport" class="inline-flex min-h-[38px] items-center justify-center rounded-xl border border-slate-700 bg-terminal-surface px-2.5 py-1.5 text-xs font-bold text-slate-200 active:scale-95">
+          <button type="button" id="btnOpenApiModal" class="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-sky-500/40 bg-sky-500/15 px-2.5 py-1.5 text-xs font-bold text-sky-300 active:scale-95">
+            <span>API Setup</span>
+            <span id="apiDot" class="inline-block h-2 w-2 rounded-full bg-slate-500"></span>
+          </button>
+          <button type="button" id="btnExport" class="inline-flex min-h-[38px] items-center justify-center rounded-xl border border-slate-700 bg-obsidian-surface px-2.5 py-1.5 text-xs font-bold text-slate-200 active:scale-95">
             Export
           </button>
         </div>
       </div>
 
-      <!-- 4-Pill Mobile-First KPI Strip (Expands to 4/6 cleanly) -->
+      <!-- 4-Card Tappable KPI Grid (Tapping any KPI card toggles Inline Budget & Risk Editor) -->
       <div class="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
-        <div class="rounded-xl border border-slate-800 bg-terminal-surface px-2.5 py-1.5">
-          <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Rolling Bankroll</div>
+        <button type="button" data-open-inline-budget class="group rounded-xl border border-slate-800 bg-obsidian-surface px-2.5 py-1.5 text-left transition hover:border-emerald-500/50 active:scale-[0.98]">
+          <div class="flex items-center justify-between text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
+            <span>Rolling Bankroll</span>
+            <span class="text-emerald-400/70 group-hover:text-emerald-300">&#9998;</span>
+          </div>
           <div id="kpiBankroll" class="mt-0.5 font-mono text-sm font-extrabold text-emerald-400">$100.00</div>
-        </div>
-        <div class="rounded-xl border border-slate-800 bg-terminal-surface px-2.5 py-1.5">
-          <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Active Wave Cap</div>
-          <div id="kpiWaveCap" class="mt-0.5 font-mono text-sm font-extrabold text-sky-300">$15.00 <span class="text-[10px] font-semibold text-slate-400">(W1)</span></div>
-        </div>
-        <div class="rounded-xl border border-slate-800 bg-terminal-surface px-2.5 py-1.5">
-          <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Avg Card Edge</div>
-          <div id="kpiAvgEdge" class="mt-0.5 font-mono text-sm font-extrabold text-emerald-400">+6.7%</div>
-        </div>
-        <div class="rounded-xl border border-slate-800 bg-terminal-surface px-2.5 py-1.5">
-          <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Wave Remaining</div>
-          <div id="kpiWaveRemaining" class="mt-0.5 font-mono text-sm font-extrabold text-slate-100">$1.00 <span class="text-[10px] font-semibold text-slate-400">/ $15</span></div>
-        </div>
+        </button>
+
+        <button type="button" data-open-inline-budget class="group rounded-xl border border-slate-800 bg-obsidian-surface px-2.5 py-1.5 text-left transition hover:border-sky-500/50 active:scale-[0.98]">
+          <div class="flex items-center justify-between text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
+            <span>Daily Budget Cap</span>
+            <span class="text-sky-400/70 group-hover:text-sky-300">&#9998;</span>
+          </div>
+          <div id="kpiDailyCap" class="mt-0.5 font-mono text-sm font-extrabold text-sky-300">$25.00</div>
+        </button>
+
+        <button type="button" data-open-inline-budget class="group rounded-xl border border-slate-800 bg-obsidian-surface px-2.5 py-1.5 text-left transition hover:border-amber-500/50 active:scale-[0.98]">
+          <div class="flex items-center justify-between text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
+            <span>Max Single-Bet Cap</span>
+            <span class="text-amber-400/70 group-hover:text-amber-300">&#9998;</span>
+          </div>
+          <div id="kpiMaxSingle" class="mt-0.5 font-mono text-sm font-extrabold text-amber-300">$6.50</div>
+        </button>
+
+        <button type="button" data-open-inline-budget class="group rounded-xl border border-slate-800 bg-obsidian-surface px-2.5 py-1.5 text-left transition hover:border-teal-500/50 active:scale-[0.98]">
+          <div class="flex items-center justify-between text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
+            <span>Remaining / Alloc</span>
+            <span class="text-teal-400/70 group-hover:text-teal-300">&#9998;</span>
+          </div>
+          <div id="kpiBudgetRemaining" class="mt-0.5 font-mono text-sm font-extrabold text-slate-100">$25.00 <span class="text-[10px] font-semibold text-slate-400">/ $0.00</span></div>
+        </button>
       </div>
     </div>
   </header>
@@ -130,19 +149,78 @@
   <!-- ==================== MAIN WORKSPACE ==================== -->
   <main class="mx-auto flex max-w-5xl flex-col gap-3.5 px-3 py-3.5">
 
-    <!-- ==================== TAB 1: TODAY'S CARD (>5.0%) ==================== -->
+    <!-- ==================== TAB 1: TODAY'S CARD ==================== -->
     <section id="tabSlate" class="tab-panel flex flex-col gap-3.5">
 
-      <!-- 3-Stage Parallel Two-Pass Quant Pipeline Card -->
-      <div class="rounded-2xl border border-emerald-500/40 bg-gradient-to-br from-emerald-500/10 via-terminal-surface to-sky-500/10 p-3.5 shadow-xl">
+      <!-- INLINE COLLAPSIBLE "EDIT BUDGET & RISK" BAR (Zero Fixed Limits) -->
+      <div id="inlineBudgetDrawer" class="hidden rounded-2xl border border-emerald-500/50 bg-obsidian-elevated p-3.5 shadow-xl">
+        <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-extrabold text-emerald-300">Edit Budget &amp; Risk Parameters</h2>
+            <p class="text-[11px] text-slate-400">All values recalculate active pre-tip stakes, unit size, and payouts live.</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btnInlineResetDefaults" class="min-h-[32px] rounded-lg border border-slate-700 bg-obsidian-deep px-2.5 py-1 text-[11px] font-bold text-slate-300 active:scale-95">
+              Reset Defaults
+            </button>
+            <button type="button" id="btnCloseInlineBudget" class="min-h-[32px] rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-extrabold text-emerald-300 active:scale-95">
+              Done
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          <div class="flex flex-col gap-1">
+            <label for="inlineStartingBankroll" class="text-[10.5px] font-bold text-slate-300">Starting Bankroll ($)</label>
+            <input type="number" id="inlineStartingBankroll" min="0" step="1" class="rounded-xl border border-slate-700 bg-obsidian-deep px-2.5 py-2 font-mono text-xs font-extrabold text-white outline-none focus:border-emerald-400" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="inlineDailyBudget" class="text-[10.5px] font-bold text-sky-300">Daily Budget Cap ($)</label>
+            <input type="number" id="inlineDailyBudget" min="0" step="0.50" class="rounded-xl border border-sky-500/50 bg-obsidian-deep px-2.5 py-2 font-mono text-xs font-extrabold text-sky-200 outline-none focus:border-sky-400" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="inlineMaxSingleBet" class="text-[10.5px] font-bold text-amber-300">Max Single-Bet ($) <span class="font-normal text-slate-400">(0=None)</span></label>
+            <input type="number" id="inlineMaxSingleBet" min="0" step="0.50" placeholder="No cap" class="rounded-xl border border-amber-500/50 bg-obsidian-deep px-2.5 py-2 font-mono text-xs font-extrabold text-amber-200 outline-none focus:border-amber-400" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="inlineUnitPct" class="text-[10.5px] font-bold text-slate-300">Base Unit Size (%) &bull; <span id="inlineUnitPreview" class="font-mono text-emerald-400">1u = $2.00</span></label>
+            <input type="number" id="inlineUnitPct" min="0.1" max="50" step="0.25" class="rounded-xl border border-slate-700 bg-obsidian-deep px-2.5 py-2 font-mono text-xs font-extrabold text-white outline-none focus:border-emerald-400" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="inlineMinEdge" class="text-[10.5px] font-bold text-emerald-300">Min Edge Gate (%)</label>
+            <input type="number" id="inlineMinEdge" min="0" max="50" step="0.1" class="rounded-xl border border-emerald-500/40 bg-obsidian-deep px-2.5 py-2 font-mono text-xs font-extrabold text-emerald-300 outline-none focus:border-emerald-400" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="inlineStakeRounding" class="text-[10.5px] font-bold text-slate-300">Stake Rounding ($)</label>
+            <div class="flex items-center gap-1">
+              <input type="number" id="inlineStakeRounding" min="0.01" max="50" step="0.01" class="w-full rounded-xl border border-slate-700 bg-obsidian-deep px-2.5 py-2 font-mono text-xs font-extrabold text-white outline-none focus:border-emerald-400" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Rounding Preset Pills -->
+        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[10px] font-bold uppercase text-slate-400">Quick Round:</span>
+            <button type="button" data-round-preset="0.01" class="rounded-lg border border-slate-700 bg-obsidian-deep px-2 py-1 font-mono text-[10.5px] font-bold text-slate-300 active:scale-95">$0.01</button>
+            <button type="button" data-round-preset="0.25" class="rounded-lg border border-slate-700 bg-obsidian-deep px-2 py-1 font-mono text-[10.5px] font-bold text-slate-300 active:scale-95">$0.25</button>
+            <button type="button" data-round-preset="0.50" class="rounded-lg border border-slate-700 bg-obsidian-deep px-2 py-1 font-mono text-[10.5px] font-bold text-slate-300 active:scale-95">$0.50</button>
+            <button type="button" data-round-preset="1.00" class="rounded-lg border border-slate-700 bg-obsidian-deep px-2 py-1 font-mono text-[10.5px] font-bold text-slate-300 active:scale-95">$1.00</button>
+          </div>
+          <span id="inlineCapStatusHint" class="font-mono text-[10.5px] text-slate-400">Single-Bet Cap: $6.50</span>
+        </div>
+      </div>
+
+      <!-- 3-STAGE LIVE QUANT PIPELINE CARD -->
+      <div class="rounded-2xl border border-emerald-500/40 bg-gradient-to-br from-emerald-500/10 via-obsidian-surface to-teal-500/10 p-3.5 shadow-xl">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-sm font-extrabold text-white">3-Stage Parallel Quant Pipeline</h2>
+              <h2 class="text-sm font-extrabold text-white">3-Stage Live Quant Pipeline</h2>
               <span class="rounded-full border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-sky-300">2-Pass Funnel + Injury Radar</span>
             </div>
             <p class="mt-1 text-[11.5px] leading-snug text-slate-400">
-              Pass 1 math triage (16/batch, no search) + 1-call Injury Radar run in parallel &rarr; Pass 2 grounded search (3/batch) verifies only shortlisted edges. Zero iOS timeouts.
+              Auto-purges prior-day cards at midnight. Pass 1 math triage (16/batch, 18s) + 1-call Injury Radar run in parallel &rarr; Pass 2 grounded verification (3/batch, 24s) validates top shortlisted edges.
             </p>
           </div>
           <button type="button" id="btnMainRunAnalysis" class="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-emerald-400 bg-gradient-to-b from-emerald-500 to-emerald-600 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 active:scale-[0.98] disabled:opacity-50 sm:w-auto">
@@ -151,8 +229,8 @@
         </div>
 
         <!-- Scope Toggle (Today Only vs Next 24 Hours) + Live Stopwatch -->
-        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-terminal-bg/80 p-2">
-          <div class="inline-flex rounded-lg border border-slate-700 bg-terminal-deep p-0.5" role="group" aria-label="Slate Date Scope">
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-obsidian-bg/80 p-2">
+          <div class="inline-flex rounded-lg border border-slate-700 bg-obsidian-deep p-0.5" role="group" aria-label="Slate Date Scope">
             <button type="button" id="btnScopeToday" class="min-h-[34px] rounded-md px-3 py-1 text-[11px] font-extrabold transition">
               Today Only (Same Day)
             </button>
@@ -162,43 +240,43 @@
           </div>
           <div class="flex items-center gap-2">
             <span id="pipelineStopwatch" class="hidden rounded-full border border-sky-500/40 bg-sky-500/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-sky-300">0.0s</span>
-            <span id="scopeLiveLabel" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-emerald-300">Sat, Nov 28 Only</span>
+            <span id="scopeLiveLabel" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-emerald-300">Today Only</span>
           </div>
         </div>
 
-        <!-- Live Progress Bar (Visible during scan) -->
+        <!-- Live Progress Bar -->
         <div id="pipelineProgressWrap" class="mt-2.5 hidden">
-          <div class="mb-1 flex items-center justify-between text-[11px] font-mono">
+          <div class="mb-1 flex items-center justify-between font-mono text-[11px]">
             <span id="pipelineProgressStage" class="font-bold text-sky-300">Initializing...</span>
             <span id="pipelineProgressPct" class="text-slate-400">0%</span>
           </div>
           <div class="h-2 w-full overflow-hidden rounded-full bg-slate-800">
-            <div id="pipelineProgressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-sky-400 transition-all duration-300" style="width:0%"></div>
+            <div id="pipelineProgressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width:0%"></div>
           </div>
         </div>
 
         <!-- 3 Stage Status Cards -->
         <div class="mt-2.5 grid grid-cols-1 gap-2 md:grid-cols-3">
-          <div id="step1Box" class="rounded-xl border border-slate-800 bg-terminal-bg/80 p-2.5 text-[11px]">
+          <div id="step1Box" class="rounded-xl border border-slate-800 bg-obsidian-bg/80 p-2.5 text-[11px]">
             <div class="flex items-center justify-between font-extrabold text-slate-200">
               <span>Stage 1: DraftKings Odds</span>
               <span id="step1State" class="font-mono text-slate-400">Ready</span>
             </div>
-            <div id="step1Detail" class="mt-1 text-slate-400">3 Wave 1 pre-tip picks loaded &bull; 0 locked</div>
+            <div id="step1Detail" class="mt-1 text-slate-400">Pre-tip lines via The Odds API</div>
           </div>
-          <div id="step2Box" class="rounded-xl border border-slate-800 bg-terminal-bg/80 p-2.5 text-[11px]">
+          <div id="step2Box" class="rounded-xl border border-slate-800 bg-obsidian-bg/80 p-2.5 text-[11px]">
             <div class="flex items-center justify-between font-extrabold text-slate-200">
               <span>Stage 2: 2-Pass Funnel</span>
               <span id="step2State" class="font-mono text-slate-400">Ready</span>
             </div>
             <div id="step2Detail" class="mt-1 text-slate-400">Pass 1 (16/b) + Radar &rarr; Pass 2 (3/b grounded)</div>
           </div>
-          <div id="step3Box" class="rounded-xl border border-slate-800 bg-terminal-bg/80 p-2.5 text-[11px]">
+          <div id="step3Box" class="rounded-xl border border-slate-800 bg-obsidian-bg/80 p-2.5 text-[11px]">
             <div class="flex items-center justify-between font-extrabold text-slate-200">
-              <span>Stage 3: &gt;5.0% &amp; $6.50 Cap</span>
+              <span id="step3Title">Stage 3: Edge &amp; Sizing</span>
               <span id="step3State" class="font-mono text-emerald-400">Enforced</span>
             </div>
-            <div id="step3Detail" class="mt-1 text-slate-400">Half-Kelly capped at $6.50/bet &amp; Wave cap</div>
+            <div id="step3Detail" class="mt-1 text-slate-400">Dynamic sizing using your editable limits</div>
           </div>
         </div>
 
@@ -228,33 +306,24 @@
         </div>
       </div>
 
-      <!-- Wave Budget Preset Selector & Sizing Mode Bar -->
-      <div class="rounded-2xl border border-slate-800 bg-terminal-surface p-3">
-        <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-          <!-- Wave Preset Buttons -->
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Wave:</span>
-            <button type="button" data-wave-preset="wave1" class="wave-btn min-h-[34px] rounded-lg border px-2.5 py-1 text-[11px] font-extrabold transition">
-              Wave 1 AM ($15)
+      <!-- Sizing Mode Bar & Quick Edit Budget Trigger -->
+      <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-3">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="selectSizingMode" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sizing:</label>
+            <select id="selectSizingMode" class="rounded-lg border border-slate-700 bg-obsidian-deep px-2.5 py-1.5 font-mono text-xs font-bold text-slate-100 outline-none focus:border-emerald-500">
+              <option value="half-kelly">Half-Kelly</option>
+              <option value="edge-weighted">Edge-Weighted</option>
+            </select>
+            <button type="button" id="btnToggleInlineBudget" class="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-extrabold text-emerald-300 active:scale-95">
+              <span>&#9998; Edit Budget</span>
             </button>
-            <button type="button" data-wave-preset="wave2" class="wave-btn min-h-[34px] rounded-lg border px-2.5 py-1 text-[11px] font-extrabold transition">
-              Wave 2 PM ($10)
-            </button>
-            <button type="button" data-wave-preset="fullday" class="wave-btn min-h-[34px] rounded-lg border px-2.5 py-1 text-[11px] font-extrabold transition">
-              Full Day ($25)
+            <button type="button" id="btnResetAllOverrides" class="hidden min-h-[32px] rounded-lg border border-amber-500/40 bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-300 active:scale-95">
+              Reset Custom Stakes
             </button>
           </div>
-
-          <!-- Sizing Mode & Override Reset -->
-          <div class="flex flex-wrap items-center gap-2">
-            <label for="selectSizingMode" class="text-[11px] font-bold text-slate-400">Sizing:</label>
-            <select id="selectSizingMode" class="rounded-lg border border-slate-700 bg-terminal-deep px-2.5 py-1.5 font-mono text-xs font-bold text-slate-100 outline-none focus:border-emerald-500">
-              <option value="half-kelly">Half-Kelly ($6.50 Cap)</option>
-              <option value="edge">Edge-Weighted ($6.50 Cap)</option>
-            </select>
-            <button type="button" id="btnResetAllOverrides" class="hidden min-h-[32px] rounded-lg border border-amber-500/40 bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-300 active:scale-95">
-              Reset Stakes
-            </button>
+          <div id="unitCapHint" class="font-mono text-[11px] font-semibold text-slate-400">
+            1u = $2.00 &bull; Daily Cap: $25.00 &bull; Max Bet: $6.50 &bull; Round: $0.50
           </div>
         </div>
       </div>
@@ -262,27 +331,27 @@
       <!-- Active Card Section Header -->
       <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
         <div id="qualifiedCountHeader" class="text-sm font-extrabold text-emerald-400">
-          Today's Card (&gt;5.0% Edge) — 3 Pre-Tip, 0 Locked
+          Today's Card (&gt;5.0% Edge) — 0 Pre-Tip, 0 Locked
         </div>
-        <div id="unitCapHint" class="font-mono text-[11px] text-slate-400">
-          1u = $2.00 &bull; Max Bet: $6.50
+        <div id="activeSlateDateBadge" class="rounded-full border border-slate-700 bg-obsidian-surface px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-slate-300">
+          Slate: --
         </div>
       </div>
 
-      <!-- Qualifying & Locked Pick Cards Container -->
+      <!-- Qualifying Picks OR Explicit Empty-State Panel -->
       <div id="qualifiedPicksContainer" class="flex flex-col gap-3"></div>
 
-      <!-- Lock & Log Entire Card CTA -->
-      <button type="button" id="btnLockAndLogAll" class="min-h-[46px] w-full rounded-xl border border-emerald-400/80 bg-gradient-to-b from-emerald-500 to-emerald-600 px-4 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 active:scale-[0.99]">
-        Lock &amp; Log All Active Picks to Tracker
+      <!-- Track All Active Picks CTA -->
+      <button type="button" id="btnLockAndLogAll" class="hidden min-h-[46px] w-full rounded-xl border border-emerald-400/80 bg-gradient-to-b from-emerald-500 to-emerald-600 px-4 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 active:scale-[0.99]">
+        Track All Active Picks in Pick Tracker
       </button>
 
       <!-- Collapsible Audit Tray -->
-      <div class="rounded-2xl border border-slate-800 bg-terminal-surface p-2.5">
-        <button type="button" id="btnToggleAudit" class="flex min-h-[42px] w-full items-center justify-between gap-2 rounded-xl border border-dashed border-slate-700 bg-terminal-deep px-3 py-2 text-left text-xs font-bold text-slate-300 active:scale-[0.99]">
+      <div id="auditTraySection" class="rounded-2xl border border-slate-800 bg-obsidian-surface p-2.5">
+        <button type="button" id="btnToggleAudit" class="flex min-h-[42px] w-full items-center justify-between gap-2 rounded-xl border border-dashed border-slate-700 bg-obsidian-deep px-3 py-2 text-left text-xs font-bold text-slate-300 active:scale-[0.99]">
           <span class="flex items-center gap-2">
-            <span id="auditCountBadge" class="rounded-full border border-slate-600 bg-terminal-elevated px-2 py-0.5 font-mono text-[11px] font-extrabold text-slate-300">3</span>
-            <span>Audit Tray: Passed (&le;5.0% Edge) &amp; Started Non-Picks</span>
+            <span id="auditCountBadge" class="rounded-full border border-slate-600 bg-obsidian-elevated px-2 py-0.5 font-mono text-[11px] font-extrabold text-slate-300">0</span>
+            <span id="auditTrayLabel">Audit Tray: Passed (&le;5.0% Edge) &amp; Started Non-Picks</span>
           </span>
           <span id="auditChevron" class="font-mono text-[11px] text-slate-400">Show &#9662;</span>
         </button>
@@ -292,7 +361,7 @@
 
     <!-- ==================== TAB 2: PICK TRACKER & CLV ==================== -->
     <section id="tabTracker" class="tab-panel hidden flex flex-col gap-3.5">
-      <div class="rounded-2xl border border-slate-800 bg-terminal-surface p-3.5">
+      <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-3.5">
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm font-extrabold text-white">Pick Tracker &amp; CLV</h2>
           <div class="flex flex-wrap gap-1.5">
@@ -302,7 +371,10 @@
             <button type="button" id="btnToggleManualForm" class="min-h-[36px] rounded-xl border border-emerald-400 bg-emerald-500 px-3 py-1.5 text-xs font-extrabold text-slate-950 active:scale-95">
               + Log Manual Pick
             </button>
-            <button type="button" id="btnImportLedger" class="min-h-[36px] rounded-xl border border-slate-700 bg-terminal-deep px-2.5 py-1.5 text-xs font-bold text-slate-200 active:scale-95">
+            <button type="button" id="btnExportFromTracker" class="min-h-[36px] rounded-xl border border-slate-700 bg-obsidian-deep px-2.5 py-1.5 text-xs font-bold text-slate-200 active:scale-95">
+              Export
+            </button>
+            <button type="button" id="btnImportLedger" class="min-h-[36px] rounded-xl border border-slate-700 bg-obsidian-deep px-2.5 py-1.5 text-xs font-bold text-slate-200 active:scale-95">
               Import
             </button>
             <button type="button" id="btnClearTracker" class="min-h-[36px] rounded-xl border border-rose-500/40 bg-rose-500/15 px-2.5 py-1.5 text-xs font-bold text-rose-300 active:scale-95">
@@ -311,12 +383,12 @@
           </div>
         </div>
 
-        <!-- Inline Clear Confirmation (Zero native confirm()) -->
+        <!-- Inline Clear Confirmation (Zero alert/confirm) -->
         <div id="clearConfirmBar" class="mb-3 hidden flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 p-2.5 text-xs">
-          <span class="font-bold text-rose-200">Reset all tracked picks and restore bankroll to starting balance?</span>
+          <span class="font-bold text-rose-200">Reset all tracked picks and restore rolling bankroll to starting bankroll?</span>
           <div class="flex gap-2">
             <button type="button" id="btnConfirmClearTracker" class="rounded-lg bg-rose-500 px-3 py-1 font-extrabold text-white">Yes, Clear</button>
-            <button type="button" id="btnCancelClearTracker" class="rounded-lg border border-slate-600 bg-terminal-deep px-3 py-1 font-bold text-slate-300">Cancel</button>
+            <button type="button" id="btnCancelClearTracker" class="rounded-lg border border-slate-600 bg-obsidian-deep px-3 py-1 font-bold text-slate-300">Cancel</button>
           </div>
         </div>
 
@@ -326,41 +398,45 @@
           <button type="button" id="btnDismissGradeBanner" class="rounded-md border border-slate-700 px-2 py-0.5 text-xs font-bold">&times;</button>
         </div>
 
-        <!-- Tracker 4 KPI Grid -->
-        <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <div class="rounded-xl border border-slate-800 bg-terminal-deep p-2.5">
+        <!-- Tracker 5-Metric Summary Grid -->
+        <div class="grid grid-cols-2 gap-2 sm:grid-cols-5">
+          <div class="rounded-xl border border-slate-800 bg-obsidian-deep p-2.5">
             <div class="text-[10px] font-bold uppercase text-slate-400">Record (W-L-P)</div>
             <div id="trkRecord" class="mt-0.5 font-mono text-sm font-extrabold text-white">0-0-0</div>
           </div>
-          <div class="rounded-xl border border-slate-800 bg-terminal-deep p-2.5">
+          <div class="rounded-xl border border-slate-800 bg-obsidian-deep p-2.5">
             <div class="text-[10px] font-bold uppercase text-slate-400">Net Units</div>
             <div id="trkNetUnits" class="mt-0.5 font-mono text-sm font-extrabold text-emerald-400">+0.00u</div>
           </div>
-          <div class="rounded-xl border border-slate-800 bg-terminal-deep p-2.5">
+          <div class="rounded-xl border border-slate-800 bg-obsidian-deep p-2.5">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Net Profit ($)</div>
+            <div id="trkNetProfit" class="mt-0.5 font-mono text-sm font-extrabold text-emerald-400">+$0.00</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-obsidian-deep p-2.5">
             <div class="text-[10px] font-bold uppercase text-slate-400">Rolling Bankroll</div>
             <div id="trkRollingBankroll" class="mt-0.5 font-mono text-sm font-extrabold text-emerald-400">$100.00</div>
           </div>
-          <div class="rounded-xl border border-slate-800 bg-terminal-deep p-2.5">
+          <div class="col-span-2 rounded-xl border border-slate-800 bg-obsidian-deep p-2.5 sm:col-span-1">
             <div class="text-[10px] font-bold uppercase text-slate-400">Avg CLV</div>
-            <div id="trkAvgClv" class="mt-0.5 font-mono text-sm font-extrabold text-slate-200">+0.00pt / +0.0%</div>
+            <div id="trkAvgClv" class="mt-0.5 font-mono text-sm font-extrabold text-slate-200">+0.00pt</div>
           </div>
         </div>
       </div>
 
-      <!-- Inline + Log Manual Pick Form -->
-      <div id="manualPickDrawer" class="hidden rounded-2xl border border-emerald-500/40 bg-terminal-elevated p-3.5">
+      <!-- Inline + Log Manual Pick Expandable Form -->
+      <div id="manualPickDrawer" class="hidden rounded-2xl border border-emerald-500/40 bg-obsidian-elevated p-3.5">
         <div class="mb-3 flex items-center justify-between">
           <h3 class="text-sm font-extrabold text-emerald-400">Log Manual Pick</h3>
-          <button type="button" id="btnCloseManualForm" class="rounded-lg border border-slate-700 bg-terminal-deep px-2.5 py-1 text-xs font-bold text-slate-300">&times; Cancel</button>
+          <button type="button" id="btnCloseManualForm" class="rounded-lg border border-slate-700 bg-obsidian-deep px-2.5 py-1 text-xs font-bold text-slate-300">&times; Cancel</button>
         </div>
         <form id="formManualPick" class="grid grid-cols-2 gap-2.5">
           <div class="flex flex-col gap-1">
             <label for="mpDate" class="text-[11px] font-bold text-slate-400">Date</label>
-            <input type="date" id="mpDate" value="2026-11-28" required class="rounded-xl border border-slate-700 bg-terminal-deep px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
+            <input type="date" id="mpDate" required class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
           </div>
           <div class="flex flex-col gap-1">
             <label for="mpStatus" class="text-[11px] font-bold text-slate-400">Status</label>
-            <select id="mpStatus" class="rounded-xl border border-slate-700 bg-terminal-deep px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500">
+            <select id="mpStatus" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500">
               <option value="Pending">Pending</option>
               <option value="W">W (Won)</option>
               <option value="L">L (Lost)</option>
@@ -369,15 +445,15 @@
           </div>
           <div class="col-span-2 flex flex-col gap-1">
             <label for="mpMatchup" class="text-[11px] font-bold text-slate-400">Matchup</label>
-            <input type="text" id="mpMatchup" placeholder="e.g., North Texas vs. Boise State" required class="rounded-xl border border-slate-700 bg-terminal-deep px-3 py-2 text-xs text-white outline-none focus:border-emerald-500" />
+            <input type="text" id="mpMatchup" placeholder="e.g., North Texas vs. Boise State" required class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 text-xs text-white outline-none focus:border-emerald-500" />
           </div>
           <div class="flex flex-col gap-1">
             <label for="mpSelection" class="text-[11px] font-bold text-slate-400">Pick &amp; Line</label>
-            <input type="text" id="mpSelection" placeholder="e.g., Under 153.5" required class="rounded-xl border border-slate-700 bg-terminal-deep px-3 py-2 text-xs text-white outline-none focus:border-emerald-500" />
+            <input type="text" id="mpSelection" placeholder="e.g., Under 153.5" required class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 text-xs text-white outline-none focus:border-emerald-500" />
           </div>
           <div class="flex flex-col gap-1">
-            <label for="mpMarket" class="text-[11px] font-bold text-slate-400">Market</label>
-            <select id="mpMarket" class="rounded-xl border border-slate-700 bg-terminal-deep px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500">
+            <label for="mpMarket" class="text-[11px] font-bold text-slate-400">Market Type</label>
+            <select id="mpMarket" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500">
               <option value="Spread">Spread</option>
               <option value="Total">Total</option>
               <option value="Moneyline">Moneyline</option>
@@ -385,23 +461,23 @@
           </div>
           <div class="flex flex-col gap-1">
             <label for="mpOdds" class="text-[11px] font-bold text-slate-400">Odds (American)</label>
-            <input type="number" id="mpOdds" value="-110" step="1" required class="rounded-xl border border-slate-700 bg-terminal-deep px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
-          </div>
-          <div class="flex flex-col gap-1">
-            <label for="mpEdge" class="text-[11px] font-bold text-slate-400">Edge (%)</label>
-            <input type="number" id="mpEdge" value="6.0" step="0.1" required class="rounded-xl border border-slate-700 bg-terminal-deep px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
+            <input type="number" id="mpOdds" value="-110" step="1" required class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
           </div>
           <div class="flex flex-col gap-1">
             <label for="mpStake" class="text-[11px] font-bold text-slate-400">Stake ($)</label>
-            <input type="number" id="mpStake" value="5.0" step="0.5" min="0.5" required class="rounded-xl border border-slate-700 bg-terminal-deep px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
+            <input type="number" id="mpStake" value="5.00" step="0.01" min="0" required class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
           </div>
           <div class="flex flex-col gap-1">
-            <label for="mpClosingLine" class="text-[11px] font-bold text-slate-400">Closing Line (Optional)</label>
-            <input type="number" id="mpClosingLine" step="0.5" placeholder="e.g., 151.0" class="rounded-xl border border-slate-700 bg-terminal-deep px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
+            <label for="mpEdge" class="text-[11px] font-bold text-slate-400">Edge (%)</label>
+            <input type="number" id="mpEdge" value="6.0" step="0.1" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="mpClosingLine" class="text-[11px] font-bold text-slate-400">Closing Line (for CLV)</label>
+            <input type="number" id="mpClosingLine" step="0.5" placeholder="Optional" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
           </div>
           <div class="col-span-2 flex flex-col gap-1">
             <label for="mpResultNote" class="text-[11px] font-bold text-slate-400">Score / Notes</label>
-            <input type="text" id="mpResultNote" placeholder="e.g., Final score or injury note" class="rounded-xl border border-slate-700 bg-terminal-deep px-3 py-2 text-xs text-white outline-none focus:border-emerald-500" />
+            <input type="text" id="mpResultNote" placeholder="e.g., Final score or lineup note" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 text-xs text-white outline-none focus:border-emerald-500" />
           </div>
           <div class="col-span-2 mt-1">
             <button type="submit" class="min-h-[42px] w-full rounded-xl bg-emerald-500 py-2.5 text-xs font-extrabold text-slate-950 active:scale-[0.99]">
@@ -417,39 +493,45 @@
 
     <!-- ==================== TAB 3: AI SYNC & BRIDGE ==================== -->
     <section id="tabAiSync" class="tab-panel hidden flex flex-col gap-3.5">
-      <!-- Live Execution Telemetry Console -->
-      <div class="rounded-2xl border border-slate-800 bg-terminal-surface p-3.5">
+      <!-- Live Pipeline Telemetry Console -->
+      <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-3.5">
         <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm font-extrabold text-white">Pipeline Telemetry &amp; Injury Radar Log</h2>
-          <span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">gemini-3.8-flash</span>
+          <span id="telemetryModelBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">gemini-3.8-flash</span>
         </div>
-        <div id="pipelineLogConsole" class="max-h-48 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-800 bg-black/70 p-2.5 font-mono text-[11px] leading-relaxed text-slate-300">[Ready] Parallel Two-Pass Funnel + 1-Call Injury Radar calibrated. Max Single-Bet Cap = $6.50.</div>
+        <div id="pipelineLogConsole" class="max-h-48 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-800 bg-black/70 p-2.5 font-mono text-[11px] leading-relaxed text-slate-300">[Ready] All budget &amp; risk limits fully editable. Automatic Midnight Rollover active.</div>
       </div>
 
-      <!-- External Gemini JSON Bridge -->
-      <div class="rounded-2xl border border-slate-800 bg-terminal-surface p-3.5">
+      <!-- AI JSON Bridge -->
+      <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-3.5">
         <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm font-extrabold text-white">AI Sync &amp; JSON Bridge</h2>
-          <span class="rounded-full border border-sky-500/40 bg-sky-500/15 px-2.5 py-0.5 text-[10px] font-bold text-sky-300">Zero-Key Compatible</span>
+          <span class="rounded-full border border-sky-500/40 bg-sky-500/15 px-2.5 py-0.5 text-[10px] font-bold text-sky-300">Auto-Sized on Load</span>
         </div>
         <p class="mb-3 text-xs leading-relaxed text-slate-400">
-          Paste a JSON array (or <code class="font-mono text-slate-200">{"slateReplace":[...]}</code>) from external Gemini chat to merge directly into Today's Card while keeping frozen locked picks intact, or copy your current card JSON.
+          Paste a JSON array of picks from Gemini chat (or <code class="font-mono text-slate-200">{"slateReplace":[...]}</code>) to load directly onto Today's Card. Stakes automatically size using your current editable budget &amp; risk settings.
         </p>
         <div class="mb-2.5 flex flex-wrap gap-2">
-          <button type="button" id="btnCopyCardJson" class="min-h-[36px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300 active:scale-95">
-            Copy Current Card JSON
+          <button type="button" id="btnCopyCardSummary" class="min-h-[36px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-extrabold text-emerald-300 active:scale-95">
+            Copy Current Card Summary
           </button>
-          <button type="button" id="btnRestoreStarterSlate" class="min-h-[36px] rounded-xl border border-slate-700 bg-terminal-deep px-3 py-1.5 text-xs font-bold text-slate-300 active:scale-95">
-            Restore Nov 28 Starter Slate
+          <button type="button" id="btnCopyCardJson" class="min-h-[36px] rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-1.5 text-xs font-bold text-slate-300 active:scale-95">
+            Copy Card JSON
+          </button>
+          <button type="button" id="btnExportFromBridge" class="min-h-[36px] rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-bold text-sky-300 active:scale-95">
+            Export Ledger
+          </button>
+          <button type="button" id="btnImportFromBridge" class="min-h-[36px] rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-1.5 text-xs font-bold text-slate-200 active:scale-95">
+            Import Ledger
           </button>
         </div>
-        <textarea id="txtBridgeJson" rows="6" placeholder='Paste JSON array here: [{"matchup":"...","pick":"Under 153.5","odds":-105,"edge":6.6,...}]' class="w-full rounded-xl border border-slate-700 bg-terminal-deep p-3 font-mono text-xs text-slate-100 outline-none focus:border-emerald-500"></textarea>
+        <textarea id="txtBridgeJson" rows="6" placeholder='Paste JSON array here: [{"matchup":"Team A vs. Team B","pick":"Team A -3.5","odds":-110,"edge":6.2,"modelFairLine":"Team A -6.0"}]' class="w-full rounded-xl border border-slate-700 bg-obsidian-deep p-3 font-mono text-xs text-slate-100 outline-none focus:border-emerald-500"></textarea>
         <div class="mt-2.5 flex flex-wrap gap-2">
           <button type="button" id="btnMergeBridgeJson" class="min-h-[40px] rounded-xl border border-sky-400/50 bg-sky-500/20 px-4 py-2 text-xs font-extrabold text-sky-200 active:scale-95">
             Merge Into Today's Card
           </button>
           <button type="button" id="btnReplaceBridgeJson" class="min-h-[40px] rounded-xl border border-emerald-400 bg-emerald-500 px-4 py-2 text-xs font-extrabold text-slate-950 active:scale-95">
-            Replace Pre-Tip Slate
+            Load &amp; Replace Pre-Tip Slate
           </button>
         </div>
       </div>
@@ -457,74 +539,100 @@
 
     <!-- ==================== TAB 4: MODEL & RISK RULES ==================== -->
     <section id="tabRules" class="tab-panel hidden flex flex-col gap-3.5">
-      <!-- Bankroll & Risk Cap Calibration -->
-      <div class="rounded-2xl border border-slate-800 bg-terminal-surface p-3.5">
+
+      <!-- Full Budget & Risk Configuration Panel -->
+      <div class="rounded-2xl border border-emerald-500/40 bg-obsidian-surface p-3.5">
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-sm font-extrabold text-white">Bankroll &amp; Risk Cap Rules</h2>
-          <button type="button" id="btnResetBankroll100" class="min-h-[34px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300 active:scale-95">
-            Reset to $100.00 Default
+          <div>
+            <h2 class="text-sm font-extrabold text-white">Budget &amp; Risk Configuration</h2>
+            <p class="text-[11px] text-slate-400">Zero fixed limits — edit any amount below to recalculate stakes live.</p>
+          </div>
+          <button type="button" id="btnResetDefaultsRules" class="min-h-[34px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-xs font-extrabold text-emerald-300 active:scale-95">
+            Reset to Defaults ($100 / $25 / $6.50)
           </button>
         </div>
-        <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <div class="flex flex-col gap-1">
-            <label for="cfgStartingBankroll" class="text-[11px] font-bold text-slate-400">Starting Bankroll ($)</label>
-            <input type="number" id="cfgStartingBankroll" min="1" step="5" class="rounded-xl border border-slate-700 bg-terminal-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
+            <label for="cfgStartingBankroll" class="text-[11px] font-bold text-slate-300">Starting Bankroll ($)</label>
+            <input type="number" id="cfgStartingBankroll" min="0" step="1" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-extrabold text-white outline-none focus:border-emerald-500" />
           </div>
           <div class="flex flex-col gap-1">
-            <label for="cfgUnitPct" class="text-[11px] font-bold text-slate-400">Unit Size (% Bankroll)</label>
-            <input type="number" id="cfgUnitPct" min="0.5" max="10" step="0.5" class="rounded-xl border border-slate-700 bg-terminal-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
+            <label for="cfgDailyBudget" class="text-[11px] font-bold text-sky-300">Daily Budget Cap ($)</label>
+            <input type="number" id="cfgDailyBudget" min="0" step="0.50" class="rounded-xl border border-sky-500/50 bg-obsidian-deep px-3 py-2 font-mono text-sm font-extrabold text-sky-200 outline-none focus:border-sky-400" />
           </div>
           <div class="flex flex-col gap-1">
             <label for="cfgMaxSingleBet" class="text-[11px] font-bold text-amber-300">Max Single-Bet Cap ($)</label>
-            <input type="number" id="cfgMaxSingleBet" min="0.5" step="0.5" class="rounded-xl border border-amber-500/50 bg-terminal-deep px-3 py-2 font-mono text-sm font-bold text-amber-200 outline-none focus:border-amber-400" />
+            <input type="number" id="cfgMaxSingleBet" min="0" step="0.50" placeholder="0 or blank = No Cap" class="rounded-xl border border-amber-500/50 bg-obsidian-deep px-3 py-2 font-mono text-sm font-extrabold text-amber-200 outline-none focus:border-amber-400" />
+            <span class="text-[10px] text-slate-400">Leave blank or 0 for no single-bet cap beyond daily budget.</span>
           </div>
           <div class="flex flex-col gap-1">
-            <label for="cfgDailyBudget" class="text-[11px] font-bold text-slate-400">Full Day Budget ($)</label>
-            <input type="number" id="cfgDailyBudget" min="1" step="1" class="rounded-xl border border-slate-700 bg-terminal-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
+            <label for="cfgUnitPct" class="text-[11px] font-bold text-slate-300">Base Unit Size (%)</label>
+            <input type="number" id="cfgUnitPct" min="0.1" max="50" step="0.25" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-extrabold text-white outline-none focus:border-emerald-500" />
+            <span id="rulesUnitCalcPreview" class="font-mono text-[10.5px] font-bold text-emerald-400">1u = $2.00</span>
           </div>
           <div class="flex flex-col gap-1">
-            <label for="cfgWave1Cap" class="text-[11px] font-bold text-slate-400">Wave 1 AM Cap ($)</label>
-            <input type="number" id="cfgWave1Cap" min="1" step="1" class="rounded-xl border border-slate-700 bg-terminal-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
+            <label for="cfgMinEdge" class="text-[11px] font-bold text-emerald-300">Minimum Edge Gate (%)</label>
+            <input type="number" id="cfgMinEdge" min="0" max="50" step="0.1" class="rounded-xl border border-emerald-500/40 bg-obsidian-deep px-3 py-2 font-mono text-sm font-extrabold text-emerald-300 outline-none focus:border-emerald-400" />
+            <span class="text-[10px] text-slate-400">Strict filter: only edges &gt; this % appear on card.</span>
           </div>
           <div class="flex flex-col gap-1">
-            <label for="cfgWave2Cap" class="text-[11px] font-bold text-slate-400">Wave 2 PM Cap ($)</label>
-            <input type="number" id="cfgWave2Cap" min="1" step="1" class="rounded-xl border border-slate-700 bg-terminal-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
+            <label for="cfgStakeRounding" class="text-[11px] font-bold text-slate-300">Stake Rounding Increment ($)</label>
+            <input type="number" id="cfgStakeRounding" min="0.01" max="50" step="0.01" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-extrabold text-white outline-none focus:border-emerald-500" />
+            <div class="mt-0.5 flex flex-wrap gap-1">
+              <button type="button" data-round-preset="0.01" class="rounded border border-slate-700 bg-obsidian-bg px-1.5 py-0.5 font-mono text-[10px] text-slate-300">$0.01</button>
+              <button type="button" data-round-preset="0.25" class="rounded border border-slate-700 bg-obsidian-bg px-1.5 py-0.5 font-mono text-[10px] text-slate-300">$0.25</button>
+              <button type="button" data-round-preset="0.50" class="rounded border border-slate-700 bg-obsidian-bg px-1.5 py-0.5 font-mono text-[10px] text-slate-300">$0.50</button>
+              <button type="button" data-round-preset="1.00" class="rounded border border-slate-700 bg-obsidian-bg px-1.5 py-0.5 font-mono text-[10px] text-slate-300">$1.00</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Sizing Preview Box -->
+        <div class="mt-3.5 grid grid-cols-1 gap-2 rounded-xl border border-slate-800 bg-obsidian-deep p-3 sm:grid-cols-3">
+          <div>
+            <div class="text-[10px] font-bold uppercase text-slate-400">Live 1-Unit Value</div>
+            <div id="previewUnitValue" class="mt-0.5 font-mono text-sm font-extrabold text-emerald-400">$2.00 (2.00%)</div>
+          </div>
+          <div>
+            <div class="text-[10px] font-bold uppercase text-slate-400">Sample +6.0% Edge @ -110 (Half-Kelly)</div>
+            <div id="previewKellySample" class="mt-0.5 font-mono text-sm font-extrabold text-sky-300">$3.00</div>
+          </div>
+          <div>
+            <div class="text-[10px] font-bold uppercase text-slate-400">Active Cap Guardrail</div>
+            <div id="previewCapGuardrail" class="mt-0.5 font-mono text-sm font-extrabold text-amber-300">Max $6.50 / bet &bull; $25.00 / day</div>
           </div>
         </div>
       </div>
 
-      <!-- Edge Gate & Batch Speed Calibration -->
-      <div class="rounded-2xl border border-slate-800 bg-terminal-surface p-3.5">
-        <h2 class="mb-3 text-sm font-extrabold text-white">Edge Gate &amp; Funnel Speed Settings</h2>
-        <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
-          <div class="flex flex-col gap-1">
-            <label for="cfgMinEdge" class="text-[11px] font-bold text-emerald-300">Hard Edge Floor (%)</label>
-            <input type="number" id="cfgMinEdge" min="1" max="20" step="0.1" class="rounded-xl border border-emerald-500/40 bg-terminal-deep px-3 py-2 font-mono text-sm font-bold text-emerald-300 outline-none focus:border-emerald-400" />
-          </div>
+      <!-- Parallel Funnel Tuning -->
+      <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-3.5">
+        <h2 class="mb-3 text-sm font-extrabold text-white">Parallel Two-Pass Funnel Parameters</h2>
+        <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           <div class="flex flex-col gap-1">
             <label for="cfgPass1Threshold" class="text-[11px] font-bold text-slate-400">Pass 1 Triage (%)</label>
-            <input type="number" id="cfgPass1Threshold" min="0.5" max="10" step="0.5" class="rounded-xl border border-slate-700 bg-terminal-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
+            <input type="number" id="cfgPass1Threshold" min="0.5" max="15" step="0.5" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
           </div>
           <div class="flex flex-col gap-1">
             <label for="cfgPass1Batch" class="text-[11px] font-bold text-slate-400">Pass 1 Batch Size</label>
-            <input type="number" id="cfgPass1Batch" min="4" max="24" step="1" class="rounded-xl border border-slate-700 bg-terminal-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
+            <input type="number" id="cfgPass1Batch" min="4" max="24" step="1" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
           </div>
           <div class="flex flex-col gap-1">
             <label for="cfgPass2Batch" class="text-[11px] font-bold text-slate-400">Pass 2 Batch Size</label>
-            <input type="number" id="cfgPass2Batch" min="1" max="6" step="1" class="rounded-xl border border-slate-700 bg-terminal-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
+            <input type="number" id="cfgPass2Batch" min="1" max="6" step="1" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
           </div>
           <div class="flex flex-col gap-1">
-            <label for="cfgConcurrency" class="text-[11px] font-bold text-slate-400">Concurrency</label>
-            <input type="number" id="cfgConcurrency" min="1" max="4" step="1" class="rounded-xl border border-slate-700 bg-terminal-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
+            <label for="cfgConcurrency" class="text-[11px] font-bold text-slate-400">Concurrent Workers</label>
+            <input type="number" id="cfgConcurrency" min="1" max="4" step="1" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
           </div>
         </div>
       </div>
 
       <!-- Ledger Backup & Restore -->
-      <div class="rounded-2xl border border-slate-800 bg-terminal-surface p-3.5">
+      <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-3.5">
         <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm font-extrabold text-white">Ledger Backup &amp; Restore</h2>
-          <span class="rounded-full border border-slate-700 bg-terminal-elevated px-2.5 py-0.5 text-[10px] font-bold text-slate-400">API Keys Stripped Automatically</span>
+          <span class="rounded-full border border-slate-700 bg-obsidian-elevated px-2.5 py-0.5 text-[10px] font-bold text-slate-400">API Keys &amp; PAT Stripped Automatically</span>
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" id="btnExportFromRules" class="min-h-[40px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-2 text-xs font-bold text-emerald-300 active:scale-95">
@@ -538,12 +646,12 @@
     </section>
   </main>
 
-  <!-- ==================== BOTTOM 4-TAB NAVIGATION ==================== -->
-  <nav class="bottom-nav-safe fixed bottom-0 left-0 right-0 z-40 border-t border-slate-800/90 bg-terminal-bg/95 px-2.5 pt-2 backdrop-blur-md" aria-label="Primary Navigation">
+  <!-- ==================== 4-TAB BOTTOM NAVIGATION BAR ==================== -->
+  <nav class="bottom-nav-safe fixed bottom-0 left-0 right-0 z-40 border-t border-slate-800/90 bg-obsidian-bg/95 px-2.5 pt-2 backdrop-blur-md" aria-label="Primary Navigation">
     <div class="mx-auto grid max-w-5xl grid-cols-4 gap-1.5">
       <button type="button" data-tab="tabSlate" class="nav-btn flex min-h-[46px] flex-col items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-1 py-1.5 text-[11px] font-extrabold text-emerald-300">
         <span>Today's Card</span>
-        <span class="font-mono text-[9.5px] opacity-80">(&gt;5.0%)</span>
+        <span id="navEdgeSub" class="font-mono text-[9.5px] opacity-80">(&gt;5.0%)</span>
       </button>
       <button type="button" data-tab="tabTracker" class="nav-btn flex min-h-[46px] flex-col items-center justify-center rounded-xl border border-transparent px-1 py-1.5 text-[11px] font-bold text-slate-400">
         <span>Pick Tracker</span>
@@ -562,28 +670,37 @@
 
   <!-- ==================== API SETUP & 1-TAP GITHUB DEPLOY MODAL ==================== -->
   <div id="apiModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/80 p-3 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
-    <div class="flex max-h-[88vh] w-full max-w-2xl flex-col gap-3.5 overflow-y-auto rounded-2xl border border-slate-700 bg-terminal-surface p-4 shadow-2xl">
+    <div class="flex max-h-[88vh] w-full max-w-2xl flex-col gap-3.5 overflow-y-auto rounded-2xl border border-slate-700 bg-obsidian-surface p-4 shadow-2xl">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
           <h2 id="apiModalTitle" class="text-base font-extrabold text-white">API Setup &amp; 1-Tap GitHub Deploy</h2>
           <span id="vaultDurabilityBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">Dual Vault Active</span>
         </div>
-        <button type="button" id="btnCloseApiModal" class="min-h-[34px] rounded-xl border border-slate-700 bg-terminal-deep px-3 py-1 text-xs font-bold text-slate-300">&times; Close</button>
+        <button type="button" id="btnCloseApiModal" class="min-h-[34px] rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-1 text-xs font-bold text-slate-300">&times; Close</button>
       </div>
 
       <p class="text-[11.5px] leading-relaxed text-slate-400">
-        Mirrored across <code class="font-mono text-slate-200">localStorage</code> (<code class="font-mono text-slate-200">cbb_edge_credentials_permanent</code>) + <code class="font-mono text-slate-200">IndexedDB</code> (<code class="font-mono text-slate-200">CBBHighEdgeVaultDB</code>) so updates never wipe keys. Stripped from ledger exports.
+        Credentials are mirrored across <code class="font-mono text-slate-200">localStorage</code> (<code class="font-mono text-slate-200">cbb_edge_credentials_permanent</code>) + <code class="font-mono text-slate-200">IndexedDB</code> (<code class="font-mono text-slate-200">CBBHighEdgeVaultDB</code>) and automatically stripped from standard ledger exports.
       </p>
 
-      <!-- Section 1: Gemini Key -->
-      <div class="flex flex-col gap-2 rounded-xl border border-slate-800 bg-terminal-deep p-3">
+      <!-- Section 1: Google Gemini API Key & Editable Model -->
+      <div class="flex flex-col gap-2 rounded-xl border border-slate-800 bg-obsidian-deep p-3">
         <div class="flex items-center justify-between gap-2">
-          <strong class="text-xs text-white">1. Google Gemini API Key (<span class="font-mono text-emerald-400">gemini-3.8-flash</span>)</strong>
-          <span id="badgeGeminiSaved" class="rounded-full border border-slate-700 bg-terminal-elevated px-2 py-0.5 text-[10px] font-bold text-slate-400">Not Saved</span>
+          <strong class="text-xs text-white">1. Google Gemini API Key &amp; Model</strong>
+          <span id="badgeGeminiSaved" class="rounded-full border border-slate-700 bg-obsidian-elevated px-2 py-0.5 text-[10px] font-bold text-slate-400">Not Saved</span>
         </div>
         <div class="flex gap-2">
-          <input type="password" id="inputGeminiKey" placeholder="AIzaSy..." autocomplete="off" class="w-full rounded-xl border border-slate-700 bg-terminal-bg px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
-          <button type="button" id="btnToggleGeminiVis" class="rounded-xl border border-slate-700 bg-terminal-surface px-3 text-xs font-bold text-slate-300">Show</button>
+          <input type="password" id="inputGeminiKey" placeholder="AIzaSy..." autocomplete="off" class="w-full rounded-xl border border-slate-700 bg-obsidian-bg px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
+          <button type="button" id="btnToggleGeminiVis" class="rounded-xl border border-slate-700 bg-obsidian-surface px-3 text-xs font-bold text-slate-300">Show</button>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="inputGeminiModel" class="text-[10px] font-bold text-slate-400">Gemini Model ID (editable)</label>
+          <input type="text" id="inputGeminiModel" value="gemini-3.8-flash" list="geminiModelSuggestions" class="rounded-xl border border-slate-700 bg-obsidian-bg px-3 py-1.5 font-mono text-xs text-emerald-300 outline-none focus:border-emerald-500" />
+          <datalist id="geminiModelSuggestions">
+            <option value="gemini-3.8-flash"></option>
+            <option value="gemini-2.5-flash"></option>
+            <option value="gemini-2.5-pro"></option>
+          </datalist>
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" id="btnSaveAllCredentials" class="min-h-[36px] rounded-xl bg-emerald-500 px-3 py-1.5 text-xs font-extrabold text-slate-950 active:scale-95">Save All Keys Locally</button>
@@ -593,14 +710,14 @@
       </div>
 
       <!-- Section 2: The Odds API Key -->
-      <div class="flex flex-col gap-2 rounded-xl border border-slate-800 bg-terminal-deep p-3">
+      <div class="flex flex-col gap-2 rounded-xl border border-slate-800 bg-obsidian-deep p-3">
         <div class="flex items-center justify-between gap-2">
           <strong class="text-xs text-white">2. The Odds API Key (DraftKings NCAAB &amp; Scores)</strong>
-          <span id="badgeOddsSaved" class="rounded-full border border-slate-700 bg-terminal-elevated px-2 py-0.5 text-[10px] font-bold text-slate-400">Not Saved</span>
+          <span id="badgeOddsSaved" class="rounded-full border border-slate-700 bg-obsidian-elevated px-2 py-0.5 text-[10px] font-bold text-slate-400">Not Saved</span>
         </div>
         <div class="flex gap-2">
-          <input type="password" id="inputOddsKey" placeholder="32-char API key..." autocomplete="off" class="w-full rounded-xl border border-slate-700 bg-terminal-bg px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
-          <button type="button" id="btnToggleOddsVis" class="rounded-xl border border-slate-700 bg-terminal-surface px-3 text-xs font-bold text-slate-300">Show</button>
+          <input type="password" id="inputOddsKey" placeholder="32-char API key..." autocomplete="off" class="w-full rounded-xl border border-slate-700 bg-obsidian-bg px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
+          <button type="button" id="btnToggleOddsVis" class="rounded-xl border border-slate-700 bg-obsidian-surface px-3 text-xs font-bold text-slate-300">Show</button>
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" id="btnTestOdds" class="min-h-[36px] rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-bold text-sky-300 active:scale-95">Test Odds API</button>
@@ -609,34 +726,34 @@
       </div>
 
       <!-- Section 3: 1-Tap GitHub Direct Deploy -->
-      <div class="flex flex-col gap-2 rounded-xl border border-amber-500/40 bg-terminal-deep p-3">
+      <div class="flex flex-col gap-2 rounded-xl border border-amber-500/40 bg-obsidian-deep p-3">
         <div class="flex items-center justify-between gap-2">
           <strong class="text-xs text-amber-300">3. 1-Tap GitHub Direct Deploy</strong>
-          <span id="badgeGithubSaved" class="rounded-full border border-slate-700 bg-terminal-elevated px-2 py-0.5 text-[10px] font-bold text-slate-400">Not Configured</span>
+          <span id="badgeGithubSaved" class="rounded-full border border-slate-700 bg-obsidian-elevated px-2 py-0.5 text-[10px] font-bold text-slate-400">Not Configured</span>
         </div>
         <div class="flex gap-2">
-          <input type="password" id="inputGithubPat" placeholder="github_pat_... or ghp_..." autocomplete="off" class="w-full rounded-xl border border-slate-700 bg-terminal-bg px-3 py-2 font-mono text-xs text-white outline-none focus:border-amber-400" />
-          <button type="button" id="btnToggleGithubVis" class="rounded-xl border border-slate-700 bg-terminal-surface px-3 text-xs font-bold text-slate-300">Show</button>
+          <input type="password" id="inputGithubPat" placeholder="github_pat_... or ghp_..." autocomplete="off" class="w-full rounded-xl border border-slate-700 bg-obsidian-bg px-3 py-2 font-mono text-xs text-white outline-none focus:border-amber-400" />
+          <button type="button" id="btnToggleGithubVis" class="rounded-xl border border-slate-700 bg-obsidian-surface px-3 text-xs font-bold text-slate-300">Show</button>
         </div>
         <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
           <div class="flex flex-col gap-1">
             <label for="inputGhOwner" class="text-[10px] font-bold text-slate-400">Owner</label>
-            <input type="text" id="inputGhOwner" value="Random228967" class="rounded-lg border border-slate-700 bg-terminal-bg px-2.5 py-1.5 font-mono text-xs text-white outline-none" />
+            <input type="text" id="inputGhOwner" placeholder="username" class="rounded-lg border border-slate-700 bg-obsidian-bg px-2.5 py-1.5 font-mono text-xs text-white outline-none" />
           </div>
           <div class="flex flex-col gap-1">
             <label for="inputGhRepo" class="text-[10px] font-bold text-slate-400">Repo</label>
-            <input type="text" id="inputGhRepo" value="Cbb-" class="rounded-lg border border-slate-700 bg-terminal-bg px-2.5 py-1.5 font-mono text-xs text-white outline-none" />
+            <input type="text" id="inputGhRepo" placeholder="repo-name" class="rounded-lg border border-slate-700 bg-obsidian-bg px-2.5 py-1.5 font-mono text-xs text-white outline-none" />
           </div>
           <div class="flex flex-col gap-1">
             <label for="inputGhBranch" class="text-[10px] font-bold text-slate-400">Branch</label>
-            <input type="text" id="inputGhBranch" value="main" class="rounded-lg border border-slate-700 bg-terminal-bg px-2.5 py-1.5 font-mono text-xs text-white outline-none" />
+            <input type="text" id="inputGhBranch" value="main" class="rounded-lg border border-slate-700 bg-obsidian-bg px-2.5 py-1.5 font-mono text-xs text-white outline-none" />
           </div>
           <div class="flex flex-col gap-1">
-            <label for="inputGhPath" class="text-[10px] font-bold text-slate-400">Path</label>
-            <input type="text" id="inputGhPath" value="index.html" class="rounded-lg border border-slate-700 bg-terminal-bg px-2.5 py-1.5 font-mono text-xs text-white outline-none" />
+            <label for="inputGhPath" class="text-[10px] font-bold text-slate-400">File Path</label>
+            <input type="text" id="inputGhPath" value="index.html" class="rounded-lg border border-slate-700 bg-obsidian-bg px-2.5 py-1.5 font-mono text-xs text-white outline-none" />
           </div>
         </div>
-        <textarea id="txtDeployHtml" rows="3" placeholder="Optional: Leave blank to push THIS live app's HTML directly, or paste new <!DOCTYPE html>... code here" class="w-full rounded-xl border border-slate-700 bg-terminal-bg p-2.5 font-mono text-[11px] text-slate-200 outline-none focus:border-amber-400"></textarea>
+        <textarea id="txtDeployHtml" rows="3" placeholder="Leave blank to push THIS live app's HTML directly, or paste updated <!DOCTYPE html>... code here" class="w-full rounded-xl border border-slate-700 bg-obsidian-bg p-2.5 font-mono text-[11px] text-slate-200 outline-none focus:border-amber-400"></textarea>
         <div class="flex flex-wrap gap-2">
           <button type="button" id="btnPushGithub" class="min-h-[38px] rounded-xl border border-amber-400/60 bg-amber-500/20 px-4 py-1.5 text-xs font-extrabold text-amber-200 active:scale-95">
             &#128640; Push to Live Site
@@ -646,16 +763,16 @@
       </div>
 
       <!-- Section 4: Quick Key Bundle -->
-      <div class="flex flex-col gap-2 rounded-xl border border-sky-500/40 bg-terminal-deep p-3">
+      <div class="flex flex-col gap-2 rounded-xl border border-sky-500/40 bg-obsidian-deep p-3">
         <div class="flex items-center justify-between gap-2">
-          <strong class="text-xs text-sky-300">4. Quick Key Bundle (1-Tap Copy / Restore)</strong>
-          <span class="rounded-full border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 text-[10px] font-bold text-sky-300">Private Backup</span>
+          <strong class="text-xs text-sky-300">4. Quick Key Bundle (Safari &harr; Home Screen PWA)</strong>
+          <span class="rounded-full border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 text-[10px] font-bold text-sky-300">Private Transfer</span>
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" id="btnCopyKeyBundle" class="min-h-[34px] rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-1 text-xs font-bold text-sky-300 active:scale-95">Copy Key Bundle</button>
           <button type="button" id="btnRestoreKeyBundle" class="min-h-[34px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300 active:scale-95">Restore Keys from Text</button>
         </div>
-        <textarea id="txtKeyBundle" rows="3" placeholder='Paste key bundle JSON here to restore all keys in 1 tap' class="w-full rounded-xl border border-slate-700 bg-terminal-bg p-2.5 font-mono text-[11px] text-slate-200 outline-none focus:border-sky-400"></textarea>
+        <textarea id="txtKeyBundle" rows="3" placeholder='Paste key bundle JSON here to restore all keys in 1 tap' class="w-full rounded-xl border border-slate-700 bg-obsidian-bg p-2.5 font-mono text-[11px] text-slate-200 outline-none focus:border-sky-400"></textarea>
         <div id="statusKeyBundle" class="font-mono text-[11px] text-slate-400"></div>
       </div>
     </div>
@@ -663,13 +780,13 @@
 
   <!-- ==================== IMPORT LEDGER BACKUP MODAL ==================== -->
   <div id="importModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/80 p-3 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
-    <div class="flex w-full max-w-lg flex-col gap-3 rounded-2xl border border-slate-700 bg-terminal-surface p-4 shadow-2xl">
+    <div class="flex w-full max-w-lg flex-col gap-3 rounded-2xl border border-slate-700 bg-obsidian-surface p-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <h2 id="importModalTitle" class="text-base font-extrabold text-white">Import Ledger Backup JSON</h2>
-        <button type="button" id="btnCloseImportModal" class="rounded-lg border border-slate-700 bg-terminal-deep px-2.5 py-1 text-xs font-bold text-slate-300">&times; Close</button>
+        <button type="button" id="btnCloseImportModal" class="rounded-lg border border-slate-700 bg-obsidian-deep px-2.5 py-1 text-xs font-bold text-slate-300">&times; Close</button>
       </div>
-      <input type="file" id="fileImportBackup" accept=".json,application/json" class="rounded-xl border border-slate-700 bg-terminal-deep p-2 text-xs text-slate-300" />
-      <textarea id="txtImportJson" rows="5" placeholder='Or paste backup JSON here...' class="w-full rounded-xl border border-slate-700 bg-terminal-deep p-2.5 font-mono text-xs text-white outline-none focus:border-emerald-500"></textarea>
+      <input type="file" id="fileImportBackup" accept=".json,application/json" class="rounded-xl border border-slate-700 bg-obsidian-deep p-2 text-xs text-slate-300" />
+      <textarea id="txtImportJson" rows="5" placeholder='Or paste backup JSON here...' class="w-full rounded-xl border border-slate-700 bg-obsidian-deep p-2.5 font-mono text-xs text-white outline-none focus:border-emerald-500"></textarea>
       <button type="button" id="btnConfirmImport" class="min-h-[42px] w-full rounded-xl bg-emerald-500 py-2.5 text-xs font-extrabold text-slate-950 active:scale-95">
         Restore Ledger Data
       </button>
@@ -678,16 +795,15 @@
 
   <script>
     // =========================================================================
-    // 1. CONSTANTS, VAULT KEYS & DEFAULT BANKROLL CONFIG
+    // 1. CONSTANTS, STORAGE KEYS & EDITABLE DEFAULT FACTORY
     // =========================================================================
-    const STORAGE_KEY = 'cbb_edge_state_v11';
-    const LEGACY_STATE_KEYS = ['cbb_edge_state_v10', 'cbb_edge_state_v9', 'cbb_edge_state_v8', 'cbb_edge_state_v7', 'cbb_edge_state_v6'];
+    const STORAGE_KEY = 'cbb_edge_state_v13';
+    const LEGACY_STATE_KEYS = ['cbb_edge_state_v12', 'cbb_edge_state_v11', 'cbb_edge_state_v10', 'cbb_edge_state_v9', 'cbb_edge_state_v8', 'cbb_edge_state_v7'];
     const PERMANENT_SECRETS_KEY = 'cbb_edge_credentials_permanent';
     const LEGACY_SECRET_KEYS = ['cbb_edge_secrets_v6', 'cbb_edge_secrets_v5', 'cbb_edge_secrets_v4', 'cbb_edge_secrets_v3', 'cbb_edge_secrets_v2', 'cbb_edge_secrets_v1'];
     const IDB_DB_NAME = 'CBBHighEdgeVaultDB';
     const IDB_STORE_NAME = 'vault';
     const IDB_RECORD_ID = 'credentials';
-    const GEMINI_MODEL = 'gemini-3.8-flash';
     const DRAFTKINGS_NCAAB_URL = 'https://sportsbook.draftkings.com/leagues/basketball/ncaab';
 
     const PASS1_TIMEOUT_MS = 18000;
@@ -696,18 +812,26 @@
     const MAX_PASS2_CANDIDATES = 12;
 
     /**
-     * Initializes default $100.00 bankroll, 2.0% unit ($2.00), Wave caps, and $6.50 max single-bet cap.
+     * Dynamically detects today's local calendar date (YYYY-MM-DD) from the browser clock.
      */
-    function createDefaultBankrollConfig(startingValue = 100) {
-      const start = Math.max(1, Number(startingValue) || 100);
+    function getTodayLocalYYYYMMDD(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    /**
+     * Returns default editable financial & risk parameters (none are fixed/hardcoded in logic).
+     */
+    function createDefaultBudgetConfig() {
       return {
-        startingBankroll: start,
+        startingBankroll: 100.00,
+        dailyBudget: 25.00,
+        maxSingleBet: 6.50, // null or 0 = No Single-Bet Cap beyond Daily Budget
         unitPct: 2.0,
-        dailyBudget: Math.max(1, Math.round(start * 0.25)),
-        wave1Cap: Math.max(1, Math.round(start * 0.15)),
-        wave2Cap: Math.max(1, Math.round(start * 0.10)),
-        maxSingleBet: Math.max(0.5, Math.round(start * 0.065 * 2) / 2), // $6.50 on $100 bankroll
         minEdge: 5.0,
+        stakeRounding: 0.50,
         pass1Threshold: 3.5,
         pass1BatchSize: 16,
         pass2BatchSize: 3,
@@ -716,156 +840,26 @@
     }
 
     // =========================================================================
-    // 2. CALIBRATED STARTER SLATE (SATURDAY, NOV 28, 2026 — 9:04 AM EST)
+    // 2. APPLICATION STATE & DUAL CREDENTIAL VAULT (localStorage + IndexedDB)
     // =========================================================================
-    const STARTER_SLATE_NOV28 = [
-      {
-        id: 'unt-bsu-under-20261128',
-        matchup: 'North Texas vs. Boise State',
-        selection: 'Under 153.5',
-        market: 'Total',
-        line: 153.5,
-        odds: -105,
-        fairProb: 57.8,
-        impliedProb: 51.2,
-        edge: 6.6,
-        fairLine: 'Total 144.0',
-        commenceTime: '2026-11-28T15:30:00-05:00',
-        commenceTs: new Date('2026-11-28T15:30:00-05:00').getTime(),
-        tipTime: 'Today • 3:30 PM EST • Mountain America Center, Idaho Falls, ID',
-        injuryStatus: 'Boise St: Rodgers OUT (Knee); 2 Q',
-        injuryNotes: 'Boise State G J. Rodgers ruled OUT (knee); G L. Washington & F K. Tomann questionable. North Texas full defensive rotation active.',
-        angle: 'North Texas plays deliberate half-court defense (68.8 PPG allowed L10) while Boise State is shorthanded on the perimeter, projecting 144.0 total points.',
-        status: 'upcoming',
-        isPick: true,
-        suggestedStake: 5.5
-      },
-      {
-        id: 'hamp-rad-20261128',
-        matchup: 'Hampton vs. Radford',
-        selection: 'Hampton +1.5',
-        market: 'Spread',
-        line: 1.5,
-        odds: -106,
-        fairProb: 59.4,
-        impliedProb: 51.5,
-        edge: 7.9,
-        fairLine: 'Hampton -1.2',
-        commenceTime: '2026-11-28T13:00:00-05:00',
-        commenceTs: new Date('2026-11-28T13:00:00-05:00').getTime(),
-        tipTime: 'Today • 1:00 PM EST • Bender Arena, Washington, DC',
-        injuryStatus: 'Clean — Verified',
-        injuryNotes: 'Clean injury reports on both sides ahead of neutral-floor tip in Washington, DC.',
-        angle: 'Neutral-floor matchup favors Hampton\'s rim pressure and defensive rebounding; catching +1.5 on a team projected as a 1.2-point favorite.',
-        status: 'upcoming',
-        isPick: true,
-        suggestedStake: 4.5
-      },
-      {
-        id: 'sie-shu-20261128',
-        matchup: 'Siena at Seton Hall',
-        selection: 'Seton Hall -17.5',
-        market: 'Spread',
-        line: -17.5,
-        odds: -108,
-        fairProb: 57.6,
-        impliedProb: 51.9,
-        edge: 5.7,
-        fairLine: 'Seton Hall -21.0',
-        commenceTime: '2026-11-28T12:00:00-05:00',
-        commenceTs: new Date('2026-11-28T12:00:00-05:00').getTime(),
-        tipTime: 'Today • 12:00 PM EST • Prudential Center, Newark, NJ',
-        injuryStatus: 'Clean — Verified',
-        injuryNotes: 'Full primary rotations active for both Seton Hall and Siena.',
-        angle: 'Seton Hall\'s half-court physicality and turnover pressure create a wide efficiency gap against Siena, projecting a 21-point margin.',
-        status: 'upcoming',
-        isPick: true,
-        suggestedStake: 4.0
-      },
-      // Audit Tray Passed Games (<= 5.0% Edge)
-      {
-        id: 'alcn-gt-20261128',
-        matchup: 'Alcorn State at Georgia Tech',
-        selection: 'Georgia Tech -27.5',
-        market: 'Spread',
-        line: -27.5,
-        odds: -110,
-        fairProb: 53.8,
-        impliedProb: 52.4,
-        edge: 1.4,
-        fairLine: 'Georgia Tech -26.8',
-        commenceTime: '2026-11-28T13:00:00-05:00',
-        commenceTs: new Date('2026-11-28T13:00:00-05:00').getTime(),
-        tipTime: 'Today • 1:00 PM EST • McCamish Pavilion, Atlanta, GA',
-        injuryStatus: 'Clean — Verified',
-        injuryNotes: 'No significant starter absences reported.',
-        angle: 'Passed (<=5.0%): Heavy chalk spread (-27.5) is priced efficiently right on model projection (-26.8).',
-        status: 'upcoming',
-        isPick: false
-      },
-      {
-        id: 'prin-stthom-20261128',
-        matchup: 'Princeton vs. St. Thomas',
-        selection: 'St. Thomas -1.5',
-        market: 'Spread',
-        line: -1.5,
-        odds: -110,
-        fairProb: 54.5,
-        impliedProb: 52.4,
-        edge: 2.1,
-        fairLine: 'St. Thomas -2.2',
-        commenceTime: '2026-11-28T12:00:00-05:00',
-        commenceTs: new Date('2026-11-28T12:00:00-05:00').getTime(),
-        tipTime: 'Today • 12:00 PM EST • Schoenecker Arena, St. Paul, MN',
-        injuryStatus: 'Clean — Verified',
-        injuryNotes: 'Clean rosters for both Princeton and St. Thomas.',
-        angle: 'Passed (<=5.0%): Tight toss-up pricing leaves only +2.1% projected edge, well below the >5.0% floor.',
-        status: 'upcoming',
-        isPick: false
-      },
-      {
-        id: 'elon-ncst-20261128',
-        matchup: 'Elon at NC State',
-        selection: 'NC State -18.5',
-        market: 'Spread',
-        line: -18.5,
-        odds: -110,
-        fairProb: 54.2,
-        impliedProb: 52.4,
-        edge: 1.8,
-        fairLine: 'NC State -19.4',
-        commenceTime: '2026-11-28T12:00:00-05:00',
-        commenceTs: new Date('2026-11-28T12:00:00-05:00').getTime(),
-        tipTime: 'Today • 12:00 PM EST • Lenovo Center, Raleigh, NC',
-        injuryStatus: 'Clean — Verified',
-        injuryNotes: 'NC State rotation fully available.',
-        angle: 'Passed (<=5.0%): Steep mismatch priced accurately; insufficient edge on side or total.',
-        status: 'upcoming',
-        isPick: false
-      }
-    ];
-
-    // =========================================================================
-    // 3. APPLICATION STATE & CREDENTIAL VAULT
-    // =========================================================================
-    const defaults = createDefaultBankrollConfig(100);
-
     let appState = {
-      version: 11,
-      ...defaults,
-      activeWave: 'wave1', // 'wave1' | 'wave2' | 'fullday'
-      sizingMode: 'half-kelly', // 'half-kelly' | 'edge'
-      slateWindow: 'today', // 'today' | '24h'
-      slateDate: '2026-11-28',
-      slate: JSON.parse(JSON.stringify(STARTER_SLATE_NOV28)),
+      version: 13,
+      ...createDefaultBudgetConfig(),
+      sizingMode: 'half-kelly', // 'half-kelly' | 'edge-weighted'
+      slateWindow: 'today',     // 'today' | '24h'
+      slateDate: getTodayLocalYYYYMMDD(),
+      slate: [],
       customStakes: {},
       picks: [],
-      lastScanAt: 'Sat, Nov 28, 2026 • 9:04 AM EST',
+      cardClearReason: null,    // null | 'manual_clear' | 'scan_zero_edge' | 'midnight_rollover'
+      lastScanEvaluatedCount: 0,
+      lastScanAt: '',
       latestLiveOddsSnapshot: []
     };
 
     let secrets = {
       geminiKey: '',
+      geminiModel: 'gemini-3.8-flash',
       oddsKey: '',
       githubPat: '',
       githubOwner: 'Random228967',
@@ -876,13 +870,13 @@
 
     let vaultPersisted = false;
     let auditExpanded = false;
+    let inlineBudgetOpen = false;
     let isAnalysisRunning = false;
     let isAutoGrading = false;
     let stopwatchInterval = null;
     let scanStartMs = 0;
     let failedPass2RecoveryState = null;
 
-    // --- IndexedDB Vault Helpers ---
     function openVaultDb() {
       return new Promise((resolve, reject) => {
         if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
@@ -928,6 +922,7 @@
       if (!cand || typeof cand !== 'object') return base;
       return {
         geminiKey: (cand.geminiKey || cand.gemini_api_key || cand.GEMINI_API_KEY || base.geminiKey || '').trim(),
+        geminiModel: (cand.geminiModel || base.geminiModel || 'gemini-3.8-flash').trim() || 'gemini-3.8-flash',
         oddsKey: (cand.oddsKey || cand.odds_api_key || cand.ODDS_API_KEY || base.oddsKey || '').trim(),
         githubPat: (cand.githubPat || cand.githubToken || cand.github_pat || cand.GITHUB_TOKEN || base.githubPat || '').trim(),
         githubOwner: (cand.githubOwner || cand.ghOwner || base.githubOwner || 'Random228967').trim() || 'Random228967',
@@ -938,15 +933,84 @@
     }
 
     function saveSecrets() {
-      const clean = mergeCredentialObjects({}, secrets);
-      secrets = clean;
+      secrets = mergeCredentialObjects({}, secrets);
       try {
-        localStorage.setItem(PERMANENT_SECRETS_KEY, JSON.stringify(clean));
-        if (clean.geminiKey) localStorage.setItem('gemini_api_key', clean.geminiKey);
-        if (clean.oddsKey) localStorage.setItem('odds_api_key', clean.oddsKey);
-        if (clean.githubPat) localStorage.setItem('github_pat', clean.githubPat);
+        localStorage.setItem(PERMANENT_SECRETS_KEY, JSON.stringify(secrets));
+        if (secrets.geminiKey) localStorage.setItem('gemini_api_key', secrets.geminiKey);
+        if (secrets.oddsKey) localStorage.setItem('odds_api_key', secrets.oddsKey);
+        if (secrets.githubPat) localStorage.setItem('github_pat', secrets.githubPat);
       } catch (_) {}
-      writeSecretsToIdb(clean);
+      writeSecretsToIdb(secrets);
+    }
+
+    function saveState() {
+      try {
+        appState.version = 13;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (_) {
+        showToast('Storage warning: unable to persist state locally.');
+      }
+    }
+
+    function getActiveGeminiModel() {
+      return (secrets.geminiModel || 'gemini-3.8-flash').trim() || 'gemini-3.8-flash';
+    }
+
+    /**
+     * Resolves the local calendar date YYYY-MM-DD for any slate card item.
+     */
+    function resolveItemSlateDate(item, fallbackDate = null) {
+      if (item && typeof item.slateDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.slateDate)) {
+        return item.slateDate;
+      }
+      const ts = resolveCommenceTimestamp(item || {});
+      if (!Number.isNaN(ts)) return getTodayLocalYYYYMMDD(new Date(ts));
+      if (item && item.id) {
+        const m = String(item.id).match(/(20\d{2})(\d{2})(\d{2})/);
+        if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+      }
+      return fallbackDate || appState.slateDate || getTodayLocalYYYYMMDD();
+    }
+
+    /**
+     * AUTOMATIC MIDNIGHT DATE ROLLOVER:
+     * Purges prior-day cards (slateDate < today) off Today's Card while keeping
+     * Pick Tracker & CLV and rolling bankroll intact.
+     */
+    function purgeStaleDayCards(silent = false) {
+      const todayStr = getTodayLocalYYYYMMDD();
+      const beforeCount = Array.isArray(appState.slate) ? appState.slate.length : 0;
+      const kept = [];
+      let purgedCount = 0;
+
+      (appState.slate || []).forEach(g => {
+        const itemDate = resolveItemSlateDate(g, appState.slateDate);
+        if (itemDate < todayStr) {
+          purgedCount++;
+          if (g.id && Object.prototype.hasOwnProperty.call(appState.customStakes, g.id)) {
+            delete appState.customStakes[g.id];
+          }
+        } else {
+          kept.push({ ...g, slateDate: itemDate });
+        }
+      });
+
+      const dateChanged = appState.slateDate !== todayStr;
+      appState.slateDate = todayStr;
+
+      if (purgedCount > 0 || dateChanged) {
+        appState.slate = kept;
+        if (kept.length === 0 && beforeCount > 0) {
+          appState.cardClearReason = 'midnight_rollover';
+          appState.lastScanEvaluatedCount = 0;
+        }
+        saveState();
+        if (purgedCount > 0) {
+          appendLog(`Midnight Rollover: Purged ${purgedCount} prior-day card(s) before ${todayStr}. Pick Tracker preserved.`);
+          if (!silent) showToast(`Rolled over to ${todayStr}: cleared ${purgedCount} prior-day card(s).`);
+        }
+      }
+      return purgedCount;
     }
 
     function loadPersistedState() {
@@ -956,30 +1020,28 @@
           const raw = localStorage.getItem(k);
           if (raw) {
             const parsed = JSON.parse(raw);
+            // Strip any legacy two-wave keys cleanly
+            delete parsed.activeWave;
+            delete parsed.wave1Cap;
+            delete parsed.wave2Cap;
+
             appState = { ...appState, ...parsed };
-            if (k !== STORAGE_KEY) {
-              // Ensure new v11 defaults exist when migrating from older versions
-              if (!appState.maxSingleBet) appState.maxSingleBet = 6.5;
-              if (!appState.wave1Cap) appState.wave1Cap = 15;
-              if (!appState.wave2Cap) appState.wave2Cap = 10;
-              if (!appState.activeWave) appState.activeWave = 'wave1';
-              if (!appState.pass1Threshold) appState.pass1Threshold = 3.5;
-              if (!appState.pass1BatchSize) appState.pass1BatchSize = 16;
-              if (!appState.pass2BatchSize) appState.pass2BatchSize = 3;
-              if (!appState.concurrency) appState.concurrency = 2;
-              appState.version = 11;
-              saveState();
+            if (appState.sizingMode === 'edge') appState.sizingMode = 'edge-weighted';
+            if (appState.stakeRounding === undefined || appState.stakeRounding === null || Number(appState.stakeRounding) <= 0) {
+              appState.stakeRounding = 0.50;
             }
+            appState.version = 13;
             break;
           }
         } catch (_) {}
       }
 
-      if (!Array.isArray(appState.slate) || appState.slate.length === 0) {
-        appState.slate = JSON.parse(JSON.stringify(STARTER_SLATE_NOV28));
-      }
+      if (!Array.isArray(appState.slate)) appState.slate = [];
       if (!Array.isArray(appState.picks)) appState.picks = [];
       if (!appState.customStakes || typeof appState.customStakes !== 'object') appState.customStakes = {};
+
+      purgeStaleDayCards(true);
+      saveState();
 
       // Recover secrets from permanent + legacy keys
       let rec = { ...secrets };
@@ -1009,33 +1071,55 @@
       else updateApiIndicators();
     }
 
-    function saveState() {
-      try {
-        appState.version = 11;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (_) {
-        showToast('Local storage warning: unable to persist state.');
+    // =========================================================================
+    // 3. DYNAMIC QUANT MATH, EDITABLE CAPS & ROUNDING ENGINE (ZERO FIXED LIMITS)
+    // =========================================================================
+    function getStartingBankroll() {
+      const v = Number(appState.startingBankroll);
+      return Number.isFinite(v) && v >= 0 ? v : 0;
+    }
+
+    function getDailyBudgetCap() {
+      const v = Number(appState.dailyBudget);
+      return Number.isFinite(v) && v >= 0 ? v : 0;
+    }
+
+    /**
+     * Returns editable Max Single-Bet Cap. Returns null when 0 or blank (meaning no cap beyond daily budget).
+     */
+    function getMaxSingleBetCap() {
+      if (appState.maxSingleBet === '' || appState.maxSingleBet === null || appState.maxSingleBet === undefined) {
+        return null;
       }
+      const v = Number(appState.maxSingleBet);
+      if (!Number.isFinite(v) || v <= 0) return null;
+      return v;
     }
 
-    // =========================================================================
-    // 4. QUANT MATH, TRUE HALF-KELLY & $6.50 MAX SINGLE-BET CAP ENGINE
-    // =========================================================================
-    function getActiveWaveCap() {
-      if (appState.activeWave === 'wave1') return Math.max(1, Number(appState.wave1Cap) || 15);
-      if (appState.activeWave === 'wave2') return Math.max(1, Number(appState.wave2Cap) || 10);
-      return Math.max(1, Number(appState.dailyBudget) || 25);
+    function getBaseUnitPct() {
+      const v = Number(appState.unitPct);
+      return Number.isFinite(v) && v > 0 ? v : 2.0;
     }
 
-    function getUnitDollarSize() {
-      const start = Math.max(1, Number(appState.startingBankroll) || 100);
-      const pct = Math.max(0.1, Number(appState.unitPct) || 2.0);
-      return Math.round(start * (pct / 100) * 100) / 100;
+    function getMinEdgeFloor() {
+      const v = Number(appState.minEdge);
+      return Number.isFinite(v) && v >= 0 ? v : 5.0;
+    }
+
+    function getStakeRoundingIncrement() {
+      const v = Number(appState.stakeRounding);
+      return Number.isFinite(v) && v >= 0.01 ? v : 0.50;
+    }
+
+    function roundToIncrement(val, inc = getStakeRoundingIncrement()) {
+      const step = Math.max(0.01, Number(inc) || 0.50);
+      const rounded = Math.round(val / step) * step;
+      return Math.max(0, Math.round(rounded * 100) / 100);
     }
 
     function formatOdds(odds) {
       const n = Number(odds);
-      if (Number.isNaN(n)) return '-110';
+      if (!Number.isFinite(n)) return '-110';
       return n > 0 ? `+${n}` : `${n}`;
     }
 
@@ -1062,7 +1146,7 @@
     }
 
     function computeRollingBankroll() {
-      const start = Math.max(1, Number(appState.startingBankroll) || 100);
+      const startingBankroll = getStartingBankroll();
       const realizedPnL = appState.picks.reduce((acc, p) => {
         const st = normalizeStatus(p.result);
         if (st === 'W') return acc + calcProfitFromAmerican(p.stake, p.odds);
@@ -1070,10 +1154,16 @@
         return acc;
       }, 0);
       return {
-        startingBankroll: start,
-        realizedPnL,
-        rollingBankroll: Math.round((start + realizedPnL) * 100) / 100
+        startingBankroll,
+        realizedPnL: Math.round(realizedPnL * 100) / 100,
+        rollingBankroll: Math.max(0, Math.round((startingBankroll + realizedPnL) * 100) / 100)
       };
+    }
+
+    function getUnitDollarSize() {
+      const { rollingBankroll } = computeRollingBankroll();
+      const base = rollingBankroll > 0 ? rollingBankroll : getStartingBankroll();
+      return Math.round(base * (getBaseUnitPct() / 100) * 100) / 100;
     }
 
     function extractNumericLineFromText(text) {
@@ -1085,7 +1175,7 @@
       if (closingLine === '' || closingLine === null || closingLine === undefined) return null;
       const b = Number(betLine);
       const c = Number(closingLine);
-      if (Number.isNaN(b) || Number.isNaN(c)) return null;
+      if (!Number.isFinite(b) || !Number.isFinite(c)) return null;
       const isOver = String(market).toLowerCase().includes('total') && String(selection).toLowerCase().includes('over');
       const pts = isOver ? (c - b) : (b - c);
       return {
@@ -1094,23 +1184,19 @@
       };
     }
 
-    function roundToHalfDollar(val) {
-      return Math.max(0, Math.round(val * 2) / 2);
-    }
-
     /**
-     * Computes true Half-Kelly / Edge-Weighted stakes with HARD single-bet cap ($6.50 default).
-     * Never inflates a lone pre-tip bet to soak up 100% of the wave/daily budget.
-     * Only scales stakes DOWN proportionally if total card stake exceeds the active Wave cap.
+     * Dynamically calculates Half-Kelly or Edge-Weighted stakes using 100% editable parameters:
+     * Rolling Bankroll, Daily Budget Cap, optional Max Single-Bet Cap (null = unlimited), and Rounding Increment.
      */
     function computeCardStakes(qualifiedGames, nowTs = Date.now()) {
-      const waveCap = getActiveWaveCap();
-      const maxSingle = Math.max(0.5, Number(appState.maxSingleBet) || 6.5);
+      const dailyCap = getDailyBudgetCap();
+      const maxSingle = getMaxSingleBetCap(); // null => no single-bet cap beyond daily budget
+      const roundStep = getStakeRoundingIncrement();
       const { rollingBankroll } = computeRollingBankroll();
       const unitSize = getUnitDollarSize();
       const stakes = {};
 
-      if (qualifiedGames.length === 0) return stakes;
+      if (!qualifiedGames.length) return stakes;
 
       let frozenTotal = 0;
       const preTipGames = [];
@@ -1129,20 +1215,20 @@
         }
       });
 
-      const availableWaveBudget = Math.max(0, waveCap - frozenTotal);
-      if (preTipGames.length === 0 || availableWaveBudget <= 0) {
+      const availableBudget = Math.max(0, dailyCap - frozenTotal);
+      if (preTipGames.length === 0 || availableBudget <= 0) {
         preTipGames.forEach(g => { stakes[g.id] = 0; });
         return stakes;
       }
 
-      // Step 1: Compute individual raw capped stake for each pre-tip game
+      const effectiveSingleCap = maxSingle !== null ? Math.min(maxSingle, availableBudget) : availableBudget;
       const rawStakes = {};
       let sumRaw = 0;
 
       preTipGames.forEach(g => {
         const edgePct = Math.max(0.1, Number(g.edge) || 5.1);
         const impP = impliedProbFromAmerican(g.odds);
-        const winP = Math.min(0.92, Math.max(0.05, Number(g.fairProb) ? Number(g.fairProb) / 100 : impP + edgePct / 100));
+        const winP = Math.min(0.95, Math.max(0.05, Number(g.fairProb) ? Number(g.fairProb) / 100 : impP + edgePct / 100));
         const q = 1 - winP;
         const b = decimalProfitMultiplier(g.odds);
 
@@ -1151,32 +1237,35 @@
           const fullKellyFrac = Math.max(0, (b * winP - q) / b);
           uncapped = 0.5 * fullKellyFrac * rollingBankroll;
         } else {
-          // Edge-Weighted: base 1.5u scaled by edge ratio, still strictly bounded by maxSingle
-          uncapped = unitSize * 1.5 * (edgePct / 5.0);
+          const floorRef = Math.max(1.0, getMinEdgeFloor());
+          uncapped = unitSize * 1.5 * (edgePct / floorRef);
         }
 
-        const capped = Math.min(maxSingle, Math.max(0.5, uncapped));
+        const capped = Math.min(effectiveSingleCap, Math.max(0, uncapped));
         rawStakes[g.id] = capped;
         sumRaw += capped;
       });
 
-      // Step 2: Only scale DOWN proportionally if total exceeds active Wave budget cap
-      const scaleFactor = sumRaw > availableWaveBudget ? (availableWaveBudget / sumRaw) : 1.0;
+      // Scale down proportionally ONLY if combined stakes exceed available Daily Budget Cap
+      const scaleFactor = sumRaw > availableBudget ? (availableBudget / sumRaw) : 1.0;
 
       preTipGames.forEach(g => {
         const scaled = rawStakes[g.id] * scaleFactor;
-        stakes[g.id] = Math.min(maxSingle, roundToHalfDollar(scaled));
+        const rounded = roundToIncrement(scaled, roundStep);
+        stakes[g.id] = Math.min(effectiveSingleCap, rounded);
       });
 
-      // Final guardrail check after $0.50 rounding so total doesn't overshoot waveCap
+      // Trim rounding overflow cleanly in steps of roundStep
       let finalSum = preTipGames.reduce((acc, g) => acc + stakes[g.id], 0);
-      while (finalSum > availableWaveBudget + 0.01) {
+      let guard = 0;
+      while (finalSum > availableBudget + 0.009 && guard < 500) {
+        guard++;
         let reduced = false;
-        for (let i = preTipGames.length - 1; i >= 0 && finalSum > availableWaveBudget + 0.01; i--) {
+        for (let i = preTipGames.length - 1; i >= 0 && finalSum > availableBudget + 0.009; i--) {
           const id = preTipGames[i].id;
-          if (stakes[id] >= 1.0) {
-            stakes[id] = roundToHalfDollar(stakes[id] - 0.5);
-            finalSum -= 0.5;
+          if (stakes[id] >= roundStep) {
+            stakes[id] = Math.max(0, Math.round((stakes[id] - roundStep) * 100) / 100);
+            finalSum = Math.round((finalSum - roundStep) * 100) / 100;
             reduced = true;
           }
         }
@@ -1187,12 +1276,8 @@
     }
 
     // =========================================================================
-    // 5. LIFECYCLE & FROZEN PICK PARTITIONING (NO RE-ANALYSIS OF STARTED GAMES)
+    // 4. LIFECYCLE & FROZEN SAME-DAY PICK PARTITIONING
     // =========================================================================
-    function getLocalDateKey(d = new Date()) {
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-
     function getEndOfTodayLocalMs(now = new Date()) {
       return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999).getTime();
     }
@@ -1235,14 +1320,6 @@
       return lc === 'live' || lc === 'final';
     }
 
-    function getMinEdgeFloor() {
-      return Math.max(0.5, Number(appState.minEdge) || 5.0);
-    }
-
-    function isQualifyingPickItem(game) {
-      return Number(game.edge) > getMinEdgeFloor() || Boolean(game.isPick && Number(game.edge) > getMinEdgeFloor());
-    }
-
     function getQualifiedGames() {
       const floor = getMinEdgeFloor();
       return appState.slate.filter(g => Number(g.edge) > floor);
@@ -1253,23 +1330,32 @@
       return appState.slate.filter(g => !(Number(g.edge) > floor));
     }
 
+    /**
+     * Keeps ONLY today's started/completed qualifying picks pinned on Today's Card
+     * with locked stakes and excludes them from Stage 1 & Stage 2 re-analysis.
+     */
     function partitionSlateBeforeScan(slate = appState.slate, nowTs = Date.now()) {
+      const todayStr = getTodayLocalYYYYMMDD(new Date(nowTs));
       const frozenPicks = [];
       const nonPickStartedGames = [];
       const skipIds = new Set();
       const skipMatchupKeys = new Set();
 
-      const currentQualified = (slate || []).filter(g => Number(g.edge) > getMinEdgeFloor());
+      const floor = getMinEdgeFloor();
+      const currentQualified = (slate || []).filter(g => Number(g.edge) > floor);
       const currentStakeMap = computeCardStakes(currentQualified, nowTs);
 
       (slate || []).forEach(g => {
+        const itemDate = resolveItemSlateDate(g, todayStr);
+        if (itemDate !== todayStr) return;
         if (!isGameStartedOrCompleted(g, nowTs)) return;
+
         const lc = getEffectiveGameLifecycle(g, nowTs);
         if (g.id) skipIds.add(String(g.id));
         const mKey = normalizeMatchupKey(g.matchup);
         if (mKey) skipMatchupKeys.add(mKey);
 
-        if (Number(g.edge) > getMinEdgeFloor()) {
+        if (Number(g.edge) > floor) {
           const lockedVal = g.lockedStake !== undefined && g.lockedStake !== null
             ? Number(g.lockedStake)
             : (Object.prototype.hasOwnProperty.call(appState.customStakes, g.id)
@@ -1278,6 +1364,7 @@
 
           frozenPicks.push({
             ...g,
+            slateDate: todayStr,
             status: lc,
             isPick: true,
             lockedStake: Math.round(lockedVal * 100) / 100
@@ -1285,11 +1372,12 @@
         } else {
           nonPickStartedGames.push({
             ...g,
+            slateDate: todayStr,
             status: lc,
             isPick: false,
             angle: g.angle && g.angle.includes('Excluded from re-analysis')
               ? g.angle
-              : `Excluded from re-analysis (game started/completed). ${g.angle || ''}`.trim()
+              : `Excluded from re-analysis (started/completed). ${g.angle || ''}`.trim()
           });
         }
       });
@@ -1298,7 +1386,7 @@
     }
 
     // =========================================================================
-    // 6. PARALLEL TWO-PASS FUNNEL + 1-CALL SLATE-WIDE INJURY RADAR PIPELINE
+    // 5. 3-STAGE PARALLEL TWO-PASS FUNNEL + 1-CALL INJURY RADAR
     // =========================================================================
     function chunkArray(arr, size) {
       const out = [];
@@ -1307,9 +1395,6 @@
       return out;
     }
 
-    /**
-     * Generic bounded-concurrency async worker pool.
-     */
     async function runWithConcurrency(items, concurrencyLimit, workerFn) {
       const results = new Array(items.length);
       let nextIdx = 0;
@@ -1330,18 +1415,13 @@
 
     function parseSafeJsonFromLlm(rawText) {
       if (!rawText) throw new Error('Empty LLM response');
-      const cleaned = rawText
-        .replace(/```json/gi, '')
-        .replace(/```/g, '')
-        .trim();
+      const cleaned = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
       try {
         return JSON.parse(cleaned);
       } catch (_) {
-        // Attempt to extract first JSON object or array
         const firstBrace = cleaned.indexOf('{');
         const firstBracket = cleaned.indexOf('[');
-        let start = -1;
-        let end = -1;
+        let start = -1, end = -1;
         if (firstBracket !== -1 && (firstBrace === -1 || firstBracket < firstBrace)) {
           start = firstBracket;
           end = cleaned.lastIndexOf(']');
@@ -1352,12 +1432,13 @@
         if (start !== -1 && end > start) {
           return JSON.parse(cleaned.slice(start, end + 1));
         }
-        throw new Error('Malformed JSON from model');
+        throw new Error('Malformed JSON returned by model');
       }
     }
 
     async function callGeminiApi(prompt, { useSearch = false, timeoutMs = 18000, temperature = 0.1 } = {}) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(secrets.geminiKey.trim())}`;
+      const model = getActiveGeminiModel();
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(secrets.geminiKey.trim())}`;
       const body = {
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: {
@@ -1391,9 +1472,6 @@
       }
     }
 
-    /**
-     * Stage 1: Fetch DraftKings NCAAB Odds & apply strict Today/24h + pre-tip + extreme-chalk tagging.
-     */
     async function fetchStage1DraftKingsOdds(partition) {
       const key = secrets.oddsKey.trim();
       if (!key) {
@@ -1406,14 +1484,14 @@
         };
       }
 
-      const url = `https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?regions=us&markets=spreads,totals,h2h&oddsFormat=american&bookmakers=draftkings&apiKey=${encodeURIComponent(key)}`;
+      const url = `https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?regions=us&markets=h2h,spreads,totals&oddsFormat=american&bookmakers=draftkings&apiKey=${encodeURIComponent(key)}`;
       const res = await fetch(url);
       const events = await res.json();
       if (!res.ok) throw new Error(events?.message || `The Odds API HTTP ${res.status}`);
 
       const nowDate = new Date();
       const nowTs = nowDate.getTime();
-      const todayKey = getLocalDateKey(nowDate);
+      const todayKey = getTodayLocalYYYYMMDD(nowDate);
       const endOfTodayMs = getEndOfTodayLocalMs(nowDate);
       const cutoff24hMs = nowTs + 24 * 3600000;
       const isTodayOnly = appState.slateWindow === 'today';
@@ -1425,17 +1503,15 @@
       (Array.isArray(events) ? events : []).forEach(ev => {
         const commenceDate = ev.commence_time ? new Date(ev.commence_time) : new Date(nowTs + 3600000);
         const commenceTs = commenceDate.getTime();
-        const evLocalKey = getLocalDateKey(commenceDate);
+        const evLocalKey = getTodayLocalYYYYMMDD(commenceDate);
         const matchup = `${ev.away_team} vs. ${ev.home_team}`;
         const mKey = normalizeMatchupKey(matchup);
 
-        // Strictly exclude already started/occurred or frozen games
         if (commenceTs <= nowTs || partition.skipIds.has(String(ev.id)) || (mKey && partition.skipMatchupKeys.has(mKey))) {
           apiStartedSkipped++;
           return;
         }
 
-        // Apply strict Today Only vs Next 24h scope
         if (isTodayOnly) {
           if (!(evLocalKey === todayKey && commenceTs <= endOfTodayMs)) {
             tomorrowDeferred++;
@@ -1457,19 +1533,18 @@
         const underTot = totals.find(o => (o.name || '').toLowerCase() === 'under');
         const homeMl = h2h.find(o => o.name === ev.home_team);
         const awayMl = h2h.find(o => o.name === ev.away_team);
-
         const absSpread = homeSpr ? Math.abs(Number(homeSpr.point) || 0) : 0;
-        const lowPriority = absSpread > 28; // Tag extreme-chalk / non-D1 mismatches
 
         upcomingGames.push({
           id: ev.id || `dk-${mKey.slice(0, 18)}`,
+          slateDate: evLocalKey,
           matchup,
           awayTeam: ev.away_team,
           homeTeam: ev.home_team,
           commenceTime: ev.commence_time,
           commenceTs,
           tipTime: commenceDate.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }),
-          lowPriority,
+          lowPriority: absSpread > 28,
           dk: {
             homeSpread: homeSpr ? `${homeSpr.point > 0 ? '+' : ''}${homeSpr.point} (${formatOdds(homeSpr.price)})` : null,
             awaySpread: awaySpr ? `${awaySpr.point > 0 ? '+' : ''}${awaySpr.point} (${formatOdds(awaySpr.price)})` : null,
@@ -1491,9 +1566,6 @@
       };
     }
 
-    /**
-     * Stage 2A-1: Pass 1 Ultra-Fast Pure Math Triage (NO Google Search, 16 games/batch, 2 concurrent, 18s timeout)
-     */
     async function runPass1Triage(upcomingGames) {
       const batchSize = Math.max(4, Number(appState.pass1BatchSize) || 16);
       const concurrency = Math.max(1, Number(appState.concurrency) || 2);
@@ -1528,9 +1600,6 @@ ${JSON.stringify(compactList)}`;
       return results.flat();
     }
 
-    /**
-     * Stage 2A-2: 1-Call Slate-Wide Injury Radar (1 single Google Search grounded call, 18s timeout)
-     */
     async function runSlateInjuryRadar(upcomingGames) {
       const teamSample = upcomingGames.slice(0, 60).map(g => g.matchup).join('; ');
       const todayLabel = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
@@ -1550,9 +1619,6 @@ Return ONLY valid JSON:
       }
     }
 
-    /**
-     * Stage 2B: Pass 2 Targeted Grounded Verification (3 games/batch, 2 concurrent, 24s timeout, 1 retry)
-     */
     async function runPass2GroundedBatches(batches, useWebGrounding = true) {
       const concurrency = Math.max(1, Number(appState.concurrency) || 2);
       const verifiedGames = [];
@@ -1573,7 +1639,7 @@ Return ONLY valid JSON:
         const prompt = `Institutional CBB quant verification. ${useWebGrounding ? 'Use Google Search to verify last-12h injury reports, starter availability, venue, and Four Factors efficiency.' : 'Verify using internal efficiency priors.'}
 For each game, confirm or adjust the best market (Spread, Total, or Moneyline) against DraftKings odds and compute exact net edge = fairProb - impliedProb.
 Return ONLY valid JSON array:
-[{"id":"...","matchup":"...","selection":"...","market":"Spread|Total|Moneyline","line":-3.5,"odds":-110,"fairProb":58.5,"impliedProb":52.4,"edge":6.1,"fairLine":"...","tipTime":"...","injuryStatus":"Clean — Verified | Out/GTD note","injuryNotes":"Concise verified roster report","angle":"Concise efficiency & situational rationale"}]
+[{"id":"...","matchup":"...","selection":"...","market":"Spread|Total|Moneyline","line":-3.5,"odds":-110,"fairProb":58.5,"impliedProb":52.4,"edge":6.1,"fairLine":"...","tipTime":"...","venue":"...","injuryStatus":"Clean — Verified | Out/GTD note","injuryNotes":"Concise verified roster report","angle":"Concise efficiency & situational rationale"}]
 Candidates:
 ${JSON.stringify(payload)}`;
 
@@ -1586,7 +1652,7 @@ ${JSON.stringify(payload)}`;
             break;
           } catch (err) {
             lastErr = err;
-            if (attempt === 1) appendLog(`Pass 2 Batch ${idx + 1}/${batches.length} retry (reason: ${err.message})`);
+            if (attempt === 1) appendLog(`Pass 2 Batch ${idx + 1}/${batches.length} retry (${err.message})`);
           }
         }
 
@@ -1613,8 +1679,7 @@ ${JSON.stringify(payload)}`;
       el.textContent = '0.0s';
       clearInterval(stopwatchInterval);
       stopwatchInterval = setInterval(() => {
-        const secs = ((Date.now() - scanStartMs) / 1000).toFixed(1);
-        el.textContent = `${secs}s`;
+        el.textContent = `${((Date.now() - scanStartMs) / 1000).toFixed(1)}s`;
       }, 100);
     }
 
@@ -1626,11 +1691,11 @@ ${JSON.stringify(payload)}`;
     }
 
     function updatePipelineProgress(label, pct) {
-      const wrap = document.getElementById('pipelineProgressWrap');
-      wrap.classList.remove('hidden');
+      document.getElementById('pipelineProgressWrap').classList.remove('hidden');
       document.getElementById('pipelineProgressStage').textContent = label;
-      document.getElementById('pipelineProgressPct').textContent = `${Math.min(100, Math.max(0, pct))}%`;
-      document.getElementById('pipelineProgressBar').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      const clamped = Math.min(100, Math.max(0, pct));
+      document.getElementById('pipelineProgressPct').textContent = `${clamped}%`;
+      document.getElementById('pipelineProgressBar').style.width = `${clamped}%`;
     }
 
     async function runFullLiveAnalysis({ retryFailedOnly = false, useWebGrounding = true } = {}) {
@@ -1640,6 +1705,8 @@ ${JSON.stringify(payload)}`;
         showToast('Enter your Gemini API key and The Odds API key in API Setup.');
         return;
       }
+
+      purgeStaleDayCards(true);
 
       isAnalysisRunning = true;
       setAnalysisButtonsDisabled(true);
@@ -1653,12 +1720,14 @@ ${JSON.stringify(payload)}`;
         let pass2Batches = [];
         let auditRejectedFromPass1 = [];
         let alreadyVerified = [];
+        let evaluatedCount = 0;
 
         if (retryFailedOnly && failedPass2RecoveryState && failedPass2RecoveryState.failedBatches.length > 0) {
           partition = failedPass2RecoveryState.partition;
           pass2Batches = failedPass2RecoveryState.failedBatches;
           auditRejectedFromPass1 = failedPass2RecoveryState.auditRejectedFromPass1 || [];
           alreadyVerified = failedPass2RecoveryState.alreadyVerified || [];
+          evaluatedCount = failedPass2RecoveryState.evaluatedCount || 0;
           appendLog(`Retrying ${pass2Batches.length} failed Pass 2 batch(es)...`);
           updatePipelineProgress(`Retrying ${pass2Batches.length} Pass 2 Batch(es)`, 60);
         } else {
@@ -1667,18 +1736,21 @@ ${JSON.stringify(payload)}`;
           setStepStatus(1, 'active', 'Fetching...', 'Pulling live pre-tip DraftKings lines...');
 
           const s1 = await fetchStage1DraftKingsOdds(partition);
-          const s1Summary = `${s1.upcomingGames.length} pre-tip queued • ${s1.startedSkippedCount} started/final skipped (${s1.frozenPreservedCount} locked picks preserved)`;
+          evaluatedCount = s1.upcomingGames.length;
+          const s1Summary = `${s1.upcomingGames.length} pre-tip queued • ${s1.startedSkippedCount} started/final skipped (${s1.frozenPreservedCount} locked preserved)`;
           setStepStatus(1, s1.upcomingGames.length > 0 ? 'done' : 'warn', `${s1.upcomingGames.length} Pre-Tip`, s1Summary);
           appendLog(`Stage 1: ${s1Summary}`);
 
           if (appState.slateWindow === 'today' && s1.usedOddsApi && s1.upcomingGames.length === 0) {
+            appState.lastScanEvaluatedCount = 0;
+            appState.cardClearReason = 'scan_zero_edge';
             ingestSlateArray([], partition);
             setStepStatus(2, 'warn', '0 Pre-Tip Left', 'No unstarted games left before midnight');
-            setStepStatus(3, 'done', `${partition.frozenPicks.length} Locked`, 'Locked picks preserved on card');
+            setStepStatus(3, 'done', `${partition.frozenPicks.length} Locked`, 'Today\'s locked picks preserved');
             document.getElementById('sameDayEmptyMsg').textContent = `0 pre-tip games left today (${s1.frozenPreservedCount} locked pick(s) preserved). Switch to Next 24 Hours (+Tomorrow) to scan tomorrow's board.`;
             document.getElementById('sameDayEmptyBanner').classList.remove('hidden');
             updatePipelineProgress('Complete (0 Pre-Tip Left Today)', 100);
-            showToast('0 pre-tip games left today. Locked picks preserved.');
+            showToast('0 pre-tip games left today.');
             return;
           }
 
@@ -1688,10 +1760,8 @@ ${JSON.stringify(payload)}`;
             return;
           }
 
-          // Stage 2A: Parallel Pass 1 Math Triage + 1-Call Slate-Wide Injury Radar
           const gamesToTriage = s1.upcomingGames;
           if (gamesToTriage.length === 0) {
-            // Fallback if no Odds API key: run 1 direct search call
             setStepStatus(2, 'active', 'Search Mode', 'No Odds key — running direct grounded scan...');
             updatePipelineProgress('Direct Grounded Scan (No Odds Key)', 50);
             pass2Batches = [[{ id: 'live-scan', matchup: 'Today D-I CBB Top Pre-Tip Matchups', tipTime: 'Today', dk: null, pass1Pick: null, pass1Edge: 6.0 }]];
@@ -1715,10 +1785,10 @@ ${JSON.stringify(payload)}`;
                 teamsRoughlyMatch(r.team, g.awayTeam) || teamsRoughlyMatch(r.team, g.homeTeam)
               );
 
-              // Promote if Pass 1 edge >= 3.5% (and not extreme chalk) OR flagged by Injury Radar
               if ((rawEdge >= pass1Threshold && !g.lowPriority) || matchedRadar) {
                 shortlist.push({
                   id: g.id,
+                  slateDate: g.slateDate,
                   matchup: g.matchup,
                   tipTime: g.tipTime,
                   commenceTime: g.commenceTime,
@@ -1732,6 +1802,7 @@ ${JSON.stringify(payload)}`;
               } else {
                 auditRejectedFromPass1.push({
                   id: g.id,
+                  slateDate: g.slateDate,
                   matchup: g.matchup,
                   selection: t?.selection || `${g.homeTeam} Line`,
                   market: t?.market || 'Spread',
@@ -1753,13 +1824,12 @@ ${JSON.stringify(payload)}`;
               }
             });
 
-            // Cap Pass 2 to Top 12 candidates
             shortlist.sort((a, b) => b.priorityScore - a.priorityScore);
             const topCandidates = shortlist.slice(0, MAX_PASS2_CANDIDATES);
-            const overflowCandidates = shortlist.slice(MAX_PASS2_CANDIDATES);
-            overflowCandidates.forEach(c => {
+            shortlist.slice(MAX_PASS2_CANDIDATES).forEach(c => {
               auditRejectedFromPass1.push({
                 id: c.id,
+                slateDate: c.slateDate,
                 matchup: c.matchup,
                 selection: c.pass1Pick || c.matchup,
                 market: 'Spread',
@@ -1767,7 +1837,7 @@ ${JSON.stringify(payload)}`;
                 odds: -110,
                 fairProb: 52.4 + c.pass1Edge,
                 impliedProb: 52.4,
-                edge: Math.min(4.9, c.pass1Edge),
+                edge: Math.min(getMinEdgeFloor() - 0.1, c.pass1Edge),
                 fairLine: 'N/A',
                 commenceTime: c.commenceTime,
                 commenceTs: c.commenceTs,
@@ -1779,13 +1849,12 @@ ${JSON.stringify(payload)}`;
               });
             });
 
-            appendLog(`Funnel: ${gamesToTriage.length} pre-tip -> ${topCandidates.length} shortlisted for Pass 2 (${auditRejectedFromPass1.length} fast-filtered to Audit Tray).`);
+            appendLog(`Funnel: ${gamesToTriage.length} pre-tip -> ${topCandidates.length} shortlisted for Pass 2 (${auditRejectedFromPass1.length} fast-filtered).`);
             const p2Size = Math.max(1, Number(appState.pass2BatchSize) || 3);
             pass2Batches = chunkArray(topCandidates, p2Size);
           }
         }
 
-        // Stage 2B: Pass 2 Targeted Grounded Verification
         let verifiedGames = [...alreadyVerified];
         let failedBatches = [];
 
@@ -1796,28 +1865,31 @@ ${JSON.stringify(payload)}`;
           failedBatches = p2Res.failedBatches;
         }
 
-        // Preserve commence timestamps from Stage 1 snapshot
         const snapMap = new Map((appState.latestLiveOddsSnapshot || []).map(g => [String(g.id), g]));
         const enrichedVerified = verifiedGames.map(v => {
           const s = snapMap.get(String(v.id));
           return {
             ...v,
+            slateDate: v.slateDate || s?.slateDate || getTodayLocalYYYYMMDD(),
             commenceTime: v.commenceTime || s?.commenceTime || '',
             commenceTs: v.commenceTs || s?.commenceTs,
             tipTime: v.tipTime || s?.tipTime || 'Today'
           };
         });
 
+        appState.lastScanEvaluatedCount = Math.max(evaluatedCount, enrichedVerified.length + auditRejectedFromPass1.length);
+        appState.cardClearReason = 'scan_zero_edge';
         ingestSlateArray([...enrichedVerified, ...auditRejectedFromPass1], partition);
 
         const elapsed = stopStopwatch();
         const qCount = getQualifiedGames().length;
         const fCount = getFilteredGames().length;
-        appState.lastScanAt = new Date().toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' EST';
+        if (qCount > 0) appState.cardClearReason = null;
+        appState.lastScanAt = new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
         saveState();
         renderAll();
 
-        setStepStatus(3, 'done', `${qCount} Active/Locked`, `${qCount} >${getMinEdgeFloor()}% on card • ${fCount} in Audit`);
+        setStepStatus(3, 'done', `${qCount} Qualified`, `${qCount} >${getMinEdgeFloor().toFixed(1)}% on card • ${fCount} in Audit`);
         updatePipelineProgress(`Finished in ${elapsed}s`, 100);
 
         if (failedBatches.length > 0) {
@@ -1825,16 +1897,19 @@ ${JSON.stringify(payload)}`;
             partition,
             failedBatches,
             auditRejectedFromPass1,
-            alreadyVerified: verifiedGames
+            alreadyVerified: verifiedGames,
+            evaluatedCount
           };
           setStepStatus(2, 'warn', `${pass2Batches.length - failedBatches.length}/${pass2Batches.length} Verified`, `${failedBatches.length} batch(es) timed out — tap Retry`);
-          document.getElementById('partialRetryMsg').textContent = `${failedBatches.length} Pass 2 batch(es) dropped on Safari. All completed batches are saved — tap Retry to finish.`;
+          document.getElementById('partialRetryMsg').textContent = `${failedBatches.length} Pass 2 batch(es) dropped. Completed batches are saved — tap Retry to finish.`;
           document.getElementById('partialRetryBanner').classList.remove('hidden');
           showToast(`Completed in ${elapsed}s with ${failedBatches.length} batch(es) to retry.`);
         } else {
           failedPass2RecoveryState = null;
           setStepStatus(2, 'done', `Verified (${elapsed}s)`, `${verifiedGames.length} grounded • ${auditRejectedFromPass1.length} fast-filtered`);
-          showToast(`Scan complete in ${elapsed}s: ${qCount} pick(s) on Today's Card!`);
+          showToast(qCount > 0
+            ? `Scan complete in ${elapsed}s: ${qCount} pick(s) cleared >${getMinEdgeFloor().toFixed(1)}% edge!`
+            : `Scan complete in ${elapsed}s: 0 picks cleared >${getMinEdgeFloor().toFixed(1)}% edge gate.`);
         }
       } catch (err) {
         stopStopwatch();
@@ -1856,9 +1931,11 @@ ${JSON.stringify(payload)}`;
 
     function ingestSlateArray(freshGames, partition = null) {
       const nowTs = Date.now();
+      const todayStr = getTodayLocalYYYYMMDD(new Date(nowTs));
       const activePart = partition || partitionSlateBeforeScan(appState.slate, nowTs);
       const skipIds = new Set([...activePart.frozenPicks, ...activePart.nonPickStartedGames].map(g => String(g.id)));
       const skipKeys = new Set([...activePart.frozenPicks, ...activePart.nonPickStartedGames].map(g => normalizeMatchupKey(g.matchup)));
+      const floor = getMinEdgeFloor();
 
       const normalizedFresh = [];
       (freshGames || []).forEach((g, idx) => {
@@ -1874,9 +1951,13 @@ ${JSON.stringify(payload)}`;
         const edgeVal = Number(g.edge) || 0;
         const fairVal = Number(g.fairProb || g.modelProb) || Math.round((impVal + edgeVal) * 10) / 10;
         const sel = g.selection || g.pick || 'TBD';
+        const itemDate = resolveItemSlateDate(g, todayStr);
+        const venueTxt = g.venue ? ` • ${g.venue}` : '';
+        const tipDisplay = (g.tipTime || 'Today') + (g.tipTime && g.venue && !String(g.tipTime).includes(g.venue) ? venueTxt : '');
 
         normalizedFresh.push({
           id: idStr,
+          slateDate: itemDate,
           matchup: g.matchup || 'Away vs. Home',
           selection: sel,
           market: g.market || g.marketType || 'Spread',
@@ -1888,12 +1969,12 @@ ${JSON.stringify(payload)}`;
           fairLine: g.fairLine || g.modelFairLine || 'N/A',
           commenceTime: g.commenceTime || '',
           commenceTs: Number.isNaN(cTs) ? undefined : cTs,
-          tipTime: g.tipTime || 'Today',
+          tipTime: tipDisplay,
           injuryStatus: g.injuryStatus || g.rosterStatus || 'Clean — Verified',
           injuryNotes: g.injuryNotes || '',
-          angle: g.angle || g.rationale || 'Quant projection edge.',
+          angle: g.angle || g.rationale || 'Quantitative projection edge.',
           status: 'upcoming',
-          isPick: edgeVal > getMinEdgeFloor()
+          isPick: edgeVal > floor
         });
       });
 
@@ -1907,7 +1988,7 @@ ${JSON.stringify(payload)}`;
     }
 
     // =========================================================================
-    // 7. AUTO-GRADE ENGINE (THE ODDS API SCORES + GEMINI 3.8 FLASH FALLBACK)
+    // 6. AUTO-GRADE ENGINE (THE ODDS API SCORES + GEMINI SEARCH FALLBACK)
     // =========================================================================
     function normalizeTeamText(str) {
       return String(str || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\b(university|college|state|st|the|basketball|men|mens)\b/g, ' ').replace(/\s+/g, ' ').trim();
@@ -1925,11 +2006,11 @@ ${JSON.stringify(payload)}`;
 
     function evaluatePickAgainstFinalScore(pick, teamA, scoreA, teamB, scoreB) {
       const sA = Number(scoreA), sB = Number(scoreB);
-      if (Number.isNaN(sA) || Number.isNaN(sB)) return null;
+      if (!Number.isFinite(sA) || !Number.isFinite(sB)) return null;
       const sel = String(pick.selection || '').trim();
       const selLow = sel.toLowerCase();
       const mktLow = String(pick.market || '').toLowerCase();
-      const lineNum = pick.line !== undefined && !Number.isNaN(Number(pick.line)) ? Number(pick.line) : extractNumericLineFromText(sel);
+      const lineNum = pick.line !== undefined && Number.isFinite(Number(pick.line)) ? Number(pick.line) : extractNumericLineFromText(sel);
 
       if (mktLow.includes('total') || /\b(over|under)\b/i.test(selLow)) {
         const total = sA + sB;
@@ -2013,7 +2094,7 @@ ${JSON.stringify(payload)}`;
         }
 
         if (unresolved.length > 0 && secrets.geminiKey.trim()) {
-          txt.textContent = `Checking ${unresolved.length} pick(s) via gemini-3.8-flash + Google Search...`;
+          txt.textContent = `Checking ${unresolved.length} pick(s) via ${getActiveGeminiModel()} + Google Search...`;
           const prompt = `Search live web for final NCAA D-I men's basketball scores for these bets:
 ${JSON.stringify(unresolved.map(p => ({ uid: p.uid, date: p.date, matchup: p.matchup, selection: p.selection })))}
 Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"...","awayScore":70,"homeTeam":"...","homeScore":75,"finalScoreText":"Final: Away 70, Home 75"}]}`;
@@ -2046,7 +2127,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
     }
 
     // =========================================================================
-    // 8. UI RENDERING & HELPERS
+    // 7. UI RENDERING, SYNCED EDITABLE INPUTS & SAFARI CLIPBOARD FALLBACK
     // =========================================================================
     function escapeHtml(str) {
       return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -2063,8 +2144,8 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
     function appendLog(msg) {
       const el = document.getElementById('pipelineLogConsole');
       if (!el) return;
-      const t = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', second: '2-digit' });
-      el.textContent += `\n[${t} EST] ${msg}`;
+      const t = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+      el.textContent += `\n[${t}] ${msg}`;
       el.scrollTop = el.scrollHeight;
     }
 
@@ -2077,7 +2158,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         state === 'done' ? 'border-emerald-500/50 bg-emerald-500/10' :
         state === 'active' ? 'border-sky-500/50 bg-sky-500/10' :
         state === 'warn' ? 'border-amber-500/50 bg-amber-500/10' :
-        'border-slate-800 bg-terminal-bg/80'
+        'border-slate-800 bg-obsidian-bg/80'
       );
       st.textContent = label;
       st.className = 'font-mono ' + (
@@ -2088,12 +2169,16 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       if (detail) det.textContent = detail;
     }
 
+    /**
+     * Safari / iFrame-safe clipboard copy using document.execCommand('copy').
+     */
     function copyToClipboard(text) {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
       ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.focus();
@@ -2105,9 +2190,9 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
     function updateClockBadge() {
       try {
         const str = new Date().toLocaleString('en-US', {
-          timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit'
+          weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit'
         });
-        document.getElementById('liveClockBadge').textContent = `${str} EST`;
+        document.getElementById('liveClockBadge').textContent = str;
       } catch (_) {}
     }
 
@@ -2121,78 +2206,133 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
 
       const setB = (id, active, okTxt, noTxt, cls) => {
         const el = document.getElementById(id);
+        if (!el) return;
         el.textContent = active ? okTxt : noTxt;
-        el.className = 'rounded-full border px-2 py-0.5 text-[10px] font-bold ' + (active ? cls : 'border-slate-700 bg-terminal-elevated text-slate-400');
+        el.className = 'rounded-full border px-2 py-0.5 text-[10px] font-bold ' + (active ? cls : 'border-slate-700 bg-obsidian-elevated text-slate-400');
       };
       setB('badgeGeminiSaved', hasGem, 'Saved in Vault', 'Not Saved', 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300');
       setB('badgeOddsSaved', hasOdds, 'Saved in Vault', 'Not Saved', 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300');
       setB('badgeGithubSaved', hasGh, 'PAT Saved', 'Not Configured', 'border-amber-500/40 bg-amber-500/15 text-amber-300');
       document.getElementById('vaultDurabilityBadge').textContent = vaultPersisted ? 'Persistent Vault Active' : 'Dual Vault Active';
+      document.getElementById('telemetryModelBadge').textContent = getActiveGeminiModel();
+    }
+
+    /**
+     * Synchronizes both Inline Budget inputs and Rules Tab inputs without clobbering the currently focused input.
+     */
+    function syncEditableBudgetInputs() {
+      const activeId = document.activeElement ? document.activeElement.id : '';
+      const setIfNotFocused = (id, val) => {
+        const el = document.getElementById(id);
+        if (!el || activeId === id) return;
+        el.value = val === null || val === undefined ? '' : val;
+      };
+
+      const maxCapDisplay = (appState.maxSingleBet === '' || appState.maxSingleBet === null || appState.maxSingleBet === undefined)
+        ? ''
+        : appState.maxSingleBet;
+
+      setIfNotFocused('inlineStartingBankroll', appState.startingBankroll);
+      setIfNotFocused('cfgStartingBankroll', appState.startingBankroll);
+
+      setIfNotFocused('inlineDailyBudget', appState.dailyBudget);
+      setIfNotFocused('cfgDailyBudget', appState.dailyBudget);
+
+      setIfNotFocused('inlineMaxSingleBet', maxCapDisplay);
+      setIfNotFocused('cfgMaxSingleBet', maxCapDisplay);
+
+      setIfNotFocused('inlineUnitPct', appState.unitPct);
+      setIfNotFocused('cfgUnitPct', appState.unitPct);
+
+      setIfNotFocused('inlineMinEdge', appState.minEdge);
+      setIfNotFocused('cfgMinEdge', appState.minEdge);
+
+      setIfNotFocused('inlineStakeRounding', appState.stakeRounding);
+      setIfNotFocused('cfgStakeRounding', appState.stakeRounding);
+
+      setIfNotFocused('cfgPass1Threshold', appState.pass1Threshold);
+      setIfNotFocused('cfgPass1Batch', appState.pass1BatchSize);
+      setIfNotFocused('cfgPass2Batch', appState.pass2BatchSize);
+      setIfNotFocused('cfgConcurrency', appState.concurrency);
     }
 
     function renderAll() {
+      purgeStaleDayCards(true);
+
       const nowTs = Date.now();
       const qualified = getQualifiedGames();
       const filtered = getFilteredGames();
       const stakesMap = computeCardStakes(qualified, nowTs);
       const { startingBankroll, realizedPnL, rollingBankroll } = computeRollingBankroll();
       const unitSize = getUnitDollarSize();
-      const waveCap = getActiveWaveCap();
+      const dailyCap = getDailyBudgetCap();
+      const maxSingle = getMaxSingleBetCap();
+      const minEdge = getMinEdgeFloor();
+      const roundStep = getStakeRoundingIncrement();
 
-      // Update Scope Toggles
+      // Sync Inline & Rules inputs
+      syncEditableBudgetInputs();
+
+      // Inline drawer visibility
+      document.getElementById('inlineBudgetDrawer').classList.toggle('hidden', !inlineBudgetOpen);
+
+      // Update Scope Toggles & Badges
       const isToday = appState.slateWindow === 'today';
       const todayShort = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
       document.getElementById('btnScopeToday').className = `min-h-[34px] rounded-md px-3 py-1 text-[11px] font-extrabold transition ${isToday ? 'bg-emerald-500 text-slate-950 shadow' : 'text-slate-400'}`;
       document.getElementById('btnScope24h').className = `min-h-[34px] rounded-md px-3 py-1 text-[11px] font-extrabold transition ${!isToday ? 'bg-sky-500/25 text-sky-200 border border-sky-400/40' : 'text-slate-400'}`;
       document.getElementById('scopeLiveLabel').textContent = isToday ? `${todayShort} Only` : 'Next 24 Hours';
       document.getElementById('headerScopeBadge').textContent = isToday ? 'Today Only' : 'Next 24h';
-
-      // Update Wave Preset Buttons
-      document.querySelectorAll('.wave-btn').forEach(btn => {
-        const w = btn.dataset.wavePreset;
-        const active = appState.activeWave === w;
-        btn.className = `wave-btn min-h-[34px] rounded-lg border px-2.5 py-1 text-[11px] font-extrabold transition ${active ? 'border-emerald-400 bg-emerald-500/20 text-emerald-300' : 'border-slate-700 bg-terminal-deep text-slate-400'}`;
-        if (w === 'wave1') btn.textContent = `Wave 1 AM ($${appState.wave1Cap})`;
-        if (w === 'wave2') btn.textContent = `Wave 2 PM ($${appState.wave2Cap})`;
-        if (w === 'fullday') btn.textContent = `Full Day ($${appState.dailyBudget})`;
-      });
-
+      document.getElementById('headerEdgeBadge').textContent = `Floor: >${minEdge.toFixed(1)}%`;
+      document.getElementById('navEdgeSub').textContent = `(>${minEdge.toFixed(1)}%)`;
+      document.getElementById('activeSlateDateBadge').textContent = `Slate: ${appState.slateDate}`;
+      document.getElementById('auditTrayLabel').textContent = `Audit Tray: Passed (≤${minEdge.toFixed(1)}% Edge) & Started Non-Picks`;
       document.getElementById('selectSizingMode').value = appState.sizingMode;
 
-      // Sync Rules Tab Inputs
-      document.getElementById('cfgStartingBankroll').value = appState.startingBankroll;
-      document.getElementById('cfgUnitPct').value = appState.unitPct;
-      document.getElementById('cfgMaxSingleBet').value = appState.maxSingleBet;
-      document.getElementById('cfgDailyBudget').value = appState.dailyBudget;
-      document.getElementById('cfgWave1Cap').value = appState.wave1Cap;
-      document.getElementById('cfgWave2Cap').value = appState.wave2Cap;
-      document.getElementById('cfgMinEdge').value = appState.minEdge;
-      document.getElementById('cfgPass1Threshold').value = appState.pass1Threshold;
-      document.getElementById('cfgPass1Batch').value = appState.pass1BatchSize;
-      document.getElementById('cfgPass2Batch').value = appState.pass2BatchSize;
-      document.getElementById('cfgConcurrency').value = appState.concurrency;
+      // Update Previews in Inline Editor & Rules Tab
+      const maxCapTxt = maxSingle !== null ? `$${maxSingle.toFixed(2)}` : 'No Cap';
+      document.getElementById('inlineUnitPreview').textContent = `1u = $${unitSize.toFixed(2)}`;
+      document.getElementById('rulesUnitCalcPreview').textContent = `1u = $${unitSize.toFixed(2)}`;
+      document.getElementById('inlineCapStatusHint').textContent = `Single-Bet Cap: ${maxCapTxt}`;
+      document.getElementById('previewUnitValue').textContent = `$${unitSize.toFixed(2)} (${getBaseUnitPct().toFixed(2)}%)`;
+
+      // Sample +6.0% edge @ -110 Half-Kelly preview
+      const bSample = decimalProfitMultiplier(-110);
+      const pSample = impliedProbFromAmerican(-110) + 0.06;
+      const sampleRaw = 0.5 * Math.max(0, (bSample * pSample - (1 - pSample)) / bSample) * rollingBankroll;
+      const sampleCapped = maxSingle !== null ? Math.min(maxSingle, sampleRaw) : sampleRaw;
+      const sampleRounded = roundToIncrement(Math.min(dailyCap, sampleCapped), roundStep);
+      document.getElementById('previewKellySample').textContent = `$${sampleRounded.toFixed(2)}`;
+      document.getElementById('previewCapGuardrail').textContent = `${maxSingle !== null ? `Max $${maxSingle.toFixed(2)}/bet` : 'No Single Cap'} • $${dailyCap.toFixed(2)}/day`;
+      document.getElementById('step3Detail').textContent = `>${minEdge.toFixed(1)}% edge • ${maxSingle !== null ? `Max $${maxSingle.toFixed(2)}/bet` : 'No single cap'} • $${dailyCap.toFixed(2)}/day`;
+
+      // Highlight active rounding preset pills
+      document.querySelectorAll('[data-round-preset]').forEach(btn => {
+        const isMatch = Math.abs(Number(btn.dataset.roundPreset) - roundStep) < 0.001;
+        btn.classList.toggle('border-emerald-400', isMatch);
+        btn.classList.toggle('text-emerald-300', isMatch);
+        btn.classList.toggle('bg-emerald-500/15', isMatch);
+      });
 
       // Calculate KPI Totals
-      let totalRisk = 0;
+      let totalAllocated = 0;
       qualified.forEach(g => {
         const locked = isGameStartedOrCompleted(g, nowTs);
         const hasOv = !locked && Object.prototype.hasOwnProperty.call(appState.customStakes, g.id);
-        totalRisk += hasOv ? Math.max(0, Number(appState.customStakes[g.id]) || 0) : (stakesMap[g.id] || 0);
+        totalAllocated += hasOv ? Math.max(0, Number(appState.customStakes[g.id]) || 0) : (stakesMap[g.id] || 0);
       });
-      const avgEdge = qualified.length > 0 ? qualified.reduce((a, g) => a + (Number(g.edge) || 0), 0) / qualified.length : 0;
-      const waveRem = waveCap - totalRisk;
+      const budgetRem = dailyCap - totalAllocated;
 
       const bkEl = document.getElementById('kpiBankroll');
       bkEl.textContent = `$${rollingBankroll.toFixed(2)}`;
       bkEl.className = `mt-0.5 font-mono text-sm font-extrabold ${rollingBankroll >= startingBankroll ? 'text-emerald-400' : 'text-rose-400'}`;
 
-      const wTag = appState.activeWave === 'wave1' ? 'W1' : appState.activeWave === 'wave2' ? 'W2' : 'Full';
-      document.getElementById('kpiWaveCap').innerHTML = `$${waveCap.toFixed(2)} <span class="text-[10px] font-semibold text-slate-400">(${wTag})</span>`;
-      document.getElementById('kpiAvgEdge').textContent = `+${avgEdge.toFixed(1)}%`;
+      document.getElementById('kpiDailyCap').textContent = `$${dailyCap.toFixed(2)}`;
+      document.getElementById('kpiMaxSingle').textContent = maxCapTxt;
 
-      const remEl = document.getElementById('kpiWaveRemaining');
-      remEl.innerHTML = `${waveRem < 0 ? '-' : ''}$${Math.abs(waveRem).toFixed(2)} <span class="text-[10px] font-semibold text-slate-400">/ $${waveCap}</span>`;
-      remEl.className = `mt-0.5 font-mono text-sm font-extrabold ${waveRem < 0 ? 'text-rose-400' : 'text-slate-100'}`;
+      const remEl = document.getElementById('kpiBudgetRemaining');
+      remEl.innerHTML = `${budgetRem < 0 ? '-' : ''}$${Math.abs(budgetRem).toFixed(2)} <span class="text-[10px] font-semibold text-slate-400">/ $${totalAllocated.toFixed(2)}</span>`;
+      remEl.className = `mt-0.5 font-mono text-sm font-extrabold ${budgetRem < 0 ? 'text-rose-400' : 'text-slate-100'}`;
 
       const anyOv = qualified.some(g => !isGameStartedOrCompleted(g, nowTs) && Object.prototype.hasOwnProperty.call(appState.customStakes, g.id));
       document.getElementById('btnResetAllOverrides').classList.toggle('hidden', !anyOv);
@@ -2205,15 +2345,49 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       const lockedCount = sorted.filter(g => isGameStartedOrCompleted(g, nowTs)).length;
       const preTipCount = sorted.length - lockedCount;
 
-      document.getElementById('qualifiedCountHeader').textContent = `Today's Card (>${getMinEdgeFloor()}% Edge) — ${preTipCount} Pre-Tip, ${lockedCount} Locked`;
-      document.getElementById('unitCapHint').textContent = `1u = $${unitSize.toFixed(2)} • Max Bet: $${Number(appState.maxSingleBet).toFixed(2)}`;
+      document.getElementById('qualifiedCountHeader').textContent = `Today's Card (>${minEdge.toFixed(1)}% Edge) — ${preTipCount} Pre-Tip, ${lockedCount} Locked`;
+      document.getElementById('unitCapHint').textContent = `1u = $${unitSize.toFixed(2)} • Daily Cap: $${dailyCap.toFixed(2)} • Max Bet: ${maxCapTxt} • Round: $${roundStep.toFixed(2)}`;
+      document.getElementById('btnLockAndLogAll').classList.toggle('hidden', sorted.length === 0);
 
       const qContainer = document.getElementById('qualifiedPicksContainer');
       if (sorted.length === 0) {
+        const isManualClear = appState.cardClearReason === 'manual_clear';
+        const scannedCount = Math.max(filtered.length, Number(appState.lastScanEvaluatedCount) || 0);
+        const nearMiss = filtered.length > 0
+          ? [...filtered].sort((a, b) => (Number(b.edge) || 0) - (Number(a.edge) || 0))[0]
+          : null;
+
+        const headline = isManualClear
+          ? 'Card Cleared — Ready for Live Scan'
+          : `No Picks Passed the >${minEdge.toFixed(1)}% Edge Test Today`;
+
+        const subline = isManualClear
+          ? `Today's Card and Audit Tray were cleared. Your rolling bankroll ($${rollingBankroll.toFixed(2)}), Pick Tracker & CLV history, and API Vault remain untouched.`
+          : `${scannedCount} game${scannedCount === 1 ? '' : 's'} scanned &bull; 0 cleared the >${minEdge.toFixed(1)}% edge floor. Your $${dailyCap.toFixed(2)} daily budget is 100% preserved with zero forced action.`;
+
+        const nearMissHtml = (!isManualClear && nearMiss)
+          ? `<div class="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-left text-xs text-amber-200">
+               <div class="font-bold text-amber-300">Closest Near-Miss in Audit Tray:</div>
+               <div class="mt-0.5 font-mono text-[11px]">${escapeHtml(nearMiss.matchup)} &mdash; <strong>${escapeHtml(nearMiss.selection)}</strong> (${formatOdds(nearMiss.odds)}) &bull; <strong>+${Number(nearMiss.edge).toFixed(1)}% Edge</strong></div>
+             </div>`
+          : '';
+
         qContainer.innerHTML = `
-          <div class="rounded-2xl border border-slate-800 bg-terminal-surface p-6 text-center">
-            <div class="text-sm font-extrabold text-white">No Pre-Tip Plays Above &gt;${getMinEdgeFloor()}% Edge</div>
-            <p class="mt-1 text-xs text-slate-400">Bankroll preserved ($${rollingBankroll.toFixed(2)}). Tap <strong>Run Full Live Analysis</strong> or switch to Next 24 Hours.</p>
+          <div class="rounded-2xl border border-slate-700/80 bg-gradient-to-b from-obsidian-surface to-obsidian-deep p-5 text-center shadow-xl">
+            <div class="mx-auto mb-2.5 flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-500/40 bg-emerald-500/15 text-lg">
+              ${isManualClear ? '&#10024;' : '&#128737;&#65039;'}
+            </div>
+            <h3 class="text-base font-extrabold text-white">${headline}</h3>
+            <p class="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-slate-400">${subline}</p>
+            ${nearMissHtml}
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+              <button type="button" id="btnEmptyRunLive" class="min-h-[40px] rounded-xl border border-emerald-400 bg-emerald-500 px-4 py-2 text-xs font-extrabold text-slate-950 active:scale-95">
+                &#9889; Run Live Scan
+              </button>
+              <button type="button" id="btnEmptyInspectAudit" class="min-h-[40px] rounded-xl border border-slate-700 bg-obsidian-elevated px-4 py-2 text-xs font-bold text-slate-200 active:scale-95">
+                Inspect Audit Tray (${filtered.length})
+              </button>
+            </div>
           </div>`;
       } else {
         qContainer.innerHTML = sorted.map(g => {
@@ -2241,13 +2415,13 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
               : 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300';
 
           return `
-            <article class="flex flex-col gap-3 rounded-2xl border border-slate-800 border-l-4 ${borderCls} bg-gradient-to-b from-terminal-surface to-terminal-deep p-3.5 shadow-lg">
+            <article class="flex flex-col gap-3 rounded-2xl border border-slate-800 border-l-4 ${borderCls} bg-gradient-to-b from-obsidian-surface to-obsidian-deep p-3.5 shadow-lg">
               <div class="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <div class="text-xs font-semibold text-slate-400">${escapeHtml(g.matchup)}</div>
                   <div class="mt-0.5 flex flex-wrap items-center gap-2 text-lg font-black tracking-tight text-white">
                     <span>${escapeHtml(g.selection)}</span>
-                    <span class="rounded-full border border-slate-700 bg-terminal-elevated px-2 py-0.5 font-mono text-xs font-bold text-slate-300">${formatOdds(g.odds)}</span>
+                    <span class="rounded-full border border-slate-700 bg-obsidian-elevated px-2 py-0.5 font-mono text-xs font-bold text-slate-300">${formatOdds(g.odds)}</span>
                   </div>
                 </div>
                 <div class="flex flex-col items-end gap-1">
@@ -2261,25 +2435,25 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
                 <span class="rounded-full border px-2 py-0.5 text-[10px] font-bold ${injBadgeCls}">${escapeHtml(g.injuryStatus || 'Clean — Verified')}</span>
               </div>
 
-              <div class="grid grid-cols-3 gap-2 rounded-xl border border-slate-800 bg-terminal-bg/70 px-3 py-2 font-mono text-[11px]">
+              <div class="grid grid-cols-3 gap-2 rounded-xl border border-slate-800 bg-obsidian-bg/70 px-3 py-2 font-mono text-[11px]">
                 <div><span class="text-slate-400">Model:</span> <strong class="text-emerald-400">${Number(g.fairProb).toFixed(1)}%</strong></div>
                 <div class="text-center"><span class="text-slate-400">DK Imp:</span> <strong class="text-slate-200">${Number(g.impliedProb).toFixed(1)}%</strong></div>
                 <div class="text-right"><span class="text-slate-400">Edge:</span> <strong class="text-emerald-400">+${Number(g.edge).toFixed(1)}%</strong></div>
               </div>
 
-              <div class="rounded-xl border border-slate-800 bg-terminal-bg/60 p-2.5 text-xs leading-relaxed text-slate-300">
+              <div class="rounded-xl border border-slate-800 bg-obsidian-bg/60 p-2.5 text-xs leading-relaxed text-slate-300">
                 <div>${escapeHtml(g.angle)}</div>
                 ${g.injuryNotes ? `<div class="mt-1.5 text-[11px] text-sky-300"><strong>Roster Scan:</strong> ${escapeHtml(g.injuryNotes)}</div>` : ''}
               </div>
 
               ${isPreTip ? `
-                <div class="grid grid-cols-1 items-center gap-2.5 rounded-xl border border-slate-800 bg-terminal-bg p-2.5 sm:grid-cols-3">
+                <div class="grid grid-cols-1 items-center gap-2.5 rounded-xl border border-slate-800 bg-obsidian-bg p-2.5 sm:grid-cols-3">
                   <div>
                     <div class="mb-1 text-[10px] font-bold uppercase text-slate-400">$ Stake (Auto: $${autoVal.toFixed(2)})</div>
                     <div class="flex items-center gap-1.5">
                       <span class="font-mono text-sm font-extrabold text-emerald-400">$</span>
-                      <input type="number" step="0.5" min="0" value="${stake}" data-stake-input="${g.id}" class="w-20 rounded-lg border border-slate-700 bg-terminal-surface px-2 py-1 font-mono text-sm font-extrabold text-white outline-none focus:border-amber-400" />
-                      <button type="button" data-reset-stake="${g.id}" class="rounded-lg border border-slate-700 bg-terminal-surface px-2 py-1 text-[11px] font-bold text-slate-300 active:scale-95">Reset</button>
+                      <input type="number" step="${roundStep}" min="0" value="${stake}" data-stake-input="${g.id}" class="w-24 rounded-lg border border-slate-700 bg-obsidian-surface px-2 py-1 font-mono text-sm font-extrabold text-white outline-none focus:border-amber-400" />
+                      <button type="button" data-reset-stake="${g.id}" class="rounded-lg border border-slate-700 bg-obsidian-surface px-2 py-1 text-[11px] font-bold text-slate-300 active:scale-95">Reset</button>
                     </div>
                   </div>
                   <div class="flex items-center justify-between sm:block sm:text-right">
@@ -2297,13 +2471,13 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
                     &#127942; Bet on DraftKings (Copy $${stake.toFixed(2)} Stake) &rarr;
                   </button>
                   <button type="button" data-log-single="${g.id}" class="min-h-[42px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2 text-xs font-extrabold text-emerald-300 active:scale-[0.98]">
-                    + Log to Tracker
+                    Track Pick
                   </button>
                 </div>
               ` : `
-                <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-terminal-bg p-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-obsidian-bg p-2.5">
                   <div class="flex items-center gap-2 font-mono text-xs font-extrabold text-white">
-                    <span class="rounded-lg border border-slate-700 bg-terminal-elevated px-2.5 py-1">&#128274; Locked: $${stake.toFixed(2)}</span>
+                    <span class="rounded-lg border border-slate-700 bg-obsidian-elevated px-2.5 py-1">&#128274; Locked: $${stake.toFixed(2)}</span>
                     <span class="text-slate-400">Excluded from Re-Analysis</span>
                   </div>
                   <button type="button" data-frozen-autograde="${g.id}" class="min-h-[34px] rounded-lg border border-sky-500/40 bg-sky-500/15 px-3 py-1 text-xs font-extrabold text-sky-300 active:scale-95">
@@ -2322,19 +2496,23 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       auditEl.classList.toggle('flex', auditExpanded);
       document.getElementById('auditChevron').innerHTML = auditExpanded ? 'Hide &#9652;' : 'Show &#9662;';
 
-      auditEl.innerHTML = filtered.map(g => {
-        const started = isGameStartedOrCompleted(g, nowTs);
-        return `
-          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-terminal-deep p-2.5">
-            <div>
-              <div class="text-xs font-bold text-slate-200">${escapeHtml(g.matchup)} &mdash; <span class="font-mono text-slate-400">${escapeHtml(g.selection)} (${formatOdds(g.odds)})</span></div>
-              <div class="mt-0.5 text-[11px] text-slate-400">${escapeHtml(g.angle)}</div>
-            </div>
-            <span class="rounded-full border px-2 py-0.5 font-mono text-[10px] font-bold ${started ? 'border-rose-500/40 bg-rose-500/15 text-rose-300' : 'border-amber-500/40 bg-amber-500/15 text-amber-300'}">
-              ${started ? 'Started • Skipped' : `+${Number(g.edge).toFixed(1)}% (≤${getMinEdgeFloor()}%)`}
-            </span>
-          </div>`;
-      }).join('');
+      if (filtered.length === 0) {
+        auditEl.innerHTML = `<div class="rounded-xl border border-slate-800 bg-obsidian-deep p-3 text-center text-xs text-slate-400">No passed or excluded games in the Audit Tray.</div>`;
+      } else {
+        auditEl.innerHTML = filtered.map(g => {
+          const started = isGameStartedOrCompleted(g, nowTs);
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-obsidian-deep p-2.5">
+              <div>
+                <div class="text-xs font-bold text-slate-200">${escapeHtml(g.matchup)} &mdash; <span class="font-mono text-slate-400">${escapeHtml(g.selection)} (${formatOdds(g.odds)})</span></div>
+                <div class="mt-0.5 text-[11px] text-slate-400">${escapeHtml(g.angle)}</div>
+              </div>
+              <span class="rounded-full border px-2 py-0.5 font-mono text-[10px] font-bold ${started ? 'border-rose-500/40 bg-rose-500/15 text-rose-300' : 'border-amber-500/40 bg-amber-500/15 text-amber-300'}">
+                ${started ? 'Started • Skipped' : `+${Number(g.edge).toFixed(1)}% (≤${minEdge.toFixed(1)}%)`}
+              </span>
+            </div>`;
+        }).join('');
+      }
 
       renderTracker(startingBankroll, realizedPnL, rollingBankroll, unitSize);
       updateApiIndicators();
@@ -2346,28 +2524,32 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         const st = normalizeStatus(pk.result);
         if (st === 'W') w++; else if (st === 'L') l++; else if (st === 'P') p++;
       });
-      const netU = realizedPnL / unitSize;
+      const netU = unitSize > 0 ? realizedPnL / unitSize : 0;
       const clvs = appState.picks.map(pk => computeClv(pk.line, pk.closingLine, pk.market, pk.selection)).filter(Boolean);
       const avgClvPts = clvs.length ? clvs.reduce((a, c) => a + c.pts, 0) / clvs.length : 0;
-      const avgClvPct = clvs.length ? clvs.reduce((a, c) => a + c.pctEdge, 0) / clvs.length : 0;
 
       document.getElementById('trkRecord').textContent = `${w}-${l}-${p}`;
+
       const nuEl = document.getElementById('trkNetUnits');
       nuEl.textContent = `${netU >= 0 ? '+' : ''}${netU.toFixed(2)}u`;
       nuEl.className = `mt-0.5 font-mono text-sm font-extrabold ${netU >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+
+      const npEl = document.getElementById('trkNetProfit');
+      npEl.textContent = `${realizedPnL >= 0 ? '+' : '-'}$${Math.abs(realizedPnL).toFixed(2)}`;
+      npEl.className = `mt-0.5 font-mono text-sm font-extrabold ${realizedPnL >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
 
       const rbEl = document.getElementById('trkRollingBankroll');
       rbEl.textContent = `$${rollingBankroll.toFixed(2)}`;
       rbEl.className = `mt-0.5 font-mono text-sm font-extrabold ${rollingBankroll >= startingBankroll ? 'text-emerald-400' : 'text-rose-400'}`;
 
-      document.getElementById('trkAvgClv').textContent = `${avgClvPts >= 0 ? '+' : ''}${avgClvPts.toFixed(2)}pt / ${avgClvPct >= 0 ? '+' : ''}${avgClvPct.toFixed(1)}%`;
+      document.getElementById('trkAvgClv').textContent = `${avgClvPts >= 0 ? '+' : ''}${avgClvPts.toFixed(2)}pt`;
 
       const listEl = document.getElementById('trackerListContainer');
       if (appState.picks.length === 0) {
         listEl.innerHTML = `
-          <div class="rounded-2xl border border-slate-800 bg-terminal-surface p-6 text-center">
+          <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-6 text-center">
             <div class="text-sm font-extrabold text-white">Tracker Empty (0-0-0 &bull; $${startingBankroll.toFixed(2)} Bankroll)</div>
-            <p class="mt-1 text-xs text-slate-400">Tap <strong>+ Log to Tracker</strong> on any pick card or use <strong>+ Log Manual Pick</strong> above.</p>
+            <p class="mt-1 text-xs text-slate-400">Tap <strong>Track Pick</strong> on any pick card or use <strong>+ Log Manual Pick</strong> above.</p>
           </div>`;
         return;
       }
@@ -2380,7 +2562,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         else if (st === 'L') netD = -(Number(pk.stake) || 0);
 
         return `
-          <div class="flex flex-col gap-2.5 rounded-2xl border border-slate-800 bg-terminal-surface p-3">
+          <div class="flex flex-col gap-2.5 rounded-2xl border border-slate-800 bg-obsidian-surface p-3">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <div class="text-[11px] text-slate-400">${escapeHtml(pk.date)} &bull; ${escapeHtml(pk.matchup)}</div>
@@ -2389,7 +2571,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
               </div>
               <div class="flex flex-wrap items-center gap-1.5 font-mono text-[10.5px] font-extrabold">
                 <span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-emerald-300">+${Number(pk.edge).toFixed(1)}%</span>
-                <span class="rounded-full border px-2 py-0.5 ${st === 'Pending' ? 'border-slate-700 bg-terminal-elevated text-slate-300' : netD >= 0 ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300' : 'border-rose-500/40 bg-rose-500/15 text-rose-300'}">
+                <span class="rounded-full border px-2 py-0.5 ${st === 'Pending' ? 'border-slate-700 bg-obsidian-elevated text-slate-300' : netD >= 0 ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300' : 'border-rose-500/40 bg-rose-500/15 text-rose-300'}">
                   ${st === 'Pending' ? `Risk $${Number(pk.stake).toFixed(2)}` : `${netD >= 0 ? '+' : '-'}$${Math.abs(netD).toFixed(2)}`}
                 </span>
               </div>
@@ -2397,15 +2579,15 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
             <div class="grid grid-cols-3 gap-2">
               <div class="flex flex-col gap-0.5">
                 <label class="text-[10px] font-bold text-slate-400">Stake ($)</label>
-                <input type="number" step="0.5" min="0" value="${pk.stake}" data-trk-stake="${pk.uid}" class="rounded-lg border border-slate-700 bg-terminal-deep px-2 py-1 font-mono text-xs text-white outline-none" />
+                <input type="number" step="0.01" min="0" value="${pk.stake}" data-trk-stake="${pk.uid}" class="rounded-lg border border-slate-700 bg-obsidian-deep px-2 py-1 font-mono text-xs text-white outline-none" />
               </div>
               <div class="flex flex-col gap-0.5">
                 <label class="text-[10px] font-bold text-slate-400">Bet Line</label>
-                <input type="text" value="${pk.line}" disabled class="rounded-lg border border-slate-800 bg-terminal-bg px-2 py-1 font-mono text-xs text-slate-400" />
+                <input type="text" value="${pk.line}" disabled class="rounded-lg border border-slate-800 bg-obsidian-bg px-2 py-1 font-mono text-xs text-slate-400" />
               </div>
               <div class="flex flex-col gap-0.5">
                 <label class="text-[10px] font-bold text-slate-400">Close Line</label>
-                <input type="number" step="0.5" value="${pk.closingLine ?? ''}" placeholder="-" data-trk-close="${pk.uid}" class="rounded-lg border border-slate-700 bg-terminal-deep px-2 py-1 font-mono text-xs text-white outline-none" />
+                <input type="number" step="0.5" value="${pk.closingLine ?? ''}" placeholder="-" data-trk-close="${pk.uid}" class="rounded-lg border border-slate-700 bg-obsidian-deep px-2 py-1 font-mono text-xs text-white outline-none" />
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2414,9 +2596,9 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
               </span>
               <div class="flex gap-1">
                 ${['Pending', 'W', 'L', 'P'].map(opt => `
-                  <button type="button" data-grade="${pk.uid}:${opt}" class="min-h-[30px] rounded-lg border px-2.5 text-[11px] font-extrabold ${st === opt ? (opt === 'W' ? 'border-emerald-400 bg-emerald-500 text-slate-950' : opt === 'L' ? 'border-rose-400 bg-rose-500 text-white' : opt === 'P' ? 'border-amber-400 bg-amber-500 text-slate-950' : 'border-sky-400 bg-sky-500/25 text-sky-200') : 'border-slate-700 bg-terminal-deep text-slate-400'}">${opt}</button>
+                  <button type="button" data-grade="${pk.uid}:${opt}" class="min-h-[30px] rounded-lg border px-2.5 text-[11px] font-extrabold ${st === opt ? (opt === 'W' ? 'border-emerald-400 bg-emerald-500 text-slate-950' : opt === 'L' ? 'border-rose-400 bg-rose-500 text-white' : opt === 'P' ? 'border-amber-400 bg-amber-500 text-slate-950' : 'border-sky-400 bg-sky-500/25 text-sky-200') : 'border-slate-700 bg-obsidian-deep text-slate-400'}">${opt}</button>
                 `).join('')}
-                <button type="button" data-delete-pick="${pk.uid}" class="min-h-[30px] rounded-lg border border-slate-700 bg-terminal-deep px-2 text-xs font-bold text-slate-400">&times;</button>
+                <button type="button" data-delete-pick="${pk.uid}" class="min-h-[30px] rounded-lg border border-slate-700 bg-obsidian-deep px-2 text-xs font-bold text-slate-400">&times;</button>
               </div>
             </div>
           </div>`;
@@ -2430,11 +2612,12 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         ? explicitStake
         : (g.lockedStake !== undefined ? Number(g.lockedStake) : (Object.prototype.hasOwnProperty.call(appState.customStakes, g.id) ? Number(appState.customStakes[g.id]) : (stakesMap[g.id] || 0)));
 
-      const idx = appState.picks.findIndex(p => (p.gameId === g.id || normalizeMatchupKey(p.matchup) === normalizeMatchupKey(g.matchup)) && p.date === appState.slateDate);
+      const pickDate = resolveItemSlateDate(g, appState.slateDate);
+      const idx = appState.picks.findIndex(p => (p.gameId === g.id || normalizeMatchupKey(p.matchup) === normalizeMatchupKey(g.matchup)) && p.date === pickDate);
       const entry = {
         uid: idx >= 0 ? appState.picks[idx].uid : `${g.id}-${Date.now()}`,
         gameId: g.id,
-        date: appState.slateDate,
+        date: pickDate,
         matchup: g.matchup,
         selection: g.selection,
         market: g.market || 'Spread',
@@ -2452,10 +2635,11 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
     }
 
     // =========================================================================
-    // 9. EVENT LISTENERS, 1-TAP GITHUB DEPLOY & EXPORT/IMPORT
+    // 8. EVENT HANDLERS, LIVE BUDGET BINDINGS & 1-TAP GITHUB DEPLOY
     // =========================================================================
     function openApiModal() {
       document.getElementById('inputGeminiKey').value = secrets.geminiKey;
+      document.getElementById('inputGeminiModel').value = getActiveGeminiModel();
       document.getElementById('inputOddsKey').value = secrets.oddsKey;
       document.getElementById('inputGithubPat').value = secrets.githubPat;
       document.getElementById('inputGhOwner').value = secrets.githubOwner;
@@ -2476,6 +2660,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
 
     function readModalCredentials() {
       secrets.geminiKey = document.getElementById('inputGeminiKey').value.trim();
+      secrets.geminiModel = document.getElementById('inputGeminiModel').value.trim() || 'gemini-3.8-flash';
       secrets.oddsKey = document.getElementById('inputOddsKey').value.trim();
       secrets.githubPat = document.getElementById('inputGithubPat').value.trim();
       secrets.githubOwner = document.getElementById('inputGhOwner').value.trim() || 'Random228967';
@@ -2493,8 +2678,39 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       return btoa(bin);
     }
 
+    function bindEditableBudgetField(ids, stateKey, { allowEmpty = false, minVal = 0, fallback = 0 } = {}) {
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', e => {
+          const raw = e.target.value.trim();
+          if (raw === '') {
+            appState[stateKey] = allowEmpty ? '' : fallback;
+          } else {
+            const num = Number(raw);
+            if (Number.isFinite(num)) {
+              appState[stateKey] = Math.max(minVal, num);
+            }
+          }
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function resetBudgetToDefaults() {
+      Object.assign(appState, createDefaultBudgetConfig());
+      appState.customStakes = {};
+      saveState();
+      renderAll();
+      showToast('Reset to defaults ($100 bankroll / $25 daily cap / $6.50 max bet).');
+    }
+
     function initEvents() {
-      // Bottom 4-Tab Navigation
+      // Set manual pick default date dynamically to today
+      document.getElementById('mpDate').value = getTodayLocalYYYYMMDD();
+
+      // 4-Tab Bottom Navigation
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.nav-btn').forEach(b => {
@@ -2504,6 +2720,68 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
           const tgt = btn.dataset.tab;
           document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== tgt));
         });
+      });
+
+      // Toggle Inline Budget & Risk Editor (from any of the 4 KPI cards or the Edit Budget button)
+      document.querySelectorAll('[data-open-inline-budget]').forEach(el => {
+        el.addEventListener('click', () => {
+          // Ensure Today's Card tab is active when tapping a KPI card
+          document.querySelector('[data-tab="tabSlate"]').click();
+          inlineBudgetOpen = !inlineBudgetOpen;
+          renderAll();
+        });
+      });
+      document.getElementById('btnToggleInlineBudget').addEventListener('click', () => {
+        inlineBudgetOpen = !inlineBudgetOpen;
+        renderAll();
+      });
+      document.getElementById('btnCloseInlineBudget').addEventListener('click', () => {
+        inlineBudgetOpen = false;
+        renderAll();
+      });
+
+      // Bind ALL 6 Editable Budget & Risk Parameters (both Inline + Rules Tab)
+      bindEditableBudgetField(['inlineStartingBankroll', 'cfgStartingBankroll'], 'startingBankroll', { minVal: 0, fallback: 0 });
+      bindEditableBudgetField(['inlineDailyBudget', 'cfgDailyBudget'], 'dailyBudget', { minVal: 0, fallback: 0 });
+      bindEditableBudgetField(['inlineMaxSingleBet', 'cfgMaxSingleBet'], 'maxSingleBet', { allowEmpty: true, minVal: 0, fallback: '' });
+      bindEditableBudgetField(['inlineUnitPct', 'cfgUnitPct'], 'unitPct', { minVal: 0.1, fallback: 2.0 });
+      bindEditableBudgetField(['inlineMinEdge', 'cfgMinEdge'], 'minEdge', { minVal: 0, fallback: 0 });
+      bindEditableBudgetField(['inlineStakeRounding', 'cfgStakeRounding'], 'stakeRounding', { minVal: 0.01, fallback: 0.50 });
+
+      // Funnel Tuning Inputs
+      bindEditableBudgetField(['cfgPass1Threshold'], 'pass1Threshold', { minVal: 0.5, fallback: 3.5 });
+      bindEditableBudgetField(['cfgPass1Batch'], 'pass1BatchSize', { minVal: 4, fallback: 16 });
+      bindEditableBudgetField(['cfgPass2Batch'], 'pass2BatchSize', { minVal: 1, fallback: 3 });
+      bindEditableBudgetField(['cfgConcurrency'], 'concurrency', { minVal: 1, fallback: 2 });
+
+      // Quick Stake Rounding Presets
+      document.querySelectorAll('[data-round-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.stakeRounding = Number(btn.dataset.roundPreset);
+          saveState();
+          renderAll();
+          showToast(`Stake rounding set to $${appState.stakeRounding.toFixed(2)}`);
+        });
+      });
+
+      document.getElementById('btnInlineResetDefaults').addEventListener('click', resetBudgetToDefaults);
+      document.getElementById('btnResetDefaultsRules').addEventListener('click', resetBudgetToDefaults);
+
+      // Clear Card Button
+      document.getElementById('btnClearCard').addEventListener('click', () => {
+        appState.slate = [];
+        appState.customStakes = {};
+        appState.cardClearReason = 'manual_clear';
+        appState.lastScanEvaluatedCount = 0;
+        failedPass2RecoveryState = null;
+        document.getElementById('sameDayEmptyBanner').classList.add('hidden');
+        document.getElementById('partialRetryBanner').classList.add('hidden');
+        setStepStatus(1, 'idle', 'Ready', 'Card cleared — ready for live scan');
+        setStepStatus(2, 'idle', 'Ready', 'Pass 1 (16/b) + Radar → Pass 2 (3/b grounded)');
+        setStepStatus(3, 'done', 'Enforced', 'Dynamic sizing using your editable limits');
+        saveState();
+        renderAll();
+        showToast('Card cleared. Bankroll, Tracker & API Vault untouched.');
       });
 
       // Run Live Analysis & Recovery Controls
@@ -2523,26 +2801,15 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         appState.slateWindow = '24h'; saveState(); renderAll(); runFullLiveAnalysis();
       });
 
-      // Wave Preset Buttons
-      document.querySelectorAll('.wave-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          appState.activeWave = btn.dataset.wavePreset;
-          saveState();
-          renderAll();
-          showToast(`Active Budget Cap: $${getActiveWaveCap().toFixed(2)}`);
-        });
-      });
-
-      // Sizing Mode
+      // Sizing Mode Selector
       document.getElementById('selectSizingMode').addEventListener('change', e => {
         appState.sizingMode = e.target.value; saveState(); renderAll();
       });
-
       document.getElementById('btnResetAllOverrides').addEventListener('click', () => {
-        appState.customStakes = {}; saveState(); renderAll(); showToast('Custom stakes reset.');
+        appState.customStakes = {}; saveState(); renderAll(); showToast('Custom pick stakes reset to auto.');
       });
 
-      // Pick Card Interactions (Stake edit, Reset, 1-Tap DraftKings, Log Single, Auto-Grade Frozen)
+      // Pick Cards & Empty-State Interactions
       document.getElementById('qualifiedPicksContainer').addEventListener('input', e => {
         const id = e.target.dataset.stakeInput;
         if (!id) return;
@@ -2565,9 +2832,16 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       });
 
       document.getElementById('qualifiedPicksContainer').addEventListener('click', async e => {
+        if (e.target.closest('#btnEmptyRunLive')) { runFullLiveAnalysis(); return; }
+        if (e.target.closest('#btnEmptyInspectAudit')) {
+          auditExpanded = true;
+          renderAll();
+          document.getElementById('auditTraySection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
         const resetId = e.target.dataset.resetStake;
         if (resetId) {
-          delete appState.customStakes[resetId]; saveState(); renderAll(); showToast('Stake reset.');
+          delete appState.customStakes[resetId]; saveState(); renderAll(); showToast('Stake reset to auto.');
           return;
         }
         const dkBtn = e.target.closest('[data-bet-dk]');
@@ -2585,7 +2859,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
           const g = appState.slate.find(x => x.id === logBtn.dataset.logSingle);
           if (g) {
             ensureGameLoggedInTracker(g);
-            saveState(); renderAll(); showToast(`Logged ${g.selection} to Pick Tracker!`);
+            saveState(); renderAll(); showToast(`Tracked ${g.selection} in Pick Tracker!`);
           }
           return;
         }
@@ -2600,17 +2874,15 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         }
       });
 
-      // Lock & Log All
       document.getElementById('btnLockAndLogAll').addEventListener('click', () => {
         const qualified = getQualifiedGames();
-        if (!qualified.length) { showToast('No qualifying picks to log.'); return; }
+        if (!qualified.length) { showToast('No qualifying picks to track.'); return; }
         let added = 0;
         qualified.forEach(g => { if (ensureGameLoggedInTracker(g)) added++; });
         saveState(); renderAll();
-        showToast(added ? `Logged ${added} pick(s) to Tracker!` : 'Updated existing tracked picks.');
+        showToast(added ? `Tracked ${added} pick(s) in Pick Tracker!` : 'Updated existing tracked picks.');
       });
 
-      // Audit Tray
       document.getElementById('btnToggleAudit').addEventListener('click', () => {
         auditExpanded = !auditExpanded; renderAll();
       });
@@ -2621,6 +2893,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         document.getElementById('autoGradeStatusBanner').classList.add('hidden');
       });
       document.getElementById('btnToggleManualForm').addEventListener('click', () => {
+        document.getElementById('mpDate').value = getTodayLocalYYYYMMDD();
         document.getElementById('manualPickDrawer').classList.toggle('hidden');
       });
       document.getElementById('btnCloseManualForm').addEventListener('click', () => {
@@ -2634,7 +2907,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         appState.picks.unshift({
           uid: `manual-${Date.now()}`,
           gameId: `manual-${Date.now()}`,
-          date: document.getElementById('mpDate').value || getLocalDateKey(),
+          date: document.getElementById('mpDate').value || getTodayLocalYYYYMMDD(),
           matchup: document.getElementById('mpMatchup').value.trim(),
           selection: sel,
           market: document.getElementById('mpMarket').value,
@@ -2693,14 +2966,29 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       });
 
       // AI Sync & Bridge Tab
+      document.getElementById('btnCopyCardSummary').addEventListener('click', () => {
+        const q = getQualifiedGames();
+        const stakesMap = computeCardStakes(q);
+        const { rollingBankroll } = computeRollingBankroll();
+        if (!q.length) {
+          copyToClipboard(`CBB High-Edge Engine (${appState.slateDate}) — 0 picks cleared >${getMinEdgeFloor().toFixed(1)}% edge floor. Bankroll: $${rollingBankroll.toFixed(2)}.`);
+          showToast('Empty card summary copied!');
+          return;
+        }
+        const lines = [
+          `CBB High-Edge Engine — ${appState.slateDate} (>${getMinEdgeFloor().toFixed(1)}% Edge | Bankroll $${rollingBankroll.toFixed(2)} | Daily Cap $${getDailyBudgetCap().toFixed(2)})`,
+          ...q.map(g => {
+            const st = Object.prototype.hasOwnProperty.call(appState.customStakes, g.id) ? Number(appState.customStakes[g.id]) : (stakesMap[g.id] || 0);
+            return `• ${g.matchup}: ${g.selection} (${formatOdds(g.odds)}) | Edge +${Number(g.edge).toFixed(1)}% | Fair ${g.fairLine} | Stake $${st.toFixed(2)}`;
+          })
+        ];
+        copyToClipboard(lines.join('\n'));
+        showToast('Current Card Summary copied!');
+      });
+
       document.getElementById('btnCopyCardJson').addEventListener('click', () => {
         copyToClipboard(JSON.stringify(getQualifiedGames(), null, 2));
         showToast('Current card JSON copied!');
-      });
-      document.getElementById('btnRestoreStarterSlate').addEventListener('click', () => {
-        appState.slate = JSON.parse(JSON.stringify(STARTER_SLATE_NOV28));
-        appState.customStakes = {};
-        saveState(); renderAll(); showToast('Restored Nov 28 Wave 1 starter slate.');
       });
 
       const handleBridgeApply = (mergeMode) => {
@@ -2711,6 +2999,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
           const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.slateReplace) ? parsed.slateReplace : []);
           if (!arr.length) throw new Error('Expected JSON array or {"slateReplace":[...]}');
           const partition = partitionSlateBeforeScan(appState.slate, Date.now());
+          appState.cardClearReason = null;
           if (mergeMode) {
             const existingPreTip = appState.slate.filter(g => !isGameStartedOrCompleted(g));
             ingestSlateArray([...arr, ...existingPreTip], partition);
@@ -2718,39 +3007,14 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
             ingestSlateArray(arr, partition);
           }
           document.getElementById('txtBridgeJson').value = '';
-          showToast(`Loaded ${arr.length} game(s) into Today's Card.`);
+          showToast(`Loaded ${arr.length} game(s) onto Today's Card.`);
+          document.querySelector('[data-tab="tabSlate"]').click();
         } catch (err) {
           showToast(`JSON Error: ${err.message}`);
         }
       };
       document.getElementById('btnMergeBridgeJson').addEventListener('click', () => handleBridgeApply(true));
       document.getElementById('btnReplaceBridgeJson').addEventListener('click', () => handleBridgeApply(false));
-
-      // Model & Risk Rules Inputs
-      const bindRuleNum = (id, key, minVal) => {
-        document.getElementById(id).addEventListener('input', e => {
-          appState[key] = Math.max(minVal, Number(e.target.value) || minVal);
-          saveState(); renderAll();
-        });
-      };
-      bindRuleNum('cfgStartingBankroll', 'startingBankroll', 1);
-      bindRuleNum('cfgUnitPct', 'unitPct', 0.5);
-      bindRuleNum('cfgMaxSingleBet', 'maxSingleBet', 0.5);
-      bindRuleNum('cfgDailyBudget', 'dailyBudget', 1);
-      bindRuleNum('cfgWave1Cap', 'wave1Cap', 1);
-      bindRuleNum('cfgWave2Cap', 'wave2Cap', 1);
-      bindRuleNum('cfgMinEdge', 'minEdge', 0.5);
-      bindRuleNum('cfgPass1Threshold', 'pass1Threshold', 0.5);
-      bindRuleNum('cfgPass1Batch', 'pass1BatchSize', 4);
-      bindRuleNum('cfgPass2Batch', 'pass2BatchSize', 1);
-      bindRuleNum('cfgConcurrency', 'concurrency', 1);
-
-      document.getElementById('btnResetBankroll100').addEventListener('click', () => {
-        Object.assign(appState, createDefaultBankrollConfig(100));
-        appState.customStakes = {};
-        saveState(); renderAll();
-        showToast('Reset to $100.00 default ($6.50 max bet, $15/$10/$25 caps).');
-      });
 
       // API Setup Modal & Tests
       document.getElementById('btnOpenApiModal').addEventListener('click', openApiModal);
@@ -2775,15 +3039,16 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       document.getElementById('btnTestGemini').addEventListener('click', async () => {
         readModalCredentials();
         const st = document.getElementById('statusTestGemini');
+        const model = getActiveGeminiModel();
         if (!secrets.geminiKey) { st.textContent = 'Enter Gemini key first.'; return; }
-        st.textContent = `Testing ${GEMINI_MODEL}...`;
+        st.textContent = `Testing ${model}...`;
         try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(secrets.geminiKey)}`;
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(secrets.geminiKey)}`;
           const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply OK' }] }] }) });
           const data = await res.json();
           if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
           st.className = 'font-mono text-[11px] text-emerald-400';
-          st.textContent = `Connected! ${GEMINI_MODEL} responded cleanly.`;
+          st.textContent = `Connected! ${model} responded cleanly.`;
         } catch (err) {
           st.className = 'font-mono text-[11px] text-rose-400';
           st.textContent = `Error: ${err.message}`;
@@ -2882,19 +3147,18 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         }
       });
 
-      // Export & Import Ledger (Credentials strictly stripped)
+      // Export & Import Ledger (API keys & PAT strictly stripped)
       const doExport = () => {
         const payload = {
           app: 'CBB High-Edge Engine',
           exportedAt: new Date().toISOString(),
           version: appState.version,
           startingBankroll: appState.startingBankroll,
-          unitPct: appState.unitPct,
-          maxSingleBet: appState.maxSingleBet,
           dailyBudget: appState.dailyBudget,
-          wave1Cap: appState.wave1Cap,
-          wave2Cap: appState.wave2Cap,
-          activeWave: appState.activeWave,
+          maxSingleBet: appState.maxSingleBet,
+          unitPct: appState.unitPct,
+          minEdge: appState.minEdge,
+          stakeRounding: appState.stakeRounding,
           sizingMode: appState.sizingMode,
           slate: appState.slate,
           picks: appState.picks
@@ -2903,7 +3167,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `cbb-edge-ledger-${getLocalDateKey()}.json`;
+        a.download = `cbb-edge-ledger-${getTodayLocalYYYYMMDD()}.json`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -2911,13 +3175,15 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         showToast('Exported ledger JSON (keys stripped).');
       };
 
-      document.getElementById('btnExport').addEventListener('click', doExport);
-      document.getElementById('btnExportFromRules').addEventListener('click', doExport);
+      ['btnExport', 'btnExportFromTracker', 'btnExportFromRules', 'btnExportFromBridge'].forEach(id => {
+        document.getElementById(id).addEventListener('click', doExport);
+      });
 
       const openImp = () => { const m = document.getElementById('importModal'); m.classList.remove('hidden'); m.classList.add('flex'); };
       const closeImp = () => { const m = document.getElementById('importModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
-      document.getElementById('btnImportLedger').addEventListener('click', openImp);
-      document.getElementById('btnImportFromRules').addEventListener('click', openImp);
+      ['btnImportLedger', 'btnImportFromRules', 'btnImportFromBridge'].forEach(id => {
+        document.getElementById(id).addEventListener('click', openImp);
+      });
       document.getElementById('btnCloseImportModal').addEventListener('click', closeImp);
 
       document.getElementById('fileImportBackup').addEventListener('change', e => {
@@ -2931,11 +3197,12 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       document.getElementById('btnConfirmImport').addEventListener('click', () => {
         try {
           const parsed = JSON.parse(document.getElementById('txtImportJson').value.trim());
-          ['startingBankroll', 'unitPct', 'maxSingleBet', 'dailyBudget', 'wave1Cap', 'wave2Cap', 'activeWave', 'sizingMode'].forEach(k => {
+          ['startingBankroll', 'dailyBudget', 'maxSingleBet', 'unitPct', 'minEdge', 'stakeRounding', 'sizingMode'].forEach(k => {
             if (parsed[k] !== undefined) appState[k] = parsed[k];
           });
-          if (Array.isArray(parsed.slate) && parsed.slate.length) appState.slate = parsed.slate;
+          if (Array.isArray(parsed.slate)) appState.slate = parsed.slate;
           if (Array.isArray(parsed.picks)) appState.picks = parsed.picks;
+          purgeStaleDayCards(true);
           saveState(); renderAll(); closeImp();
           showToast('Ledger restored successfully!');
         } catch (err) {
@@ -2944,7 +3211,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       });
     }
 
-    // Boot
+    // Boot Application
     window.addEventListener('DOMContentLoaded', () => {
       loadPersistedState();
       updateClockBadge();
