@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>CBB High-Edge Engine v5.1.1</title>
+
+  <!-- iOS Safari Home Screen Full-Screen PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CBB Edge" />
+  <meta name="theme-color" content="#0a0f1a" />
+
+  <!-- Inter Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            obsidian: {
+              bg: '#0a0f1a',
+              surface: '#111827',
+              deep: '#070b14',
+              elevated: '#1a2438'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Inline SVG App Icon & Apple Touch Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230a0f1a'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='%2310b981' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230a0f1a'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='%2310b981' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <style>
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      -webkit-tap-highlight-color: transparent;
+      font-variant-numeric: tabular-nums;
+    }
+    .bottom-nav-safe {
+      padding-bottom: calc(8px + env(safe-area-inset-bottom));
+    }
+    .toast-bar {
+      top: calc(14px + env(safe-area-inset-top));
+      transform: translateX(-50%) translateY(-180%);
+      transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    .toast-bar.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-obsidian-bg text-slate-100 font-sans min-h-screen overflow-x-hidden antialiased selection:bg-emerald-500/30">
+
+  <!-- Global Runtime Error Banner (iOS Safari Diagnostics) -->
+  <div id="globalErrorBanner" class="fixed left-2 right-2 top-2 z-[100] hidden rounded-xl border-2 border-rose-500 bg-rose-950/95 p-3 shadow-2xl">
+    <div class="flex items-start justify-between gap-2">
+      <div class="text-xs font-extrabold text-rose-200">Runtime JS Error Detected</div>
+      <button type="button" id="btnDismissGlobalError" class="rounded-lg border border-rose-400/40 bg-rose-900 px-2 py-0.5 text-xs font-bold text-rose-100">&times;</button>
+    </div>
+    <div id="globalErrorText" class="mt-1 max-h-24 overflow-y-auto font-mono text-[11px] text-rose-100"></div>
+  </div>
+
+  <!-- Global Non-Blocking Toast -->
+  <div id="toast" class="toast-bar fixed left-1/2 z-[90] max-w-[92vw] rounded-full border border-emerald-500/50 bg-obsidian-elevated px-4 py-2.5 text-center text-xs font-bold text-slate-100 shadow-2xl"></div>
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-obsidian-bg/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl flex-col gap-2.5 px-3 py-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/15">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="#10b981" stroke-width="2.2" />
+              <path d="M3 12h18M12 3v18" stroke="#10b981" stroke-width="1.5" />
+              <path d="M6 17l4-3 3 1.5 5-4.5" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-base font-extrabold tracking-tight text-white leading-tight">CBB High-Edge Engine</h1>
+              <span class="rounded-md border border-emerald-400/60 bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-black text-emerald-300">v5.1.1</span>
+            </div>
+            <div class="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
+              <span id="liveClockBadge" class="font-mono">--</span>
+              <span id="headerEdgeBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-extrabold text-emerald-300">Floor: &gt;5.0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Action Buttons -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="btnRunLiveHeader" class="inline-flex min-h-[36px] items-center justify-center gap-1 rounded-xl border border-emerald-400 bg-gradient-to-b from-emerald-500 to-emerald-600 px-3 py-1.5 text-xs font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 active:scale-95 disabled:opacity-50">
+            &#9889; Run Live
+          </button>
+          <button type="button" id="btnClearCard" class="inline-flex min-h-[36px] items-center justify-center rounded-xl border border-rose-500/40 bg-rose-500/15 px-2.5 py-1.5 text-xs font-bold text-rose-300 active:scale-95">
+            Clear Card
+          </button>
+          <button type="button" id="btnCheckUpdate" class="inline-flex min-h-[36px] items-center justify-center rounded-xl border border-amber-500/40 bg-amber-500/15 px-2.5 py-1.5 text-xs font-bold text-amber-300 active:scale-95">
+            &#8635; Check Update
+          </button>
+          <button type="button" id="btnOpenApiModal" class="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-sky-500/40 bg-sky-500/15 px-2.5 py-1.5 text-xs font-bold text-sky-300 active:scale-95">
+            <span>API Setup</span>
+            <span id="apiDot" class="inline-block h-2 w-2 rounded-full bg-amber-400"></span>
+          </button>
+          <button type="button" id="btnExportHeader" class="inline-flex min-h-[36px] items-center justify-center rounded-xl border border-slate-700 bg-obsidian-surface px-2.5 py-1.5 text-xs font-bold text-slate-200 active:scale-95">
+            Export
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div class="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+        <div class="rounded-xl border border-slate-800 bg-obsidian-surface px-2.5 py-1.5">
+          <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Rolling Bankroll</div>
+          <div id="kpiBankroll" class="mt-0.5 font-mono text-sm font-extrabold text-emerald-400">$157.19</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-obsidian-surface px-2.5 py-1.5">
+          <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Daily Budget</div>
+          <div id="kpiDailyBudget" class="mt-0.5 font-mono text-sm font-extrabold text-sky-300">$90.00</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-obsidian-surface px-2.5 py-1.5">
+          <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Avg Card Edge</div>
+          <div id="kpiAvgEdge" class="mt-0.5 font-mono text-sm font-extrabold text-amber-300">+6.0%</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-obsidian-surface px-2.5 py-1.5">
+          <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Budget Remaining</div>
+          <div id="kpiBudgetRemaining" class="mt-0.5 font-mono text-sm font-extrabold text-slate-100">$0.00 <span class="text-[10px] font-semibold text-slate-400">/ $90.00</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="mx-auto flex max-w-5xl flex-col gap-3.5 px-3 py-3.5">
+
+    <!-- ==================== TAB 1: TODAY'S CARD ==================== -->
+    <section id="tabSlate" class="tab-panel flex flex-col gap-3.5">
+      <!-- 3-Stage Dual-Track Pipeline Card -->
+      <div class="rounded-2xl border border-emerald-500/40 bg-obsidian-surface p-3.5 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-sm font-extrabold text-white">3-Stage Dual-Track Quant Engine</h2>
+              <span id="pipelineActiveModelBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300">Model: gemini-3.5-flash-lite</span>
+              <span id="pipelineStopwatch" class="hidden rounded-full border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-sky-300">0.0s</span>
+            </div>
+            <p class="mt-1 text-[11px] text-slate-400">
+              Stage 1 DraftKings Odds &rarr; Stage 2 Track A (Math) + Track B (Global News Radar) &rarr; Stage 3 Sequential Grounded Verification (2–3 games/call, 45s timeout).
+            </p>
+          </div>
+          <button type="button" id="btnRunLiveMain" class="min-h-[40px] w-full rounded-xl border border-emerald-400 bg-gradient-to-b from-emerald-500 to-emerald-600 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 active:scale-95 disabled:opacity-50 sm:w-auto">
+            &#9889; Run Dual-Track Live Scan
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div id="pipelineProgressWrap" class="mt-2.5 hidden">
+          <div class="mb-1 flex items-center justify-between font-mono text-[11px]">
+            <span id="pipelineProgressStage" class="font-bold text-sky-300">Initializing...</span>
+            <span id="pipelineProgressPct" class="text-slate-400">0%</span>
+          </div>
+          <div class="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+            <div id="pipelineProgressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- 3 Stage Status Boxes -->
+        <div class="mt-2.5 grid grid-cols-1 gap-2 md:grid-cols-3">
+          <div class="rounded-xl border border-slate-800 bg-obsidian-deep p-2.5 text-[11px]">
+            <div class="flex items-center justify-between font-extrabold text-slate-200">
+              <span>Stage 1: DraftKings Odds</span>
+              <span id="step1State" class="font-mono text-slate-400">Ready</span>
+            </div>
+            <div id="step1Detail" class="mt-1 text-slate-400">Pre-tip spreads &amp; totals via Odds API</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-obsidian-deep p-2.5 text-[11px]">
+            <div class="flex items-center justify-between font-extrabold text-slate-200">
+              <span>Stage 2: Dual-Track</span>
+              <span id="step2State" class="font-mono text-slate-400">Ready</span>
+            </div>
+            <div id="step2Detail" class="mt-1 text-slate-400">Track A Math + Track B News Radar</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-obsidian-deep p-2.5 text-[11px]">
+            <div class="flex items-center justify-between font-extrabold text-slate-200">
+              <span>Stage 3: Grounded Verify</span>
+              <span id="step3State" class="font-mono text-emerald-400">Enforced</span>
+            </div>
+            <div id="step3Detail" class="mt-1 text-slate-400">Sequential 2026-27 check &bull; &gt;5.0% floor</div>
+          </div>
+        </div>
+
+        <!-- Collapsible Pipeline Telemetry Log -->
+        <div class="mt-2.5">
+          <button type="button" id="btnToggleTelemetry" class="flex w-full items-center justify-between rounded-lg border border-slate-800 bg-obsidian-deep px-2.5 py-1.5 font-mono text-[10.5px] font-bold text-slate-400">
+            <span>Pipeline Telemetry &amp; Diagnostic Log</span>
+            <span id="telemetryChevron">Show &#9662;</span>
+          </button>
+          <div id="telemetryLogWrap" class="mt-1.5 hidden">
+            <div id="telemetryLogBox" class="max-h-40 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-800 bg-black/75 p-2.5 font-mono text-[10.5px] leading-relaxed text-slate-300">[v5.1.1 Ready] All UI listeners bound. Dual-Track + Sequential Grounded engine armed.</div>
+          </div>
+        </div>
+
+        <!-- Scan Error Banner -->
+        <div id="scanErrorBanner" class="mt-2.5 hidden flex-col gap-2 rounded-xl border-2 border-rose-500/70 bg-rose-950/60 p-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-rose-200">&#9888;&#65039; Scan Error — Zero Silent Fallbacks</div>
+            <span id="scanErrorCode" class="rounded-full bg-rose-500/25 px-2 py-0.5 font-mono text-[10px] font-bold text-rose-200">Error</span>
+          </div>
+          <div id="scanErrorDetail" class="max-h-24 overflow-y-auto rounded-lg bg-black/50 p-2 font-mono text-[10.5px] text-rose-200"></div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btnRetryScan" class="min-h-[34px] rounded-lg bg-rose-500 px-3 py-1 text-xs font-extrabold text-white active:scale-95">Retry Scan</button>
+            <button type="button" id="btnErrorCopyDk" class="min-h-[34px] rounded-lg border border-sky-400/50 bg-sky-500/20 px-3 py-1 text-xs font-bold text-sky-200 active:scale-95">Copy Cached DK Slate</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Card Header -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
+        <div id="qualifiedCountHeader" class="text-sm font-extrabold text-emerald-400">Today's Card (&gt;5.0% Edge) — 0 Active</div>
+        <div id="activeSlateDateBadge" class="rounded-full border border-slate-700 bg-obsidian-surface px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-slate-300">Slate: --</div>
+      </div>
+
+      <!-- Qualifying Picks Container -->
+      <div id="qualifiedPicksContainer" class="flex flex-col gap-3"></div>
+
+      <!-- Collapsible Audit / Rejected Tray -->
+      <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-2.5">
+        <button type="button" id="btnToggleAudit" class="flex min-h-[40px] w-full items-center justify-between gap-2 rounded-xl border border-dashed border-slate-700 bg-obsidian-deep px-3 py-2 text-left text-xs font-bold text-slate-300">
+          <span class="flex items-center gap-2">
+            <span id="auditCountBadge" class="rounded-full border border-slate-600 bg-obsidian-elevated px-2 py-0.5 font-mono text-[11px] font-extrabold text-slate-300">0</span>
+            <span>Audit / Rejected Tray (Auto-Rejected Traps &amp; &le;5.0% Edge)</span>
+          </span>
+          <span id="auditChevron" class="font-mono text-[11px] text-slate-400">Show &#9662;</span>
+        </button>
+        <div id="auditListContainer" class="mt-2.5 hidden flex-col gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PICK TRACKER & CLV ==================== -->
+    <section id="tabTracker" class="tab-panel hidden flex flex-col gap-3.5">
+      <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-3.5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-extrabold text-white">Pick Tracker &amp; CLV</h2>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" id="btnToggleManualForm" class="min-h-[34px] rounded-xl bg-emerald-500 px-3 py-1 text-xs font-extrabold text-slate-950 active:scale-95">+ Log Manual</button>
+            <button type="button" id="btnClearTrackerAsk" class="min-h-[34px] rounded-xl border border-rose-500/40 bg-rose-500/15 px-3 py-1 text-xs font-bold text-rose-300 active:scale-95">Clear</button>
+          </div>
+        </div>
+
+        <!-- Inline Clear Confirmation (No native confirm()) -->
+        <div id="clearTrackerConfirmBar" class="mb-3 hidden flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 p-2.5 text-xs">
+          <span class="font-bold text-rose-200">Clear all tracked picks?</span>
+          <div class="flex gap-2">
+            <button type="button" id="btnConfirmClearTracker" class="rounded-lg bg-rose-500 px-3 py-1 font-extrabold text-white">Yes, Clear</button>
+            <button type="button" id="btnCancelClearTracker" class="rounded-lg border border-slate-600 bg-obsidian-deep px-3 py-1 font-bold text-slate-300">Cancel</button>
+          </div>
+        </div>
+
+        <!-- 4 Summary Metrics -->
+        <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div class="rounded-xl border border-slate-800 bg-obsidian-deep p-2.5">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Record (W-L-P)</div>
+            <div id="trkRecord" class="mt-0.5 font-mono text-sm font-extrabold text-white">0-0-0</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-obsidian-deep p-2.5">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Win Rate &bull; ROI</div>
+            <div id="trkWinRateRoi" class="mt-0.5 font-mono text-sm font-extrabold text-sky-300">0.0% &bull; +0.0%</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-obsidian-deep p-2.5">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Net P&amp;L ($)</div>
+            <div id="trkNetProfit" class="mt-0.5 font-mono text-sm font-extrabold text-emerald-400">+$0.00</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-obsidian-deep p-2.5">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Avg CLV</div>
+            <div id="trkAvgClv" class="mt-0.5 font-mono text-sm font-extrabold text-slate-200">+0.00pt</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manual Pick Form -->
+      <div id="manualPickDrawer" class="hidden rounded-2xl border border-emerald-500/40 bg-obsidian-elevated p-3.5">
+        <div class="mb-2.5 flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-emerald-400">Log Manual Pick</h3>
+          <button type="button" id="btnCloseManualForm" class="rounded-lg border border-slate-700 bg-obsidian-deep px-2.5 py-1 text-xs font-bold text-slate-300">&times;</button>
+        </div>
+        <form id="formManualPick" class="grid grid-cols-2 gap-2.5">
+          <input type="text" id="mpMatchup" placeholder="Matchup (e.g. Creighton vs Louisville)" required class="col-span-2 rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 text-xs text-white outline-none focus:border-emerald-500" />
+          <input type="text" id="mpSelection" placeholder="Pick (e.g. Creighton +5.5)" required class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 text-xs text-white outline-none focus:border-emerald-500" />
+          <input type="number" id="mpOdds" value="-110" step="1" required class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
+          <input type="number" id="mpStake" value="25.00" step="0.50" min="0" required class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
+          <input type="number" id="mpEdge" value="6.0" step="0.1" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
+          <button type="submit" class="col-span-2 min-h-[40px] rounded-xl bg-emerald-500 py-2 text-xs font-extrabold text-slate-950 active:scale-95">Save Pick to Tracker</button>
+        </form>
+      </div>
+
+      <div id="trackerListContainer" class="flex flex-col gap-2.5"></div>
+    </section>
+
+    <!-- ==================== TAB 3: AI SYNC & BRIDGE ==================== -->
+    <section id="tabAiSync" class="tab-panel hidden flex flex-col gap-3.5">
+      <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-3.5">
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-extrabold text-white">AI Sync &amp; JSON Bridge</h2>
+          <span class="rounded-full border border-sky-500/40 bg-sky-500/15 px-2.5 py-0.5 text-[10px] font-bold text-sky-300">Auto-Stamps Local Date</span>
+        </div>
+        <p class="mb-3 text-xs text-slate-400">
+          Fetch &amp; copy the live DraftKings slate for Gemini chat, or paste a JSON array of picks below to load onto Today's Card.
+        </p>
+
+        <div class="mb-2.5 flex flex-wrap gap-2">
+          <button type="button" id="btnFetchCopyRawDk" class="min-h-[38px] rounded-xl border border-amber-400/70 bg-amber-500/20 px-3 py-1.5 text-xs font-extrabold text-amber-200 active:scale-95 disabled:opacity-50">&#9889; Fetch &amp; Copy Raw DK Slate</button>
+          <button type="button" id="btnCopyCachedRawDk" class="min-h-[38px] rounded-xl border border-teal-500/50 bg-teal-500/15 px-3 py-1.5 text-xs font-extrabold text-teal-200 active:scale-95">&#128203; Copy Cached DK Slate (<span id="cachedDkCount">0</span>)</button>
+          <button type="button" id="btnCopyCardSummary" class="min-h-[38px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-extrabold text-emerald-300 active:scale-95">Copy Current Card Summary</button>
+          <button type="button" id="btnCopyCardJson" class="min-h-[38px] rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-1.5 text-xs font-bold text-slate-200 active:scale-95">Copy Card JSON</button>
+          <button type="button" id="btnExportBridge" class="min-h-[38px] rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-bold text-sky-300 active:scale-95">Export Ledger</button>
+          <button type="button" id="btnImportBridge" class="min-h-[38px] rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-1.5 text-xs font-bold text-slate-200 active:scale-95">Import Ledger</button>
+        </div>
+
+        <div id="rawDkCopyStatus" class="mb-2.5 hidden rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1.5 font-mono text-[11px] text-amber-200"></div>
+
+        <textarea id="txtBridgeJson" rows="6" placeholder='Paste JSON array: [{"matchup":"Creighton vs. Louisville","pick":"Creighton +5.5","odds":-107,"edge":6.7,"modelFairLine":"Louisville -2.5"}]' class="w-full rounded-xl border border-slate-700 bg-obsidian-deep p-3 font-mono text-xs text-slate-100 outline-none focus:border-emerald-500"></textarea>
+        <div class="mt-2.5 flex flex-wrap gap-2">
+          <button type="button" id="btnMergeBridgeJson" class="min-h-[40px] rounded-xl border border-sky-400/50 bg-sky-500/20 px-4 py-2 text-xs font-extrabold text-sky-200 active:scale-95">Merge Into Today's Card</button>
+          <button type="button" id="btnReplaceBridgeJson" class="min-h-[40px] rounded-xl bg-emerald-500 px-4 py-2 text-xs font-extrabold text-slate-950 active:scale-95">Load &amp; Replace Pre-Tip Slate</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MODEL & RISK RULES ==================== -->
+    <section id="tabRules" class="tab-panel hidden flex flex-col gap-3.5">
+      <div class="rounded-2xl border border-emerald-500/40 bg-obsidian-surface p-3.5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-extrabold text-white">Model &amp; Risk Rules</h2>
+            <p class="text-[11px] text-slate-400">100% editable — recalculates stakes and caps immediately.</p>
+          </div>
+          <button type="button" id="btnResetDefaults" class="min-h-[34px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-xs font-extrabold text-emerald-300 active:scale-95">Reset to Defaults</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div class="flex flex-col gap-1">
+            <label for="cfgStartingBankroll" class="text-[11px] font-bold text-slate-300">Rolling Bankroll ($)</label>
+            <input type="number" id="cfgStartingBankroll" min="0" step="0.01" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-extrabold text-white outline-none focus:border-emerald-500" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="cfgDailyBudget" class="text-[11px] font-bold text-sky-300">Daily Budget ($)</label>
+            <input type="number" id="cfgDailyBudget" min="0" step="0.50" class="rounded-xl border border-sky-500/50 bg-obsidian-deep px-3 py-2 font-mono text-sm font-extrabold text-sky-200 outline-none focus:border-sky-400" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="cfgMaxSingleBet" class="text-[11px] font-bold text-amber-300">Max Single-Bet ($)</label>
+            <input type="number" id="cfgMaxSingleBet" min="0" step="0.50" class="rounded-xl border border-amber-500/50 bg-obsidian-deep px-3 py-2 font-mono text-sm font-extrabold text-amber-200 outline-none focus:border-amber-400" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="cfgMinEdge" class="text-[11px] font-bold text-emerald-300">Edge Floor (%)</label>
+            <input type="number" id="cfgMinEdge" min="0" max="50" step="0.1" class="rounded-xl border border-emerald-500/40 bg-obsidian-deep px-3 py-2 font-mono text-sm font-extrabold text-emerald-300 outline-none focus:border-emerald-400" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="cfgStakeRounding" class="text-[11px] font-bold text-slate-300">Stake Rounding ($)</label>
+            <input type="number" id="cfgStakeRounding" min="0.01" max="50" step="0.01" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-extrabold text-white outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== STICKY 4-TAB BOTTOM NAVIGATION ==================== -->
+  <nav class="bottom-nav-safe fixed bottom-0 left-0 right-0 z-40 border-t border-slate-800/90 bg-obsidian-bg/95 px-2.5 pt-2 backdrop-blur-md">
+    <div class="mx-auto grid max-w-5xl grid-cols-4 gap-1.5">
+      <button type="button" data-tab="tabSlate" class="nav-btn flex min-h-[46px] flex-col items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-1 py-1.5 text-[11px] font-extrabold text-emerald-300">
+        <span>Today's Card</span>
+        <span id="navEdgeSub" class="font-mono text-[9.5px] opacity-80">(&gt;5.0%)</span>
+      </button>
+      <button type="button" data-tab="tabTracker" class="nav-btn flex min-h-[46px] flex-col items-center justify-center rounded-xl border border-transparent px-1 py-1.5 text-[11px] font-bold text-slate-400">
+        <span>Pick Tracker</span>
+        <span class="font-mono text-[9.5px] opacity-80">&amp; CLV</span>
+      </button>
+      <button type="button" data-tab="tabAiSync" class="nav-btn flex min-h-[46px] flex-col items-center justify-center rounded-xl border border-transparent px-1 py-1.5 text-[11px] font-bold text-slate-400">
+        <span>AI Sync</span>
+        <span class="font-mono text-[9.5px] opacity-80">&amp; Bridge</span>
+      </button>
+      <button type="button" data-tab="tabRules" class="nav-btn flex min-h-[46px] flex-col items-center justify-center rounded-xl border border-transparent px-1 py-1.5 text-[11px] font-bold text-slate-400">
+        <span>Model &amp;</span>
+        <span class="font-mono text-[9.5px] opacity-80">Risk Rules</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== API SETUP & 1-TAP GITHUB DEPLOY MODAL ==================== -->
+  <div id="apiModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/80 p-3 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true">
+    <div class="flex max-h-[88vh] w-full max-w-2xl flex-col gap-3.5 overflow-y-auto rounded-2xl border border-slate-700 bg-obsidian-surface p-4 shadow-2xl">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <h2 class="text-base font-extrabold text-white">API Setup &amp; GitHub Deploy</h2>
+          <span class="rounded-md bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">Dual Vault</span>
+        </div>
+        <button type="button" id="btnCloseApiModal" class="min-h-[34px] rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-1 text-xs font-bold text-slate-300">&times; Close</button>
+      </div>
+
+      <!-- Gemini API Key -->
+      <div class="flex flex-col gap-2 rounded-xl border border-emerald-500/40 bg-obsidian-deep p-3">
+        <strong class="text-xs text-emerald-300">1. Google Gemini API Key &amp; Model</strong>
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <input type="password" id="inputGeminiKey" placeholder="AIzaSy..." autocomplete="off" class="sm:col-span-2 rounded-xl border border-slate-700 bg-obsidian-bg px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
+          <select id="selectGeminiModel" class="rounded-xl border border-emerald-500/40 bg-obsidian-bg px-2.5 py-2 font-mono text-xs font-bold text-emerald-200 outline-none">
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+            <option value="gemini-flash-latest">gemini-flash-latest</option>
+            <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+            <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btnSaveKeys" class="min-h-[34px] rounded-xl bg-emerald-500 px-3 py-1 text-xs font-extrabold text-slate-950 active:scale-95">Save All Keys</button>
+          <button type="button" id="btnTestGemini" class="min-h-[34px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300 active:scale-95">Test Gemini Key</button>
+        </div>
+        <div id="statusGeminiTest" class="font-mono text-[11px] text-slate-400"></div>
+      </div>
+
+      <!-- Odds API Key -->
+      <div class="flex flex-col gap-2 rounded-xl border border-sky-500/40 bg-obsidian-deep p-3">
+        <strong class="text-xs text-sky-300">2. The Odds API Key (DraftKings NCAAB)</strong>
+        <input type="password" id="inputOddsKey" placeholder="32-char API key..." autocomplete="off" class="rounded-xl border border-slate-700 bg-obsidian-bg px-3 py-2 font-mono text-xs text-white outline-none focus:border-sky-400" />
+      </div>
+
+      <!-- 1-Tap GitHub Direct Deploy -->
+      <div class="flex flex-col gap-2 rounded-xl border border-amber-500/40 bg-obsidian-deep p-3">
+        <strong class="text-xs text-amber-300">3. 1-Tap GitHub Direct Deploy</strong>
+        <input type="password" id="inputGithubPat" placeholder="GitHub PAT (github_pat_... or ghp_...)" autocomplete="off" class="rounded-xl border border-slate-700 bg-obsidian-bg px-3 py-2 font-mono text-xs text-white outline-none focus:border-amber-400" />
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <input type="text" id="inputGhRepoFull" placeholder="owner/repo" class="rounded-lg border border-slate-700 bg-obsidian-bg px-2.5 py-1.5 font-mono text-xs text-white outline-none" />
+          <input type="text" id="inputGhBranch" value="main" class="rounded-lg border border-slate-700 bg-obsidian-bg px-2.5 py-1.5 font-mono text-xs text-white outline-none" />
+          <input type="text" id="inputGhPath" value="index.html" class="rounded-lg border border-slate-700 bg-obsidian-bg px-2.5 py-1.5 font-mono text-xs text-white outline-none" />
+        </div>
+        <textarea id="txtDeployHtml" rows="2" placeholder="Leave blank to push THIS app's HTML directly, or paste updated HTML..." class="w-full rounded-xl border border-slate-700 bg-obsidian-bg p-2 font-mono text-[11px] text-slate-200 outline-none"></textarea>
+        <button type="button" id="btnPushGithub" class="min-h-[38px] w-fit rounded-xl border border-amber-400/60 bg-amber-500/20 px-4 py-1.5 text-xs font-extrabold text-amber-200 active:scale-95">&#128640; 1-Tap GitHub Direct Deploy</button>
+        <div id="statusGithubDeploy" class="font-mono text-[11px] text-slate-400"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== IMPORT LEDGER MODAL ==================== -->
+  <div id="importModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/80 p-3 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true">
+    <div class="flex w-full max-w-lg flex-col gap-3 rounded-2xl border border-slate-700 bg-obsidian-surface p-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-extrabold text-white">Import Ledger Backup JSON</h2>
+        <button type="button" id="btnCloseImportModal" class="rounded-lg border border-slate-700 bg-obsidian-deep px-2.5 py-1 text-xs font-bold text-slate-300">&times; Close</button>
+      </div>
+      <textarea id="txtImportJson" rows="5" placeholder="Paste exported ledger JSON here..." class="w-full rounded-xl border border-slate-700 bg-obsidian-deep p-2.5 font-mono text-xs text-white outline-none"></textarea>
+      <button type="button" id="btnConfirmImport" class="min-h-[40px] w-full rounded-xl bg-emerald-500 py-2 text-xs font-extrabold text-slate-950 active:scale-95">Restore Ledger</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. GLOBAL RUNTIME ERROR DIAGNOSTICS (iOS SAFARI SAFETY NET)
+      // =========================================================================
+      function showGlobalError(msg) {
+        try {
+          var banner = document.getElementById('globalErrorBanner');
+          var textEl = document.getElementById('globalErrorText');
+          if (banner && textEl) {
+            textEl.textContent = String(msg || 'Unknown runtime error');
+            banner.classList.remove('hidden');
+          }
+        } catch (_) {}
+      }
+
+      window.onerror = function (message, source, lineno, colno) {
+        showGlobalError(message + ' (Line ' + lineno + ':' + colno + ')');
+        return false;
+      };
+
+      window.onunhandledrejection = function (event) {
+        var reason = event && event.reason ? (event.reason.message || String(event.reason)) : 'Unhandled Promise Rejection';
+        showGlobalError('Async Error: ' + reason);
+      };
+
+      // =========================================================================
+      // 2. CONSTANTS & DEFAULTS
+      // =========================================================================
+      var APP_VERSION = 'v5.1.1';
+      var STATE_KEY = 'cbb_edge_state_v511';
+      var LEGACY_STATE_KEYS = ['cbb_edge_state_v51', 'cbb_edge_state_v50', 'cbb_edge_state_v45', 'cbb_edge_state_v44', 'cbb_edge_state_v43'];
+      var VAULT_LS_KEY = 'cbb_edge_credentials_permanent';
+      var IDB_NAME = 'CBBHighEdgeVaultDB';
+      var IDB_STORE = 'vault';
+      var RAW_DK_CACHE_KEY = 'cbb_edge_raw_dk_cache_v511';
+      var DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+      var MODEL_FALLBACK_CHAIN = ['gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.6-flash'];
+      var TIMEOUT_MS = 45000;
+      var DK_URL = 'https://sportsbook.draftkings.com/leagues/basketball/ncaab';
+
+      var isScanning = false;
+      var auditOpen = false;
+      var telemetryOpen = false;
+      var stopwatchTimer = null;
+      var stopwatchStart = 0;
+      var toastTimer = null;
+      var discoveredModel = '';
+      var cachedRawDkGames = [];
+
+      function getLocalDateStr(d) {
+        var dt = d instanceof Date ? d : new Date();
+        var y = dt.getFullYear();
+        var m = String(dt.getMonth() + 1).padStart(2, '0');
+        var day = String(dt.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      function createDefaults() {
+        return {
+          startingBankroll: 157.19,
+          dailyBudget: 90.00,
+          maxSingleBet: 35.00,
+          minEdge: 5.0,
+          stakeRounding: 0.50
+        };
+      }
+
+      function createStarterSlate(todayStr) {
+        return [
+          {
+            id: 'starter-creighton',
+            slateDate: todayStr,
+            matchup: 'Creighton vs. #25 Louisville',
+            tipTime: '10:30 PM EST',
+            selection: 'Creighton +5.5',
+            market: 'Spread',
+            line: 5.5,
+            odds: -107,
+            fairLine: 'Louisville -2.5',
+            fairProb: 58.4,
+            impliedProb: 51.7,
+            edge: 6.7,
+            verifiedLive: true,
+            angle: 'DK moved to +5.5 (-107). Creighton is 3-0 SU as an underdog this season with superior perimeter spacing.'
+          },
+          {
+            id: 'starter-lmu-ucsd',
+            slateDate: todayStr,
+            matchup: 'Loyola Marymount at UC San Diego',
+            tipTime: '10:00 PM EST',
+            selection: 'Over 153.5',
+            market: 'Total',
+            line: 153.5,
+            odds: -106,
+            fairLine: 'Total 159.0',
+            fairProb: 57.3,
+            impliedProb: 51.5,
+            edge: 5.8,
+            verifiedLive: true,
+            angle: 'Both teams rank Top 100 in lowest offensive turnover % with efficient half-court scoring; -106 vig clears floor.'
+          },
+          {
+            id: 'starter-highpoint',
+            slateDate: todayStr,
+            matchup: 'The Citadel at High Point',
+            tipTime: '2:00 PM EST',
+            selection: 'High Point -25.5',
+            market: 'Spread',
+            line: -25.5,
+            odds: -104,
+            fairLine: 'High Point -29.5',
+            fairProb: 56.6,
+            impliedProb: 51.0,
+            edge: 5.6,
+            verifiedLive: true,
+            angle: 'Top-100 offense & defense vs. Bottom-60 Citadel profile; -104 juice lowers breakeven to 51.0%.'
+          }
+        ];
+      }
+
+      var appState = {
+        version: 511,
+        startingBankroll: 157.19,
+        dailyBudget: 90.00,
+        maxSingleBet: 35.00,
+        minEdge: 5.0,
+        stakeRounding: 0.50,
+        slateDate: getLocalDateStr(),
+        slate: [],
+        rejected: [],
+        customStakes: {},
+        picks: []
+      };
+
+      var secrets = {
+        geminiKey: '',
+        geminiModel: DEFAULT_MODEL,
+        oddsKey: '',
+        githubPat: '',
+        githubOwner: '',
+        githubRepo: '',
+        githubBranch: 'main',
+        githubPath: 'index.html'
+      };
+
+      // =========================================================================
+      // 3. UTILITIES (SAFE ESCAPE, CLIPBOARD, TOAST, TELEMETRY)
+      // =========================================================================
+      function escapeHtml(str) {
+        return String(str === null || str === undefined ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = String(msg || '');
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2800);
+      }
+
+      function copyToClipboard(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = String(text || '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function appendLog(msg) {
+        var box = document.getElementById('telemetryLogBox');
+        if (!box) return;
+        var ts = new Date().toLocaleTimeString('en-US', { hour12: false });
+        box.textContent += '\n[' + ts + '] ' + msg;
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function formatOdds(odds) {
+        var n = Number(odds);
+        if (!Number.isFinite(n)) return '-110';
+        return n > 0 ? '+' + n : String(n);
+      }
+
+      function americanToImplied(odds) {
+        var n = Number(odds);
+        if (!Number.isFinite(n) || n === 0) return 52.38;
+        if (n < 0) return ((-n) / ((-n) + 100)) * 100;
+        return (100 / (n + 100)) * 100;
+      }
+
+      function calcProfit(stake, odds) {
+        var s = Number(stake) || 0;
+        var o = Number(odds) || -110;
+        if (s <= 0) return 0;
+        return o > 0 ? s * (o / 100) : s * (100 / Math.abs(o));
+      }
+
+      function roundToStep(val, step) {
+        var st = Number(step) > 0 ? Number(step) : 0.50;
+        return Math.max(0, Math.round(val / st) * st);
+      }
+
+      function migrateModelName(m) {
+        var clean = String(m || '').trim().replace(/^models\//, '');
+        if (!clean || /^gemini-(1\.5|2\.0|2\.5)/i.test(clean)) return DEFAULT_MODEL;
+        return clean;
+      }
+
+      function extractLineNumber(sel) {
+        var m = String(sel || '').match(/([+-]?\d+(?:\.\d+)?)/);
+        return m ? Number(m[1]) : 0;
+      }
+
+      // =========================================================================
+      // 4. ISOLATED PERSISTENCE & DUAL VAULT (localStorage + IndexedDB)
+      // =========================================================================
+      function saveState() {
+        try {
+          localStorage.setItem(STATE_KEY, JSON.stringify(appState));
+        } catch (_) {}
+      }
+
+      function loadStateSafe() {
+        try {
+          var raw = localStorage.getItem(STATE_KEY);
+          if (!raw) {
+            for (var i = 0; i < LEGACY_STATE_KEYS.length; i++) {
+              raw = localStorage.getItem(LEGACY_STATE_KEYS[i]);
+              if (raw) break;
+            }
+          }
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              if (Number.isFinite(Number(parsed.startingBankroll))) appState.startingBankroll = Number(parsed.startingBankroll);
+              if (Number.isFinite(Number(parsed.dailyBudget))) appState.dailyBudget = Number(parsed.dailyBudget);
+              if (Number.isFinite(Number(parsed.maxSingleBet))) appState.maxSingleBet = Number(parsed.maxSingleBet);
+              if (Number.isFinite(Number(parsed.minEdge))) appState.minEdge = Number(parsed.minEdge);
+              if (Number.isFinite(Number(parsed.stakeRounding)) && Number(parsed.stakeRounding) > 0) appState.stakeRounding = Number(parsed.stakeRounding);
+              if (Array.isArray(parsed.picks)) appState.picks = parsed.picks;
+              if (Array.isArray(parsed.slate) && parsed.slateDate === getLocalDateStr()) {
+                appState.slate = parsed.slate;
+                appState.rejected = Array.isArray(parsed.rejected) ? parsed.rejected : [];
+                appState.customStakes = parsed.customStakes && typeof parsed.customStakes === 'object' ? parsed.customStakes : {};
+              }
+            }
+          }
+        } catch (err) {
+          appendLog('State recovery triggered: ' + err.message);
+        }
+
+        // Seed today's starter slate if empty
+        var todayStr = getLocalDateStr();
+        appState.slateDate = todayStr;
+        if (!Array.isArray(appState.slate) || appState.slate.length === 0) {
+          appState.slate = createStarterSlate(todayStr);
+        }
+
+        try {
+          var cached = localStorage.getItem(RAW_DK_CACHE_KEY);
+          if (cached) {
+            var arr = JSON.parse(cached);
+            if (Array.isArray(arr)) cachedRawDkGames = arr;
+          }
+        } catch (_) {}
+      }
+
+      function openVaultDb() {
+        return new Promise(function (resolve, reject) {
+          if (!window.indexedDB) { reject(new Error('No IDB')); return; }
+          var req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = function (e) {
+            var db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+          };
+          req.onsuccess = function (e) { resolve(e.target.result); };
+          req.onerror = function () { reject(new Error('IDB open error')); };
+        });
+      }
+
+      function saveSecrets() {
+        secrets.geminiModel = migrateModelName(secrets.geminiModel);
+        try { localStorage.setItem(VAULT_LS_KEY, JSON.stringify(secrets)); } catch (_) {}
+        openVaultDb().then(function (db) {
+          var tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(secrets, 'credentials');
+        }).catch(function () {});
+        updateApiIndicators();
+      }
+
+      function loadSecretsSafe() {
+        try {
+          var raw = localStorage.getItem(VAULT_LS_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              Object.keys(secrets).forEach(function (k) {
+                if (typeof parsed[k] === 'string' && parsed[k].trim()) secrets[k] = parsed[k].trim();
+              });
+            }
+          }
+        } catch (_) {}
+        secrets.geminiModel = migrateModelName(secrets.geminiModel);
+
+        // Hydrate from IndexedDB asynchronously if available
+        openVaultDb().then(function (db) {
+          var tx = db.transaction(IDB_STORE, 'readonly');
+          var req = tx.objectStore(IDB_STORE).get('credentials');
+          req.onsuccess = function () {
+            var idbVal = req.result;
+            if (idbVal && typeof idbVal === 'object') {
+              var changed = false;
+              Object.keys(secrets).forEach(function (k) {
+                if (!secrets[k] && typeof idbVal[k] === 'string' && idbVal[k].trim()) {
+                  secrets[k] = idbVal[k].trim();
+                  changed = true;
+                }
+              });
+              secrets.geminiModel = migrateModelName(secrets.geminiModel);
+              if (changed) saveSecrets();
+              updateApiIndicators();
+            }
+          };
+        }).catch(function () {});
+      }
+
+      // =========================================================================
+      // 5. BANKROLL & EDGE-WEIGHTED SIZING MATH
+      // =========================================================================
+      function computeRollingBankroll() {
+        var realized = 0;
+        appState.picks.forEach(function (p) {
+          if (p.result === 'W') realized += calcProfit(p.stake, p.odds);
+          else if (p.result === 'L') realized -= (Number(p.stake) || 0);
+        });
+        return {
+          base: Number(appState.startingBankroll) || 157.19,
+          realized: realized,
+          rolling: Math.max(0, (Number(appState.startingBankroll) || 157.19) + realized)
+        };
+      }
+
+      function getQualifiedGames() {
+        var floor = Number(appState.minEdge) || 5.0;
+        return appState.slate.filter(function (g) { return Number(g.edge) > floor; });
+      }
+
+      function computeStakes(games) {
+        var map = {};
+        if (!games.length) return map;
+        var dailyCap = Number(appState.dailyBudget) || 90.0;
+        var maxBet = Number(appState.maxSingleBet) || 0;
+        var step = Number(appState.stakeRounding) || 0.50;
+        var totalEdge = games.reduce(function (acc, g) { return acc + Math.max(0.1, Number(g.edge) || 0.1); }, 0);
+
+        games.forEach(function (g) {
+          var weight = Math.max(0.1, Number(g.edge) || 0.1) / totalEdge;
+          var rawStake = dailyCap * weight;
+          if (maxBet > 0 && rawStake > maxBet) rawStake = maxBet;
+          map[g.id] = roundToStep(rawStake, step);
+        });
+        return map;
+      }
+
+      // =========================================================================
+      // 6. STAGE 1 (ODDS API) & GEMINI DUAL-TRACK ENGINE
+      // =========================================================================
+      function parseSafeJson(text) {
+        var s = String(text || '').trim();
+        var fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+        if (fence && fence[1]) s = fence[1].trim();
+        var firstBrace = s.indexOf('{');
+        var firstBracket = s.indexOf('[');
+        var start = -1;
+        if (firstBrace >= 0 && firstBracket >= 0) start = Math.min(firstBrace, firstBracket);
+        else start = Math.max(firstBrace, firstBracket);
+        if (start > 0) s = s.slice(start);
+        var lastBrace = s.lastIndexOf('}');
+        var lastBracket = s.lastIndexOf(']');
+        var end = Math.max(lastBrace, lastBracket);
+        if (end >= 0) s = s.slice(0, end + 1);
+        return JSON.parse(s);
+      }
+
+      async function fetchDraftKingsPreTip() {
+        var key = secrets.oddsKey.trim();
+        if (!key) throw new Error('Missing The Odds API key');
+        var url = 'https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?regions=us&markets=spreads,totals&oddsFormat=american&bookmakers=draftkings&apiKey=' + encodeURIComponent(key);
+        var res = await fetch(url);
+        var data = await res.json();
+        if (!res.ok) throw new Error('Odds API HTTP ' + res.status + ': ' + (data && data.message ? data.message : res.statusText));
+
+        var now = Date.now();
+        var upcoming = [];
+        (Array.isArray(data) ? data : []).forEach(function (ev) {
+          var tipMs = Date.parse(ev.commence_time || '');
+          if (!Number.isFinite(tipMs) || tipMs <= now) return;
+          var dk = (ev.bookmakers || []).find(function (b) { return b.key === 'draftkings'; });
+          if (!dk) return;
+          var spMkt = (dk.markets || []).find(function (m) { return m.key === 'spreads'; });
+          var totMkt = (dk.markets || []).find(function (m) { return m.key === 'totals'; });
+          var awaySp = spMkt && spMkt.outcomes ? spMkt.outcomes.find(function (o) { return o.name === ev.away_team; }) : null;
+          var homeSp = spMkt && spMkt.outcomes ? spMkt.outcomes.find(function (o) { return o.name === ev.home_team; }) : null;
+          var overOut = totMkt && totMkt.outcomes ? totMkt.outcomes.find(function (o) { return o.name === 'Over'; }) : null;
+          var underOut = totMkt && totMkt.outcomes ? totMkt.outcomes.find(function (o) { return o.name === 'Under'; }) : null;
+
+          upcoming.push({
+            id: String(ev.id),
+            matchup: ev.away_team + ' at ' + ev.home_team,
+            tipTime: new Date(tipMs).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }),
+            awaySpread: awaySp ? (awaySp.name + ' ' + (awaySp.point > 0 ? '+' : '') + awaySp.point + ' (' + formatOdds(awaySp.price) + ')') : '',
+            homeSpread: homeSp ? (homeSp.name + ' ' + (homeSp.point > 0 ? '+' : '') + homeSp.point + ' (' + formatOdds(homeSp.price) + ')') : '',
+            total: overOut && underOut ? ('O/U ' + overOut.point + ' (O ' + formatOdds(overOut.price) + ' / U ' + formatOdds(underOut.price) + ')') : ''
+          });
+        });
+
+        cachedRawDkGames = upcoming;
+        try { localStorage.setItem(RAW_DK_CACHE_KEY, JSON.stringify(upcoming)); } catch (_) {}
+        return upcoming;
+      }
+
+      async function discoverFlashModel(apiKey) {
+        var res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(apiKey));
+        var data = await res.json();
+        if (!res.ok) throw new Error('ListModels HTTP ' + res.status);
+        var models = (data.models || []).map(function (m) { return String(m.name || '').replace(/^models\//, ''); });
+        var found = models.find(function (m) { return /gemini-3.*flash/i.test(m); }) || models.find(function (m) { return /flash/i.test(m) && !/1\.5|2\.0|2\.5/.test(m); });
+        if (!found) throw new Error('No supported Flash model found');
+        return found;
+      }
+
+      async function singleGeminiCall(opts) {
+        var model = migrateModelName(opts.model);
+        var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(opts.apiKey);
+        var genCfg = { temperature: 0.15, maxOutputTokens: opts.maxTokens || 4096 };
+        if (opts.expectJson && !opts.useSearch) genCfg.responseMimeType = 'application/json';
+        if (!opts.omitThinking) genCfg.thinkingConfig = { thinkingBudget: 0 };
+
+        var payload = { contents: [{ parts: [{ text: opts.prompt }] }], generationConfig: genCfg };
+        if (opts.useSearch) payload.tools = [{ google_search: {} }];
+
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, opts.timeoutMs || TIMEOUT_MS);
+        var t0 = performance.now();
+
+        try {
+          var res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: ctrl.signal
+          });
+          var ms = Math.round(performance.now() - t0);
+          var data = null;
+          try { data = await res.json(); } catch (_) {}
+
+          if (res.status === 400 && !opts.omitThinking) {
+            clearTimeout(timer);
+            appendLog('HTTP 400 with thinkingConfig on ' + model + ' — retrying without thinkingConfig');
+            return await singleGeminiCall(Object.assign({}, opts, { omitThinking: true }));
+          }
+
+          if (!res.ok) {
+            var err = new Error('HTTP ' + res.status + ' (' + model + '): ' + (data && data.error && data.error.message ? data.error.message : res.statusText));
+            err.httpStatus = res.status;
+            throw err;
+          }
+
+          var rawText = ((data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [])
+            .map(function (p) { return p.text || ''; }).join('\n').trim();
+          return { rawText: rawText, httpStatus: res.status, model: model, latencyMs: ms };
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            var tErr = new Error('Timed out after ' + ((opts.timeoutMs || TIMEOUT_MS) / 1000) + 's (' + model + ')');
+            tErr.httpStatus = 408;
+            throw tErr;
+          }
+          throw err;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function callGeminiWithFallback(opts) {
+        var key = secrets.geminiKey.trim();
+        if (!key) throw new Error('Missing Gemini API key');
+        var list = [migrateModelName(opts.preferredModel || discoveredModel || secrets.geminiModel)].concat(MODEL_FALLBACK_CHAIN);
+        var unique = list.filter(function (v, i, a) { return v && a.indexOf(v) === i; });
+        var lastErr = null;
+        var all404 = true;
+
+        for (var i = 0; i < unique.length; i++) {
+          var m = unique[i];
+          try {
+            appendLog((opts.label || 'Gemini') + ' -> ' + m + ' (' + (opts.useSearch ? 'google_search' : 'JSON') + ')');
+            var res = await singleGeminiCall({
+              apiKey: key,
+              model: m,
+              prompt: opts.prompt,
+              expectJson: opts.expectJson,
+              useSearch: opts.useSearch,
+              timeoutMs: opts.timeoutMs || TIMEOUT_MS,
+              maxTokens: opts.maxTokens || 4096
+            });
+            discoveredModel = res.model;
+            secrets.geminiModel = res.model;
+            saveSecrets();
+            return {
+              parsed: opts.expectJson ? parseSafeJson(res.rawText) : res.rawText,
+              httpStatus: res.httpStatus,
+              model: res.model,
+              latencyMs: res.latencyMs
+            };
+          } catch (err) {
+            lastErr = err;
+            if (err.httpStatus !== 404) all404 = false;
+            appendLog(m + ' failed: ' + err.message);
+          }
+        }
+
+        if (all404) {
+          var found = await discoverFlashModel(key);
+          appendLog('ListModels discovered: ' + found);
+          var retry = await singleGeminiCall({
+            apiKey: key,
+            model: found,
+            prompt: opts.prompt,
+            expectJson: opts.expectJson,
+            useSearch: opts.useSearch,
+            timeoutMs: opts.timeoutMs || TIMEOUT_MS,
+            maxTokens: opts.maxTokens || 4096
+          });
+          discoveredModel = retry.model;
+          secrets.geminiModel = retry.model;
+          saveSecrets();
+          return {
+            parsed: opts.expectJson ? parseSafeJson(retry.rawText) : retry.rawText,
+            httpStatus: retry.httpStatus,
+            model: retry.model,
+            latencyMs: retry.latencyMs
+          };
+        }
+        throw lastErr || new Error('Gemini call failed');
+      }
+
+      // =========================================================================
+      // 7. 3-STAGE DUAL-TRACK + SEQUENTIAL GROUNDED VERIFICATION PIPELINE
+      // =========================================================================
+      function setProgress(text, pct) {
+        var wrap = document.getElementById('pipelineProgressWrap');
+        var st = document.getElementById('pipelineProgressStage');
+        var pEl = document.getElementById('pipelineProgressPct');
+        var bar = document.getElementById('pipelineProgressBar');
+        if (wrap) wrap.classList.remove('hidden');
+        if (st) st.textContent = text;
+        if (pEl) pEl.textContent = pct + '%';
+        if (bar) bar.style.width = pct + '%';
+      }
+
+      function setStep(num, stateText, detailText) {
+        var s = document.getElementById('step' + num + 'State');
+        var d = document.getElementById('step' + num + 'Detail');
+        if (s) s.textContent = stateText;
+        if (d) d.textContent = detailText;
+      }
+
+      async function runDualTrackScan() {
+        if (isScanning) return;
+        if (!secrets.oddsKey.trim() || !secrets.geminiKey.trim()) {
+          openApiModal();
+          showToast('Enter both Odds API & Gemini API keys first.');
+          return;
+        }
+
+        isScanning = true;
+        document.getElementById('btnRunLiveHeader').disabled = true;
+        document.getElementById('btnRunLiveMain').disabled = true;
+        document.getElementById('scanErrorBanner').classList.add('hidden');
+
+        stopwatchStart = performance.now();
+        var swEl = document.getElementById('pipelineStopwatch');
+        swEl.classList.remove('hidden');
+        clearInterval(stopwatchTimer);
+        stopwatchTimer = setInterval(function () {
+          swEl.textContent = ((performance.now() - stopwatchStart) / 1000).toFixed(1) + 's';
+        }, 100);
+
+        try {
+          var todayStr = getLocalDateStr();
+          var floor = Number(appState.minEdge) || 5.0;
+
+          // STAGE 1: Live DraftKings Pre-Tip Odds
+          setProgress('Stage 1: Fetching live DraftKings pre-tip odds...', 15);
+          setStep(1, 'Fetching...', 'Pulling NCAAB DraftKings spreads & totals');
+          var dkGames = await fetchDraftKingsPreTip();
+          setStep(1, dkGames.length + ' Pre-Tip', 'Cached ' + dkGames.length + ' live DraftKings games');
+          appendLog('Stage 1: ' + dkGames.length + ' pre-tip DraftKings games loaded.');
+
+          if (!dkGames.length) {
+            showToast('0 pre-tip DraftKings games found right now.');
+            setProgress('Complete (0 Pre-Tip Games)', 100);
+            return;
+          }
+
+          var snapMap = {};
+          dkGames.forEach(function (g) { snapMap[g.id] = g; });
+
+          // STAGE 2: Dual-Track Shortlist (Track A Math + Track B Global News Radar)
+          setProgress('Stage 2: Track A (Math) + Track B (News Radar)...', 35);
+          setStep(2, 'Running...', 'Track A JSON + Track B google_search');
+
+          var trackAPrompt = 'You are a sharp NCAA D-I CBB quant bettor. Triage all ' + dkGames.length + ' pre-tip DraftKings games below and shortlist the top 5-6 efficiency/situational candidates (>=3.5% raw edge). Return ONLY valid JSON: {"shortlist":[{"id":"exact id","matchup":"Away at Home","selection":"Team -3.5 or Over/Under 145.5","reason":"1 sentence"}]}\nGames:\n' + JSON.stringify(dkGames);
+
+          var trackBPrompt = 'Search live college basketball news for today (' + todayStr + '): breaking injury reports, late scratches, key returns, and sharp betting steam. Cross-reference against these DraftKings matchups:\n' + dkGames.map(function (g) { return g.id + ': ' + g.matchup + ' (' + g.awaySpread + ' | ' + g.total + ')'; }).join('\n') + '\nFlag up to 3 games with material injury or steam news. Output ONLY raw JSON: {"flagged":[{"id":"exact id","newsSummary":"concise finding"}]}';
+
+          var results = await Promise.all([
+            callGeminiWithFallback({ prompt: trackAPrompt, expectJson: true, useSearch: false, label: 'Track A Math' }),
+            callGeminiWithFallback({ prompt: trackBPrompt, expectJson: true, useSearch: true, label: 'Track B News' }).catch(function (e) {
+              appendLog('Track B warning (non-fatal): ' + e.message);
+              return { parsed: { flagged: [] } };
+            })
+          ]);
+
+          var mathList = Array.isArray(results[0].parsed && results[0].parsed.shortlist) ? results[0].parsed.shortlist : [];
+          var newsList = Array.isArray(results[1].parsed && results[1].parsed.flagged) ? results[1].parsed.flagged : [];
+
+          var finalists = [];
+          var seen = {};
+          newsList.forEach(function (n) {
+            if (snapMap[n.id] && !seen[n.id] && finalists.length < 8) {
+              seen[n.id] = true;
+              finalists.push({ id: n.id, game: snapMap[n.id], hint: n.newsSummary || 'News Radar' });
+            }
+          });
+          mathList.forEach(function (m) {
+            if (snapMap[m.id] && !seen[m.id] && finalists.length < 8) {
+              seen[m.id] = true;
+              finalists.push({ id: m.id, game: snapMap[m.id], hint: m.reason || 'Math Triage', pick: m.selection || '' });
+            }
+          });
+
+          setStep(2, finalists.length + ' Finalists', 'Math: ' + mathList.length + ' • News Radar: ' + newsList.length);
+          appendLog('Stage 2: ' + finalists.length + ' finalists promoted to Stage 3.');
+
+          // STAGE 3: Sequential Grounded Verification (2-3 games per call)
+          var verified = [];
+          var rejected = [];
+          var chunkSize = 3;
+          var totalChunks = Math.ceil(finalists.length / chunkSize);
+
+          for (var c = 0; c < totalChunks; c++) {
+            var chunk = finalists.slice(c * chunkSize, (c + 1) * chunkSize);
+            var pct = Math.round(50 + ((c + 1) / Math.max(1, totalChunks)) * 46);
+            setProgress('Stage 3: Verifying Batch ' + (c + 1) + '/' + totalChunks + '...', pct);
+            setStep(3, 'Batch ' + (c + 1) + '/' + totalChunks, 'Live 2026-27 records, injuries & steam');
+
+            var vPrompt = 'Use live Google Search to verify EACH of these ' + chunk.length + ' CBB games for ' + todayStr + '. Check 2026-27 records, recent scores, injuries, and sharp steam. Auto-reject stale traps by setting "rejected":true and "rejectReason". For passing plays using EXACT DraftKings line & odds, calculate fairProb, impliedProb, and edge = fairProb - impliedProb. Output ONLY raw JSON: {"verified":[{"id":"exact id","matchup":"Away at Home","selection":"Team +5.5","market":"Spread or Total","odds":-110,"fairLine":"Team -2.5","fairProb":58.4,"impliedProb":52.4,"edge":6.0,"rejected":false,"rejectReason":"","angle":"1-2 sentence verified rationale"}]}\nGames:\n' + JSON.stringify(chunk);
+
+            var vRes = await callGeminiWithFallback({ prompt: vPrompt, expectJson: true, useSearch: true, label: 'Stage 3 Batch ' + (c + 1) });
+            var vArr = Array.isArray(vRes.parsed && vRes.parsed.verified) ? vRes.parsed.verified : [];
+
+            vArr.forEach(function (item) {
+              var src = snapMap[item.id] || {};
+              var edgeVal = Number(item.edge) || 0;
+              var entry = {
+                id: String(item.id || ('pick-' + Date.now() + '-' + Math.random())),
+                slateDate: todayStr,
+                matchup: item.matchup || src.matchup || 'Matchup',
+                tipTime: src.tipTime || 'Today',
+                selection: item.selection || 'Pick',
+                market: item.market || 'Spread',
+                line: extractLineNumber(item.selection),
+                odds: Number(item.odds) || -110,
+                fairLine: item.fairLine || 'N/A',
+                fairProb: Number(item.fairProb) || 55.0,
+                impliedProb: Number(item.impliedProb) || americanToImplied(item.odds),
+                edge: edgeVal,
+                verifiedLive: !item.rejected && edgeVal > floor,
+                angle: item.rejected ? ('[REJECTED] ' + (item.rejectReason || item.angle || 'Failed live verification')) : (item.angle || 'Verified live 2026-27 edge.')
+              };
+              if (!item.rejected && edgeVal > floor) verified.push(entry);
+              else rejected.push(entry);
+            });
+          }
+
+          appState.slate = verified;
+          appState.rejected = rejected;
+          appState.customStakes = {};
+          saveState();
+          renderAll();
+
+          var elapsed = ((performance.now() - stopwatchStart) / 1000).toFixed(1);
+          setStep(3, verified.length + ' Verified', verified.length + ' passed • ' + rejected.length + ' rejected');
+          setProgress('Complete in ' + elapsed + 's', 100);
+          showToast('Scan complete: ' + verified.length + ' verified pick(s)!');
+        } catch (err) {
+          document.getElementById('scanErrorBanner').classList.remove('hidden');
+          document.getElementById('scanErrorBanner').classList.add('flex');
+          document.getElementById('scanErrorCode').textContent = err.httpStatus ? ('HTTP ' + err.httpStatus) : 'Error';
+          document.getElementById('scanErrorDetail').textContent = err.message || String(err);
+          appendLog('Scan Error: ' + (err.message || err));
+          showToast('Scan failed: ' + (err.message || err));
+        } finally {
+          clearInterval(stopwatchTimer);
+          isScanning = false;
+          document.getElementById('btnRunLiveHeader').disabled = false;
+          document.getElementById('btnRunLiveMain').disabled = false;
+        }
+      }
+
+      // =========================================================================
+      // 8. RENDERING
+      // =========================================================================
+      function updateApiIndicators() {
+        var ready = Boolean(secrets.oddsKey && secrets.geminiKey);
+        var dot = document.getElementById('apiDot');
+        if (dot) dot.className = 'inline-block h-2 w-2 rounded-full ' + (ready ? 'bg-emerald-400' : 'bg-amber-400');
+        var badge = document.getElementById('pipelineActiveModelBadge');
+        if (badge) badge.textContent = 'Model: ' + migrateModelName(secrets.geminiModel);
+      }
+
+      function renderAll() {
+        try {
+          var bank = computeRollingBankroll();
+          var qualified = getQualifiedGames();
+          var stakesMap = computeStakes(qualified);
+          var floor = Number(appState.minEdge) || 5.0;
+          var dailyBudget = Number(appState.dailyBudget) || 90.0;
+
+          var totalStaked = 0;
+          qualified.forEach(function (g) {
+            var st = Object.prototype.hasOwnProperty.call(appState.customStakes, g.id) ? Number(appState.customStakes[g.id]) : (stakesMap[g.id] || 0);
+            totalStaked += st;
+          });
+          var remaining = Math.max(0, dailyBudget - totalStaked);
+          var avgEdge = qualified.length ? (qualified.reduce(function (a, g) { return a + (Number(g.edge) || 0); }, 0) / qualified.length) : 0;
+
+          document.getElementById('kpiBankroll').textContent = '$' + bank.rolling.toFixed(2);
+          document.getElementById('kpiDailyBudget').textContent = '$' + dailyBudget.toFixed(2);
+          document.getElementById('kpiAvgEdge').textContent = '+' + avgEdge.toFixed(1) + '%';
+          document.getElementById('kpiBudgetRemaining').innerHTML = '$' + remaining.toFixed(2) + ' <span class="text-[10px] font-semibold text-slate-400">/ $' + dailyBudget.toFixed(2) + '</span>';
+          document.getElementById('headerEdgeBadge').textContent = 'Floor: >' + floor.toFixed(1) + '%';
+          document.getElementById('navEdgeSub').textContent = '(>' + floor.toFixed(1) + '%)';
+          document.getElementById('qualifiedCountHeader').textContent = "Today's Card (>" + floor.toFixed(1) + '% Edge) — ' + qualified.length + ' Active';
+          document.getElementById('activeSlateDateBadge').textContent = 'Slate: ' + appState.slateDate;
+          document.getElementById('cachedDkCount').textContent = String(cachedRawDkGames.length);
+
+          // Sync Rules Inputs
+          document.getElementById('cfgStartingBankroll').value = appState.startingBankroll;
+          document.getElementById('cfgDailyBudget').value = appState.dailyBudget;
+          document.getElementById('cfgMaxSingleBet').value = appState.maxSingleBet;
+          document.getElementById('cfgMinEdge').value = appState.minEdge;
+          document.getElementById('cfgStakeRounding').value = appState.stakeRounding;
+
+          // Render Qualifying Cards
+          var container = document.getElementById('qualifiedPicksContainer');
+          if (!qualified.length) {
+            container.innerHTML = '<div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-6 text-center"><div class="text-sm font-extrabold text-white">No Active Picks Above &gt;' + floor.toFixed(1) + '% Edge</div><p class="mt-1 text-xs text-slate-400">Tap <strong>Run Live</strong> to scan DraftKings or paste picks in <strong>AI Sync &amp; Bridge</strong>.</p></div>';
+          } else {
+            container.innerHTML = qualified.map(function (g) {
+              var autoStake = stakesMap[g.id] || 0;
+              var stake = Object.prototype.hasOwnProperty.call(appState.customStakes, g.id) ? Number(appState.customStakes[g.id]) : autoStake;
+              var profit = calcProfit(stake, g.odds);
+              var payout = stake + profit;
+              return '<article class="flex flex-col gap-2.5 rounded-2xl border border-emerald-500/35 bg-obsidian-surface p-3.5 shadow-lg">' +
+                '<div class="flex flex-wrap items-start justify-between gap-2">' +
+                  '<div>' +
+                    '<div class="text-xs font-semibold text-slate-400">' + escapeHtml(g.matchup) + ' &bull; ' + escapeHtml(g.tipTime) + '</div>' +
+                    '<div class="mt-0.5 flex flex-wrap items-center gap-2">' +
+                      '<span class="text-base font-black text-white">' + escapeHtml(g.selection) + '</span>' +
+                      '<span class="rounded-lg border border-slate-700 bg-obsidian-deep px-2 py-0.5 font-mono text-xs font-bold text-slate-200">' + formatOdds(g.odds) + '</span>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="flex flex-col items-end gap-1">' +
+                    '<span class="rounded-full border border-sky-400/50 bg-sky-500/20 px-2 py-0.5 text-[10px] font-extrabold text-sky-200">' + (g.verifiedLive ? '&#10003; Verified Live' : 'Model Evaluated') + '</span>' +
+                    '<span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-emerald-300">+' + Number(g.edge).toFixed(1) + '% Edge &bull; Fair: ' + escapeHtml(g.fairLine) + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="grid grid-cols-3 gap-2 rounded-xl border border-slate-800 bg-obsidian-deep px-3 py-2 font-mono text-[11px]">' +
+                  '<div><span class="text-slate-400">Model:</span> <strong class="text-emerald-400">' + Number(g.fairProb).toFixed(1) + '%</strong></div>' +
+                  '<div class="text-center"><span class="text-slate-400">DK Imp:</span> <strong class="text-slate-200">' + Number(g.impliedProb).toFixed(1) + '%</strong></div>' +
+                  '<div class="text-right"><span class="text-slate-400">Edge:</span> <strong class="text-emerald-400">+' + Number(g.edge).toFixed(1) + '%</strong></div>' +
+                '</div>' +
+                '<div class="rounded-xl border border-slate-800 bg-obsidian-deep/70 p-2.5 text-xs leading-relaxed text-slate-300">' + escapeHtml(g.angle) + '</div>' +
+                '<div class="grid grid-cols-1 items-center gap-2 rounded-xl border border-slate-800 bg-obsidian-deep p-2.5 sm:grid-cols-3">' +
+                  '<div>' +
+                    '<div class="mb-1 text-[10px] font-bold uppercase text-slate-400">$ Stake (Auto: $' + autoStake.toFixed(2) + ')</div>' +
+                    '<div class="flex items-center gap-1.5">' +
+                      '<span class="font-mono text-sm font-extrabold text-emerald-400">$</span>' +
+                      '<input type="number" step="' + appState.stakeRounding + '" min="0" value="' + stake.toFixed(2) + '" data-stake-input="' + escapeHtml(g.id) + '" class="w-24 rounded-lg border border-slate-700 bg-obsidian-surface px-2 py-1 font-mono text-sm font-extrabold text-white outline-none focus:border-amber-400" />' +
+                      '<button type="button" data-reset-stake="' + escapeHtml(g.id) + '" class="rounded-lg border border-slate-700 bg-obsidian-surface px-2 py-1 text-[11px] font-bold text-slate-300">Reset</button>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="flex items-center justify-between sm:block sm:text-right"><div class="text-[10px] font-bold uppercase text-slate-400">Est. Profit</div><div class="font-mono text-sm font-extrabold text-emerald-400">+$' + profit.toFixed(2) + '</div></div>' +
+                  '<div class="flex items-center justify-between sm:block sm:text-right"><div class="text-[10px] font-bold uppercase text-slate-400">Est. Payout</div><div class="font-mono text-sm font-extrabold text-white">$' + payout.toFixed(2) + '</div></div>' +
+                '</div>' +
+                '<div class="grid grid-cols-1 gap-2 sm:grid-cols-3">' +
+                  '<button type="button" data-bet-dk="' + escapeHtml(g.id) + '" class="sm:col-span-2 min-h-[40px] rounded-xl bg-gradient-to-b from-lime-500 to-green-600 px-3 py-2 text-xs font-extrabold text-slate-950 active:scale-95">&#127942; Bet on DraftKings (Copy $' + stake.toFixed(2) + ' Stake) &rarr;</button>' +
+                  '<button type="button" data-log-single="' + escapeHtml(g.id) + '" class="min-h-[40px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2 text-xs font-extrabold text-emerald-300 active:scale-95">Lock &amp; Log</button>' +
+                '</div>' +
+              '</article>';
+            }).join('');
+          }
+
+          // Render Audit / Rejected Tray
+          var auditList = appState.rejected.concat(appState.slate.filter(function (g) { return Number(g.edge) <= floor; }));
+          document.getElementById('auditCountBadge').textContent = String(auditList.length);
+          var auditEl = document.getElementById('auditListContainer');
+          auditEl.classList.toggle('hidden', !auditOpen);
+          auditEl.classList.toggle('flex', auditOpen);
+          document.getElementById('auditChevron').innerHTML = auditOpen ? 'Hide &#9652;' : 'Show &#9662;';
+          auditEl.innerHTML = auditList.length ? auditList.map(function (g) {
+            return '<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-obsidian-deep p-2.5">' +
+              '<div><div class="text-xs font-bold text-slate-200">' + escapeHtml(g.matchup) + ' &mdash; <span class="font-mono text-slate-400">' + escapeHtml(g.selection) + '</span></div>' +
+              '<div class="mt-0.5 text-[11px] text-slate-400">' + escapeHtml(g.angle) + '</div></div>' +
+              '<span class="rounded-full border border-rose-500/40 bg-rose-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-rose-300">+' + Number(g.edge).toFixed(1) + '%</span>' +
+            '</div>';
+          }).join('') : '<div class="rounded-xl border border-slate-800 bg-obsidian-deep p-3 text-center text-xs text-slate-400">No rejected or passed games in Audit Tray.</div>';
+
+          renderTracker(bank);
+          updateApiIndicators();
+        } catch (err) {
+          showGlobalError('Render Error: ' + err.message);
+        }
+      }
+
+      function renderTracker(bank) {
+        var w = 0, l = 0, p = 0, risk = 0, clvSum = 0, clvCount = 0;
+        appState.picks.forEach(function (pk) {
+          if (pk.result === 'W') { w++; risk += Number(pk.stake) || 0; }
+          else if (pk.result === 'L') { l++; risk += Number(pk.stake) || 0; }
+          else if (pk.result === 'P') { p++; }
+          if (pk.closingLine !== null && pk.closingLine !== undefined && pk.closingLine !== '') {
+            clvSum += (Number(pk.line) - Number(pk.closingLine));
+            clvCount++;
+          }
+        });
+        var wr = (w + l) > 0 ? (w / (w + l)) * 100 : 0;
+        var roi = risk > 0 ? (bank.realized / risk) * 100 : 0;
+        var avgClv = clvCount > 0 ? (clvSum / clvCount) : 0;
+
+        document.getElementById('trkRecord').textContent = w + '-' + l + '-' + p;
+        document.getElementById('trkWinRateRoi').textContent = wr.toFixed(1) + '% • ' + (roi >= 0 ? '+' : '') + roi.toFixed(1) + '%';
+        document.getElementById('trkNetProfit').textContent = (bank.realized >= 0 ? '+' : '-') + '$' + Math.abs(bank.realized).toFixed(2);
+        document.getElementById('trkAvgClv').textContent = (avgClv >= 0 ? '+' : '') + avgClv.toFixed(2) + 'pt';
+
+        var list = document.getElementById('trackerListContainer');
+        if (!appState.picks.length) {
+          list.innerHTML = '<div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-6 text-center text-xs text-slate-400">No tracked picks yet. Tap <strong>Lock &amp; Log</strong> on Today\'s Card or <strong>+ Log Manual</strong> above.</div>';
+          return;
+        }
+        list.innerHTML = appState.picks.map(function (pk) {
+          return '<div class="flex flex-col gap-2 rounded-2xl border border-slate-800 bg-obsidian-surface p-3">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<div><div class="text-[11px] text-slate-400">' + escapeHtml(pk.date) + ' &bull; ' + escapeHtml(pk.matchup) + '</div>' +
+              '<div class="text-sm font-extrabold text-white">' + escapeHtml(pk.selection) + ' <span class="font-mono text-xs text-slate-400">(' + formatOdds(pk.odds) + ') &bull; $' + Number(pk.stake).toFixed(2) + '</span></div></div>' +
+              '<div class="flex items-center gap-1">' +
+                ['Pending', 'W', 'L', 'P'].map(function (opt) {
+                  var active = pk.result === opt;
+                  var cls = active ? (opt === 'W' ? 'bg-emerald-500 text-slate-950' : opt === 'L' ? 'bg-rose-500 text-white' : opt === 'P' ? 'bg-amber-500 text-slate-950' : 'bg-sky-500/30 text-sky-200') : 'bg-obsidian-deep text-slate-400';
+                  return '<button type="button" data-grade="' + escapeHtml(pk.uid) + ':' + opt + '" class="min-h-[30px] rounded-lg border border-slate-700 px-2.5 text-[11px] font-extrabold ' + cls + '">' + opt + '</button>';
+                }).join('') +
+                '<button type="button" data-del-pick="' + escapeHtml(pk.uid) + '" class="min-h-[30px] rounded-lg border border-slate-700 bg-obsidian-deep px-2 text-xs font-bold text-slate-400">&times;</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 text-[11px] text-slate-400">' +
+              '<span>Closing Line (CLV):</span>' +
+              '<input type="number" step="0.5" value="' + (pk.closingLine !== null && pk.closingLine !== undefined ? pk.closingLine : '') + '" placeholder="-" data-clv-input="' + escapeHtml(pk.uid) + '" class="w-20 rounded-lg border border-slate-700 bg-obsidian-deep px-2 py-1 font-mono text-xs text-white outline-none" />' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      // =========================================================================
+      // 9. MODAL & EXPORT HELPERS
+      // =========================================================================
+      function openApiModal() {
+        document.getElementById('inputGeminiKey').value = secrets.geminiKey;
+        document.getElementById('selectGeminiModel').value = migrateModelName(secrets.geminiModel);
+        document.getElementById('inputOddsKey').value = secrets.oddsKey;
+        document.getElementById('inputGithubPat').value = secrets.githubPat;
+        document.getElementById('inputGhRepoFull').value = (secrets.githubOwner && secrets.githubRepo) ? (secrets.githubOwner + '/' + secrets.githubRepo) : '';
+        document.getElementById('inputGhBranch').value = secrets.githubBranch || 'main';
+        document.getElementById('inputGhPath').value = secrets.githubPath || 'index.html';
+        var m = document.getElementById('apiModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+
+      function closeApiModal() {
+        var m = document.getElementById('apiModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      function readModalKeys() {
+        secrets.geminiKey = document.getElementById('inputGeminiKey').value.trim();
+        secrets.geminiModel = migrateModelName(document.getElementById('selectGeminiModel').value);
+        secrets.oddsKey = document.getElementById('inputOddsKey').value.trim();
+        secrets.githubPat = document.getElementById('inputGithubPat').value.trim();
+        var repoFull = document.getElementById('inputGhRepoFull').value.trim();
+        if (repoFull.indexOf('/') > 0) {
+          var parts = repoFull.split('/');
+          secrets.githubOwner = parts[0].trim();
+          secrets.githubRepo = parts[1].trim();
+        }
+        secrets.githubBranch = document.getElementById('inputGhBranch').value.trim() || 'main';
+        secrets.githubPath = document.getElementById('inputGhPath').value.trim() || 'index.html';
+        saveSecrets();
+      }
+
+      function exportLedgerJson() {
+        var payload = {
+          app: 'CBB High-Edge Engine ' + APP_VERSION,
+          exportedAt: new Date().toISOString(),
+          startingBankroll: appState.startingBankroll,
+          dailyBudget: appState.dailyBudget,
+          maxSingleBet: appState.maxSingleBet,
+          minEdge: appState.minEdge,
+          stakeRounding: appState.stakeRounding,
+          slate: appState.slate,
+          picks: appState.picks
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'cbb-edge-ledger-' + getLocalDateStr() + '.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Exported ledger JSON (keys stripped).');
+      }
+
+      function logPickFromCard(gameId, explicitStake) {
+        var g = appState.slate.find(function (x) { return x.id === gameId; });
+        if (!g) return;
+        var stakesMap = computeStakes(getQualifiedGames());
+        var st = explicitStake !== undefined ? explicitStake : (Object.prototype.hasOwnProperty.call(appState.customStakes, g.id) ? Number(appState.customStakes[g.id]) : (stakesMap[g.id] || 0));
+        appState.picks.unshift({
+          uid: 'pk-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+          date: getLocalDateStr(),
+          matchup: g.matchup,
+          selection: g.selection,
+          line: Number(g.line) || extractLineNumber(g.selection),
+          closingLine: null,
+          odds: Number(g.odds) || -110,
+          edge: Number(g.edge) || 5.5,
+          stake: st,
+          result: 'Pending'
+        });
+        saveState();
+        renderAll();
+      }
+
+      // =========================================================================
+      // 10. BIND ALL EVENT LISTENERS FIRST INSIDE DOMContentLoaded
+      // =========================================================================
+      function bindAllEvents() {
+        document.getElementById('btnDismissGlobalError').addEventListener('click', function () {
+          document.getElementById('globalErrorBanner').classList.add('hidden');
+        });
+
+        // Bottom Nav Tabs
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('.nav-btn').forEach(function (b) {
+              b.className = 'nav-btn flex min-h-[46px] flex-col items-center justify-center rounded-xl border border-transparent px-1 py-1.5 text-[11px] font-bold text-slate-400';
+            });
+            btn.className = 'nav-btn flex min-h-[46px] flex-col items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-1 py-1.5 text-[11px] font-extrabold text-emerald-300';
+            var target = btn.getAttribute('data-tab');
+            document.querySelectorAll('.tab-panel').forEach(function (p) {
+              p.classList.toggle('hidden', p.id !== target);
+            });
+          });
+        });
+
+        // Header & Pipeline Buttons
+        document.getElementById('btnRunLiveHeader').addEventListener('click', runDualTrackScan);
+        document.getElementById('btnRunLiveMain').addEventListener('click', runDualTrackScan);
+        document.getElementById('btnRetryScan').addEventListener('click', runDualTrackScan);
+
+        document.getElementById('btnClearCard').addEventListener('click', function () {
+          appState.slate = [];
+          appState.rejected = [];
+          appState.customStakes = {};
+          saveState();
+          renderAll();
+          showToast('Card cleared. Bankroll & Tracker untouched.');
+        });
+
+        document.getElementById('btnCheckUpdate').addEventListener('click', function () {
+          showToast('Refreshing latest build...');
+          window.location.href = window.location.pathname + '?v=' + Date.now();
+        });
+
+        document.getElementById('btnOpenApiModal').addEventListener('click', openApiModal);
+        document.getElementById('btnCloseApiModal').addEventListener('click', closeApiModal);
+        document.getElementById('btnExportHeader').addEventListener('click', exportLedgerJson);
+        document.getElementById('btnExportBridge').addEventListener('click', exportLedgerJson);
+
+        document.getElementById('btnToggleTelemetry').addEventListener('click', function () {
+          telemetryOpen = !telemetryOpen;
+          document.getElementById('telemetryLogWrap').classList.toggle('hidden', !telemetryOpen);
+          document.getElementById('telemetryChevron').innerHTML = telemetryOpen ? 'Hide &#9652;' : 'Show &#9662;';
+        });
+
+        document.getElementById('btnToggleAudit').addEventListener('click', function () {
+          auditOpen = !auditOpen;
+          renderAll();
+        });
+
+        // Today's Card Delegated Events
+        var cardBox = document.getElementById('qualifiedPicksContainer');
+        cardBox.addEventListener('input', function (e) {
+          var id = e.target.getAttribute('data-stake-input');
+          if (!id) return;
+          appState.customStakes[id] = Math.max(0, Number(e.target.value) || 0);
+          saveState();
+        });
+        cardBox.addEventListener('change', function (e) {
+          if (e.target.getAttribute('data-stake-input')) renderAll();
+        });
+        cardBox.addEventListener('click', function (e) {
+          var resetBtn = e.target.closest('[data-reset-stake]');
+          if (resetBtn) {
+            delete appState.customStakes[resetBtn.getAttribute('data-reset-stake')];
+            saveState();
+            renderAll();
+            showToast('Stake reset to auto.');
+            return;
+          }
+          var dkBtn = e.target.closest('[data-bet-dk]');
+          if (dkBtn) {
+            var id = dkBtn.getAttribute('data-bet-dk');
+            var stakesMap = computeStakes(getQualifiedGames());
+            var val = Object.prototype.hasOwnProperty.call(appState.customStakes, id) ? Number(appState.customStakes[id]) : (stakesMap[id] || 0);
+            copyToClipboard(val.toFixed(2));
+            logPickFromCard(id, val);
+            showToast('Copied $' + val.toFixed(2) + ' & logged — Opening DraftKings...');
+            window.open(DK_URL, '_blank', 'noopener,noreferrer');
+            return;
+          }
+          var logBtn = e.target.closest('[data-log-single]');
+          if (logBtn) {
+            logPickFromCard(logBtn.getAttribute('data-log-single'));
+            showToast('Pick locked & logged in Pick Tracker!');
+          }
+        });
+
+        // Pick Tracker Events
+        document.getElementById('btnToggleManualForm').addEventListener('click', function () {
+          document.getElementById('manualPickDrawer').classList.toggle('hidden');
+        });
+        document.getElementById('btnCloseManualForm').addEventListener('click', function () {
+          document.getElementById('manualPickDrawer').classList.add('hidden');
+        });
+        document.getElementById('formManualPick').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var sel = document.getElementById('mpSelection').value.trim();
+          appState.picks.unshift({
+            uid: 'man-' + Date.now(),
+            date: getLocalDateStr(),
+            matchup: document.getElementById('mpMatchup').value.trim(),
+            selection: sel,
+            line: extractLineNumber(sel),
+            closingLine: null,
+            odds: Number(document.getElementById('mpOdds').value) || -110,
+            edge: Number(document.getElementById('mpEdge').value) || 5.5,
+            stake: Math.max(0, Number(document.getElementById('mpStake').value) || 0),
+            result: 'Pending'
+          });
+          saveState();
+          renderAll();
+          document.getElementById('manualPickDrawer').classList.add('hidden');
+          e.target.reset();
+          showToast('Saved manual pick.');
+        });
+
+        var trkBox = document.getElementById('trackerListContainer');
+        trkBox.addEventListener('click', function (e) {
+          var gBtn = e.target.closest('[data-grade]');
+          if (gBtn) {
+            var parts = gBtn.getAttribute('data-grade').split(':');
+            var pk = appState.picks.find(function (x) { return x.uid === parts[0]; });
+            if (pk) { pk.result = parts[1]; saveState(); renderAll(); }
+            return;
+          }
+          var dBtn = e.target.closest('[data-del-pick]');
+          if (dBtn) {
+            var uid = dBtn.getAttribute('data-del-pick');
+            appState.picks = appState.picks.filter(function (x) { return x.uid !== uid; });
+            saveState();
+            renderAll();
+            showToast('Pick removed.');
+          }
+        });
+        trkBox.addEventListener('change', function (e) {
+          var uid = e.target.getAttribute('data-clv-input');
+          if (!uid) return;
+          var pk = appState.picks.find(function (x) { return x.uid === uid; });
+          if (pk) {
+            pk.closingLine = e.target.value === '' ? null : Number(e.target.value);
+            saveState();
+            renderAll();
+          }
+        });
+
+        document.getElementById('btnClearTrackerAsk').addEventListener('click', function () {
+          document.getElementById('clearTrackerConfirmBar').classList.remove('hidden');
+          document.getElementById('clearTrackerConfirmBar').classList.add('flex');
+        });
+        document.getElementById('btnCancelClearTracker').addEventListener('click', function () {
+          document.getElementById('clearTrackerConfirmBar').classList.add('hidden');
+        });
+        document.getElementById('btnConfirmClearTracker').addEventListener('click', function () {
+          appState.picks = [];
+          saveState();
+          renderAll();
+          document.getElementById('clearTrackerConfirmBar').classList.add('hidden');
+          showToast('Tracker cleared.');
+        });
+
+        // AI Sync & Bridge Buttons
+        function copyCachedDk() {
+          if (!cachedRawDkGames.length) { showToast('No cached DK games yet. Tap Fetch & Copy first.'); return; }
+          var txt = 'Live DraftKings CBB Pre-Tip Slate (' + getLocalDateStr() + '):\n' + cachedRawDkGames.map(function (g) {
+            return '- ' + g.tipTime + ' | ' + g.matchup + ' | ' + g.awaySpread + ' / ' + g.homeSpread + ' | ' + g.total;
+          }).join('\n');
+          copyToClipboard(txt);
+          showToast('Copied ' + cachedRawDkGames.length + ' cached DK games!');
+        }
+
+        document.getElementById('btnCopyCachedRawDk').addEventListener('click', copyCachedDk);
+        document.getElementById('btnErrorCopyDk').addEventListener('click', copyCachedDk);
+
+        document.getElementById('btnFetchCopyRawDk').addEventListener('click', async function () {
+          if (!secrets.oddsKey.trim()) { openApiModal(); showToast('Add Odds API key first.'); return; }
+          var btn = document.getElementById('btnFetchCopyRawDk');
+          var st = document.getElementById('rawDkCopyStatus');
+          btn.disabled = true;
+          st.classList.remove('hidden');
+          st.textContent = 'Fetching live DraftKings NCAAB lines...';
+          try {
+            var games = await fetchDraftKingsPreTip();
+            renderAll();
+            if (!games.length) { st.textContent = '0 pre-tip games found.'; return; }
+            copyCachedDk();
+            st.textContent = 'Copied ' + games.length + ' live DraftKings pre-tip games to clipboard!';
+          } catch (err) {
+            st.textContent = 'Error: ' + err.message;
+            showToast(err.message);
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        document.getElementById('btnCopyCardSummary').addEventListener('click', function () {
+          var q = getQualifiedGames();
+          var stakesMap = computeStakes(q);
+          var lines = ['CBB High-Edge Engine ' + APP_VERSION + ' (' + appState.slateDate + ')'].concat(q.map(function (g) {
+            return '- ' + g.matchup + ': ' + g.selection + ' (' + formatOdds(g.odds) + ') | Edge +' + Number(g.edge).toFixed(1) + '% | Stake $' + (stakesMap[g.id] || 0).toFixed(2);
+          }));
+          copyToClipboard(lines.join('\n'));
+          showToast('Card summary copied!');
+        });
+
+        document.getElementById('btnCopyCardJson').addEventListener('click', function () {
+          copyToClipboard(JSON.stringify(getQualifiedGames(), null, 2));
+          showToast('Card JSON copied!');
+        });
+
+        function applyBridgeJson(mergeMode) {
+          var raw = document.getElementById('txtBridgeJson').value.trim();
+          if (!raw) { showToast('Paste JSON first.'); return; }
+          try {
+            var parsed = parseSafeJson(raw);
+            var arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.slateReplace) ? parsed.slateReplace : []);
+            if (!arr.length) throw new Error('Expected a JSON array of picks');
+            var todayStr = getLocalDateStr();
+            var normalized = arr.map(function (item, idx) {
+              var oddsVal = Number(item.odds) || -110;
+              var sel = item.pick || item.selection || 'Pick';
+              return {
+                id: 'imp-' + Date.now() + '-' + idx,
+                slateDate: todayStr,
+                matchup: item.matchup || 'Matchup',
+                tipTime: item.tipTime || 'Today',
+                selection: sel,
+                market: item.marketType || item.market || 'Spread',
+                line: extractLineNumber(sel),
+                odds: oddsVal,
+                fairLine: item.modelFairLine || item.fairLine || 'N/A',
+                fairProb: Number(item.modelProb || item.fairProb) || (americanToImplied(oddsVal) + (Number(item.edge) || 5.5)),
+                impliedProb: Number(item.impliedProb) || americanToImplied(oddsVal),
+                edge: Number(item.edge) || 5.5,
+                verifiedLive: true,
+                angle: item.angle || item.rationale || 'Imported via AI Sync Bridge.'
+              };
+            });
+            appState.slate = mergeMode ? normalized.concat(appState.slate) : normalized;
+            if (!mergeMode) appState.customStakes = {};
+            saveState();
+            renderAll();
+            document.getElementById('txtBridgeJson').value = '';
+            showToast('Loaded ' + normalized.length + ' pick(s) for ' + todayStr + '!');
+            document.querySelector('[data-tab="tabSlate"]').click();
+          } catch (err) {
+            showToast('JSON Error: ' + err.message);
+          }
+        }
+
+        document.getElementById('btnMergeBridgeJson').addEventListener('click', function () { applyBridgeJson(true); });
+        document.getElementById('btnReplaceBridgeJson').addEventListener('click', function () { applyBridgeJson(false); });
+
+        // Import Modal
+        document.getElementById('btnImportBridge').addEventListener('click', function () {
+          var m = document.getElementById('importModal');
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+        });
+        document.getElementById('btnCloseImportModal').addEventListener('click', function () {
+          var m = document.getElementById('importModal');
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        });
+        document.getElementById('btnConfirmImport').addEventListener('click', function () {
+          try {
+            var parsed = JSON.parse(document.getElementById('txtImportJson').value.trim());
+            ['startingBankroll', 'dailyBudget', 'maxSingleBet', 'minEdge', 'stakeRounding'].forEach(function (k) {
+              if (parsed[k] !== undefined) appState[k] = Number(parsed[k]);
+            });
+            if (Array.isArray(parsed.slate)) appState.slate = parsed.slate;
+            if (Array.isArray(parsed.picks)) appState.picks = parsed.picks;
+            saveState();
+            renderAll();
+            document.getElementById('importModal').classList.add('hidden');
+            showToast('Ledger restored!');
+          } catch (err) {
+            showToast('Import error: ' + err.message);
+          }
+        });
+
+        // Model & Risk Rules Inputs
+        [
+          ['cfgStartingBankroll', 'startingBankroll'],
+          ['cfgDailyBudget', 'dailyBudget'],
+          ['cfgMaxSingleBet', 'maxSingleBet'],
+          ['cfgMinEdge', 'minEdge'],
+          ['cfgStakeRounding', 'stakeRounding']
+        ].forEach(function (pair) {
+          document.getElementById(pair[0]).addEventListener('input', function (e) {
+            var v = Number(e.target.value);
+            if (Number.isFinite(v) && v >= 0) {
+              appState[pair[1]] = v;
+              saveState();
+              renderAll();
+            }
+          });
+        });
+
+        document.getElementById('btnResetDefaults').addEventListener('click', function () {
+          var d = createDefaults();
+          Object.keys(d).forEach(function (k) { appState[k] = d[k]; });
+          appState.customStakes = {};
+          saveState();
+          renderAll();
+          showToast('Reset to defaults ($157.19 / $90 / $35).');
+        });
+
+        // API Modal Actions
+        document.getElementById('btnSaveKeys').addEventListener('click', function () {
+          readModalKeys();
+          showToast('Saved keys to Dual Vault.');
+        });
+
+        document.getElementById('btnTestGemini').addEventListener('click', async function () {
+          readModalKeys();
+          var st = document.getElementById('statusGeminiTest');
+          if (!secrets.geminiKey) { st.textContent = 'Enter Gemini key first.'; return; }
+          st.textContent = 'Testing ' + secrets.geminiModel + '...';
+          try {
+            var res = await callGeminiWithFallback({
+              prompt: 'Reply with valid JSON {"ok":true} only.',
+              expectJson: true,
+              useSearch: false,
+              timeoutMs: 20000,
+              maxTokens: 64,
+              label: 'Key Ping'
+            });
+            st.className = 'font-mono text-[11px] text-emerald-400';
+            st.textContent = 'HTTP ' + res.httpStatus + ' OK (' + res.latencyMs + 'ms) — Model: ' + res.model;
+            showToast('Gemini OK (' + res.latencyMs + 'ms)');
+          } catch (err) {
+            st.className = 'font-mono text-[11px] text-rose-400';
+            st.textContent = 'Error: ' + err.message;
+          }
+        });
+
+        document.getElementById('btnPushGithub').addEventListener('click', async function () {
+          readModalKeys();
+          var st = document.getElementById('statusGithubDeploy');
+          if (!secrets.githubPat || !secrets.githubOwner || !secrets.githubRepo) {
+            st.textContent = 'Enter GitHub PAT and owner/repo first.';
+            return;
+          }
+          var pasted = document.getElementById('txtDeployHtml').value.trim();
+          var html = (pasted && pasted.indexOf('<html') >= 0) ? pasted : ('<!DOCTYPE html>\n' + document.documentElement.outerHTML);
+          var apiUrl = 'https://api.github.com/repos/' + encodeURIComponent(secrets.githubOwner) + '/' + encodeURIComponent(secrets.githubRepo) + '/contents/' + secrets.githubPath;
+          var headers = { 'Authorization': 'Bearer ' + secrets.githubPat, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
+          st.textContent = 'Fetching SHA...';
+          try {
+            var sha = null;
+            var gRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(secrets.githubBranch), { headers: headers });
+            if (gRes.ok) sha = (await gRes.json()).sha;
+            var bytes = new TextEncoder().encode(html);
+            var bin = '';
+            for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            var body = { message: 'Deploy CBB High-Edge Engine ' + APP_VERSION, content: btoa(bin), branch: secrets.githubBranch };
+            if (sha) body.sha = sha;
+            var pRes = await fetch(apiUrl, { method: 'PUT', headers: headers, body: JSON.stringify(body) });
+            var pData = await pRes.json();
+            if (!pRes.ok) throw new Error(pData && pData.message ? pData.message : ('HTTP ' + pRes.status));
+            st.className = 'font-mono text-[11px] text-emerald-400';
+            st.textContent = 'Pushed ' + APP_VERSION + ' live to GitHub!';
+            showToast('Deployed to GitHub!');
+          } catch (err) {
+            st.className = 'font-mono text-[11px] text-rose-400';
+            st.textContent = 'Deploy failed: ' + err.message;
+          }
+        });
+      }
+
+      // =========================================================================
+      // 11. SAFE BOOT SEQUENCE (BIND LISTENERS FIRST!)
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', function () {
+        try { bindAllEvents(); } catch (e) { showGlobalError('Event Bind Error: ' + e.message); }
+        try { loadSecretsSafe(); } catch (e) { showGlobalError('Vault Load Error: ' + e.message); }
+        try { loadStateSafe(); } catch (e) { showGlobalError('State Load Error: ' + e.message); }
+        try {
+          var updateClock = function () {
+            var el = document.getElementById('liveClockBadge');
+            if (el) el.textContent = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+          };
+          updateClock();
+          setInterval(updateClock, 15000);
+          renderAll();
+        } catch (e) { showGlobalError('Initial Render Error: ' + e.message); }
+      });
+    })();
+  </script>
+</body>
+</html>
