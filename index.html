@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>CBB High-Edge Engine v4.3</title>
+  <title>CBB High-Edge Engine v4.4</title>
 
   <!-- iOS Safari Home Screen Full-Screen PWA Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -84,7 +84,7 @@
           <div>
             <div class="flex items-center gap-1.5">
               <h1 class="text-base font-extrabold tracking-tight text-white leading-tight">CBB High-Edge Engine</h1>
-              <span class="rounded-md border border-emerald-400/50 bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-black text-emerald-300">v4.3</span>
+              <span class="rounded-md border border-emerald-400/50 bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-black text-emerald-300">v4.4</span>
             </div>
             <div class="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
               <span id="liveClockBadge" class="font-mono">--</span>
@@ -146,7 +146,7 @@
             <span>Budget Remaining</span>
             <span class="text-teal-400/70 group-hover:text-teal-300">&#9998;</span>
           </div>
-          <div id="kpiBudgetRemaining" class="mt-0.5 font-mono text-sm font-extrabold text-slate-100">$25.00 <span class="text-[10px] font-semibold text-slate-400">/ $0.00</span></div>
+          <div id="kpiBudgetRemaining" class="mt-0.5 font-mono text-sm font-extrabold text-slate-100">$25.00 <span class="text-[10px] font-semibold text-slate-400">/ $25.00</span></div>
         </button>
       </div>
     </div>
@@ -223,7 +223,7 @@
               <span class="rounded-full border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-sky-300">10/2 iOS-Safe Funnel</span>
             </div>
             <p class="mt-1 text-[11.5px] leading-snug text-slate-400">
-              Strict local-date rollover. Pass 1 math triage (10/batch, 18s, strict JSON) + 1-call Injury Radar run in parallel &rarr; Pass 2 grounded search (2/batch, 22s) verifies shortlisted edges. Zero silent +0.0% fallbacks.
+              Auto-fallback <code class="font-mono text-emerald-300">gemini-2.5-flash</code> &rarr; <code class="font-mono text-sky-300">gemini-2.0-flash</code>. Pass 1 math triage (10/batch, strict JSON) + 1-call Injury Radar &rarr; Pass 2 grounded search (2/batch). Zero silent +0.0% fallbacks.
             </p>
           </div>
           <button type="button" id="btnMainRunAnalysis" class="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-emerald-400 bg-gradient-to-b from-emerald-500 to-emerald-600 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 active:scale-[0.98] disabled:opacity-50 sm:w-auto">
@@ -293,7 +293,7 @@
           </button>
         </div>
 
-        <!-- PROMINENT RED BATCH FAILED / TIMED OUT DIAGNOSTICS BANNER (Kills Silent +0.0%) -->
+        <!-- PROMINENT RED BATCH FAILED / TIMED OUT DIAGNOSTICS BANNER -->
         <div id="batchFailureBanner" class="mt-2.5 hidden flex-col gap-2 rounded-xl border-2 border-rose-500/70 bg-rose-950/60 p-3 shadow-lg">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="text-xs font-extrabold text-rose-200" id="batchFailureTitle">
@@ -301,7 +301,7 @@
             </div>
             <span id="batchFailureCountBadge" class="rounded-full border border-rose-400/50 bg-rose-500/25 px-2 py-0.5 font-mono text-[10px] font-extrabold text-rose-200">0 failed</span>
           </div>
-          <div id="batchFailureDetails" class="max-h-24 overflow-y-auto rounded-lg border border-rose-500/30 bg-black/50 p-2 font-mono text-[10.5px] leading-relaxed text-rose-200"></div>
+          <div id="batchFailureDetails" class="max-h-28 overflow-y-auto rounded-lg border border-rose-500/30 bg-black/50 p-2 font-mono text-[10.5px] leading-relaxed text-rose-200"></div>
           <div class="flex flex-wrap gap-2">
             <button type="button" id="btnRetryFailedBatches" class="min-h-[36px] rounded-lg border border-rose-400 bg-rose-500 px-3 py-1 text-xs font-extrabold text-white active:scale-95">
               &#128260; Retry Failed Batch(es)
@@ -390,7 +390,7 @@
           </div>
         </div>
 
-        <!-- Inline Clear Confirmation (Zero alert/confirm) -->
+        <!-- Inline Clear Confirmation -->
         <div id="clearConfirmBar" class="mb-3 hidden flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 p-2.5 text-xs">
           <span class="font-bold text-rose-200">Reset all tracked picks and restore rolling bankroll to starting bankroll?</span>
           <div class="flex gap-2">
@@ -505,7 +505,7 @@
           <h2 class="text-sm font-extrabold text-white">Pipeline Telemetry &amp; Diagnostics Log</h2>
           <span id="telemetryModelBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">gemini-2.5-flash</span>
         </div>
-        <div id="pipelineLogConsole" class="max-h-48 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-800 bg-black/70 p-2.5 font-mono text-[11px] leading-relaxed text-slate-300">[v4.3 Ready] Strict local-date midnight rollover active. Pass 1 (10/b) + Pass 2 (2/b) with zero silent +0.0% fallbacks.</div>
+        <div id="pipelineLogConsole" class="max-h-48 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-800 bg-black/70 p-2.5 font-mono text-[11px] leading-relaxed text-slate-300">[v4.4 Ready] Model: gemini-2.5-flash (auto-fallback: gemini-2.0-flash). Strict payload separation active.</div>
       </div>
 
       <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-3.5">
@@ -675,23 +675,33 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
           <h2 id="apiModalTitle" class="text-base font-extrabold text-white">API Setup &amp; 1-Tap GitHub Deploy</h2>
-          <span class="rounded-md border border-emerald-400/50 bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-black text-emerald-300">v4.3</span>
+          <span class="rounded-md border border-emerald-400/50 bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-black text-emerald-300">v4.4</span>
         </div>
         <button type="button" id="btnCloseApiModal" class="min-h-[34px] rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-1 text-xs font-bold text-slate-300">&times; Close</button>
       </div>
 
-      <!-- Section 1: API Credentials & GitHub Config -->
+      <!-- Section 1: API Credentials, Model Selector & GitHub Config -->
       <div class="flex flex-col gap-2.5 rounded-xl border border-slate-800 bg-obsidian-deep p-3">
         <div class="flex items-center justify-between gap-2">
-          <strong class="text-xs text-white">1. API Keys &amp; GitHub Repository</strong>
+          <strong class="text-xs text-white">1. API Keys, Gemini Model &amp; GitHub Repository</strong>
           <span id="badgeKeysStatus" class="rounded-full border border-slate-700 bg-obsidian-elevated px-2 py-0.5 text-[10px] font-bold text-slate-400">Not Saved</span>
         </div>
 
-        <div class="flex flex-col gap-1">
-          <label for="inputGeminiKey" class="text-[10.5px] font-bold text-slate-400">Google Gemini API Key (gemini-2.5-flash)</label>
-          <div class="flex gap-2">
-            <input type="password" id="inputGeminiKey" placeholder="AIzaSy..." autocomplete="off" class="w-full rounded-xl border border-slate-700 bg-obsidian-bg px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
-            <button type="button" id="btnToggleGeminiVis" class="rounded-xl border border-slate-700 bg-obsidian-surface px-3 text-xs font-bold text-slate-300">Show</button>
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <div class="flex flex-col gap-1 sm:col-span-2">
+            <label for="inputGeminiKey" class="text-[10.5px] font-bold text-slate-400">Google Gemini API Key</label>
+            <div class="flex gap-2">
+              <input type="password" id="inputGeminiKey" placeholder="AIzaSy..." autocomplete="off" class="w-full rounded-xl border border-slate-700 bg-obsidian-bg px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
+              <button type="button" id="btnToggleGeminiVis" class="rounded-xl border border-slate-700 bg-obsidian-surface px-3 text-xs font-bold text-slate-300">Show</button>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="selectGeminiModel" class="text-[10.5px] font-bold text-emerald-300">Gemini Model (Auto-Fallback)</label>
+            <select id="selectGeminiModel" class="rounded-xl border border-emerald-500/40 bg-obsidian-bg px-2.5 py-2 font-mono text-xs font-bold text-emerald-200 outline-none focus:border-emerald-400">
+              <option value="gemini-2.5-flash">gemini-2.5-flash (Default)</option>
+              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+            </select>
           </div>
         </div>
 
@@ -728,7 +738,7 @@
 
         <div class="flex flex-wrap gap-2 pt-1">
           <button type="button" id="btnSaveAllCredentials" class="min-h-[36px] rounded-xl bg-emerald-500 px-3 py-1.5 text-xs font-extrabold text-slate-950 active:scale-95">Save All Keys</button>
-          <button type="button" id="btnTestGemini" class="min-h-[36px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300 active:scale-95">Test Gemini</button>
+          <button type="button" id="btnTestGemini" class="min-h-[36px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300 active:scale-95">Test Gemini Key</button>
           <button type="button" id="btnTestOdds" class="min-h-[36px] rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-bold text-sky-300 active:scale-95">Test Odds API</button>
         </div>
         <div id="statusApiTests" class="font-mono text-[11px] text-slate-400"></div>
@@ -741,7 +751,7 @@
           <span id="vaultDurabilityBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">Dual Vault Active</span>
         </div>
         <p class="text-[11px] leading-relaxed text-slate-400">
-          Keys are mirrored across <code class="font-mono text-slate-200">localStorage</code> (<code class="font-mono text-slate-200">cbb_edge_credentials_permanent</code>) and <code class="font-mono text-slate-200">IndexedDB</code> (<code class="font-mono text-slate-200">CBBHighEdgeVaultDB</code>) with <code class="font-mono text-slate-200">navigator.storage.persist()</code> and automatic legacy migration. Standard ledger exports automatically strip all secrets.
+          Keys are mirrored across <code class="font-mono text-slate-200">localStorage</code> (<code class="font-mono text-slate-200">cbb_edge_credentials_permanent</code>) and <code class="font-mono text-slate-200">IndexedDB</code> (<code class="font-mono text-slate-200">CBBHighEdgeVaultDB</code>) with <code class="font-mono text-slate-200">navigator.storage.persist()</code>. Standard ledger exports automatically strip all secrets.
         </p>
       </div>
 
@@ -793,12 +803,12 @@
 
   <script>
     // =========================================================================
-    // 1. CONSTANTS, STORAGE KEYS & STRICT LOCAL-DATE HELPERS (v4.3)
+    // 1. CONSTANTS, STORAGE KEYS & STRICT LOCAL-DATE HELPERS (v4.4)
     // =========================================================================
-    const APP_BUILD_VERSION = 'v4.3';
-    const STORAGE_KEY = 'cbb_edge_state_v43';
+    const APP_BUILD_VERSION = 'v4.4';
+    const STORAGE_KEY = 'cbb_edge_state_v44';
     const LEGACY_STATE_KEYS = [
-      'cbb_edge_state_v13', 'cbb_edge_state_v12', 'cbb_edge_state_v11',
+      'cbb_edge_state_v43', 'cbb_edge_state_v13', 'cbb_edge_state_v12', 'cbb_edge_state_v11',
       'cbb_edge_state_v10', 'cbb_edge_state_v9', 'cbb_edge_state_v8', 'cbb_edge_state_v7'
     ];
     const PERMANENT_SECRETS_KEY = 'cbb_edge_credentials_permanent';
@@ -810,7 +820,10 @@
     const IDB_STORE_NAME = 'vault';
     const IDB_RECORD_ID = 'credentials';
     const DRAFTKINGS_NCAAB_URL = 'https://sportsbook.draftkings.com/leagues/basketball/ncaab';
-    const GEMINI_MODEL_ID = 'gemini-2.5-flash';
+
+    const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
+    const FALLBACK_GEMINI_MODEL = 'gemini-2.0-flash';
+    const VALID_GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-pro'];
 
     const PASS1_TIMEOUT_MS = 18000;
     const RADAR_TIMEOUT_MS = 18000;
@@ -835,11 +848,16 @@
       return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999).getTime();
     }
 
+    function sanitizeGeminiModel(modelId) {
+      const m = String(modelId || '').trim();
+      return VALID_GEMINI_MODELS.includes(m) ? m : DEFAULT_GEMINI_MODEL;
+    }
+
     function createDefaultBudgetConfig() {
       return {
         startingBankroll: 100.00,
         dailyBudget: 25.00,
-        maxSingleBet: 6.50, // 0 or '' = No cap beyond Daily Budget
+        maxSingleBet: 6.50,
         unitPct: 2.0,
         minEdge: 5.0,
         stakeRounding: 0.50,
@@ -851,8 +869,7 @@
     }
 
     /**
-     * Calibrated Saturday, Nov 28, 2026 (10:18 AM EST) Starter Slate & Settled Historical Pick.
-     * Stamped strictly with local date "2026-11-28" so purgeStaleDayCards() rolls it over on future days.
+     * Calibrated Saturday, Nov 28, 2026 Starter Slate & Settled Historical Pick.
      */
     function createStarterSlateNov28() {
       return [
@@ -916,7 +933,6 @@
           status: 'upcoming',
           isPick: true
         },
-        // 3 Passed Audit Tray Matchups
         {
           id: 'nov28-alcorn-gt',
           slateDate: '2026-11-28',
@@ -1001,7 +1017,7 @@
     // 2. APPLICATION STATE & DUAL CREDENTIAL VAULT (localStorage + IndexedDB)
     // =========================================================================
     let appState = {
-      version: 43,
+      version: 44,
       ...createDefaultBudgetConfig(),
       sizingMode: 'half-kelly',
       slateWindow: 'today',
@@ -1017,6 +1033,7 @@
 
     let secrets = {
       geminiKey: '',
+      geminiModel: DEFAULT_GEMINI_MODEL,
       oddsKey: '',
       githubPat: '',
       githubOwner: 'Random228967',
@@ -1080,6 +1097,7 @@
       if (!cand || typeof cand !== 'object') return base;
       return {
         geminiKey: (cand.geminiKey || cand.gemini_api_key || cand.GEMINI_API_KEY || base.geminiKey || '').trim(),
+        geminiModel: sanitizeGeminiModel(cand.geminiModel || base.geminiModel || DEFAULT_GEMINI_MODEL),
         oddsKey: (cand.oddsKey || cand.odds_api_key || cand.ODDS_API_KEY || base.oddsKey || '').trim(),
         githubPat: (cand.githubPat || cand.githubToken || cand.github_pat || cand.GITHUB_TOKEN || base.githubPat || '').trim(),
         githubOwner: (cand.githubOwner || cand.ghOwner || base.githubOwner || 'Random228967').trim() || 'Random228967',
@@ -1102,21 +1120,13 @@
 
     function saveState() {
       try {
-        appState.version = 43;
+        appState.version = 44;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (_) {
         showToast('Storage warning: unable to persist state locally.');
       }
     }
 
-    /**
-     * STRICT LOCAL-DATE MIDNIGHT ROLLOVER (purgeStaleDayCards):
-     * Purges any card on Today's Card whose:
-     *   - slateDate is missing/null, OR
-     *   - slateDate !== todayLocalStr, OR
-     *   - commenceTime < start of local today (12:00 AM local).
-     * Never deletes historical picks from Pick Tracker & CLV.
-     */
     function purgeStaleDayCards(silent = false) {
       const now = new Date();
       const todayLocalStr = getLocalDateString(now);
@@ -1173,13 +1183,12 @@
             appState = { ...appState, ...parsed };
             if (appState.sizingMode === 'edge') appState.sizingMode = 'edge-weighted';
             if (!Number(appState.stakeRounding) || Number(appState.stakeRounding) <= 0) appState.stakeRounding = 0.50;
-            // Enforce v4.3 fast iOS batch defaults if migrating from older build
             if (k !== STORAGE_KEY) {
               appState.pass1BatchSize = 10;
               appState.pass2BatchSize = 2;
               appState.concurrency = 2;
             }
-            appState.version = 43;
+            appState.version = 44;
             loaded = true;
             break;
           }
@@ -1190,7 +1199,6 @@
       if (!Array.isArray(appState.picks)) appState.picks = [];
       if (!appState.customStakes || typeof appState.customStakes !== 'object') appState.customStakes = {};
 
-      // If first-ever load on Nov 28, 2026 or migrated empty slate on Nov 28, ensure starter slate is present
       const todayStr = getLocalDateString();
       if (!loaded && todayStr === '2026-11-28') {
         appState.slate = createStarterSlateNov28();
@@ -1200,7 +1208,6 @@
       purgeStaleDayCards(true);
       saveState();
 
-      // Recover secrets from permanent + legacy keys
       let rec = { ...secrets };
       [PERMANENT_SECRETS_KEY, ...LEGACY_SECRET_KEYS].forEach(k => {
         try {
@@ -1211,6 +1218,7 @@
       if (!rec.geminiKey) rec.geminiKey = (localStorage.getItem('gemini_api_key') || '').trim();
       if (!rec.oddsKey) rec.oddsKey = (localStorage.getItem('odds_api_key') || '').trim();
       if (!rec.githubPat) rec.githubPat = (localStorage.getItem('github_pat') || '').trim();
+      rec.geminiModel = sanitizeGeminiModel(rec.geminiModel);
       secrets = rec;
     }
 
@@ -1499,7 +1507,7 @@
     }
 
     // =========================================================================
-    // 5. FAST iOS-SAFE TWO-PASS FUNNEL (10/2) + ZERO SILENT +0.0% FALLBACKS
+    // 5. FAST iOS-SAFE TWO-PASS FUNNEL (v4.4 PAYLOAD & AUTO-FALLBACK FIX)
     // =========================================================================
     function chunkArray(arr, size) {
       const out = [];
@@ -1526,7 +1534,7 @@
     }
 
     /**
-     * Resilient JSON parser: strips markdown fences and extracts JSON array/object safely.
+     * Resilient JSON parser: strips markdown fences and surrounding prose safely.
      */
     function parseSafeJsonFromLlm(rawText) {
       if (!rawText) throw new Error('Empty LLM response');
@@ -1551,17 +1559,25 @@
       }
     }
 
-    async function callGeminiApi(prompt, { useSearch = false, strictJson = false, timeoutMs = 18000, maxOutputTokens = 2048 } = {}) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL_ID}:generateContent?key=${encodeURIComponent(secrets.geminiKey.trim())}`;
-      const generationConfig = { temperature: 0.1, maxOutputTokens };
-      if (strictJson && !useSearch) {
-        generationConfig.responseMimeType = 'application/json';
-      }
+    /**
+     * Single Gemini HTTP request with strict payload rules:
+     * - When useSearch === true: sends `tools: [{ google_search: {} }]` and NEVER sends `responseMimeType`.
+     * - When useSearch === false && strictJson === true: sends `responseMimeType: "application/json"` and NO `tools`.
+     */
+    async function executeGeminiRequest(modelId, prompt, { useSearch = false, strictJson = false, timeoutMs = 18000, maxOutputTokens = 2048, temperature = 0.2 } = {}) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(secrets.geminiKey.trim())}`;
+      const generationConfig = { temperature, maxOutputTokens };
       const body = {
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig
       };
-      if (useSearch) body.tools = [{ google_search: {} }];
+
+      if (useSearch) {
+        body.tools = [{ google_search: {} }];
+        // NEVER set responseMimeType when google_search tool is enabled (triggers HTTP 400)
+      } else if (strictJson) {
+        generationConfig.responseMimeType = 'application/json';
+      }
 
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -1573,17 +1589,42 @@
           body: JSON.stringify(body),
           signal: controller.signal
         });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+        let data = null;
+        try { data = await res.json(); } catch (_) {}
+
+        if (!res.ok) {
+          const apiMsg = data?.error?.message || res.statusText || 'Request failed';
+          const err = new Error(`HTTP ${res.status} (${modelId}): ${apiMsg}`);
+          err.httpStatus = res.status;
+          throw err;
+        }
         const text = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('\n').trim();
         return parseSafeJsonFromLlm(text);
       } catch (err) {
         if (err && err.name === 'AbortError') {
-          throw new Error(`Timed out after ${timeoutMs / 1000}s`);
+          const tErr = new Error(`Timed out after ${timeoutMs / 1000}s (${modelId})`);
+          tErr.httpStatus = 408;
+          throw tErr;
         }
         throw err;
       } finally {
         clearTimeout(timer);
+      }
+    }
+
+    /**
+     * Calls configured Gemini model with automatic fallback to `gemini-2.0-flash` on HTTP 404/400.
+     */
+    async function callGeminiApi(prompt, opts = {}) {
+      const primaryModel = sanitizeGeminiModel(secrets.geminiModel);
+      try {
+        return await executeGeminiRequest(primaryModel, prompt, opts);
+      } catch (err) {
+        if ((err.httpStatus === 404 || err.httpStatus === 400) && primaryModel !== FALLBACK_GEMINI_MODEL) {
+          appendLog(`Model ${primaryModel} returned HTTP ${err.httpStatus} — auto-falling back to ${FALLBACK_GEMINI_MODEL}...`);
+          return await executeGeminiRequest(FALLBACK_GEMINI_MODEL, prompt, opts);
+        }
+        throw err;
       }
     }
 
@@ -1682,8 +1723,7 @@
     }
 
     /**
-     * Pass 1: Pure Math Triage (10 games/batch, 18s timeout, 2 concurrent, strict JSON mode).
-     * Records failed batches explicitly — NEVER writes +0.0% for failed games.
+     * Pass 1: Pure Math Triage (10 games/batch, 18s timeout, 2 concurrent, strict JSON mode, NO tools).
      */
     async function runPass1Triage(upcomingGames) {
       const batchSize = Math.max(4, Number(appState.pass1BatchSize) || 10);
@@ -1704,11 +1744,12 @@ ${JSON.stringify(compactList)}`;
           const parsed = await callGeminiApi(prompt, {
             useSearch: false,
             strictJson: true,
+            temperature: 0.2,
             timeoutMs: PASS1_TIMEOUT_MS,
             maxOutputTokens: 2048
           });
           const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.games) ? parsed.games : []);
-          if (!arr.length) throw new Error('Empty Pass 1 array');
+          if (!arr.length) throw new Error('Empty Pass 1 JSON array');
           scoredGames.push(...arr);
           completedCount++;
           updatePipelineProgress(`Pass 1 Triage (${completedCount}/${batches.length} batches)`, 20 + Math.round((completedCount / batches.length) * 30));
@@ -1722,6 +1763,9 @@ ${JSON.stringify(compactList)}`;
       return { scoredGames, failedPass1Batches };
     }
 
+    /**
+     * 1-Call Slate-Wide Injury Radar (18s timeout, Google Search grounding, NO responseMimeType).
+     */
     async function runSlateInjuryRadar(upcomingGames) {
       const teamSample = upcomingGames.slice(0, 60).map(g => g.matchup).join('; ');
       const todayLabel = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
@@ -1731,7 +1775,7 @@ Return ONLY valid JSON:
 {"flaggedTeams":[{"team":"Team Name","status":"OUT / Questionable","note":"Short 1-sentence injury report"}]}`;
 
       try {
-        const parsed = await callGeminiApi(prompt, { useSearch: true, strictJson: false, timeoutMs: RADAR_TIMEOUT_MS, maxOutputTokens: 1024 });
+        const parsed = await callGeminiApi(prompt, { useSearch: true, strictJson: false, temperature: 0.1, timeoutMs: RADAR_TIMEOUT_MS, maxOutputTokens: 1024 });
         const flagged = Array.isArray(parsed?.flaggedTeams) ? parsed.flaggedTeams : [];
         appendLog(`Injury Radar: ${flagged.length} team(s) flagged with major lineup news.`);
         return flagged;
@@ -1742,8 +1786,7 @@ Return ONLY valid JSON:
     }
 
     /**
-     * Pass 2: Grounded Verification (2 games/batch, 22s timeout, 2 concurrent, 1 auto-retry).
-     * Never silently falls back to +0.0% — tracks failedBatches[] with exact error reason.
+     * Pass 2: Grounded Verification (2 games/batch, 22s timeout, 2 concurrent, 1 auto-retry, NO responseMimeType).
      */
     async function runPass2GroundedBatches(batches, useWebGrounding = true) {
       const concurrency = Math.max(1, Number(appState.concurrency) || 2);
@@ -1776,6 +1819,7 @@ ${JSON.stringify(payload)}`;
             batchRes = await callGeminiApi(prompt, {
               useSearch: useWebGrounding,
               strictJson: !useWebGrounding,
+              temperature: 0.1,
               timeoutMs: PASS2_TIMEOUT_MS,
               maxOutputTokens: 2048
             });
@@ -1847,7 +1891,7 @@ ${JSON.stringify(payload)}`;
       banner.classList.add('flex');
       document.getElementById('batchFailureCountBadge').textContent = `${failedList.length} failed`;
       document.getElementById('batchFailureDetails').innerHTML = failedList.map(f =>
-        `<div><strong>${escapeHtml(f.stage)} Batch ${f.batchIndex}/${f.totalBatches}:</strong> ${escapeHtml(f.error)} (${f.games.length} game(s) not written as +0.0%)</div>`
+        `<div><strong>${escapeHtml(f.stage)} Batch ${f.batchIndex}/${f.totalBatches}:</strong> ${escapeHtml(f.error)} (${f.games.length} game(s) excluded — no +0.0% fallback)</div>`
       ).join('');
     }
 
@@ -1859,7 +1903,6 @@ ${JSON.stringify(payload)}`;
         return;
       }
 
-      // Strict Local-Date Midnight Rollover before every scan
       purgeStaleDayCards(true);
 
       isAnalysisRunning = true;
@@ -1935,7 +1978,6 @@ ${JSON.stringify(payload)}`;
             const pass1Threshold = Number(appState.pass1Threshold) || 3.5;
             const shortlist = [];
 
-            // CRITICAL: Only process games that actually returned a valid Pass 1 score (NEVER default missing games to +0.0%)
             gamesToTriage.forEach(g => {
               const t = triageById.get(String(g.id));
               if (!t || !Number.isFinite(Number(t.edge))) return;
@@ -2063,7 +2105,7 @@ ${JSON.stringify(payload)}`;
             alreadyVerified: verifiedGames,
             evaluatedCount
           };
-          setStepStatus(2, 'warn', `${combinedFailures.length} Batch Failed`, `Tap Retry Failed in red banner`);
+          setStepStatus(2, 'warn', `${combinedFailures.length} Batch Failed`, `See exact HTTP error in red banner`);
           renderBatchFailureBanner(combinedFailures);
           showToast(`Scan finished in ${elapsed}s with ${combinedFailures.length} failed batch(es).`);
         } else {
@@ -2112,7 +2154,7 @@ ${JSON.stringify(payload)}`;
         const oddsVal = Number(g.odds) || -110;
         const impVal = Number(g.impliedProb) || Math.round(impliedProbFromAmerican(oddsVal) * 1000) / 10;
         const edgeVal = Number(g.edge);
-        if (!Number.isFinite(edgeVal)) return; // Guard against NaN / missing edge
+        if (!Number.isFinite(edgeVal)) return;
 
         const fairVal = Number(g.fairProb || g.modelProb) || Math.round((impVal + edgeVal) * 10) / 10;
         const sel = g.selection || g.pick || 'TBD';
@@ -2258,7 +2300,8 @@ ${JSON.stringify(payload)}`;
         }
 
         if (unresolved.length > 0 && secrets.geminiKey.trim()) {
-          txt.textContent = `Checking ${unresolved.length} pick(s) via ${GEMINI_MODEL_ID} + Google Search...`;
+          const activeModel = sanitizeGeminiModel(secrets.geminiModel);
+          txt.textContent = `Checking ${unresolved.length} pick(s) via ${activeModel} + Google Search...`;
           const prompt = `Search live web for final NCAA D-I men's basketball scores for these bets:
 ${JSON.stringify(unresolved.map(p => ({ uid: p.uid, date: p.date, matchup: p.matchup, selection: p.selection })))}
 Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"...","awayScore":70,"homeTeam":"...","homeScore":75,"finalScoreText":"Final: Away 70, Home 75"}]}`;
@@ -2368,6 +2411,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       gh.className = 'rounded-full border px-2 py-0.5 text-[10px] font-bold ' + (hasGh ? 'border-amber-500/40 bg-amber-500/15 text-amber-300' : 'border-slate-700 bg-obsidian-elevated text-slate-400');
 
       document.getElementById('vaultDurabilityBadge').textContent = vaultPersisted ? 'Persistent Vault Active' : 'Dual Vault Active';
+      document.getElementById('telemetryModelBadge').textContent = sanitizeGeminiModel(secrets.geminiModel);
     }
 
     function syncEditableBudgetInputs() {
@@ -2464,8 +2508,9 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       document.getElementById('kpiDailyBudget').textContent = `$${dailyCap.toFixed(2)}`;
       document.getElementById('kpiAvgEdge').textContent = qualified.length ? `+${avgEdge.toFixed(1)}%` : '--';
 
+      // v4.4 FIX: Display $remaining / $dailyBudget (e.g. $100.00 / $100.00 when $0 allocated, $86.00 / $100.00 when $14 allocated)
       const remEl = document.getElementById('kpiBudgetRemaining');
-      remEl.innerHTML = `${budgetRem < 0 ? '-' : ''}$${Math.abs(budgetRem).toFixed(2)} <span class="text-[10px] font-semibold text-slate-400">/ $${totalAllocated.toFixed(2)}</span>`;
+      remEl.innerHTML = `${budgetRem < 0 ? '-' : ''}$${Math.abs(budgetRem).toFixed(2)} <span class="text-[10px] font-semibold text-slate-400">/ $${dailyCap.toFixed(2)}</span>`;
       remEl.className = `mt-0.5 font-mono text-sm font-extrabold ${budgetRem < 0 ? 'text-rose-400' : 'text-slate-100'}`;
 
       const anyOv = qualified.some(g => !isGameStartedOrCompleted(g, nowTs) && Object.prototype.hasOwnProperty.call(appState.customStakes, g.id));
@@ -2500,7 +2545,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         const subline = isManualClear
           ? `Today's Card and Audit Tray were cleared. Your rolling bankroll ($${rollingBankroll.toFixed(2)}), Pick Tracker & CLV history, and API Vault remain untouched.`
           : hadFailures
-            ? `${lastScanFailedBatches.length} batch(es) timed out or failed before completing. Failed games were NOT written as +0.0% — tap Retry Failed above to finish.`
+            ? `${lastScanFailedBatches.length} batch(es) timed out or returned an API error. Failed games were NOT written as +0.0% — inspect the exact HTTP error in the red banner above and tap Retry Failed.`
             : `${scannedCount} game${scannedCount === 1 ? '' : 's'} scanned &bull; 0 cleared the >${minEdge.toFixed(1)}% edge floor. Your $${dailyCap.toFixed(2)} daily budget is 100% preserved.`;
 
         const nearMissHtml = (!isManualClear && nearMiss)
@@ -2776,6 +2821,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
     // =========================================================================
     function openApiModal() {
       document.getElementById('inputGeminiKey').value = secrets.geminiKey;
+      document.getElementById('selectGeminiModel').value = sanitizeGeminiModel(secrets.geminiModel);
       document.getElementById('inputOddsKey').value = secrets.oddsKey;
       document.getElementById('inputGithubPat').value = secrets.githubPat;
       document.getElementById('inputGhRepoFull').value = `${secrets.githubOwner}/${secrets.githubRepo}`;
@@ -2795,6 +2841,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
 
     function readModalCredentials() {
       secrets.geminiKey = document.getElementById('inputGeminiKey').value.trim();
+      secrets.geminiModel = sanitizeGeminiModel(document.getElementById('selectGeminiModel').value);
       secrets.oddsKey = document.getElementById('inputOddsKey').value.trim();
       secrets.githubPat = document.getElementById('inputGithubPat').value.trim();
       const repoFull = document.getElementById('inputGhRepoFull').value.trim();
@@ -2845,7 +2892,6 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
     function initEvents() {
       document.getElementById('mpDate').value = getLocalDateString();
 
-      // ↻ Check Update Cache-Buster (bypasses iOS/GitHub Pages max-age=600 without wiping keys/ledger)
       document.getElementById('btnCheckUpdate').addEventListener('click', () => {
         showToast('Checking for latest build...');
         try {
@@ -2857,7 +2903,6 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         }
       });
 
-      // 4-Tab Bottom Navigation
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.nav-btn').forEach(b => {
@@ -2902,7 +2947,6 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       document.getElementById('btnInlineResetDefaults').addEventListener('click', resetBudgetToDefaults);
       document.getElementById('btnResetDefaultsRules').addEventListener('click', resetBudgetToDefaults);
 
-      // Clear Card Button
       document.getElementById('btnClearCard').addEventListener('click', () => {
         appState.slate = [];
         appState.customStakes = {};
@@ -3141,25 +3185,27 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
 
       document.getElementById('btnSaveAllCredentials').addEventListener('click', () => {
         readModalCredentials();
-        showToast('All keys saved to localStorage + IndexedDB.');
+        showToast(`Saved keys & model (${secrets.geminiModel}) to Dual Vault.`);
       });
 
       document.getElementById('btnTestGemini').addEventListener('click', async () => {
         readModalCredentials();
         const st = document.getElementById('statusApiTests');
         if (!secrets.geminiKey) { st.textContent = 'Enter Gemini key first.'; return; }
+        const model = sanitizeGeminiModel(secrets.geminiModel);
         st.className = 'font-mono text-[11px] text-sky-300';
-        st.textContent = `Testing ${GEMINI_MODEL_ID}...`;
+        st.textContent = `Testing ${model}...`;
         try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL_ID}:generateContent?key=${encodeURIComponent(secrets.geminiKey)}`;
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(secrets.geminiKey)}`;
           const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply OK' }] }] }) });
-          const data = await res.json();
-          if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+          let data = null;
+          try { data = await res.json(); } catch (_) {}
+          if (!res.ok) throw new Error(`HTTP ${res.status}: ${data?.error?.message || res.statusText}`);
           st.className = 'font-mono text-[11px] text-emerald-400';
-          st.textContent = `Gemini Connected! (${GEMINI_MODEL_ID})`;
+          st.textContent = `HTTP ${res.status} OK — Gemini Connected (${model})!`;
         } catch (err) {
           st.className = 'font-mono text-[11px] text-rose-400';
-          st.textContent = `Gemini Error: ${err.message}`;
+          st.textContent = `Gemini Error (${model}): ${err.message}`;
         }
       });
 
@@ -3172,10 +3218,10 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         try {
           const res = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?regions=us&markets=spreads&oddsFormat=american&bookmakers=draftkings&apiKey=${encodeURIComponent(secrets.oddsKey)}`);
           const data = await res.json();
-          if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}: ${data?.message || res.statusText}`);
           const rem = res.headers.get('x-requests-remaining');
           st.className = 'font-mono text-[11px] text-emerald-400';
-          st.textContent = `Odds API Connected! ${data.length} NCAAB games found${rem ? ` (${rem} req left)` : ''}.`;
+          st.textContent = `HTTP ${res.status} OK — ${data.length} NCAAB games found${rem ? ` (${rem} req left)` : ''}.`;
         } catch (err) {
           st.className = 'font-mono text-[11px] text-rose-400';
           st.textContent = `Odds API Error: ${err.message}`;
