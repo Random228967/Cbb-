@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>CBB High-Edge Engine v4.4</title>
+  <title>CBB High-Edge Engine v4.5</title>
 
   <!-- iOS Safari Home Screen Full-Screen PWA Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -84,7 +84,7 @@
           <div>
             <div class="flex items-center gap-1.5">
               <h1 class="text-base font-extrabold tracking-tight text-white leading-tight">CBB High-Edge Engine</h1>
-              <span class="rounded-md border border-emerald-400/50 bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-black text-emerald-300">v4.4</span>
+              <span class="rounded-md border border-emerald-400/50 bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-black text-emerald-300">v4.5</span>
             </div>
             <div class="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
               <span id="liveClockBadge" class="font-mono">--</span>
@@ -107,7 +107,7 @@
           </button>
           <button type="button" id="btnOpenApiModal" class="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-sky-500/40 bg-sky-500/15 px-2.5 py-1.5 text-xs font-bold text-sky-300 active:scale-95">
             <span>API Setup</span>
-            <span id="apiDot" class="inline-block h-2 w-2 rounded-full bg-rose-500"></span>
+            <span id="apiDot" class="inline-block h-2 w-2 rounded-full bg-amber-400"></span>
           </button>
           <button type="button" id="btnExport" class="inline-flex min-h-[36px] items-center justify-center rounded-xl border border-slate-700 bg-obsidian-surface px-2.5 py-1.5 text-xs font-bold text-slate-200 active:scale-95">
             Export
@@ -221,9 +221,10 @@
             <div class="flex flex-wrap items-center gap-2">
               <h2 class="text-sm font-extrabold text-white">3-Stage Parallel Quant Pipeline</h2>
               <span class="rounded-full border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-sky-300">10/2 iOS-Safe Funnel</span>
+              <span id="pipelineActiveModelBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300">Model: gemini-flash-latest</span>
             </div>
             <p class="mt-1 text-[11.5px] leading-snug text-slate-400">
-              Auto-fallback <code class="font-mono text-emerald-300">gemini-2.5-flash</code> &rarr; <code class="font-mono text-sky-300">gemini-2.0-flash</code>. Pass 1 math triage (10/batch, strict JSON) + 1-call Injury Radar &rarr; Pass 2 grounded search (2/batch). Zero silent +0.0% fallbacks.
+              Self-healing Gemini fallback + <code class="font-mono text-emerald-300">ListModels</code> auto-discovery. Pass 1 math triage (10/batch, strict JSON) + 1-call Injury Radar &rarr; Pass 2 grounded search (2/batch). Zero silent +0.0% fallbacks.
             </p>
           </div>
           <button type="button" id="btnMainRunAnalysis" class="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-emerald-400 bg-gradient-to-b from-emerald-500 to-emerald-600 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 active:scale-[0.98] disabled:opacity-50 sm:w-auto">
@@ -390,7 +391,7 @@
           </div>
         </div>
 
-        <!-- Inline Clear Confirmation -->
+        <!-- Inline Clear Confirmation (No native confirm()) -->
         <div id="clearConfirmBar" class="mb-3 hidden flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 p-2.5 text-xs">
           <span class="font-bold text-rose-200">Reset all tracked picks and restore rolling bankroll to starting bankroll?</span>
           <div class="flex gap-2">
@@ -405,11 +406,15 @@
           <button type="button" id="btnDismissGradeBanner" class="rounded-md border border-slate-700 px-2 py-0.5 text-xs font-bold">&times;</button>
         </div>
 
-        <!-- Tracker 5-Metric Summary Grid -->
-        <div class="grid grid-cols-2 gap-2 sm:grid-cols-5">
+        <!-- Tracker 6-Metric Summary Grid (includes Win Rate & ROI) -->
+        <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
           <div class="rounded-xl border border-slate-800 bg-obsidian-deep p-2.5">
             <div class="text-[10px] font-bold uppercase text-slate-400">Record (W-L-P)</div>
             <div id="trkRecord" class="mt-0.5 font-mono text-sm font-extrabold text-white">0-0-0</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-obsidian-deep p-2.5">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Win Rate / ROI</div>
+            <div id="trkWinRateRoi" class="mt-0.5 font-mono text-sm font-extrabold text-sky-300">0.0% &bull; +0.0%</div>
           </div>
           <div class="rounded-xl border border-slate-800 bg-obsidian-deep p-2.5">
             <div class="text-[10px] font-bold uppercase text-slate-400">Net Units</div>
@@ -423,7 +428,7 @@
             <div class="text-[10px] font-bold uppercase text-slate-400">Rolling Bankroll</div>
             <div id="trkRollingBankroll" class="mt-0.5 font-mono text-sm font-extrabold text-emerald-400">$100.00</div>
           </div>
-          <div class="col-span-2 rounded-xl border border-slate-800 bg-obsidian-deep p-2.5 sm:col-span-1">
+          <div class="rounded-xl border border-slate-800 bg-obsidian-deep p-2.5">
             <div class="text-[10px] font-bold uppercase text-slate-400">Avg CLV</div>
             <div id="trkAvgClv" class="mt-0.5 font-mono text-sm font-extrabold text-slate-200">+0.00pt</div>
           </div>
@@ -503,9 +508,9 @@
       <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-3.5">
         <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm font-extrabold text-white">Pipeline Telemetry &amp; Diagnostics Log</h2>
-          <span id="telemetryModelBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">gemini-2.5-flash</span>
+          <span id="telemetryModelBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">Model: gemini-flash-latest</span>
         </div>
-        <div id="pipelineLogConsole" class="max-h-48 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-800 bg-black/70 p-2.5 font-mono text-[11px] leading-relaxed text-slate-300">[v4.4 Ready] Model: gemini-2.5-flash (auto-fallback: gemini-2.0-flash). Strict payload separation active.</div>
+        <div id="pipelineLogConsole" class="max-h-48 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-800 bg-black/70 p-2.5 font-mono text-[11px] leading-relaxed text-slate-300">[v4.5 Ready] Default model: gemini-flash-latest with self-healing ListModels discovery.</div>
       </div>
 
       <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-3.5">
@@ -675,16 +680,17 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
           <h2 id="apiModalTitle" class="text-base font-extrabold text-white">API Setup &amp; 1-Tap GitHub Deploy</h2>
-          <span class="rounded-md border border-emerald-400/50 bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-black text-emerald-300">v4.4</span>
+          <span class="rounded-md border border-emerald-400/50 bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-black text-emerald-300">v4.5</span>
+          <span id="vaultDurabilityBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300">Dual Vault Active</span>
         </div>
         <button type="button" id="btnCloseApiModal" class="min-h-[34px] rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-1 text-xs font-bold text-slate-300">&times; Close</button>
       </div>
 
-      <!-- Section 1: API Credentials, Model Selector & GitHub Config -->
-      <div class="flex flex-col gap-2.5 rounded-xl border border-slate-800 bg-obsidian-deep p-3">
-        <div class="flex items-center justify-between gap-2">
-          <strong class="text-xs text-white">1. API Keys, Gemini Model &amp; GitHub Repository</strong>
-          <span id="badgeKeysStatus" class="rounded-full border border-slate-700 bg-obsidian-elevated px-2 py-0.5 text-[10px] font-bold text-slate-400">Not Saved</span>
+      <!-- Section 1: Gemini API Key + Self-Healing Model Selector + Test Key -->
+      <div class="flex flex-col gap-2.5 rounded-xl border border-emerald-500/40 bg-obsidian-deep p-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <strong class="text-xs text-emerald-300">1. Google Gemini API Key &amp; Model (Self-Healing)</strong>
+          <span id="badgeGeminiStatus" class="rounded-full border border-slate-700 bg-obsidian-elevated px-2 py-0.5 text-[10px] font-bold text-slate-400">Not Saved</span>
         </div>
 
         <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -696,34 +702,59 @@
             </div>
           </div>
           <div class="flex flex-col gap-1">
-            <label for="selectGeminiModel" class="text-[10.5px] font-bold text-emerald-300">Gemini Model (Auto-Fallback)</label>
+            <label for="selectGeminiModel" class="text-[10.5px] font-bold text-emerald-300">Gemini Model</label>
             <select id="selectGeminiModel" class="rounded-xl border border-emerald-500/40 bg-obsidian-bg px-2.5 py-2 font-mono text-xs font-bold text-emerald-200 outline-none focus:border-emerald-400">
-              <option value="gemini-2.5-flash">gemini-2.5-flash (Default)</option>
-              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
-              <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+              <option value="gemini-flash-latest">gemini-flash-latest (Default)</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+              <option value="gemini-3.0-flash">gemini-3.0-flash</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+              <option value="gemini-flash-lite-latest">gemini-flash-lite-latest</option>
             </select>
           </div>
         </div>
+        <p class="text-[10.5px] leading-snug text-slate-400">
+          Auto-migrates deprecated 1.5/2.0/2.5 models to <code class="font-mono text-emerald-300">gemini-flash-latest</code>. If any candidate 404s, v4.5 calls <code class="font-mono text-sky-300">ListModels</code> to auto-discover and cache the newest working Flash model for your key.
+        </p>
 
-        <div class="flex flex-col gap-1">
-          <label for="inputOddsKey" class="text-[10.5px] font-bold text-slate-400">The Odds API Key (DraftKings NCAAB &amp; Scores)</label>
-          <div class="flex gap-2">
-            <input type="password" id="inputOddsKey" placeholder="32-char API key..." autocomplete="off" class="w-full rounded-xl border border-slate-700 bg-obsidian-bg px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
-            <button type="button" id="btnToggleOddsVis" class="rounded-xl border border-slate-700 bg-obsidian-surface px-3 text-xs font-bold text-slate-300">Show</button>
-          </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btnSaveAllCredentials" class="min-h-[36px] rounded-xl bg-emerald-500 px-3 py-1.5 text-xs font-extrabold text-slate-950 active:scale-95">Save All Keys</button>
+          <button type="button" id="btnTestGemini" class="min-h-[36px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300 active:scale-95">Test Gemini Key (Self-Healing Ping)</button>
         </div>
+        <div id="statusGeminiTest" class="font-mono text-[11px] text-slate-400"></div>
+      </div>
 
+      <!-- Section 2: The Odds API Key -->
+      <div class="flex flex-col gap-2 rounded-xl border border-sky-500/40 bg-obsidian-deep p-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <strong class="text-xs text-sky-300">2. The Odds API Key (DraftKings NCAAB &amp; Scores)</strong>
+          <span id="badgeOddsStatus" class="rounded-full border border-slate-700 bg-obsidian-elevated px-2 py-0.5 text-[10px] font-bold text-slate-400">Not Saved</span>
+        </div>
+        <div class="flex gap-2">
+          <input type="password" id="inputOddsKey" placeholder="32-char API key..." autocomplete="off" class="w-full rounded-xl border border-slate-700 bg-obsidian-bg px-3 py-2 font-mono text-xs text-white outline-none focus:border-sky-400" />
+          <button type="button" id="btnToggleOddsVis" class="rounded-xl border border-slate-700 bg-obsidian-surface px-3 text-xs font-bold text-slate-300">Show</button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btnTestOdds" class="min-h-[34px] rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-1 text-xs font-bold text-sky-300 active:scale-95">Test Odds API</button>
+        </div>
+        <div id="statusOddsTest" class="font-mono text-[11px] text-slate-400"></div>
+      </div>
+
+      <!-- Section 3: 1-Tap GitHub Direct Deploy -->
+      <div class="flex flex-col gap-2 rounded-xl border border-amber-500/40 bg-obsidian-deep p-3">
+        <div class="flex items-center justify-between gap-2">
+          <strong class="text-xs text-amber-300">3. 1-Tap GitHub Direct Deploy</strong>
+          <span id="badgeGithubSaved" class="rounded-full border border-slate-700 bg-obsidian-elevated px-2 py-0.5 text-[10px] font-bold text-slate-400">Not Configured</span>
+        </div>
         <div class="flex flex-col gap-1">
-          <label for="inputGithubPat" class="text-[10.5px] font-bold text-amber-300">GitHub Personal Access Token (PAT)</label>
+          <label for="inputGithubPat" class="text-[10px] font-bold text-slate-400">GitHub Personal Access Token (PAT)</label>
           <div class="flex gap-2">
             <input type="password" id="inputGithubPat" placeholder="github_pat_... or ghp_..." autocomplete="off" class="w-full rounded-xl border border-slate-700 bg-obsidian-bg px-3 py-2 font-mono text-xs text-white outline-none focus:border-amber-400" />
             <button type="button" id="btnToggleGithubVis" class="rounded-xl border border-slate-700 bg-obsidian-surface px-3 text-xs font-bold text-slate-300">Show</button>
           </div>
         </div>
-
         <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
           <div class="flex flex-col gap-1">
-            <label for="inputGhRepoFull" class="text-[10px] font-bold text-slate-400">GitHub Repo (owner/repo)</label>
+            <label for="inputGhRepoFull" class="text-[10px] font-bold text-slate-400">Repo (owner/repo)</label>
             <input type="text" id="inputGhRepoFull" placeholder="owner/repo" class="rounded-lg border border-slate-700 bg-obsidian-bg px-2.5 py-1.5 font-mono text-xs text-white outline-none" />
           </div>
           <div class="flex flex-col gap-1">
@@ -735,32 +766,6 @@
             <input type="text" id="inputGhPath" value="index.html" class="rounded-lg border border-slate-700 bg-obsidian-bg px-2.5 py-1.5 font-mono text-xs text-white outline-none" />
           </div>
         </div>
-
-        <div class="flex flex-wrap gap-2 pt-1">
-          <button type="button" id="btnSaveAllCredentials" class="min-h-[36px] rounded-xl bg-emerald-500 px-3 py-1.5 text-xs font-extrabold text-slate-950 active:scale-95">Save All Keys</button>
-          <button type="button" id="btnTestGemini" class="min-h-[36px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300 active:scale-95">Test Gemini Key</button>
-          <button type="button" id="btnTestOdds" class="min-h-[36px] rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-bold text-sky-300 active:scale-95">Test Odds API</button>
-        </div>
-        <div id="statusApiTests" class="font-mono text-[11px] text-slate-400"></div>
-      </div>
-
-      <!-- Section 2: Durable Dual Vault Status -->
-      <div class="flex flex-col gap-1.5 rounded-xl border border-emerald-500/30 bg-obsidian-deep p-3">
-        <div class="flex items-center justify-between gap-2">
-          <strong class="text-xs text-emerald-300">2. Durable Dual Vault</strong>
-          <span id="vaultDurabilityBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">Dual Vault Active</span>
-        </div>
-        <p class="text-[11px] leading-relaxed text-slate-400">
-          Keys are mirrored across <code class="font-mono text-slate-200">localStorage</code> (<code class="font-mono text-slate-200">cbb_edge_credentials_permanent</code>) and <code class="font-mono text-slate-200">IndexedDB</code> (<code class="font-mono text-slate-200">CBBHighEdgeVaultDB</code>) with <code class="font-mono text-slate-200">navigator.storage.persist()</code>. Standard ledger exports automatically strip all secrets.
-        </p>
-      </div>
-
-      <!-- Section 3: 1-Tap GitHub Direct Deploy -->
-      <div class="flex flex-col gap-2 rounded-xl border border-amber-500/40 bg-obsidian-deep p-3">
-        <div class="flex items-center justify-between gap-2">
-          <strong class="text-xs text-amber-300">3. 1-Tap GitHub Direct Deploy</strong>
-          <span id="badgeGithubSaved" class="rounded-full border border-slate-700 bg-obsidian-elevated px-2 py-0.5 text-[10px] font-bold text-slate-400">Not Configured</span>
-        </div>
         <textarea id="txtDeployHtml" rows="3" placeholder="Leave blank to push THIS live app's HTML directly, or paste updated <!DOCTYPE html>... code here" class="w-full rounded-xl border border-slate-700 bg-obsidian-bg p-2.5 font-mono text-[11px] text-slate-200 outline-none focus:border-amber-400"></textarea>
         <div class="flex flex-wrap gap-2">
           <button type="button" id="btnPushGithub" class="min-h-[38px] rounded-xl border border-amber-400/60 bg-amber-500/20 px-4 py-1.5 text-xs font-extrabold text-amber-200 active:scale-95">
@@ -771,11 +776,14 @@
       </div>
 
       <!-- Section 4: Quick Key Bundle -->
-      <div class="flex flex-col gap-2 rounded-xl border border-sky-500/40 bg-obsidian-deep p-3">
+      <div class="flex flex-col gap-2 rounded-xl border border-slate-700 bg-obsidian-deep p-3">
         <div class="flex items-center justify-between gap-2">
-          <strong class="text-xs text-sky-300">4. Quick Key Bundle (Safari &harr; Home Screen PWA)</strong>
+          <strong class="text-xs text-slate-200">4. Quick Key Bundle (Safari &harr; Home Screen PWA)</strong>
           <span class="rounded-full border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 text-[10px] font-bold text-sky-300">Private Transfer</span>
         </div>
+        <p class="text-[10.5px] text-slate-400">
+          Mirrored in <code class="font-mono text-slate-300">localStorage</code> (<code class="font-mono text-slate-300">cbb_edge_credentials_permanent</code>) + <code class="font-mono text-slate-300">IndexedDB</code> (<code class="font-mono text-slate-300">CBBHighEdgeVaultDB</code>). Standard ledger exports strip all keys.
+        </p>
         <div class="flex flex-wrap gap-2">
           <button type="button" id="btnCopyKeyBundle" class="min-h-[34px] rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-1 text-xs font-bold text-sky-300 active:scale-95">Copy Key Bundle</button>
           <button type="button" id="btnRestoreKeyBundle" class="min-h-[34px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300 active:scale-95">Restore Keys from Text</button>
@@ -803,13 +811,13 @@
 
   <script>
     // =========================================================================
-    // 1. CONSTANTS, STORAGE KEYS & STRICT LOCAL-DATE HELPERS (v4.4)
+    // 1. CONSTANTS, STORAGE KEYS & STRICT LOCAL-DATE HELPERS (v4.5)
     // =========================================================================
-    const APP_BUILD_VERSION = 'v4.4';
-    const STORAGE_KEY = 'cbb_edge_state_v44';
+    const APP_BUILD_VERSION = 'v4.5';
+    const STORAGE_KEY = 'cbb_edge_state_v45';
     const LEGACY_STATE_KEYS = [
-      'cbb_edge_state_v43', 'cbb_edge_state_v13', 'cbb_edge_state_v12', 'cbb_edge_state_v11',
-      'cbb_edge_state_v10', 'cbb_edge_state_v9', 'cbb_edge_state_v8', 'cbb_edge_state_v7'
+      'cbb_edge_state_v44', 'cbb_edge_state_v43', 'cbb_edge_state_v13', 'cbb_edge_state_v12',
+      'cbb_edge_state_v11', 'cbb_edge_state_v10', 'cbb_edge_state_v9', 'cbb_edge_state_v8', 'cbb_edge_state_v7'
     ];
     const PERMANENT_SECRETS_KEY = 'cbb_edge_credentials_permanent';
     const LEGACY_SECRET_KEYS = [
@@ -821,14 +829,37 @@
     const IDB_RECORD_ID = 'credentials';
     const DRAFTKINGS_NCAAB_URL = 'https://sportsbook.draftkings.com/leagues/basketball/ncaab';
 
-    const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
-    const FALLBACK_GEMINI_MODEL = 'gemini-2.0-flash';
-    const VALID_GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-pro'];
+    // v4.5: Current non-deprecated Gemini model defaults & static fallback chain
+    const DEFAULT_GEMINI_MODEL = 'gemini-flash-latest';
+    const STATIC_GEMINI_FALLBACK_CHAIN = [
+      'gemini-flash-latest',
+      'gemini-3.8-flash',
+      'gemini-3.0-flash',
+      'gemini-3.5-flash-lite',
+      'gemini-flash-lite-latest'
+    ];
 
     const PASS1_TIMEOUT_MS = 18000;
     const RADAR_TIMEOUT_MS = 18000;
     const PASS2_TIMEOUT_MS = 22000;
     const MAX_PASS2_CANDIDATES = 12;
+
+    /**
+     * Automatically migrates any deprecated Gemini 1.5 / 2.0 / 2.5 model ID to `gemini-flash-latest`.
+     */
+    function isDeprecatedGeminiModel(modelId) {
+      const m = String(modelId || '').trim().toLowerCase().replace(/^models\//, '');
+      if (!m) return true;
+      return /^gemini-(1\.5|2\.0|2\.5)\b/.test(m);
+    }
+
+    function migrateGeminiModel(modelId) {
+      const cleaned = String(modelId || '').trim().replace(/^models\//, '');
+      if (!cleaned || isDeprecatedGeminiModel(cleaned)) {
+        return DEFAULT_GEMINI_MODEL;
+      }
+      return cleaned;
+    }
 
     /**
      * Strict local calendar date YYYY-MM-DD (NEVER UTC toISOString()).
@@ -848,11 +879,6 @@
       return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999).getTime();
     }
 
-    function sanitizeGeminiModel(modelId) {
-      const m = String(modelId || '').trim();
-      return VALID_GEMINI_MODELS.includes(m) ? m : DEFAULT_GEMINI_MODEL;
-    }
-
     function createDefaultBudgetConfig() {
       return {
         startingBankroll: 100.00,
@@ -869,7 +895,8 @@
     }
 
     /**
-     * Calibrated Saturday, Nov 28, 2026 Starter Slate & Settled Historical Pick.
+     * Calibrated Saturday, Nov 28, 2026 Starter Slate & Settled Historical Pick
+     * (Used ONLY when no existing user state is found).
      */
     function createStarterSlateNov28() {
       return [
@@ -1017,7 +1044,7 @@
     // 2. APPLICATION STATE & DUAL CREDENTIAL VAULT (localStorage + IndexedDB)
     // =========================================================================
     let appState = {
-      version: 44,
+      version: 45,
       ...createDefaultBudgetConfig(),
       sizingMode: 'half-kelly',
       slateWindow: 'today',
@@ -1042,6 +1069,8 @@
       githubPath: 'index.html'
     };
 
+    let activeResolvedModel = DEFAULT_GEMINI_MODEL;
+    let discoveredModelCache = null;
     let vaultPersisted = false;
     let auditExpanded = false;
     let inlineBudgetOpen = false;
@@ -1094,10 +1123,14 @@
     }
 
     function mergeCredentialObjects(base, cand) {
-      if (!cand || typeof cand !== 'object') return base;
+      if (!cand || typeof cand !== 'object') {
+        return { ...base, geminiModel: migrateGeminiModel(base.geminiModel) };
+      }
+      const rawModel = cand.geminiModel || base.geminiModel || DEFAULT_GEMINI_MODEL;
+      const migratedModel = migrateGeminiModel(rawModel);
       return {
         geminiKey: (cand.geminiKey || cand.gemini_api_key || cand.GEMINI_API_KEY || base.geminiKey || '').trim(),
-        geminiModel: sanitizeGeminiModel(cand.geminiModel || base.geminiModel || DEFAULT_GEMINI_MODEL),
+        geminiModel: migratedModel,
         oddsKey: (cand.oddsKey || cand.odds_api_key || cand.ODDS_API_KEY || base.oddsKey || '').trim(),
         githubPat: (cand.githubPat || cand.githubToken || cand.github_pat || cand.GITHUB_TOKEN || base.githubPat || '').trim(),
         githubOwner: (cand.githubOwner || cand.ghOwner || base.githubOwner || 'Random228967').trim() || 'Random228967',
@@ -1107,8 +1140,31 @@
       };
     }
 
+    function ensureDropdownHasModel(modelId) {
+      const sel = document.getElementById('selectGeminiModel');
+      if (!sel || !modelId) return;
+      const exists = Array.from(sel.options).some(opt => opt.value === modelId);
+      if (!exists) {
+        const opt = document.createElement('option');
+        opt.value = modelId;
+        opt.textContent = `${modelId} (Auto-Discovered)`;
+        sel.appendChild(opt);
+      }
+    }
+
+    function updateActiveModelBadges(modelId) {
+      const clean = migrateGeminiModel(modelId || secrets.geminiModel);
+      activeResolvedModel = clean;
+      ensureDropdownHasModel(clean);
+      const pBadge = document.getElementById('pipelineActiveModelBadge');
+      if (pBadge) pBadge.textContent = `Model: ${clean}`;
+      const tBadge = document.getElementById('telemetryModelBadge');
+      if (tBadge) tBadge.textContent = `Model: ${clean}`;
+    }
+
     function saveSecrets() {
       secrets = mergeCredentialObjects({}, secrets);
+      updateActiveModelBadges(secrets.geminiModel);
       try {
         localStorage.setItem(PERMANENT_SECRETS_KEY, JSON.stringify(secrets));
         if (secrets.geminiKey) localStorage.setItem('gemini_api_key', secrets.geminiKey);
@@ -1120,13 +1176,17 @@
 
     function saveState() {
       try {
-        appState.version = 44;
+        appState.version = 45;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (_) {
         showToast('Storage warning: unable to persist state locally.');
       }
     }
 
+    /**
+     * Strict Local-Date Midnight Rollover:
+     * Purges any prior-day or missing-slateDate cards from Today's Card while keeping Pick Tracker intact.
+     */
     function purgeStaleDayCards(silent = false) {
       const now = new Date();
       const todayLocalStr = getLocalDateString(now);
@@ -1188,7 +1248,7 @@
               appState.pass2BatchSize = 2;
               appState.concurrency = 2;
             }
-            appState.version = 44;
+            appState.version = 45;
             loaded = true;
             break;
           }
@@ -1199,8 +1259,7 @@
       if (!Array.isArray(appState.picks)) appState.picks = [];
       if (!appState.customStakes || typeof appState.customStakes !== 'object') appState.customStakes = {};
 
-      const todayStr = getLocalDateString();
-      if (!loaded && todayStr === '2026-11-28') {
+      if (!loaded) {
         appState.slate = createStarterSlateNov28();
         appState.picks = createStarterTrackerPicks();
       }
@@ -1208,25 +1267,42 @@
       purgeStaleDayCards(true);
       saveState();
 
+      // Load credentials from localStorage & automatically migrate deprecated 1.5/2.0/2.5 models
       let rec = { ...secrets };
+      let migratedFromDeprecated = false;
       [PERMANENT_SECRETS_KEY, ...LEGACY_SECRET_KEYS].forEach(k => {
         try {
           const raw = localStorage.getItem(k);
-          if (raw) rec = mergeCredentialObjects(rec, JSON.parse(raw));
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed?.geminiModel && isDeprecatedGeminiModel(parsed.geminiModel)) {
+              migratedFromDeprecated = true;
+            }
+            rec = mergeCredentialObjects(rec, parsed);
+          }
         } catch (_) {}
       });
       if (!rec.geminiKey) rec.geminiKey = (localStorage.getItem('gemini_api_key') || '').trim();
       if (!rec.oddsKey) rec.oddsKey = (localStorage.getItem('odds_api_key') || '').trim();
       if (!rec.githubPat) rec.githubPat = (localStorage.getItem('github_pat') || '').trim();
-      rec.geminiModel = sanitizeGeminiModel(rec.geminiModel);
+      rec.geminiModel = migrateGeminiModel(rec.geminiModel);
       secrets = rec;
+      saveSecrets();
+      if (migratedFromDeprecated) {
+        appendLog(`Auto-migrated deprecated Gemini model to ${secrets.geminiModel} in localStorage & IndexedDB.`);
+      }
     }
 
     async function hydrateAndSyncCredentials() {
       const idbVal = await readSecretsFromIdb();
+      const hadDeprecatedInIdb = Boolean(idbVal?.geminiModel && isDeprecatedGeminiModel(idbVal.geminiModel));
       const before = JSON.stringify(secrets);
       secrets = mergeCredentialObjects(secrets, idbVal);
+      secrets.geminiModel = migrateGeminiModel(secrets.geminiModel);
       saveSecrets();
+      if (hadDeprecatedInIdb) {
+        appendLog(`Auto-migrated deprecated IndexedDB Gemini model to ${secrets.geminiModel}.`);
+      }
       try {
         if (navigator.storage && navigator.storage.persist) {
           vaultPersisted = await navigator.storage.persist();
@@ -1507,7 +1583,7 @@
     }
 
     // =========================================================================
-    // 5. FAST iOS-SAFE TWO-PASS FUNNEL (v4.4 PAYLOAD & AUTO-FALLBACK FIX)
+    // 5. SELF-HEALING GEMINI CLIENT (v4.5 FALLBACK + ListModels AUTO-DISCOVERY)
     // =========================================================================
     function chunkArray(arr, size) {
       const out = [];
@@ -1533,9 +1609,6 @@
       return results;
     }
 
-    /**
-     * Resilient JSON parser: strips markdown fences and surrounding prose safely.
-     */
     function parseSafeJsonFromLlm(rawText) {
       if (!rawText) throw new Error('Empty LLM response');
       const cleaned = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
@@ -1559,13 +1632,21 @@
       }
     }
 
+    function isModelNotFoundError(err) {
+      if (!err) return false;
+      if (err.httpStatus === 404) return true;
+      const msg = String(err.message || '').toLowerCase();
+      return msg.includes('not found') || msg.includes('no longer available') || msg.includes('is not supported for generatecontent');
+    }
+
     /**
-     * Single Gemini HTTP request with strict payload rules:
-     * - When useSearch === true: sends `tools: [{ google_search: {} }]` and NEVER sends `responseMimeType`.
-     * - When useSearch === false && strictJson === true: sends `responseMimeType: "application/json"` and NO `tools`.
+     * Single HTTP call to Gemini generateContent with strict payload separation:
+     * - useSearch === true -> tools: [{ google_search: {} }], NO responseMimeType
+     * - expectJson === true && !useSearch -> responseMimeType: "application/json", NO tools
      */
-    async function executeGeminiRequest(modelId, prompt, { useSearch = false, strictJson = false, timeoutMs = 18000, maxOutputTokens = 2048, temperature = 0.2 } = {}) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(secrets.geminiKey.trim())}`;
+    async function executeSingleGeminiCall({ apiKey, model, prompt, useSearch = false, expectJson = false, timeoutMs = 18000, maxOutputTokens = 2048, temperature = 0.2 }) {
+      const cleanModel = String(model || DEFAULT_GEMINI_MODEL).trim().replace(/^models\//, '');
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cleanModel)}:generateContent?key=${encodeURIComponent(apiKey.trim())}`;
       const generationConfig = { temperature, maxOutputTokens };
       const body = {
         contents: [{ parts: [{ text: prompt }] }],
@@ -1574,8 +1655,8 @@
 
       if (useSearch) {
         body.tools = [{ google_search: {} }];
-        // NEVER set responseMimeType when google_search tool is enabled (triggers HTTP 400)
-      } else if (strictJson) {
+        // STRICT: NEVER send responseMimeType alongside google_search
+      } else if (expectJson) {
         generationConfig.responseMimeType = 'application/json';
       }
 
@@ -1594,16 +1675,18 @@
 
         if (!res.ok) {
           const apiMsg = data?.error?.message || res.statusText || 'Request failed';
-          const err = new Error(`HTTP ${res.status} (${modelId}): ${apiMsg}`);
+          const err = new Error(`HTTP ${res.status} (${cleanModel}): ${apiMsg}`);
           err.httpStatus = res.status;
+          err.model = cleanModel;
           throw err;
         }
-        const text = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('\n').trim();
-        return parseSafeJsonFromLlm(text);
+        const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('\n').trim();
+        return { rawText, httpStatus: res.status, model: cleanModel };
       } catch (err) {
         if (err && err.name === 'AbortError') {
-          const tErr = new Error(`Timed out after ${timeoutMs / 1000}s (${modelId})`);
+          const tErr = new Error(`Timed out after ${timeoutMs / 1000}s (${cleanModel})`);
           tErr.httpStatus = 408;
+          tErr.model = cleanModel;
           throw tErr;
         }
         throw err;
@@ -1613,21 +1696,148 @@
     }
 
     /**
-     * Calls configured Gemini model with automatic fallback to `gemini-2.0-flash` on HTTP 404/400.
+     * Self-healing ListModels Auto-Discovery:
+     * Queries Google's v1beta/models endpoint, filters for generateContent-capable text models,
+     * excludes tts/image/audio/live/embedding/computer-use, prioritizes newest `flash` models.
      */
-    async function callGeminiApi(prompt, opts = {}) {
-      const primaryModel = sanitizeGeminiModel(secrets.geminiModel);
-      try {
-        return await executeGeminiRequest(primaryModel, prompt, opts);
-      } catch (err) {
-        if ((err.httpStatus === 404 || err.httpStatus === 400) && primaryModel !== FALLBACK_GEMINI_MODEL) {
-          appendLog(`Model ${primaryModel} returned HTTP ${err.httpStatus} — auto-falling back to ${FALLBACK_GEMINI_MODEL}...`);
-          return await executeGeminiRequest(FALLBACK_GEMINI_MODEL, prompt, opts);
-        }
-        throw err;
+    async function discoverWorkingGeminiModel(apiKey) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey.trim())}`;
+      const res = await fetch(url);
+      let data = null;
+      try { data = await res.json(); } catch (_) {}
+      if (!res.ok) {
+        throw new Error(`ListModels HTTP ${res.status}: ${data?.error?.message || res.statusText}`);
       }
+      const models = Array.isArray(data?.models) ? data.models : [];
+      const excludedRe = /(tts|image|audio|live|embedding|computer-use|aqa|bison|gecko|imagen|veo|learnlm)/i;
+
+      const eligible = models
+        .filter(m => {
+          const methods = Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
+          if (!methods.includes('generateContent')) return false;
+          const shortName = String(m.name || '').replace(/^models\//, '');
+          if (!shortName.toLowerCase().includes('gemini')) return false;
+          if (excludedRe.test(shortName)) return false;
+          if (isDeprecatedGeminiModel(shortName)) return false;
+          return true;
+        })
+        .map(m => String(m.name || '').replace(/^models\//, ''));
+
+      if (!eligible.length) {
+        throw new Error('ListModels found no eligible generateContent Gemini models for this key.');
+      }
+
+      // Rank models: prioritize `flash`, higher numeric version, non-lite over lite, non-exp over exp
+      const scoreModel = (name) => {
+        const low = name.toLowerCase();
+        let score = 0;
+        if (low.includes('flash')) score += 1000;
+        if (low === 'gemini-flash-latest') score += 50;
+        const verMatch = low.match(/gemini-(\d+)(?:\.(\d+))?/);
+        if (verMatch) {
+          score += Number(verMatch[1]) * 100 + Number(verMatch[2] || 0) * 10;
+        }
+        if (!low.includes('lite')) score += 20;
+        if (!low.includes('exp') && !low.includes('preview')) score += 5;
+        return score;
+      };
+
+      eligible.sort((a, b) => scoreModel(b) - scoreModel(a));
+      return eligible[0];
     }
 
+    /**
+     * Primary self-healing Gemini helper:
+     * Tries preferredModel -> static fallback chain -> ListModels auto-discovery,
+     * caches the working model in state + vault, and updates the UI model badge.
+     */
+    async function callGeminiWithFallback({ apiKey, preferredModel, prompt, useSearch = false, expectJson = false, timeoutMs = 18000, maxOutputTokens = 2048, temperature = 0.2 }) {
+      const key = String(apiKey || secrets.geminiKey || '').trim();
+      if (!key) throw new Error('Missing Gemini API key');
+
+      const startModel = migrateGeminiModel(preferredModel || discoveredModelCache || secrets.geminiModel);
+      const rawChain = [startModel, discoveredModelCache, ...STATIC_GEMINI_FALLBACK_CHAIN].filter(Boolean);
+      const candidates = [...new Set(rawChain.map(m => String(m).trim().replace(/^models\//, '')))];
+
+      let lastErr = null;
+      let saw404 = false;
+
+      for (const candModel of candidates) {
+        try {
+          const res = await executeSingleGeminiCall({
+            apiKey: key,
+            model: candModel,
+            prompt,
+            useSearch,
+            expectJson,
+            timeoutMs,
+            maxOutputTokens,
+            temperature
+          });
+
+          // Cache working model if we fell back from a broken preferred model
+          if (candModel !== secrets.geminiModel) {
+            appendLog(`Fallback succeeded: switched active Gemini model to ${candModel}.`);
+            secrets.geminiModel = candModel;
+            discoveredModelCache = candModel;
+            saveSecrets();
+          } else {
+            updateActiveModelBadges(candModel);
+          }
+
+          return {
+            parsed: expectJson || useSearch ? parseSafeJsonFromLlm(res.rawText) : res.rawText,
+            rawText: res.rawText,
+            httpStatus: res.httpStatus,
+            model: candModel
+          };
+        } catch (err) {
+          lastErr = err;
+          if (isModelNotFoundError(err)) {
+            saw404 = true;
+            appendLog(`Model ${candModel} unavailable (${err.message}) — trying next fallback...`);
+            continue;
+          }
+          // Non-404 error (e.g., 401/403 invalid key, 429 rate limit, 408 timeout, 400 bad payload) -> stop fallback loop
+          throw err;
+        }
+      }
+
+      // SELF-HEALING ListModels AUTO-DISCOVERY if all static candidates 404'd
+      if (saw404) {
+        appendLog('All static candidates returned 404 — running ListModels auto-discovery...');
+        const discovered = await discoverWorkingGeminiModel(key);
+        appendLog(`ListModels discovered newest Flash model: ${discovered}. Caching & retrying...`);
+        discoveredModelCache = discovered;
+        secrets.geminiModel = discovered;
+        saveSecrets();
+
+        const retryRes = await executeSingleGeminiCall({
+          apiKey: key,
+          model: discovered,
+          prompt,
+          useSearch,
+          expectJson,
+          timeoutMs,
+          maxOutputTokens,
+          temperature
+        });
+
+        updateActiveModelBadges(discovered);
+        return {
+          parsed: expectJson || useSearch ? parseSafeJsonFromLlm(retryRes.rawText) : retryRes.rawText,
+          rawText: retryRes.rawText,
+          httpStatus: retryRes.httpStatus,
+          model: discovered
+        };
+      }
+
+      throw lastErr || new Error('Gemini request failed');
+    }
+
+    // =========================================================================
+    // 6. 3-STAGE PARALLEL QUANT PIPELINE (10/2 iOS-SAFE FUNNEL)
+    // =========================================================================
     async function fetchStage1DraftKingsOdds(partition) {
       const key = secrets.oddsKey.trim();
       if (!key) {
@@ -1723,7 +1933,7 @@
     }
 
     /**
-     * Pass 1: Pure Math Triage (10 games/batch, 18s timeout, 2 concurrent, strict JSON mode, NO tools).
+     * Pass 1: Pure Math Triage (10 games/batch, 18s timeout, 2 concurrent, strict JSON, NO tools).
      */
     async function runPass1Triage(upcomingGames) {
       const batchSize = Math.max(4, Number(appState.pass1BatchSize) || 10);
@@ -1741,14 +1951,17 @@ Games:
 ${JSON.stringify(compactList)}`;
 
         try {
-          const parsed = await callGeminiApi(prompt, {
+          const { parsed } = await callGeminiWithFallback({
+            apiKey: secrets.geminiKey,
+            preferredModel: secrets.geminiModel,
+            prompt,
             useSearch: false,
-            strictJson: true,
+            expectJson: true,
             temperature: 0.2,
             timeoutMs: PASS1_TIMEOUT_MS,
             maxOutputTokens: 2048
           });
-          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.games) ? parsed.games : []);
+          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.games) ? parsed.games : []);
           if (!arr.length) throw new Error('Empty Pass 1 JSON array');
           scoredGames.push(...arr);
           completedCount++;
@@ -1775,7 +1988,16 @@ Return ONLY valid JSON:
 {"flaggedTeams":[{"team":"Team Name","status":"OUT / Questionable","note":"Short 1-sentence injury report"}]}`;
 
       try {
-        const parsed = await callGeminiApi(prompt, { useSearch: true, strictJson: false, temperature: 0.1, timeoutMs: RADAR_TIMEOUT_MS, maxOutputTokens: 1024 });
+        const { parsed } = await callGeminiWithFallback({
+          apiKey: secrets.geminiKey,
+          preferredModel: secrets.geminiModel,
+          prompt,
+          useSearch: true,
+          expectJson: false,
+          temperature: 0.1,
+          timeoutMs: RADAR_TIMEOUT_MS,
+          maxOutputTokens: 1024
+        });
         const flagged = Array.isArray(parsed?.flaggedTeams) ? parsed.flaggedTeams : [];
         appendLog(`Injury Radar: ${flagged.length} team(s) flagged with major lineup news.`);
         return flagged;
@@ -1816,13 +2038,17 @@ ${JSON.stringify(payload)}`;
         let lastErr = null;
         for (let attempt = 1; attempt <= 2; attempt++) {
           try {
-            batchRes = await callGeminiApi(prompt, {
+            const out = await callGeminiWithFallback({
+              apiKey: secrets.geminiKey,
+              preferredModel: secrets.geminiModel,
+              prompt,
               useSearch: useWebGrounding,
-              strictJson: !useWebGrounding,
+              expectJson: !useWebGrounding,
               temperature: 0.1,
               timeoutMs: PASS2_TIMEOUT_MS,
               maxOutputTokens: 2048
             });
+            batchRes = out.parsed;
             lastErr = null;
             break;
           } catch (err) {
@@ -1926,7 +2152,7 @@ ${JSON.stringify(payload)}`;
           auditRejectedFromPass1 = failedPass2RecoveryState.auditRejectedFromPass1 || [];
           alreadyVerified = failedPass2RecoveryState.alreadyVerified || [];
           evaluatedCount = failedPass2RecoveryState.evaluatedCount || 0;
-          appendLog(`Retrying ${pass2Batches.length} failed batch(es)...`);
+          appendLog(`Retrying ${pass2Batches.length} failed batch(es) using ${activeResolvedModel}...`);
           updatePipelineProgress(`Retrying ${pass2Batches.length} Failed Batch(es)`, 60);
         } else {
           failedPass2RecoveryState = null;
@@ -2095,7 +2321,7 @@ ${JSON.stringify(payload)}`;
         renderAll();
 
         setStepStatus(3, 'done', `${qCount} Qualified`, `${qCount} >${getMinEdgeFloor().toFixed(1)}% on card • ${fCount} in Audit`);
-        updatePipelineProgress(`Finished in ${elapsed}s`, 100);
+        updatePipelineProgress(`Finished in ${elapsed}s (${activeResolvedModel})`, 100);
 
         if (combinedFailures.length > 0) {
           failedPass2RecoveryState = {
@@ -2111,7 +2337,7 @@ ${JSON.stringify(payload)}`;
         } else {
           failedPass2RecoveryState = null;
           renderBatchFailureBanner([]);
-          setStepStatus(2, 'done', `Verified (${elapsed}s)`, `${verifiedGames.length} grounded • ${auditRejectedFromPass1.length} fast-filtered`);
+          setStepStatus(2, 'done', `Verified (${elapsed}s)`, `${verifiedGames.length} grounded • ${auditRejectedFromPass1.length} fast-filtered (${activeResolvedModel})`);
           showToast(qCount > 0
             ? `Clean scan in ${elapsed}s: ${qCount} pick(s) cleared >${getMinEdgeFloor().toFixed(1)}% edge!`
             : `Clean scan in ${elapsed}s: 0 picks cleared >${getMinEdgeFloor().toFixed(1)}% edge.`);
@@ -2197,7 +2423,7 @@ ${JSON.stringify(payload)}`;
     }
 
     // =========================================================================
-    // 6. AUTO-GRADE ENGINE (THE ODDS API SCORES + GEMINI SEARCH FALLBACK)
+    // 7. AUTO-GRADE ENGINE (THE ODDS API SCORES + SELF-HEALING GEMINI FALLBACK)
     // =========================================================================
     function normalizeTeamText(str) {
       return String(str || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\b(university|college|state|st|the|basketball|men|mens)\b/g, ' ').replace(/\s+/g, ' ').trim();
@@ -2300,12 +2526,18 @@ ${JSON.stringify(payload)}`;
         }
 
         if (unresolved.length > 0 && secrets.geminiKey.trim()) {
-          const activeModel = sanitizeGeminiModel(secrets.geminiModel);
-          txt.textContent = `Checking ${unresolved.length} pick(s) via ${activeModel} + Google Search...`;
+          txt.textContent = `Checking ${unresolved.length} pick(s) via ${activeResolvedModel} + Google Search...`;
           const prompt = `Search live web for final NCAA D-I men's basketball scores for these bets:
 ${JSON.stringify(unresolved.map(p => ({ uid: p.uid, date: p.date, matchup: p.matchup, selection: p.selection })))}
 Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"...","awayScore":70,"homeTeam":"...","homeScore":75,"finalScoreText":"Final: Away 70, Home 75"}]}`;
-          const parsed = await callGeminiApi(prompt, { useSearch: true, strictJson: false, timeoutMs: 22000 });
+          const { parsed } = await callGeminiWithFallback({
+            apiKey: secrets.geminiKey,
+            preferredModel: secrets.geminiModel,
+            prompt,
+            useSearch: true,
+            expectJson: false,
+            timeoutMs: 22000
+          });
           (parsed?.results || []).forEach(r => {
             const target = unresolved.find(p => p.uid === r.uid);
             if (!target || !r.completed) return;
@@ -2334,7 +2566,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
     }
 
     // =========================================================================
-    // 7. UI RENDERING & SAFARI CLIPBOARD FALLBACK
+    // 8. UI RENDERING & SAFARI CLIPBOARD FALLBACK
     // =========================================================================
     function escapeHtml(str) {
       return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -2344,7 +2576,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove('show'), 3000);
+      el._t = setTimeout(() => el.classList.remove('show'), 3200);
     }
     function appendLog(msg) {
       const el = document.getElementById('pipelineLogConsole');
@@ -2400,18 +2632,22 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       const hasGh = Boolean(secrets.githubPat.trim());
 
       const dot = document.getElementById('apiDot');
-      dot.className = 'inline-block h-2 w-2 rounded-full ' + ((hasGem && hasOdds) ? 'bg-emerald-400' : 'bg-rose-500');
+      dot.className = 'inline-block h-2 w-2 rounded-full ' + ((hasGem && hasOdds) ? 'bg-emerald-400' : 'bg-amber-400');
 
-      const ks = document.getElementById('badgeKeysStatus');
-      ks.textContent = (hasGem && hasOdds) ? 'Gemini + Odds Saved' : (hasGem || hasOdds) ? 'Partial Keys Saved' : 'Not Saved';
-      ks.className = 'rounded-full border px-2 py-0.5 text-[10px] font-bold ' + ((hasGem && hasOdds) ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300' : 'border-amber-500/40 bg-amber-500/15 text-amber-300');
+      const gs = document.getElementById('badgeGeminiStatus');
+      gs.textContent = hasGem ? `Saved (${secrets.geminiModel})` : 'Not Saved';
+      gs.className = 'rounded-full border px-2 py-0.5 text-[10px] font-bold ' + (hasGem ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300' : 'border-amber-500/40 bg-amber-500/15 text-amber-300');
+
+      const os = document.getElementById('badgeOddsStatus');
+      os.textContent = hasOdds ? 'Saved' : 'Not Saved';
+      os.className = 'rounded-full border px-2 py-0.5 text-[10px] font-bold ' + (hasOdds ? 'border-sky-500/40 bg-sky-500/15 text-sky-300' : 'border-slate-700 bg-obsidian-elevated text-slate-400');
 
       const gh = document.getElementById('badgeGithubSaved');
       gh.textContent = hasGh ? 'PAT Saved' : 'Not Configured';
       gh.className = 'rounded-full border px-2 py-0.5 text-[10px] font-bold ' + (hasGh ? 'border-amber-500/40 bg-amber-500/15 text-amber-300' : 'border-slate-700 bg-obsidian-elevated text-slate-400');
 
       document.getElementById('vaultDurabilityBadge').textContent = vaultPersisted ? 'Persistent Vault Active' : 'Dual Vault Active';
-      document.getElementById('telemetryModelBadge').textContent = sanitizeGeminiModel(secrets.geminiModel);
+      updateActiveModelBadges(secrets.geminiModel);
     }
 
     function syncEditableBudgetInputs() {
@@ -2508,7 +2744,6 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       document.getElementById('kpiDailyBudget').textContent = `$${dailyCap.toFixed(2)}`;
       document.getElementById('kpiAvgEdge').textContent = qualified.length ? `+${avgEdge.toFixed(1)}%` : '--';
 
-      // v4.4 FIX: Display $remaining / $dailyBudget (e.g. $100.00 / $100.00 when $0 allocated, $86.00 / $100.00 when $14 allocated)
       const remEl = document.getElementById('kpiBudgetRemaining');
       remEl.innerHTML = `${budgetRem < 0 ? '-' : ''}$${Math.abs(budgetRem).toFixed(2)} <span class="text-[10px] font-semibold text-slate-400">/ $${dailyCap.toFixed(2)}</span>`;
       remEl.className = `mt-0.5 font-mono text-sm font-extrabold ${budgetRem < 0 ? 'text-rose-400' : 'text-slate-100'}`;
@@ -2545,7 +2780,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         const subline = isManualClear
           ? `Today's Card and Audit Tray were cleared. Your rolling bankroll ($${rollingBankroll.toFixed(2)}), Pick Tracker & CLV history, and API Vault remain untouched.`
           : hadFailures
-            ? `${lastScanFailedBatches.length} batch(es) timed out or returned an API error. Failed games were NOT written as +0.0% — inspect the exact HTTP error in the red banner above and tap Retry Failed.`
+            ? `${lastScanFailedBatches.length} batch(es) timed out or returned an API error. Failed games were NOT written as +0.0% — inspect the exact error in the red banner above and tap Retry Failed.`
             : `${scannedCount} game${scannedCount === 1 ? '' : 's'} scanned &bull; 0 cleared the >${minEdge.toFixed(1)}% edge floor. Your $${dailyCap.toFixed(2)} daily budget is 100% preserved.`;
 
         const nearMissHtml = (!isManualClear && nearMiss)
@@ -2701,16 +2936,23 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
     }
 
     function renderTracker(startingBankroll, realizedPnL, rollingBankroll, unitSize) {
-      let w = 0, l = 0, p = 0;
+      let w = 0, l = 0, p = 0, settledRisk = 0;
       appState.picks.forEach(pk => {
         const st = normalizeStatus(pk.result);
-        if (st === 'W') w++; else if (st === 'L') l++; else if (st === 'P') p++;
+        if (st === 'W') { w++; settledRisk += Number(pk.stake) || 0; }
+        else if (st === 'L') { l++; settledRisk += Number(pk.stake) || 0; }
+        else if (st === 'P') { p++; }
       });
+      const winRate = (w + l) > 0 ? (w / (w + l)) * 100 : 0;
+      const roi = settledRisk > 0 ? (realizedPnL / settledRisk) * 100 : 0;
       const netU = unitSize > 0 ? realizedPnL / unitSize : 0;
       const clvs = appState.picks.map(pk => computeClv(pk.line, pk.closingLine, pk.market, pk.selection)).filter(Boolean);
       const avgClvPts = clvs.length ? clvs.reduce((a, c) => a + c.pts, 0) / clvs.length : 0;
 
       document.getElementById('trkRecord').textContent = `${w}-${l}-${p}`;
+      const wrEl = document.getElementById('trkWinRateRoi');
+      wrEl.textContent = `${winRate.toFixed(1)}% • ${roi >= 0 ? '+' : ''}${roi.toFixed(1)}%`;
+      wrEl.className = `mt-0.5 font-mono text-sm font-extrabold ${roi >= 0 ? 'text-sky-300' : 'text-rose-400'}`;
 
       const nuEl = document.getElementById('trkNetUnits');
       nuEl.textContent = `${netU >= 0 ? '+' : ''}${netU.toFixed(2)}u`;
@@ -2817,11 +3059,13 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
     }
 
     // =========================================================================
-    // 8. EVENT HANDLERS, CACHE-BUSTER & 1-TAP GITHUB DEPLOY
+    // 9. EVENT HANDLERS, CACHE-BUSTER & 1-TAP GITHUB DEPLOY
     // =========================================================================
     function openApiModal() {
+      const cleanModel = migrateGeminiModel(secrets.geminiModel);
+      ensureDropdownHasModel(cleanModel);
       document.getElementById('inputGeminiKey').value = secrets.geminiKey;
-      document.getElementById('selectGeminiModel').value = sanitizeGeminiModel(secrets.geminiModel);
+      document.getElementById('selectGeminiModel').value = cleanModel;
       document.getElementById('inputOddsKey').value = secrets.oddsKey;
       document.getElementById('inputGithubPat').value = secrets.githubPat;
       document.getElementById('inputGhRepoFull').value = `${secrets.githubOwner}/${secrets.githubRepo}`;
@@ -2841,7 +3085,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
 
     function readModalCredentials() {
       secrets.geminiKey = document.getElementById('inputGeminiKey').value.trim();
-      secrets.geminiModel = sanitizeGeminiModel(document.getElementById('selectGeminiModel').value);
+      secrets.geminiModel = migrateGeminiModel(document.getElementById('selectGeminiModel').value);
       secrets.oddsKey = document.getElementById('inputOddsKey').value.trim();
       secrets.githubPat = document.getElementById('inputGithubPat').value.trim();
       const repoFull = document.getElementById('inputGhRepoFull').value.trim();
@@ -3168,7 +3412,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       document.getElementById('btnMergeBridgeJson').addEventListener('click', () => handleBridgeApply(true));
       document.getElementById('btnReplaceBridgeJson').addEventListener('click', () => handleBridgeApply(false));
 
-      // API Setup Modal & Tests
+      // API Setup Modal & Self-Healing Tests
       document.getElementById('btnOpenApiModal').addEventListener('click', openApiModal);
       document.getElementById('btnCloseApiModal').addEventListener('click', closeApiModal);
 
@@ -3190,28 +3434,35 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
 
       document.getElementById('btnTestGemini').addEventListener('click', async () => {
         readModalCredentials();
-        const st = document.getElementById('statusApiTests');
+        const st = document.getElementById('statusGeminiTest');
         if (!secrets.geminiKey) { st.textContent = 'Enter Gemini key first.'; return; }
-        const model = sanitizeGeminiModel(secrets.geminiModel);
         st.className = 'font-mono text-[11px] text-sky-300';
-        st.textContent = `Testing ${model}...`;
+        st.textContent = `Pinging ${secrets.geminiModel} (with self-healing discovery if needed)...`;
         try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(secrets.geminiKey)}`;
-          const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply OK' }] }] }) });
-          let data = null;
-          try { data = await res.json(); } catch (_) {}
-          if (!res.ok) throw new Error(`HTTP ${res.status}: ${data?.error?.message || res.statusText}`);
+          const out = await callGeminiWithFallback({
+            apiKey: secrets.geminiKey,
+            preferredModel: secrets.geminiModel,
+            prompt: 'Reply with OK only.',
+            useSearch: false,
+            expectJson: false,
+            timeoutMs: 15000,
+            maxOutputTokens: 32
+          });
+          ensureDropdownHasModel(out.model);
+          document.getElementById('selectGeminiModel').value = out.model;
+          updateApiIndicators();
           st.className = 'font-mono text-[11px] text-emerald-400';
-          st.textContent = `HTTP ${res.status} OK — Gemini Connected (${model})!`;
+          st.textContent = `HTTP ${out.httpStatus} OK — Working Model Resolved: ${out.model}`;
+          showToast(`Gemini Connected (${out.model})`);
         } catch (err) {
           st.className = 'font-mono text-[11px] text-rose-400';
-          st.textContent = `Gemini Error (${model}): ${err.message}`;
+          st.textContent = `Gemini Error: ${err.message}`;
         }
       });
 
       document.getElementById('btnTestOdds').addEventListener('click', async () => {
         readModalCredentials();
-        const st = document.getElementById('statusApiTests');
+        const st = document.getElementById('statusOddsTest');
         if (!secrets.oddsKey) { st.textContent = 'Enter The Odds API key first.'; return; }
         st.className = 'font-mono text-[11px] text-sky-300';
         st.textContent = 'Testing DraftKings NCAAB feed...';
