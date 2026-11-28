@@ -30,6 +30,8 @@
       --emerald-bright: #34d399;
       --emerald-soft: rgba(16, 185, 129, 0.14);
       --emerald-border: rgba(16, 185, 129, 0.42);
+      --dk-green: #61b510;
+      --dk-green-dark: #4b8f0a;
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.15);
       --amber-border: rgba(245, 158, 11, 0.45);
@@ -167,6 +169,14 @@
       color: #03150e;
       font-weight: 800;
       box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-dk {
+      background: linear-gradient(180deg, #68c112, #4d910b);
+      border-color: #84e12a;
+      color: #061402;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(97, 181, 16, 0.25);
     }
 
     .btn-emerald-soft {
@@ -582,6 +592,20 @@
       gap: 12px;
     }
 
+    .grade-status-banner {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--cyan-border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 12px;
+      color: #bae6fd;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     /* Execution Log Console */
     .log-console {
       background: #060910;
@@ -751,7 +775,7 @@
           <div>
             <h1 class="brand-title">CBB High-Edge Engine</h1>
             <div class="brand-sub">
-              <span id="liveClockBadge" class="mono">Nov 27, 2026 &bull; 6:45 PM EST</span>
+              <span id="liveClockBadge" class="mono">Nov 27, 2026 &bull; 10:34 PM EST</span>
               <span class="badge badge-emerald">Hard Floor: &gt;5.0% Edge Only</span>
             </div>
           </div>
@@ -871,7 +895,7 @@
             <button type="button" class="btn btn-amber btn-sm hidden" id="btnResetAllOverrides">Reset Custom Stakes</button>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="mono" style="font-size:11.5px;color:var(--emerald-bright);" id="slateAvgEdgeTag">Avg Edge: +6.4%</span>
+            <span class="mono" style="font-size:11.5px;color:var(--emerald-bright);" id="slateAvgEdgeTag">Avg Edge: +0.0%</span>
             <span class="mono" style="font-size:11.5px;color:var(--muted);" id="remainingBudgetTag">Rem: $0.00</span>
           </div>
         </div>
@@ -896,7 +920,7 @@
       <div class="card" style="padding:10px;">
         <button type="button" class="btn audit-toggle" id="btnToggleAudit">
           <span style="display:flex;align-items:center;gap:8px;">
-            <span class="badge badge-slate mono" id="auditCountBadge">3</span>
+            <span class="badge badge-slate mono" id="auditCountBadge">0</span>
             <span>Audit Tray: Filtered Out (&le;5.0% Edge or Started)</span>
           </span>
           <span class="mono" id="auditChevron" style="font-size:11px;color:var(--muted);">Show &#9662;</span>
@@ -911,10 +935,17 @@
         <div class="card-header">
           <h2 class="card-title">Pick Tracker &amp; Closing Line Value (CLV)</h2>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-cyan btn-sm" id="btnRefreshAutoGrade">&#128260; Refresh &amp; Auto-Grade Scores</button>
             <button type="button" class="btn btn-emerald btn-sm" id="btnToggleManualForm">+ Log Manual Pick</button>
             <button type="button" class="btn btn-sm" id="btnImportFromTracker">Import JSON</button>
             <button type="button" class="btn btn-rose btn-sm" id="btnClearTracker">Clear</button>
           </div>
+        </div>
+
+        <!-- Live Auto-Grade Status Feedback Banner -->
+        <div id="autoGradeStatusBanner" class="grade-status-banner hidden" style="margin-bottom:10px;">
+          <span id="autoGradeStatusText" class="mono">Checking pending picks...</span>
+          <button type="button" class="btn btn-sm" id="btnDismissGradeBanner" style="min-height:26px;padding:2px 8px;">&times;</button>
         </div>
 
         <div class="kpi-strip" style="grid-template-columns:repeat(3,1fr);">
@@ -1049,7 +1080,7 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">Latest Injury &amp; Situational Scan</h2>
-          <span id="injuryScanTimestamp" class="badge badge-slate mono">Nov 27, 2026 &bull; 6:45 PM EST</span>
+          <span id="injuryScanTimestamp" class="badge badge-slate mono">Nov 27, 2026 &bull; 10:34 PM EST</span>
         </div>
         <div id="injurySummaryList" style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
@@ -1065,7 +1096,7 @@
         </p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
           <button type="button" class="btn btn-emerald-soft btn-sm" id="btnCopyPrompt">Copy Enriched Prompt for Gemini</button>
-          <button type="button" class="btn btn-sm" id="btnResetDefaultSlate">Restore Nov 27 Evening Slate</button>
+          <button type="button" class="btn btn-sm" id="btnResetDefaultSlate">Restore Starter Slate</button>
         </div>
         <textarea id="txtBridgeJson" class="textarea" placeholder='Paste JSON payload here: {"slateReplace":[...]} or {"trackerAppend":[...]} or {"gradeUpdates":[...]}'></textarea>
         <div style="display:flex;gap:8px;margin-top:10px;">
@@ -1117,8 +1148,8 @@
             <div>Your bankroll initializes at <strong>$100.00</strong> (1u = 2.0% = <strong>$2.00</strong>; Daily Card Budget = <strong>$25.00</strong>) and updates dynamically in real time as picks are graded <code class="mono">W</code>, <code class="mono">L</code>, or <code class="mono">P</code>. Stakes are distributed across qualified &gt;5.0% plays via Edge-Weighted or Half-Kelly sizing, with inline manual dollar overrides per bet.</div>
           </div>
           <div class="api-section">
-            <strong style="color:#fbbf24;">3. Closing Line Value (CLV) &amp; Line Shopping</strong>
-            <div>Log the closing DraftKings line in <strong>Pick Tracker &amp; CLV</strong> to measure beat-the-close points and implied probability gain (~2.7% per point on CBB spreads). Consistently beating the closing line validates long-term +EV edge.</div>
+            <strong style="color:#84e12a;">3. 1-Tap DraftKings Execution &amp; Auto-Grade</strong>
+            <div>Tap <strong>Bet on DraftKings</strong> on any active card to copy your exact dollar stake to the iPhone clipboard and launch DraftKings NCAAB. After games finish, tap <strong>Refresh &amp; Auto-Grade Scores</strong> in Pick Tracker to automatically pull final scores via The Odds API (with <code class="mono">gemini-3.8-flash</code> fallback) and grade spreads, totals, and moneylines.</div>
           </div>
           <div class="api-section">
             <strong style="color:var(--emerald-bright);">4. Multi-Layer Persistent Credential Vault</strong>
@@ -1197,7 +1228,7 @@
       <!-- Section 2: The Odds API Key -->
       <div class="api-section">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-          <strong style="font-size:13px;">2. The Odds API Key (DraftKings NCAAB)</strong>
+          <strong style="font-size:13px;">2. The Odds API Key (DraftKings NCAAB &amp; Scores)</strong>
           <span id="badgeOddsSaved" class="badge badge-slate">Not Saved</span>
         </div>
         <div class="input-row">
@@ -1286,7 +1317,7 @@
       </div>
       <div class="field">
         <label for="txtImportJson">Or Paste Backup JSON Directly</label>
-        <textarea id="txtImportJson" class="textarea" placeholder='{"version":7,"startingBankroll":100,"picks":[...]}'></textarea>
+        <textarea id="txtImportJson" class="textarea" placeholder='{"version":8,"startingBankroll":100,"picks":[...]}'></textarea>
       </div>
       <button type="button" class="btn btn-emerald" id="btnConfirmImport">Restore Ledger Data</button>
     </div>
@@ -1299,9 +1330,11 @@
     const DEFAULT_STARTING_BANKROLL = 100;
     const DEFAULT_DAILY_BUDGET = 25;
     const DEFAULT_UNIT_PCT = 2.0; // 1u = 2.0% of bankroll ($2.00 on $100 bankroll)
+    const DRAFTKINGS_NCAAB_URL = 'https://sportsbook.draftkings.com/leagues/basketball/ncaab';
 
-    const STORAGE_KEY = 'cbb_edge_state_v7';
+    const STORAGE_KEY = 'cbb_edge_state_v8';
     const LEGACY_STATE_KEYS = [
+      'cbb_edge_state_v7',
       'cbb_edge_state_v6',
       'cbb_edge_state_v5',
       'cbb_edge_state_v4',
@@ -1333,9 +1366,29 @@
     const GEMINI_MODEL = 'gemini-3.8-flash';
 
     // =========================================================================
-    // 2. TONIGHT'S NOV 27, 2026 SLATE (ACCURATE TO 6:45 PM EST)
+    // 2. LATE-NIGHT NOV 27, 2026 STARTER SLATE (10:34 PM EST)
     // =========================================================================
     const DEFAULT_SLATE_NOV27 = [
+      {
+        id: 'ttu-sdsu-20261127',
+        matchup: 'Texas Tech vs. San Diego State',
+        selection: 'Texas Tech -2.5',
+        team: 'Texas Tech',
+        opponent: 'San Diego State',
+        market: 'Spread',
+        line: -2.5,
+        odds: -110,
+        fairProb: 59.1,
+        impliedProb: 52.4,
+        edge: 6.7,
+        fairLine: 'TTU -5.1',
+        tipTime: '11:30 PM EST • Michelob ULTRA Arena, Las Vegas, NV',
+        injuryStatus: 'Clean — Verified',
+        injuryNotes: 'Full primary rotation cleared for late Vegas tipoff.',
+        angle: 'Half-court offensive efficiency and perimeter shooting edge against SDSU\'s transition-reliant defense in late-night neutral spot.',
+        status: 'upcoming'
+      },
+      // Audit Tray Items (Already Started / Completed Earlier on Nov 27, 2026)
       {
         id: 'wvu-unc-20261127',
         matchup: 'West Virginia vs. North Carolina',
@@ -1349,11 +1402,11 @@
         impliedProb: 52.4,
         edge: 7.4,
         fairLine: 'WVU -5.8',
-        tipTime: '7:00 PM EST • Spectrum Center, Charlotte, NC (Dick Vitale Invitational)',
-        injuryStatus: 'Clean — Verified',
-        injuryNotes: 'Full primary rotation active for WVU; UNC frontcourt rotation healthy.',
-        angle: 'Dominant offensive & defensive rebounding advantage against a UNC squad outside the top 250 in rebounding rates; battle-tested vs. Auburn and #1 Florida.',
-        status: 'upcoming'
+        tipTime: '7:00 PM EST • Completed / Started',
+        injuryStatus: 'Locked',
+        injuryNotes: 'Tipped at 7:00 PM EST — use Refresh & Auto-Grade Scores in Pick Tracker.',
+        angle: 'Started / Completed earlier tonight (7:00 PM EST) — Locked Out.',
+        status: 'completed'
       },
       {
         id: 'lou-tenn-20261127',
@@ -1368,68 +1421,10 @@
         impliedProb: 52.4,
         edge: 6.3,
         fairLine: 'LOU -6.4',
-        tipTime: '9:00 PM EST • Michelob ULTRA Arena, Las Vegas, NV (Players Era Bracket Final)',
-        injuryStatus: 'Monitor — 1 GTD',
-        injuryNotes: 'Monitor Tennessee backcourt GTD warmup status; Louisville rotation cleared.',
-        angle: 'Top-10 national offensive rebounding rate against Tennessee\'s 276th-ranked defensive glass; watch key number -2.5/-3 across books.',
-        status: 'upcoming'
-      },
-      {
-        id: 'uga-ucf-20261127',
-        matchup: 'Georgia vs. UCF',
-        selection: 'Georgia -5.5',
-        team: 'Georgia',
-        opponent: 'UCF',
-        market: 'Spread',
-        line: -5.5,
-        odds: -110,
-        fairProb: 58.0,
-        impliedProb: 52.4,
-        edge: 5.6,
-        fairLine: 'UGA -8.1',
-        tipTime: '7:00 PM EST • State Farm Field House, Kissimmee, FL',
-        injuryStatus: 'Clean — Verified',
-        injuryNotes: 'No new starter scratches reported within last 12 hours.',
-        angle: 'Interior rim pressure and free-throw rate mismatch on neutral floor.',
-        status: 'upcoming'
-      },
-      // Audit Tray Items (Filtered Out: <= 5.0% Edge or Started / Completed)
-      {
-        id: 'tex-smc-20261127',
-        matchup: "Texas vs. Saint Mary's",
-        selection: 'Texas -7.5',
-        team: 'Texas',
-        opponent: "Saint Mary's",
-        market: 'Spread',
-        line: -7.5,
-        odds: -110,
-        fairProb: 56.2,
-        impliedProb: 52.4,
-        edge: 3.8,
-        fairLine: 'TEX -9.1',
-        tipTime: '5:00 PM EST • Rady Children\'s Invitational',
+        tipTime: '9:00 PM EST • In Progress',
         injuryStatus: 'In Progress',
-        injuryNotes: 'Tipped at 5:00 PM EST (2H underway).',
-        angle: 'In Progress / Started — Locked Out (Tipped at 5:00 PM EST; model edge was +3.8% <= 5.0%).',
-        status: 'started'
-      },
-      {
-        id: 'nova-ku-20261127',
-        matchup: 'Villanova vs. Kansas',
-        selection: 'Villanova +10.5',
-        team: 'Villanova',
-        opponent: 'Kansas',
-        market: 'Spread',
-        line: 10.5,
-        odds: -110,
-        fairProb: 57.8,
-        impliedProb: 52.4,
-        edge: 5.4,
-        fairLine: 'KU -7.5',
-        tipTime: '5:00 PM EST • Allen Fieldhouse',
-        injuryStatus: 'In Progress',
-        injuryNotes: 'Tipped at 5:00 PM EST (2H underway at Allen Fieldhouse).',
-        angle: 'In Progress / Started — Locked Out (2H underway at Allen Fieldhouse).',
+        injuryNotes: 'Tipped at 9:00 PM EST — Locked Out.',
+        angle: 'In Progress / Started (9:00 PM EST) — Locked Out.',
         status: 'started'
       },
       {
@@ -1468,7 +1463,7 @@
     const initialBankrollDefaults = createDefaultBankrollConfig(DEFAULT_STARTING_BANKROLL);
 
     let appState = {
-      version: 7,
+      version: 8,
       startingBankroll: initialBankrollDefaults.startingBankroll,
       dailyBudget: initialBankrollDefaults.dailyBudget,
       unitPct: initialBankrollDefaults.unitPct,
@@ -1479,7 +1474,7 @@
       picks: [],
       lastBackupAt: null,
       picksSinceBackup: 0,
-      lastScanAt: 'Nov 27, 2026 • 6:45 PM EST',
+      lastScanAt: 'Nov 27, 2026 • 10:34 PM EST',
       latestLiveOddsSnapshot: []
     };
 
@@ -1496,6 +1491,7 @@
     let vaultPersisted = false;
     let auditExpanded = false;
     let isAnalysisRunning = false;
+    let isAutoGrading = false;
 
     function normalizeStatus(status) {
       const s = String(status || 'Pending').trim().toUpperCase();
@@ -1565,7 +1561,6 @@
     }
 
     function loadPersistedState() {
-      // 1. Load state (if migrating from older v6/v5 defaults of $500/$100, normalize to $100/$25 starting bankroll)
       const stateCandidates = [STORAGE_KEY, ...LEGACY_STATE_KEYS];
       let loadedFromKey = null;
       for (const k of stateCandidates) {
@@ -1581,14 +1576,13 @@
       }
 
       if (loadedFromKey && loadedFromKey !== STORAGE_KEY) {
-        // Migrating from earlier build: apply new $100 starting bankroll baseline
-        const cfg = createDefaultBankrollConfig(DEFAULT_STARTING_BANKROLL);
-        appState.startingBankroll = cfg.startingBankroll;
-        appState.dailyBudget = cfg.dailyBudget;
-        appState.unitPct = cfg.unitPct;
-        appState.slate = JSON.parse(JSON.stringify(DEFAULT_SLATE_NOV27));
-        appState.customStakes = {};
-        appState.version = 7;
+        if (!appState.startingBankroll || Number(appState.startingBankroll) > 499) {
+          const cfg = createDefaultBankrollConfig(DEFAULT_STARTING_BANKROLL);
+          appState.startingBankroll = cfg.startingBankroll;
+          appState.dailyBudget = cfg.dailyBudget;
+          appState.unitPct = cfg.unitPct;
+        }
+        appState.version = 8;
         saveState();
       }
 
@@ -1614,7 +1608,7 @@
         appState.customStakes = {};
       }
 
-      // 2. Recover credentials from permanent key, legacy secret keys, and redundant fallback keys
+      // Recover credentials from permanent key, legacy secret keys, and redundant fallback keys
       let recovered = { ...secrets };
       const allSecretKeys = [PERMANENT_SECRETS_KEY, ...LEGACY_SECRET_KEYS];
       allSecretKeys.forEach(k => {
@@ -1658,7 +1652,7 @@
 
     function saveState() {
       try {
-        appState.version = 7;
+        appState.version = 8;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (_) {
         showToast('Storage warning: unable to persist locally.');
@@ -1748,7 +1742,7 @@
     function getUnitDollarSize() {
       const start = Math.max(1, Number(appState.startingBankroll) || DEFAULT_STARTING_BANKROLL);
       const pct = Math.max(0.1, Number(appState.unitPct) || DEFAULT_UNIT_PCT);
-      return Math.round(start * (pct / 100) * 100) / 100; // $2.00 on $100 bankroll @ 2%
+      return Math.round(start * (pct / 100) * 100) / 100;
     }
 
     function computeRollingBankroll() {
@@ -1797,7 +1791,7 @@
         if (idx === qualifiedGames.length - 1) {
           stakes[g.id] = Math.max(0, Math.round((budget - allocated) * 100) / 100);
         } else {
-          const raw = Math.round(budget * (weights[idx] / totalW) * 2) / 2; // $0.50 precision for $100 bankroll
+          const raw = Math.round(budget * (weights[idx] / totalW) * 2) / 2;
           stakes[g.id] = raw;
           allocated += raw;
         }
@@ -1820,14 +1814,242 @@
     }
 
     // =========================================================================
-    // 5. UI RENDERING & LIVE STATUS UPDATES
+    // 5. AUTO-GRADE ENGINE (THE ODDS API SCORES + GEMINI 3.8 FLASH FALLBACK)
+    // =========================================================================
+    function normalizeTeamText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\b(university|college|state|st|the|basketball|men|mens)\b/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function teamsRoughlyMatch(nameA, nameB) {
+      const a = normalizeTeamText(nameA);
+      const b = normalizeTeamText(nameB);
+      if (!a || !b) return false;
+      if (a === b || a.includes(b) || b.includes(a)) return true;
+      const wordsA = a.split(' ').filter(w => w.length >= 3);
+      const wordsB = b.split(' ').filter(w => w.length >= 3);
+      if (wordsA.length === 0 || wordsB.length === 0) return false;
+      return wordsA.some(w => wordsB.includes(w));
+    }
+
+    function evaluatePickAgainstFinalScore(pick, teamA, scoreA, teamB, scoreB) {
+      const sA = Number(scoreA);
+      const sB = Number(scoreB);
+      if (Number.isNaN(sA) || Number.isNaN(sB)) return null;
+
+      const sel = String(pick.selection || '').trim();
+      const selLower = sel.toLowerCase();
+      const marketLower = String(pick.market || '').toLowerCase();
+      const lineNum = pick.line !== undefined && pick.line !== null && !Number.isNaN(Number(pick.line))
+        ? Number(pick.line)
+        : extractNumericLineFromText(sel);
+
+      // 1. Totals (Over / Under)
+      if (marketLower.includes('total') || selLower.startsWith('over') || selLower.startsWith('under') || /\b(over|under)\b/i.test(selLower)) {
+        const combined = sA + sB;
+        const isOver = selLower.includes('over');
+        if (combined === lineNum) return 'P';
+        return isOver ? (combined > lineNum ? 'W' : 'L') : (combined < lineNum ? 'W' : 'L');
+      }
+
+      // Identify which team was backed
+      const backedTeamText = sel.replace(/[+-]?\d+(?:\.\d+)?/g, '').replace(/\b(ml|moneyline|pk|pick)\b/gi, '').trim();
+      const matchedA = teamsRoughlyMatch(backedTeamText, teamA);
+      const matchedB = teamsRoughlyMatch(backedTeamText, teamB);
+      if (!matchedA && !matchedB) return null;
+
+      const backedScore = matchedA ? sA : sB;
+      const oppScore = matchedA ? sB : sA;
+
+      // 2. Moneyline
+      if (marketLower.includes('money') || marketLower.includes('h2h') || /\b(ml|moneyline)\b/i.test(selLower)) {
+        if (backedScore === oppScore) return 'P';
+        return backedScore > oppScore ? 'W' : 'L';
+      }
+
+      // 3. Spread (default)
+      const adjusted = backedScore + lineNum;
+      if (adjusted === oppScore) return 'P';
+      return adjusted > oppScore ? 'W' : 'L';
+    }
+
+    async function refreshAndAutoGradeScores() {
+      if (isAutoGrading) return;
+      const pendingPicks = appState.picks.filter(p => normalizeStatus(p.result) === 'Pending');
+      const banner = document.getElementById('autoGradeStatusBanner');
+      const statusText = document.getElementById('autoGradeStatusText');
+      const btn = document.getElementById('btnRefreshAutoGrade');
+
+      banner.classList.remove('hidden');
+
+      if (pendingPicks.length === 0) {
+        statusText.textContent = 'No Pending picks to check. All tracked bets are already graded.';
+        showToast('No pending picks to grade.');
+        return;
+      }
+
+      if (!secrets.oddsKey.trim() && !secrets.geminiKey.trim()) {
+        statusText.textContent = 'Add your The Odds API key or Gemini API key in API Setup to auto-grade scores.';
+        document.getElementById('apiModal').classList.add('open');
+        return;
+      }
+
+      isAutoGrading = true;
+      btn.disabled = true;
+      btn.classList.add('pulsing');
+      statusText.textContent = `Checking ${pendingPicks.length} pending pick(s) via The Odds API scores...`;
+
+      let gradedCount = 0;
+      let stillLiveOrUpcoming = 0;
+      const unresolvedPicks = [];
+
+      try {
+        // STEP 1: The Odds API Scores Endpoint (daysFrom=3)
+        if (secrets.oddsKey.trim()) {
+          const scoresUrl = `https://api.the-odds-api.com/v4/sports/basketball_ncaab/scores/?daysFrom=3&apiKey=${encodeURIComponent(secrets.oddsKey.trim())}`;
+          const res = await fetch(scoresUrl);
+          const events = await res.json();
+          if (res.ok && Array.isArray(events)) {
+            pendingPicks.forEach(pick => {
+              const parts = String(pick.matchup || '').split(/\s+(?:vs\.?|@|at)\s+/i);
+              const t1 = parts[0] || pick.selection;
+              const t2 = parts[1] || '';
+
+              const matchEv = events.find(ev => {
+                const h = ev.home_team || '';
+                const a = ev.away_team || '';
+                return (teamsRoughlyMatch(t1, h) && (!t2 || teamsRoughlyMatch(t2, a))) ||
+                       (teamsRoughlyMatch(t1, a) && (!t2 || teamsRoughlyMatch(t2, h)));
+              });
+
+              if (!matchEv) {
+                unresolvedPicks.push(pick);
+                return;
+              }
+
+              if (!matchEv.completed) {
+                stillLiveOrUpcoming++;
+                return;
+              }
+
+              const scoresArr = Array.isArray(matchEv.scores) ? matchEv.scores : [];
+              const homeObj = scoresArr.find(s => s.name === matchEv.home_team);
+              const awayObj = scoresArr.find(s => s.name === matchEv.away_team);
+              if (!homeObj || !awayObj) {
+                unresolvedPicks.push(pick);
+                return;
+              }
+
+              const grade = evaluatePickAgainstFinalScore(
+                pick,
+                matchEv.away_team,
+                awayObj.score,
+                matchEv.home_team,
+                homeObj.score
+              );
+
+              if (grade) {
+                pick.result = grade;
+                pick.resultScore = `${matchEv.away_team} ${awayObj.score}, ${matchEv.home_team} ${homeObj.score} (Final)`;
+                gradedCount++;
+              } else {
+                unresolvedPicks.push(pick);
+              }
+            });
+          } else {
+            unresolvedPicks.push(...pendingPicks);
+          }
+        } else {
+          unresolvedPicks.push(...pendingPicks);
+        }
+
+        // STEP 2: Fallback to gemini-3.8-flash + Google Search Grounding for any unresolved pending picks
+        if (unresolvedPicks.length > 0 && secrets.geminiKey.trim()) {
+          statusText.textContent = `Checking ${unresolvedPicks.length} remaining pick(s) via gemini-3.8-flash + Google Search...`;
+          const queryList = unresolvedPicks.map(p => ({
+            uid: p.uid,
+            date: p.date,
+            matchup: p.matchup,
+            selection: p.selection,
+            market: p.market || 'Spread',
+            line: p.line
+          }));
+
+          const prompt = `Search the live web for final NCAA Division I men's basketball scores for these pending bets:\n${JSON.stringify(queryList, null, 2)}\n\nReturn ONLY valid JSON (no markdown) with this exact schema:\n{"results":[{"uid":"...","completed":true,"awayTeam":"...","awayScore":71,"homeTeam":"...","homeScore":83,"finalScoreText":"Virginia 83, Xavier 71 (Final)"}]}\nIf a game has not finished yet, set "completed": false.`;
+
+          const gemUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(secrets.geminiKey.trim())}`;
+          const gemRes = await fetch(gemUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              tools: [{ google_search: {} }],
+              generationConfig: { responseMimeType: 'application/json' }
+            })
+          });
+          const gemData = await gemRes.json();
+          if (gemRes.ok) {
+            const rawText = (gemData?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('\n').trim();
+            const cleaned = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+            const parsed = JSON.parse(cleaned);
+            const resultsArr = Array.isArray(parsed.results) ? parsed.results : [];
+
+            resultsArr.forEach(item => {
+              const target = unresolvedPicks.find(p => p.uid === item.uid);
+              if (!target) return;
+              if (!item.completed) {
+                stillLiveOrUpcoming++;
+                return;
+              }
+              const grade = evaluatePickAgainstFinalScore(
+                target,
+                item.awayTeam,
+                item.awayScore,
+                item.homeTeam,
+                item.homeScore
+              );
+              if (grade) {
+                target.result = grade;
+                target.resultScore = item.finalScoreText || `${item.awayTeam} ${item.awayScore}, ${item.homeTeam} ${item.homeScore} (Final)`;
+                gradedCount++;
+              }
+            });
+          }
+        }
+
+        saveState();
+        renderAll();
+
+        const remainingPending = appState.picks.filter(p => normalizeStatus(p.result) === 'Pending').length;
+        const summary = `Checked ${pendingPicks.length} pending pick(s): ${gradedCount} graded, ${remainingPending} still live/pending.`;
+        statusText.textContent = summary;
+        appendLog(`Auto-Grade: ${summary}`);
+        showToast(summary);
+      } catch (err) {
+        const msg = `Auto-Grade error: ${err.message || err}`;
+        statusText.textContent = msg;
+        appendLog(msg);
+        showToast(msg);
+      } finally {
+        isAutoGrading = false;
+        btn.disabled = false;
+        btn.classList.remove('pulsing');
+      }
+    }
+
+    // =========================================================================
+    // 6. UI RENDERING & LIVE STATUS UPDATES
     // =========================================================================
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.remove('show'), 3100);
+      el._timer = setTimeout(() => el.classList.remove('show'), 3200);
     }
 
     function appendLog(msg) {
@@ -1873,7 +2095,7 @@
         });
         document.getElementById('liveClockBadge').textContent = `${est} EST`;
       } catch (_) {
-        document.getElementById('liveClockBadge').textContent = 'Nov 27, 2026 • 6:45 PM EST';
+        document.getElementById('liveClockBadge').textContent = 'Nov 27, 2026 • 10:34 PM EST';
       }
     }
 
@@ -1941,7 +2163,7 @@
       const { startingBankroll, realizedPnL, rollingBankroll } = computeRollingBankroll();
       const unitSize = getUnitDollarSize();
 
-      // Sync all bankroll & budget inputs across Header & Model Rules tab
+      // Sync bankroll & budget inputs
       document.getElementById('inputStartingBankroll').value = startingBankroll;
       document.getElementById('inputDailyBudget').value = appState.dailyBudget;
       document.getElementById('selectSizingMode').value = appState.sizingMode;
@@ -2002,7 +2224,7 @@
       const hasAnyOverride = qualified.some(g => Object.prototype.hasOwnProperty.call(appState.customStakes, g.id));
       document.getElementById('btnResetAllOverrides').classList.toggle('hidden', !hasAnyOverride);
 
-      // Render Active Qualified Picks (> 5.0% Edge Only)
+      // Render Active Qualified Picks (> 5.0% Edge Only) + 1-Tap Bet on DraftKings
       document.getElementById('qualifiedCountHeader').textContent = `Today's Qualified Card (> 5.0% Edge) — ${qualified.length} Active`;
       const qContainer = document.getElementById('qualifiedPicksContainer');
       if (qualified.length === 0) {
@@ -2085,6 +2307,16 @@
                   <div class="val" data-payout-display="${g.id}">$${estPayout.toFixed(2)}</div>
                 </div>
               </div>
+
+              <!-- 1-Tap Bet on DraftKings + Auto-Copy Stake -->
+              <button
+                type="button"
+                class="btn btn-dk"
+                style="width:100%;"
+                data-bet-dk="${g.id}"
+              >
+                &#127942; Bet on DraftKings (Copy $${stake.toFixed(2)} Stake) &rarr;
+              </button>
             </article>
           `;
         }).join('');
@@ -2116,7 +2348,7 @@
       }).join('');
 
       // Render Injury Summary in Tab 3
-      document.getElementById('injuryScanTimestamp').textContent = appState.lastScanAt || 'Nov 27, 2026 • 6:45 PM EST';
+      document.getElementById('injuryScanTimestamp').textContent = appState.lastScanAt || 'Nov 27, 2026 • 10:34 PM EST';
       const injList = document.getElementById('injurySummaryList');
       injList.innerHTML = appState.slate.map(g => `
         <div class="audit-row">
@@ -2164,7 +2396,7 @@
         listEl.innerHTML = `
           <div class="card" style="text-align:center;padding:26px;">
             <div style="font-weight:800;font-size:14px;margin-bottom:4px;">Pick Tracker Ready (0-0-0 &bull; $${startingBankroll.toFixed(2)} Bankroll)</div>
-            <div style="font-size:12px;color:var(--muted);">Tap <strong>+ Log Manual Pick</strong> above to record <strong>Virginia -6.5 (Won 83-71)</strong>, or lock today's card from Tab 1.</div>
+            <div style="font-size:12px;color:var(--muted);">Tap <strong>+ Log Manual Pick</strong> to record <strong>Virginia -6.5 (Won 83-71)</strong>, or lock today's card from Tab 1 and tap <strong>Refresh &amp; Auto-Grade Scores</strong> after games finish.</div>
           </div>
         `;
         return;
@@ -2242,7 +2474,7 @@
     }
 
     // =========================================================================
-    // 6. 3-STAGE LIVE QUANT PIPELINE (THE ODDS API + GEMINI 3.8 FLASH + GATE)
+    // 7. 3-STAGE LIVE QUANT PIPELINE (THE ODDS API + GEMINI 3.8 FLASH + GATE)
     // =========================================================================
     async function fetchStage1DraftKingsOdds() {
       const key = secrets.oddsKey.trim();
@@ -2510,7 +2742,7 @@ Include both >5.0% edge plays and borderline <=5.0% plays (with accurate edge <=
     }
 
     // =========================================================================
-    // 7. EVENT WIRING, BANKROLL CONTROLS, 1-TAP GITHUB DEPLOY & BACKUPS
+    // 8. EVENT WIRING, 1-TAP DRAFTKINGS, 1-TAP GITHUB DEPLOY & BACKUPS
     // =========================================================================
     function updateStartingBankrollValue(newVal) {
       const start = Math.max(1, Number(newVal) || DEFAULT_STARTING_BANKROLL);
@@ -2571,6 +2803,12 @@ Include both >5.0% edge plays and borderline <=5.0% plays (with accurate edge <=
         }
       });
 
+      // 1-Tap Refresh & Auto-Grade Scores Button
+      document.getElementById('btnRefreshAutoGrade').addEventListener('click', refreshAndAutoGradeScores);
+      document.getElementById('btnDismissGradeBanner').addEventListener('click', () => {
+        document.getElementById('autoGradeStatusBanner').classList.add('hidden');
+      });
+
       // Bankroll, Daily Budget & Unit Calibration Controls
       document.getElementById('inputStartingBankroll').addEventListener('input', e => updateStartingBankrollValue(e.target.value));
       document.getElementById('rulesStartingBankroll').addEventListener('input', e => updateStartingBankrollValue(e.target.value));
@@ -2601,7 +2839,7 @@ Include both >5.0% edge plays and borderline <=5.0% plays (with accurate edge <=
         renderAll();
       });
 
-      // Per-Bet Manual Dollar Stake Overrides
+      // Per-Bet Manual Dollar Stake Overrides + 1-Tap "Bet on DraftKings"
       document.getElementById('qualifiedPicksContainer').addEventListener('input', e => {
         const id = e.target.dataset.stakeInput;
         if (!id) return;
@@ -2615,8 +2853,10 @@ Include both >5.0% edge plays and borderline <=5.0% plays (with accurate edge <=
           const pay = val + prof;
           const profEl = document.querySelector(`[data-profit-display="${id}"]`);
           const payEl = document.querySelector(`[data-payout-display="${id}"]`);
+          const dkBtn = document.querySelector(`[data-bet-dk="${id}"]`);
           if (profEl) profEl.textContent = `+$${prof.toFixed(2)}`;
           if (payEl) payEl.textContent = `$${pay.toFixed(2)}`;
+          if (dkBtn) dkBtn.innerHTML = `&#127942; Bet on DraftKings (Copy $${val.toFixed(2)} Stake) &rarr;`;
         }
         updateTotalsOnly();
       });
@@ -2625,13 +2865,28 @@ Include both >5.0% edge plays and borderline <=5.0% plays (with accurate edge <=
         if (e.target.dataset.stakeInput) renderAll();
       });
 
-      document.getElementById('qualifiedPicksContainer').addEventListener('click', e => {
+      document.getElementById('qualifiedPicksContainer').addEventListener('click', async e => {
         const resetId = e.target.dataset.resetStake;
         if (resetId) {
           delete appState.customStakes[resetId];
           saveState();
           renderAll();
           showToast('Stake reset to model allocation.');
+          return;
+        }
+
+        const dkBtn = e.target.closest('[data-bet-dk]');
+        if (dkBtn) {
+          const gameId = dkBtn.dataset.betDk;
+          const qualified = getQualifiedGames();
+          const autoStakes = computeAutoStakes(qualified);
+          const hasOverride = Object.prototype.hasOwnProperty.call(appState.customStakes, gameId);
+          const stakeVal = hasOverride ? Math.max(0, Number(appState.customStakes[gameId]) || 0) : (autoStakes[gameId] || 0);
+          const stakeFormatted = stakeVal.toFixed(2);
+
+          await copyToClipboard(stakeFormatted);
+          showToast(`Copied $${stakeFormatted} — Opening DraftKings...`);
+          window.open(DRAFTKINGS_NCAAB_URL, '_blank', 'noopener,noreferrer');
         }
       });
 
@@ -3108,7 +3363,7 @@ Include both >5.0% edge plays and borderline <=5.0% plays (with accurate edge <=
         appState.customStakes = {};
         saveState();
         renderAll();
-        showToast('Restored Nov 27, 2026 evening slate.');
+        showToast('Restored starter slate.');
       });
 
       // Export & Import Ledger Backups (Strictly excludes API keys & GitHub PAT)
@@ -3205,7 +3460,10 @@ Include both >5.0% edge plays and borderline <=5.0% plays (with accurate edge <=
       } catch (_) {}
       const ta = document.createElement('textarea');
       ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
       document.body.appendChild(ta);
+      ta.focus();
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
