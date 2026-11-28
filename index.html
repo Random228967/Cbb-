@@ -346,6 +346,43 @@
       padding: 8px 10px;
     }
 
+    .window-toggle-group {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .window-toggle-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      min-height: 32px;
+      transition: all 0.15s ease;
+    }
+
+    .window-toggle-btn.active-today {
+      background: linear-gradient(180deg, #10b981, #059669);
+      border-color: #34d399;
+      color: #03150e;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.28);
+    }
+
+    .window-toggle-btn.active-24h {
+      background: var(--cyan-soft);
+      border-color: var(--cyan-border);
+      color: #7dd3fc;
+    }
+
     .pipeline-steps {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -775,8 +812,7 @@
   <!-- ==================== STICKY FINANCIAL TERMINAL HEADER ==================== -->
   <header class="app-header">
     <div class="header-inner">
-      <div class="header-top">
-        <div class="brand">
+          <div class="brand">
           <div class="brand-logo" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
               <circle cx="12" cy="12" r="9" stroke="#10b981" stroke-width="2.2"/>
@@ -787,8 +823,9 @@
           <div>
             <h1 class="brand-title">CBB High-Edge Engine</h1>
             <div class="brand-sub">
-              <span id="liveClockBadge" class="mono">Nov 27, 2026 &bull; 10:34 PM EST</span>
+              <span id="liveClockBadge" class="mono">Fri, Nov 27, 2026 &bull; 11:01 PM EST</span>
               <span class="badge badge-emerald">Hard Floor: &gt;5.0% Edge Only</span>
+              <span id="headerScopeBadge" class="badge badge-emerald mono">Scope: Today Only</span>
             </div>
           </div>
         </div>
@@ -846,29 +883,32 @@
       <div class="pipeline-card">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
           <div>
-            <div style="font-size:14px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div style="font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
               <span>3-Stage Live Quant Pipeline</span>
               <span class="badge badge-cyan mono">DraftKings API + gemini-3.8-flash</span>
             </div>
-            <div style="font-size:12px;color:var(--muted);margin-top:3px;">
-              Filters pre-tip DraftKings lines, auto-batches 8 games/request for fast iOS Safari grounding, and enforces the hard &gt;5.0% edge gate.
+            <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">
+              Fetches pre-tip DraftKings lines (strictly same-day by default), auto-batches last-12h injury reports &amp; Four Factors, and enforces the hard &gt;5.0% edge gate.
             </div>
           </div>
           <button type="button" class="btn btn-emerald" id="btnMainRunAnalysis">
-            &#9889; Run Full Live Analysis
+            <span>&#9889; Run Full Live Analysis</span>
           </button>
         </div>
 
-        <!-- Slate Window & Auto-Batch Config Bar -->
+        <!-- Slate Window Segmented Toggle (Default: Today Only / Explicit: Next 24 Hours) -->
         <div class="pipeline-controls">
-          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-            <label for="selectSlateWindow" style="font-size:11.5px;font-weight:700;color:var(--muted);">Slate Window:</label>
-            <select id="selectSlateWindow" class="select" style="width:auto;padding:5px 9px;font-size:12px;">
-              <option value="24h">Next 24h Only (Recommended)</option>
-              <option value="all">All Upcoming Pre-Tip</option>
-            </select>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="window-toggle-group" role="group" aria-label="Slate Date Scope">
+              <button type="button" class="window-toggle-btn active-today" id="btnScopeToday" data-window-mode="today">
+                Today Only (Same Day)
+              </button>
+              <button type="button" class="window-toggle-btn" id="btnScope24h" data-window-mode="24h">
+                Next 24 Hours (+Tomorrow)
+              </button>
+            </div>
           </div>
-          <span class="badge badge-slate mono" style="font-size:10.5px;">Auto-Batch: 8 games/req &bull; 35s timeout</span>
+          <span id="scopeLiveLabel" class="badge badge-emerald mono" style="font-size:10.5px;">Scope: Fri, Nov 27 Only (Before Midnight)</span>
         </div>
 
         <div class="pipeline-steps">
@@ -877,7 +917,7 @@
               <span>Stage 1: DraftKings Odds</span>
               <span id="step1State" class="mono" style="color:var(--muted);">Ready</span>
             </div>
-            <div id="step1Detail" style="color:var(--muted);">Live NCAAB spreads, totals &amp; 24h tipoff filter</div>
+            <div id="step1Detail" style="color:var(--muted);">Strictly pre-tip games before midnight tonight</div>
           </div>
           <div class="step-box" id="step2Box">
             <div class="step-title">
@@ -893,6 +933,16 @@
             </div>
             <div id="step3Detail" style="color:var(--muted);">Edge-weighted / Half-Kelly sizing &amp; audit filter</div>
           </div>
+        </div>
+
+        <!-- Same-Day Late Night Helper Banner (Shown when 0 pre-tip games remain today) -->
+        <div id="sameDayEmptyBanner" class="hidden" style="background:rgba(56,189,248,0.11);border:1px solid var(--cyan-border);border-radius:10px;padding:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div style="font-size:12px;color:#bae6fd;font-weight:700;" id="sameDayEmptyMsg">
+            0 pre-tip games left today — tap "Next 24 Hours (+Tomorrow)" to scan Saturday's board.
+          </div>
+          <button type="button" class="btn btn-cyan btn-sm" id="btnSwitch24hAndScan">
+            Switch to Next 24 Hours &amp; Scan &rarr;
+          </button>
         </div>
 
         <!-- Grounding / Timeout Fallback & Partial Batch Retry Banner -->
@@ -1011,6 +1061,9 @@
         <button type="button" class="btn btn-amber btn-sm" id="btnQuickFillVirginia" style="width:100%;">
           Quick-Fill: Virginia -6.5 vs. Xavier (Won 83-71)
         </button>
+        <button type="button" class="btn btn-emerald-soft btn-sm" id="btnQuickFillWvu" style="width:100%;">
+          Quick-Fill: West Virginia -2.5 vs. North Carolina (Won 72-59)
+        </button>
 
         <form id="formManualPick" class="manual-form-grid">
           <div class="field">
@@ -1105,7 +1158,7 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">Latest Injury &amp; Situational Scan</h2>
-          <span id="injuryScanTimestamp" class="badge badge-slate mono">Nov 27, 2026 &bull; 10:34 PM EST</span>
+          <span id="injuryScanTimestamp" class="badge badge-slate mono">Fri, Nov 27, 2026 &bull; 11:01 PM EST</span>
         </div>
         <div id="injurySummaryList" style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
@@ -1121,7 +1174,7 @@
         </p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
           <button type="button" class="btn btn-emerald-soft btn-sm" id="btnCopyPrompt">Copy Enriched Prompt for Gemini</button>
-          <button type="button" class="btn btn-sm" id="btnResetDefaultSlate">Restore Starter Slate</button>
+          <button type="button" class="btn btn-sm" id="btnResetDefaultSlate">Restore Today's Slate</button>
         </div>
         <textarea id="txtBridgeJson" class="textarea" placeholder='Paste JSON payload here: {"slateReplace":[...]} or {"trackerAppend":[...]} or {"gradeUpdates":[...]}'></textarea>
         <div style="display:flex;gap:8px;margin-top:10px;">
@@ -1165,8 +1218,8 @@
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;color:#d1d5db;line-height:1.5;">
           <div class="api-section">
-            <strong style="color:var(--emerald-bright);">1. Strict &gt;5.0% Minimum Edge Gate (Zero Exceptions)</strong>
-            <div>Every candidate wager must clear <code class="mono">Net Edge = Fair Win Prob - Implied Prob &gt; 5.0%</code>. Borderline edges (&le;5.0%) and games already past tipoff are automatically locked out and routed to the Audit Tray.</div>
+            <strong style="color:var(--cyan);">2. $100 Starting Bankroll &amp; Two-Wave Execution Strategy</strong>
+            <div>Your bankroll initializes at <strong>$100.00</strong> (1u = 2.0% = <strong>$2.00</strong>; Daily Card Budget = <strong>$25.00</strong>) and updates dynamically in real time as picks are graded <code class="mono">W</code>, <code class="mono">L</code>, or <code class="mono">P</code>. Optimal daily execution splits budget into <strong>Wave 1 (9:30 AM EST — up to $15.00 / 60% on soft openers &amp; totals)</strong> and <strong>Wave 2 (3:00 PM EST — remaining $10.00 + unused budget after shootaround injury scans)</strong>, with inline manual dollar overrides per bet.</div>
           </div>
           <div class="api-section">
             <strong style="color:var(--cyan);">2. $100 Starting Bankroll &amp; Fractional Sizing</strong>
@@ -1196,7 +1249,7 @@
     </section>
   </main>
 
-  <!-- Fixed 4-Tab Bottom Navigation -->
+  <!-- ==================== BOTTOM 4-TAB NAVIGATION ==================== -->
   <nav class="bottom-nav" aria-label="Primary Navigation">
     <div class="nav-inner">
       <button type="button" class="nav-btn active" data-tab="tabSlate">
@@ -1350,52 +1403,191 @@
 
   <script>
     // =========================================================================
-    // 1. CONSTANTS, BANKROLL DEFAULTS ($100) & DURABLE MULTI-LAYER VAULT
+    // 1. PERSISTENT VAULT & ENGINE CONSTANTS
     // =========================================================================
-    const DEFAULT_STARTING_BANKROLL = 100;
-    const DEFAULT_DAILY_BUDGET = 25;
-    const DEFAULT_UNIT_PCT = 2.0; // 1u = 2.0% of bankroll ($2.00 on $100 bankroll)
-    const DRAFTKINGS_NCAAB_URL = 'https://sportsbook.draftkings.com/leagues/basketball/ncaab';
-
     const STORAGE_KEY = 'cbb_edge_state_v8';
-    const LEGACY_STATE_KEYS = [
-      'cbb_edge_state_v7',
-      'cbb_edge_state_v6',
-      'cbb_edge_state_v5',
-      'cbb_edge_state_v4',
-      'cbb_edge_state_v3',
-      'cbb_edge_state_v2',
-      'cbb_edge_state_v1'
-    ];
-
-    // Permanent version-independent credential storage keys
+    const LEGACY_STATE_KEYS = ['cbb_edge_state_v7', 'cbb_edge_state_v6', 'cbb_edge_state_v5', 'cbb_edge_state_v4'];
     const PERMANENT_SECRETS_KEY = 'cbb_edge_credentials_permanent';
+    const LEGACY_SECRET_KEYS = ['cbb_edge_secrets_v5', 'cbb_edge_secrets_v4', 'cbb_edge_secrets_v3', 'cbb_edge_secrets_v2', 'cbb_edge_secrets_v1'];
     const FALLBACK_KEYS = {
-      geminiKey: 'cbb_gemini_api_key',
-      oddsKey: 'cbb_odds_api_key',
-      githubToken: 'cbb_github_pat'
+      geminiKey: 'cbb_vault_gemini_key',
+      oddsKey: 'cbb_vault_odds_key',
+      githubToken: 'cbb_vault_github_pat'
     };
-    const LEGACY_SECRET_KEYS = [
-      'cbb_edge_secrets_v4',
-      'cbb_edge_secrets_v3',
-      'cbb_edge_secrets_v2',
-      'cbb_edge_secrets_v1',
-      'cbb_api_keys'
-    ];
-
     const IDB_DB_NAME = 'CBBHighEdgeVaultDB';
     const IDB_STORE_NAME = 'credentials';
-    const IDB_RECORD_ID = 'permanent_vault';
+    const IDB_RECORD_ID = 'primary_vault';
 
-    const MIN_EDGE = 5.0; // Hard floor: strictly > 5.0% required
+    const MIN_EDGE = 5.0; // Hard floor: strictly > 5.0% edge only
     const GEMINI_MODEL = 'gemini-3.8-flash';
-    const BATCH_SIZE = 8; // 8 games per Gemini grounding call prevents iOS Safari 60s timeout
-    const BATCH_TIMEOUT_MS = 35000; // 35-second per-batch AbortController timeout
+    const BATCH_SIZE = 8; // 8 games per Gemini batch to prevent iOS Safari timeouts
+    const BATCH_TIMEOUT_MS = 35000; // 35s per batch AbortController timeout
+    const DEFAULT_STARTING_BANKROLL = 100;
+    const DEFAULT_DAILY_BUDGET = 25;
+    const DEFAULT_UNIT_PCT = 2.0; // $2.00 per unit on $100 starting bankroll
+    const DRAFTKINGS_NCAAB_URL = 'https://sportsbook.draftkings.com/leagues/basketball/ncaab';
 
     // =========================================================================
-    // 2. SATURDAY NOV 28, 2026 STARTER SLATE (FRIDAY NIGHT NOV 27, 10:51 PM EST)
+    // 2. TODAY'S SLATE (FRIDAY NOV 27, 2026 — 11:01 PM EST) & TOMORROW PREVIEW
     // =========================================================================
-    const DEFAULT_SLATE_NOV28 = [
+    const DEFAULT_SLATE_TODAY_NOV27 = [
+      {
+        id: 'ttu-sdsu-under-20261127',
+        matchup: '#5 Texas Tech vs. San Diego State',
+        selection: 'Under 142.5',
+        team: 'Under',
+        opponent: 'San Diego State',
+        market: 'Total',
+        line: 142.5,
+        odds: -110,
+        fairProb: 58.2,
+        impliedProb: 52.4,
+        edge: 5.8,
+        fairLine: 'Total 137.4',
+        tipTime: 'Tonight (Fri Nov 27) • 11:30 PM EST • Michelob ULTRA Arena, Las Vegas, NV (Players Era Fifth Place)',
+        injuryStatus: 'Clean — Verified',
+        injuryNotes: 'Texas Tech primary perimeter defenders active; late-night Vegas back-to-back legs favor half-court grind.',
+        angle: 'Texas Tech holds opponents to 55.3 PPG with top-15 half-court defensive efficiency, dictating a slower tempo against San Diego State in the final game of the Players Era Festival.',
+        status: 'upcoming'
+      },
+      // Audit Tray Items (Already Started / Completed Friday Nov 27 Games)
+      {
+        id: 'crei-gonz-20261127',
+        matchup: 'Creighton vs. #22 Gonzaga',
+        selection: '#22 Gonzaga -6.5',
+        team: 'Gonzaga',
+        opponent: 'Creighton',
+        market: 'Spread',
+        line: -6.5,
+        odds: -110,
+        fairProb: 59.5,
+        impliedProb: 52.4,
+        edge: 7.1,
+        fairLine: 'GONZ -9.4',
+        tipTime: 'In Progress • Tipped 11:00 PM EST (Players Era Championship, Las Vegas)',
+        injuryStatus: 'Started',
+        injuryNotes: 'Tipped off at 11:00 PM EST — locked out from pre-tip cards.',
+        angle: 'Tipped 11:00 PM EST (Closed Gonzaga -6.5, O/U 160.5 — In Progress & locked out).',
+        status: 'started'
+      },
+      {
+        id: 'uva-xav-20261127',
+        matchup: 'Virginia vs. Xavier',
+        selection: 'Virginia -6.5',
+        team: 'Virginia',
+        opponent: 'Xavier',
+        market: 'Spread',
+        line: -6.5,
+        odds: -110,
+        fairProb: 58.6,
+        impliedProb: 52.4,
+        edge: 6.2,
+        fairLine: 'UVA -9.0',
+        tipTime: 'Final: Virginia 83, Xavier 71 (Fri Nov 27)',
+        injuryStatus: 'Final',
+        injuryNotes: 'Completed Friday Nov 27.',
+        angle: 'Final (83–71 W — Covered -6.5; log via 1-tap Quick-Fill in Pick Tracker).',
+        status: 'completed'
+      },
+      {
+        id: 'wvu-unc-20261127',
+        matchup: 'West Virginia vs. North Carolina',
+        selection: 'West Virginia -2.5',
+        team: 'West Virginia',
+        opponent: 'North Carolina',
+        market: 'Spread',
+        line: -2.5,
+        odds: -110,
+        fairProb: 59.8,
+        impliedProb: 52.4,
+        edge: 7.4,
+        fairLine: 'WVU -5.8',
+        tipTime: 'Final: West Virginia 72, North Carolina 59 (Fri Nov 27)',
+        injuryStatus: 'Final',
+        injuryNotes: 'Completed Friday Nov 27.',
+        angle: 'Final (72–59 W — Covered -2.5; log via 1-tap Quick-Fill in Pick Tracker).',
+        status: 'completed'
+      },
+      {
+        id: 'mem-wake-20261127',
+        matchup: 'Memphis vs. Wake Forest',
+        selection: 'Memphis +2.5',
+        team: 'Memphis',
+        opponent: 'Wake Forest',
+        market: 'Spread',
+        line: 2.5,
+        odds: -110,
+        fairProb: 56.1,
+        impliedProb: 52.4,
+        edge: 3.7,
+        fairLine: 'WAKE -1.0',
+        tipTime: 'Final: Memphis 88, Wake Forest 85 (Fri Nov 27)',
+        injuryStatus: 'Final',
+        injuryNotes: 'Completed Friday Nov 27.',
+        angle: 'Final (88–85 — Completed & locked out).',
+        status: 'completed'
+      },
+      {
+        id: 'bc-cin-20261127',
+        matchup: 'Boston College vs. Cincinnati',
+        selection: 'Boston College +6.5',
+        team: 'Boston College',
+        opponent: 'Cincinnati',
+        market: 'Spread',
+        line: 6.5,
+        odds: -110,
+        fairProb: 55.4,
+        impliedProb: 52.4,
+        edge: 3.0,
+        fairLine: 'CIN -4.5',
+        tipTime: 'Final: Boston College 70, Cincinnati 59 (Fri Nov 27)',
+        injuryStatus: 'Final',
+        injuryNotes: 'Completed Friday Nov 27.',
+        angle: 'Final (70–59 — Completed & locked out).',
+        status: 'completed'
+      },
+      {
+        id: 'odu-vt-20261127',
+        matchup: 'Old Dominion vs. Virginia Tech',
+        selection: 'Old Dominion +8.5',
+        team: 'Old Dominion',
+        opponent: 'Virginia Tech',
+        market: 'Spread',
+        line: 8.5,
+        odds: -110,
+        fairProb: 55.0,
+        impliedProb: 52.4,
+        edge: 2.6,
+        fairLine: 'VT -6.5',
+        tipTime: 'Final: Old Dominion 70, Virginia Tech 61 (Fri Nov 27)',
+        injuryStatus: 'Final',
+        injuryNotes: 'Completed Friday Nov 27.',
+        angle: 'Final (70–61 — Completed & locked out).',
+        status: 'completed'
+      }
+    ];
+
+    const DEFAULT_SLATE_24H_PREVIEW = [
+      ...DEFAULT_SLATE_TODAY_NOV27,
+      {
+        id: 'siena-hall-20261128',
+        matchup: 'Siena vs. Seton Hall',
+        selection: 'Seton Hall -11.5',
+        team: 'Seton Hall',
+        opponent: 'Siena',
+        market: 'Spread',
+        line: -11.5,
+        odds: -110,
+        fairProb: 58.8,
+        impliedProb: 52.4,
+        edge: 6.4,
+        fairLine: 'HALL -14.2',
+        tipTime: 'Tomorrow (Sat Nov 28) • 12:00 PM EST • Prudential Center, Newark, NJ',
+        injuryStatus: 'Clean — Verified',
+        injuryNotes: 'Full Pirates defensive frontcourt active.',
+        angle: 'Seton Hall\'s top-35 turnover creation and interior physicality overwhelm Siena\'s young backcourt.',
+        status: 'upcoming'
+      },
       {
         id: 'prin-stthom-20261128',
         matchup: 'Princeton vs. St. Thomas',
@@ -1409,10 +1601,10 @@
         impliedProb: 52.4,
         edge: 6.9,
         fairLine: 'PRIN -1.8',
-        tipTime: 'Sat Nov 28 • 12:00 PM EST • Schoenecker Arena, St. Paul, MN',
+        tipTime: 'Tomorrow (Sat Nov 28) • 12:00 PM EST • Schoenecker Arena, St. Paul, MN',
         injuryStatus: 'Clean — Verified',
-        injuryNotes: 'Full Tigers starting backcourt cleared; no late-week travel scratches reported.',
-        angle: 'Princeton\'s disciplined half-court motion offense and defensive rebounding rate neutralize St. Thomas\'s perimeter-heavy 3PT variance.',
+        injuryNotes: 'Full Tigers starting backcourt cleared.',
+        angle: 'Princeton\'s disciplined half-court motion offense and defensive rebounding rate neutralize St. Thomas\'s 3PT variance.',
         status: 'upcoming'
       },
       {
@@ -1428,10 +1620,10 @@
         impliedProb: 52.4,
         edge: 6.2,
         fairLine: 'LIB -5.1',
-        tipTime: 'Sat Nov 28 • 3:00 PM EST • Trask Coliseum, Wilmington, NC',
+        tipTime: 'Tomorrow (Sat Nov 28) • 3:00 PM EST • Trask Coliseum, Wilmington, NC',
         injuryStatus: 'Clean — Verified',
-        injuryNotes: 'All primary rotation guards active for Liberty; UNCW frontcourt depth monitored.',
-        angle: 'Elite eFG% efficiency and low turnover rate give Liberty a clean possession advantage in a controlled-tempo road spot.',
+        injuryNotes: 'All primary rotation guards active for Liberty.',
+        angle: 'Elite eFG% efficiency and low turnover rate give Liberty a clean possession advantage on the road.',
         status: 'upcoming'
       },
       {
@@ -1447,50 +1639,11 @@
         impliedProb: 52.4,
         edge: 5.5,
         fairLine: 'Total 129.8',
-        tipTime: 'Sat Nov 28 • 3:30 PM EST • ExtraMile Arena, Boise, ID',
+        tipTime: 'Tomorrow (Sat Nov 28) • 3:30 PM EST • ExtraMile Arena, Boise, ID',
         injuryStatus: 'Clean — Verified',
         injuryNotes: 'Both defensive units at full strength; bottom-30 adjusted tempo matchup.',
-        angle: 'North Texas ranks bottom-15 nationally in pace and forces late-shot-clock possessions against Boise State\'s physical half-court defense.',
+        angle: 'North Texas ranks bottom-15 nationally in pace and forces late-shot-clock possessions against Boise State.',
         status: 'upcoming'
-      },
-      // Audit Tray Items (Filtered <= 5.0% or Completed Nov 27 Games)
-      {
-        id: 'ttu-sdsu-20261127',
-        matchup: 'Texas Tech vs. San Diego State',
-        selection: 'Texas Tech -2.5',
-        team: 'Texas Tech',
-        opponent: 'San Diego State',
-        market: 'Spread',
-        line: -2.5,
-        odds: -110,
-        fairProb: 56.3,
-        impliedProb: 52.4,
-        edge: 3.9,
-        fairLine: 'TTU -4.1',
-        tipTime: '11:30 PM EST • Michelob ULTRA Arena, Las Vegas, NV',
-        injuryStatus: 'Clean — Verified',
-        injuryNotes: 'Full rotation active; line moved to -2.5 compressing edge below 5.0% floor.',
-        angle: '+3.9% edge — below hard >5.0% minimum floor.',
-        status: 'upcoming'
-      },
-      {
-        id: 'uva-xav-20261127',
-        matchup: 'Virginia vs. Xavier',
-        selection: 'Virginia -6.5',
-        team: 'Virginia',
-        opponent: 'Xavier',
-        market: 'Spread',
-        line: -6.5,
-        odds: -110,
-        fairProb: 58.6,
-        impliedProb: 52.4,
-        edge: 6.2,
-        fairLine: 'UVA -9.0',
-        tipTime: 'Final: 83–71 W (Nov 27)',
-        injuryStatus: 'Final',
-        injuryNotes: 'Completed Friday Nov 27.',
-        angle: 'Final (83–71 W — Completed; available via 1-tap quick-fill in Pick Tracker).',
-        status: 'completed'
       }
     ];
 
@@ -1514,14 +1667,14 @@
       dailyBudget: initialBankrollDefaults.dailyBudget,
       unitPct: initialBankrollDefaults.unitPct,
       sizingMode: 'edge',
-      slateWindow: '24h',
-      slateDate: '2026-11-28',
-      slate: JSON.parse(JSON.stringify(DEFAULT_SLATE_NOV28)),
+      slateWindow: 'today', // Strictly defaults to 'today' (same calendar day before midnight)
+      slateDate: '2026-11-27',
+      slate: JSON.parse(JSON.stringify(DEFAULT_SLATE_TODAY_NOV27)),
       customStakes: {},
       picks: [],
       lastBackupAt: null,
       picksSinceBackup: 0,
-      lastScanAt: 'Nov 27, 2026 • 10:51 PM EST',
+      lastScanAt: 'Fri, Nov 27, 2026 • 11:01 PM EST',
       latestLiveOddsSnapshot: []
     };
 
@@ -1539,7 +1692,33 @@
     let auditExpanded = false;
     let isAnalysisRunning = false;
     let isAutoGrading = false;
-    let lastFailedBatchesState = null; // Stores { batches: Array<Array>, lockedGames: Array, successfulGames: Array } for 1-tap retry
+    let lastFailedBatchesState = null;
+
+    function getLocalDateKey(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getEndOfTodayLocalMs(nowDate = new Date()) {
+      const end = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate(), 23, 59, 59, 999);
+      return end.getTime();
+    }
+
+    function formatScopeDescriptions() {
+      const now = new Date();
+      const todayShort = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      const tomorrowDate = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+      const tomorrowShort = tomorrowDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      return {
+        todayShort,
+        tomorrowShort,
+        todayLabel: `Scope: ${todayShort} Only (Before Midnight)`,
+        next24hLabel: `Scope: Next 24 Hours (Includes ${tomorrowShort})`
+      };
+    }
+
     function normalizeStatus(status) {
       const s = String(status || 'Pending').trim().toUpperCase();
       if (s === 'W' || s === 'WIN' || s === 'WON') return 'W';
@@ -1643,9 +1822,12 @@
         appState.unitPct = DEFAULT_UNIT_PCT;
       }
       if (!Array.isArray(appState.slate) || appState.slate.length === 0) {
-        appState.slate = JSON.parse(JSON.stringify(DEFAULT_SLATE_NOV28));
+        appState.slate = JSON.parse(JSON.stringify(DEFAULT_SLATE_TODAY_NOV27));
       }
-      if (!appState.slateWindow) appState.slateWindow = '24h';
+      // Strictly default slateWindow to 'today' unless user explicitly toggled '24h'
+      if (appState.slateWindow !== 'today' && appState.slateWindow !== '24h') {
+        appState.slateWindow = 'today';
+      }
       if (!Array.isArray(appState.picks)) appState.picks = [];
       appState.picks = appState.picks.map(p => ({
         ...p,
@@ -2135,6 +2317,7 @@
         const now = new Date();
         const est = now.toLocaleString('en-US', {
           timeZone: 'America/New_York',
+          weekday: 'short',
           month: 'short',
           day: 'numeric',
           year: 'numeric',
@@ -2143,7 +2326,7 @@
         });
         document.getElementById('liveClockBadge').textContent = `${est} EST`;
       } catch (_) {
-        document.getElementById('liveClockBadge').textContent = 'Nov 27, 2026 • 10:34 PM EST';
+        document.getElementById('liveClockBadge').textContent = 'Fri, Nov 27, 2026 • 11:01 PM EST';
       }
     }
 
@@ -2215,8 +2398,27 @@
       document.getElementById('inputStartingBankroll').value = startingBankroll;
       document.getElementById('inputDailyBudget').value = appState.dailyBudget;
       document.getElementById('selectSizingMode').value = appState.sizingMode;
-      const winSel = document.getElementById('selectSlateWindow');
-      if (winSel) winSel.value = appState.slateWindow || '24h';
+
+      // Sync Slate Window Segmented Toggle & Scope Labels
+      const isTodayMode = (appState.slateWindow || 'today') === 'today';
+      const scopeInfo = formatScopeDescriptions();
+      const btnToday = document.getElementById('btnScopeToday');
+      const btn24h = document.getElementById('btnScope24h');
+      const scopeLabel = document.getElementById('scopeLiveLabel');
+      const headerScopeBadge = document.getElementById('headerScopeBadge');
+
+      if (btnToday && btn24h) {
+        btnToday.className = `window-toggle-btn ${isTodayMode ? 'active-today' : ''}`;
+        btn24h.className = `window-toggle-btn ${!isTodayMode ? 'active-24h' : ''}`;
+      }
+      if (scopeLabel) {
+        scopeLabel.className = `badge ${isTodayMode ? 'badge-emerald' : 'badge-cyan'} mono`;
+        scopeLabel.textContent = isTodayMode ? scopeInfo.todayLabel : scopeInfo.next24hLabel;
+      }
+      if (headerScopeBadge) {
+        headerScopeBadge.className = `badge ${isTodayMode ? 'badge-emerald' : 'badge-cyan'} mono`;
+        headerScopeBadge.textContent = isTodayMode ? `Scope: ${scopeInfo.todayShort} Only` : 'Scope: Next 24h';
+      }
 
       document.getElementById('rulesStartingBankroll').value = startingBankroll;
       document.getElementById('rulesDailyBudget').value = appState.dailyBudget;
@@ -2275,13 +2477,19 @@
       document.getElementById('btnResetAllOverrides').classList.toggle('hidden', !hasAnyOverride);
 
       // Render Active Qualified Picks (> 5.0% Edge Only) + 1-Tap Bet on DraftKings
-      document.getElementById('qualifiedCountHeader').textContent = `Today's Qualified Card (> 5.0% Edge) — ${qualified.length} Active`;
+      const scopeSuffix = isTodayMode ? scopeInfo.todayShort : 'Next 24h';
+      document.getElementById('qualifiedCountHeader').textContent = `Qualified Card (${scopeSuffix} • >5.0% Edge) — ${qualified.length} Active`;
       const qContainer = document.getElementById('qualifiedPicksContainer');
       if (qualified.length === 0) {
         qContainer.innerHTML = `
-          <div class="card" style="text-align:center;padding:24px;">
-            <div style="font-weight:800;font-size:14px;margin-bottom:4px;">No Upcoming Games Clear the &gt;5.0% Edge Floor</div>
-            <div style="font-size:12px;color:var(--muted);">Capital preserved ($${rollingBankroll.toFixed(2)} bankroll intact). Tap <strong>&#9889; Run Full Live Analysis</strong> when lines or injury reports update.</div>
+          <div class="card" style="text-align:center;padding:24px;display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <div style="font-weight:800;font-size:14px;">
+              ${isTodayMode ? `No Pre-Tip Games Left Today (${scopeInfo.todayShort}) Clearing >5.0% Edge` : 'No Upcoming Games in Next 24 Hours Clear >5.0% Edge'}
+            </div>
+            <div style="font-size:12px;color:var(--muted);max-width:460px;">
+              Capital preserved ($${rollingBankroll.toFixed(2)} bankroll intact). ${isTodayMode ? `Tap <strong>Next 24 Hours (+Tomorrow)</strong> to look ahead to ${scopeInfo.tomorrowShort}'s board.` : 'Tap <strong>&#9889; Run Full Live Analysis</strong> when lines or injury reports update.'}
+            </div>
+            ${isTodayMode ? `<button type="button" class="btn btn-cyan btn-sm" id="btnEmptyCardSwitch24h">Switch to Next 24 Hours (${scopeInfo.tomorrowShort}) &rarr;</button>` : ''}
           </div>
         `;
       } else {
@@ -2398,7 +2606,7 @@
       }).join('');
 
       // Render Injury Summary in Tab 3
-      document.getElementById('injuryScanTimestamp').textContent = appState.lastScanAt || 'Nov 27, 2026 • 10:34 PM EST';
+      document.getElementById('injuryScanTimestamp').textContent = appState.lastScanAt || 'Fri, Nov 27, 2026 • 11:01 PM EST';
       const injList = document.getElementById('injurySummaryList');
       injList.innerHTML = appState.slate.map(g => `
         <div class="audit-row">
@@ -2524,11 +2732,11 @@
     }
 
     // =========================================================================
-    // 7. 3-STAGE LIVE QUANT PIPELINE (24H FILTER + AUTO-BATCHING + GATE)
+    // 7. 3-STAGE LIVE QUANT PIPELINE (SAME-DAY STRICT FILTER + EXPLICIT 24H)
     // =========================================================================
     async function fetchStage1DraftKingsOdds() {
       const key = secrets.oddsKey.trim();
-      if (!key) return { usedOddsApi: false, upcomingGames: [], lockedGames: [], deferredCount: 0 };
+      if (!key) return { usedOddsApi: false, upcomingGames: [], lockedGames: [], tomorrowDeferredCount: 0 };
 
       const url = `https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?regions=us&markets=spreads,totals,h2h&oddsFormat=american&bookmakers=draftkings&apiKey=${encodeURIComponent(key)}`;
       const res = await fetch(url);
@@ -2537,25 +2745,30 @@
         throw new Error(events?.message || `The Odds API HTTP ${res.status}`);
       }
 
-      const nowMs = Date.now();
+      const nowDate = new Date();
+      const nowMs = nowDate.getTime();
+      const todayKey = getLocalDateKey(nowDate);
+      const endOfTodayMs = getEndOfTodayLocalMs(nowDate);
       const cutoff24hMs = nowMs + (24 * 60 * 60 * 1000);
-      const filter24h = (appState.slateWindow || '24h') === '24h';
+      const isTodayOnly = (appState.slateWindow || 'today') === 'today';
 
       const upcomingGames = [];
       const lockedGames = [];
-      let deferredCount = 0;
+      let tomorrowDeferredCount = 0;
 
       (Array.isArray(events) ? events : []).forEach(ev => {
-        const commenceMs = ev.commence_time ? new Date(ev.commence_time).getTime() : nowMs + 3600000;
-        const tipEt = ev.commence_time
-          ? new Date(ev.commence_time).toLocaleString('en-US', {
-              timeZone: 'America/New_York',
+        const commenceDate = ev.commence_time ? new Date(ev.commence_time) : new Date(nowMs + 3600000);
+        const commenceMs = commenceDate.getTime();
+        const eventLocalDateKey = getLocalDateKey(commenceDate);
+
+        const tipLocal = ev.commence_time
+          ? commenceDate.toLocaleString('en-US', {
               weekday: 'short',
               month: 'short',
               day: 'numeric',
               hour: 'numeric',
               minute: '2-digit'
-            }) + ' EST'
+            })
           : 'TBD';
         const matchup = `${ev.away_team} vs. ${ev.home_team}`;
 
@@ -2581,7 +2794,7 @@
           awayTeam: ev.away_team,
           homeTeam: ev.home_team,
           commenceTime: ev.commence_time,
-          tipTime: tipEt,
+          tipTime: tipLocal,
           draftkings: {
             homeSpread: homeSpr ? { point: homeSpr.point, price: homeSpr.price, noVigProb: noVigSpread.probA } : null,
             awaySpread: awaySpr ? { point: awaySpr.point, price: awaySpr.price, noVigProb: noVigSpread.probB } : null,
@@ -2591,35 +2804,51 @@
         };
 
         if (commenceMs <= nowMs) {
-          lockedGames.push({
-            id: summaryObj.id,
-            matchup,
-            selection: homeSpr ? `${ev.home_team} ${formatLine(homeSpr.point)}` : matchup,
-            team: ev.home_team,
-            opponent: ev.away_team,
-            market: 'Spread',
-            line: homeSpr ? Number(homeSpr.point) : 0,
-            odds: homeSpr ? Number(homeSpr.price) : -110,
-            fairProb: 50.0,
-            impliedProb: 52.4,
-            edge: 0,
-            fairLine: 'Locked',
-            tipTime: tipEt,
-            injuryStatus: 'Started',
-            injuryNotes: 'Game already tipped off prior to scan.',
-            angle: `Started — Locked Out (Tipped ${tipEt})`,
-            status: 'started'
-          });
-        } else if (filter24h && commenceMs > cutoff24hMs) {
-          deferredCount++;
+          // Only list today's started games in the audit tray (ignore yesterday's stale events)
+          if (eventLocalDateKey === todayKey) {
+            lockedGames.push({
+              id: summaryObj.id,
+              matchup,
+              selection: homeSpr ? `${ev.home_team} ${formatLine(homeSpr.point)}` : matchup,
+              team: ev.home_team,
+              opponent: ev.away_team,
+              market: 'Spread',
+              line: homeSpr ? Number(homeSpr.point) : 0,
+              odds: homeSpr ? Number(homeSpr.price) : -110,
+              fairProb: 50.0,
+              impliedProb: 52.4,
+              edge: 0,
+              fairLine: 'Locked',
+              tipTime: tipLocal,
+              injuryStatus: 'Started',
+              injuryNotes: 'Game already tipped off prior to scan.',
+              angle: `Started — Locked Out (Tipped ${tipLocal})`,
+              status: 'started'
+            });
+          }
+          return;
+        }
+
+        if (isTodayOnly) {
+          // Strictly same calendar day (between now and 11:59:59 PM tonight)
+          if (eventLocalDateKey === todayKey && commenceMs <= endOfTodayMs) {
+            upcomingGames.push(summaryObj);
+          } else {
+            tomorrowDeferredCount++;
+          }
         } else {
-          upcomingGames.push(summaryObj);
+          // Explicit Next 24 Hours mode
+          if (commenceMs <= cutoff24hMs) {
+            upcomingGames.push(summaryObj);
+          } else {
+            tomorrowDeferredCount++;
+          }
         }
       });
 
       appState.latestLiveOddsSnapshot = upcomingGames;
       saveState();
-      return { usedOddsApi: true, upcomingGames, lockedGames, deferredCount };
+      return { usedOddsApi: true, upcomingGames, lockedGames, tomorrowDeferredCount };
     }
 
     function chunkArray(arr, size) {
@@ -2631,8 +2860,8 @@
     }
 
     function buildFullQuantPrompt(batchGames, batchLabel = '') {
-      const nowStr = new Date().toLocaleString('en-US', {
-        timeZone: 'America/New_York',
+      const nowDate = new Date();
+      const nowStr = nowDate.toLocaleString('en-US', {
         weekday: 'short',
         month: 'short',
         day: 'numeric',
@@ -2640,12 +2869,17 @@
         hour: 'numeric',
         minute: '2-digit'
       });
+      const isTodayOnly = (appState.slateWindow || 'today') === 'today';
+      const scopeInstruction = isTodayOnly
+        ? `STRICT DATE SCOPE: ONLY include games tipping off TODAY (${nowDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}) before 11:59 PM. Do NOT include tomorrow's games.`
+        : `DATE SCOPE: Include upcoming games tipping off within the next 24 hours after ${nowStr}.`;
 
       const oddsContext = batchGames && batchGames.length > 0
         ? `\nLIVE DRAFTKINGS UPCOMING SLATE ${batchLabel} (PRE-TIP GAMES):\n${JSON.stringify(batchGames, null, 2)}\n`
-        : `\nFetch today's upcoming NCAA Division I men's basketball games tipping off within the next 24 hours AFTER ${nowStr} EST along with current DraftKings spreads/totals.\n`;
+        : `\nFetch upcoming NCAA Division I men's basketball games along with current DraftKings spreads/totals.\n`;
 
-      return `You are an institutional college basketball quantitative analyst. Current time: ${nowStr} EST.
+      return `You are an institutional college basketball quantitative analyst. Current local time: ${nowStr}.
+${scopeInstruction}
 ${oddsContext}
 TASK:
 1. Search live sports news, official team injury reports, beat reporters, and KenPom/EvanMiya/BartTorvik efficiency metrics from the last 12 hours for EVERY matchup listed above.
@@ -2670,7 +2904,7 @@ TASK:
       "impliedProb": 52.4,
       "edge": 6.8,
       "fairLine": "TEAM -6.0",
-      "tipTime": "Sat Nov 28 • 3:00 PM EST • Venue",
+      "tipTime": "Tonight • 11:00 PM • Venue",
       "injuryStatus": "Clean — Verified",
       "injuryNotes": "Specific starter injury/lineup report summary from last 12h",
       "angle": "Concise Four Factors, tempo & situational edge rationale",
@@ -2809,11 +3043,14 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
       ];
       btns.forEach(b => { if (b) { b.disabled = true; b.classList.add('pulsing'); } });
       document.getElementById('groundingFallbackBanner').classList.add('hidden');
+      document.getElementById('sameDayEmptyBanner').classList.add('hidden');
 
       try {
         let batches = [];
         let lockedGames = [];
         let existingGames = [];
+        const isTodayOnly = (appState.slateWindow || 'today') === 'today';
+        const scopeInfo = formatScopeDescriptions();
 
         if (retryOnlyMode && lastFailedBatchesState && lastFailedBatchesState.batches.length > 0) {
           batches = lastFailedBatchesState.batches;
@@ -2822,25 +3059,55 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
           appendLog(`Resuming ${batches.length} failed batch(es) (${batches.reduce((a, b) => a + b.length, 0)} games)...`);
         } else {
           lastFailedBatchesState = null;
-          let stage1Data = { usedOddsApi: false, upcomingGames: [], lockedGames: [], deferredCount: 0 };
+          let stage1Data = { usedOddsApi: false, upcomingGames: [], lockedGames: [], tomorrowDeferredCount: 0 };
 
-          // STAGE 1: Live DraftKings Odds + 24h Window Filter
+          // STAGE 1: Live DraftKings Odds + Strict Same-Day vs. Next-24h Filter
           if (hasOdds) {
-            setStepStatus(1, 'active', 'Fetching...', 'Pulling DraftKings lines & applying 24h filter...');
-            appendLog(`Stage 1: Querying The Odds API (window=${appState.slateWindow || '24h'})...`);
+            const filterDesc = isTodayOnly ? `${scopeInfo.todayShort} only` : 'Next 24h';
+            setStepStatus(1, 'active', 'Fetching...', `Pulling DraftKings lines (${filterDesc})...`);
+            appendLog(`Stage 1: Querying The Odds API (window=${isTodayOnly ? 'today_only' : 'next_24h'})...`);
             stage1Data = await fetchStage1DraftKingsOdds();
-            const defNote = stage1Data.deferredCount > 0 ? `, ${stage1Data.deferredCount} >24h deferred` : '';
+
+            const defNote = stage1Data.tomorrowDeferredCount > 0
+              ? `, ${stage1Data.tomorrowDeferredCount} tomorrow/future held`
+              : '';
             setStepStatus(
               1,
-              'done',
-              `${stage1Data.upcomingGames.length} In Window`,
+              stage1Data.upcomingGames.length > 0 ? 'done' : 'warn',
+              `${stage1Data.upcomingGames.length} ${isTodayOnly ? 'Today' : 'Next 24h'}`,
               `${stage1Data.upcomingGames.length} pre-tip, ${stage1Data.lockedGames.length} started${defNote}`
             );
-            appendLog(`Stage 1 complete: ${stage1Data.upcomingGames.length} pre-tip games in window, ${stage1Data.lockedGames.length} started locked out${defNote}.`);
+            appendLog(`Stage 1 complete: ${stage1Data.upcomingGames.length} pre-tip games (${filterDesc}), ${stage1Data.lockedGames.length} started locked out${defNote}.`);
+
+            // If Today Only has 0 pre-tip games left before midnight, do NOT automatically roll into tomorrow
+            if (isTodayOnly && stage1Data.upcomingGames.length === 0) {
+              ingestSlateArray([], stage1Data.lockedGames);
+              setStepStatus(2, 'warn', '0 Left Today', 'No pre-tip games remaining before midnight');
+              setStepStatus(3, 'done', '0 Qualified', 'Capital preserved until tomorrow');
+              const emptyMsg = `0 pre-tip games left today (${scopeInfo.todayShort}) — tap "Next 24 Hours (+Tomorrow)" to scan ${scopeInfo.tomorrowShort}'s board.`;
+              document.getElementById('sameDayEmptyMsg').textContent = emptyMsg;
+              document.getElementById('sameDayEmptyBanner').classList.remove('hidden');
+              appendLog(emptyMsg);
+              showToast(`0 pre-tip games left today (${scopeInfo.todayShort}).`);
+              return;
+            }
           } else {
             setStepStatus(1, 'warn', 'Skipped', 'No Odds API key — Gemini will search DK lines');
             appendLog('Stage 1: No Odds API key saved; delegating line lookup to Gemini.');
           }
+
+          if (!hasGemini) {
+            setStepStatus(2, 'warn', 'No Gemini Key', 'Add Gemini key in API Setup for injury/model scan');
+            appendLog('Stage 2 skipped: No Gemini API key saved.');
+            showToast('Stage 1 DraftKings lines synced. Add Gemini key for injury & edge scan.');
+            return;
+          }
+
+          lockedGames = stage1Data.lockedGames;
+          batches = stage1Data.upcomingGames.length > 0
+            ? chunkArray(stage1Data.upcomingGames, BATCH_SIZE)
+            : [[]];
+        }
 
           if (!hasGemini) {
             setStepStatus(2, 'warn', 'No Gemini Key', 'Add Gemini key in API Setup for injury/model scan');
@@ -2907,16 +3174,15 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
               `Google Search grounding blocked (${fatalBillingMsg}). Run remaining ${failedBatches.length} batch(es) without web grounding or copy prompt to AI Bridge:`;
           } else {
             document.getElementById('groundingFallbackMsg').textContent =
-              `Completed ${completedBatches}/${batches.length} batches (${mergedGames.length} games saved). ${failedBatches.length} batch(es) hit a transient connection drop—tap Retry Failed Batch(es):`;
+              `${failedBatches.length} batch(es) timed out on Safari after retries (${completedBatches}/${batches.length} saved). Tap Retry Failed Batch(es) or copy remaining games to AI Bridge:`;
           }
           banner.classList.remove('hidden');
-          showToast(`Saved ${mergedGames.length} games; ${failedBatches.length} batch(es) ready to retry.`);
+          showToast(`Saved ${completedBatches}/${batches.length} batches. Tap Retry Failed Batch(es) to finish.`);
         }
       } catch (err) {
-        const msg = String(err.message || err);
-        appendLog(`Pipeline Error: ${msg}`);
-        setStepStatus(2, 'warn', 'Attention', msg.slice(0, 68));
-        showToast(`Analysis error: ${msg}`);
+        setStepStatus(2, 'warn', 'Attention', err.message || 'Analysis failed');
+        appendLog(`Pipeline error: ${err.message || err}`);
+        showToast(`Analysis error: ${err.message || err}`);
       } finally {
         isAnalysisRunning = false;
         btns.forEach(b => { if (b) { b.disabled = false; b.classList.remove('pulsing'); } });
@@ -2942,6 +3208,17 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
 
     function initEvents() {
       // Bottom 4-Tab Navigation
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const target = btn.dataset.tab;
+          document.querySelectorAll('.tab-panel').forEach(p => {
+            p.classList.toggle('hidden', p.id !== target);
+          });
+        });
+      });
+
       // 1-Tap Run Full Live Analysis Buttons + Retry Failed Batches
       document.getElementById('btnHeaderRunAnalysis').addEventListener('click', () => runFullLiveAnalysis(true, false));
       document.getElementById('btnMainRunAnalysis').addEventListener('click', () => runFullLiveAnalysis(true, false));
@@ -2949,10 +3226,32 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
       document.getElementById('btnRetryFailedBatches').addEventListener('click', () => runFullLiveAnalysis(true, true));
       document.getElementById('btnFallbackNoSearch').addEventListener('click', () => runFullLiveAnalysis(false, Boolean(lastFailedBatchesState)));
 
-      document.getElementById('selectSlateWindow').addEventListener('change', e => {
-        appState.slateWindow = e.target.value || '24h';
+      const switchSlateWindowMode = (mode, autoRunAfter = false) => {
+        appState.slateWindow = mode === '24h' ? '24h' : 'today';
+        // If user hasn't run a live API scan yet, switch starter preview slate to match their chosen scope
+        if (!appState.latestLiveOddsSnapshot || appState.latestLiveOddsSnapshot.length === 0) {
+          appState.slate = JSON.parse(JSON.stringify(
+            appState.slateWindow === '24h' ? DEFAULT_SLATE_24H_PREVIEW : DEFAULT_SLATE_TODAY_NOV27
+          ));
+          appState.customStakes = {};
+        }
         saveState();
-        showToast(appState.slateWindow === '24h' ? 'Slate window set to Next 24h Only.' : 'Slate window set to All Upcoming Pre-Tip.');
+        renderAll();
+        const scopeInfo = formatScopeDescriptions();
+        showToast(appState.slateWindow === 'today' ? scopeInfo.todayLabel : scopeInfo.next24hLabel);
+        if (autoRunAfter) {
+          runFullLiveAnalysis(true, false);
+        }
+      };
+
+      document.getElementById('btnScopeToday').addEventListener('click', () => switchSlateWindowMode('today', false));
+      document.getElementById('btnScope24h').addEventListener('click', () => switchSlateWindowMode('24h', false));
+      document.getElementById('btnSwitch24hAndScan').addEventListener('click', () => switchSlateWindowMode('24h', true));
+
+      document.getElementById('qualifiedPicksContainer').addEventListener('click', e => {
+        if (e.target && e.target.id === 'btnEmptyCardSwitch24h') {
+          switchSlateWindowMode('24h', false);
+        }
       });
 
       document.getElementById('btnFallbackCopyBridge').addEventListener('click', async () => {
@@ -2973,11 +3272,17 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
           return;
         }
         try {
-          setStepStatus(1, 'active', 'Fetching...', 'Syncing DraftKings lines...');
+          const isTodayOnly = (appState.slateWindow || 'today') === 'today';
+          setStepStatus(1, 'active', 'Fetching...', `Syncing DraftKings lines (${isTodayOnly ? 'Today Only' : 'Next 24h'})...`);
           const res = await fetchStage1DraftKingsOdds();
-          setStepStatus(1, 'done', `${res.upcomingGames.length} Pre-Tip`, `${res.upcomingGames.length} upcoming games fetched`);
-          appendLog(`Stage 1 Odds Only: Fetched ${res.upcomingGames.length} upcoming games.`);
-          showToast(`Fetched ${res.upcomingGames.length} live DraftKings NCAAB games.`);
+          setStepStatus(
+            1,
+            res.upcomingGames.length > 0 ? 'done' : 'warn',
+            `${res.upcomingGames.length} ${isTodayOnly ? 'Today' : 'Next 24h'}`,
+            `${res.upcomingGames.length} pre-tip, ${res.tomorrowDeferredCount} tomorrow held`
+          );
+          appendLog(`Stage 1 Odds Only: ${res.upcomingGames.length} pre-tip games (${isTodayOnly ? 'Today Only' : 'Next 24h'}), ${res.tomorrowDeferredCount} tomorrow held.`);
+          showToast(`Fetched ${res.upcomingGames.length} pre-tip games (${isTodayOnly ? 'Today Only' : 'Next 24h'}).`);
         } catch (err) {
           setStepStatus(1, 'warn', 'Error', err.message);
           appendLog(`Odds API error: ${err.message}`);
@@ -3168,6 +3473,20 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
         document.getElementById('mpClosingLine').value = '-6.5';
         document.getElementById('mpResultNote').value = 'Virginia 83, Xavier 71';
         showToast('Pre-filled Virginia -6.5 (Won 83-71). Adjust stake if needed & tap Save.');
+      });
+
+      document.getElementById('btnQuickFillWvu').addEventListener('click', () => {
+        document.getElementById('mpDate').value = '2026-11-27';
+        document.getElementById('mpStatus').value = 'W';
+        document.getElementById('mpMatchup').value = 'West Virginia vs. North Carolina';
+        document.getElementById('mpSelection').value = 'West Virginia -2.5';
+        document.getElementById('mpMarket').value = 'Spread';
+        document.getElementById('mpOdds').value = '-110';
+        document.getElementById('mpEdge').value = '7.4';
+        document.getElementById('mpStake').value = '10';
+        document.getElementById('mpClosingLine').value = '-2.5';
+        document.getElementById('mpResultNote').value = 'West Virginia 72, North Carolina 59';
+        showToast('Pre-filled West Virginia -2.5 (Won 72-59). Adjust stake if needed & tap Save.');
       });
 
       formManual.addEventListener('submit', e => {
@@ -3541,11 +3860,13 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
       });
 
       document.getElementById('btnResetDefaultSlate').addEventListener('click', () => {
-        appState.slate = JSON.parse(JSON.stringify(DEFAULT_SLATE_NOV28));
+        const is24h = (appState.slateWindow || 'today') === '24h';
+        appState.slate = JSON.parse(JSON.stringify(is24h ? DEFAULT_SLATE_24H_PREVIEW : DEFAULT_SLATE_TODAY_NOV27));
+        appState.latestLiveOddsSnapshot = [];
         appState.customStakes = {};
         saveState();
         renderAll();
-        showToast('Restored Saturday Nov 28 starter slate.');
+        showToast(is24h ? 'Restored Next 24h starter slate.' : 'Restored Today Only (Fri Nov 27) starter slate.');
       });
 
       // Export & Import Ledger Backups (Strictly excludes API keys & GitHub PAT)
