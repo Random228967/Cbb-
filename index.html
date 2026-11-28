@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>CBB High-Edge Engine</title>
+  <title>CBB High-Edge Engine v4.3</title>
 
   <!-- iOS Safari Home Screen Full-Screen PWA Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -44,10 +44,9 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%23070b12'/%3E%3Crect x='8' y='8' width='164' height='164' rx='34' fill='none' stroke='%231e293b' stroke-width='4'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='url(%23g)' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72M64 51c16 14 16 36 0 50M116 51c-16 14-16 36 0 50' fill='none' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='138' cy='100' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
 
   <style>
-    /* Safe-area insets & tabular numerals for iOS PWA precision */
     body {
       padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(86px + env(safe-area-inset-bottom));
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
       -webkit-tap-highlight-color: transparent;
       font-variant-numeric: tabular-nums;
     }
@@ -72,7 +71,7 @@
   <!-- ==================== STICKY TOP TERMINAL HEADER ==================== -->
   <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-obsidian-bg/95 backdrop-blur-md">
     <div class="mx-auto flex max-w-5xl flex-col gap-2.5 px-3 py-2.5">
-      <!-- Brand & Primary Action Buttons -->
+      <!-- Brand, Version Badge & Action Buttons -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
           <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/40 bg-gradient-to-br from-emerald-500/20 to-teal-700/10">
@@ -83,33 +82,40 @@
             </svg>
           </div>
           <div>
-            <h1 class="text-base font-extrabold tracking-tight text-white leading-tight">CBB High-Edge Engine</h1>
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-base font-extrabold tracking-tight text-white leading-tight">CBB High-Edge Engine</h1>
+              <span class="rounded-md border border-emerald-400/50 bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-black text-emerald-300">v4.3</span>
+            </div>
             <div class="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
               <span id="liveClockBadge" class="font-mono">--</span>
-              <span id="headerEdgeBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-extrabold text-emerald-300">Floor: &gt;5.0%</span>
               <span id="headerScopeBadge" class="rounded-full border border-teal-500/40 bg-teal-500/15 px-2 py-0.5 font-mono text-[10px] font-extrabold text-teal-300">Today Only</span>
+              <span id="headerEdgeBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-extrabold text-emerald-300">Floor: &gt;5.0%</span>
             </div>
           </div>
         </div>
 
+        <!-- Header Action Buttons -->
         <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" id="btnHeaderRunAnalysis" class="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-xl border border-emerald-400 bg-gradient-to-b from-emerald-500 to-emerald-600 px-3 py-1.5 text-xs font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 active:scale-95 disabled:opacity-50">
+          <button type="button" id="btnHeaderRunAnalysis" class="inline-flex min-h-[36px] items-center justify-center gap-1 rounded-xl border border-emerald-400 bg-gradient-to-b from-emerald-500 to-emerald-600 px-3 py-1.5 text-xs font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 active:scale-95 disabled:opacity-50">
             <span>&#9889; Run Live</span>
           </button>
-          <button type="button" id="btnClearCard" class="inline-flex min-h-[38px] items-center justify-center rounded-xl border border-rose-500/40 bg-rose-500/15 px-2.5 py-1.5 text-xs font-bold text-rose-300 active:scale-95">
+          <button type="button" id="btnClearCard" class="inline-flex min-h-[36px] items-center justify-center rounded-xl border border-rose-500/40 bg-rose-500/15 px-2.5 py-1.5 text-xs font-bold text-rose-300 active:scale-95">
             Clear Card
           </button>
-          <button type="button" id="btnOpenApiModal" class="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-sky-500/40 bg-sky-500/15 px-2.5 py-1.5 text-xs font-bold text-sky-300 active:scale-95">
-            <span>API Setup</span>
-            <span id="apiDot" class="inline-block h-2 w-2 rounded-full bg-slate-500"></span>
+          <button type="button" id="btnCheckUpdate" class="inline-flex min-h-[36px] items-center justify-center rounded-xl border border-amber-500/40 bg-amber-500/15 px-2.5 py-1.5 text-xs font-bold text-amber-300 active:scale-95" title="Force reload bypassing iOS/GitHub Pages cache">
+            &#8635; Check Update
           </button>
-          <button type="button" id="btnExport" class="inline-flex min-h-[38px] items-center justify-center rounded-xl border border-slate-700 bg-obsidian-surface px-2.5 py-1.5 text-xs font-bold text-slate-200 active:scale-95">
+          <button type="button" id="btnOpenApiModal" class="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-sky-500/40 bg-sky-500/15 px-2.5 py-1.5 text-xs font-bold text-sky-300 active:scale-95">
+            <span>API Setup</span>
+            <span id="apiDot" class="inline-block h-2 w-2 rounded-full bg-rose-500"></span>
+          </button>
+          <button type="button" id="btnExport" class="inline-flex min-h-[36px] items-center justify-center rounded-xl border border-slate-700 bg-obsidian-surface px-2.5 py-1.5 text-xs font-bold text-slate-200 active:scale-95">
             Export
           </button>
         </div>
       </div>
 
-      <!-- 4-Card Tappable KPI Grid (Tapping any KPI card toggles Inline Budget & Risk Editor) -->
+      <!-- 4-Card Tappable KPI Grid -->
       <div class="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
         <button type="button" data-open-inline-budget class="group rounded-xl border border-slate-800 bg-obsidian-surface px-2.5 py-1.5 text-left transition hover:border-emerald-500/50 active:scale-[0.98]">
           <div class="flex items-center justify-between text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
@@ -121,23 +127,23 @@
 
         <button type="button" data-open-inline-budget class="group rounded-xl border border-slate-800 bg-obsidian-surface px-2.5 py-1.5 text-left transition hover:border-sky-500/50 active:scale-[0.98]">
           <div class="flex items-center justify-between text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
-            <span>Daily Budget Cap</span>
+            <span>Daily Budget</span>
             <span class="text-sky-400/70 group-hover:text-sky-300">&#9998;</span>
           </div>
-          <div id="kpiDailyCap" class="mt-0.5 font-mono text-sm font-extrabold text-sky-300">$25.00</div>
+          <div id="kpiDailyBudget" class="mt-0.5 font-mono text-sm font-extrabold text-sky-300">$25.00</div>
         </button>
 
         <button type="button" data-open-inline-budget class="group rounded-xl border border-slate-800 bg-obsidian-surface px-2.5 py-1.5 text-left transition hover:border-amber-500/50 active:scale-[0.98]">
           <div class="flex items-center justify-between text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
-            <span>Max Single-Bet Cap</span>
+            <span>Avg Card Edge</span>
             <span class="text-amber-400/70 group-hover:text-amber-300">&#9998;</span>
           </div>
-          <div id="kpiMaxSingle" class="mt-0.5 font-mono text-sm font-extrabold text-amber-300">$6.50</div>
+          <div id="kpiAvgEdge" class="mt-0.5 font-mono text-sm font-extrabold text-amber-300">+0.0%</div>
         </button>
 
         <button type="button" data-open-inline-budget class="group rounded-xl border border-slate-800 bg-obsidian-surface px-2.5 py-1.5 text-left transition hover:border-teal-500/50 active:scale-[0.98]">
           <div class="flex items-center justify-between text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
-            <span>Remaining / Alloc</span>
+            <span>Budget Remaining</span>
             <span class="text-teal-400/70 group-hover:text-teal-300">&#9998;</span>
           </div>
           <div id="kpiBudgetRemaining" class="mt-0.5 font-mono text-sm font-extrabold text-slate-100">$25.00 <span class="text-[10px] font-semibold text-slate-400">/ $0.00</span></div>
@@ -152,12 +158,12 @@
     <!-- ==================== TAB 1: TODAY'S CARD ==================== -->
     <section id="tabSlate" class="tab-panel flex flex-col gap-3.5">
 
-      <!-- INLINE COLLAPSIBLE "EDIT BUDGET & RISK" BAR (Zero Fixed Limits) -->
+      <!-- INLINE COLLAPSIBLE "EDIT BUDGET & RISK" BAR -->
       <div id="inlineBudgetDrawer" class="hidden rounded-2xl border border-emerald-500/50 bg-obsidian-elevated p-3.5 shadow-xl">
         <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-extrabold text-emerald-300">Edit Budget &amp; Risk Parameters</h2>
-            <p class="text-[11px] text-slate-400">All values recalculate active pre-tip stakes, unit size, and payouts live.</p>
+            <p class="text-[11px] text-slate-400">100% editable — recalculates active pre-tip stakes, unit size, and payouts live.</p>
           </div>
           <div class="flex items-center gap-1.5">
             <button type="button" id="btnInlineResetDefaults" class="min-h-[32px] rounded-lg border border-slate-700 bg-obsidian-deep px-2.5 py-1 text-[11px] font-bold text-slate-300 active:scale-95">
@@ -183,22 +189,19 @@
             <input type="number" id="inlineMaxSingleBet" min="0" step="0.50" placeholder="No cap" class="rounded-xl border border-amber-500/50 bg-obsidian-deep px-2.5 py-2 font-mono text-xs font-extrabold text-amber-200 outline-none focus:border-amber-400" />
           </div>
           <div class="flex flex-col gap-1">
-            <label for="inlineUnitPct" class="text-[10.5px] font-bold text-slate-300">Base Unit Size (%) &bull; <span id="inlineUnitPreview" class="font-mono text-emerald-400">1u = $2.00</span></label>
+            <label for="inlineUnitPct" class="text-[10.5px] font-bold text-slate-300">Base Unit (%) &bull; <span id="inlineUnitPreview" class="font-mono text-emerald-400">1u = $2.00</span></label>
             <input type="number" id="inlineUnitPct" min="0.1" max="50" step="0.25" class="rounded-xl border border-slate-700 bg-obsidian-deep px-2.5 py-2 font-mono text-xs font-extrabold text-white outline-none focus:border-emerald-400" />
           </div>
           <div class="flex flex-col gap-1">
-            <label for="inlineMinEdge" class="text-[10.5px] font-bold text-emerald-300">Min Edge Gate (%)</label>
+            <label for="inlineMinEdge" class="text-[10.5px] font-bold text-emerald-300">Min Edge Floor (%)</label>
             <input type="number" id="inlineMinEdge" min="0" max="50" step="0.1" class="rounded-xl border border-emerald-500/40 bg-obsidian-deep px-2.5 py-2 font-mono text-xs font-extrabold text-emerald-300 outline-none focus:border-emerald-400" />
           </div>
           <div class="flex flex-col gap-1">
             <label for="inlineStakeRounding" class="text-[10.5px] font-bold text-slate-300">Stake Rounding ($)</label>
-            <div class="flex items-center gap-1">
-              <input type="number" id="inlineStakeRounding" min="0.01" max="50" step="0.01" class="w-full rounded-xl border border-slate-700 bg-obsidian-deep px-2.5 py-2 font-mono text-xs font-extrabold text-white outline-none focus:border-emerald-400" />
-            </div>
+            <input type="number" id="inlineStakeRounding" min="0.01" max="50" step="0.01" class="rounded-xl border border-slate-700 bg-obsidian-deep px-2.5 py-2 font-mono text-xs font-extrabold text-white outline-none focus:border-emerald-400" />
           </div>
         </div>
 
-        <!-- Quick Rounding Preset Pills -->
         <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-2">
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-[10px] font-bold uppercase text-slate-400">Quick Round:</span>
@@ -211,16 +214,16 @@
         </div>
       </div>
 
-      <!-- 3-STAGE LIVE QUANT PIPELINE CARD -->
+      <!-- 3-STAGE PARALLEL QUANT PIPELINE CARD -->
       <div class="rounded-2xl border border-emerald-500/40 bg-gradient-to-br from-emerald-500/10 via-obsidian-surface to-teal-500/10 p-3.5 shadow-xl">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-sm font-extrabold text-white">3-Stage Live Quant Pipeline</h2>
-              <span class="rounded-full border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-sky-300">2-Pass Funnel + Injury Radar</span>
+              <h2 class="text-sm font-extrabold text-white">3-Stage Parallel Quant Pipeline</h2>
+              <span class="rounded-full border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-sky-300">10/2 iOS-Safe Funnel</span>
             </div>
             <p class="mt-1 text-[11.5px] leading-snug text-slate-400">
-              Auto-purges prior-day cards at midnight. Pass 1 math triage (16/batch, 18s) + 1-call Injury Radar run in parallel &rarr; Pass 2 grounded verification (3/batch, 24s) validates top shortlisted edges.
+              Strict local-date rollover. Pass 1 math triage (10/batch, 18s, strict JSON) + 1-call Injury Radar run in parallel &rarr; Pass 2 grounded search (2/batch, 22s) verifies shortlisted edges. Zero silent +0.0% fallbacks.
             </p>
           </div>
           <button type="button" id="btnMainRunAnalysis" class="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-emerald-400 bg-gradient-to-b from-emerald-500 to-emerald-600 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 active:scale-[0.98] disabled:opacity-50 sm:w-auto">
@@ -269,11 +272,11 @@
               <span>Stage 2: 2-Pass Funnel</span>
               <span id="step2State" class="font-mono text-slate-400">Ready</span>
             </div>
-            <div id="step2Detail" class="mt-1 text-slate-400">Pass 1 (16/b) + Radar &rarr; Pass 2 (3/b grounded)</div>
+            <div id="step2Detail" class="mt-1 text-slate-400">Pass 1 (10/b) + Radar &rarr; Pass 2 (2/b grounded)</div>
           </div>
           <div id="step3Box" class="rounded-xl border border-slate-800 bg-obsidian-bg/80 p-2.5 text-[11px]">
             <div class="flex items-center justify-between font-extrabold text-slate-200">
-              <span id="step3Title">Stage 3: Edge &amp; Sizing</span>
+              <span>Stage 3: Edge &amp; Sizing</span>
               <span id="step3State" class="font-mono text-emerald-400">Enforced</span>
             </div>
             <div id="step3Detail" class="mt-1 text-slate-400">Dynamic sizing using your editable limits</div>
@@ -290,23 +293,27 @@
           </button>
         </div>
 
-        <!-- Partial Batch Failure / Recovery Banner -->
-        <div id="partialRetryBanner" class="mt-2.5 hidden flex-col gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-2.5">
-          <div id="partialRetryMsg" class="text-xs font-bold text-amber-300">
-            Some Pass 2 batches timed out. Completed batches have been preserved.
+        <!-- PROMINENT RED BATCH FAILED / TIMED OUT DIAGNOSTICS BANNER (Kills Silent +0.0%) -->
+        <div id="batchFailureBanner" class="mt-2.5 hidden flex-col gap-2 rounded-xl border-2 border-rose-500/70 bg-rose-950/60 p-3 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-rose-200" id="batchFailureTitle">
+              &#9888;&#65039; Batch Failed / Timed Out — Retry Failed
+            </div>
+            <span id="batchFailureCountBadge" class="rounded-full border border-rose-400/50 bg-rose-500/25 px-2 py-0.5 font-mono text-[10px] font-extrabold text-rose-200">0 failed</span>
           </div>
+          <div id="batchFailureDetails" class="max-h-24 overflow-y-auto rounded-lg border border-rose-500/30 bg-black/50 p-2 font-mono text-[10.5px] leading-relaxed text-rose-200"></div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" id="btnRetryFailedBatches" class="min-h-[36px] rounded-lg border border-emerald-500/40 bg-emerald-500/20 px-3 py-1 text-xs font-extrabold text-emerald-300 active:scale-95">
+            <button type="button" id="btnRetryFailedBatches" class="min-h-[36px] rounded-lg border border-rose-400 bg-rose-500 px-3 py-1 text-xs font-extrabold text-white active:scale-95">
               &#128260; Retry Failed Batch(es)
             </button>
-            <button type="button" id="btnRunNoGroundingFallback" class="min-h-[36px] rounded-lg border border-amber-500/40 bg-amber-500/20 px-3 py-1 text-xs font-bold text-amber-200 active:scale-95">
-              Finish Without Web Grounding
+            <button type="button" id="btnRunNoGroundingFallback" class="min-h-[36px] rounded-lg border border-amber-400/50 bg-amber-500/20 px-3 py-1 text-xs font-bold text-amber-200 active:scale-95">
+              Retry Without Web Grounding
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Sizing Mode Bar & Quick Edit Budget Trigger -->
+      <!-- Sizing Mode Bar & Edit Budget Trigger -->
       <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-3">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex flex-wrap items-center gap-2">
@@ -493,23 +500,21 @@
 
     <!-- ==================== TAB 3: AI SYNC & BRIDGE ==================== -->
     <section id="tabAiSync" class="tab-panel hidden flex flex-col gap-3.5">
-      <!-- Live Pipeline Telemetry Console -->
       <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-3.5">
         <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-sm font-extrabold text-white">Pipeline Telemetry &amp; Injury Radar Log</h2>
-          <span id="telemetryModelBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">gemini-3.8-flash</span>
+          <h2 class="text-sm font-extrabold text-white">Pipeline Telemetry &amp; Diagnostics Log</h2>
+          <span id="telemetryModelBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">gemini-2.5-flash</span>
         </div>
-        <div id="pipelineLogConsole" class="max-h-48 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-800 bg-black/70 p-2.5 font-mono text-[11px] leading-relaxed text-slate-300">[Ready] All budget &amp; risk limits fully editable. Automatic Midnight Rollover active.</div>
+        <div id="pipelineLogConsole" class="max-h-48 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-800 bg-black/70 p-2.5 font-mono text-[11px] leading-relaxed text-slate-300">[v4.3 Ready] Strict local-date midnight rollover active. Pass 1 (10/b) + Pass 2 (2/b) with zero silent +0.0% fallbacks.</div>
       </div>
 
-      <!-- AI JSON Bridge -->
       <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-3.5">
         <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm font-extrabold text-white">AI Sync &amp; JSON Bridge</h2>
-          <span class="rounded-full border border-sky-500/40 bg-sky-500/15 px-2.5 py-0.5 text-[10px] font-bold text-sky-300">Auto-Sized on Load</span>
+          <span class="rounded-full border border-sky-500/40 bg-sky-500/15 px-2.5 py-0.5 text-[10px] font-bold text-sky-300">Auto-Stamps Local Date</span>
         </div>
         <p class="mb-3 text-xs leading-relaxed text-slate-400">
-          Paste a JSON array of picks from Gemini chat (or <code class="font-mono text-slate-200">{"slateReplace":[...]}</code>) to load directly onto Today's Card. Stakes automatically size using your current editable budget &amp; risk settings.
+          Paste a JSON array of picks (or <code class="font-mono text-slate-200">{"slateReplace":[...]}</code>) to load onto Today's Card. Every imported pick is automatically stamped with today's local date and sized using your editable budget settings.
         </p>
         <div class="mb-2.5 flex flex-wrap gap-2">
           <button type="button" id="btnCopyCardSummary" class="min-h-[36px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-extrabold text-emerald-300 active:scale-95">
@@ -539,8 +544,6 @@
 
     <!-- ==================== TAB 4: MODEL & RISK RULES ==================== -->
     <section id="tabRules" class="tab-panel hidden flex flex-col gap-3.5">
-
-      <!-- Full Budget & Risk Configuration Panel -->
       <div class="rounded-2xl border border-emerald-500/40 bg-obsidian-surface p-3.5">
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -564,7 +567,7 @@
           <div class="flex flex-col gap-1">
             <label for="cfgMaxSingleBet" class="text-[11px] font-bold text-amber-300">Max Single-Bet Cap ($)</label>
             <input type="number" id="cfgMaxSingleBet" min="0" step="0.50" placeholder="0 or blank = No Cap" class="rounded-xl border border-amber-500/50 bg-obsidian-deep px-3 py-2 font-mono text-sm font-extrabold text-amber-200 outline-none focus:border-amber-400" />
-            <span class="text-[10px] text-slate-400">Leave blank or 0 for no single-bet cap beyond daily budget.</span>
+            <span class="text-[10px] text-slate-400">0 or blank = no single-bet cap beyond daily budget.</span>
           </div>
           <div class="flex flex-col gap-1">
             <label for="cfgUnitPct" class="text-[11px] font-bold text-slate-300">Base Unit Size (%)</label>
@@ -572,9 +575,8 @@
             <span id="rulesUnitCalcPreview" class="font-mono text-[10.5px] font-bold text-emerald-400">1u = $2.00</span>
           </div>
           <div class="flex flex-col gap-1">
-            <label for="cfgMinEdge" class="text-[11px] font-bold text-emerald-300">Minimum Edge Gate (%)</label>
+            <label for="cfgMinEdge" class="text-[11px] font-bold text-emerald-300">Minimum Edge Floor (%)</label>
             <input type="number" id="cfgMinEdge" min="0" max="50" step="0.1" class="rounded-xl border border-emerald-500/40 bg-obsidian-deep px-3 py-2 font-mono text-sm font-extrabold text-emerald-300 outline-none focus:border-emerald-400" />
-            <span class="text-[10px] text-slate-400">Strict filter: only edges &gt; this % appear on card.</span>
           </div>
           <div class="flex flex-col gap-1">
             <label for="cfgStakeRounding" class="text-[11px] font-bold text-slate-300">Stake Rounding Increment ($)</label>
@@ -588,7 +590,6 @@
           </div>
         </div>
 
-        <!-- Live Sizing Preview Box -->
         <div class="mt-3.5 grid grid-cols-1 gap-2 rounded-xl border border-slate-800 bg-obsidian-deep p-3 sm:grid-cols-3">
           <div>
             <div class="text-[10px] font-bold uppercase text-slate-400">Live 1-Unit Value</div>
@@ -607,7 +608,7 @@
 
       <!-- Parallel Funnel Tuning -->
       <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-3.5">
-        <h2 class="mb-3 text-sm font-extrabold text-white">Parallel Two-Pass Funnel Parameters</h2>
+        <h2 class="mb-3 text-sm font-extrabold text-white">iOS-Safe Two-Pass Funnel Parameters</h2>
         <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           <div class="flex flex-col gap-1">
             <label for="cfgPass1Threshold" class="text-[11px] font-bold text-slate-400">Pass 1 Triage (%)</label>
@@ -615,11 +616,11 @@
           </div>
           <div class="flex flex-col gap-1">
             <label for="cfgPass1Batch" class="text-[11px] font-bold text-slate-400">Pass 1 Batch Size</label>
-            <input type="number" id="cfgPass1Batch" min="4" max="24" step="1" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
+            <input type="number" id="cfgPass1Batch" min="4" max="20" step="1" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
           </div>
           <div class="flex flex-col gap-1">
             <label for="cfgPass2Batch" class="text-[11px] font-bold text-slate-400">Pass 2 Batch Size</label>
-            <input type="number" id="cfgPass2Batch" min="1" max="6" step="1" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
+            <input type="number" id="cfgPass2Batch" min="1" max="5" step="1" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
           </div>
           <div class="flex flex-col gap-1">
             <label for="cfgConcurrency" class="text-[11px] font-bold text-slate-400">Concurrent Workers</label>
@@ -674,75 +675,46 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
           <h2 id="apiModalTitle" class="text-base font-extrabold text-white">API Setup &amp; 1-Tap GitHub Deploy</h2>
-          <span id="vaultDurabilityBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">Dual Vault Active</span>
+          <span class="rounded-md border border-emerald-400/50 bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-black text-emerald-300">v4.3</span>
         </div>
         <button type="button" id="btnCloseApiModal" class="min-h-[34px] rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-1 text-xs font-bold text-slate-300">&times; Close</button>
       </div>
 
-      <p class="text-[11.5px] leading-relaxed text-slate-400">
-        Credentials are mirrored across <code class="font-mono text-slate-200">localStorage</code> (<code class="font-mono text-slate-200">cbb_edge_credentials_permanent</code>) + <code class="font-mono text-slate-200">IndexedDB</code> (<code class="font-mono text-slate-200">CBBHighEdgeVaultDB</code>) and automatically stripped from standard ledger exports.
-      </p>
-
-      <!-- Section 1: Google Gemini API Key & Editable Model -->
-      <div class="flex flex-col gap-2 rounded-xl border border-slate-800 bg-obsidian-deep p-3">
+      <!-- Section 1: API Credentials & GitHub Config -->
+      <div class="flex flex-col gap-2.5 rounded-xl border border-slate-800 bg-obsidian-deep p-3">
         <div class="flex items-center justify-between gap-2">
-          <strong class="text-xs text-white">1. Google Gemini API Key &amp; Model</strong>
-          <span id="badgeGeminiSaved" class="rounded-full border border-slate-700 bg-obsidian-elevated px-2 py-0.5 text-[10px] font-bold text-slate-400">Not Saved</span>
+          <strong class="text-xs text-white">1. API Keys &amp; GitHub Repository</strong>
+          <span id="badgeKeysStatus" class="rounded-full border border-slate-700 bg-obsidian-elevated px-2 py-0.5 text-[10px] font-bold text-slate-400">Not Saved</span>
         </div>
-        <div class="flex gap-2">
-          <input type="password" id="inputGeminiKey" placeholder="AIzaSy..." autocomplete="off" class="w-full rounded-xl border border-slate-700 bg-obsidian-bg px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
-          <button type="button" id="btnToggleGeminiVis" class="rounded-xl border border-slate-700 bg-obsidian-surface px-3 text-xs font-bold text-slate-300">Show</button>
-        </div>
+
         <div class="flex flex-col gap-1">
-          <label for="inputGeminiModel" class="text-[10px] font-bold text-slate-400">Gemini Model ID (editable)</label>
-          <input type="text" id="inputGeminiModel" value="gemini-3.8-flash" list="geminiModelSuggestions" class="rounded-xl border border-slate-700 bg-obsidian-bg px-3 py-1.5 font-mono text-xs text-emerald-300 outline-none focus:border-emerald-500" />
-          <datalist id="geminiModelSuggestions">
-            <option value="gemini-3.8-flash"></option>
-            <option value="gemini-2.5-flash"></option>
-            <option value="gemini-2.5-pro"></option>
-          </datalist>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" id="btnSaveAllCredentials" class="min-h-[36px] rounded-xl bg-emerald-500 px-3 py-1.5 text-xs font-extrabold text-slate-950 active:scale-95">Save All Keys Locally</button>
-          <button type="button" id="btnTestGemini" class="min-h-[36px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300 active:scale-95">Test Gemini</button>
-        </div>
-        <div id="statusTestGemini" class="font-mono text-[11px] text-slate-400"></div>
-      </div>
-
-      <!-- Section 2: The Odds API Key -->
-      <div class="flex flex-col gap-2 rounded-xl border border-slate-800 bg-obsidian-deep p-3">
-        <div class="flex items-center justify-between gap-2">
-          <strong class="text-xs text-white">2. The Odds API Key (DraftKings NCAAB &amp; Scores)</strong>
-          <span id="badgeOddsSaved" class="rounded-full border border-slate-700 bg-obsidian-elevated px-2 py-0.5 text-[10px] font-bold text-slate-400">Not Saved</span>
-        </div>
-        <div class="flex gap-2">
-          <input type="password" id="inputOddsKey" placeholder="32-char API key..." autocomplete="off" class="w-full rounded-xl border border-slate-700 bg-obsidian-bg px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
-          <button type="button" id="btnToggleOddsVis" class="rounded-xl border border-slate-700 bg-obsidian-surface px-3 text-xs font-bold text-slate-300">Show</button>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" id="btnTestOdds" class="min-h-[36px] rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-bold text-sky-300 active:scale-95">Test Odds API</button>
-        </div>
-        <div id="statusTestOdds" class="font-mono text-[11px] text-slate-400"></div>
-      </div>
-
-      <!-- Section 3: 1-Tap GitHub Direct Deploy -->
-      <div class="flex flex-col gap-2 rounded-xl border border-amber-500/40 bg-obsidian-deep p-3">
-        <div class="flex items-center justify-between gap-2">
-          <strong class="text-xs text-amber-300">3. 1-Tap GitHub Direct Deploy</strong>
-          <span id="badgeGithubSaved" class="rounded-full border border-slate-700 bg-obsidian-elevated px-2 py-0.5 text-[10px] font-bold text-slate-400">Not Configured</span>
-        </div>
-        <div class="flex gap-2">
-          <input type="password" id="inputGithubPat" placeholder="github_pat_... or ghp_..." autocomplete="off" class="w-full rounded-xl border border-slate-700 bg-obsidian-bg px-3 py-2 font-mono text-xs text-white outline-none focus:border-amber-400" />
-          <button type="button" id="btnToggleGithubVis" class="rounded-xl border border-slate-700 bg-obsidian-surface px-3 text-xs font-bold text-slate-300">Show</button>
-        </div>
-        <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <div class="flex flex-col gap-1">
-            <label for="inputGhOwner" class="text-[10px] font-bold text-slate-400">Owner</label>
-            <input type="text" id="inputGhOwner" placeholder="username" class="rounded-lg border border-slate-700 bg-obsidian-bg px-2.5 py-1.5 font-mono text-xs text-white outline-none" />
+          <label for="inputGeminiKey" class="text-[10.5px] font-bold text-slate-400">Google Gemini API Key (gemini-2.5-flash)</label>
+          <div class="flex gap-2">
+            <input type="password" id="inputGeminiKey" placeholder="AIzaSy..." autocomplete="off" class="w-full rounded-xl border border-slate-700 bg-obsidian-bg px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
+            <button type="button" id="btnToggleGeminiVis" class="rounded-xl border border-slate-700 bg-obsidian-surface px-3 text-xs font-bold text-slate-300">Show</button>
           </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="inputOddsKey" class="text-[10.5px] font-bold text-slate-400">The Odds API Key (DraftKings NCAAB &amp; Scores)</label>
+          <div class="flex gap-2">
+            <input type="password" id="inputOddsKey" placeholder="32-char API key..." autocomplete="off" class="w-full rounded-xl border border-slate-700 bg-obsidian-bg px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
+            <button type="button" id="btnToggleOddsVis" class="rounded-xl border border-slate-700 bg-obsidian-surface px-3 text-xs font-bold text-slate-300">Show</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="inputGithubPat" class="text-[10.5px] font-bold text-amber-300">GitHub Personal Access Token (PAT)</label>
+          <div class="flex gap-2">
+            <input type="password" id="inputGithubPat" placeholder="github_pat_... or ghp_..." autocomplete="off" class="w-full rounded-xl border border-slate-700 bg-obsidian-bg px-3 py-2 font-mono text-xs text-white outline-none focus:border-amber-400" />
+            <button type="button" id="btnToggleGithubVis" class="rounded-xl border border-slate-700 bg-obsidian-surface px-3 text-xs font-bold text-slate-300">Show</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
           <div class="flex flex-col gap-1">
-            <label for="inputGhRepo" class="text-[10px] font-bold text-slate-400">Repo</label>
-            <input type="text" id="inputGhRepo" placeholder="repo-name" class="rounded-lg border border-slate-700 bg-obsidian-bg px-2.5 py-1.5 font-mono text-xs text-white outline-none" />
+            <label for="inputGhRepoFull" class="text-[10px] font-bold text-slate-400">GitHub Repo (owner/repo)</label>
+            <input type="text" id="inputGhRepoFull" placeholder="owner/repo" class="rounded-lg border border-slate-700 bg-obsidian-bg px-2.5 py-1.5 font-mono text-xs text-white outline-none" />
           </div>
           <div class="flex flex-col gap-1">
             <label for="inputGhBranch" class="text-[10px] font-bold text-slate-400">Branch</label>
@@ -752,6 +724,32 @@
             <label for="inputGhPath" class="text-[10px] font-bold text-slate-400">File Path</label>
             <input type="text" id="inputGhPath" value="index.html" class="rounded-lg border border-slate-700 bg-obsidian-bg px-2.5 py-1.5 font-mono text-xs text-white outline-none" />
           </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" id="btnSaveAllCredentials" class="min-h-[36px] rounded-xl bg-emerald-500 px-3 py-1.5 text-xs font-extrabold text-slate-950 active:scale-95">Save All Keys</button>
+          <button type="button" id="btnTestGemini" class="min-h-[36px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300 active:scale-95">Test Gemini</button>
+          <button type="button" id="btnTestOdds" class="min-h-[36px] rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-bold text-sky-300 active:scale-95">Test Odds API</button>
+        </div>
+        <div id="statusApiTests" class="font-mono text-[11px] text-slate-400"></div>
+      </div>
+
+      <!-- Section 2: Durable Dual Vault Status -->
+      <div class="flex flex-col gap-1.5 rounded-xl border border-emerald-500/30 bg-obsidian-deep p-3">
+        <div class="flex items-center justify-between gap-2">
+          <strong class="text-xs text-emerald-300">2. Durable Dual Vault</strong>
+          <span id="vaultDurabilityBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">Dual Vault Active</span>
+        </div>
+        <p class="text-[11px] leading-relaxed text-slate-400">
+          Keys are mirrored across <code class="font-mono text-slate-200">localStorage</code> (<code class="font-mono text-slate-200">cbb_edge_credentials_permanent</code>) and <code class="font-mono text-slate-200">IndexedDB</code> (<code class="font-mono text-slate-200">CBBHighEdgeVaultDB</code>) with <code class="font-mono text-slate-200">navigator.storage.persist()</code> and automatic legacy migration. Standard ledger exports automatically strip all secrets.
+        </p>
+      </div>
+
+      <!-- Section 3: 1-Tap GitHub Direct Deploy -->
+      <div class="flex flex-col gap-2 rounded-xl border border-amber-500/40 bg-obsidian-deep p-3">
+        <div class="flex items-center justify-between gap-2">
+          <strong class="text-xs text-amber-300">3. 1-Tap GitHub Direct Deploy</strong>
+          <span id="badgeGithubSaved" class="rounded-full border border-slate-700 bg-obsidian-elevated px-2 py-0.5 text-[10px] font-bold text-slate-400">Not Configured</span>
         </div>
         <textarea id="txtDeployHtml" rows="3" placeholder="Leave blank to push THIS live app's HTML directly, or paste updated <!DOCTYPE html>... code here" class="w-full rounded-xl border border-slate-700 bg-obsidian-bg p-2.5 font-mono text-[11px] text-slate-200 outline-none focus:border-amber-400"></textarea>
         <div class="flex flex-wrap gap-2">
@@ -795,71 +793,230 @@
 
   <script>
     // =========================================================================
-    // 1. CONSTANTS, STORAGE KEYS & EDITABLE DEFAULT FACTORY
+    // 1. CONSTANTS, STORAGE KEYS & STRICT LOCAL-DATE HELPERS (v4.3)
     // =========================================================================
-    const STORAGE_KEY = 'cbb_edge_state_v13';
-    const LEGACY_STATE_KEYS = ['cbb_edge_state_v12', 'cbb_edge_state_v11', 'cbb_edge_state_v10', 'cbb_edge_state_v9', 'cbb_edge_state_v8', 'cbb_edge_state_v7'];
+    const APP_BUILD_VERSION = 'v4.3';
+    const STORAGE_KEY = 'cbb_edge_state_v43';
+    const LEGACY_STATE_KEYS = [
+      'cbb_edge_state_v13', 'cbb_edge_state_v12', 'cbb_edge_state_v11',
+      'cbb_edge_state_v10', 'cbb_edge_state_v9', 'cbb_edge_state_v8', 'cbb_edge_state_v7'
+    ];
     const PERMANENT_SECRETS_KEY = 'cbb_edge_credentials_permanent';
-    const LEGACY_SECRET_KEYS = ['cbb_edge_secrets_v6', 'cbb_edge_secrets_v5', 'cbb_edge_secrets_v4', 'cbb_edge_secrets_v3', 'cbb_edge_secrets_v2', 'cbb_edge_secrets_v1'];
+    const LEGACY_SECRET_KEYS = [
+      'cbb_edge_secrets_v6', 'cbb_edge_secrets_v5', 'cbb_edge_secrets_v4',
+      'cbb_edge_secrets_v3', 'cbb_edge_secrets_v2', 'cbb_edge_secrets_v1'
+    ];
     const IDB_DB_NAME = 'CBBHighEdgeVaultDB';
     const IDB_STORE_NAME = 'vault';
     const IDB_RECORD_ID = 'credentials';
     const DRAFTKINGS_NCAAB_URL = 'https://sportsbook.draftkings.com/leagues/basketball/ncaab';
+    const GEMINI_MODEL_ID = 'gemini-2.5-flash';
 
     const PASS1_TIMEOUT_MS = 18000;
     const RADAR_TIMEOUT_MS = 18000;
-    const PASS2_TIMEOUT_MS = 24000;
+    const PASS2_TIMEOUT_MS = 22000;
     const MAX_PASS2_CANDIDATES = 12;
 
     /**
-     * Dynamically detects today's local calendar date (YYYY-MM-DD) from the browser clock.
+     * Strict local calendar date YYYY-MM-DD (NEVER UTC toISOString()).
      */
-    function getTodayLocalYYYYMMDD(dateObj = new Date()) {
+    function getLocalDateString(dateObj = new Date()) {
       const y = dateObj.getFullYear();
       const m = String(dateObj.getMonth() + 1).padStart(2, '0');
       const d = String(dateObj.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
     }
 
-    /**
-     * Returns default editable financial & risk parameters (none are fixed/hardcoded in logic).
-     */
+    function getStartOfLocalTodayMs(now = new Date()) {
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
+    }
+
+    function getEndOfLocalTodayMs(now = new Date()) {
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999).getTime();
+    }
+
     function createDefaultBudgetConfig() {
       return {
         startingBankroll: 100.00,
         dailyBudget: 25.00,
-        maxSingleBet: 6.50, // null or 0 = No Single-Bet Cap beyond Daily Budget
+        maxSingleBet: 6.50, // 0 or '' = No cap beyond Daily Budget
         unitPct: 2.0,
         minEdge: 5.0,
         stakeRounding: 0.50,
         pass1Threshold: 3.5,
-        pass1BatchSize: 16,
-        pass2BatchSize: 3,
+        pass1BatchSize: 10,
+        pass2BatchSize: 2,
         concurrency: 2
       };
+    }
+
+    /**
+     * Calibrated Saturday, Nov 28, 2026 (10:18 AM EST) Starter Slate & Settled Historical Pick.
+     * Stamped strictly with local date "2026-11-28" so purgeStaleDayCards() rolls it over on future days.
+     */
+    function createStarterSlateNov28() {
+      return [
+        {
+          id: 'nov28-unt-boise',
+          slateDate: '2026-11-28',
+          matchup: 'North Texas vs. Boise State',
+          selection: 'Under 153.5',
+          market: 'Total',
+          line: 153.5,
+          odds: -105,
+          fairProb: 57.8,
+          impliedProb: 51.2,
+          edge: 6.6,
+          fairLine: 'Total 144.0',
+          commenceTime: '2026-11-28T15:30:00-05:00',
+          tipTime: '3:30 PM EST • Mountain America Center',
+          injuryStatus: 'Boise St: Rodgers OUT (Knee); Washington/Tomann Q',
+          injuryNotes: 'Boise State missing G J. Rodgers (knee) with G L. Washington & F K. Tomann Questionable.',
+          angle: 'North Texas plays deliberate half-court defense (68.8 PPG allowed over L10), inflating the 153.5 opener.',
+          status: 'upcoming',
+          isPick: true
+        },
+        {
+          id: 'nov28-hampton-radford',
+          slateDate: '2026-11-28',
+          matchup: 'Hampton vs. Radford',
+          selection: 'Hampton +1.5',
+          market: 'Spread',
+          line: 1.5,
+          odds: -115,
+          fairProb: 59.4,
+          impliedProb: 53.5,
+          edge: 5.9,
+          fairLine: 'Hampton -1.2',
+          commenceTime: '2026-11-28T13:00:00-05:00',
+          tipTime: '1:00 PM EST • Bender Arena',
+          injuryStatus: 'Clean — Verified',
+          injuryNotes: 'Clean injury reports on both sides.',
+          angle: 'Neutral-floor setup in Washington, D.C. where Hampton\'s rebounding and guard play project as a slight favorite.',
+          status: 'upcoming',
+          isPick: true
+        },
+        {
+          id: 'nov28-siena-shu',
+          slateDate: '2026-11-28',
+          matchup: 'Siena at Seton Hall',
+          selection: 'Seton Hall -17.5',
+          market: 'Spread',
+          line: -17.5,
+          odds: -108,
+          fairProb: 57.6,
+          impliedProb: 51.9,
+          edge: 5.7,
+          fairLine: 'Seton Hall -21.0',
+          commenceTime: '2026-11-28T12:00:00-05:00',
+          tipTime: '12:00 PM EST • Prudential Center',
+          injuryStatus: 'Clean — Verified',
+          injuryNotes: 'Full rotations active for Seton Hall and Siena.',
+          angle: 'Seton Hall\'s half-court physicality and turnover pressure create a wide efficiency gap against Siena.',
+          status: 'upcoming',
+          isPick: true
+        },
+        // 3 Passed Audit Tray Matchups
+        {
+          id: 'nov28-alcorn-gt',
+          slateDate: '2026-11-28',
+          matchup: 'Alcorn State at Georgia Tech',
+          selection: 'Georgia Tech -27.5',
+          market: 'Spread',
+          line: -27.5,
+          odds: -110,
+          fairProb: 53.8,
+          impliedProb: 52.4,
+          edge: 1.4,
+          fairLine: 'Georgia Tech -26.8',
+          commenceTime: '2026-11-28T13:00:00-05:00',
+          tipTime: '1:00 PM EST',
+          injuryStatus: 'Clean — Verified',
+          angle: 'Heavy chalk spread sits right on model projection (+1.4% edge, below 5.0% floor).',
+          status: 'upcoming',
+          isPick: false
+        },
+        {
+          id: 'nov28-drexel-msm',
+          slateDate: '2026-11-28',
+          matchup: 'Drexel at Mount St. Mary\'s',
+          selection: 'Mount St. Mary\'s +5.5',
+          market: 'Spread',
+          line: 5.5,
+          odds: -105,
+          fairProb: 54.8,
+          impliedProb: 51.2,
+          edge: 3.6,
+          fairLine: 'Drexel -3.4',
+          commenceTime: '2026-11-28T16:00:00-05:00',
+          tipTime: '4:00 PM EST',
+          injuryStatus: 'Clean — Verified',
+          angle: 'Slight lean toward Mount St. Mary\'s +5.5 (+3.6% edge), but clears below the >5.0% gate.',
+          status: 'upcoming',
+          isPick: false
+        },
+        {
+          id: 'nov28-princeton-stthomas',
+          slateDate: '2026-11-28',
+          matchup: 'Princeton at St. Thomas',
+          selection: 'St. Thomas -1.5',
+          market: 'Spread',
+          line: -1.5,
+          odds: -110,
+          fairProb: 54.5,
+          impliedProb: 52.4,
+          edge: 2.1,
+          fairLine: 'St. Thomas -2.2',
+          commenceTime: '2026-11-28T12:00:00-05:00',
+          tipTime: '12:00 PM EST',
+          injuryStatus: 'Clean — Verified',
+          angle: 'Tight toss-up pricing leaves +2.1% net edge (Audit Tray).',
+          status: 'upcoming',
+          isPick: false
+        }
+      ];
+    }
+
+    function createStarterTrackerPicks() {
+      return [
+        {
+          uid: 'nov27-sdsu-ttu-settled',
+          gameId: 'nov27-sdsu-ttu',
+          date: '2026-11-27',
+          matchup: 'San Diego St Aztecs vs. Texas Tech Red Raiders',
+          selection: 'San Diego St +9.5',
+          market: 'Spread',
+          line: 9.5,
+          closingLine: 8.5,
+          odds: -111,
+          edge: 6.1,
+          stake: 6.50,
+          result: 'W',
+          resultScore: 'Final: Texas Tech 78, San Diego St 75 (Covered +9.5 • +$5.86)'
+        }
+      ];
     }
 
     // =========================================================================
     // 2. APPLICATION STATE & DUAL CREDENTIAL VAULT (localStorage + IndexedDB)
     // =========================================================================
     let appState = {
-      version: 13,
+      version: 43,
       ...createDefaultBudgetConfig(),
-      sizingMode: 'half-kelly', // 'half-kelly' | 'edge-weighted'
-      slateWindow: 'today',     // 'today' | '24h'
-      slateDate: getTodayLocalYYYYMMDD(),
-      slate: [],
+      sizingMode: 'half-kelly',
+      slateWindow: 'today',
+      slateDate: getLocalDateString(),
+      slate: createStarterSlateNov28(),
       customStakes: {},
-      picks: [],
-      cardClearReason: null,    // null | 'manual_clear' | 'scan_zero_edge' | 'midnight_rollover'
-      lastScanEvaluatedCount: 0,
+      picks: createStarterTrackerPicks(),
+      cardClearReason: null,
+      lastScanEvaluatedCount: 6,
       lastScanAt: '',
       latestLiveOddsSnapshot: []
     };
 
     let secrets = {
       geminiKey: '',
-      geminiModel: 'gemini-3.8-flash',
       oddsKey: '',
       githubPat: '',
       githubOwner: 'Random228967',
@@ -876,6 +1033,7 @@
     let stopwatchInterval = null;
     let scanStartMs = 0;
     let failedPass2RecoveryState = null;
+    let lastScanFailedBatches = [];
 
     function openVaultDb() {
       return new Promise((resolve, reject) => {
@@ -922,7 +1080,6 @@
       if (!cand || typeof cand !== 'object') return base;
       return {
         geminiKey: (cand.geminiKey || cand.gemini_api_key || cand.GEMINI_API_KEY || base.geminiKey || '').trim(),
-        geminiModel: (cand.geminiModel || base.geminiModel || 'gemini-3.8-flash').trim() || 'gemini-3.8-flash',
         oddsKey: (cand.oddsKey || cand.odds_api_key || cand.ODDS_API_KEY || base.oddsKey || '').trim(),
         githubPat: (cand.githubPat || cand.githubToken || cand.github_pat || cand.GITHUB_TOKEN || base.githubPat || '').trim(),
         githubOwner: (cand.githubOwner || cand.ghOwner || base.githubOwner || 'Random228967').trim() || 'Random228967',
@@ -945,58 +1102,46 @@
 
     function saveState() {
       try {
-        appState.version = 13;
+        appState.version = 43;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (_) {
         showToast('Storage warning: unable to persist state locally.');
       }
     }
 
-    function getActiveGeminiModel() {
-      return (secrets.geminiModel || 'gemini-3.8-flash').trim() || 'gemini-3.8-flash';
-    }
-
     /**
-     * Resolves the local calendar date YYYY-MM-DD for any slate card item.
-     */
-    function resolveItemSlateDate(item, fallbackDate = null) {
-      if (item && typeof item.slateDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.slateDate)) {
-        return item.slateDate;
-      }
-      const ts = resolveCommenceTimestamp(item || {});
-      if (!Number.isNaN(ts)) return getTodayLocalYYYYMMDD(new Date(ts));
-      if (item && item.id) {
-        const m = String(item.id).match(/(20\d{2})(\d{2})(\d{2})/);
-        if (m) return `${m[1]}-${m[2]}-${m[3]}`;
-      }
-      return fallbackDate || appState.slateDate || getTodayLocalYYYYMMDD();
-    }
-
-    /**
-     * AUTOMATIC MIDNIGHT DATE ROLLOVER:
-     * Purges prior-day cards (slateDate < today) off Today's Card while keeping
-     * Pick Tracker & CLV and rolling bankroll intact.
+     * STRICT LOCAL-DATE MIDNIGHT ROLLOVER (purgeStaleDayCards):
+     * Purges any card on Today's Card whose:
+     *   - slateDate is missing/null, OR
+     *   - slateDate !== todayLocalStr, OR
+     *   - commenceTime < start of local today (12:00 AM local).
+     * Never deletes historical picks from Pick Tracker & CLV.
      */
     function purgeStaleDayCards(silent = false) {
-      const todayStr = getTodayLocalYYYYMMDD();
+      const now = new Date();
+      const todayLocalStr = getLocalDateString(now);
+      const startOfTodayMs = getStartOfLocalTodayMs(now);
       const beforeCount = Array.isArray(appState.slate) ? appState.slate.length : 0;
       const kept = [];
       let purgedCount = 0;
 
       (appState.slate || []).forEach(g => {
-        const itemDate = resolveItemSlateDate(g, appState.slateDate);
-        if (itemDate < todayStr) {
+        const hasValidDate = typeof g?.slateDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(g.slateDate);
+        const cTs = resolveCommenceTimestamp(g || {});
+        const isBeforeMidnight = !Number.isNaN(cTs) && cTs < startOfTodayMs;
+
+        if (!hasValidDate || g.slateDate !== todayLocalStr || isBeforeMidnight) {
           purgedCount++;
-          if (g.id && Object.prototype.hasOwnProperty.call(appState.customStakes, g.id)) {
+          if (g && g.id && Object.prototype.hasOwnProperty.call(appState.customStakes, g.id)) {
             delete appState.customStakes[g.id];
           }
         } else {
-          kept.push({ ...g, slateDate: itemDate });
+          kept.push(g);
         }
       });
 
-      const dateChanged = appState.slateDate !== todayStr;
-      appState.slateDate = todayStr;
+      const dateChanged = appState.slateDate !== todayLocalStr;
+      appState.slateDate = todayLocalStr;
 
       if (purgedCount > 0 || dateChanged) {
         appState.slate = kept;
@@ -1006,8 +1151,8 @@
         }
         saveState();
         if (purgedCount > 0) {
-          appendLog(`Midnight Rollover: Purged ${purgedCount} prior-day card(s) before ${todayStr}. Pick Tracker preserved.`);
-          if (!silent) showToast(`Rolled over to ${todayStr}: cleared ${purgedCount} prior-day card(s).`);
+          appendLog(`Strict Local Midnight Rollover: Purged ${purgedCount} stale/missing-date card(s) for ${todayLocalStr}. Pick Tracker preserved.`);
+          if (!silent) showToast(`Rolled over to ${todayLocalStr}: cleared ${purgedCount} prior-day card(s).`);
         }
       }
       return purgedCount;
@@ -1015,22 +1160,27 @@
 
     function loadPersistedState() {
       const candidates = [STORAGE_KEY, ...LEGACY_STATE_KEYS];
+      let loaded = false;
       for (const k of candidates) {
         try {
           const raw = localStorage.getItem(k);
           if (raw) {
             const parsed = JSON.parse(raw);
-            // Strip any legacy two-wave keys cleanly
             delete parsed.activeWave;
             delete parsed.wave1Cap;
             delete parsed.wave2Cap;
 
             appState = { ...appState, ...parsed };
             if (appState.sizingMode === 'edge') appState.sizingMode = 'edge-weighted';
-            if (appState.stakeRounding === undefined || appState.stakeRounding === null || Number(appState.stakeRounding) <= 0) {
-              appState.stakeRounding = 0.50;
+            if (!Number(appState.stakeRounding) || Number(appState.stakeRounding) <= 0) appState.stakeRounding = 0.50;
+            // Enforce v4.3 fast iOS batch defaults if migrating from older build
+            if (k !== STORAGE_KEY) {
+              appState.pass1BatchSize = 10;
+              appState.pass2BatchSize = 2;
+              appState.concurrency = 2;
             }
-            appState.version = 13;
+            appState.version = 43;
+            loaded = true;
             break;
           }
         } catch (_) {}
@@ -1039,6 +1189,13 @@
       if (!Array.isArray(appState.slate)) appState.slate = [];
       if (!Array.isArray(appState.picks)) appState.picks = [];
       if (!appState.customStakes || typeof appState.customStakes !== 'object') appState.customStakes = {};
+
+      // If first-ever load on Nov 28, 2026 or migrated empty slate on Nov 28, ensure starter slate is present
+      const todayStr = getLocalDateString();
+      if (!loaded && todayStr === '2026-11-28') {
+        appState.slate = createStarterSlateNov28();
+        appState.picks = createStarterTrackerPicks();
+      }
 
       purgeStaleDayCards(true);
       saveState();
@@ -1072,71 +1229,53 @@
     }
 
     // =========================================================================
-    // 3. DYNAMIC QUANT MATH, EDITABLE CAPS & ROUNDING ENGINE (ZERO FIXED LIMITS)
+    // 3. DYNAMIC QUANT MATH & 100% EDITABLE BUDGET ENGINE
     // =========================================================================
     function getStartingBankroll() {
       const v = Number(appState.startingBankroll);
       return Number.isFinite(v) && v >= 0 ? v : 0;
     }
-
     function getDailyBudgetCap() {
       const v = Number(appState.dailyBudget);
       return Number.isFinite(v) && v >= 0 ? v : 0;
     }
-
-    /**
-     * Returns editable Max Single-Bet Cap. Returns null when 0 or blank (meaning no cap beyond daily budget).
-     */
     function getMaxSingleBetCap() {
-      if (appState.maxSingleBet === '' || appState.maxSingleBet === null || appState.maxSingleBet === undefined) {
-        return null;
-      }
+      if (appState.maxSingleBet === '' || appState.maxSingleBet === null || appState.maxSingleBet === undefined) return null;
       const v = Number(appState.maxSingleBet);
-      if (!Number.isFinite(v) || v <= 0) return null;
-      return v;
+      return Number.isFinite(v) && v > 0 ? v : null;
     }
-
     function getBaseUnitPct() {
       const v = Number(appState.unitPct);
       return Number.isFinite(v) && v > 0 ? v : 2.0;
     }
-
     function getMinEdgeFloor() {
       const v = Number(appState.minEdge);
       return Number.isFinite(v) && v >= 0 ? v : 5.0;
     }
-
     function getStakeRoundingIncrement() {
       const v = Number(appState.stakeRounding);
       return Number.isFinite(v) && v >= 0.01 ? v : 0.50;
     }
-
     function roundToIncrement(val, inc = getStakeRoundingIncrement()) {
       const step = Math.max(0.01, Number(inc) || 0.50);
-      const rounded = Math.round(val / step) * step;
-      return Math.max(0, Math.round(rounded * 100) / 100);
+      return Math.max(0, Math.round((Math.round(val / step) * step) * 100) / 100);
     }
-
     function formatOdds(odds) {
       const n = Number(odds);
       if (!Number.isFinite(n)) return '-110';
       return n > 0 ? `+${n}` : `${n}`;
     }
-
     function impliedProbFromAmerican(odds) {
       const o = Number(odds) || -110;
       return o > 0 ? 100 / (o + 100) : Math.abs(o) / (Math.abs(o) + 100);
     }
-
     function decimalProfitMultiplier(odds) {
       const o = Number(odds) || -110;
       return o > 0 ? o / 100 : 100 / Math.abs(o);
     }
-
     function calcProfitFromAmerican(stake, odds) {
       return Math.max(0, Number(stake) || 0) * decimalProfitMultiplier(odds);
     }
-
     function normalizeStatus(st) {
       const s = String(st || 'Pending').trim().toUpperCase();
       if (s === 'W' || s === 'WIN' || s === 'WON') return 'W';
@@ -1144,7 +1283,6 @@
       if (s === 'P' || s === 'PUSH') return 'P';
       return 'Pending';
     }
-
     function computeRollingBankroll() {
       const startingBankroll = getStartingBankroll();
       const realizedPnL = appState.picks.reduce((acc, p) => {
@@ -1159,38 +1297,27 @@
         rollingBankroll: Math.max(0, Math.round((startingBankroll + realizedPnL) * 100) / 100)
       };
     }
-
     function getUnitDollarSize() {
       const { rollingBankroll } = computeRollingBankroll();
       const base = rollingBankroll > 0 ? rollingBankroll : getStartingBankroll();
       return Math.round(base * (getBaseUnitPct() / 100) * 100) / 100;
     }
-
     function extractNumericLineFromText(text) {
       const m = String(text || '').match(/([+-]?\d+(?:\.\d+)?)/);
       return m ? Number(m[1]) : 0;
     }
-
     function computeClv(betLine, closingLine, market = 'Spread', selection = '') {
       if (closingLine === '' || closingLine === null || closingLine === undefined) return null;
-      const b = Number(betLine);
-      const c = Number(closingLine);
+      const b = Number(betLine), c = Number(closingLine);
       if (!Number.isFinite(b) || !Number.isFinite(c)) return null;
       const isOver = String(market).toLowerCase().includes('total') && String(selection).toLowerCase().includes('over');
       const pts = isOver ? (c - b) : (b - c);
-      return {
-        pts: Math.round(pts * 100) / 100,
-        pctEdge: Math.round(pts * 2.7 * 10) / 10
-      };
+      return { pts: Math.round(pts * 100) / 100, pctEdge: Math.round(pts * 2.7 * 10) / 10 };
     }
 
-    /**
-     * Dynamically calculates Half-Kelly or Edge-Weighted stakes using 100% editable parameters:
-     * Rolling Bankroll, Daily Budget Cap, optional Max Single-Bet Cap (null = unlimited), and Rounding Increment.
-     */
     function computeCardStakes(qualifiedGames, nowTs = Date.now()) {
       const dailyCap = getDailyBudgetCap();
-      const maxSingle = getMaxSingleBetCap(); // null => no single-bet cap beyond daily budget
+      const maxSingle = getMaxSingleBetCap();
       const roundStep = getStakeRoundingIncrement();
       const { rollingBankroll } = computeRollingBankroll();
       const unitSize = getUnitDollarSize();
@@ -1246,16 +1373,13 @@
         sumRaw += capped;
       });
 
-      // Scale down proportionally ONLY if combined stakes exceed available Daily Budget Cap
       const scaleFactor = sumRaw > availableBudget ? (availableBudget / sumRaw) : 1.0;
 
       preTipGames.forEach(g => {
-        const scaled = rawStakes[g.id] * scaleFactor;
-        const rounded = roundToIncrement(scaled, roundStep);
+        const rounded = roundToIncrement(rawStakes[g.id] * scaleFactor, roundStep);
         stakes[g.id] = Math.min(effectiveSingleCap, rounded);
       });
 
-      // Trim rounding overflow cleanly in steps of roundStep
       let finalSum = preTipGames.reduce((acc, g) => acc + stakes[g.id], 0);
       let guard = 0;
       while (finalSum > availableBudget + 0.009 && guard < 500) {
@@ -1278,10 +1402,6 @@
     // =========================================================================
     // 4. LIFECYCLE & FROZEN SAME-DAY PICK PARTITIONING
     // =========================================================================
-    function getEndOfTodayLocalMs(now = new Date()) {
-      return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999).getTime();
-    }
-
     function normalizeMatchupKey(str) {
       return String(str || '')
         .toLowerCase()
@@ -1306,9 +1426,7 @@
       if (st === 'final' || st === 'completed') return 'final';
       const ts = resolveCommenceTimestamp(game);
       if (!Number.isNaN(ts)) {
-        if (ts <= nowTs) {
-          return ((nowTs - ts) / 3600000) >= 2.75 ? 'final' : 'live';
-        }
+        if (ts <= nowTs) return ((nowTs - ts) / 3600000) >= 2.75 ? 'final' : 'live';
         return 'upcoming';
       }
       if (st === 'live' || st === 'started' || st === 'in_progress') return 'live';
@@ -1330,12 +1448,8 @@
       return appState.slate.filter(g => !(Number(g.edge) > floor));
     }
 
-    /**
-     * Keeps ONLY today's started/completed qualifying picks pinned on Today's Card
-     * with locked stakes and excludes them from Stage 1 & Stage 2 re-analysis.
-     */
     function partitionSlateBeforeScan(slate = appState.slate, nowTs = Date.now()) {
-      const todayStr = getTodayLocalYYYYMMDD(new Date(nowTs));
+      const todayStr = getLocalDateString(new Date(nowTs));
       const frozenPicks = [];
       const nonPickStartedGames = [];
       const skipIds = new Set();
@@ -1346,8 +1460,7 @@
       const currentStakeMap = computeCardStakes(currentQualified, nowTs);
 
       (slate || []).forEach(g => {
-        const itemDate = resolveItemSlateDate(g, todayStr);
-        if (itemDate !== todayStr) return;
+        if (g.slateDate !== todayStr) return;
         if (!isGameStartedOrCompleted(g, nowTs)) return;
 
         const lc = getEffectiveGameLifecycle(g, nowTs);
@@ -1386,7 +1499,7 @@
     }
 
     // =========================================================================
-    // 5. 3-STAGE PARALLEL TWO-PASS FUNNEL + 1-CALL INJURY RADAR
+    // 5. FAST iOS-SAFE TWO-PASS FUNNEL (10/2) + ZERO SILENT +0.0% FALLBACKS
     // =========================================================================
     function chunkArray(arr, size) {
       const out = [];
@@ -1406,13 +1519,15 @@
           results[idx] = await workerFn(items[idx], idx);
         }
       }
-
       const workers = [];
       for (let w = 0; w < limit; w++) workers.push(worker());
       await Promise.all(workers);
       return results;
     }
 
+    /**
+     * Resilient JSON parser: strips markdown fences and extracts JSON array/object safely.
+     */
     function parseSafeJsonFromLlm(rawText) {
       if (!rawText) throw new Error('Empty LLM response');
       const cleaned = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
@@ -1436,15 +1551,15 @@
       }
     }
 
-    async function callGeminiApi(prompt, { useSearch = false, timeoutMs = 18000, temperature = 0.1 } = {}) {
-      const model = getActiveGeminiModel();
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(secrets.geminiKey.trim())}`;
+    async function callGeminiApi(prompt, { useSearch = false, strictJson = false, timeoutMs = 18000, maxOutputTokens = 2048 } = {}) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL_ID}:generateContent?key=${encodeURIComponent(secrets.geminiKey.trim())}`;
+      const generationConfig = { temperature: 0.1, maxOutputTokens };
+      if (strictJson && !useSearch) {
+        generationConfig.responseMimeType = 'application/json';
+      }
       const body = {
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          temperature
-        }
+        generationConfig
       };
       if (useSearch) body.tools = [{ google_search: {} }];
 
@@ -1491,8 +1606,8 @@
 
       const nowDate = new Date();
       const nowTs = nowDate.getTime();
-      const todayKey = getTodayLocalYYYYMMDD(nowDate);
-      const endOfTodayMs = getEndOfTodayLocalMs(nowDate);
+      const todayKey = getLocalDateString(nowDate);
+      const endOfTodayMs = getEndOfLocalTodayMs(nowDate);
       const cutoff24hMs = nowTs + 24 * 3600000;
       const isTodayOnly = appState.slateWindow === 'today';
 
@@ -1503,7 +1618,7 @@
       (Array.isArray(events) ? events : []).forEach(ev => {
         const commenceDate = ev.commence_time ? new Date(ev.commence_time) : new Date(nowTs + 3600000);
         const commenceTs = commenceDate.getTime();
-        const evLocalKey = getTodayLocalYYYYMMDD(commenceDate);
+        const evLocalKey = getLocalDateString(commenceDate);
         const matchup = `${ev.away_team} vs. ${ev.home_team}`;
         const mKey = normalizeMatchupKey(matchup);
 
@@ -1566,50 +1681,57 @@
       };
     }
 
+    /**
+     * Pass 1: Pure Math Triage (10 games/batch, 18s timeout, 2 concurrent, strict JSON mode).
+     * Records failed batches explicitly — NEVER writes +0.0% for failed games.
+     */
     async function runPass1Triage(upcomingGames) {
-      const batchSize = Math.max(4, Number(appState.pass1BatchSize) || 16);
+      const batchSize = Math.max(4, Number(appState.pass1BatchSize) || 10);
       const concurrency = Math.max(1, Number(appState.concurrency) || 2);
       const batches = chunkArray(upcomingGames, batchSize);
+      const scoredGames = [];
+      const failedPass1Batches = [];
       let completedCount = 0;
 
-      const results = await runWithConcurrency(batches, concurrency, async (batch, idx) => {
-        const compactList = batch.map(g => ({
-          id: g.id,
-          matchup: g.matchup,
-          tip: g.tipTime,
-          dk: g.dk,
-          lowPri: g.lowPriority
-        }));
-
-        const prompt = `Fast CBB quant triage (NO web search). Estimate fair line, win prob %, and raw edge % vs DraftKings for each game using KenPom/Four Factors priors. Return ONLY compact JSON array:
+      await runWithConcurrency(batches, concurrency, async (batch, idx) => {
+        const compactList = batch.map(g => ({ id: g.id, matchup: g.matchup, tip: g.tipTime, dk: g.dk }));
+        const prompt = `Fast CBB quant triage (NO web search). Estimate fair line, win prob %, and raw edge % vs DraftKings using KenPom/Four Factors priors. Return ONLY valid JSON array:
 [{"id":"...","matchup":"...","selection":"Team -3.5 or Under 145.5","market":"Spread|Total|Moneyline","line":-3.5,"odds":-110,"fairProb":58.0,"impliedProb":52.4,"edge":5.6,"fairLine":"Team -6.0","angle":"1-sentence math reason"}]
 Games:
 ${JSON.stringify(compactList)}`;
 
         try {
-          const parsed = await callGeminiApi(prompt, { useSearch: false, timeoutMs: PASS1_TIMEOUT_MS, temperature: 0.1 });
+          const parsed = await callGeminiApi(prompt, {
+            useSearch: false,
+            strictJson: true,
+            timeoutMs: PASS1_TIMEOUT_MS,
+            maxOutputTokens: 2048
+          });
+          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.games) ? parsed.games : []);
+          if (!arr.length) throw new Error('Empty Pass 1 array');
+          scoredGames.push(...arr);
           completedCount++;
           updatePipelineProgress(`Pass 1 Triage (${completedCount}/${batches.length} batches)`, 20 + Math.round((completedCount / batches.length) * 30));
-          return Array.isArray(parsed) ? parsed : (Array.isArray(parsed.games) ? parsed.games : (Array.isArray(parsed.slateReplace) ? parsed.slateReplace : []));
         } catch (err) {
-          appendLog(`Pass 1 Batch ${idx + 1} warning: ${err.message}`);
-          return [];
+          const reason = err?.message || 'Unknown error';
+          appendLog(`Pass 1 Batch ${idx + 1}/${batches.length} FAILED: ${reason}`);
+          failedPass1Batches.push({ stage: 'Pass 1', batchIndex: idx + 1, totalBatches: batches.length, error: reason, games: batch });
         }
       });
 
-      return results.flat();
+      return { scoredGames, failedPass1Batches };
     }
 
     async function runSlateInjuryRadar(upcomingGames) {
       const teamSample = upcomingGames.slice(0, 60).map(g => g.matchup).join('; ');
       const todayLabel = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
-      const prompt = `Search live sports news from the last 12 hours for major NCAA Division I men's basketball starter injuries, scratches, suspensions, or lineup changes affecting games today (${todayLabel}).
+      const prompt = `Search live sports news from the last 12 hours for major NCAA Division I men's basketball starter injuries, scratches, or lineup changes affecting games today (${todayLabel}).
 Slate sample: ${teamSample || 'Today D-I CBB slate'}
 Return ONLY valid JSON:
 {"flaggedTeams":[{"team":"Team Name","status":"OUT / Questionable","note":"Short 1-sentence injury report"}]}`;
 
       try {
-        const parsed = await callGeminiApi(prompt, { useSearch: true, timeoutMs: RADAR_TIMEOUT_MS, temperature: 0.1 });
+        const parsed = await callGeminiApi(prompt, { useSearch: true, strictJson: false, timeoutMs: RADAR_TIMEOUT_MS, maxOutputTokens: 1024 });
         const flagged = Array.isArray(parsed?.flaggedTeams) ? parsed.flaggedTeams : [];
         appendLog(`Injury Radar: ${flagged.length} team(s) flagged with major lineup news.`);
         return flagged;
@@ -1619,6 +1741,10 @@ Return ONLY valid JSON:
       }
     }
 
+    /**
+     * Pass 2: Grounded Verification (2 games/batch, 22s timeout, 2 concurrent, 1 auto-retry).
+     * Never silently falls back to +0.0% — tracks failedBatches[] with exact error reason.
+     */
     async function runPass2GroundedBatches(batches, useWebGrounding = true) {
       const concurrency = Math.max(1, Number(appState.concurrency) || 2);
       const verifiedGames = [];
@@ -1637,8 +1763,8 @@ Return ONLY valid JSON:
         }));
 
         const prompt = `Institutional CBB quant verification. ${useWebGrounding ? 'Use Google Search to verify last-12h injury reports, starter availability, venue, and Four Factors efficiency.' : 'Verify using internal efficiency priors.'}
-For each game, confirm or adjust the best market (Spread, Total, or Moneyline) against DraftKings odds and compute exact net edge = fairProb - impliedProb.
-Return ONLY valid JSON array:
+Confirm or adjust the best market (Spread, Total, or Moneyline) against DraftKings odds and compute exact net edge = fairProb - impliedProb.
+Return ONLY valid JSON array (no markdown text):
 [{"id":"...","matchup":"...","selection":"...","market":"Spread|Total|Moneyline","line":-3.5,"odds":-110,"fairProb":58.5,"impliedProb":52.4,"edge":6.1,"fairLine":"...","tipTime":"...","venue":"...","injuryStatus":"Clean — Verified | Out/GTD note","injuryNotes":"Concise verified roster report","angle":"Concise efficiency & situational rationale"}]
 Candidates:
 ${JSON.stringify(payload)}`;
@@ -1647,7 +1773,12 @@ ${JSON.stringify(payload)}`;
         let lastErr = null;
         for (let attempt = 1; attempt <= 2; attempt++) {
           try {
-            batchRes = await callGeminiApi(prompt, { useSearch: useWebGrounding, timeoutMs: PASS2_TIMEOUT_MS, temperature: 0.1 });
+            batchRes = await callGeminiApi(prompt, {
+              useSearch: useWebGrounding,
+              strictJson: !useWebGrounding,
+              timeoutMs: PASS2_TIMEOUT_MS,
+              maxOutputTokens: 2048
+            });
             lastErr = null;
             break;
           } catch (err) {
@@ -1661,11 +1792,18 @@ ${JSON.stringify(payload)}`;
 
         if (batchRes) {
           const arr = Array.isArray(batchRes) ? batchRes : (Array.isArray(batchRes.slateReplace) ? batchRes.slateReplace : []);
-          verifiedGames.push(...arr);
-          appendLog(`Pass 2 Batch ${idx + 1}/${batches.length} verified (${arr.length} games).`);
+          if (arr.length > 0) {
+            verifiedGames.push(...arr);
+            appendLog(`Pass 2 Batch ${idx + 1}/${batches.length} verified (${arr.length} game(s)).`);
+          } else {
+            const msg = 'Returned empty JSON array';
+            appendLog(`Pass 2 Batch ${idx + 1}/${batches.length} FAILED: ${msg}`);
+            failedBatches.push({ stage: 'Pass 2', batchIndex: idx + 1, totalBatches: batches.length, error: msg, games: batch });
+          }
         } else {
-          appendLog(`Pass 2 Batch ${idx + 1}/${batches.length} failed: ${lastErr?.message || 'Timeout'}`);
-          failedBatches.push(batch);
+          const msg = lastErr?.message || 'Timeout';
+          appendLog(`Pass 2 Batch ${idx + 1}/${batches.length} FAILED: ${msg}`);
+          failedBatches.push({ stage: 'Pass 2', batchIndex: idx + 1, totalBatches: batches.length, error: msg, games: batch });
         }
       });
 
@@ -1698,6 +1836,21 @@ ${JSON.stringify(payload)}`;
       document.getElementById('pipelineProgressBar').style.width = `${clamped}%`;
     }
 
+    function renderBatchFailureBanner(failedList) {
+      const banner = document.getElementById('batchFailureBanner');
+      if (!failedList || failedList.length === 0) {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+        return;
+      }
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      document.getElementById('batchFailureCountBadge').textContent = `${failedList.length} failed`;
+      document.getElementById('batchFailureDetails').innerHTML = failedList.map(f =>
+        `<div><strong>${escapeHtml(f.stage)} Batch ${f.batchIndex}/${f.totalBatches}:</strong> ${escapeHtml(f.error)} (${f.games.length} game(s) not written as +0.0%)</div>`
+      ).join('');
+    }
+
     async function runFullLiveAnalysis({ retryFailedOnly = false, useWebGrounding = true } = {}) {
       if (isAnalysisRunning) return;
       if (!secrets.geminiKey.trim() && !secrets.oddsKey.trim()) {
@@ -1706,12 +1859,13 @@ ${JSON.stringify(payload)}`;
         return;
       }
 
+      // Strict Local-Date Midnight Rollover before every scan
       purgeStaleDayCards(true);
 
       isAnalysisRunning = true;
       setAnalysisButtonsDisabled(true);
       document.getElementById('sameDayEmptyBanner').classList.add('hidden');
-      document.getElementById('partialRetryBanner').classList.add('hidden');
+      renderBatchFailureBanner([]);
       startStopwatch();
 
       try {
@@ -1721,17 +1875,19 @@ ${JSON.stringify(payload)}`;
         let auditRejectedFromPass1 = [];
         let alreadyVerified = [];
         let evaluatedCount = 0;
+        let combinedFailures = [];
 
         if (retryFailedOnly && failedPass2RecoveryState && failedPass2RecoveryState.failedBatches.length > 0) {
           partition = failedPass2RecoveryState.partition;
-          pass2Batches = failedPass2RecoveryState.failedBatches;
+          pass2Batches = failedPass2RecoveryState.failedBatches.map(f => f.games);
           auditRejectedFromPass1 = failedPass2RecoveryState.auditRejectedFromPass1 || [];
           alreadyVerified = failedPass2RecoveryState.alreadyVerified || [];
           evaluatedCount = failedPass2RecoveryState.evaluatedCount || 0;
-          appendLog(`Retrying ${pass2Batches.length} failed Pass 2 batch(es)...`);
-          updatePipelineProgress(`Retrying ${pass2Batches.length} Pass 2 Batch(es)`, 60);
+          appendLog(`Retrying ${pass2Batches.length} failed batch(es)...`);
+          updatePipelineProgress(`Retrying ${pass2Batches.length} Failed Batch(es)`, 60);
         } else {
           failedPass2RecoveryState = null;
+          lastScanFailedBatches = [];
           updatePipelineProgress('Stage 1: Fetching DraftKings Odds...', 10);
           setStepStatus(1, 'active', 'Fetching...', 'Pulling live pre-tip DraftKings lines...');
 
@@ -1766,21 +1922,25 @@ ${JSON.stringify(payload)}`;
             updatePipelineProgress('Direct Grounded Scan (No Odds Key)', 50);
             pass2Batches = [[{ id: 'live-scan', matchup: 'Today D-I CBB Top Pre-Tip Matchups', tipTime: 'Today', dk: null, pass1Pick: null, pass1Edge: 6.0 }]];
           } else {
-            setStepStatus(2, 'active', 'Pass 1 + Radar', `Triaging ${gamesToTriage.length} games + 1-call Injury Radar...`);
+            setStepStatus(2, 'active', 'Pass 1 + Radar', `Triaging ${gamesToTriage.length} games (10/batch) + Injury Radar...`);
             updatePipelineProgress(`Pass 1 Triage (${gamesToTriage.length} games) + Injury Radar`, 25);
 
-            const [triageRes, radarFlags] = await Promise.all([
+            const [p1Out, radarFlags] = await Promise.all([
               runPass1Triage(gamesToTriage),
               runSlateInjuryRadar(gamesToTriage)
             ]);
 
-            const triageById = new Map(triageRes.map(t => [String(t.id), t]));
+            combinedFailures.push(...p1Out.failedPass1Batches);
+            const triageById = new Map(p1Out.scoredGames.map(t => [String(t.id), t]));
             const pass1Threshold = Number(appState.pass1Threshold) || 3.5;
             const shortlist = [];
 
+            // CRITICAL: Only process games that actually returned a valid Pass 1 score (NEVER default missing games to +0.0%)
             gamesToTriage.forEach(g => {
               const t = triageById.get(String(g.id));
-              const rawEdge = t ? Number(t.edge) || 0 : 0;
+              if (!t || !Number.isFinite(Number(t.edge))) return;
+
+              const rawEdge = Number(t.edge);
               const matchedRadar = radarFlags.find(r =>
                 teamsRoughlyMatch(r.team, g.awayTeam) || teamsRoughlyMatch(r.team, g.homeTeam)
               );
@@ -1794,7 +1954,7 @@ ${JSON.stringify(payload)}`;
                   commenceTime: g.commenceTime,
                   commenceTs: g.commenceTs,
                   dk: g.dk,
-                  pass1Pick: t ? t.selection : null,
+                  pass1Pick: t.selection || null,
                   pass1Edge: rawEdge,
                   radarAlert: matchedRadar ? `${matchedRadar.team} (${matchedRadar.status}): ${matchedRadar.note}` : null,
                   priorityScore: rawEdge + (matchedRadar ? 5.0 : 0)
@@ -1804,20 +1964,20 @@ ${JSON.stringify(payload)}`;
                   id: g.id,
                   slateDate: g.slateDate,
                   matchup: g.matchup,
-                  selection: t?.selection || `${g.homeTeam} Line`,
-                  market: t?.market || 'Spread',
-                  line: Number(t?.line) || 0,
-                  odds: Number(t?.odds) || -110,
-                  fairProb: Number(t?.fairProb) || 52.4,
-                  impliedProb: Number(t?.impliedProb) || 52.4,
+                  selection: t.selection || `${g.homeTeam} Line`,
+                  market: t.market || 'Spread',
+                  line: Number(t.line) || 0,
+                  odds: Number(t.odds) || -110,
+                  fairProb: Number(t.fairProb) || 52.4,
+                  impliedProb: Number(t.impliedProb) || 52.4,
                   edge: rawEdge,
-                  fairLine: t?.fairLine || 'Fair',
+                  fairLine: t.fairLine || 'Fair',
                   commenceTime: g.commenceTime,
                   commenceTs: g.commenceTs,
                   tipTime: g.tipTime,
                   injuryStatus: 'Pass 1 Filtered',
                   injuryNotes: g.lowPriority ? 'Extreme chalk (|spread| > 28) deprioritized.' : 'No Injury Radar alert.',
-                  angle: `Pass 1 Triage (<${pass1Threshold}%): ${t?.angle || 'Insufficient raw mathematical edge.'}`,
+                  angle: `Pass 1 Triage (<${pass1Threshold}%): ${t.angle || 'Insufficient raw mathematical edge.'}`,
                   status: 'upcoming',
                   isPick: false
                 });
@@ -1850,35 +2010,38 @@ ${JSON.stringify(payload)}`;
             });
 
             appendLog(`Funnel: ${gamesToTriage.length} pre-tip -> ${topCandidates.length} shortlisted for Pass 2 (${auditRejectedFromPass1.length} fast-filtered).`);
-            const p2Size = Math.max(1, Number(appState.pass2BatchSize) || 3);
+            const p2Size = Math.max(1, Number(appState.pass2BatchSize) || 2);
             pass2Batches = chunkArray(topCandidates, p2Size);
           }
         }
 
         let verifiedGames = [...alreadyVerified];
-        let failedBatches = [];
+        let failedPass2 = [];
 
         if (pass2Batches.length > 0) {
           setStepStatus(2, 'active', `Pass 2 (0/${pass2Batches.length})`, `Grounded verification on ${pass2Batches.flat().length} shortlisted game(s)...`);
           const p2Res = await runPass2GroundedBatches(pass2Batches, useWebGrounding);
           verifiedGames.push(...p2Res.verifiedGames);
-          failedBatches = p2Res.failedBatches;
+          failedPass2 = p2Res.failedBatches;
+          combinedFailures.push(...failedPass2);
         }
 
         const snapMap = new Map((appState.latestLiveOddsSnapshot || []).map(g => [String(g.id), g]));
+        const todayStr = getLocalDateString();
         const enrichedVerified = verifiedGames.map(v => {
           const s = snapMap.get(String(v.id));
           return {
             ...v,
-            slateDate: v.slateDate || s?.slateDate || getTodayLocalYYYYMMDD(),
+            slateDate: v.slateDate || s?.slateDate || todayStr,
             commenceTime: v.commenceTime || s?.commenceTime || '',
             commenceTs: v.commenceTs || s?.commenceTs,
             tipTime: v.tipTime || s?.tipTime || 'Today'
           };
         });
 
+        lastScanFailedBatches = combinedFailures;
         appState.lastScanEvaluatedCount = Math.max(evaluatedCount, enrichedVerified.length + auditRejectedFromPass1.length);
-        appState.cardClearReason = 'scan_zero_edge';
+        appState.cardClearReason = combinedFailures.length > 0 ? 'scan_with_failures' : 'scan_zero_edge';
         ingestSlateArray([...enrichedVerified, ...auditRejectedFromPass1], partition);
 
         const elapsed = stopStopwatch();
@@ -1892,24 +2055,24 @@ ${JSON.stringify(payload)}`;
         setStepStatus(3, 'done', `${qCount} Qualified`, `${qCount} >${getMinEdgeFloor().toFixed(1)}% on card • ${fCount} in Audit`);
         updatePipelineProgress(`Finished in ${elapsed}s`, 100);
 
-        if (failedBatches.length > 0) {
+        if (combinedFailures.length > 0) {
           failedPass2RecoveryState = {
             partition,
-            failedBatches,
+            failedBatches: combinedFailures,
             auditRejectedFromPass1,
             alreadyVerified: verifiedGames,
             evaluatedCount
           };
-          setStepStatus(2, 'warn', `${pass2Batches.length - failedBatches.length}/${pass2Batches.length} Verified`, `${failedBatches.length} batch(es) timed out — tap Retry`);
-          document.getElementById('partialRetryMsg').textContent = `${failedBatches.length} Pass 2 batch(es) dropped. Completed batches are saved — tap Retry to finish.`;
-          document.getElementById('partialRetryBanner').classList.remove('hidden');
-          showToast(`Completed in ${elapsed}s with ${failedBatches.length} batch(es) to retry.`);
+          setStepStatus(2, 'warn', `${combinedFailures.length} Batch Failed`, `Tap Retry Failed in red banner`);
+          renderBatchFailureBanner(combinedFailures);
+          showToast(`Scan finished in ${elapsed}s with ${combinedFailures.length} failed batch(es).`);
         } else {
           failedPass2RecoveryState = null;
+          renderBatchFailureBanner([]);
           setStepStatus(2, 'done', `Verified (${elapsed}s)`, `${verifiedGames.length} grounded • ${auditRejectedFromPass1.length} fast-filtered`);
           showToast(qCount > 0
-            ? `Scan complete in ${elapsed}s: ${qCount} pick(s) cleared >${getMinEdgeFloor().toFixed(1)}% edge!`
-            : `Scan complete in ${elapsed}s: 0 picks cleared >${getMinEdgeFloor().toFixed(1)}% edge gate.`);
+            ? `Clean scan in ${elapsed}s: ${qCount} pick(s) cleared >${getMinEdgeFloor().toFixed(1)}% edge!`
+            : `Clean scan in ${elapsed}s: 0 picks cleared >${getMinEdgeFloor().toFixed(1)}% edge.`);
         }
       } catch (err) {
         stopStopwatch();
@@ -1931,7 +2094,7 @@ ${JSON.stringify(payload)}`;
 
     function ingestSlateArray(freshGames, partition = null) {
       const nowTs = Date.now();
-      const todayStr = getTodayLocalYYYYMMDD(new Date(nowTs));
+      const todayStr = getLocalDateString(new Date(nowTs));
       const activePart = partition || partitionSlateBeforeScan(appState.slate, nowTs);
       const skipIds = new Set([...activePart.frozenPicks, ...activePart.nonPickStartedGames].map(g => String(g.id)));
       const skipKeys = new Set([...activePart.frozenPicks, ...activePart.nonPickStartedGames].map(g => normalizeMatchupKey(g.matchup)));
@@ -1948,10 +2111,14 @@ ${JSON.stringify(payload)}`;
 
         const oddsVal = Number(g.odds) || -110;
         const impVal = Number(g.impliedProb) || Math.round(impliedProbFromAmerican(oddsVal) * 1000) / 10;
-        const edgeVal = Number(g.edge) || 0;
+        const edgeVal = Number(g.edge);
+        if (!Number.isFinite(edgeVal)) return; // Guard against NaN / missing edge
+
         const fairVal = Number(g.fairProb || g.modelProb) || Math.round((impVal + edgeVal) * 10) / 10;
         const sel = g.selection || g.pick || 'TBD';
-        const itemDate = resolveItemSlateDate(g, todayStr);
+        const itemDate = (typeof g.slateDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(g.slateDate))
+          ? g.slateDate
+          : (!Number.isNaN(cTs) ? getLocalDateString(new Date(cTs)) : todayStr);
         const venueTxt = g.venue ? ` • ${g.venue}` : '';
         const tipDisplay = (g.tipTime || 'Today') + (g.tipTime && g.venue && !String(g.tipTime).includes(g.venue) ? venueTxt : '');
 
@@ -1993,17 +2160,14 @@ ${JSON.stringify(payload)}`;
     function normalizeTeamText(str) {
       return String(str || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\b(university|college|state|st|the|basketball|men|mens)\b/g, ' ').replace(/\s+/g, ' ').trim();
     }
-
     function teamsRoughlyMatch(a, b) {
-      const na = normalizeTeamText(a);
-      const nb = normalizeTeamText(b);
+      const na = normalizeTeamText(a), nb = normalizeTeamText(b);
       if (!na || !nb) return false;
       if (na === nb || na.includes(nb) || nb.includes(na)) return true;
       const wa = na.split(' ').filter(w => w.length >= 3);
       const wb = nb.split(' ').filter(w => w.length >= 3);
       return wa.some(w => wb.includes(w));
     }
-
     function evaluatePickAgainstFinalScore(pick, teamA, scoreA, teamB, scoreB) {
       const sA = Number(scoreA), sB = Number(scoreB);
       if (!Number.isFinite(sA) || !Number.isFinite(sB)) return null;
@@ -2094,11 +2258,11 @@ ${JSON.stringify(payload)}`;
         }
 
         if (unresolved.length > 0 && secrets.geminiKey.trim()) {
-          txt.textContent = `Checking ${unresolved.length} pick(s) via ${getActiveGeminiModel()} + Google Search...`;
+          txt.textContent = `Checking ${unresolved.length} pick(s) via ${GEMINI_MODEL_ID} + Google Search...`;
           const prompt = `Search live web for final NCAA D-I men's basketball scores for these bets:
 ${JSON.stringify(unresolved.map(p => ({ uid: p.uid, date: p.date, matchup: p.matchup, selection: p.selection })))}
 Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"...","awayScore":70,"homeTeam":"...","homeScore":75,"finalScoreText":"Final: Away 70, Home 75"}]}`;
-          const parsed = await callGeminiApi(prompt, { useSearch: true, timeoutMs: 22000, temperature: 0.1 });
+          const parsed = await callGeminiApi(prompt, { useSearch: true, strictJson: false, timeoutMs: 22000 });
           (parsed?.results || []).forEach(r => {
             const target = unresolved.find(p => p.uid === r.uid);
             if (!target || !r.completed) return;
@@ -2127,12 +2291,11 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
     }
 
     // =========================================================================
-    // 7. UI RENDERING, SYNCED EDITABLE INPUTS & SAFARI CLIPBOARD FALLBACK
+    // 7. UI RENDERING & SAFARI CLIPBOARD FALLBACK
     // =========================================================================
     function escapeHtml(str) {
       return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
-
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -2140,7 +2303,6 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       clearTimeout(el._t);
       el._t = setTimeout(() => el.classList.remove('show'), 3000);
     }
-
     function appendLog(msg) {
       const el = document.getElementById('pipelineLogConsole');
       if (!el) return;
@@ -2148,7 +2310,6 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       el.textContent += `\n[${t}] ${msg}`;
       el.scrollTop = el.scrollHeight;
     }
-
     function setStepStatus(num, state, label, detail) {
       const box = document.getElementById(`step${num}Box`);
       const st = document.getElementById(`step${num}State`);
@@ -2168,10 +2329,6 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       );
       if (detail) det.textContent = detail;
     }
-
-    /**
-     * Safari / iFrame-safe clipboard copy using document.execCommand('copy').
-     */
     function copyToClipboard(text) {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -2186,13 +2343,11 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       try { document.execCommand('copy'); } catch (_) {}
       document.body.removeChild(ta);
     }
-
     function updateClockBadge() {
       try {
-        const str = new Date().toLocaleString('en-US', {
+        document.getElementById('liveClockBadge').textContent = new Date().toLocaleString('en-US', {
           weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit'
         });
-        document.getElementById('liveClockBadge').textContent = str;
       } catch (_) {}
     }
 
@@ -2202,24 +2357,19 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       const hasGh = Boolean(secrets.githubPat.trim());
 
       const dot = document.getElementById('apiDot');
-      dot.className = 'inline-block h-2 w-2 rounded-full ' + ((hasGem && hasOdds) ? 'bg-emerald-400' : (hasGem || hasOdds || hasGh) ? 'bg-amber-400' : 'bg-slate-500');
+      dot.className = 'inline-block h-2 w-2 rounded-full ' + ((hasGem && hasOdds) ? 'bg-emerald-400' : 'bg-rose-500');
 
-      const setB = (id, active, okTxt, noTxt, cls) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.textContent = active ? okTxt : noTxt;
-        el.className = 'rounded-full border px-2 py-0.5 text-[10px] font-bold ' + (active ? cls : 'border-slate-700 bg-obsidian-elevated text-slate-400');
-      };
-      setB('badgeGeminiSaved', hasGem, 'Saved in Vault', 'Not Saved', 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300');
-      setB('badgeOddsSaved', hasOdds, 'Saved in Vault', 'Not Saved', 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300');
-      setB('badgeGithubSaved', hasGh, 'PAT Saved', 'Not Configured', 'border-amber-500/40 bg-amber-500/15 text-amber-300');
+      const ks = document.getElementById('badgeKeysStatus');
+      ks.textContent = (hasGem && hasOdds) ? 'Gemini + Odds Saved' : (hasGem || hasOdds) ? 'Partial Keys Saved' : 'Not Saved';
+      ks.className = 'rounded-full border px-2 py-0.5 text-[10px] font-bold ' + ((hasGem && hasOdds) ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300' : 'border-amber-500/40 bg-amber-500/15 text-amber-300');
+
+      const gh = document.getElementById('badgeGithubSaved');
+      gh.textContent = hasGh ? 'PAT Saved' : 'Not Configured';
+      gh.className = 'rounded-full border px-2 py-0.5 text-[10px] font-bold ' + (hasGh ? 'border-amber-500/40 bg-amber-500/15 text-amber-300' : 'border-slate-700 bg-obsidian-elevated text-slate-400');
+
       document.getElementById('vaultDurabilityBadge').textContent = vaultPersisted ? 'Persistent Vault Active' : 'Dual Vault Active';
-      document.getElementById('telemetryModelBadge').textContent = getActiveGeminiModel();
     }
 
-    /**
-     * Synchronizes both Inline Budget inputs and Rules Tab inputs without clobbering the currently focused input.
-     */
     function syncEditableBudgetInputs() {
       const activeId = document.activeElement ? document.activeElement.id : '';
       const setIfNotFocused = (id, val) => {
@@ -2227,29 +2377,20 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         if (!el || activeId === id) return;
         el.value = val === null || val === undefined ? '' : val;
       };
-
-      const maxCapDisplay = (appState.maxSingleBet === '' || appState.maxSingleBet === null || appState.maxSingleBet === undefined)
-        ? ''
-        : appState.maxSingleBet;
+      const maxCapDisplay = (appState.maxSingleBet === '' || appState.maxSingleBet === null || appState.maxSingleBet === undefined) ? '' : appState.maxSingleBet;
 
       setIfNotFocused('inlineStartingBankroll', appState.startingBankroll);
       setIfNotFocused('cfgStartingBankroll', appState.startingBankroll);
-
       setIfNotFocused('inlineDailyBudget', appState.dailyBudget);
       setIfNotFocused('cfgDailyBudget', appState.dailyBudget);
-
       setIfNotFocused('inlineMaxSingleBet', maxCapDisplay);
       setIfNotFocused('cfgMaxSingleBet', maxCapDisplay);
-
       setIfNotFocused('inlineUnitPct', appState.unitPct);
       setIfNotFocused('cfgUnitPct', appState.unitPct);
-
       setIfNotFocused('inlineMinEdge', appState.minEdge);
       setIfNotFocused('cfgMinEdge', appState.minEdge);
-
       setIfNotFocused('inlineStakeRounding', appState.stakeRounding);
       setIfNotFocused('cfgStakeRounding', appState.stakeRounding);
-
       setIfNotFocused('cfgPass1Threshold', appState.pass1Threshold);
       setIfNotFocused('cfgPass1Batch', appState.pass1BatchSize);
       setIfNotFocused('cfgPass2Batch', appState.pass2BatchSize);
@@ -2270,13 +2411,9 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       const minEdge = getMinEdgeFloor();
       const roundStep = getStakeRoundingIncrement();
 
-      // Sync Inline & Rules inputs
       syncEditableBudgetInputs();
-
-      // Inline drawer visibility
       document.getElementById('inlineBudgetDrawer').classList.toggle('hidden', !inlineBudgetOpen);
 
-      // Update Scope Toggles & Badges
       const isToday = appState.slateWindow === 'today';
       const todayShort = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
       document.getElementById('btnScopeToday').className = `min-h-[34px] rounded-md px-3 py-1 text-[11px] font-extrabold transition ${isToday ? 'bg-emerald-500 text-slate-950 shadow' : 'text-slate-400'}`;
@@ -2289,14 +2426,12 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       document.getElementById('auditTrayLabel').textContent = `Audit Tray: Passed (≤${minEdge.toFixed(1)}% Edge) & Started Non-Picks`;
       document.getElementById('selectSizingMode').value = appState.sizingMode;
 
-      // Update Previews in Inline Editor & Rules Tab
       const maxCapTxt = maxSingle !== null ? `$${maxSingle.toFixed(2)}` : 'No Cap';
       document.getElementById('inlineUnitPreview').textContent = `1u = $${unitSize.toFixed(2)}`;
       document.getElementById('rulesUnitCalcPreview').textContent = `1u = $${unitSize.toFixed(2)}`;
       document.getElementById('inlineCapStatusHint').textContent = `Single-Bet Cap: ${maxCapTxt}`;
       document.getElementById('previewUnitValue').textContent = `$${unitSize.toFixed(2)} (${getBaseUnitPct().toFixed(2)}%)`;
 
-      // Sample +6.0% edge @ -110 Half-Kelly preview
       const bSample = decimalProfitMultiplier(-110);
       const pSample = impliedProbFromAmerican(-110) + 0.06;
       const sampleRaw = 0.5 * Math.max(0, (bSample * pSample - (1 - pSample)) / bSample) * rollingBankroll;
@@ -2306,7 +2441,6 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       document.getElementById('previewCapGuardrail').textContent = `${maxSingle !== null ? `Max $${maxSingle.toFixed(2)}/bet` : 'No Single Cap'} • $${dailyCap.toFixed(2)}/day`;
       document.getElementById('step3Detail').textContent = `>${minEdge.toFixed(1)}% edge • ${maxSingle !== null ? `Max $${maxSingle.toFixed(2)}/bet` : 'No single cap'} • $${dailyCap.toFixed(2)}/day`;
 
-      // Highlight active rounding preset pills
       document.querySelectorAll('[data-round-preset]').forEach(btn => {
         const isMatch = Math.abs(Number(btn.dataset.roundPreset) - roundStep) < 0.001;
         btn.classList.toggle('border-emerald-400', isMatch);
@@ -2314,7 +2448,6 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         btn.classList.toggle('bg-emerald-500/15', isMatch);
       });
 
-      // Calculate KPI Totals
       let totalAllocated = 0;
       qualified.forEach(g => {
         const locked = isGameStartedOrCompleted(g, nowTs);
@@ -2322,13 +2455,14 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         totalAllocated += hasOv ? Math.max(0, Number(appState.customStakes[g.id]) || 0) : (stakesMap[g.id] || 0);
       });
       const budgetRem = dailyCap - totalAllocated;
+      const avgEdge = qualified.length ? qualified.reduce((a, g) => a + (Number(g.edge) || 0), 0) / qualified.length : 0;
 
       const bkEl = document.getElementById('kpiBankroll');
       bkEl.textContent = `$${rollingBankroll.toFixed(2)}`;
       bkEl.className = `mt-0.5 font-mono text-sm font-extrabold ${rollingBankroll >= startingBankroll ? 'text-emerald-400' : 'text-rose-400'}`;
 
-      document.getElementById('kpiDailyCap').textContent = `$${dailyCap.toFixed(2)}`;
-      document.getElementById('kpiMaxSingle').textContent = maxCapTxt;
+      document.getElementById('kpiDailyBudget').textContent = `$${dailyCap.toFixed(2)}`;
+      document.getElementById('kpiAvgEdge').textContent = qualified.length ? `+${avgEdge.toFixed(1)}%` : '--';
 
       const remEl = document.getElementById('kpiBudgetRemaining');
       remEl.innerHTML = `${budgetRem < 0 ? '-' : ''}$${Math.abs(budgetRem).toFixed(2)} <span class="text-[10px] font-semibold text-slate-400">/ $${totalAllocated.toFixed(2)}</span>`;
@@ -2337,7 +2471,6 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       const anyOv = qualified.some(g => !isGameStartedOrCompleted(g, nowTs) && Object.prototype.hasOwnProperty.call(appState.customStakes, g.id));
       document.getElementById('btnResetAllOverrides').classList.toggle('hidden', !anyOv);
 
-      // Render Pick Cards (Pre-Tip first, then Live, then Final)
       const sorted = [...qualified].sort((a, b) => {
         const ord = { upcoming: 0, live: 1, final: 2 };
         return (ord[getEffectiveGameLifecycle(a, nowTs)] ?? 0) - (ord[getEffectiveGameLifecycle(b, nowTs)] ?? 0);
@@ -2352,6 +2485,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       const qContainer = document.getElementById('qualifiedPicksContainer');
       if (sorted.length === 0) {
         const isManualClear = appState.cardClearReason === 'manual_clear';
+        const hadFailures = lastScanFailedBatches.length > 0 || appState.cardClearReason === 'scan_with_failures';
         const scannedCount = Math.max(filtered.length, Number(appState.lastScanEvaluatedCount) || 0);
         const nearMiss = filtered.length > 0
           ? [...filtered].sort((a, b) => (Number(b.edge) || 0) - (Number(a.edge) || 0))[0]
@@ -2359,11 +2493,15 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
 
         const headline = isManualClear
           ? 'Card Cleared — Ready for Live Scan'
-          : `No Picks Passed the >${minEdge.toFixed(1)}% Edge Test Today`;
+          : hadFailures
+            ? 'Scan Incomplete — Batch Errors Detected'
+            : `No Picks Passed the >${minEdge.toFixed(1)}% Edge Test Today`;
 
         const subline = isManualClear
           ? `Today's Card and Audit Tray were cleared. Your rolling bankroll ($${rollingBankroll.toFixed(2)}), Pick Tracker & CLV history, and API Vault remain untouched.`
-          : `${scannedCount} game${scannedCount === 1 ? '' : 's'} scanned &bull; 0 cleared the >${minEdge.toFixed(1)}% edge floor. Your $${dailyCap.toFixed(2)} daily budget is 100% preserved with zero forced action.`;
+          : hadFailures
+            ? `${lastScanFailedBatches.length} batch(es) timed out or failed before completing. Failed games were NOT written as +0.0% — tap Retry Failed above to finish.`
+            : `${scannedCount} game${scannedCount === 1 ? '' : 's'} scanned &bull; 0 cleared the >${minEdge.toFixed(1)}% edge floor. Your $${dailyCap.toFixed(2)} daily budget is 100% preserved.`;
 
         const nearMissHtml = (!isManualClear && nearMiss)
           ? `<div class="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-left text-xs text-amber-200">
@@ -2373,9 +2511,9 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
           : '';
 
         qContainer.innerHTML = `
-          <div class="rounded-2xl border border-slate-700/80 bg-gradient-to-b from-obsidian-surface to-obsidian-deep p-5 text-center shadow-xl">
-            <div class="mx-auto mb-2.5 flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-500/40 bg-emerald-500/15 text-lg">
-              ${isManualClear ? '&#10024;' : '&#128737;&#65039;'}
+          <div class="rounded-2xl border ${hadFailures ? 'border-rose-500/60' : 'border-slate-700/80'} bg-gradient-to-b from-obsidian-surface to-obsidian-deep p-5 text-center shadow-xl">
+            <div class="mx-auto mb-2.5 flex h-11 w-11 items-center justify-center rounded-2xl border ${hadFailures ? 'border-rose-500/40 bg-rose-500/15' : 'border-emerald-500/40 bg-emerald-500/15'} text-lg">
+              ${isManualClear ? '&#10024;' : hadFailures ? '&#9888;&#65039;' : '&#128737;&#65039;'}
             </div>
             <h3 class="text-base font-extrabold text-white">${headline}</h3>
             <p class="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-slate-400">${subline}</p>
@@ -2489,7 +2627,6 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         }).join('');
       }
 
-      // Render Audit Tray
       document.getElementById('auditCountBadge').textContent = filtered.length;
       const auditEl = document.getElementById('auditListContainer');
       auditEl.classList.toggle('hidden', !auditExpanded);
@@ -2612,7 +2749,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         ? explicitStake
         : (g.lockedStake !== undefined ? Number(g.lockedStake) : (Object.prototype.hasOwnProperty.call(appState.customStakes, g.id) ? Number(appState.customStakes[g.id]) : (stakesMap[g.id] || 0)));
 
-      const pickDate = resolveItemSlateDate(g, appState.slateDate);
+      const pickDate = g.slateDate || getLocalDateString();
       const idx = appState.picks.findIndex(p => (p.gameId === g.id || normalizeMatchupKey(p.matchup) === normalizeMatchupKey(g.matchup)) && p.date === pickDate);
       const entry = {
         uid: idx >= 0 ? appState.picks[idx].uid : `${g.id}-${Date.now()}`,
@@ -2635,15 +2772,13 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
     }
 
     // =========================================================================
-    // 8. EVENT HANDLERS, LIVE BUDGET BINDINGS & 1-TAP GITHUB DEPLOY
+    // 8. EVENT HANDLERS, CACHE-BUSTER & 1-TAP GITHUB DEPLOY
     // =========================================================================
     function openApiModal() {
       document.getElementById('inputGeminiKey').value = secrets.geminiKey;
-      document.getElementById('inputGeminiModel').value = getActiveGeminiModel();
       document.getElementById('inputOddsKey').value = secrets.oddsKey;
       document.getElementById('inputGithubPat').value = secrets.githubPat;
-      document.getElementById('inputGhOwner').value = secrets.githubOwner;
-      document.getElementById('inputGhRepo').value = secrets.githubRepo;
+      document.getElementById('inputGhRepoFull').value = `${secrets.githubOwner}/${secrets.githubRepo}`;
       document.getElementById('inputGhBranch').value = secrets.githubBranch;
       document.getElementById('inputGhPath').value = secrets.githubPath;
       updateApiIndicators();
@@ -2660,11 +2795,14 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
 
     function readModalCredentials() {
       secrets.geminiKey = document.getElementById('inputGeminiKey').value.trim();
-      secrets.geminiModel = document.getElementById('inputGeminiModel').value.trim() || 'gemini-3.8-flash';
       secrets.oddsKey = document.getElementById('inputOddsKey').value.trim();
       secrets.githubPat = document.getElementById('inputGithubPat').value.trim();
-      secrets.githubOwner = document.getElementById('inputGhOwner').value.trim() || 'Random228967';
-      secrets.githubRepo = document.getElementById('inputGhRepo').value.trim() || 'Cbb-';
+      const repoFull = document.getElementById('inputGhRepoFull').value.trim();
+      if (repoFull.includes('/')) {
+        const [own, rep] = repoFull.split('/');
+        secrets.githubOwner = (own || 'Random228967').trim();
+        secrets.githubRepo = (rep || 'Cbb-').trim();
+      }
       secrets.githubBranch = document.getElementById('inputGhBranch').value.trim() || 'main';
       secrets.githubPath = document.getElementById('inputGhPath').value.trim() || 'index.html';
       saveSecrets();
@@ -2688,9 +2826,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
             appState[stateKey] = allowEmpty ? '' : fallback;
           } else {
             const num = Number(raw);
-            if (Number.isFinite(num)) {
-              appState[stateKey] = Math.max(minVal, num);
-            }
+            if (Number.isFinite(num)) appState[stateKey] = Math.max(minVal, num);
           }
           saveState();
           renderAll();
@@ -2707,8 +2843,19 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
     }
 
     function initEvents() {
-      // Set manual pick default date dynamically to today
-      document.getElementById('mpDate').value = getTodayLocalYYYYMMDD();
+      document.getElementById('mpDate').value = getLocalDateString();
+
+      // ↻ Check Update Cache-Buster (bypasses iOS/GitHub Pages max-age=600 without wiping keys/ledger)
+      document.getElementById('btnCheckUpdate').addEventListener('click', () => {
+        showToast('Checking for latest build...');
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.set('v', String(Date.now()));
+          window.location.replace(u.toString());
+        } catch (_) {
+          window.location.href = `${window.location.pathname}?v=${Date.now()}`;
+        }
+      });
 
       // 4-Tab Bottom Navigation
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -2722,25 +2869,16 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         });
       });
 
-      // Toggle Inline Budget & Risk Editor (from any of the 4 KPI cards or the Edit Budget button)
       document.querySelectorAll('[data-open-inline-budget]').forEach(el => {
         el.addEventListener('click', () => {
-          // Ensure Today's Card tab is active when tapping a KPI card
           document.querySelector('[data-tab="tabSlate"]').click();
           inlineBudgetOpen = !inlineBudgetOpen;
           renderAll();
         });
       });
-      document.getElementById('btnToggleInlineBudget').addEventListener('click', () => {
-        inlineBudgetOpen = !inlineBudgetOpen;
-        renderAll();
-      });
-      document.getElementById('btnCloseInlineBudget').addEventListener('click', () => {
-        inlineBudgetOpen = false;
-        renderAll();
-      });
+      document.getElementById('btnToggleInlineBudget').addEventListener('click', () => { inlineBudgetOpen = !inlineBudgetOpen; renderAll(); });
+      document.getElementById('btnCloseInlineBudget').addEventListener('click', () => { inlineBudgetOpen = false; renderAll(); });
 
-      // Bind ALL 6 Editable Budget & Risk Parameters (both Inline + Rules Tab)
       bindEditableBudgetField(['inlineStartingBankroll', 'cfgStartingBankroll'], 'startingBankroll', { minVal: 0, fallback: 0 });
       bindEditableBudgetField(['inlineDailyBudget', 'cfgDailyBudget'], 'dailyBudget', { minVal: 0, fallback: 0 });
       bindEditableBudgetField(['inlineMaxSingleBet', 'cfgMaxSingleBet'], 'maxSingleBet', { allowEmpty: true, minVal: 0, fallback: '' });
@@ -2748,18 +2886,15 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       bindEditableBudgetField(['inlineMinEdge', 'cfgMinEdge'], 'minEdge', { minVal: 0, fallback: 0 });
       bindEditableBudgetField(['inlineStakeRounding', 'cfgStakeRounding'], 'stakeRounding', { minVal: 0.01, fallback: 0.50 });
 
-      // Funnel Tuning Inputs
       bindEditableBudgetField(['cfgPass1Threshold'], 'pass1Threshold', { minVal: 0.5, fallback: 3.5 });
-      bindEditableBudgetField(['cfgPass1Batch'], 'pass1BatchSize', { minVal: 4, fallback: 16 });
-      bindEditableBudgetField(['cfgPass2Batch'], 'pass2BatchSize', { minVal: 1, fallback: 3 });
+      bindEditableBudgetField(['cfgPass1Batch'], 'pass1BatchSize', { minVal: 4, fallback: 10 });
+      bindEditableBudgetField(['cfgPass2Batch'], 'pass2BatchSize', { minVal: 1, fallback: 2 });
       bindEditableBudgetField(['cfgConcurrency'], 'concurrency', { minVal: 1, fallback: 2 });
 
-      // Quick Stake Rounding Presets
       document.querySelectorAll('[data-round-preset]').forEach(btn => {
         btn.addEventListener('click', () => {
           appState.stakeRounding = Number(btn.dataset.roundPreset);
-          saveState();
-          renderAll();
+          saveState(); renderAll();
           showToast(`Stake rounding set to $${appState.stakeRounding.toFixed(2)}`);
         });
       });
@@ -2774,42 +2909,28 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         appState.cardClearReason = 'manual_clear';
         appState.lastScanEvaluatedCount = 0;
         failedPass2RecoveryState = null;
+        lastScanFailedBatches = [];
         document.getElementById('sameDayEmptyBanner').classList.add('hidden');
-        document.getElementById('partialRetryBanner').classList.add('hidden');
+        renderBatchFailureBanner([]);
         setStepStatus(1, 'idle', 'Ready', 'Card cleared — ready for live scan');
-        setStepStatus(2, 'idle', 'Ready', 'Pass 1 (16/b) + Radar → Pass 2 (3/b grounded)');
+        setStepStatus(2, 'idle', 'Ready', 'Pass 1 (10/b) + Radar → Pass 2 (2/b grounded)');
         setStepStatus(3, 'done', 'Enforced', 'Dynamic sizing using your editable limits');
-        saveState();
-        renderAll();
+        saveState(); renderAll();
         showToast('Card cleared. Bankroll, Tracker & API Vault untouched.');
       });
 
-      // Run Live Analysis & Recovery Controls
       document.getElementById('btnHeaderRunAnalysis').addEventListener('click', () => runFullLiveAnalysis());
       document.getElementById('btnMainRunAnalysis').addEventListener('click', () => runFullLiveAnalysis());
       document.getElementById('btnRetryFailedBatches').addEventListener('click', () => runFullLiveAnalysis({ retryFailedOnly: true, useWebGrounding: true }));
       document.getElementById('btnRunNoGroundingFallback').addEventListener('click', () => runFullLiveAnalysis({ retryFailedOnly: true, useWebGrounding: false }));
 
-      // Scope Toggle
-      document.getElementById('btnScopeToday').addEventListener('click', () => {
-        appState.slateWindow = 'today'; saveState(); renderAll(); showToast('Scope: Today Only (Same Day)');
-      });
-      document.getElementById('btnScope24h').addEventListener('click', () => {
-        appState.slateWindow = '24h'; saveState(); renderAll(); showToast('Scope: Next 24 Hours (+Tomorrow)');
-      });
-      document.getElementById('btnSwitch24hAndScan').addEventListener('click', () => {
-        appState.slateWindow = '24h'; saveState(); renderAll(); runFullLiveAnalysis();
-      });
+      document.getElementById('btnScopeToday').addEventListener('click', () => { appState.slateWindow = 'today'; saveState(); renderAll(); showToast('Scope: Today Only (Same Day)'); });
+      document.getElementById('btnScope24h').addEventListener('click', () => { appState.slateWindow = '24h'; saveState(); renderAll(); showToast('Scope: Next 24 Hours (+Tomorrow)'); });
+      document.getElementById('btnSwitch24hAndScan').addEventListener('click', () => { appState.slateWindow = '24h'; saveState(); renderAll(); runFullLiveAnalysis(); });
 
-      // Sizing Mode Selector
-      document.getElementById('selectSizingMode').addEventListener('change', e => {
-        appState.sizingMode = e.target.value; saveState(); renderAll();
-      });
-      document.getElementById('btnResetAllOverrides').addEventListener('click', () => {
-        appState.customStakes = {}; saveState(); renderAll(); showToast('Custom pick stakes reset to auto.');
-      });
+      document.getElementById('selectSizingMode').addEventListener('change', e => { appState.sizingMode = e.target.value; saveState(); renderAll(); });
+      document.getElementById('btnResetAllOverrides').addEventListener('click', () => { appState.customStakes = {}; saveState(); renderAll(); showToast('Custom stakes reset to auto.'); });
 
-      // Pick Cards & Empty-State Interactions
       document.getElementById('qualifiedPicksContainer').addEventListener('input', e => {
         const id = e.target.dataset.stakeInput;
         if (!id) return;
@@ -2834,33 +2955,29 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       document.getElementById('qualifiedPicksContainer').addEventListener('click', async e => {
         if (e.target.closest('#btnEmptyRunLive')) { runFullLiveAnalysis(); return; }
         if (e.target.closest('#btnEmptyInspectAudit')) {
-          auditExpanded = true;
-          renderAll();
+          auditExpanded = true; renderAll();
           document.getElementById('auditTraySection').scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         }
         const resetId = e.target.dataset.resetStake;
-        if (resetId) {
-          delete appState.customStakes[resetId]; saveState(); renderAll(); showToast('Stake reset to auto.');
-          return;
-        }
+        if (resetId) { delete appState.customStakes[resetId]; saveState(); renderAll(); showToast('Stake reset to auto.'); return; }
+
         const dkBtn = e.target.closest('[data-bet-dk]');
         if (dkBtn) {
           const id = dkBtn.dataset.betDk;
+          const g = appState.slate.find(x => x.id === id);
           const stakesMap = computeCardStakes(getQualifiedGames());
           const val = Object.prototype.hasOwnProperty.call(appState.customStakes, id) ? Number(appState.customStakes[id]) : (stakesMap[id] || 0);
           copyToClipboard(val.toFixed(2));
-          showToast(`Copied $${val.toFixed(2)} — Opening DraftKings...`);
+          if (g) { ensureGameLoggedInTracker(g, val); saveState(); renderAll(); }
+          showToast(`Copied $${val.toFixed(2)} & tracked — Opening DraftKings...`);
           window.open(DRAFTKINGS_NCAAB_URL, '_blank', 'noopener,noreferrer');
           return;
         }
         const logBtn = e.target.closest('[data-log-single]');
         if (logBtn) {
           const g = appState.slate.find(x => x.id === logBtn.dataset.logSingle);
-          if (g) {
-            ensureGameLoggedInTracker(g);
-            saveState(); renderAll(); showToast(`Tracked ${g.selection} in Pick Tracker!`);
-          }
+          if (g) { ensureGameLoggedInTracker(g); saveState(); renderAll(); showToast(`Tracked ${g.selection} in Pick Tracker!`); }
           return;
         }
         const agBtn = e.target.closest('[data-frozen-autograde]');
@@ -2883,22 +3000,16 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         showToast(added ? `Tracked ${added} pick(s) in Pick Tracker!` : 'Updated existing tracked picks.');
       });
 
-      document.getElementById('btnToggleAudit').addEventListener('click', () => {
-        auditExpanded = !auditExpanded; renderAll();
-      });
+      document.getElementById('btnToggleAudit').addEventListener('click', () => { auditExpanded = !auditExpanded; renderAll(); });
 
       // Tracker Events
       document.getElementById('btnRefreshAutoGrade').addEventListener('click', refreshAndAutoGradeScores);
-      document.getElementById('btnDismissGradeBanner').addEventListener('click', () => {
-        document.getElementById('autoGradeStatusBanner').classList.add('hidden');
-      });
+      document.getElementById('btnDismissGradeBanner').addEventListener('click', () => { document.getElementById('autoGradeStatusBanner').classList.add('hidden'); });
       document.getElementById('btnToggleManualForm').addEventListener('click', () => {
-        document.getElementById('mpDate').value = getTodayLocalYYYYMMDD();
+        document.getElementById('mpDate').value = getLocalDateString();
         document.getElementById('manualPickDrawer').classList.toggle('hidden');
       });
-      document.getElementById('btnCloseManualForm').addEventListener('click', () => {
-        document.getElementById('manualPickDrawer').classList.add('hidden');
-      });
+      document.getElementById('btnCloseManualForm').addEventListener('click', () => { document.getElementById('manualPickDrawer').classList.add('hidden'); });
 
       document.getElementById('formManualPick').addEventListener('submit', e => {
         e.preventDefault();
@@ -2907,7 +3018,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         appState.picks.unshift({
           uid: `manual-${Date.now()}`,
           gameId: `manual-${Date.now()}`,
-          date: document.getElementById('mpDate').value || getTodayLocalYYYYMMDD(),
+          date: document.getElementById('mpDate').value || getLocalDateString(),
           matchup: document.getElementById('mpMatchup').value.trim(),
           selection: sel,
           market: document.getElementById('mpMarket').value,
@@ -2946,19 +3057,14 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
           if (p) { p.result = normalizeStatus(res); saveState(); renderAll(); showToast(`Marked ${p.selection} as ${p.result}`); }
         }
         const delUid = e.target.dataset.deletePick;
-        if (delUid) {
-          appState.picks = appState.picks.filter(x => x.uid !== delUid);
-          saveState(); renderAll(); showToast('Pick deleted.');
-        }
+        if (delUid) { appState.picks = appState.picks.filter(x => x.uid !== delUid); saveState(); renderAll(); showToast('Pick deleted.'); }
       });
 
       document.getElementById('btnClearTracker').addEventListener('click', () => {
         document.getElementById('clearConfirmBar').classList.remove('hidden');
         document.getElementById('clearConfirmBar').classList.add('flex');
       });
-      document.getElementById('btnCancelClearTracker').addEventListener('click', () => {
-        document.getElementById('clearConfirmBar').classList.add('hidden');
-      });
+      document.getElementById('btnCancelClearTracker').addEventListener('click', () => { document.getElementById('clearConfirmBar').classList.add('hidden'); });
       document.getElementById('btnConfirmClearTracker').addEventListener('click', () => {
         appState.picks = []; saveState(); renderAll();
         document.getElementById('clearConfirmBar').classList.add('hidden');
@@ -2971,12 +3077,12 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         const stakesMap = computeCardStakes(q);
         const { rollingBankroll } = computeRollingBankroll();
         if (!q.length) {
-          copyToClipboard(`CBB High-Edge Engine (${appState.slateDate}) — 0 picks cleared >${getMinEdgeFloor().toFixed(1)}% edge floor. Bankroll: $${rollingBankroll.toFixed(2)}.`);
+          copyToClipboard(`CBB High-Edge Engine ${APP_BUILD_VERSION} (${appState.slateDate}) — 0 picks cleared >${getMinEdgeFloor().toFixed(1)}% edge floor. Bankroll: $${rollingBankroll.toFixed(2)}.`);
           showToast('Empty card summary copied!');
           return;
         }
         const lines = [
-          `CBB High-Edge Engine — ${appState.slateDate} (>${getMinEdgeFloor().toFixed(1)}% Edge | Bankroll $${rollingBankroll.toFixed(2)} | Daily Cap $${getDailyBudgetCap().toFixed(2)})`,
+          `CBB High-Edge Engine ${APP_BUILD_VERSION} — ${appState.slateDate} (>${getMinEdgeFloor().toFixed(1)}% Edge | Bankroll $${rollingBankroll.toFixed(2)})`,
           ...q.map(g => {
             const st = Object.prototype.hasOwnProperty.call(appState.customStakes, g.id) ? Number(appState.customStakes[g.id]) : (stakesMap[g.id] || 0);
             return `• ${g.matchup}: ${g.selection} (${formatOdds(g.odds)}) | Edge +${Number(g.edge).toFixed(1)}% | Fair ${g.fairLine} | Stake $${st.toFixed(2)}`;
@@ -2998,16 +3104,18 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
           const parsed = parseSafeJsonFromLlm(raw);
           const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.slateReplace) ? parsed.slateReplace : []);
           if (!arr.length) throw new Error('Expected JSON array or {"slateReplace":[...]}');
+          const todayStr = getLocalDateString();
+          const stamped = arr.map(item => ({ ...item, slateDate: todayStr }));
           const partition = partitionSlateBeforeScan(appState.slate, Date.now());
           appState.cardClearReason = null;
           if (mergeMode) {
             const existingPreTip = appState.slate.filter(g => !isGameStartedOrCompleted(g));
-            ingestSlateArray([...arr, ...existingPreTip], partition);
+            ingestSlateArray([...stamped, ...existingPreTip], partition);
           } else {
-            ingestSlateArray(arr, partition);
+            ingestSlateArray(stamped, partition);
           }
           document.getElementById('txtBridgeJson').value = '';
-          showToast(`Loaded ${arr.length} game(s) onto Today's Card.`);
+          showToast(`Loaded ${stamped.length} game(s) stamped for ${todayStr}.`);
           document.querySelector('[data-tab="tabSlate"]').click();
         } catch (err) {
           showToast(`JSON Error: ${err.message}`);
@@ -3038,27 +3146,28 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
 
       document.getElementById('btnTestGemini').addEventListener('click', async () => {
         readModalCredentials();
-        const st = document.getElementById('statusTestGemini');
-        const model = getActiveGeminiModel();
+        const st = document.getElementById('statusApiTests');
         if (!secrets.geminiKey) { st.textContent = 'Enter Gemini key first.'; return; }
-        st.textContent = `Testing ${model}...`;
+        st.className = 'font-mono text-[11px] text-sky-300';
+        st.textContent = `Testing ${GEMINI_MODEL_ID}...`;
         try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(secrets.geminiKey)}`;
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL_ID}:generateContent?key=${encodeURIComponent(secrets.geminiKey)}`;
           const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply OK' }] }] }) });
           const data = await res.json();
           if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
           st.className = 'font-mono text-[11px] text-emerald-400';
-          st.textContent = `Connected! ${model} responded cleanly.`;
+          st.textContent = `Gemini Connected! (${GEMINI_MODEL_ID})`;
         } catch (err) {
           st.className = 'font-mono text-[11px] text-rose-400';
-          st.textContent = `Error: ${err.message}`;
+          st.textContent = `Gemini Error: ${err.message}`;
         }
       });
 
       document.getElementById('btnTestOdds').addEventListener('click', async () => {
         readModalCredentials();
-        const st = document.getElementById('statusTestOdds');
+        const st = document.getElementById('statusApiTests');
         if (!secrets.oddsKey) { st.textContent = 'Enter The Odds API key first.'; return; }
+        st.className = 'font-mono text-[11px] text-sky-300';
         st.textContent = 'Testing DraftKings NCAAB feed...';
         try {
           const res = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?regions=us&markets=spreads&oddsFormat=american&bookmakers=draftkings&apiKey=${encodeURIComponent(secrets.oddsKey)}`);
@@ -3066,10 +3175,10 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
           if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
           const rem = res.headers.get('x-requests-remaining');
           st.className = 'font-mono text-[11px] text-emerald-400';
-          st.textContent = `Connected! ${data.length} NCAAB games found${rem ? ` (${rem} req left)` : ''}.`;
+          st.textContent = `Odds API Connected! ${data.length} NCAAB games found${rem ? ` (${rem} req left)` : ''}.`;
         } catch (err) {
           st.className = 'font-mono text-[11px] text-rose-400';
-          st.textContent = `Error: ${err.message}`;
+          st.textContent = `Odds API Error: ${err.message}`;
         }
       });
 
@@ -3101,7 +3210,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
 
           st.textContent = `Pushing ${secrets.githubPath} to ${secrets.githubBranch}...`;
           const body = {
-            message: `Deploy CBB High-Edge Engine (${new Date().toISOString().slice(0, 16)})`,
+            message: `Deploy CBB High-Edge Engine ${APP_BUILD_VERSION} (${getLocalDateString()})`,
             content: utf8ToBase64(htmlToPush),
             branch: secrets.githubBranch
           };
@@ -3112,9 +3221,9 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
           if (!pRes.ok) throw new Error(pData?.message || `PUT HTTP ${pRes.status}`);
 
           st.className = 'font-mono text-[11px] text-emerald-400';
-          st.textContent = 'Success! Pushed to GitHub. Live site rebuilds in ~45s.';
+          st.textContent = `Success! Pushed ${APP_BUILD_VERSION} to GitHub. Live site rebuilds in ~45s.`;
           document.getElementById('txtDeployHtml').value = '';
-          showToast('Pushed live update to GitHub!');
+          showToast(`Pushed ${APP_BUILD_VERSION} live to GitHub!`);
         } catch (err) {
           st.className = 'font-mono text-[11px] text-rose-400';
           st.textContent = `Deploy failed: ${err.message}`;
@@ -3150,7 +3259,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       // Export & Import Ledger (API keys & PAT strictly stripped)
       const doExport = () => {
         const payload = {
-          app: 'CBB High-Edge Engine',
+          app: `CBB High-Edge Engine ${APP_BUILD_VERSION}`,
           exportedAt: new Date().toISOString(),
           version: appState.version,
           startingBankroll: appState.startingBankroll,
@@ -3167,7 +3276,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `cbb-edge-ledger-${getTodayLocalYYYYMMDD()}.json`;
+        a.download = `cbb-edge-ledger-${getLocalDateString()}.json`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
