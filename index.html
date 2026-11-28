@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v6.2.4">
+<html lang="en" data-build="v6.2.5">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="CBB Deep Edge" />
   <meta name="theme-color" content="#070c14" />
-  <title>CBB Deep Edge Engine — v6.2.4</title>
+  <title>CBB Deep Edge Engine — v6.2.5</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23070c14'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='%2310b981' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23070c14'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='%2310b981' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
@@ -809,7 +809,7 @@
           </svg>
         </div>
         <h1 class="brand-name">CBB Deep Edge</h1>
-        <span class="build-pill">v6.2.4</span>
+        <span class="build-pill">v6.2.5</span>
       </div>
 
       <div class="util-actions">
@@ -1097,7 +1097,7 @@
 
         <div class="field" style="margin-top:8px;">
           <label for="inpGhCommitMsg">Commit Message</label>
-          <input type="text" id="inpGhCommitMsg" class="input" value="Update CBB Deep Edge Engine v6.2.4" />
+          <input type="text" id="inpGhCommitMsg" class="input" value="Update CBB Deep Edge Engine v6.2.5" />
         </div>
 
         <div class="field" style="margin-top:10px;">
@@ -1231,389 +1231,9 @@
       // =========================================================================
       // 1. CONSTANTS & APPLICATION STATE
       // =========================================================================
-      var CURRENT_BUILD = 'v6.2.4';
+      var CURRENT_BUILD = 'v6.2.5';
       var VAULT_PRIMARY_KEY = 'cbb_deep_edge_vault_v6';
-      var VAULT_BACKUP_KEY = 'cbb_deep_edge_vault_backup';
-      var CARD_CACHE_KEY = 'cbb_deep_edge_card_cache_v6';
-      var GEMINI_ENDPOINT_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
-
-      var vault = {
-        oddsApiKey: '',
-        geminiApiKey: '',
-        stage2Model: 'gemini-3.8-flash',
-        stage3PrimaryModel: 'gemini-4-argon',
-        stage3FallbackModel: 'gemini-3.8-flash',
-        githubRepo: 'Random228967/Cbb-',
-        githubBranch: 'main',
-        githubPath: 'index.html',
-        githubToken: '',
-        bankroll: 100.00,
-        dailyBudget: 90.00,
-        singleBetCap: 35.00,
-        edgeFloor: 5.0,
-        maxFinalists: 12,
-        migratedFrom: ''
-      };
-
-      var cardCache = {
-        slateDate: getTodayDateStr(),
-        verified: [],
-        rejected: []
-      };
-
-      var researchFeed = [];
-      var telemetryLines = [];
-      var isScanning = false;
-      var activeScanAbort = null;
-      var scanStartTs = 0;
-      var scanTimerHandle = null;
-      var toastTimeoutHandle = null;
-      var wakeLockSentinel = null;
-      var auditExpanded = false;
-      var feedExpanded = true;
-      var telemetryExpanded = false;
-      var jsonImportExpanded = false;
-
-      // =========================================================================
-      // 2. CORE DOM & FORMATTING HELPERS (100% DEFINED & NULL-SAFE)
-      // =========================================================================
-      function $(id) {
-        return document.getElementById(id);
-      }
-
-      function getTodayDateStr() {
-        var d = new Date();
-        return d.getFullYear() + '-' +
-          String(d.getMonth() + 1).padStart(2, '0') + '-' +
-          String(d.getDate()).padStart(2, '0');
-      }
-
-      function escapeHtml(str) {
-        return String(str === null || str === undefined ? '' : str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function fmtMoney(val) {
-        var n = Number(val);
-        if (!Number.isFinite(n)) n = 0;
-        return '$' + n.toFixed(2);
-      }
-
-      function formatAmericanOdds(odds) {
-        var n = Math.round(Number(odds));
-        if (!Number.isFinite(n) || n === 0) return '-110';
-        return n > 0 ? ('+' + n) : String(n);
-      }
-
-      function formatTipTime(isoStr) {
-        try {
-          var d = new Date(isoStr);
-          if (isNaN(d.getTime())) return 'Pre-Tip';
-          return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-        } catch (_) {
-          return 'Pre-Tip';
-        }
-      }
-
-      function americanToImplied(odds) {
-        var n = Number(odds);
-        if (!Number.isFinite(n) || n === 0) return 52.38;
-        if (n < 0) return ((-n) / ((-n) + 100)) * 100;
-        return (100 / (n + 100)) * 100;
-      }
-
-      function americanToDecimal(odds) {
-        var n = Number(odds);
-        if (!Number.isFinite(n) || n === 0) return 1.9091;
-        if (n < 0) return 1 + (100 / Math.abs(n));
-        return 1 + (n / 100);
-      }
-
-      function roundToHalfDollar(val) {
-        var n = Number(val);
-        if (!Number.isFinite(n) || n <= 0) return 0;
-        return Math.round(n * 2) / 2;
-      }
-
-      function utf8ToBase64(str) {
-        var bytes = new TextEncoder().encode(String(str || ''));
-        var binary = '';
-        for (var i = 0; i < bytes.length; i++) {
-          binary += String.fromCharCode(bytes[i]);
-        }
-        return btoa(binary);
-      }
-
-      function copyToClipboardSafe(text) {
-        var str = String(text || '');
-        try {
-          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-            navigator.clipboard.writeText(str).catch(function () {
-              fallbackExecCopy(str);
-            });
-            return true;
-          }
-        } catch (_) {}
-        return fallbackExecCopy(str);
-      }
-
-      function fallbackExecCopy(str) {
-        try {
-          var ta = document.createElement('textarea');
-          ta.value = str;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.top = '-9999px';
-          ta.style.left = '-9999px';
-          document.body.appendChild(ta);
-          ta.select();
-          ta.setSelectionRange(0, str.length);
-          var ok = document.execCommand('copy');
-          document.body.removeChild(ta);
-          return ok;
-        } catch (_) {
-          return false;
-        }
-      }
-
-      // =========================================================================
-      // 3. TOAST, RUNTIME ERROR BANNER & TELEMETRY LOGGING
-      // =========================================================================
-      function showToast(message, type) {
-        try {
-          var el = $('toastEl');
-          if (!el) return;
-          el.textContent = String(message || '');
-          el.className = 'toast show' + (type === 'warn' ? ' warn' : type === 'err' ? ' err' : '');
-          if (toastTimeoutHandle) clearTimeout(toastTimeoutHandle);
-          toastTimeoutHandle = setTimeout(function () {
-            el.classList.remove('show');
-          }, 3400);
-        } catch (_) {}
-      }
-
-      function showRuntimeError(message) {
-        try {
-          var banner = $('runtimeErrorBanner');
-          var txt = $('runtimeErrorText');
-          if (banner && txt) {
-            txt.textContent = String(message || 'Unknown runtime error');
-            banner.classList.remove('hidden');
-          }
-          logTelemetry('ERROR: ' + String(message || 'Unknown error'));
-        } catch (_) {}
-      }
-
-      function hideRuntimeError() {
-        var banner = $('runtimeErrorBanner');
-        if (banner) banner.classList.add('hidden');
-      }
-
-      function logTelemetry(msg) {
-        try {
-          var now = new Date();
-          var ts = String(now.getHours()).padStart(2, '0') + ':' +
-            String(now.getMinutes()).padStart(2, '0') + ':' +
-            String(now.getSeconds()).padStart(2, '0');
-          telemetryLines.push('[' + ts + '] ' + String(msg || ''));
-          if (telemetryLines.length > 250) {
-            telemetryLines = telemetryLines.slice(-250);
-          }
-          var box = $('telemetryLogBox');
-          if (box) {
-            box.textContent = telemetryLines.join('\n');
-            box.scrollTop = box.scrollHeight;
-          }
-        } catch (_) {}
-      }
-
-      // Global error handlers registered immediately
-      window.onerror = function (message, source, lineno, colno) {
-        showRuntimeError(String(message) + ' (Line ' + lineno + ':' + colno + ')');
-        return false;
-      };
-
-      window.onunhandledrejection = function (event) {
-        var reason = event && event.reason
-          ? (event.reason.message || String(event.reason))
-          : 'Unhandled Promise Rejection';
-        showRuntimeError('Async Rejection: ' + reason);
-      };
-
-      // =========================================================================
-      // 4. WAKE LOCK MANAGEMENT
-      // =========================================================================
-      async function acquireWakeLock() {
-        try {
-          if ('wakeLock' in navigator && navigator.wakeLock && typeof navigator.wakeLock.request === 'function') {
-            wakeLockSentinel = await navigator.wakeLock.request('screen');
-            var badge = $('wakeLockBadge');
-            if (badge) badge.classList.remove('hidden');
-            wakeLockSentinel.addEventListener('release', function () {
-              var b = $('wakeLockBadge');
-              if (b) b.classList.add('hidden');
-            });
-          }
-        } catch (_) {}
-      }
-
-      async function releaseWakeLock() {
-        try {
-          if (wakeLockSentinel) {
-            await wakeLockSentinel.release();
-            wakeLockSentinel = null;
-          }
-        } catch (_) {}
-        var badge = $('wakeLockBadge');
-        if (badge) badge.classList.add('hidden');
-      }
-
-      // =========================================================================
-      // 5. DUAL-VAULT AUTO-MIGRATION & CARD CACHE
-      // =========================================================================
-      function saveVaultSafe() {
-        try {
-          var serialized = JSON.stringify(vault);
-          localStorage.setItem(VAULT_PRIMARY_KEY, serialized);
-          localStorage.setItem(VAULT_BACKUP_KEY, serialized);
-        } catch (err) {
-          logTelemetry('Vault save warning: ' + err.message);
-        }
-      }
-
-      function loadAndMigrateVaultSafe() {
-        var migrated = false;
-
-        function applySource(obj, sourceName, isPrimary) {
-          if (!obj || typeof obj !== 'object') return;
-          var flat = (obj.vault && typeof obj.vault === 'object') ? obj.vault : obj;
-          var set = (obj.settings && typeof obj.settings === 'object') ? obj.settings : obj;
-
-          var odds = flat.oddsApiKey || flat.odds_api_key || flat.theOddsApiKey || flat.oddsKey || '';
-          var gem = flat.geminiApiKey || flat.gemini_api_key || flat.googleApiKey || flat.geminiKey || '';
-          var pat = flat.githubToken || flat.ghToken || flat.ghPat || flat.githubPat || flat.gh_pat || flat.pat || '';
-          var repo = flat.githubRepo || flat.ghRepo || flat.gh_repo || '';
-          var branch = flat.githubBranch || flat.ghBranch || '';
-          var path = flat.githubPath || flat.ghPath || '';
-
-          if ((!vault.oddsApiKey || isPrimary) && odds) {
-            if (!isPrimary && !vault.oddsApiKey) migrated = true;
-            vault.oddsApiKey = String(odds).trim();
-          }
-          if ((!vault.geminiApiKey || isPrimary) && gem) {
-            if (!isPrimary && !vault.geminiApiKey) migrated = true;
-            vault.geminiApiKey = String(gem).trim();
-          }
-          if ((!vault.githubToken || isPrimary) && pat) {
-            if (!isPrimary && !vault.githubToken) migrated = true;
-            vault.githubToken = String(pat).trim();
-          }
-          if (repo && (isPrimary || vault.githubRepo === 'Random228967/Cbb-')) {
-            vault.githubRepo = String(repo).trim();
-          }
-          if (branch && isPrimary) vault.githubBranch = String(branch).trim();
-          if (path && isPrimary) vault.githubPath = String(path).trim();
-
-          var bk = Number(set.bankroll !== undefined ? set.bankroll : set.rollingBankroll);
-          var bg = Number(set.dailyBudget !== undefined ? set.dailyBudget : set.budget);
-          var cap = Number(set.singleBetCap !== undefined ? set.singleBetCap : set.maxSingleBet);
-          var fl = Number(set.edgeFloor);
-          var mf = Number(set.maxFinalists);
-
-          if (Number.isFinite(bk) && bk > 0 && (isPrimary || vault.bankroll === 100.00)) {
-            if (!isPrimary && bk !== 100.00) migrated = true;
-            vault.bankroll = bk;
-          }
-          if (Number.isFinite(bg) && bg > 0 && isPrimary) vault.dailyBudget = bg;
-          if (Number.isFinite(cap) && cap > 0 && isPrimary) vault.singleBetCap = cap;
-          if (Number.isFinite(fl) && fl >= 0 && fl <= 35 && isPrimary) vault.edgeFloor = fl;
-          if (Number.isFinite(mf) && mf >= 4 && mf <= 12 && isPrimary) vault.maxFinalists = Math.round(mf);
-
-          if (isPrimary) {
-            if (set.stage2Model) vault.stage2Model = String(set.stage2Model).trim();
-            if (set.stage3PrimaryModel || set.stage3Model) {
-              vault.stage3PrimaryModel = String(set.stage3PrimaryModel || set.stage3Model).trim();
-            }
-            if (set.stage3FallbackModel) vault.stage3FallbackModel = String(set.stage3FallbackModel).trim();
-          }
-
-          if (migrated && sourceName && !vault.migratedFrom) {
-            vault.migratedFrom = sourceName;
-          }
-        }
-
-        // 1. Primary & backup mirror keys
-        var hasPrimary = false;
-        try {
-          var rawPrimary = localStorage.getItem(VAULT_PRIMARY_KEY);
-          if (rawPrimary) {
-            applySource(JSON.parse(rawPrimary), VAULT_PRIMARY_KEY, true);
-            hasPrimary = true;
-          }
-        } catch (_) {}
-
-        try {
-          var rawBackup = localStorage.getItem(VAULT_BACKUP_KEY);
-          if (rawBackup) {
-            applySource(JSON.parse(rawBackup), VAULT_BACKUP_KEY, !hasPrimary);
-          }
-        } catch (_) {}
-
-        // 2. Scan known legacy keys + any localStorage key containing "cbb" or "vault"
-        var legacyList = [
-          'cbb_quant_vault', 'cbb_vault_v5', 'cbb_vault_v4', 'cbb_edge_settings', 'cbb_api_keys',
-          'cbb_v6_2_3_settings', 'cbb_v6_2_2_settings', 'cbb_v6_2_1_settings', 'cbb_v6_2_settings',
-          'cbb_v6_1_settings', 'cbb_deep_edge_backup_v6', 'cbb_v6_vault', 'cbb_dual_vault_backup'
-        ];
-
-        try {
-          for (var i = 0; i < localStorage.length; i++) {
-            var k = localStorage.key(i);
-            if (!k || k === VAULT_PRIMARY_KEY || k === VAULT_BACKUP_KEY || k === CARD_CACHE_KEY) continue;
-            var kl = k.toLowerCase();
-            if ((kl.indexOf('cbb') >= 0 || kl.indexOf('vault') >= 0) && legacyList.indexOf(k) < 0) {
-              legacyList.push(k);
-            }
-          }
-        } catch (_) {}
-
-        legacyList.forEach(function (key) {
-          try {
-            var raw = localStorage.getItem(key);
-            if (!raw || raw.charAt(0) !== '{') return;
-            applySource(JSON.parse(raw), key, false);
-          } catch (_) {}
-        });
-
-        // 3. Enforce safe bounds
-        if (!Number.isFinite(vault.maxFinalists) || vault.maxFinalists < 4 || vault.maxFinalists > 12) {
-          vault.maxFinalists = 12;
-        }
-        if (!vault.stage2Model) vault.stage2Model = 'gemini-3.8-flash';
-        if (!vault.stage3PrimaryModel) vault.stage3PrimaryModel = 'gemini-4-argon';
-        if (!vault.stage3FallbackModel) vault.stage3FallbackModel = 'gemini-3.8-flash';
-        if (!vault.githubRepo) vault.githubRepo = 'Random228967/Cbb-';
-        if (!vault.githubBranch) vault.githubBranch = 'main';
-        if (!vault.githubPath) vault.githubPath = 'index.html';
-
-        saveVaultSafe();
-        if (migrated) {
-          logTelemetry('Dual-Vault auto-migrated credentials/bankroll from legacy storage (' + (vault.migratedFrom || 'legacy') + ').');
-        }
-      }
-
-      function saveCardCache() {
-        try {
-          localStorage.setItem(CARD_CACHE_KEY, JSON.stringify(cardCache));
-        } catch (err) {
-          logTelemetry('Card cache save warning: ' + err.message);
-        }
-      }
-
+// ... existing code ... -->
       function loadCardCache() {
         try {
           var raw = localStorage.getItem(CARD_CACHE_KEY);
@@ -1629,487 +1249,81 @@
         }
       }
 
-      // =========================================================================
-      // 6. HALF-KELLY / EDGE-WEIGHTED BANKROLL SIZING
-      // =========================================================================
-      function computeEdgeWeightedStakes(verifiedList) {
-        var stakes = {};
-        if (!Array.isArray(verifiedList) || !verifiedList.length) return stakes;
-
-        var bankroll = Math.max(0, Number(vault.bankroll) || 100);
-        var budget = Math.max(0, Number(vault.dailyBudget) || 90);
-        var cap = Math.max(0.50, Number(vault.singleBetCap) || 35);
-
-        // Step 1: Raw Half-Kelly stake on current bankroll
-        var raws = verifiedList.map(function (p) {
-          var dec = americanToDecimal(p.dk_odds);
-          var b = Math.max(0.05, dec - 1);
-          var prob = Math.min(0.99, Math.max(0.01, (Number(p.model_prob_pct) || 55) / 100));
-          var q = 1 - prob;
-          var fullKelly = (b * prob - q) / b;
-          var halfKelly = Math.max(0.005, fullKelly * 0.5);
-          return { id: p.id, raw: halfKelly * bankroll, edge: Math.max(0.1, Number(p.edge_pct) || 0.1) };
-        });
-
-        // Step 2: Scale proportionally if sum exceeds dailyBudget
-        var rawSum = raws.reduce(function (acc, item) { return acc + item.raw; }, 0);
-        var scale = rawSum > budget && rawSum > 0 ? (budget / rawSum) : 1;
-
-        var runningTotal = 0;
-        raws.forEach(function (item) {
-          var scaled = item.raw * scale;
-          if (scaled > cap) scaled = cap;
-          var rounded = roundToHalfDollar(scaled);
-          if (rounded < 0.50 && budget >= runningTotal + 0.50) {
-            rounded = 0.50;
-          }
-          if (runningTotal + rounded > budget) {
-            rounded = Math.floor(Math.max(0, budget - runningTotal) * 2) / 2;
-          }
-          stakes[item.id] = Math.max(0, rounded);
-          runningTotal += stakes[item.id];
-        });
-
-        return stakes;
-      }
-
-      // =========================================================================
-      // 7. ROBUST JSON & GROUNDING METADATA EXTRACTORS
-      // =========================================================================
-      function extractJsonRobust(rawText) {
-        var text = String(rawText || '').trim();
-        if (!text) throw new Error('Empty model response');
-
-        // Strip markdown code fences if present
-        var fenced = text.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
-        if (fenced && fenced[1]) {
-          try { return JSON.parse(fenced[1].trim()); } catch (_) {}
-        }
-
-        // Try direct parse
-        try { return JSON.parse(text); } catch (_) {}
-
-        // Locate outermost balanced JSON object or array
-        var startObj = text.indexOf('{');
-        var startArr = text.indexOf('[');
-        var startIdx = -1;
-        var openChar = '{';
-        var closeChar = '}';
-
-        if (startObj >= 0 && (startArr < 0 || startObj < startArr)) {
-          startIdx = startObj;
-        } else if (startArr >= 0) {
-          startIdx = startArr;
-          openChar = '[';
-          closeChar = ']';
-        }
-
-        if (startIdx < 0) throw new Error('No JSON structure found in response');
-
-        var depth = 0;
-        var inStr = false;
-        var escaped = false;
-        for (var i = startIdx; i < text.length; i++) {
-          var ch = text[i];
-          if (inStr) {
-            if (escaped) escaped = false;
-            else if (ch === '\\') escaped = true;
-            else if (ch === '"') inStr = false;
-          } else {
-            if (ch === '"') inStr = true;
-            else if (ch === openChar) depth++;
-            else if (ch === closeChar) {
-              depth--;
-              if (depth === 0) {
-                var slice = text.slice(startIdx, i + 1);
-                return JSON.parse(slice);
-              }
-            }
-          }
-        }
-        throw new Error('Unbalanced JSON in model response');
-      }
-
-      function extractGroundingSources(apiResponse) {
-        var sources = [];
-        var seen = {};
+      function pruneStartedGamesFromCard(silent) {
         try {
-          var cand = apiResponse && apiResponse.candidates && apiResponse.candidates[0];
-          var gm = cand && cand.groundingMetadata;
-          var chunks = gm && Array.isArray(gm.groundingChunks) ? gm.groundingChunks : [];
-          chunks.forEach(function (ch) {
-            if (ch && ch.web && ch.web.uri && !seen[ch.web.uri]) {
-              seen[ch.web.uri] = true;
-              var host = '';
-              try { host = new URL(ch.web.uri).hostname.replace(/^www\./, ''); } catch (_) {}
-              sources.push({
-                title: ch.web.title || host || 'Source',
-                uri: ch.web.uri
+          if (!Array.isArray(cardCache.verified) || !cardCache.verified.length) return 0;
+          var nowMs = Date.now();
+          var stillPreTip = [];
+          var prunedCount = 0;
+
+          cardCache.verified.forEach(function (play) {
+            var tipMs = play && play.commence_time ? new Date(play.commence_time).getTime() : NaN;
+            if (Number.isFinite(tipMs) && tipMs <= nowMs) {
+              prunedCount++;
+              var moved = Object.assign({}, play, {
+                status: 'rejected',
+                rejection_code: 'game_started',
+                reasoning: 'Game already started (auto-excluded from active pre-tip card).'
               });
+              cardCache.rejected.unshift(moved);
+            } else {
+              stillPreTip.push(play);
             }
           });
-        } catch (_) {}
-        return sources;
-      }
 
-      // =========================================================================
-      // 8. API LAYER: THE ODDS API & NON-STREAMING GEMINI REST
-      // =========================================================================
-      async function fetchDraftKingsPreTipGames(signal) {
-        var key = (vault.oddsApiKey || '').trim();
-        if (!key) throw new Error('Missing The Odds API Key. Configure it in Setup & Bridge.');
-
-        var url = 'https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?apiKey=' +
-          encodeURIComponent(key) +
-          '&regions=us&markets=h2h,spreads,totals&oddsFormat=american&bookmakers=draftkings';
-
-        var t0 = performance.now();
-        var res = await fetch(url, { signal: signal });
-        var latencyMs = Math.round(performance.now() - t0);
-        var remaining = res.headers.get('x-requests-remaining') || '?';
-        var data = null;
-        try { data = await res.json(); } catch (_) {}
-
-        if (!res.ok) {
-          var errMsg = (data && data.message) ? data.message : res.statusText;
-          throw new Error('Odds API HTTP ' + res.status + ': ' + errMsg);
+          if (prunedCount > 0) {
+            cardCache.verified = stillPreTip;
+            saveCardCache();
+            renderAll();
+            logTelemetry('Auto-Prune: Excluded ' + prunedCount + ' started game(s) from Verified Card.');
+            if (!silent) {
+              showToast('Excluded ' + prunedCount + ' started game(s) from active card.', 'warn');
+            }
+          }
+          return prunedCount;
+        } catch (err) {
+          logTelemetry('Auto-Prune warning: ' + err.message);
+          return 0;
         }
-
+      }
+// ... existing code ... -->
         var cutoffMs = Date.now() + 60000;
         var games = [];
+        var excludedStarted = 0;
 
         (Array.isArray(data) ? data : []).forEach(function (g) {
           var tipMs = new Date(g.commence_time).getTime();
-          if (!Number.isFinite(tipMs) || tipMs <= cutoffMs) return;
-
-          var dk = (g.bookmakers || []).find(function (b) { return b.key === 'draftkings'; });
-          if (!dk) return;
-
-          var spMkt = (dk.markets || []).find(function (m) { return m.key === 'spreads'; });
-          var totMkt = (dk.markets || []).find(function (m) { return m.key === 'totals'; });
-          var mlMkt = (dk.markets || []).find(function (m) { return m.key === 'h2h'; });
-
-          var awaySp = spMkt && spMkt.outcomes ? spMkt.outcomes.find(function (o) { return o.name === g.away_team; }) : null;
-          var homeSp = spMkt && spMkt.outcomes ? spMkt.outcomes.find(function (o) { return o.name === g.home_team; }) : null;
-          var over = totMkt && totMkt.outcomes ? totMkt.outcomes.find(function (o) { return o.name === 'Over'; }) : null;
-          var under = totMkt && totMkt.outcomes ? totMkt.outcomes.find(function (o) { return o.name === 'Under'; }) : null;
-          var awayMl = mlMkt && mlMkt.outcomes ? mlMkt.outcomes.find(function (o) { return o.name === g.away_team; }) : null;
-          var homeMl = mlMkt && mlMkt.outcomes ? mlMkt.outcomes.find(function (o) { return o.name === g.home_team; }) : null;
-
-          if (!awaySp && !homeSp && !over && !under) return;
-
-          games.push({
-            id: String(g.id),
-            away_team: g.away_team,
-            home_team: g.home_team,
-            matchup: g.away_team + ' at ' + g.home_team,
-            commence_time: g.commence_time,
-            tip_label: formatTipTime(g.commence_time),
-            away_spread: awaySp ? { point: Number(awaySp.point), price: Number(awaySp.price) } : null,
-            home_spread: homeSp ? { point: Number(homeSp.point), price: Number(homeSp.price) } : null,
-            over: over ? { point: Number(over.point), price: Number(over.price) } : null,
-            under: under ? { point: Number(under.point), price: Number(under.price) } : null,
-            away_ml: awayMl ? Number(awayMl.price) : null,
-            home_ml: homeMl ? Number(homeMl.price) : null
-          });
-        });
-
+          if (!Number.isFinite(tipMs) || tipMs <= cutoffMs) {
+            excludedStarted++;
+            return;
+          }
+// ... existing code ... -->
         games.sort(function (a, b) {
           return new Date(a.commence_time).getTime() - new Date(b.commence_time).getTime();
         });
 
-        return { games: games, latencyMs: latencyMs, remaining: remaining };
+        return { games: games, excludedStarted: excludedStarted, latencyMs: latencyMs, remaining: remaining };
       }
-
-      function formatGameCompactLine(g) {
-        var sp = [];
-        if (g.away_spread) sp.push(g.away_team + ' ' + (g.away_spread.point > 0 ? '+' : '') + g.away_spread.point + ' (' + formatAmericanOdds(g.away_spread.price) + ')');
-        if (g.home_spread) sp.push(g.home_team + ' ' + (g.home_spread.point > 0 ? '+' : '') + g.home_spread.point + ' (' + formatAmericanOdds(g.home_spread.price) + ')');
-        var tot = (g.over && g.under)
-          ? ('O ' + g.over.point + ' (' + formatAmericanOdds(g.over.price) + ') / U ' + g.under.point + ' (' + formatAmericanOdds(g.under.price) + ')')
-          : 'No Total';
-        var ml = (g.away_ml !== null && g.home_ml !== null)
-          ? (' | ML: ' + formatAmericanOdds(g.away_ml) + ' / ' + formatAmericanOdds(g.home_ml))
-          : '';
-        return g.id + ' | ' + g.tip_label + ' | ' + g.matchup + ' | SP: ' + (sp.join(' vs ') || 'N/A') + ' | TOT: ' + tot + ml;
-      }
-
-      async function callGeminiGenerate(opts) {
-        var apiKey = (vault.geminiApiKey || '').trim();
-        if (!apiKey) throw new Error('Missing Google Gemini API Key. Configure it in Setup & Bridge.');
-
-        var model = String(opts.model || '').trim();
-        var url = GEMINI_ENDPOINT_BASE + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
-
-        var genCfg = {
-          temperature: opts.temperature !== undefined ? opts.temperature : 0.2
-        };
-
-        if (opts.jsonMode && !opts.useSearch) {
-          genCfg.responseMimeType = 'application/json';
-        }
-
-        if (opts.thinkingLevel && !opts.omitThinking) {
-          genCfg.thinkingConfig = { thinkingLevel: opts.thinkingLevel };
-        }
-
-        var payload = {
-          contents: [{ parts: [{ text: opts.prompt }] }],
-          generationConfig: genCfg
-        };
-
-        if (opts.useSearch) {
-          payload.tools = [{ google_search: {} }];
-        }
-
-        var localCtrl = new AbortController();
-        var timedOut = false;
-        var timeoutMs = opts.timeoutMs || 60000;
-        var timer = setTimeout(function () {
-          timedOut = true;
-          localCtrl.abort();
-        }, timeoutMs);
-
-        var onParentAbort = function () { localCtrl.abort(); };
-        if (opts.signal) {
-          if (opts.signal.aborted) {
-            clearTimeout(timer);
-            var uAb = new Error('Scan stopped by user');
-            uAb.isUserAbort = true;
-            throw uAb;
-          }
-          opts.signal.addEventListener('abort', onParentAbort, { once: true });
-        }
-
-        var t0 = performance.now();
-        try {
-          var res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-            signal: localCtrl.signal
-          });
-          var latencyMs = Math.round(performance.now() - t0);
-          var data = null;
-          try { data = await res.json(); } catch (_) {}
-
-          if (!res.ok) {
-            var errText = data && data.error && data.error.message ? data.error.message : res.statusText;
-            if (res.status === 400 && !opts.omitThinking && /thinkingConfig|thinkingLevel/i.test(errText)) {
-              logTelemetry('HTTP 400 thinkingConfig on ' + model + ' — retrying without thinkingConfig');
-              clearTimeout(timer);
-              return await callGeminiGenerate(Object.assign({}, opts, { omitThinking: true }));
-            }
-            var httpErr = new Error('HTTP ' + res.status + ' (' + model + '): ' + errText);
-            httpErr.httpStatus = res.status;
-            throw httpErr;
-          }
-
-          var cand = data && data.candidates && data.candidates[0];
-          var parts = (cand && cand.content && Array.isArray(cand.content.parts)) ? cand.content.parts : [];
-          var textOut = '';
-          parts.forEach(function (part) {
-            if (part && typeof part.text === 'string' && part.thought !== true) {
-              textOut += part.text;
-            }
-          });
-
-          if (!textOut.trim()) {
-            throw new Error('Empty model response (' + model + ')');
-          }
-
-          var sources = extractGroundingSources(data);
-          var queries = (cand && cand.groundingMetadata && Array.isArray(cand.groundingMetadata.webSearchQueries))
-            ? cand.groundingMetadata.webSearchQueries
-            : [];
-
-          return {
-            model: model,
-            latencyMs: latencyMs,
-            text: textOut.trim(),
-            sources: sources,
-            queries: queries
-          };
-        } catch (err) {
-          if (opts.signal && opts.signal.aborted) {
-            var abErr = new Error('Scan stopped by user');
-            abErr.isUserAbort = true;
-            throw abErr;
-          }
-          if (timedOut) {
-            throw new Error('Timed out after ' + Math.round(timeoutMs / 1000) + 's (' + model + ')');
-          }
-          throw err;
-        } finally {
-          clearTimeout(timer);
-          if (opts.signal) opts.signal.removeEventListener('abort', onParentAbort);
-        }
-      }
-
-      // =========================================================================
-      // 9. MARKET-FIRST 3-STAGE DEEP SCANNER PIPELINE
-      // =========================================================================
-      function setStageTile(key, cls, statusText) {
-        var tile = $('stageTile' + key);
-        var st = $('stageStatus' + key);
-        if (tile) tile.className = 'stage-tile' + (cls ? (' ' + cls) : '');
-        if (st) st.textContent = statusText;
-      }
-
-      function stopDeepScan() {
-        if (activeScanAbort) {
-          activeScanAbort.abort();
-          showToast('Stopping scan...', 'warn');
-        }
-      }
-
-      async function runDeepScan() {
-        if (isScanning) return;
-        if (!vault.oddsApiKey || !vault.geminiApiKey) {
-          switchTab('tabSetup');
-          showToast('Enter both Odds API & Gemini API keys first.', 'warn');
-          return;
-        }
-
-        hideRuntimeError();
-        isScanning = true;
-        activeScanAbort = new AbortController();
-        var signal = activeScanAbort.signal;
-
-        var btnRun = $('btnRunScan');
-        var btnStop = $('btnStopScan');
-        if (btnRun) btnRun.classList.add('hidden');
-        if (btnStop) {
-          btnStop.classList.remove('hidden');
-          btnStop.textContent = '■ Stop Scan (0s)';
-        }
-
-        scanStartTs = performance.now();
-        if (scanTimerHandle) clearInterval(scanTimerHandle);
-        scanTimerHandle = setInterval(function () {
-          var sec = Math.floor((performance.now() - scanStartTs) / 1000);
-          if (btnStop) btnStop.textContent = '■ Stop Scan (' + sec + 's)';
-        }, 500);
-
-        acquireWakeLock();
-
-        setStageTile('1', '', 'Waiting');
-        setStageTile('2A', '', 'Waiting');
-        setStageTile('2B', '', 'Waiting');
-        setStageTile('3', '', 'Waiting');
-
-        cardCache.slateDate = getTodayDateStr();
-        cardCache.verified = [];
-        cardCache.rejected = [];
-        researchFeed = [];
-        saveCardCache();
-        renderAll();
-
-        var maxFin = Math.min(12, Math.max(4, Number(vault.maxFinalists) || 12));
-        var floor = Number(vault.edgeFloor) || 5.0;
-        var todayHuman = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-
-        logTelemetry('=== START ' + CURRENT_BUILD + ' MARKET-FIRST DEEP SCAN (' + todayHuman + ') ===');
-
-        try {
+// ... existing code ... -->
           // -------------------- STAGE 1: DK PRE-TIP ODDS --------------------
           setStageTile('1', 'active', 'Fetching...');
           var dkRes = await fetchDraftKingsPreTipGames(signal);
           var dkGames = dkRes.games;
-          setStageTile('1', 'done', dkGames.length + ' games');
-          logTelemetry('Stage 1 OK: ' + dkGames.length + ' pre-tip DK games (' + dkRes.latencyMs + 'ms, Quota left: ' + dkRes.remaining + ')');
-
-          if (!dkGames.length) {
-            setStageTile('2A', 'done', '0 games');
-            setStageTile('2B', 'done', 'Skipped');
-            setStageTile('3', 'done', 'Done');
-            showToast('0 pre-tip DraftKings NCAAB games available.', 'warn');
-            return;
-          }
-
-          var gameMap = {};
-          dkGames.forEach(function (g) { gameMap[g.id] = g; });
-          var boardText = dkGames.map(formatGameCompactLine).join('\n');
-
-          // -------------------- STAGE 2A: FAST MATH TRIAGE --------------------
-          setStageTile('2A', 'active', 'Screening...');
-          var prompt2A =
-            'You are a sharp, market-first NCAA Division I men\'s college basketball handicapper.\n' +
-            'Today is ' + todayHuman + '. Review ALL ' + dkGames.length + ' pre-tip DraftKings games below and shortlist up to ' + maxFin + ' highest-upside spread or total candidates.\n\n' +
-            'BALANCE YOUR SHORTLIST ACROSS ALL 4 BUCKETS:\n' +
-            '1. Reduced-vig DraftKings outliers (-103 to -106).\n' +
-            '2. Structural totals/unders (slow pace, low FT rate, defensive halfcourt grinds).\n' +
-            '3. MTE fatigue / 3-in-3 / OT turnaround spots.\n' +
-            '4. Standard -110 mid-major efficiency mismatches (do NOT fill every slot only with -103/-104 spreads).\n' +
-            'DE-PRIORITIZE 20+ point chalk favorites unless there is an obvious price anomaly.\n\n' +
-            'Return STRICT JSON ONLY:\n' +
-            '{"candidates":[{"game_id":"exact_id","away_team":"Away","home_team":"Home","target_market":"spread or total","target_play":"Team +6.5 or Under 135.5","dk_odds":-105,"triage_reason":"1 concise sentence"}]}\n\n' +
-            'LIVE DRAFTKINGS PRE-TIP SLATE:\n' + boardText;
-
-          logTelemetry('Stage 2A -> ' + vault.stage2Model + ' [JSON]');
+          setStageTile('1', 'done', dkGames.length + ' pre-tip');
+          logTelemetry('Stage 1 OK: ' + dkGames.length + ' pre-tip DK games (excluded ' + dkRes.excludedStarted + ' started/live | ' + dkRes.latencyMs + 'ms, Quota left: ' + dkRes.remaining + ')');
+// ... existing code ... -->
+          logTelemetry('Stage 2A -> ' + vault.stage2Model + ' [JSON, 90s timeout]');
           var res2A = await callGeminiGenerate({
             model: vault.stage2Model,
             prompt: prompt2A,
             temperature: 0.2,
             jsonMode: true,
             useSearch: false,
-            timeoutMs: 45000,
+            timeoutMs: 90000,
             signal: signal
           });
-
-          var parsed2A = extractJsonRobust(res2A.text);
-          var rawCandidates = Array.isArray(parsed2A && parsed2A.candidates) ? parsed2A.candidates : [];
-
-          var finalists = [];
-          var seenIds = {};
-          rawCandidates.forEach(function (c) {
-            if (!c || finalists.length >= maxFin) return;
-            var gid = String(c.game_id || c.id || '');
-            var gObj = gameMap[gid];
-            if (!gObj) {
-              // Fallback team-name match if model slightly altered ID
-              var aLow = String(c.away_team || '').toLowerCase();
-              var hLow = String(c.home_team || '').toLowerCase();
-              gObj = dkGames.find(function (dg) {
-                return aLow && hLow &&
-                  dg.away_team.toLowerCase().indexOf(aLow.split(' ')[0]) >= 0 &&
-                  dg.home_team.toLowerCase().indexOf(hLow.split(' ')[0]) >= 0;
-              });
-            }
-            if (!gObj || seenIds[gObj.id]) return;
-            seenIds[gObj.id] = true;
-            finalists.push({
-              game: gObj,
-              target_market: c.target_market || 'spread',
-              target_play: c.target_play || '',
-              triage_reason: c.triage_reason || 'Triage finalist'
-            });
-          });
-
-          if (!finalists.length) {
-            dkGames.slice(0, Math.min(4, maxFin)).forEach(function (g) {
-              finalists.push({ game: g, target_market: 'spread', target_play: '', triage_reason: 'Board review' });
-            });
-          }
-
-          setStageTile('2A', 'done', finalists.length + '/' + maxFin + ' finalists');
-          logTelemetry('Stage 2A OK: ' + finalists.length + ' finalist(s) (' + res2A.latencyMs + 'ms)');
-
-          // -------------------- STAGE 2B: NEWS & INJURY RADAR --------------------
-          setStageTile('2B', 'active', 'Searching...');
-          var newsNotesByGame = {};
-          try {
-            var shortlistLines = finalists.map(function (f) {
-              return f.game.id + ': ' + f.game.matchup;
-            }).join('\n');
-
-            var prompt2B =
-              'Use Google Search right now to check today\'s (' + todayHuman + ') college basketball injury reports, late scratches, key player returns, and MTE rest/fatigue (3-in-3 or OT yesterday) for these matchups:\n' +
-              shortlistLines + '\n\n' +
-              'Return a compact JSON block:\n' +
-              '```json\n{"notes":[{"game_id":"exact_id","note":"Concise injury/rest note"}]}\n```';
-
-            logTelemetry('Stage 2B News Radar -> ' + vault.stage2Model + ' [MEDIUM + google_search]');
+// ... existing code ... -->
+            logTelemetry('Stage 2B News Radar -> ' + vault.stage2Model + ' [MEDIUM + google_search, 60s timeout]');
             var res2B = await callGeminiGenerate({
               model: vault.stage2Model,
               prompt: prompt2B,
@@ -2117,393 +1331,79 @@
               jsonMode: false,
               useSearch: true,
               thinkingLevel: 'MEDIUM',
-              timeoutMs: 45000,
+              timeoutMs: 60000,
               signal: signal
             });
-
-            var parsed2B = extractJsonRobust(res2B.text);
-            var notesArr = Array.isArray(parsed2B && parsed2B.notes) ? parsed2B.notes : [];
-            notesArr.forEach(function (n) {
-              if (n && n.game_id && n.note) {
-                newsNotesByGame[String(n.game_id)] = String(n.note);
-              }
-            });
-            setStageTile('2B', 'done', notesArr.length + ' hits');
-            logTelemetry('Stage 2B OK: ' + notesArr.length + ' news hit(s) (' + res2B.latencyMs + 'ms)');
-          } catch (err2B) {
-            if (err2B.isUserAbort) throw err2B;
-            setStageTile('2B', 'done', '0 hits (Graceful)');
-            logTelemetry('Stage 2B non-blocking warning: ' + err2B.message);
-          }
-
-          // Initialize Live Research Feed
-          researchFeed = finalists.map(function (f) {
-            return {
-              id: f.game.id,
-              matchup: f.game.matchup,
-              status: 'queued',
-              meta: f.game.tip_label + ' • Queued',
-              verdict: 'Queued'
-            };
-          });
-          renderResearchFeed();
-
-          // -------------------- STAGE 3: SEQUENTIAL NON-STREAMING AUDIT --------------------
-          for (var idx = 0; idx < finalists.length; idx++) {
-            if (signal.aborted) {
-              var ab = new Error('Scan stopped by user');
-              ab.isUserAbort = true;
-              throw ab;
-            }
-
+// ... existing code ... -->
             var fin = finalists[idx];
             var g = fin.game;
             setStageTile('3', 'active', 'Auditing ' + (idx + 1) + '/' + finalists.length + '...');
 
-            researchFeed[idx].status = 'auditing';
-            researchFeed[idx].meta = vault.stage3PrimaryModel + ' • Searching consensus...';
-            researchFeed[idx].verdict = 'Auditing';
-            renderResearchFeed();
-
-            var dkLinesBlock =
-              '- Away Spread: ' + (g.away_spread ? (g.away_team + ' ' + (g.away_spread.point > 0 ? '+' : '') + g.away_spread.point + ' (' + formatAmericanOdds(g.away_spread.price) + ')') : 'N/A') + '\n' +
-              '- Home Spread: ' + (g.home_spread ? (g.home_team + ' ' + (g.home_spread.point > 0 ? '+' : '') + g.home_spread.point + ' (' + formatAmericanOdds(g.home_spread.price) + ')') : 'N/A') + '\n' +
-              '- Over: ' + (g.over ? ('Over ' + g.over.point + ' (' + formatAmericanOdds(g.over.price) + ')') : 'N/A') + '\n' +
-              '- Under: ' + (g.under ? ('Under ' + g.under.point + ' (' + formatAmericanOdds(g.under.price) + ')') : 'N/A') + '\n' +
-              '- Moneyline: ' + (g.away_ml !== null && g.home_ml !== null ? (g.away_team + ' ' + formatAmericanOdds(g.away_ml) + ' / ' + g.home_team + ' ' + formatAmericanOdds(g.home_ml)) : 'N/A');
-
-            var newsContext = newsNotesByGame[g.id] || 'No pre-flagged injuries from Stage 2B; verify via live search.';
-
-            var prompt3 =
-              'You are a strict, market-first quantitative college basketball handicapper.\n' +
-              'Today is ' + todayHuman + '.\n' +
-              'MATCHUP: ' + g.matchup + ' (Tip: ' + g.tip_label + ')\n' +
-              'TRIAGE LEAN: ' + (fin.target_play || fin.target_market) + ' — ' + fin.triage_reason + '\n' +
-              'NEWS RADAR NOTE: ' + newsContext + '\n\n' +
-              'EXACT DRAFTKINGS LINES:\n' + dkLinesBlock + '\n\n' +
-              'MANDATORY MARKET-FIRST RULES (USE GOOGLE SEARCH):\n' +
-              '1. RULE 1 (Sharp-Line Price Check): Search live market consensus / sharp books (FanDuel, BetMGM, Circa, Pinnacle, Action Network). If DraftKings\' line & vig on your best play is WORSE than consensus, set status="rejected" and rejection_code="worse_than_consensus".\n' +
-              '2. RULE 2 (20+ Pt Chalk Penalty): If laying -20.0 or more on a heavy favorite, auto-reject (status="rejected", rejection_code="chalk_penalty") UNLESS there is a verified 1.5+ point discount vs. consensus or a confirmed major opponent injury mismatch.\n' +
-              '3. RULE 3 (Strict Edge Floor): Calculate true win probability vs. DraftKings implied probability (edge_pct = model_prob_pct - dk_implied_pct). Only set status="verified" if edge_pct >= ' + floor.toFixed(1) + ' AND Rules 1 & 2 pass. Otherwise set status="rejected", rejection_code="below_floor".\n\n' +
-              'Respond with STRICT JSON ONLY inside a ```json block matching this exact schema:\n' +
-              '```json\n' +
-              '{\n' +
-              '  "status": "verified or rejected",\n' +
-              '  "rejection_code": "none | worse_than_consensus | chalk_penalty | below_floor",\n' +
-              '  "best_play": "Exact Team +6.5 or Under 135.5",\n' +
-              '  "dk_odds": -105,\n' +
-              '  "dk_implied_pct": 51.2,\n' +
-              '  "model_prob_pct": 58.5,\n' +
-              '  "edge_pct": 7.3,\n' +
-              '  "fair_line": "LOU -3.8 or Total 131.5",\n' +
-              '  "consensus_line": "LOU -6.0 (-110)",\n' +
-              '  "consensus_verdict": "Beats/Matches Consensus or Worse Than Consensus",\n' +
-              '  "reasoning": "2-3 concise sentences covering sharp-line price check, matchup/pace/rest edge, and injuries."\n' +
-              '}\n' +
-              '```';
-
-            var auditRes = null;
-            var auditErr = null;
-            var modelsToTry = [vault.stage3PrimaryModel];
-            if (vault.stage3FallbackModel && vault.stage3FallbackModel !== vault.stage3PrimaryModel) {
-              modelsToTry.push(vault.stage3FallbackModel);
-            }
-
-            for (var mIdx = 0; mIdx < modelsToTry.length; mIdx++) {
-              var mName = modelsToTry[mIdx];
-              try {
-                if (mIdx > 0) {
-                  researchFeed[idx].meta = 'Fallback -> ' + mName + '...';
-                  renderResearchFeed();
-                }
-                logTelemetry('Stage 3 (' + (idx + 1) + '/' + finalists.length + ') -> ' + mName + ' [MEDIUM + search] | ' + g.matchup);
-                var callOut = await callGeminiGenerate({
-                  model: mName,
-                  prompt: prompt3,
-                  temperature: 0.15,
-                  jsonMode: false,
-                  useSearch: true,
-                  thinkingLevel: 'MEDIUM',
-                  timeoutMs: 60000,
-                  signal: signal
-                });
-                var parsed3 = extractJsonRobust(callOut.text);
-                auditRes = { parsed: parsed3, meta: callOut };
-                auditErr = null;
-                break;
-              } catch (err3) {
-                if (err3.isUserAbort) throw err3;
-                auditErr = err3;
-                logTelemetry('Stage 3 failed on ' + mName + ' (' + g.matchup + '): ' + err3.message);
-                if (err3.httpStatus === 401 || err3.httpStatus === 403) break;
-              }
-            }
-
-            if (auditRes) {
-              var p3 = auditRes.parsed;
-              var meta3 = auditRes.meta;
-              var secStr = (meta3.latencyMs / 1000).toFixed(1) + 's';
-              var dkOdds = Number(p3.dk_odds) || -110;
-              var dkImp = Number(americanToImplied(dkOdds).toFixed(1));
-              var modelProb = Number(p3.model_prob_pct);
-              if (!Number.isFinite(modelProb) || modelProb <= 0 || modelProb >= 100) modelProb = dkImp;
-              modelProb = Number(modelProb.toFixed(1));
-              var edgePct = Number((modelProb - dkImp).toFixed(1));
-
-              var rejCode = String(p3.rejection_code || 'none').toLowerCase();
-              var isVerified = String(p3.status || '').toLowerCase() === 'verified' &&
-                rejCode !== 'worse_than_consensus' &&
-                rejCode !== 'chalk_penalty' &&
-                edgePct >= floor;
-
-              if (!isVerified && rejCode === 'none') {
-                rejCode = edgePct < floor ? 'below_floor' : 'below_floor';
-              }
-
-              var record = {
-                id: g.id,
-                matchup: g.matchup,
-                tip_label: g.tip_label,
-                best_play: String(p3.best_play || fin.target_play || 'No Play'),
-                dk_odds: dkOdds,
-                dk_implied_pct: dkImp,
-                model_prob_pct: modelProb,
-                edge_pct: edgePct,
-                fair_line: String(p3.fair_line || 'N/A'),
-                consensus_line: String(p3.consensus_line || ''),
-                consensus_verdict: String(p3.consensus_verdict || (isVerified ? 'Beats/Matches Consensus' : 'Checked')),
-                reasoning: String(p3.reasoning || 'Audit completed.'),
-                status: isVerified ? 'verified' : 'rejected',
-                rejection_code: isVerified ? 'none' : rejCode,
-                model_used: meta3.model,
-                latency_sec: secStr,
-                sources: meta3.sources || []
-              };
-
-              if (isVerified) {
-                cardCache.verified.push(record);
-                cardCache.verified.sort(function (a, b) { return b.edge_pct - a.edge_pct; });
-                researchFeed[idx].status = 'verified';
-                researchFeed[idx].meta = record.best_play + ' (' + formatAmericanOdds(record.dk_odds) + ') • ' + meta3.model + ' • ' + secStr;
-                researchFeed[idx].verdict = '✓ +' + record.edge_pct.toFixed(1) + '%';
-                logTelemetry('VERIFIED (' + meta3.model + ', ' + secStr + '): ' + record.best_play + ' +' + record.edge_pct.toFixed(1) + '%');
-              } else {
-                cardCache.rejected.push(record);
-                cardCache.rejected.sort(function (a, b) { return b.edge_pct - a.edge_pct; });
-                researchFeed[idx].status = 'rejected';
-                researchFeed[idx].meta = meta3.model + ' • ' + secStr;
-                researchFeed[idx].verdict = formatRejectionShort(record.rejection_code, floor);
-                logTelemetry('REJECTED [' + record.rejection_code + '] (' + meta3.model + ', ' + secStr + '): ' + g.matchup);
-              }
-            } else {
-              var errReason = auditErr ? auditErr.message : 'Unknown Stage 3 audit failure';
+            // Just-in-Time Pre-Audit Check: skip if game tipped off during earlier stages
+            var jitTipMs = new Date(g.commence_time).getTime();
+            if (Number.isFinite(jitTipMs) && jitTipMs <= Date.now()) {
+              logTelemetry('[SKIPPED — GAME STARTED] | ' + g.matchup);
               cardCache.rejected.push({
                 id: g.id,
                 matchup: g.matchup,
+                commence_time: g.commence_time,
                 tip_label: g.tip_label,
-                best_play: 'Audit Error',
+                best_play: fin.target_play || 'Skipped',
                 dk_odds: -110,
                 dk_implied_pct: 52.4,
                 model_prob_pct: 50.0,
                 edge_pct: 0.0,
                 fair_line: 'N/A',
                 consensus_line: '',
-                consensus_verdict: 'Unverified',
-                reasoning: errReason,
+                consensus_verdict: 'Excluded',
+                reasoning: 'Game already started (excluded)',
                 status: 'rejected',
-                rejection_code: 'error',
-                model_used: vault.stage3PrimaryModel,
-                latency_sec: '-',
+                rejection_code: 'game_started',
+                model_used: 'Pre-Tip Guard',
+                latency_sec: '0.0s',
                 sources: []
               });
-              researchFeed[idx].status = 'error';
-              researchFeed[idx].meta = errReason;
-              researchFeed[idx].verdict = '✗ Error';
+              researchFeed[idx].status = 'rejected';
+              researchFeed[idx].meta = 'Tipped off — skipped';
+              researchFeed[idx].verdict = '✗ Started';
+              saveCardCache();
+              renderAll();
+              continue;
             }
 
-            saveCardCache();
-            renderAll();
-          }
-
-          var totalSec = ((performance.now() - scanStartTs) / 1000).toFixed(1);
-          setStageTile('3', 'done', 'Done (' + cardCache.verified.length + ' Pass)');
-          logTelemetry('=== SCAN COMPLETE in ' + totalSec + 's: ' + cardCache.verified.length + ' Verified, ' + cardCache.rejected.length + ' Rejected ===');
-          showToast('Scan complete in ' + totalSec + 's — ' + cardCache.verified.length + ' verified play(s)!');
-        } catch (err) {
-          if (err && err.isUserAbort) {
-            setStageTile('3', 'fail', 'Stopped');
-            logTelemetry('Scan aborted by user.');
-            showToast('Scan stopped.', 'warn');
-          } else {
-            setStageTile('3', 'fail', 'Error');
-            showRuntimeError('Scan Pipeline Error: ' + (err ? err.message : String(err)));
-            showToast('Scan error — see diagnostic banner.', 'err');
-          }
-        } finally {
-          if (scanTimerHandle) {
-            clearInterval(scanTimerHandle);
-            scanTimerHandle = null;
-          }
-          releaseWakeLock();
-          isScanning = false;
-          activeScanAbort = null;
-          if (btnRun) btnRun.classList.remove('hidden');
-          if (btnStop) btnStop.classList.add('hidden');
-          renderResearchFeed();
-        }
-      }
-
+            researchFeed[idx].status = 'auditing';
+// ... existing code ... -->
+              var record = {
+                id: g.id,
+                matchup: g.matchup,
+                commence_time: g.commence_time,
+                tip_label: g.tip_label,
+                best_play: String(p3.best_play || fin.target_play || 'No Play'),
+// ... existing code ... -->
+              cardCache.rejected.push({
+                id: g.id,
+                matchup: g.matchup,
+                commence_time: g.commence_time,
+                tip_label: g.tip_label,
+                best_play: 'Audit Error',
+// ... existing code ... -->
       function formatRejectionShort(code, floor) {
         if (code === 'worse_than_consensus') return '✗ Worse Than Consensus';
         if (code === 'chalk_penalty') return '✗ 20+ Pt Chalk Penalty';
+        if (code === 'game_started') return '✗ Game Started';
         if (code === 'error') return '✗ Error';
         return '✗ < ' + Number(floor).toFixed(1) + '% Edge';
       }
-
-      // =========================================================================
-      // 10. UI RENDERING (MODULAR & NULL-SAFE)
-      // =========================================================================
-      function renderAll() {
-        renderKpis();
-        renderVerifiedCard();
-        renderAuditTray();
-        renderResearchFeed();
-      }
-
-      function renderKpis() {
-        var floor = Number(vault.edgeFloor) || 5.0;
-        var activeVerified = cardCache.verified.filter(function (p) { return Number(p.edge_pct) >= floor; });
-        var stakesMap = computeEdgeWeightedStakes(activeVerified);
-        var allocated = activeVerified.reduce(function (acc, p) { return acc + (stakesMap[p.id] || 0); }, 0);
-        var avgEdge = activeVerified.length
-          ? activeVerified.reduce(function (acc, p) { return acc + Number(p.edge_pct || 0); }, 0) / activeVerified.length
-          : 0;
-
-        var keysReady = Boolean(vault.oddsApiKey && vault.geminiApiKey);
-        var dot = $('apiStatusDot');
-        if (dot) dot.className = 'status-dot' + (keysReady ? ' ready' : '');
-
-        if ($('kpiBankroll')) $('kpiBankroll').textContent = fmtMoney(vault.bankroll);
-        if ($('kpiDailyBudget')) $('kpiDailyBudget').textContent = fmtMoney(vault.dailyBudget);
-        if ($('kpiCapSub')) $('kpiCapSub').textContent = 'Cap $' + Math.round(vault.singleBetCap) + ' • $0.50 step';
-        if ($('kpiEdgeFloor')) $('kpiEdgeFloor').textContent = '> ' + floor.toFixed(1) + '%';
-        if ($('kpiAllocated')) $('kpiAllocated').textContent = fmtMoney(allocated);
-        if ($('kpiAvgEdge')) $('kpiAvgEdge').textContent = '+' + avgEdge.toFixed(1) + '%';
-        if ($('kpiAllocatedSub')) $('kpiAllocatedSub').textContent = 'of ' + fmtMoney(vault.dailyBudget) + ' budget';
-        if ($('navVerifiedCount')) $('navVerifiedCount').textContent = String(activeVerified.length);
-        if ($('slateDatePill')) $('slateDatePill').textContent = cardCache.slateDate || getTodayDateStr();
-        if ($('scannerSubtitle')) {
-          $('scannerSubtitle').textContent = vault.stage2Model + ' → ' + vault.stage3PrimaryModel + ' • MEDIUM Reasoning + Sharp-Line & 20+ Chalk Rules';
-        }
-        if ($('vaultMigrationPill') && vault.migratedFrom) {
-          $('vaultMigrationPill').textContent = 'Migrated ✓';
-        }
-      }
-
-      function renderSourcesHtml(sources) {
-        if (!Array.isArray(sources) || !sources.length) return '';
-        return '<div class="source-chips">' + sources.slice(0, 5).map(function (s) {
-          var label = s.title && s.title.length > 34 ? (s.title.slice(0, 34) + '...') : (s.title || 'Source');
-          return '<a class="source-chip" href="' + escapeHtml(s.uri) + '" target="_blank" rel="noopener noreferrer">&#128279; ' + escapeHtml(label) + '</a>';
-        }).join('') + '</div>';
-      }
-
-      function renderVerifiedCard() {
-        var floor = Number(vault.edgeFloor) || 5.0;
-        var plays = cardCache.verified.filter(function (p) { return Number(p.edge_pct) >= floor; });
-        var stakesMap = computeEdgeWeightedStakes(plays);
-
-        var header = $('verifiedHeaderTitle');
-        if (header) {
-          header.textContent = "Today's Verified Card (>" + floor.toFixed(1) + '% Edge) — ' + plays.length + ' Play' + (plays.length === 1 ? '' : 's');
-        }
-
-        var container = $('verifiedCardList');
-        if (!container) return;
-
-        if (!plays.length) {
-          container.innerHTML =
-            '<div class="empty-card">' +
-              '<h3>No Verified Plays Above &gt;' + floor.toFixed(1) + '% Edge</h3>' +
-              '<p>Tap <strong style="color:var(--emerald-bright);">Run Market-First Deep Scan</strong> above to audit live DraftKings lines, or import a JSON card in <strong>Setup &amp; Bridge</strong>.</p>' +
-            '</div>';
-          return;
-        }
-
-        container.innerHTML = plays.map(function (p) {
-          var stake = stakesMap[p.id] || 0;
-          var consensusLabel = p.consensus_verdict || '✓ Beats/Matches Consensus';
-          if (consensusLabel.indexOf('✓') < 0) consensusLabel = '✓ ' + consensusLabel;
-
-          return '<article class="play-card">' +
-            '<div class="play-top">' +
-              '<div>' +
-                '<div class="play-matchup">' + escapeHtml(p.matchup) + ' &bull; <span class="mono" style="color:#cbd5e1;">' + escapeHtml(p.tip_label || 'Pre-Tip') + '</span></div>' +
-                '<div class="play-line-row">' +
-                  '<span class="play-selection">' + escapeHtml(p.best_play) + '</span>' +
-                  '<span class="odds-chip">' + formatAmericanOdds(p.dk_odds) + '</span>' +
-                '</div>' +
-              '</div>' +
-              '<div class="play-badges">' +
-                '<span class="pill pill-cyan">' + escapeHtml(consensusLabel) + '</span>' +
-                '<span class="edge-badge-lg">+' + Number(p.edge_pct).toFixed(1) + '% Edge</span>' +
-              '</div>' +
-            '</div>' +
-
-            '<div class="metrics-grid">' +
-              '<div><span style="color:var(--text-dim);">Fair:</span> <strong>' + escapeHtml(p.fair_line || 'N/A') + '</strong></div>' +
-              '<div class="m-center"><span style="color:var(--text-dim);">Model:</span> <strong style="color:var(--emerald-bright);">' + Number(p.model_prob_pct).toFixed(1) + '%</strong></div>' +
-              '<div class="m-right"><span style="color:var(--text-dim);">DK Imp:</span> <strong>' + Number(p.dk_implied_pct).toFixed(1) + '%</strong></div>' +
-            '</div>' +
-
-            '<div class="stake-strip">' +
-              '<div>' +
-                '<div style="font-size:10px;font-weight:800;color:var(--text-dim);text-transform:uppercase;">Recommended Stake (Half-Kelly)</div>' +
-                '<div class="mono" style="font-size:16px;font-weight:900;color:var(--emerald-bright);">' + fmtMoney(stake) + '</div>' +
-              '</div>' +
-              '<div style="text-align:right;">' +
-                '<div class="mono" style="font-size:10px;color:var(--text-dim);">' + escapeHtml(p.consensus_line ? ('Consensus: ' + p.consensus_line) : (p.model_used || '')) + '</div>' +
-                '<button type="button" class="btn btn-sm btn-primary" style="margin-top:4px;" data-copy-play="' + escapeHtml(p.id) + '">Copy Play &amp; Stake</button>' +
-              '</div>' +
-            '</div>' +
-
-            '<div class="thesis-box">' +
-              '<div>' + escapeHtml(p.reasoning) + '</div>' +
-              renderSourcesHtml(p.sources) +
-            '</div>' +
-          '</article>';
-        }).join('');
-      }
-
-      function renderAuditTray() {
-        var floor = Number(vault.edgeFloor) || 5.0;
-        var demoted = cardCache.verified
-          .filter(function (p) { return Number(p.edge_pct) < floor; })
-          .map(function (p) { return Object.assign({}, p, { rejection_code: 'below_floor' }); });
-        var allRejected = cardCache.rejected.concat(demoted);
-
-        if ($('auditCountBadge')) $('auditCountBadge').textContent = String(allRejected.length);
-        if ($('auditToggleLabel')) $('auditToggleLabel').innerHTML = auditExpanded ? 'Hide &#9652;' : 'Show &#9662;';
-
-        var listEl = $('auditTrayList');
-        if (!listEl) return;
-        listEl.classList.toggle('hidden', !auditExpanded);
-
-        if (!allRejected.length) {
-          listEl.innerHTML = '<div style="text-align:center;font-size:12px;color:var(--text-dim);padding:10px;">No rejected or errored finalists yet.</div>';
-          return;
-        }
-
-        listEl.innerHTML = allRejected.map(function (r) {
-          var code = String(r.rejection_code || 'below_floor').toLowerCase();
-          var pillClass = 'pill-slate';
-          var pillText = '✗ < ' + floor.toFixed(1) + '% Edge';
+// ... existing code ... -->
           if (code === 'worse_than_consensus') {
             pillClass = 'pill-red';
             pillText = '✗ Worse Than Consensus';
           } else if (code === 'chalk_penalty') {
             pillClass = 'pill-amber';
             pillText = '✗ 20+ Pt Chalk Penalty';
+          } else if (code === 'game_started') {
+            pillClass = 'pill-slate';
+            pillText = '✗ Game Started';
           } else if (code === 'error') {
             pillClass = 'pill-red';
             pillText = '✗ Error';
@@ -2511,680 +1411,25 @@
             pillClass = 'pill-amber';
             pillText = '✗ < ' + floor.toFixed(1) + '% Edge';
           }
-
-          var sign = Number(r.edge_pct) >= 0 ? '+' : '';
-          return '<div class="audit-card">' +
-            '<div class="audit-top">' +
-              '<div>' +
-                '<div style="font-size:12.5px;font-weight:800;color:#e2e8f0;">' + escapeHtml(r.matchup) + ' &mdash; <span class="mono">' + escapeHtml(r.best_play) + ' (' + formatAmericanOdds(r.dk_odds) + ')</span></div>' +
-                '<div class="mono" style="font-size:10.5px;color:var(--text-dim);margin-top:2px;">Model: ' + Number(r.model_prob_pct).toFixed(1) + '% vs DK Imp: ' + Number(r.dk_implied_pct).toFixed(1) + '% &bull; Fair: ' + escapeHtml(r.fair_line || 'N/A') + '</div>' +
-              '</div>' +
-              '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
-                '<span class="pill ' + pillClass + '">' + escapeHtml(pillText) + '</span>' +
-                '<span class="pill pill-slate">' + sign + Number(r.edge_pct).toFixed(1) + '%</span>' +
-              '</div>' +
-            '</div>' +
-            '<div class="audit-reason"><strong>Reason:</strong> ' + escapeHtml(r.reasoning || 'Filtered by Market-First rules.') + '</div>' +
-            renderSourcesHtml(r.sources) +
-          '</div>';
-        }).join('');
-      }
-
-      function renderResearchFeed() {
-        var box = $('researchFeedBox');
-        var list = $('researchFeedList');
-        var countPill = $('feedCountPill');
-        var pulse = $('feedPulse');
-        var arrow = $('feedArrow');
-        if (!box || !list) return;
-
-        if (!researchFeed.length) {
-          box.classList.add('hidden');
-          return;
-        }
-
-        box.classList.remove('hidden');
-        var doneCount = researchFeed.filter(function (x) {
-          return x.status === 'verified' || x.status === 'rejected' || x.status === 'error';
-        }).length;
-
-        if (countPill) countPill.textContent = doneCount + ' / ' + researchFeed.length;
-        if (pulse) pulse.classList.toggle('hidden', !isScanning);
-        if (arrow) arrow.innerHTML = feedExpanded ? 'Hide &#9652;' : 'Show &#9662;';
-        list.classList.toggle('hidden', !feedExpanded);
-
-        list.innerHTML = researchFeed.map(function (item) {
-          var badgeCls = 'pill-slate';
-          if (item.status === 'auditing') badgeCls = 'pill-cyan';
-          else if (item.status === 'verified') badgeCls = 'pill-emerald';
-          else if (item.status === 'rejected') badgeCls = 'pill-amber';
-          else if (item.status === 'error') badgeCls = 'pill-red';
-
-          return '<div class="feed-row ' + escapeHtml(item.status) + '">' +
-            '<div style="min-width:0;">' +
-              '<div style="font-weight:700;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(item.matchup) + '</div>' +
-              '<div class="mono" style="font-size:10px;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(item.meta) + '</div>' +
-            '</div>' +
-            '<span class="pill ' + badgeCls + '" style="flex-shrink:0;">' + escapeHtml(item.verdict) + '</span>' +
-          '</div>';
-        }).join('');
-      }
-
-      function switchTab(tabId) {
-        document.querySelectorAll('.tab-panel').forEach(function (p) {
-          p.classList.toggle('hidden', p.id !== tabId);
-        });
-        document.querySelectorAll('.nav-btn').forEach(function (b) {
-          b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
-        });
-      }
-
-      // =========================================================================
-      // 11. UPDATE CHECK & CLEAR CACHE UTILITIES
-      // =========================================================================
-      async function checkForUpdate() {
-        var btn = $('btnCheckUpdate');
-        var lbl = $('lblCheckUpdate');
-        if (btn) btn.disabled = true;
-        if (lbl) lbl.textContent = 'Checking...';
-
-        try {
-          var res = await fetch(window.location.pathname + '?v=' + Date.now(), { cache: 'no-store' });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          var html = await res.text();
-          var m = html.match(/data-build=["']([^"']+)["']/i);
-          var remoteBuild = m ? m[1] : null;
-
-          var msgEl = $('updateModalMessage');
-          var titleEl = $('updateModalTitle');
-          var reloadBtn = $('btnReloadBuild');
-
-          if (remoteBuild && remoteBuild !== CURRENT_BUILD) {
-            if (titleEl) titleEl.textContent = 'New Build Available (' + remoteBuild + ')';
-            if (msgEl) msgEl.textContent = 'A newer version (' + remoteBuild + ') is live on GitHub Pages. You are currently on ' + CURRENT_BUILD + '. Reload now to load the latest build?';
-            if (reloadBtn) reloadBtn.textContent = 'Reload ' + remoteBuild;
-            if ($('updateModal')) $('updateModal').classList.remove('hidden');
-            showToast('New build found: ' + remoteBuild);
-          } else {
-            showToast('Up to date on ' + CURRENT_BUILD + ' (tap Reload in dialog to force-refresh)');
-            if (titleEl) titleEl.textContent = 'Up to Date (' + CURRENT_BUILD + ')';
-            if (msgEl) msgEl.textContent = 'You are running the latest published build (' + CURRENT_BUILD + '). You can still force a cache-busted reload below if needed.';
-            if (reloadBtn) reloadBtn.textContent = 'Force Reload';
-            if ($('updateModal')) $('updateModal').classList.remove('hidden');
-          }
-        } catch (err) {
-          showToast('Update check failed: ' + err.message, 'warn');
-        } finally {
-          if (btn) btn.disabled = false;
-          if (lbl) lbl.textContent = 'Update';
-        }
-      }
-
-      async function executeClearCache() {
-        try {
-          saveVaultSafe();
-
-          if (window.caches && typeof window.caches.keys === 'function') {
-            var names = await window.caches.keys();
-            await Promise.all(names.map(function (n) { return window.caches.delete(n); }));
-          }
-
-          if (navigator.serviceWorker && typeof navigator.serviceWorker.getRegistrations === 'function') {
-            var regs = await navigator.serviceWorker.getRegistrations();
-            await Promise.all(regs.map(function (r) { return r.unregister(); }));
-          }
-
-          try { sessionStorage.clear(); } catch (_) {}
-          try { localStorage.removeItem(CARD_CACHE_KEY); } catch (_) {}
-
-          // Strictly preserve Dual-Vault keys
-          saveVaultSafe();
-          showToast('Cache cleared! Dual-Vault keys & bankroll preserved. Reloading...');
-          setTimeout(function () {
-            window.location.replace(window.location.pathname + '?v=' + Date.now());
-          }, 450);
-        } catch (err) {
-          showToast('Cache clear error: ' + err.message, 'err');
-        }
-      }
-
-      // =========================================================================
-      // 12. SETUP, 3-WAY API DIAGNOSTIC TESTER, SLATE/JSON BRIDGE & GITHUB PUSH
-      // =========================================================================
-      function syncFormFromVault() {
-        if ($('inpOddsApiKey')) $('inpOddsApiKey').value = vault.oddsApiKey || '';
-        if ($('inpGeminiApiKey')) $('inpGeminiApiKey').value = vault.geminiApiKey || '';
-        if ($('inpStage2Model')) $('inpStage2Model').value = vault.stage2Model || 'gemini-3.8-flash';
-        if ($('inpStage3Primary')) $('inpStage3Primary').value = vault.stage3PrimaryModel || 'gemini-4-argon';
-        if ($('inpStage3Fallback')) $('inpStage3Fallback').value = vault.stage3FallbackModel || 'gemini-3.8-flash';
-        if ($('inpMaxFinalists')) $('inpMaxFinalists').value = vault.maxFinalists || 12;
-        if ($('inpGhRepo')) $('inpGhRepo').value = vault.githubRepo || 'Random228967/Cbb-';
-        if ($('inpGhBranch')) $('inpGhBranch').value = vault.githubBranch || 'main';
-        if ($('inpGhPath')) $('inpGhPath').value = vault.githubPath || 'index.html';
-        if ($('inpGhPat')) $('inpGhPat').value = vault.githubToken || '';
-      }
-
-      function saveVaultFromForm() {
-        if ($('inpOddsApiKey')) vault.oddsApiKey = $('inpOddsApiKey').value.trim();
-        if ($('inpGeminiApiKey')) vault.geminiApiKey = $('inpGeminiApiKey').value.trim();
-        if ($('inpStage2Model')) vault.stage2Model = $('inpStage2Model').value.trim() || 'gemini-3.8-flash';
-        if ($('inpStage3Primary')) vault.stage3PrimaryModel = $('inpStage3Primary').value.trim() || 'gemini-4-argon';
-        if ($('inpStage3Fallback')) vault.stage3FallbackModel = $('inpStage3Fallback').value.trim() || 'gemini-3.8-flash';
-        if ($('inpMaxFinalists')) {
-          var mf = Number($('inpMaxFinalists').value);
-          vault.maxFinalists = Number.isFinite(mf) ? Math.min(12, Math.max(4, Math.round(mf))) : 12;
-        }
-        if ($('inpGhRepo')) vault.githubRepo = $('inpGhRepo').value.trim() || 'Random228967/Cbb-';
-        if ($('inpGhBranch')) vault.githubBranch = $('inpGhBranch').value.trim() || 'main';
-        if ($('inpGhPath')) vault.githubPath = $('inpGhPath').value.trim() || 'index.html';
-        if ($('inpGhPat')) vault.githubToken = $('inpGhPat').value.trim();
-
-        saveVaultSafe();
-        syncFormFromVault();
-        renderKpis();
-      }
-
-      function appendApiTestLine(line) {
-        var box = $('apiTestOutput');
-        if (!box) return;
-        box.classList.remove('hidden');
-        box.textContent = (box.textContent ? (box.textContent + '\n') : '') + line;
-        logTelemetry('Diagnostic Test: ' + line);
-      }
-
-      async function testOddsApi() {
-        saveVaultFromForm();
-        var btn = $('btnTestOdds');
-        if (btn) btn.disabled = true;
-        try {
-          var r = await fetchDraftKingsPreTipGames();
-          appendApiTestLine('[OK] Odds API: ' + r.games.length + ' pre-tip DK games (' + r.latencyMs + 'ms | Quota left: ' + r.remaining + ')');
-          showToast('Odds API OK (' + r.games.length + ' games)');
-        } catch (err) {
-          appendApiTestLine('[FAIL] Odds API: ' + err.message);
-          showToast('Odds API test failed.', 'err');
-        } finally {
-          if (btn) btn.disabled = false;
-        }
-      }
-
-      async function testStage2Api() {
-        saveVaultFromForm();
-        var btn = $('btnTestStage2');
-        if (btn) btn.disabled = true;
-        try {
-          var r = await callGeminiGenerate({
-            model: vault.stage2Model,
-            prompt: 'Reply ONLY with {"ok":true,"tier":"stage2"}',
-            temperature: 0.1,
-            jsonMode: true,
-            useSearch: false,
-            timeoutMs: 30000
-          });
-          appendApiTestLine('[OK] Stage 2 (' + r.model + '): ' + r.latencyMs + 'ms — JSON verified');
-          showToast('Stage 2 Gemini OK (' + r.latencyMs + 'ms)');
-        } catch (err) {
-          appendApiTestLine('[FAIL] Stage 2 (' + vault.stage2Model + '): ' + err.message);
-          showToast('Stage 2 test failed.', 'err');
-        } finally {
-          if (btn) btn.disabled = false;
-        }
-      }
-
-      async function testStage3Api() {
-        saveVaultFromForm();
-        var btn = $('btnTestStage3');
-        if (btn) btn.disabled = true;
-        try {
-          var r = await callGeminiGenerate({
-            model: vault.stage3PrimaryModel,
-            prompt: 'Use Google Search to confirm today\'s date and reply in 1 short sentence.',
-            temperature: 0.15,
-            jsonMode: false,
-            useSearch: true,
-            thinkingLevel: 'MEDIUM',
-            timeoutMs: 45000
-          });
-          appendApiTestLine('[OK] Stage 3 (' + r.model + ' + Search): ' + r.latencyMs + 'ms | ' + r.sources.length + ' grounding source(s)');
-          showToast('Stage 3 + Search OK (' + r.sources.length + ' sources)');
-        } catch (err) {
-          appendApiTestLine('[FAIL] Stage 3 (' + vault.stage3PrimaryModel + '): ' + err.message);
-          showToast('Stage 3 test failed.', 'err');
-        } finally {
-          if (btn) btn.disabled = false;
-        }
-      }
-
-      async function fetchAndCopyRawSlate() {
-        saveVaultFromForm();
-        var btn = $('btnFetchCopyRawSlate');
-        var out = $('rawSlateOutput');
-        if (btn) btn.disabled = true;
-        try {
-          var r = await fetchDraftKingsPreTipGames();
-          var text = 'DraftKings NCAAB Pre-Tip Slate (' + getTodayDateStr() + ' — ' + r.games.length + ' Games):\n' +
-            r.games.map(formatGameCompactLine).join('\n');
-          copyToClipboardSafe(text);
-          if (out) {
-            out.classList.remove('hidden');
-            out.textContent = 'Copied ' + r.games.length + ' pre-tip DK games to clipboard (' + r.latencyMs + 'ms | Quota left: ' + r.remaining + ').';
-          }
-          showToast('Copied ' + r.games.length + ' live DK games!');
-        } catch (err) {
-          if (out) {
-            out.classList.remove('hidden');
-            out.textContent = 'Fetch failed: ' + err.message;
-          }
-          showToast('Raw DK fetch failed.', 'err');
-        } finally {
-          if (btn) btn.disabled = false;
-        }
-      }
-
-      function importJsonCard() {
-        var ta = $('txtImportJson');
-        var raw = ta ? ta.value.trim() : '';
-        if (!raw) {
-          showToast('Paste JSON into the import box first.', 'warn');
-          return;
-        }
-        try {
-          var parsed = extractJsonRobust(raw);
-          var verifiedArr = [];
-          var rejectedArr = [];
-
-          var items = Array.isArray(parsed)
-            ? parsed
-            : [].concat(Array.isArray(parsed.verified) ? parsed.verified : [], Array.isArray(parsed.picks) ? parsed.picks : [], Array.isArray(parsed.rejected) ? parsed.rejected : []);
-
-          if (!items.length) throw new Error('JSON must contain an array of picks.');
-
-          items.forEach(function (it, idx) {
-            var odds = Number(it.dk_odds !== undefined ? it.dk_odds : it.odds) || -110;
-            var imp = Number(it.dk_implied_pct !== undefined ? it.dk_implied_pct : americanToImplied(odds).toFixed(1));
-            var edge = Number(it.edge_pct !== undefined ? it.edge_pct : it.edge);
-            var mp = Number(it.model_prob_pct !== undefined ? it.model_prob_pct : it.model_prob);
-            if (!Number.isFinite(mp)) mp = Number((imp + (Number.isFinite(edge) ? edge : 5.5)).toFixed(1));
-            if (!Number.isFinite(edge)) edge = Number((mp - imp).toFixed(1));
-
+// ... existing code ... -->
             var norm = {
               id: String(it.id || ('imp-' + Date.now() + '-' + idx)),
               matchup: String(it.matchup || 'Matchup'),
+              commence_time: it.commence_time || '',
               tip_label: String(it.tip_label || it.tipTime || 'Today'),
-              best_play: String(it.best_play || it.pick || 'Play'),
-              dk_odds: odds,
-              dk_implied_pct: Number(imp.toFixed(1)),
-              model_prob_pct: Number(mp.toFixed(1)),
-              edge_pct: Number(edge.toFixed(1)),
-              fair_line: String(it.fair_line || it.model_fair_line || 'N/A'),
-              consensus_line: String(it.consensus_line || ''),
-              consensus_verdict: String(it.consensus_verdict || it.consensus_note || '✓ Imported Verified'),
-              reasoning: String(it.reasoning || it.thesis || 'Imported via JSON Bridge.'),
-              status: String(it.status || 'verified').toLowerCase(),
-              rejection_code: String(it.rejection_code || 'none').toLowerCase(),
-              model_used: 'JSON Bridge',
-              sources: Array.isArray(it.sources) ? it.sources : []
-            };
-
-            if (norm.status === 'rejected' || norm.edge_pct < (Number(vault.edgeFloor) || 5.0)) {
-              if (norm.rejection_code === 'none') norm.rejection_code = 'below_floor';
-              rejectedArr.push(norm);
-            } else {
-              verifiedArr.push(norm);
-            }
-          });
-
-          cardCache.slateDate = getTodayDateStr();
-          cardCache.verified = verifiedArr;
-          cardCache.rejected = rejectedArr;
-          saveCardCache();
-          renderAll();
-          if (ta) ta.value = '';
-          showToast('Loaded ' + verifiedArr.length + ' verified & ' + rejectedArr.length + ' rejected play(s)!');
-          switchTab('tabScanner');
-        } catch (err) {
-          showToast('JSON Import Error: ' + err.message, 'err');
-        }
-      }
-
-      function updateCodeStats() {
-        var ta = $('txtGhCode');
-        var badge = $('ghCodeStats');
-        if (!ta || !badge) return;
-        var text = ta.value || '';
-        var kb = (new TextEncoder().encode(text).length / 1024).toFixed(1);
-        badge.textContent = text.length.toLocaleString() + ' chars • ' + kb + ' KB';
-      }
-
-      async function pushToGitHub() {
-        saveVaultFromForm();
-        var out = $('ghDeployOutput');
-        var btn = $('btnPushGitHub');
-        var code = ($('txtGhCode') ? $('txtGhCode').value : '').trim();
-        var commitMsg = ($('inpGhCommitMsg') ? $('inpGhCommitMsg').value.trim() : '') || ('Update CBB Deep Edge Engine ' + CURRENT_BUILD);
-
-        if (out) out.classList.remove('hidden');
-
-        // Empty-box & basic HTML safety guard
-        if (!code || (code.toLowerCase().indexOf('<!doctype html') < 0 && code.toLowerCase().indexOf('<html') < 0)) {
-          if (out) out.textContent = 'Safety Block: Paste complete index.html code (starting with <!DOCTYPE html> or <html>) before pushing.';
-          showToast('Paste valid HTML code before pushing.', 'warn');
-          return;
-        }
-
-        if (!vault.githubToken || !vault.githubRepo || vault.githubRepo.indexOf('/') < 1) {
-          if (out) out.textContent = 'Missing GitHub PAT or Owner/Repo (e.g. Random228967/Cbb-).';
-          showToast('Enter GitHub PAT & Owner/Repo first.', 'warn');
-          return;
-        }
-
-        var parts = vault.githubRepo.split('/');
-        var owner = parts[0].trim();
-        var repo = parts[1].trim();
-        var branch = vault.githubBranch || 'main';
-        var path = vault.githubPath || 'index.html';
-        var apiUrl = 'https://api.github.com/repos/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repo) + '/contents/' + path;
-        var headers = {
-          'Authorization': 'Bearer ' + vault.githubToken,
-          'Accept': 'application/vnd.github+json',
-          'Content-Type': 'application/json'
-        };
-
-        if (btn) btn.disabled = true;
-        if (out) out.textContent = 'Fetching existing SHA from ' + owner + '/' + repo + '@' + branch + '...';
-
-        try {
-          var sha = null;
-          var getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(branch), { headers: headers });
-          if (getRes.ok) {
-            var meta = await getRes.json();
-            sha = meta && meta.sha ? meta.sha : null;
-          }
-
-          var body = {
-            message: commitMsg,
-            content: utf8ToBase64(code),
-            branch: branch
-          };
-          if (sha) body.sha = sha;
-
-          if (out) out.textContent = 'Uploading to ' + owner + '/' + repo + '/' + path + '...';
-          var putRes = await fetch(apiUrl, {
-            method: 'PUT',
-            headers: headers,
-            body: JSON.stringify(body)
-          });
-          var putData = null;
-          try { putData = await putRes.json(); } catch (_) {}
-
-          if (!putRes.ok) {
-            throw new Error((putData && putData.message) ? putData.message : ('HTTP ' + putRes.status));
-          }
-
-          if (out) out.textContent = 'Success! Committed to ' + owner + '/' + repo + '@' + branch + '. GitHub Pages publishes in ~30-60s — tap Update once live.';
-          logTelemetry('GitHub Deploy OK: ' + owner + '/' + repo + '@' + branch + '/' + path);
-          showToast('Code pushed to GitHub!');
-        } catch (err) {
-          if (out) out.textContent = 'GitHub Push Failed: ' + err.message;
-          logTelemetry('GitHub Deploy Error: ' + err.message);
-          showToast('GitHub push failed.', 'err');
-        } finally {
-          if (btn) btn.disabled = false;
-        }
-      }
-
-      // =========================================================================
-      // 13. EVENT BINDING (ISOLATED INSIDE DOMContentLoaded)
-      // =========================================================================
-      function bindAllListeners() {
-        // Top Utility Bar
-        if ($('btnCheckUpdate')) $('btnCheckUpdate').addEventListener('click', checkForUpdate);
-        if ($('btnClearCache')) $('btnClearCache').addEventListener('click', function () {
-          if ($('clearCacheModal')) $('clearCacheModal').classList.remove('hidden');
-        });
-        if ($('btnApiStatus')) $('btnApiStatus').addEventListener('click', function () {
-          switchTab('tabSetup');
-        });
-
-        // Runtime Error Banner
-        if ($('btnDismissError')) $('btnDismissError').addEventListener('click', hideRuntimeError);
-
-        // Bottom Navigation
-        document.querySelectorAll('.nav-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            switchTab(btn.getAttribute('data-tab'));
-          });
-        });
-
-        // KPI Risk Settings Modal
-        document.querySelectorAll('[data-open-risk]').forEach(function (card) {
-          card.addEventListener('click', function () {
-            if ($('mBankroll')) $('mBankroll').value = vault.bankroll;
-            if ($('mDailyBudget')) $('mDailyBudget').value = vault.dailyBudget;
-            if ($('mSingleBetCap')) $('mSingleBetCap').value = vault.singleBetCap;
-            if ($('mEdgeFloor')) $('mEdgeFloor').value = vault.edgeFloor;
-            if ($('mMaxFinalists')) $('mMaxFinalists').value = vault.maxFinalists;
-            if ($('riskModal')) $('riskModal').classList.remove('hidden');
-          });
-        });
-
-        function closeRiskModal() {
-          if ($('riskModal')) $('riskModal').classList.add('hidden');
-        }
-        if ($('btnCloseRiskModal')) $('btnCloseRiskModal').addEventListener('click', closeRiskModal);
-        if ($('btnCancelRiskModal')) $('btnCancelRiskModal').addEventListener('click', closeRiskModal);
-        if ($('riskModal')) $('riskModal').addEventListener('click', function (e) {
-          if (e.target === $('riskModal')) closeRiskModal();
-        });
-
-        if ($('btnSaveRiskModal')) $('btnSaveRiskModal').addEventListener('click', function () {
-          var bk = Number($('mBankroll').value);
-          var bg = Number($('mDailyBudget').value);
-          var cap = Number($('mSingleBetCap').value);
-          var fl = Number($('mEdgeFloor').value);
-          var mf = Number($('mMaxFinalists').value);
-
-          if (Number.isFinite(bk) && bk > 0) vault.bankroll = bk;
-          if (Number.isFinite(bg) && bg > 0) vault.dailyBudget = bg;
-          if (Number.isFinite(cap) && cap >= 0.5) vault.singleBetCap = cap;
-          if (Number.isFinite(fl) && fl >= 0 && fl <= 35) vault.edgeFloor = fl;
-          if (Number.isFinite(mf)) vault.maxFinalists = Math.min(12, Math.max(4, Math.round(mf)));
-
-          saveVaultSafe();
-          syncFormFromVault();
-          renderAll();
-          closeRiskModal();
-          showToast('Bankroll & risk settings saved!');
-        });
-
-        // Clear Cache Modal
-        function closeClearModal() {
-          if ($('clearCacheModal')) $('clearCacheModal').classList.add('hidden');
-        }
-        if ($('btnCloseClearModal')) $('btnCloseClearModal').addEventListener('click', closeClearModal);
-        if ($('btnCancelClearModal')) $('btnCancelClearModal').addEventListener('click', closeClearModal);
-        if ($('clearCacheModal')) $('clearCacheModal').addEventListener('click', function (e) {
-          if (e.target === $('clearCacheModal')) closeClearModal();
-        });
-        if ($('btnConfirmClearCache')) $('btnConfirmClearCache').addEventListener('click', executeClearCache);
-
-        // Update Modal
-        function closeUpdateModal() {
-          if ($('updateModal')) $('updateModal').classList.add('hidden');
-        }
-        if ($('btnCloseUpdateModal')) $('btnCloseUpdateModal').addEventListener('click', closeUpdateModal);
-        if ($('btnDismissUpdateModal')) $('btnDismissUpdateModal').addEventListener('click', closeUpdateModal);
-        if ($('updateModal')) $('updateModal').addEventListener('click', function (e) {
-          if (e.target === $('updateModal')) closeUpdateModal();
-        });
-        if ($('btnReloadBuild')) $('btnReloadBuild').addEventListener('click', function () {
-          window.location.replace(window.location.pathname + '?v=' + Date.now());
-        });
-
-        // Scanner Controls
-        if ($('btnRunScan')) $('btnRunScan').addEventListener('click', runDeepScan);
-        if ($('btnStopScan')) $('btnStopScan').addEventListener('click', stopDeepScan);
-        if ($('btnClearCard')) $('btnClearCard').addEventListener('click', function () {
-          cardCache.verified = [];
-          cardCache.rejected = [];
-          researchFeed = [];
-          saveCardCache();
-          renderAll();
-          showToast('Card & Audit Tray cleared.');
-        });
-
-        if ($('btnToggleFeed')) $('btnToggleFeed').addEventListener('click', function () {
-          feedExpanded = !feedExpanded;
-          renderResearchFeed();
-        });
-
-        if ($('btnToggleAudit')) $('btnToggleAudit').addEventListener('click', function () {
-          auditExpanded = !auditExpanded;
-          renderAuditTray();
-        });
-
-        if ($('btnCopyCard')) $('btnCopyCard').addEventListener('click', function () {
-          var floor = Number(vault.edgeFloor) || 5.0;
-          var plays = cardCache.verified.filter(function (p) { return Number(p.edge_pct) >= floor; });
-          if (!plays.length) {
-            showToast('No verified plays to copy.', 'warn');
-            return;
-          }
-          var stakes = computeEdgeWeightedStakes(plays);
-          var lines = ['CBB Deep Edge Engine ' + CURRENT_BUILD + ' (' + cardCache.slateDate + ' | Floor >' + floor.toFixed(1) + '%)'];
-          plays.forEach(function (p) {
-            lines.push(
-              '- ' + p.tip_label + ' | ' + p.matchup + ' | ' + p.best_play + ' (' + formatAmericanOdds(p.dk_odds) + ')' +
-              ' | Fair: ' + p.fair_line + ' | Edge: +' + Number(p.edge_pct).toFixed(1) + '% | Stake: ' + fmtMoney(stakes[p.id] || 0) +
-              '\n  Thesis: ' + p.reasoning
-            );
-          });
-          copyToClipboardSafe(lines.join('\n'));
-          showToast('Copied ' + plays.length + ' verified play(s)!');
-        });
-
-        // Delegate Play Copy Button
-        if ($('verifiedCardList')) $('verifiedCardList').addEventListener('click', function (e) {
-          var btn = e.target.closest('[data-copy-play]');
-          if (!btn) return;
-          var pid = btn.getAttribute('data-copy-play');
-          var floor = Number(vault.edgeFloor) || 5.0;
-          var plays = cardCache.verified.filter(function (p) { return Number(p.edge_pct) >= floor; });
-          var stakes = computeEdgeWeightedStakes(plays);
-          var play = plays.find(function (p) { return p.id === pid; });
-          if (!play) return;
-          var summary = play.best_play + ' (' + formatAmericanOdds(play.dk_odds) + ') — Stake ' + fmtMoney(stakes[pid] || 0);
-          copyToClipboardSafe(summary);
-          showToast('Copied: ' + summary);
-        });
-
-        // Setup & Bridge Controls
-        document.querySelectorAll('[data-toggle-mask]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var inp = $(btn.getAttribute('data-toggle-mask'));
-            if (!inp) return;
-            var isPwd = inp.type === 'password';
-            inp.type = isPwd ? 'text' : 'password';
-            btn.textContent = isPwd ? 'Hide' : 'Show';
-          });
-        });
-
-        if ($('btnSaveVault')) $('btnSaveVault').addEventListener('click', function () {
-          saveVaultFromForm();
-          showToast('Vault settings saved!');
-        });
-
-        if ($('btnTestOdds')) $('btnTestOdds').addEventListener('click', testOddsApi);
-        if ($('btnTestStage2')) $('btnTestStage2').addEventListener('click', testStage2Api);
-        if ($('btnTestStage3')) $('btnTestStage3').addEventListener('click', testStage3Api);
-        if ($('btnFetchCopyRawSlate')) $('btnFetchCopyRawSlate').addEventListener('click', fetchAndCopyRawSlate);
-
-        if ($('btnToggleJsonImport')) $('btnToggleJsonImport').addEventListener('click', function () {
-          jsonImportExpanded = !jsonImportExpanded;
-          if ($('jsonImportWrap')) $('jsonImportWrap').classList.toggle('hidden', !jsonImportExpanded);
-          $('btnToggleJsonImport').innerHTML = jsonImportExpanded ? 'Import JSON Card &#9652;' : 'Import JSON Card &#9662;';
-        });
-        if ($('btnLoadJsonCard')) $('btnLoadJsonCard').addEventListener('click', importJsonCard);
-
-        // GitHub Direct Deploy
-        if ($('txtGhCode')) $('txtGhCode').addEventListener('input', updateCodeStats);
-        if ($('btnPasteCode')) $('btnPasteCode').addEventListener('click', async function () {
-          var ta = $('txtGhCode');
-          if (!ta) return;
-          try {
-            if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
-              var clip = await navigator.clipboard.readText();
-              if (clip) {
-                ta.value = clip;
-                updateCodeStats();
-                showToast('Pasted ' + clip.length.toLocaleString() + ' chars!');
-                return;
-              }
-            }
-            ta.focus();
-            showToast('Tap inside the code box and select Paste.', 'warn');
-          } catch (_) {
-            ta.focus();
-            showToast('Tap inside the code box and select Paste.', 'warn');
-          }
-        });
-
-        if ($('btnClearCode')) $('btnClearCode').addEventListener('click', function () {
-          if ($('txtGhCode')) $('txtGhCode').value = '';
-          updateCodeStats();
-          showToast('Code box cleared.');
-        });
-        if ($('btnPushGitHub')) $('btnPushGitHub').addEventListener('click', pushToGitHub);
-
-        // Telemetry Controls
-        if ($('btnToggleTelemetry')) $('btnToggleTelemetry').addEventListener('click', function () {
-          telemetryExpanded = !telemetryExpanded;
-          if ($('telemetryWrap')) $('telemetryWrap').classList.toggle('hidden', !telemetryExpanded);
-          if ($('telemetryToggleArrow')) $('telemetryToggleArrow').innerHTML = telemetryExpanded ? 'Hide &#9652;' : 'Show &#9662;';
-        });
-        if ($('btnCopyTelemetry')) $('btnCopyTelemetry').addEventListener('click', function () {
-          copyToClipboardSafe(telemetryLines.join('\n'));
-          showToast('Telemetry log copied!');
-        });
-        if ($('btnClearTelemetry')) $('btnClearTelemetry').addEventListener('click', function () {
-          telemetryLines = [];
-          logTelemetry('Telemetry log cleared.');
-          showToast('Log cleared.');
-        });
-      }
-
-      // =========================================================================
-      // 14. ISOLATED BOOT SEQUENCE
-      // =========================================================================
-      document.addEventListener('DOMContentLoaded', function () {
-        try {
-          bindAllListeners();
-        } catch (err) {
-          showRuntimeError('Event Bind Error: ' + err.message);
-        }
-
-        try {
-          loadAndMigrateVaultSafe();
-        } catch (err) {
-          showRuntimeError('Vault Migration Error: ' + err.message);
-        }
-
+// ... existing code ... -->
         try {
           loadCardCache();
+          pruneStartedGamesFromCard(true);
         } catch (err) {
           showRuntimeError('Card Cache Load Error: ' + err.message);
         }
 
+        // Auto-prune started games from the active Verified Card every 60 seconds
+        setInterval(function () {
+          pruneStartedGamesFromCard(false);
+        }, 60000);
+
         try {
           syncFormFromVault();
-          updateCodeStats();
-          renderAll();
-          logTelemetry(CURRENT_BUILD + ' booted cleanly. Zero external CDNs. Stage2=' + vault.stage2Model + ', Stage3=' + vault.stage3PrimaryModel + ' (fallback: ' + vault.stage3FallbackModel + '), MaxFinalists=' + vault.maxFinalists + '.');
-        } catch (err) {
-          showRuntimeError('Initial Render Error: ' + err.message);
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
+// ... existing code ... -->
