@@ -1,20 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v6.1">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="app-version" content="v6.1" />
+<html lang="en" data-build="v6.1"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="app-version" content="v6.1">
   <title>CBB Deep Edge Engine — v6.1</title>
 
   <!-- iOS Safari Home Screen Standalone PWA Meta Tags -->
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Deep Edge" />
-  <meta name="theme-color" content="#070b14" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Deep Edge">
+  <meta name="theme-color" content="#070b14">
 
   <!-- Inline SVG App & Apple Touch Icons -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23070b14'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='%2310b981' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23070b14'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='%2310b981' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23070b14'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='%2310b981' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23070b14'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='%2310b981' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
   <style>
     /* =========================================================================
@@ -1220,14 +1219,14 @@
   <!-- ==================== GLOBAL DIAGNOSTIC ERROR BANNER ==================== -->
   <div id="globalErrorBanner" class="global-error-banner hidden" role="alert">
     <div class="global-error-head">
-      <span>&#9888;&#65039; Runtime Diagnostic Error</span>
-      <button type="button" id="btnDismissGlobalError" class="global-error-close" aria-label="Dismiss error">&times;</button>
+      <span>⚠️ Runtime Diagnostic Error</span>
+      <button type="button" id="btnDismissGlobalError" class="global-error-close" aria-label="Dismiss error">×</button>
     </div>
     <div id="globalErrorText" class="global-error-body thin-scroll"></div>
   </div>
 
   <!-- ==================== NON-BLOCKING TOAST ==================== -->
-  <div id="toastBar" class="toast-bar" role="status" aria-live="polite"></div>
+  <div id="toastBar" class="toast-bar warn" role="status" aria-live="polite">Scan stopped.</div>
 
   <!-- ==================== STICKY TOP HEADER & UTILITY BAR ==================== -->
   <header class="app-header">
@@ -1236,18 +1235,18 @@
         <div class="brand-left">
           <div class="brand-icon" aria-hidden="true">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="9" stroke="#10b981" stroke-width="2.2" />
-              <path d="M3 12h18M12 3v18" stroke="#10b981" stroke-width="1.5" />
-              <path d="M6 17l4-3 3 1.5 5-4.5" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="12" cy="12" r="9" stroke="#10b981" stroke-width="2.2"></circle>
+              <path d="M3 12h18M12 3v18" stroke="#10b981" stroke-width="1.5"></path>
+              <path d="M6 17l4-3 3 1.5 5-4.5" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
           </div>
           <div class="brand-title-wrap">
             <div class="brand-title-line">
               <h1 class="brand-title">CBB Deep Edge Engine</h1>
-              <span class="version-glow-badge">v6.1 &bull; Market-First</span>
+              <span class="version-glow-badge">v6.1 • Market-First</span>
             </div>
             <div class="brand-meta">
-              <span id="liveClock" class="mono">--:--</span>
+              <span id="liveClock" class="mono">2:16 PM</span>
               <span id="headerFloorPill" class="pill-mini pill-emerald">Floor: &gt;5.0%</span>
               <span id="wakeLockPill" class="pill-mini pill-sky hidden">WakeLock On</span>
             </div>
@@ -1258,16 +1257,16 @@
       <!-- Top Utility Pill Bar (Always Visible) -->
       <div class="utility-bar">
         <button type="button" id="btnCheckUpdate" class="util-pill util-pill-update">
-          <span>&#8635;</span>
+          <span>↻</span>
           <span id="btnCheckUpdateLabel">Check for Update</span>
         </button>
         <button type="button" id="btnClearCache" class="util-pill util-pill-cache">
-          <span>&#129529;</span>
+          <span>🧹</span>
           <span>Clear Cache</span>
         </button>
         <button type="button" id="btnQuickApiSetup" class="util-pill util-pill-setup">
           <span>API Setup</span>
-          <span id="apiKeyDot" class="status-dot" title="API Keys Status"></span>
+          <span id="apiKeyDot" class="status-dot ready" title="API Keys Status"></span>
         </button>
       </div>
 
@@ -1276,7 +1275,7 @@
         <span id="updateBannerText">Checking latest build...</span>
         <div class="update-banner-actions">
           <button type="button" id="btnForceReloadNow" class="btn btn-sm btn-sky">Force Reload</button>
-          <button type="button" id="btnDismissUpdateBanner" class="btn btn-sm btn-ghost">&times;</button>
+          <button type="button" id="btnDismissUpdateBanner" class="btn btn-sm btn-ghost">×</button>
         </div>
       </div>
     </div>
@@ -1286,7 +1285,7 @@
   <main class="workspace">
 
     <!-- ==================== TAB 1: DEEP SCANNER ==================== -->
-    <section id="tabScanner" class="tab-panel">
+    <section id="tabScanner" class="tab-panel hidden">
 
       <!-- 4-Card Compact KPI Grid (Tap any card to edit) -->
       <div class="kpi-grid">
@@ -1305,7 +1304,7 @@
             <span class="kpi-edit-hint">Edit</span>
           </div>
           <div id="kpiBudget" class="kpi-val sky">$90.00</div>
-          <div id="kpiCapMeta" class="kpi-sub">Cap $35 &bull; $0.50 step</div>
+          <div id="kpiCapMeta" class="kpi-sub">Cap $35 • $0.50 step</div>
         </button>
 
         <button type="button" class="kpi-card" data-open-risk="edgeFloor">
@@ -1333,57 +1332,57 @@
           <div>
             <h2 class="card-title">Flagship Market-First Deep Scanner</h2>
             <p class="card-sub">
-              <span id="activeModelsLabel" class="mono" style="color:var(--sky);">gemini-3.8-flash &rarr; gemini-4-carbon</span>
-              &bull; Sharp-Line Price Check + 20+ Pt Chalk Penalty
+              <span id="activeModelsLabel" class="mono" style="color:var(--sky);">gemini-3.8-flash → gemini-4-argon</span>
+              • Sharp-Line Price Check + 20+ Pt Chalk Penalty
             </p>
           </div>
-          <span id="scanStopwatch" class="pill-mini pill-emerald hidden">0.0s</span>
+          <span id="scanStopwatch" class="pill-mini pill-emerald">485.8s</span>
         </div>
 
         <div class="hero-actions">
-          <button type="button" id="btnRunDeepScan" class="btn btn-primary">&#9889; Run Deep Scan</button>
-          <button type="button" id="btnStopScan" class="btn btn-danger hidden">&#9632; Stop Scan</button>
+          <button type="button" id="btnRunDeepScan" class="btn btn-primary">⚡ Run Deep Scan</button>
+          <button type="button" id="btnStopScan" class="btn btn-danger hidden">■ Stop Scan</button>
           <button type="button" id="btnClearCard" class="btn btn-ghost">Clear Card</button>
         </div>
 
         <!-- 4 Stage Pills -->
         <div class="stage-pills">
-          <div id="pillStage1" class="stage-pill">
+          <div id="pillStage1" class="stage-pill done">
             <span class="stage-pill-name">1. DK Pre-Tip Odds</span>
-            <span id="statusStage1" class="stage-pill-status">Idle</span>
+            <span id="statusStage1" class="stage-pill-status">38 Pre-Tip</span>
           </div>
-          <div id="pillStage2A" class="stage-pill">
+          <div id="pillStage2A" class="stage-pill done">
             <span class="stage-pill-name">2A. Situational Triage</span>
-            <span id="statusStage2A" class="stage-pill-status">Idle</span>
+            <span id="statusStage2A" class="stage-pill-status">7 Shortlisted</span>
           </div>
-          <div id="pillStage2B" class="stage-pill">
+          <div id="pillStage2B" class="stage-pill done">
             <span class="stage-pill-name">2B. News &amp; Injury Radar</span>
-            <span id="statusStage2B" class="stage-pill-status">Idle</span>
+            <span id="statusStage2B" class="stage-pill-status">3 News Hits</span>
           </div>
-          <div id="pillStage3" class="stage-pill">
+          <div id="pillStage3" class="stage-pill fail">
             <span class="stage-pill-name">3. Deep Audit (SSE)</span>
-            <span id="statusStage3" class="stage-pill-status">Ready</span>
+            <span id="statusStage3" class="stage-pill-status">Stopped</span>
           </div>
         </div>
 
         <!-- Live Progress Bar -->
-        <div id="progressWrap" class="progress-wrap hidden">
+        <div id="progressWrap" class="progress-wrap">
           <div class="progress-top">
             <span style="display:flex;align-items:center;gap:6px;color:var(--sky);font-weight:700;">
               <span id="progressPulse" class="pulse-dot"></span>
-              <span id="progressLabel">Initializing...</span>
+              <span id="progressLabel">Scan stopped by user.</span>
             </span>
-            <span id="progressPct" style="color:var(--text-dim);">0%</span>
+            <span id="progressPct" style="color:var(--text-dim);">100%</span>
           </div>
           <div class="progress-track">
-            <div id="progressFill" class="progress-fill"></div>
+            <div id="progressFill" class="progress-fill" style="width: 100%;"></div>
           </div>
         </div>
 
         <!-- Pipeline Error Box -->
         <div id="scanErrorBox" class="scan-err-box hidden">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <strong style="font-size:12px;color:#fecaca;">&#9888;&#65039; Pipeline Error</strong>
+            <strong style="font-size:12px;color:#fecaca;">⚠️ Pipeline Error</strong>
             <span id="scanErrorCode" class="pill-mini pill-red">Error</span>
           </div>
           <div id="scanErrorMsg" class="scan-err-msg thin-scroll"></div>
@@ -1395,20 +1394,25 @@
       </div>
 
       <!-- Live SSE Reasoning Feed (Visible during & after scan) -->
-      <div id="sseFeedCard" class="card card-sky hidden">
+      <div id="sseFeedCard" class="card card-sky">
         <div class="card-head" style="margin-bottom:6px;">
           <div style="display:flex;align-items:center;gap:7px;">
             <span id="sseFeedDot" class="pulse-dot"></span>
-            <h3 id="sseFeedTitle" class="card-title" style="font-size:13px;color:#bae6fd;">Live SSE Reasoning Feed</h3>
+            <h3 id="sseFeedTitle" class="card-title" style="font-size:13px;color:#bae6fd;">Deep Audit (3/7): North Dakota St Bison at Drake Bulldogs</h3>
           </div>
           <div style="display:flex;align-items:center;gap:6px;">
-            <span id="sseChunkBadge" class="pill-mini pill-sky">0 chunks</span>
+            <span id="sseChunkBadge" class="pill-mini pill-sky">1 chunks</span>
             <button type="button" id="btnToggleSseFeed" class="btn btn-sm btn-ghost">Hide</button>
           </div>
         </div>
         <div id="sseQueriesWrap" class="query-chips hidden"></div>
         <div id="sseBodyWrap">
-          <div id="sseThoughtStream" class="stream-box thin-scroll">Waiting for flagship reasoning stream...</div>
+          <div id="sseThoughtStream" class="stream-box thin-scroll">**Initiating the Audit**
+
+I'm diving into this market-first quantitative college basketball handicapping audit. It's November 28th, 2026, and I'm starting with a focus on the North Dakota St Bison. The tip-off was an hour and ten minutes ago. I'm ready to begin.
+
+
+</div>
         </div>
       </div>
 
@@ -1416,29 +1420,29 @@
       <div class="section-bar">
         <div id="verifiedCardHeader" class="section-title">Today's Verified Card (&gt;5.0% Edge) — 0 Plays</div>
         <div style="display:flex;align-items:center;gap:6px;">
-          <span id="slateDateBadge" class="pill-mini pill-sky">Slate: --</span>
+          <span id="slateDateBadge" class="pill-mini pill-sky">Slate: 2026-11-28</span>
           <button type="button" id="btnCopyCardSummary" class="btn btn-sm btn-ghost">Copy Card</button>
         </div>
       </div>
 
       <!-- Verified Plays List -->
-      <div id="verifiedPicksList" class="picks-stack"></div>
+      <div id="verifiedPicksList" class="picks-stack"><div class="empty-state"><h3>No Verified Plays Above &gt;5.0% Edge</h3><p>Tap <strong style="color:var(--emerald-bright);">Run Deep Scan</strong> above to run live DraftKings odds + Market-First flagship reasoning, or import a JSON card in <strong>Setup &amp; Bridge</strong>.</p></div></div>
 
       <!-- Collapsible Audit / Rejected Tray -->
       <div class="card" style="padding:10px;">
         <button type="button" id="btnToggleAudit" class="audit-toggle">
           <span style="display:flex;align-items:center;gap:8px;">
-            <span id="auditCountPill" class="pill-mini pill-red">0</span>
+            <span id="auditCountPill" class="pill-mini pill-red">2</span>
             <span>Audit / Rejected Tray (Market-First &amp; Floor Filters)</span>
           </span>
-          <span id="auditArrow" class="mono" style="font-size:11px;color:var(--text-dim);">Show &#9662;</span>
+          <span id="auditArrow" class="mono" style="font-size:11px;color:var(--text-dim);">Show ▾</span>
         </button>
-        <div id="auditList" class="audit-list hidden"></div>
+        <div id="auditList" class="audit-list hidden"><div class="audit-item"><div class="audit-item-top"><div><div style="font-size:12.5px;font-weight:800;color:#e2e8f0;">Creighton Bluejays at Louisville Cardinals — <span class="mono">Audit Error (-110)</span></div><div class="mono" style="font-size:10.5px;color:var(--text-dim);margin-top:2px;">Model: 50.0% vs DK Imp: 52.4% • Fair: N/A</div></div><div class="badge-row"><span class="pill-mini pill-red">✗ Injury/Form Contradiction</span><span class="pill-mini pill-amber">+0.0%</span></div></div><div class="reject-reason"><strong>Reason:</strong> Load failed</div></div><div class="audit-item"><div class="audit-item-top"><div><div style="font-size:12.5px;font-weight:800;color:#e2e8f0;">Buffalo Bulls at Towson Tigers — <span class="mono">Audit Error (-110)</span></div><div class="mono" style="font-size:10.5px;color:var(--text-dim);margin-top:2px;">Model: 50.0% vs DK Imp: 52.4% • Fair: N/A</div></div><div class="badge-row"><span class="pill-mini pill-red">✗ Injury/Form Contradiction</span><span class="pill-mini pill-amber">+0.0%</span></div></div><div class="reject-reason"><strong>Reason:</strong> Empty model response</div></div></div>
       </div>
     </section>
 
     <!-- ==================== TAB 2: SETUP & BRIDGE ==================== -->
-    <section id="tabSetup" class="tab-panel hidden">
+    <section id="tabSetup" class="tab-panel">
 
       <!-- 1. Dual-Vault API Keys -->
       <div class="card card-emerald">
@@ -1447,14 +1451,14 @@
             <h2 class="card-title">Dual-Vault API Keys &amp; Auto-Migration</h2>
             <p class="card-sub">Backed up in dual localStorage vaults so Clear Cache never erases your keys.</p>
           </div>
-          <span id="vaultStatusBadge" class="pill-mini pill-emerald">Vault Ready</span>
+          <span id="vaultStatusBadge" class="pill-mini pill-emerald">Migrated ✓</span>
         </div>
 
         <div class="form-grid form-grid-2">
           <div class="field">
             <label for="inpOddsKey">The Odds API Key (DraftKings NCAAB)</label>
             <div class="input-row">
-              <input type="password" id="inpOddsKey" class="input mono" placeholder="32-char Odds API key..." autocomplete="off" />
+              <input type="password" id="inpOddsKey" class="input mono" placeholder="32-char Odds API key..." autocomplete="off">
               <button type="button" class="btn btn-sm btn-ghost" data-toggle-secret="inpOddsKey">Show</button>
             </div>
           </div>
@@ -1462,7 +1466,7 @@
           <div class="field">
             <label for="inpGeminiKey">Google Gemini API Key (Billed)</label>
             <div class="input-row">
-              <input type="password" id="inpGeminiKey" class="input mono" placeholder="AIzaSy..." autocomplete="off" />
+              <input type="password" id="inpGeminiKey" class="input mono" placeholder="AIzaSy..." autocomplete="off">
               <button type="button" class="btn btn-sm btn-ghost" data-toggle-secret="inpGeminiKey">Show</button>
             </div>
           </div>
@@ -1519,19 +1523,19 @@
             <h2 class="card-title">AI Sync &amp; DraftKings Bridge</h2>
             <p class="card-sub">Copy the full live pre-tip DraftKings slate in 1 tap or import a verified JSON card.</p>
           </div>
-          <span class="pill-mini pill-amber">Cached: <span id="cachedSlateCount">0</span></span>
+          <span class="pill-mini pill-amber">Cached: <span id="cachedSlateCount">38</span></span>
         </div>
 
         <div class="btn-row" style="margin-top:0;">
-          <button type="button" id="btnFetchCopyRawDk" class="btn btn-sm btn-amber">&#9889; Fetch &amp; Copy Raw DK Slate</button>
-          <button type="button" id="btnCopyCachedDk" class="btn btn-sm btn-sky">&#128203; Copy Cached DK Slate</button>
+          <button type="button" id="btnFetchCopyRawDk" class="btn btn-sm btn-amber">⚡ Fetch &amp; Copy Raw DK Slate</button>
+          <button type="button" id="btnCopyCachedDk" class="btn btn-sm btn-sky">📋 Copy Cached DK Slate</button>
         </div>
 
         <div id="rawDkBridgeStatus" class="test-output hidden" style="margin-top:8px;"></div>
 
         <div class="field" style="margin-top:10px;">
           <label for="txtImportJson">Import JSON Card (Array of Picks)</label>
-          <textarea id="txtImportJson" rows="4" class="textarea" placeholder='[{"matchup":"Creighton vs. Louisville","pick":"Creighton +6.5","odds":-105,"model_fair_line":"LOU -3.8","model_prob":58.5,"edge_pct":7.3,"consensus_note":"Beats consensus (+6.0)","thesis":"..."}]'></textarea>
+          <textarea id="txtImportJson" rows="4" class="textarea" placeholder="[{&quot;matchup&quot;:&quot;Creighton vs. Louisville&quot;,&quot;pick&quot;:&quot;Creighton +6.5&quot;,&quot;odds&quot;:-105,&quot;model_fair_line&quot;:&quot;LOU -3.8&quot;,&quot;model_prob&quot;:58.5,&quot;edge_pct&quot;:7.3,&quot;consensus_note&quot;:&quot;Beats consensus (+6.0)&quot;,&quot;thesis&quot;:&quot;...&quot;}]"></textarea>
         </div>
 
         <div class="btn-row">
@@ -1544,7 +1548,7 @@
       <div class="card">
         <div class="card-head">
           <div>
-            <h2 class="card-title">&#128640; 1-Tap GitHub Direct Deploy</h2>
+            <h2 class="card-title">🚀 1-Tap GitHub Direct Deploy</h2>
             <p class="card-sub">Push this exact <span class="mono">v6.1</span> HTML directly to GitHub Pages via Contents API.</p>
           </div>
         </div>
@@ -1553,33 +1557,33 @@
           <div class="field">
             <label for="inpGhPat">GitHub Personal Access Token (repo scope)</label>
             <div class="input-row">
-              <input type="password" id="inpGhPat" class="input mono" placeholder="ghp_... or github_pat_..." autocomplete="off" />
+              <input type="password" id="inpGhPat" class="input mono" placeholder="ghp_... or github_pat_..." autocomplete="off">
               <button type="button" class="btn btn-sm btn-ghost" data-toggle-secret="inpGhPat">Show</button>
             </div>
           </div>
 
           <div class="field">
             <label for="inpGhRepo">Owner / Repo</label>
-            <input type="text" id="inpGhRepo" class="input mono" value="Random228967/Cbb-" placeholder="Random228967/Cbb-" />
+            <input type="text" id="inpGhRepo" class="input mono" value="Random228967/Cbb-" placeholder="Random228967/Cbb-">
           </div>
         </div>
 
         <div class="form-grid form-grid-2" style="margin-top:8px;">
           <div class="field">
             <label for="inpGhBranch">Branch</label>
-            <input type="text" id="inpGhBranch" class="input mono" value="main" placeholder="main" />
+            <input type="text" id="inpGhBranch" class="input mono" value="main" placeholder="main">
           </div>
 
           <div class="field">
             <label for="inpGhPath">File Path</label>
-            <input type="text" id="inpGhPath" class="input mono" value="index.html" placeholder="index.html" />
+            <input type="text" id="inpGhPath" class="input mono" value="index.html" placeholder="index.html">
           </div>
         </div>
 
         <div class="btn-row">
-          <button type="button" id="btnDeployGithub" class="btn btn-amber">&#128640; Deploy Current HTML to GitHub</button>
+          <button type="button" id="btnDeployGithub" class="btn btn-amber" disabled="">🚀 Deploy Current HTML to GitHub</button>
         </div>
-        <div id="ghDeployStatus" class="test-output hidden"></div>
+        <div id="ghDeployStatus" class="test-output">Fetching current SHA from Random228967/Cbb-@main...</div>
       </div>
 
       <!-- 5. Collapsible Pipeline Telemetry & Diagnostic Log -->
@@ -1587,15 +1591,38 @@
         <div class="card-head" style="margin-bottom:0;">
           <button type="button" id="btnToggleTelemetry" style="display:flex;align-items:center;gap:8px;color:#fff;font-size:13.5px;font-weight:800;padding:0;">
             <span>Pipeline Telemetry &amp; Diagnostic Log</span>
-            <span id="telemetryChevron" class="mono" style="font-size:11px;color:var(--text-dim);">Show &#9662;</span>
+            <span id="telemetryChevron" class="mono" style="font-size:11px;color:var(--text-dim);">Hide ▴</span>
           </button>
           <div style="display:flex;gap:6px;">
             <button type="button" id="btnCopyTelemetry" class="btn btn-sm btn-ghost">Copy Log</button>
             <button type="button" id="btnClearTelemetry" class="btn btn-sm btn-ghost">Clear</button>
           </div>
         </div>
-        <div id="telemetryWrap" class="hidden">
-          <div id="telemetryLog" class="log-box thin-scroll">[v6.1 Boot] Initializing Market-First Deep Edge Engine...</div>
+        <div id="telemetryWrap" class="">
+          <div id="telemetryLog" class="log-box thin-scroll">[v6.1 Boot] Initializing Market-First Deep Edge Engine...
+[14:02:17] v6.1 ready. Zero external CDNs. Stage2=gemini-3.8-flash, Stage3=gemini-4-argon (Market-First Rules Active).
+[14:02:25] === START v6.1 MARKET-FIRST DEEP SCAN (November 28, 2026) ===
+[14:02:26] Stage 1 OK: 38 pre-tip DK games (1164ms, API left: 394)
+[14:02:26] Stage 2A Triage -&gt; gemini-3.8-flash [JSON]
+[14:02:50] Stage 2A OK: 7 candidates (24232ms via gemini-3.8-flash)
+[14:02:50] Stage 2B News Radar -&gt; gemini-3.8-flash [google_search]
+[14:03:10] Stage 2B OK: 3 news hits (19876ms, 4 search queries)
+[14:03:10] Stage 2 merged 7 finalist(s) for Stage 3 Market-First SSE audit.
+[14:03:10] Stage 3 SSE -&gt; gemini-4-argon (HIGH + google_search) | Creighton Bluejays at Louisville Cardinals
+[14:04:25] Stage 3 SSE failed on gemini-4-argon: Load failed
+[14:04:25] Stage 3 SSE -&gt; gemini-4-carbon (HIGH + google_search) | Creighton Bluejays at Louisville Cardinals
+[14:05:08] Stage 3 SSE failed on gemini-4-carbon: Load failed
+[14:05:08] Stage 3 SSE -&gt; gemini-4-neon (HIGH + google_search) | Creighton Bluejays at Louisville Cardinals
+[14:05:24] Stage 3 SSE failed on gemini-4-neon: Load failed
+[14:05:24] Stage 3 SSE -&gt; gemini-3.8-flash (HIGH + google_search) | Creighton Bluejays at Louisville Cardinals
+[14:05:38] Stage 3 SSE failed on gemini-3.8-flash: Load failed
+[14:05:38] Finalist error on Creighton Bluejays at Louisville Cardinals: Load failed
+[14:05:38] Stage 3 SSE -&gt; gemini-4-argon (HIGH + google_search) | Buffalo Bulls at Towson Tigers
+[14:07:12] Finalist error on Buffalo Bulls at Towson Tigers: Empty model response
+[14:07:12] Stage 3 SSE -&gt; gemini-4-argon (HIGH + google_search) | North Dakota St Bison at Drake Bulldogs
+[14:10:24] Stage 3 SSE failed on gemini-4-argon: SSE chunk watchdog timed out (65s idle) (gemini-4-argon)
+[14:10:24] Stage 3 SSE -&gt; gemini-4-carbon (HIGH + google_search) | North Dakota St Bison at Drake Bulldogs
+[14:10:31] Scan stopped by user.</div>
         </div>
       </div>
     </section>
@@ -1604,13 +1631,13 @@
   <!-- ==================== FIXED 2-TAB BOTTOM NAVIGATION ==================== -->
   <nav class="bottom-nav" aria-label="Main navigation">
     <div class="bottom-nav-inner">
-      <button type="button" class="nav-btn active" data-tab="tabScanner">
-        <span>&#9889;</span>
+      <button type="button" class="nav-btn" data-tab="tabScanner">
+        <span>⚡</span>
         <span>Deep Scanner</span>
         <span id="navPlayBadge" class="pill-mini pill-emerald">0</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="tabSetup">
-        <span>&#9881;&#65039;</span>
+      <button type="button" class="nav-btn active" data-tab="tabSetup">
+        <span>⚙️</span>
         <span>Setup &amp; Bridge</span>
       </button>
     </div>
@@ -1621,33 +1648,33 @@
     <div class="modal-card">
       <div class="modal-head">
         <h3 id="riskModalTitle" class="modal-title">Edit Bankroll &amp; Sizing Rules</h3>
-        <button type="button" id="btnCloseRiskModal" class="btn btn-sm btn-ghost">&times;</button>
+        <button type="button" id="btnCloseRiskModal" class="btn btn-sm btn-ghost">×</button>
       </div>
 
       <div class="form-grid form-grid-2">
         <div class="field">
           <label for="mBankroll">Rolling Bankroll ($)</label>
-          <input type="number" id="mBankroll" class="input mono" min="0" step="0.01" />
+          <input type="number" id="mBankroll" class="input mono" min="0" step="0.01">
         </div>
         <div class="field">
           <label for="mBudget">Daily Budget ($)</label>
-          <input type="number" id="mBudget" class="input mono" min="0" step="0.50" />
+          <input type="number" id="mBudget" class="input mono" min="0" step="0.50">
         </div>
         <div class="field">
           <label for="mMaxBet">Max Single Bet Cap ($)</label>
-          <input type="number" id="mMaxBet" class="input mono" min="0" step="0.50" />
+          <input type="number" id="mMaxBet" class="input mono" min="0" step="0.50">
         </div>
         <div class="field">
           <label for="mEdgeFloor">Edge Floor (%)</label>
-          <input type="number" id="mEdgeFloor" class="input mono" min="0" max="35" step="0.1" />
+          <input type="number" id="mEdgeFloor" class="input mono" min="0" max="35" step="0.1">
         </div>
         <div class="field">
           <label for="mRounding">Stake Rounding ($)</label>
-          <input type="number" id="mRounding" class="input mono" min="0.01" max="25" step="0.01" />
+          <input type="number" id="mRounding" class="input mono" min="0.01" max="25" step="0.01">
         </div>
         <div class="field">
           <label for="mMaxFinalists">Max Finalists (4-8)</label>
-          <input type="number" id="mMaxFinalists" class="input mono" min="4" max="8" step="1" />
+          <input type="number" id="mMaxFinalists" class="input mono" min="4" max="8" step="1">
         </div>
       </div>
 
@@ -1662,14 +1689,14 @@
   <div id="clearCacheModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="clearCacheTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 id="clearCacheTitle" class="modal-title">&#129529; Clear Browser &amp; App Cache?</h3>
-        <button type="button" id="btnCancelClearCache" class="btn btn-sm btn-ghost">&times;</button>
+        <h3 id="clearCacheTitle" class="modal-title">🧹 Clear Browser &amp; App Cache?</h3>
+        <button type="button" id="btnCancelClearCache" class="btn btn-sm btn-ghost">×</button>
       </div>
       <p style="margin:0;font-size:12.5px;color:#cbd5e1;line-height:1.5;">
         This will delete browser Cache Storage, unregister any Service Workers, wipe <span class="mono">sessionStorage</span> and cached slates/scans, and reload the freshest build from GitHub Pages.
       </p>
       <div style="padding:9px 11px;border-radius:10px;border:1px solid var(--emerald-border);background:var(--emerald-bg);font-size:12px;font-weight:700;color:#a7f3d0;">
-        &#10003; Your API keys &amp; bankroll settings will be preserved.
+        ✓ Your API keys &amp; bankroll settings will be preserved.
       </div>
       <div class="btn-row" style="margin-top:2px;">
         <button type="button" id="btnCancelClearCache2" class="btn btn-ghost" style="flex:1;">Cancel</button>
@@ -3796,5 +3823,5 @@
       });
     })();
   </script>
-</body>
-</html>
+
+</body></html>
