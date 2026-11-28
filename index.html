@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>CBB High-Edge Engine v4.5</title>
+  <title>CBB High-Edge Engine v5.0</title>
 
   <!-- iOS Safari Home Screen Full-Screen PWA Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -84,7 +84,7 @@
           <div>
             <div class="flex items-center gap-1.5">
               <h1 class="text-base font-extrabold tracking-tight text-white leading-tight">CBB High-Edge Engine</h1>
-              <span class="rounded-md border border-emerald-400/50 bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-black text-emerald-300">v4.5</span>
+              <span class="rounded-md border border-emerald-400/60 bg-emerald-500/25 px-1.5 py-0.5 font-mono text-[10px] font-black text-emerald-300">v5.0</span>
             </div>
             <div class="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
               <span id="liveClockBadge" class="font-mono">--</span>
@@ -102,7 +102,7 @@
           <button type="button" id="btnClearCard" class="inline-flex min-h-[36px] items-center justify-center rounded-xl border border-rose-500/40 bg-rose-500/15 px-2.5 py-1.5 text-xs font-bold text-rose-300 active:scale-95">
             Clear Card
           </button>
-          <button type="button" id="btnCheckUpdate" class="inline-flex min-h-[36px] items-center justify-center rounded-xl border border-amber-500/40 bg-amber-500/15 px-2.5 py-1.5 text-xs font-bold text-amber-300 active:scale-95" title="Force reload bypassing iOS/GitHub Pages cache">
+          <button type="button" id="btnCheckUpdate" class="inline-flex min-h-[36px] items-center justify-center rounded-xl border border-amber-500/40 bg-amber-500/15 px-2.5 py-1.5 text-xs font-bold text-amber-300 active:scale-95" title="Reload bypassing iOS/GitHub Pages cache">
             &#8635; Check Update
           </button>
           <button type="button" id="btnOpenApiModal" class="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-sky-500/40 bg-sky-500/15 px-2.5 py-1.5 text-xs font-bold text-sky-300 active:scale-95">
@@ -115,14 +115,14 @@
         </div>
       </div>
 
-      <!-- 4-Card Tappable KPI Grid -->
+      <!-- 4 Editable KPI Cards -->
       <div class="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
         <button type="button" data-open-inline-budget class="group rounded-xl border border-slate-800 bg-obsidian-surface px-2.5 py-1.5 text-left transition hover:border-emerald-500/50 active:scale-[0.98]">
           <div class="flex items-center justify-between text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
             <span>Rolling Bankroll</span>
             <span class="text-emerald-400/70 group-hover:text-emerald-300">&#9998;</span>
           </div>
-          <div id="kpiBankroll" class="mt-0.5 font-mono text-sm font-extrabold text-emerald-400">$100.00</div>
+          <div id="kpiBankroll" class="mt-0.5 font-mono text-sm font-extrabold text-emerald-400">$157.19</div>
         </button>
 
         <button type="button" data-open-inline-budget class="group rounded-xl border border-slate-800 bg-obsidian-surface px-2.5 py-1.5 text-left transition hover:border-sky-500/50 active:scale-[0.98]">
@@ -130,7 +130,7 @@
             <span>Daily Budget</span>
             <span class="text-sky-400/70 group-hover:text-sky-300">&#9998;</span>
           </div>
-          <div id="kpiDailyBudget" class="mt-0.5 font-mono text-sm font-extrabold text-sky-300">$25.00</div>
+          <div id="kpiDailyBudget" class="mt-0.5 font-mono text-sm font-extrabold text-sky-300">$90.00</div>
         </button>
 
         <button type="button" data-open-inline-budget class="group rounded-xl border border-slate-800 bg-obsidian-surface px-2.5 py-1.5 text-left transition hover:border-amber-500/50 active:scale-[0.98]">
@@ -138,7 +138,7 @@
             <span>Avg Card Edge</span>
             <span class="text-amber-400/70 group-hover:text-amber-300">&#9998;</span>
           </div>
-          <div id="kpiAvgEdge" class="mt-0.5 font-mono text-sm font-extrabold text-amber-300">+0.0%</div>
+          <div id="kpiAvgEdge" class="mt-0.5 font-mono text-sm font-extrabold text-amber-300">+6.0%</div>
         </button>
 
         <button type="button" data-open-inline-budget class="group rounded-xl border border-slate-800 bg-obsidian-surface px-2.5 py-1.5 text-left transition hover:border-teal-500/50 active:scale-[0.98]">
@@ -146,7 +146,7 @@
             <span>Budget Remaining</span>
             <span class="text-teal-400/70 group-hover:text-teal-300">&#9998;</span>
           </div>
-          <div id="kpiBudgetRemaining" class="mt-0.5 font-mono text-sm font-extrabold text-slate-100">$25.00 <span class="text-[10px] font-semibold text-slate-400">/ $25.00</span></div>
+          <div id="kpiBudgetRemaining" class="mt-0.5 font-mono text-sm font-extrabold text-slate-100">$0.00 <span class="text-[10px] font-semibold text-slate-400">/ $90.00</span></div>
         </button>
       </div>
     </div>
@@ -163,7 +163,7 @@
         <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-extrabold text-emerald-300">Edit Budget &amp; Risk Parameters</h2>
-            <p class="text-[11px] text-slate-400">100% editable — recalculates active pre-tip stakes, unit size, and payouts live.</p>
+            <p class="text-[11px] text-slate-400">100% editable — recalculates pre-tip stakes, caps, and payouts live.</p>
           </div>
           <div class="flex items-center gap-1.5">
             <button type="button" id="btnInlineResetDefaults" class="min-h-[32px] rounded-lg border border-slate-700 bg-obsidian-deep px-2.5 py-1 text-[11px] font-bold text-slate-300 active:scale-95">
@@ -177,8 +177,8 @@
 
         <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
           <div class="flex flex-col gap-1">
-            <label for="inlineStartingBankroll" class="text-[10.5px] font-bold text-slate-300">Starting Bankroll ($)</label>
-            <input type="number" id="inlineStartingBankroll" min="0" step="1" class="rounded-xl border border-slate-700 bg-obsidian-deep px-2.5 py-2 font-mono text-xs font-extrabold text-white outline-none focus:border-emerald-400" />
+            <label for="inlineStartingBankroll" class="text-[10.5px] font-bold text-slate-300">Rolling Bankroll Base ($)</label>
+            <input type="number" id="inlineStartingBankroll" min="0" step="0.01" class="rounded-xl border border-slate-700 bg-obsidian-deep px-2.5 py-2 font-mono text-xs font-extrabold text-white outline-none focus:border-emerald-400" />
           </div>
           <div class="flex flex-col gap-1">
             <label for="inlineDailyBudget" class="text-[10.5px] font-bold text-sky-300">Daily Budget Cap ($)</label>
@@ -189,7 +189,7 @@
             <input type="number" id="inlineMaxSingleBet" min="0" step="0.50" placeholder="No cap" class="rounded-xl border border-amber-500/50 bg-obsidian-deep px-2.5 py-2 font-mono text-xs font-extrabold text-amber-200 outline-none focus:border-amber-400" />
           </div>
           <div class="flex flex-col gap-1">
-            <label for="inlineUnitPct" class="text-[10.5px] font-bold text-slate-300">Base Unit (%) &bull; <span id="inlineUnitPreview" class="font-mono text-emerald-400">1u = $2.00</span></label>
+            <label for="inlineUnitPct" class="text-[10.5px] font-bold text-slate-300">Base Unit (%) &bull; <span id="inlineUnitPreview" class="font-mono text-emerald-400">1u = $3.14</span></label>
             <input type="number" id="inlineUnitPct" min="0.1" max="50" step="0.25" class="rounded-xl border border-slate-700 bg-obsidian-deep px-2.5 py-2 font-mono text-xs font-extrabold text-white outline-none focus:border-emerald-400" />
           </div>
           <div class="flex flex-col gap-1">
@@ -201,30 +201,19 @@
             <input type="number" id="inlineStakeRounding" min="0.01" max="50" step="0.01" class="rounded-xl border border-slate-700 bg-obsidian-deep px-2.5 py-2 font-mono text-xs font-extrabold text-white outline-none focus:border-emerald-400" />
           </div>
         </div>
-
-        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-2">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[10px] font-bold uppercase text-slate-400">Quick Round:</span>
-            <button type="button" data-round-preset="0.01" class="rounded-lg border border-slate-700 bg-obsidian-deep px-2 py-1 font-mono text-[10.5px] font-bold text-slate-300 active:scale-95">$0.01</button>
-            <button type="button" data-round-preset="0.25" class="rounded-lg border border-slate-700 bg-obsidian-deep px-2 py-1 font-mono text-[10.5px] font-bold text-slate-300 active:scale-95">$0.25</button>
-            <button type="button" data-round-preset="0.50" class="rounded-lg border border-slate-700 bg-obsidian-deep px-2 py-1 font-mono text-[10.5px] font-bold text-slate-300 active:scale-95">$0.50</button>
-            <button type="button" data-round-preset="1.00" class="rounded-lg border border-slate-700 bg-obsidian-deep px-2 py-1 font-mono text-[10.5px] font-bold text-slate-300 active:scale-95">$1.00</button>
-          </div>
-          <span id="inlineCapStatusHint" class="font-mono text-[10.5px] text-slate-400">Single-Bet Cap: $6.50</span>
-        </div>
       </div>
 
-      <!-- 3-STAGE PARALLEL QUANT PIPELINE CARD -->
+      <!-- 2-STAGE 1-CALL QUANT ENGINE CARD -->
       <div class="rounded-2xl border border-emerald-500/40 bg-gradient-to-br from-emerald-500/10 via-obsidian-surface to-teal-500/10 p-3.5 shadow-xl">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-sm font-extrabold text-white">3-Stage Parallel Quant Pipeline</h2>
-              <span class="rounded-full border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-sky-300">10/2 iOS-Safe Funnel</span>
-              <span id="pipelineActiveModelBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300">Model: gemini-flash-latest</span>
+              <h2 class="text-sm font-extrabold text-white">2-Stage 1-Call Quant Engine</h2>
+              <span class="rounded-full border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-sky-300">1-Call Fast Mode (45s)</span>
+              <span id="pipelineActiveModelBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300">Model: gemini-3.5-flash-lite</span>
             </div>
             <p class="mt-1 text-[11.5px] leading-snug text-slate-400">
-              Self-healing Gemini fallback + <code class="font-mono text-emerald-300">ListModels</code> auto-discovery. Pass 1 math triage (10/batch, strict JSON) + 1-call Injury Radar &rarr; Pass 2 grounded search (2/batch). Zero silent +0.0% fallbacks.
+              Stage 1 pulls live DraftKings spreads &amp; totals &rarr; Stage 2 evaluates the entire slate in <strong>1 single JSON call</strong> with low-latency thinking config. Zero multi-batching, zero iOS timeouts.
             </p>
           </div>
           <button type="button" id="btnMainRunAnalysis" class="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-emerald-400 bg-gradient-to-b from-emerald-500 to-emerald-600 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 active:scale-[0.98] disabled:opacity-50 sm:w-auto">
@@ -232,7 +221,7 @@
           </button>
         </div>
 
-        <!-- Scope Toggle (Today Only vs Next 24 Hours) + Live Stopwatch -->
+        <!-- Scope Toggle + Elapsed Timer -->
         <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-obsidian-bg/80 p-2">
           <div class="inline-flex rounded-lg border border-slate-700 bg-obsidian-deep p-0.5" role="group" aria-label="Slate Date Scope">
             <button type="button" id="btnScopeToday" class="min-h-[34px] rounded-md px-3 py-1 text-[11px] font-extrabold transition">
@@ -266,21 +255,32 @@
               <span>Stage 1: DraftKings Odds</span>
               <span id="step1State" class="font-mono text-slate-400">Ready</span>
             </div>
-            <div id="step1Detail" class="mt-1 text-slate-400">Pre-tip lines via The Odds API</div>
+            <div id="step1Detail" class="mt-1 text-slate-400">Pre-tip spreads &amp; totals via Odds API</div>
           </div>
           <div id="step2Box" class="rounded-xl border border-slate-800 bg-obsidian-bg/80 p-2.5 text-[11px]">
             <div class="flex items-center justify-between font-extrabold text-slate-200">
-              <span>Stage 2: 2-Pass Funnel</span>
+              <span>Stage 2: 1-Call Gemini Analysis</span>
               <span id="step2State" class="font-mono text-slate-400">Ready</span>
             </div>
-            <div id="step2Detail" class="mt-1 text-slate-400">Pass 1 (10/b) + Radar &rarr; Pass 2 (2/b grounded)</div>
+            <div id="step2Detail" class="mt-1 text-slate-400">Single JSON request • 45s timeout • Auto-fallback</div>
           </div>
           <div id="step3Box" class="rounded-xl border border-slate-800 bg-obsidian-bg/80 p-2.5 text-[11px]">
             <div class="flex items-center justify-between font-extrabold text-slate-200">
               <span>Stage 3: Edge &amp; Sizing</span>
               <span id="step3State" class="font-mono text-emerald-400">Enforced</span>
             </div>
-            <div id="step3Detail" class="mt-1 text-slate-400">Dynamic sizing using your editable limits</div>
+            <div id="step3Detail" class="mt-1 text-slate-400">&gt;5.0% edge • Max $35.00/bet • $90.00/day</div>
+          </div>
+        </div>
+
+        <!-- Expandable Pipeline Telemetry Log -->
+        <div class="mt-2.5">
+          <button type="button" id="btnTogglePipelineLog" class="flex w-full items-center justify-between rounded-lg border border-slate-800 bg-obsidian-bg/70 px-2.5 py-1.5 font-mono text-[10.5px] font-bold text-slate-400 hover:text-slate-200">
+            <span>Telemetry Log (1-Call Engine Diagnostics)</span>
+            <span id="telemetryChevron">Show &#9662;</span>
+          </button>
+          <div id="pipelineLogInlineWrap" class="mt-1.5 hidden">
+            <div id="pipelineLogInline" class="max-h-36 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-800 bg-black/75 p-2.5 font-mono text-[10.5px] leading-relaxed text-slate-300">[v5.0 Ready] 1-Call Fast Mode initialized (gemini-3.5-flash-lite, 45s timeout).</div>
           </div>
         </div>
 
@@ -294,21 +294,19 @@
           </button>
         </div>
 
-        <!-- PROMINENT RED BATCH FAILED / TIMED OUT DIAGNOSTICS BANNER -->
-        <div id="batchFailureBanner" class="mt-2.5 hidden flex-col gap-2 rounded-xl border-2 border-rose-500/70 bg-rose-950/60 p-3 shadow-lg">
+        <!-- RED DIAGNOSTICS BANNER (ZERO SILENT +0.0% FALLBACKS) -->
+        <div id="scanErrorBanner" class="mt-2.5 hidden flex-col gap-2 rounded-xl border-2 border-rose-500/70 bg-rose-950/60 p-3 shadow-lg">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs font-extrabold text-rose-200" id="batchFailureTitle">
-              &#9888;&#65039; Batch Failed / Timed Out — Retry Failed
-            </div>
-            <span id="batchFailureCountBadge" class="rounded-full border border-rose-400/50 bg-rose-500/25 px-2 py-0.5 font-mono text-[10px] font-extrabold text-rose-200">0 failed</span>
+            <div class="text-xs font-extrabold text-rose-200">&#9888;&#65039; 1-Call Scan Failed — Zero Silent +0.0% Fallbacks</div>
+            <span id="scanErrorCodeBadge" class="rounded-full border border-rose-400/50 bg-rose-500/25 px-2 py-0.5 font-mono text-[10px] font-extrabold text-rose-200">Error</span>
           </div>
-          <div id="batchFailureDetails" class="max-h-28 overflow-y-auto rounded-lg border border-rose-500/30 bg-black/50 p-2 font-mono text-[10.5px] leading-relaxed text-rose-200"></div>
+          <div id="scanErrorDetail" class="max-h-28 overflow-y-auto rounded-lg border border-rose-500/30 bg-black/50 p-2 font-mono text-[10.5px] leading-relaxed text-rose-200"></div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" id="btnRetryFailedBatches" class="min-h-[36px] rounded-lg border border-rose-400 bg-rose-500 px-3 py-1 text-xs font-extrabold text-white active:scale-95">
-              &#128260; Retry Failed Batch(es)
+            <button type="button" id="btnRetryScan" class="min-h-[36px] rounded-lg border border-rose-400 bg-rose-500 px-3 py-1 text-xs font-extrabold text-white active:scale-95">
+              &#128260; Retry Scan
             </button>
-            <button type="button" id="btnRunNoGroundingFallback" class="min-h-[36px] rounded-lg border border-amber-400/50 bg-amber-500/20 px-3 py-1 text-xs font-bold text-amber-200 active:scale-95">
-              Retry Without Web Grounding
+            <button type="button" id="btnErrorCopyRawDk" class="min-h-[36px] rounded-lg border border-sky-400/50 bg-sky-500/20 px-3 py-1 text-xs font-bold text-sky-200 active:scale-95">
+              &#128203; Copy Raw DK Slate for Gemini Chat
             </button>
           </div>
         </div>
@@ -320,8 +318,8 @@
           <div class="flex flex-wrap items-center gap-2">
             <label for="selectSizingMode" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sizing:</label>
             <select id="selectSizingMode" class="rounded-lg border border-slate-700 bg-obsidian-deep px-2.5 py-1.5 font-mono text-xs font-bold text-slate-100 outline-none focus:border-emerald-500">
-              <option value="half-kelly">Half-Kelly</option>
               <option value="edge-weighted">Edge-Weighted</option>
+              <option value="half-kelly">Half-Kelly</option>
             </select>
             <button type="button" id="btnToggleInlineBudget" class="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-extrabold text-emerald-300 active:scale-95">
               <span>&#9998; Edit Budget</span>
@@ -331,7 +329,7 @@
             </button>
           </div>
           <div id="unitCapHint" class="font-mono text-[11px] font-semibold text-slate-400">
-            1u = $2.00 &bull; Daily Cap: $25.00 &bull; Max Bet: $6.50 &bull; Round: $0.50
+            1u = $3.14 &bull; Daily Cap: $90.00 &bull; Max Bet: $35.00 &bull; Round: $0.50
           </div>
         </div>
       </div>
@@ -374,13 +372,16 @@
           <h2 class="text-sm font-extrabold text-white">Pick Tracker &amp; CLV</h2>
           <div class="flex flex-wrap gap-1.5">
             <button type="button" id="btnRefreshAutoGrade" class="min-h-[36px] rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-extrabold text-sky-300 active:scale-95 disabled:opacity-50">
-              &#128260; Refresh &amp; Auto-Grade Scores
+              &#128260; Auto-Grade Scores
             </button>
             <button type="button" id="btnToggleManualForm" class="min-h-[36px] rounded-xl border border-emerald-400 bg-emerald-500 px-3 py-1.5 text-xs font-extrabold text-slate-950 active:scale-95">
-              + Log Manual Pick
+              + Log Manual
+            </button>
+            <button type="button" id="btnExportCsv" class="min-h-[36px] rounded-xl border border-teal-500/40 bg-teal-500/15 px-2.5 py-1.5 text-xs font-bold text-teal-300 active:scale-95">
+              CSV
             </button>
             <button type="button" id="btnExportFromTracker" class="min-h-[36px] rounded-xl border border-slate-700 bg-obsidian-deep px-2.5 py-1.5 text-xs font-bold text-slate-200 active:scale-95">
-              Export
+              JSON
             </button>
             <button type="button" id="btnImportLedger" class="min-h-[36px] rounded-xl border border-slate-700 bg-obsidian-deep px-2.5 py-1.5 text-xs font-bold text-slate-200 active:scale-95">
               Import
@@ -393,7 +394,7 @@
 
         <!-- Inline Clear Confirmation (No native confirm()) -->
         <div id="clearConfirmBar" class="mb-3 hidden flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 p-2.5 text-xs">
-          <span class="font-bold text-rose-200">Reset all tracked picks and restore rolling bankroll to starting bankroll?</span>
+          <span class="font-bold text-rose-200">Reset all tracked picks and restore bankroll to starting base?</span>
           <div class="flex gap-2">
             <button type="button" id="btnConfirmClearTracker" class="rounded-lg bg-rose-500 px-3 py-1 font-extrabold text-white">Yes, Clear</button>
             <button type="button" id="btnCancelClearTracker" class="rounded-lg border border-slate-600 bg-obsidian-deep px-3 py-1 font-bold text-slate-300">Cancel</button>
@@ -406,7 +407,7 @@
           <button type="button" id="btnDismissGradeBanner" class="rounded-md border border-slate-700 px-2 py-0.5 text-xs font-bold">&times;</button>
         </div>
 
-        <!-- Tracker 6-Metric Summary Grid (includes Win Rate & ROI) -->
+        <!-- Tracker 6-Metric Summary Grid -->
         <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
           <div class="rounded-xl border border-slate-800 bg-obsidian-deep p-2.5">
             <div class="text-[10px] font-bold uppercase text-slate-400">Record (W-L-P)</div>
@@ -426,7 +427,7 @@
           </div>
           <div class="rounded-xl border border-slate-800 bg-obsidian-deep p-2.5">
             <div class="text-[10px] font-bold uppercase text-slate-400">Rolling Bankroll</div>
-            <div id="trkRollingBankroll" class="mt-0.5 font-mono text-sm font-extrabold text-emerald-400">$100.00</div>
+            <div id="trkRollingBankroll" class="mt-0.5 font-mono text-sm font-extrabold text-emerald-400">$157.19</div>
           </div>
           <div class="rounded-xl border border-slate-800 bg-obsidian-deep p-2.5">
             <div class="text-[10px] font-bold uppercase text-slate-400">Avg CLV</div>
@@ -457,11 +458,11 @@
           </div>
           <div class="col-span-2 flex flex-col gap-1">
             <label for="mpMatchup" class="text-[11px] font-bold text-slate-400">Matchup</label>
-            <input type="text" id="mpMatchup" placeholder="e.g., North Texas vs. Boise State" required class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 text-xs text-white outline-none focus:border-emerald-500" />
+            <input type="text" id="mpMatchup" placeholder="e.g., Creighton vs. Louisville" required class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 text-xs text-white outline-none focus:border-emerald-500" />
           </div>
           <div class="flex flex-col gap-1">
             <label for="mpSelection" class="text-[11px] font-bold text-slate-400">Pick &amp; Line</label>
-            <input type="text" id="mpSelection" placeholder="e.g., Under 153.5" required class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 text-xs text-white outline-none focus:border-emerald-500" />
+            <input type="text" id="mpSelection" placeholder="e.g., Creighton +5.5" required class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 text-xs text-white outline-none focus:border-emerald-500" />
           </div>
           <div class="flex flex-col gap-1">
             <label for="mpMarket" class="text-[11px] font-bold text-slate-400">Market Type</label>
@@ -477,7 +478,7 @@
           </div>
           <div class="flex flex-col gap-1">
             <label for="mpStake" class="text-[11px] font-bold text-slate-400">Stake ($)</label>
-            <input type="number" id="mpStake" value="5.00" step="0.01" min="0" required class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
+            <input type="number" id="mpStake" value="25.00" step="0.50" min="0" required class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-xs text-white outline-none focus:border-emerald-500" />
           </div>
           <div class="flex flex-col gap-1">
             <label for="mpEdge" class="text-[11px] font-bold text-slate-400">Edge (%)</label>
@@ -508,9 +509,9 @@
       <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-3.5">
         <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm font-extrabold text-white">Pipeline Telemetry &amp; Diagnostics Log</h2>
-          <span id="telemetryModelBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">Model: gemini-flash-latest</span>
+          <span id="telemetryModelBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">Model: gemini-3.5-flash-lite</span>
         </div>
-        <div id="pipelineLogConsole" class="max-h-48 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-800 bg-black/70 p-2.5 font-mono text-[11px] leading-relaxed text-slate-300">[v4.5 Ready] Default model: gemini-flash-latest with self-healing ListModels discovery.</div>
+        <div id="pipelineLogConsole" class="max-h-48 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-800 bg-black/70 p-2.5 font-mono text-[11px] leading-relaxed text-slate-300">[v5.0 Ready] 1-Call Fast Mode initialized (gemini-3.5-flash-lite, 45s timeout).</div>
       </div>
 
       <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-3.5">
@@ -519,23 +520,34 @@
           <span class="rounded-full border border-sky-500/40 bg-sky-500/15 px-2.5 py-0.5 text-[10px] font-bold text-sky-300">Auto-Stamps Local Date</span>
         </div>
         <p class="mb-3 text-xs leading-relaxed text-slate-400">
-          Paste a JSON array of picks (or <code class="font-mono text-slate-200">{"slateReplace":[...]}</code>) to load onto Today's Card. Every imported pick is automatically stamped with today's local date and sized using your editable budget settings.
+          Copy the live raw DraftKings slate directly for Gemini chat, or paste a JSON array of picks below to load onto Today's Card. Every imported pick is automatically stamped with today's local date and sized using your editable budget.
         </p>
+
+        <!-- Primary Action Buttons including Fetch & Copy Raw DK Slate -->
         <div class="mb-2.5 flex flex-wrap gap-2">
-          <button type="button" id="btnCopyCardSummary" class="min-h-[36px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-extrabold text-emerald-300 active:scale-95">
-            Copy Current Card Summary
+          <button type="button" id="btnFetchCopyRawDk" class="min-h-[38px] rounded-xl border border-amber-400/70 bg-gradient-to-b from-amber-500/25 to-amber-600/20 px-3.5 py-1.5 text-xs font-extrabold text-amber-200 shadow active:scale-95 disabled:opacity-50">
+            &#9889; Fetch &amp; Copy Raw DK Slate
           </button>
-          <button type="button" id="btnCopyCardJson" class="min-h-[36px] rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-1.5 text-xs font-bold text-slate-300 active:scale-95">
+          <button type="button" id="btnCopyCachedRawDk" class="hidden min-h-[38px] rounded-xl border border-teal-500/50 bg-teal-500/15 px-3 py-1.5 text-xs font-extrabold text-teal-200 active:scale-95">
+            &#128203; Copy Cached DK Slate (<span id="cachedDkCount">0</span>)
+          </button>
+          <button type="button" id="btnCopyCardJson" class="min-h-[38px] rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-1.5 text-xs font-bold text-slate-200 active:scale-95">
             Copy Card JSON
           </button>
-          <button type="button" id="btnExportFromBridge" class="min-h-[36px] rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-bold text-sky-300 active:scale-95">
+          <button type="button" id="btnCopyCardSummary" class="min-h-[38px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-extrabold text-emerald-300 active:scale-95">
+            Copy Current Card Summary
+          </button>
+          <button type="button" id="btnExportFromBridge" class="min-h-[38px] rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-bold text-sky-300 active:scale-95">
             Export Ledger
           </button>
-          <button type="button" id="btnImportFromBridge" class="min-h-[36px] rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-1.5 text-xs font-bold text-slate-200 active:scale-95">
+          <button type="button" id="btnImportFromBridge" class="min-h-[38px] rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-1.5 text-xs font-bold text-slate-200 active:scale-95">
             Import Ledger
           </button>
         </div>
-        <textarea id="txtBridgeJson" rows="6" placeholder='Paste JSON array here: [{"matchup":"Team A vs. Team B","pick":"Team A -3.5","odds":-110,"edge":6.2,"modelFairLine":"Team A -6.0"}]' class="w-full rounded-xl border border-slate-700 bg-obsidian-deep p-3 font-mono text-xs text-slate-100 outline-none focus:border-emerald-500"></textarea>
+
+        <div id="rawDkCopyStatus" class="mb-2.5 hidden rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1.5 font-mono text-[11px] text-amber-200"></div>
+
+        <textarea id="txtBridgeJson" rows="6" placeholder='Paste JSON array here: [{"matchup":"Creighton vs. Louisville","pick":"Creighton +5.5","odds":-107,"edge":6.7,"modelFairLine":"Louisville -2.5"}]' class="w-full rounded-xl border border-slate-700 bg-obsidian-deep p-3 font-mono text-xs text-slate-100 outline-none focus:border-emerald-500"></textarea>
         <div class="mt-2.5 flex flex-wrap gap-2">
           <button type="button" id="btnMergeBridgeJson" class="min-h-[40px] rounded-xl border border-sky-400/50 bg-sky-500/20 px-4 py-2 text-xs font-extrabold text-sky-200 active:scale-95">
             Merge Into Today's Card
@@ -553,17 +565,17 @@
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-extrabold text-white">Budget &amp; Risk Configuration</h2>
-            <p class="text-[11px] text-slate-400">Zero fixed limits — edit any amount below to recalculate stakes live.</p>
+            <p class="text-[11px] text-slate-400">Zero two-wave restrictions — edit any amount below to recalculate stakes live.</p>
           </div>
           <button type="button" id="btnResetDefaultsRules" class="min-h-[34px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-xs font-extrabold text-emerald-300 active:scale-95">
-            Reset to Defaults ($100 / $25 / $6.50)
+            Reset Defaults ($157.19 / $90 / $35)
           </button>
         </div>
 
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <div class="flex flex-col gap-1">
-            <label for="cfgStartingBankroll" class="text-[11px] font-bold text-slate-300">Starting Bankroll ($)</label>
-            <input type="number" id="cfgStartingBankroll" min="0" step="1" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-extrabold text-white outline-none focus:border-emerald-500" />
+            <label for="cfgStartingBankroll" class="text-[11px] font-bold text-slate-300">Rolling Bankroll Base ($)</label>
+            <input type="number" id="cfgStartingBankroll" min="0" step="0.01" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-extrabold text-white outline-none focus:border-emerald-500" />
           </div>
           <div class="flex flex-col gap-1">
             <label for="cfgDailyBudget" class="text-[11px] font-bold text-sky-300">Daily Budget Cap ($)</label>
@@ -577,14 +589,14 @@
           <div class="flex flex-col gap-1">
             <label for="cfgUnitPct" class="text-[11px] font-bold text-slate-300">Base Unit Size (%)</label>
             <input type="number" id="cfgUnitPct" min="0.1" max="50" step="0.25" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-extrabold text-white outline-none focus:border-emerald-500" />
-            <span id="rulesUnitCalcPreview" class="font-mono text-[10.5px] font-bold text-emerald-400">1u = $2.00</span>
+            <span id="rulesUnitCalcPreview" class="font-mono text-[10.5px] font-bold text-emerald-400">1u = $3.14</span>
           </div>
           <div class="flex flex-col gap-1">
             <label for="cfgMinEdge" class="text-[11px] font-bold text-emerald-300">Minimum Edge Floor (%)</label>
             <input type="number" id="cfgMinEdge" min="0" max="50" step="0.1" class="rounded-xl border border-emerald-500/40 bg-obsidian-deep px-3 py-2 font-mono text-sm font-extrabold text-emerald-300 outline-none focus:border-emerald-400" />
           </div>
           <div class="flex flex-col gap-1">
-            <label for="cfgStakeRounding" class="text-[11px] font-bold text-slate-300">Stake Rounding Increment ($)</label>
+            <label for="cfgStakeRounding" class="text-[11px] font-bold text-slate-300">Stake Rounding ($)</label>
             <input type="number" id="cfgStakeRounding" min="0.01" max="50" step="0.01" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-extrabold text-white outline-none focus:border-emerald-500" />
             <div class="mt-0.5 flex flex-wrap gap-1">
               <button type="button" data-round-preset="0.01" class="rounded border border-slate-700 bg-obsidian-bg px-1.5 py-0.5 font-mono text-[10px] text-slate-300">$0.01</button>
@@ -597,39 +609,19 @@
 
         <div class="mt-3.5 grid grid-cols-1 gap-2 rounded-xl border border-slate-800 bg-obsidian-deep p-3 sm:grid-cols-3">
           <div>
-            <div class="text-[10px] font-bold uppercase text-slate-400">Live 1-Unit Value</div>
-            <div id="previewUnitValue" class="mt-0.5 font-mono text-sm font-extrabold text-emerald-400">$2.00 (2.00%)</div>
+            <div class="text-[10px] font-bold uppercase text-slate-400">Sizing Algorithm</div>
+            <select id="cfgSizingMode" class="mt-1 w-full rounded-lg border border-slate-700 bg-obsidian-surface px-2.5 py-1.5 font-mono text-xs font-bold text-slate-100 outline-none focus:border-emerald-500">
+              <option value="edge-weighted">Edge-Weighted (Proportional)</option>
+              <option value="half-kelly">Half-Kelly</option>
+            </select>
           </div>
           <div>
-            <div class="text-[10px] font-bold uppercase text-slate-400">Sample +6.0% Edge @ -110 (Half-Kelly)</div>
-            <div id="previewKellySample" class="mt-0.5 font-mono text-sm font-extrabold text-sky-300">$3.00</div>
+            <div class="text-[10px] font-bold uppercase text-slate-400">Live 1-Unit Value</div>
+            <div id="previewUnitValue" class="mt-1 font-mono text-sm font-extrabold text-emerald-400">$3.14 (2.00%)</div>
           </div>
           <div>
             <div class="text-[10px] font-bold uppercase text-slate-400">Active Cap Guardrail</div>
-            <div id="previewCapGuardrail" class="mt-0.5 font-mono text-sm font-extrabold text-amber-300">Max $6.50 / bet &bull; $25.00 / day</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Parallel Funnel Tuning -->
-      <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-3.5">
-        <h2 class="mb-3 text-sm font-extrabold text-white">iOS-Safe Two-Pass Funnel Parameters</h2>
-        <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          <div class="flex flex-col gap-1">
-            <label for="cfgPass1Threshold" class="text-[11px] font-bold text-slate-400">Pass 1 Triage (%)</label>
-            <input type="number" id="cfgPass1Threshold" min="0.5" max="15" step="0.5" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
-          </div>
-          <div class="flex flex-col gap-1">
-            <label for="cfgPass1Batch" class="text-[11px] font-bold text-slate-400">Pass 1 Batch Size</label>
-            <input type="number" id="cfgPass1Batch" min="4" max="20" step="1" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
-          </div>
-          <div class="flex flex-col gap-1">
-            <label for="cfgPass2Batch" class="text-[11px] font-bold text-slate-400">Pass 2 Batch Size</label>
-            <input type="number" id="cfgPass2Batch" min="1" max="5" step="1" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
-          </div>
-          <div class="flex flex-col gap-1">
-            <label for="cfgConcurrency" class="text-[11px] font-bold text-slate-400">Concurrent Workers</label>
-            <input type="number" id="cfgConcurrency" min="1" max="4" step="1" class="rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-2 font-mono text-sm font-bold text-white outline-none focus:border-emerald-500" />
+            <div id="previewCapGuardrail" class="mt-1 font-mono text-sm font-extrabold text-amber-300">Max $35.00/bet &bull; $90.00/day</div>
           </div>
         </div>
       </div>
@@ -680,16 +672,16 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
           <h2 id="apiModalTitle" class="text-base font-extrabold text-white">API Setup &amp; 1-Tap GitHub Deploy</h2>
-          <span class="rounded-md border border-emerald-400/50 bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-black text-emerald-300">v4.5</span>
+          <span class="rounded-md border border-emerald-400/50 bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-black text-emerald-300">v5.0</span>
           <span id="vaultDurabilityBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300">Dual Vault Active</span>
         </div>
         <button type="button" id="btnCloseApiModal" class="min-h-[34px] rounded-xl border border-slate-700 bg-obsidian-deep px-3 py-1 text-xs font-bold text-slate-300">&times; Close</button>
       </div>
 
-      <!-- Section 1: Gemini API Key + Self-Healing Model Selector + Test Key -->
+      <!-- Section 1: Gemini API Key + Fast Model Selector + Test Key -->
       <div class="flex flex-col gap-2.5 rounded-xl border border-emerald-500/40 bg-obsidian-deep p-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <strong class="text-xs text-emerald-300">1. Google Gemini API Key &amp; Model (Self-Healing)</strong>
+          <strong class="text-xs text-emerald-300">1. Google Gemini API Key &amp; 1-Call Fast Model</strong>
           <span id="badgeGeminiStatus" class="rounded-full border border-slate-700 bg-obsidian-elevated px-2 py-0.5 text-[10px] font-bold text-slate-400">Not Saved</span>
         </div>
 
@@ -704,21 +696,20 @@
           <div class="flex flex-col gap-1">
             <label for="selectGeminiModel" class="text-[10.5px] font-bold text-emerald-300">Gemini Model</label>
             <select id="selectGeminiModel" class="rounded-xl border border-emerald-500/40 bg-obsidian-bg px-2.5 py-2 font-mono text-xs font-bold text-emerald-200 outline-none focus:border-emerald-400">
-              <option value="gemini-flash-latest">gemini-flash-latest (Default)</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Default)</option>
+              <option value="gemini-flash-latest">gemini-flash-latest</option>
               <option value="gemini-3.8-flash">gemini-3.8-flash</option>
-              <option value="gemini-3.0-flash">gemini-3.0-flash</option>
-              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
-              <option value="gemini-flash-lite-latest">gemini-flash-lite-latest</option>
+              <option value="gemini-3.6-flash">gemini-3.6-flash</option>
             </select>
           </div>
         </div>
         <p class="text-[10.5px] leading-snug text-slate-400">
-          Auto-migrates deprecated 1.5/2.0/2.5 models to <code class="font-mono text-emerald-300">gemini-flash-latest</code>. If any candidate 404s, v4.5 calls <code class="font-mono text-sky-300">ListModels</code> to auto-discover and cache the newest working Flash model for your key.
+          Uses low-latency <code class="font-mono text-emerald-300">thinkingConfig</code> (with auto-strip retry on HTTP 400), automatic fallback chain on 404/429/timeout, and <code class="font-mono text-sky-300">ListModels</code> discovery.
         </p>
 
         <div class="flex flex-wrap gap-2">
           <button type="button" id="btnSaveAllCredentials" class="min-h-[36px] rounded-xl bg-emerald-500 px-3 py-1.5 text-xs font-extrabold text-slate-950 active:scale-95">Save All Keys</button>
-          <button type="button" id="btnTestGemini" class="min-h-[36px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300 active:scale-95">Test Gemini Key (Self-Healing Ping)</button>
+          <button type="button" id="btnTestGemini" class="min-h-[36px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300 active:scale-95">Test Gemini Key (Latency Ping)</button>
         </div>
         <div id="statusGeminiTest" class="font-mono text-[11px] text-slate-400"></div>
       </div>
@@ -742,7 +733,7 @@
       <!-- Section 3: 1-Tap GitHub Direct Deploy -->
       <div class="flex flex-col gap-2 rounded-xl border border-amber-500/40 bg-obsidian-deep p-3">
         <div class="flex items-center justify-between gap-2">
-          <strong class="text-xs text-amber-300">3. 1-Tap GitHub Direct Deploy</strong>
+          <strong class="text-xs text-amber-300">3. 1-Tap GitHub Direct Deploy (Push to Live Site)</strong>
           <span id="badgeGithubSaved" class="rounded-full border border-slate-700 bg-obsidian-elevated px-2 py-0.5 text-[10px] font-bold text-slate-400">Not Configured</span>
         </div>
         <div class="flex flex-col gap-1">
@@ -782,7 +773,7 @@
           <span class="rounded-full border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 text-[10px] font-bold text-sky-300">Private Transfer</span>
         </div>
         <p class="text-[10.5px] text-slate-400">
-          Mirrored in <code class="font-mono text-slate-300">localStorage</code> (<code class="font-mono text-slate-300">cbb_edge_credentials_permanent</code>) + <code class="font-mono text-slate-300">IndexedDB</code> (<code class="font-mono text-slate-300">CBBHighEdgeVaultDB</code>). Standard ledger exports strip all keys.
+          Mirrored in <code class="font-mono text-slate-300">localStorage</code> (<code class="font-mono text-slate-300">cbb_edge_credentials_permanent</code>) + <code class="font-mono text-slate-300">IndexedDB</code> (<code class="font-mono text-slate-300">CBBHighEdgeVaultDB</code>). Standard exports strip all keys.
         </p>
         <div class="flex flex-wrap gap-2">
           <button type="button" id="btnCopyKeyBundle" class="min-h-[34px] rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-1 text-xs font-bold text-sky-300 active:scale-95">Copy Key Bundle</button>
@@ -811,13 +802,14 @@
 
   <script>
     // =========================================================================
-    // 1. CONSTANTS, STORAGE KEYS & STRICT LOCAL-DATE HELPERS (v4.5)
+    // 1. CONSTANTS, STORAGE KEYS & STRICT LOCAL-DATE HELPERS (v5.0 1-CALL)
     // =========================================================================
-    const APP_BUILD_VERSION = 'v4.5';
-    const STORAGE_KEY = 'cbb_edge_state_v45';
+    const APP_BUILD_VERSION = 'v5.0';
+    const STORAGE_KEY = 'cbb_edge_state_v50';
     const LEGACY_STATE_KEYS = [
-      'cbb_edge_state_v44', 'cbb_edge_state_v43', 'cbb_edge_state_v13', 'cbb_edge_state_v12',
-      'cbb_edge_state_v11', 'cbb_edge_state_v10', 'cbb_edge_state_v9', 'cbb_edge_state_v8', 'cbb_edge_state_v7'
+      'cbb_edge_state_v45', 'cbb_edge_state_v44', 'cbb_edge_state_v43',
+      'cbb_edge_state_v13', 'cbb_edge_state_v12', 'cbb_edge_state_v11',
+      'cbb_edge_state_v10', 'cbb_edge_state_v9', 'cbb_edge_state_v8', 'cbb_edge_state_v7'
     ];
     const PERMANENT_SECRETS_KEY = 'cbb_edge_credentials_permanent';
     const LEGACY_SECRET_KEYS = [
@@ -829,24 +821,16 @@
     const IDB_RECORD_ID = 'credentials';
     const DRAFTKINGS_NCAAB_URL = 'https://sportsbook.draftkings.com/leagues/basketball/ncaab';
 
-    // v4.5: Current non-deprecated Gemini model defaults & static fallback chain
-    const DEFAULT_GEMINI_MODEL = 'gemini-flash-latest';
+    // v5.0 Fast 1-Call Model Defaults & Fallback Chain
+    const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
     const STATIC_GEMINI_FALLBACK_CHAIN = [
+      'gemini-3.5-flash-lite',
       'gemini-flash-latest',
       'gemini-3.8-flash',
-      'gemini-3.0-flash',
-      'gemini-3.5-flash-lite',
-      'gemini-flash-lite-latest'
+      'gemini-3.6-flash'
     ];
+    const SINGLE_CALL_TIMEOUT_MS = 45000;
 
-    const PASS1_TIMEOUT_MS = 18000;
-    const RADAR_TIMEOUT_MS = 18000;
-    const PASS2_TIMEOUT_MS = 22000;
-    const MAX_PASS2_CANDIDATES = 12;
-
-    /**
-     * Automatically migrates any deprecated Gemini 1.5 / 2.0 / 2.5 model ID to `gemini-flash-latest`.
-     */
     function isDeprecatedGeminiModel(modelId) {
       const m = String(modelId || '').trim().toLowerCase().replace(/^models\//, '');
       if (!m) return true;
@@ -862,7 +846,7 @@
     }
 
     /**
-     * Strict local calendar date YYYY-MM-DD (NEVER UTC toISOString()).
+     * Strict local calendar date YYYY-MM-DD (never UTC toISOString).
      */
     function getLocalDateString(dateObj = new Date()) {
       const y = dateObj.getFullYear();
@@ -881,141 +865,77 @@
 
     function createDefaultBudgetConfig() {
       return {
-        startingBankroll: 100.00,
-        dailyBudget: 25.00,
-        maxSingleBet: 6.50,
+        startingBankroll: 157.19,
+        dailyBudget: 90.00,
+        maxSingleBet: 35.00,
         unitPct: 2.0,
         minEdge: 5.0,
-        stakeRounding: 0.50,
-        pass1Threshold: 3.5,
-        pass1BatchSize: 10,
-        pass2BatchSize: 2,
-        concurrency: 2
+        stakeRounding: 0.50
       };
     }
 
     /**
-     * Calibrated Saturday, Nov 28, 2026 Starter Slate & Settled Historical Pick
-     * (Used ONLY when no existing user state is found).
+     * Calibrated Saturday, Nov 28, 2026 Starter Slate
+     * (Loaded ONLY if no saved state exists for today).
      */
     function createStarterSlateNov28() {
       return [
         {
-          id: 'nov28-unt-boise',
+          id: 'nov28-creighton-louisville',
           slateDate: '2026-11-28',
-          matchup: 'North Texas vs. Boise State',
-          selection: 'Under 153.5',
-          market: 'Total',
-          line: 153.5,
-          odds: -105,
-          fairProb: 57.8,
-          impliedProb: 51.2,
-          edge: 6.6,
-          fairLine: 'Total 144.0',
-          commenceTime: '2026-11-28T15:30:00-05:00',
-          tipTime: '3:30 PM EST • Mountain America Center',
-          injuryStatus: 'Boise St: Rodgers OUT (Knee); Washington/Tomann Q',
-          injuryNotes: 'Boise State missing G J. Rodgers (knee) with G L. Washington & F K. Tomann Questionable.',
-          angle: 'North Texas plays deliberate half-court defense (68.8 PPG allowed over L10), inflating the 153.5 opener.',
-          status: 'upcoming',
-          isPick: true
-        },
-        {
-          id: 'nov28-hampton-radford',
-          slateDate: '2026-11-28',
-          matchup: 'Hampton vs. Radford',
-          selection: 'Hampton +1.5',
-          market: 'Spread',
-          line: 1.5,
-          odds: -115,
-          fairProb: 59.4,
-          impliedProb: 53.5,
-          edge: 5.9,
-          fairLine: 'Hampton -1.2',
-          commenceTime: '2026-11-28T13:00:00-05:00',
-          tipTime: '1:00 PM EST • Bender Arena',
-          injuryStatus: 'Clean — Verified',
-          injuryNotes: 'Clean injury reports on both sides.',
-          angle: 'Neutral-floor setup in Washington, D.C. where Hampton\'s rebounding and guard play project as a slight favorite.',
-          status: 'upcoming',
-          isPick: true
-        },
-        {
-          id: 'nov28-siena-shu',
-          slateDate: '2026-11-28',
-          matchup: 'Siena at Seton Hall',
-          selection: 'Seton Hall -17.5',
-          market: 'Spread',
-          line: -17.5,
-          odds: -108,
-          fairProb: 57.6,
-          impliedProb: 51.9,
-          edge: 5.7,
-          fairLine: 'Seton Hall -21.0',
-          commenceTime: '2026-11-28T12:00:00-05:00',
-          tipTime: '12:00 PM EST • Prudential Center',
-          injuryStatus: 'Clean — Verified',
-          injuryNotes: 'Full rotations active for Seton Hall and Siena.',
-          angle: 'Seton Hall\'s half-court physicality and turnover pressure create a wide efficiency gap against Siena.',
-          status: 'upcoming',
-          isPick: true
-        },
-        {
-          id: 'nov28-alcorn-gt',
-          slateDate: '2026-11-28',
-          matchup: 'Alcorn State at Georgia Tech',
-          selection: 'Georgia Tech -27.5',
-          market: 'Spread',
-          line: -27.5,
-          odds: -110,
-          fairProb: 53.8,
-          impliedProb: 52.4,
-          edge: 1.4,
-          fairLine: 'Georgia Tech -26.8',
-          commenceTime: '2026-11-28T13:00:00-05:00',
-          tipTime: '1:00 PM EST',
-          injuryStatus: 'Clean — Verified',
-          angle: 'Heavy chalk spread sits right on model projection (+1.4% edge, below 5.0% floor).',
-          status: 'upcoming',
-          isPick: false
-        },
-        {
-          id: 'nov28-drexel-msm',
-          slateDate: '2026-11-28',
-          matchup: 'Drexel at Mount St. Mary\'s',
-          selection: 'Mount St. Mary\'s +5.5',
+          matchup: 'Creighton vs. Louisville',
+          selection: 'Creighton +5.5',
           market: 'Spread',
           line: 5.5,
-          odds: -105,
-          fairProb: 54.8,
-          impliedProb: 51.2,
-          edge: 3.6,
-          fairLine: 'Drexel -3.4',
-          commenceTime: '2026-11-28T16:00:00-05:00',
-          tipTime: '4:00 PM EST',
+          odds: -107,
+          fairProb: 58.4,
+          impliedProb: 51.7,
+          edge: 6.7,
+          fairLine: 'Louisville -2.5',
+          commenceTime: '2026-11-28T22:30:00-05:00',
+          tipTime: '10:30 PM EST • Michelob ULTRA Arena, Las Vegas',
           injuryStatus: 'Clean — Verified',
-          angle: 'Slight lean toward Mount St. Mary\'s +5.5 (+3.6% edge), but clears below the >5.0% gate.',
+          angle: 'DraftKings moved to +5.5 with reduced -107 vig. Creighton is undefeated (3-0 SU) as an underdog with superior 3PT efficiency.',
           status: 'upcoming',
-          isPick: false
+          isPick: true
         },
         {
-          id: 'nov28-princeton-stthomas',
+          id: 'nov28-lmu-ucsd',
           slateDate: '2026-11-28',
-          matchup: 'Princeton at St. Thomas',
-          selection: 'St. Thomas -1.5',
-          market: 'Spread',
-          line: -1.5,
-          odds: -110,
-          fairProb: 54.5,
-          impliedProb: 52.4,
-          edge: 2.1,
-          fairLine: 'St. Thomas -2.2',
-          commenceTime: '2026-11-28T12:00:00-05:00',
-          tipTime: '12:00 PM EST',
+          matchup: 'Loyola Marymount at UC San Diego',
+          selection: 'Over 153.5',
+          market: 'Total',
+          line: 153.5,
+          odds: -106,
+          fairProb: 57.3,
+          impliedProb: 51.5,
+          edge: 5.8,
+          fairLine: 'Total 159.0',
+          commenceTime: '2026-11-28T22:00:00-05:00',
+          tipTime: '10:00 PM EST • LionTree Arena, La Jolla',
           injuryStatus: 'Clean — Verified',
-          angle: 'Tight toss-up pricing leaves +2.1% net edge (Audit Tray).',
+          angle: 'Both squads rank Top 100 in lowest offensive turnover % with crisp half-court shot-making; reduced -106 juice clears the floor.',
           status: 'upcoming',
-          isPick: false
+          isPick: true
+        },
+        {
+          id: 'nov28-citadel-highpoint',
+          slateDate: '2026-11-28',
+          matchup: 'The Citadel at High Point',
+          selection: 'High Point -25.5',
+          market: 'Spread',
+          line: -25.5,
+          odds: -104,
+          fairProb: 56.6,
+          impliedProb: 51.0,
+          edge: 5.6,
+          fairLine: 'High Point -29.5',
+          commenceTime: '2026-11-28T14:00:00-05:00',
+          tipTime: '2:00 PM EST • Qubein Center, High Point',
+          injuryStatus: 'Clean — Verified',
+          angle: 'Top-100 offense & defense (High Point) vs. Bottom-60 profile (Citadel); -104 vig lowers breakeven to 51.0%.',
+          status: 'upcoming',
+          isPick: true
         }
       ];
     }
@@ -1044,16 +964,20 @@
     // 2. APPLICATION STATE & DUAL CREDENTIAL VAULT (localStorage + IndexedDB)
     // =========================================================================
     let appState = {
-      version: 45,
+      version: 50,
       ...createDefaultBudgetConfig(),
-      sizingMode: 'half-kelly',
+      sizingMode: 'edge-weighted',
       slateWindow: 'today',
       slateDate: getLocalDateString(),
       slate: createStarterSlateNov28(),
-      customStakes: {},
+      customStakes: {
+        'nov28-creighton-louisville': 35.00,
+        'nov28-lmu-ucsd': 29.00,
+        'nov28-citadel-highpoint': 26.00
+      },
       picks: createStarterTrackerPicks(),
       cardClearReason: null,
-      lastScanEvaluatedCount: 6,
+      lastScanEvaluatedCount: 3,
       lastScanAt: '',
       latestLiveOddsSnapshot: []
     };
@@ -1074,12 +998,12 @@
     let vaultPersisted = false;
     let auditExpanded = false;
     let inlineBudgetOpen = false;
+    let inlineLogOpen = false;
     let isAnalysisRunning = false;
     let isAutoGrading = false;
     let stopwatchInterval = null;
     let scanStartMs = 0;
-    let failedPass2RecoveryState = null;
-    let lastScanFailedBatches = [];
+    let lastScanError = null;
 
     function openVaultDb() {
       return new Promise((resolve, reject) => {
@@ -1127,10 +1051,9 @@
         return { ...base, geminiModel: migrateGeminiModel(base.geminiModel) };
       }
       const rawModel = cand.geminiModel || base.geminiModel || DEFAULT_GEMINI_MODEL;
-      const migratedModel = migrateGeminiModel(rawModel);
       return {
         geminiKey: (cand.geminiKey || cand.gemini_api_key || cand.GEMINI_API_KEY || base.geminiKey || '').trim(),
-        geminiModel: migratedModel,
+        geminiModel: migrateGeminiModel(rawModel),
         oddsKey: (cand.oddsKey || cand.odds_api_key || cand.ODDS_API_KEY || base.oddsKey || '').trim(),
         githubPat: (cand.githubPat || cand.githubToken || cand.github_pat || cand.GITHUB_TOKEN || base.githubPat || '').trim(),
         githubOwner: (cand.githubOwner || cand.ghOwner || base.githubOwner || 'Random228967').trim() || 'Random228967',
@@ -1143,8 +1066,7 @@
     function ensureDropdownHasModel(modelId) {
       const sel = document.getElementById('selectGeminiModel');
       if (!sel || !modelId) return;
-      const exists = Array.from(sel.options).some(opt => opt.value === modelId);
-      if (!exists) {
+      if (!Array.from(sel.options).some(o => o.value === modelId)) {
         const opt = document.createElement('option');
         opt.value = modelId;
         opt.textContent = `${modelId} (Auto-Discovered)`;
@@ -1176,7 +1098,7 @@
 
     function saveState() {
       try {
-        appState.version = 45;
+        appState.version = 50;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (_) {
         showToast('Storage warning: unable to persist state locally.');
@@ -1185,7 +1107,7 @@
 
     /**
      * Strict Local-Date Midnight Rollover:
-     * Purges any prior-day or missing-slateDate cards from Today's Card while keeping Pick Tracker intact.
+     * Auto-purges prior-day or missing-slateDate cards while preserving Pick Tracker history.
      */
     function purgeStaleDayCards(silent = false) {
       const now = new Date();
@@ -1221,7 +1143,7 @@
         }
         saveState();
         if (purgedCount > 0) {
-          appendLog(`Strict Local Midnight Rollover: Purged ${purgedCount} stale/missing-date card(s) for ${todayLocalStr}. Pick Tracker preserved.`);
+          appendLog(`Strict Local Midnight Rollover: Purged ${purgedCount} stale card(s) for ${todayLocalStr}.`);
           if (!silent) showToast(`Rolled over to ${todayLocalStr}: cleared ${purgedCount} prior-day card(s).`);
         }
       }
@@ -1243,12 +1165,7 @@
             appState = { ...appState, ...parsed };
             if (appState.sizingMode === 'edge') appState.sizingMode = 'edge-weighted';
             if (!Number(appState.stakeRounding) || Number(appState.stakeRounding) <= 0) appState.stakeRounding = 0.50;
-            if (k !== STORAGE_KEY) {
-              appState.pass1BatchSize = 10;
-              appState.pass2BatchSize = 2;
-              appState.concurrency = 2;
-            }
-            appState.version = 45;
+            appState.version = 50;
             loaded = true;
             break;
           }
@@ -1258,6 +1175,7 @@
       if (!Array.isArray(appState.slate)) appState.slate = [];
       if (!Array.isArray(appState.picks)) appState.picks = [];
       if (!appState.customStakes || typeof appState.customStakes !== 'object') appState.customStakes = {};
+      if (!Array.isArray(appState.latestLiveOddsSnapshot)) appState.latestLiveOddsSnapshot = [];
 
       if (!loaded) {
         appState.slate = createStarterSlateNov28();
@@ -1267,17 +1185,15 @@
       purgeStaleDayCards(true);
       saveState();
 
-      // Load credentials from localStorage & automatically migrate deprecated 1.5/2.0/2.5 models
+      // Load credentials & migrate deprecated models to gemini-3.5-flash-lite
       let rec = { ...secrets };
-      let migratedFromDeprecated = false;
+      let migrated = false;
       [PERMANENT_SECRETS_KEY, ...LEGACY_SECRET_KEYS].forEach(k => {
         try {
           const raw = localStorage.getItem(k);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (parsed?.geminiModel && isDeprecatedGeminiModel(parsed.geminiModel)) {
-              migratedFromDeprecated = true;
-            }
+            if (parsed?.geminiModel && isDeprecatedGeminiModel(parsed.geminiModel)) migrated = true;
             rec = mergeCredentialObjects(rec, parsed);
           }
         } catch (_) {}
@@ -1288,21 +1204,15 @@
       rec.geminiModel = migrateGeminiModel(rec.geminiModel);
       secrets = rec;
       saveSecrets();
-      if (migratedFromDeprecated) {
-        appendLog(`Auto-migrated deprecated Gemini model to ${secrets.geminiModel} in localStorage & IndexedDB.`);
-      }
+      if (migrated) appendLog(`Auto-migrated deprecated model to ${secrets.geminiModel}.`);
     }
 
     async function hydrateAndSyncCredentials() {
       const idbVal = await readSecretsFromIdb();
-      const hadDeprecatedInIdb = Boolean(idbVal?.geminiModel && isDeprecatedGeminiModel(idbVal.geminiModel));
       const before = JSON.stringify(secrets);
       secrets = mergeCredentialObjects(secrets, idbVal);
       secrets.geminiModel = migrateGeminiModel(secrets.geminiModel);
       saveSecrets();
-      if (hadDeprecatedInIdb) {
-        appendLog(`Auto-migrated deprecated IndexedDB Gemini model to ${secrets.geminiModel}.`);
-      }
       try {
         if (navigator.storage && navigator.storage.persist) {
           vaultPersisted = await navigator.storage.persist();
@@ -1404,7 +1314,6 @@
       const maxSingle = getMaxSingleBetCap();
       const roundStep = getStakeRoundingIncrement();
       const { rollingBankroll } = computeRollingBankroll();
-      const unitSize = getUnitDollarSize();
       const stakes = {};
 
       if (!qualifiedGames.length) return stakes;
@@ -1436,26 +1345,28 @@
       const rawStakes = {};
       let sumRaw = 0;
 
-      preTipGames.forEach(g => {
-        const edgePct = Math.max(0.1, Number(g.edge) || 5.1);
-        const impP = impliedProbFromAmerican(g.odds);
-        const winP = Math.min(0.95, Math.max(0.05, Number(g.fairProb) ? Number(g.fairProb) / 100 : impP + edgePct / 100));
-        const q = 1 - winP;
-        const b = decimalProfitMultiplier(g.odds);
-
-        let uncapped = 0;
-        if (appState.sizingMode === 'half-kelly') {
+      if (appState.sizingMode === 'edge-weighted') {
+        const totalEdge = preTipGames.reduce((acc, g) => acc + Math.max(0.5, Number(g.edge) || 5.1), 0);
+        preTipGames.forEach(g => {
+          const weight = Math.max(0.5, Number(g.edge) || 5.1) / (totalEdge || 1);
+          const target = Math.min(effectiveSingleCap, availableBudget * weight);
+          rawStakes[g.id] = target;
+          sumRaw += target;
+        });
+      } else {
+        preTipGames.forEach(g => {
+          const edgePct = Math.max(0.1, Number(g.edge) || 5.1);
+          const impP = impliedProbFromAmerican(g.odds);
+          const winP = Math.min(0.95, Math.max(0.05, Number(g.fairProb) ? Number(g.fairProb) / 100 : impP + edgePct / 100));
+          const q = 1 - winP;
+          const b = decimalProfitMultiplier(g.odds);
           const fullKellyFrac = Math.max(0, (b * winP - q) / b);
-          uncapped = 0.5 * fullKellyFrac * rollingBankroll;
-        } else {
-          const floorRef = Math.max(1.0, getMinEdgeFloor());
-          uncapped = unitSize * 1.5 * (edgePct / floorRef);
-        }
-
-        const capped = Math.min(effectiveSingleCap, Math.max(0, uncapped));
-        rawStakes[g.id] = capped;
-        sumRaw += capped;
-      });
+          const uncapped = 0.5 * fullKellyFrac * rollingBankroll;
+          const capped = Math.min(effectiveSingleCap, Math.max(0, uncapped));
+          rawStakes[g.id] = capped;
+          sumRaw += capped;
+        });
+      }
 
       const scaleFactor = sumRaw > availableBudget ? (availableBudget / sumRaw) : 1.0;
 
@@ -1583,30 +1494,13 @@
     }
 
     // =========================================================================
-    // 5. SELF-HEALING GEMINI CLIENT (v4.5 FALLBACK + ListModels AUTO-DISCOVERY)
+    // 5. v5.0 1-CALL GEMINI CLIENT + SMART THINKING CONFIG + LISTMODELS
     // =========================================================================
-    function chunkArray(arr, size) {
-      const out = [];
-      const s = Math.max(1, Number(size) || 8);
-      for (let i = 0; i < arr.length; i += s) out.push(arr.slice(i, i + s));
-      return out;
-    }
-
-    async function runWithConcurrency(items, concurrencyLimit, workerFn) {
-      const results = new Array(items.length);
-      let nextIdx = 0;
-      const limit = Math.max(1, Math.min(concurrencyLimit, items.length));
-
-      async function worker() {
-        while (nextIdx < items.length) {
-          const idx = nextIdx++;
-          results[idx] = await workerFn(items[idx], idx);
-        }
-      }
-      const workers = [];
-      for (let w = 0; w < limit; w++) workers.push(worker());
-      await Promise.all(workers);
-      return results;
+    function buildLowLatencyThinkingConfig(modelId) {
+      const m = String(modelId || '').toLowerCase();
+      if (m.includes('2.5')) return { thinkingBudget: 0 };
+      if (m.includes('gemini-4')) return { thinkingLevel: 'LOW' };
+      return { thinkingLevel: 'MINIMAL' };
     }
 
     function parseSafeJsonFromLlm(rawText) {
@@ -1628,7 +1522,7 @@
         if (start !== -1 && end > start) {
           return JSON.parse(cleaned.slice(start, end + 1));
         }
-        throw new Error('Malformed JSON returned by model');
+        throw new Error('Malformed JSON returned by Gemini');
       }
     }
 
@@ -1636,32 +1530,38 @@
       if (!err) return false;
       if (err.httpStatus === 404) return true;
       const msg = String(err.message || '').toLowerCase();
-      return msg.includes('not found') || msg.includes('no longer available') || msg.includes('is not supported for generatecontent');
+      return msg.includes('not found') || msg.includes('no longer available') || msg.includes('not supported for generatecontent');
+    }
+
+    function isFallbackTriggerError(err) {
+      if (!err) return false;
+      return isModelNotFoundError(err) || err.httpStatus === 429 || err.httpStatus === 408 || err.httpStatus === 503;
     }
 
     /**
-     * Single HTTP call to Gemini generateContent with strict payload separation:
-     * - useSearch === true -> tools: [{ google_search: {} }], NO responseMimeType
-     * - expectJson === true && !useSearch -> responseMimeType: "application/json", NO tools
+     * Single Gemini REST call with strict JSON mode, NO google_search, 45s timeout,
+     * and automatic HTTP 400 retry with thinkingConfig omitted.
      */
-    async function executeSingleGeminiCall({ apiKey, model, prompt, useSearch = false, expectJson = false, timeoutMs = 18000, maxOutputTokens = 2048, temperature = 0.2 }) {
+    async function executeSingleGeminiCall({ apiKey, model, prompt, expectJson = true, timeoutMs = SINGLE_CALL_TIMEOUT_MS, maxOutputTokens = 8192, temperature = 0.15, omitThinkingConfig = false }) {
       const cleanModel = String(model || DEFAULT_GEMINI_MODEL).trim().replace(/^models\//, '');
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cleanModel)}:generateContent?key=${encodeURIComponent(apiKey.trim())}`;
+
       const generationConfig = { temperature, maxOutputTokens };
+      if (expectJson) {
+        generationConfig.responseMimeType = 'application/json';
+      }
+      if (!omitThinkingConfig) {
+        generationConfig.thinkingConfig = buildLowLatencyThinkingConfig(cleanModel);
+      }
+
       const body = {
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig
       };
 
-      if (useSearch) {
-        body.tools = [{ google_search: {} }];
-        // STRICT: NEVER send responseMimeType alongside google_search
-      } else if (expectJson) {
-        generationConfig.responseMimeType = 'application/json';
-      }
-
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
+      const t0 = performance.now();
 
       try {
         const res = await fetch(url, {
@@ -1670,21 +1570,33 @@
           body: JSON.stringify(body),
           signal: controller.signal
         });
+        const latencyMs = Math.round(performance.now() - t0);
         let data = null;
         try { data = await res.json(); } catch (_) {}
+
+        // If HTTP 400 and we sent thinkingConfig, immediately retry exact model with thinkingConfig omitted
+        if (res.status === 400 && !omitThinkingConfig) {
+          clearTimeout(timer);
+          appendLog(`HTTP 400 on ${cleanModel} with thinkingConfig — retrying immediately without thinkingConfig...`);
+          return await executeSingleGeminiCall({
+            apiKey, model: cleanModel, prompt, expectJson, timeoutMs, maxOutputTokens, temperature, omitThinkingConfig: true
+          });
+        }
 
         if (!res.ok) {
           const apiMsg = data?.error?.message || res.statusText || 'Request failed';
           const err = new Error(`HTTP ${res.status} (${cleanModel}): ${apiMsg}`);
           err.httpStatus = res.status;
           err.model = cleanModel;
+          err.latencyMs = latencyMs;
           throw err;
         }
+
         const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('\n').trim();
-        return { rawText, httpStatus: res.status, model: cleanModel };
+        return { rawText, httpStatus: res.status, model: cleanModel, latencyMs };
       } catch (err) {
         if (err && err.name === 'AbortError') {
-          const tErr = new Error(`Timed out after ${timeoutMs / 1000}s (${cleanModel})`);
+          const tErr = new Error(`Timed out after ${(timeoutMs / 1000).toFixed(0)}s (${cleanModel})`);
           tErr.httpStatus = 408;
           tErr.model = cleanModel;
           throw tErr;
@@ -1695,19 +1607,13 @@
       }
     }
 
-    /**
-     * Self-healing ListModels Auto-Discovery:
-     * Queries Google's v1beta/models endpoint, filters for generateContent-capable text models,
-     * excludes tts/image/audio/live/embedding/computer-use, prioritizes newest `flash` models.
-     */
     async function discoverWorkingGeminiModel(apiKey) {
       const url = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey.trim())}`;
       const res = await fetch(url);
       let data = null;
       try { data = await res.json(); } catch (_) {}
-      if (!res.ok) {
-        throw new Error(`ListModels HTTP ${res.status}: ${data?.error?.message || res.statusText}`);
-      }
+      if (!res.ok) throw new Error(`ListModels HTTP ${res.status}: ${data?.error?.message || res.statusText}`);
+
       const models = Array.isArray(data?.models) ? data.models : [];
       const excludedRe = /(tts|image|audio|live|embedding|computer-use|aqa|bison|gecko|imagen|veo|learnlm)/i;
 
@@ -1723,61 +1629,45 @@
         })
         .map(m => String(m.name || '').replace(/^models\//, ''));
 
-      if (!eligible.length) {
-        throw new Error('ListModels found no eligible generateContent Gemini models for this key.');
-      }
+      if (!eligible.length) throw new Error('ListModels found no eligible Gemini Flash models.');
 
-      // Rank models: prioritize `flash`, higher numeric version, non-lite over lite, non-exp over exp
       const scoreModel = (name) => {
         const low = name.toLowerCase();
         let score = 0;
         if (low.includes('flash')) score += 1000;
-        if (low === 'gemini-flash-latest') score += 50;
+        if (low.includes('lite')) score += 50;
         const verMatch = low.match(/gemini-(\d+)(?:\.(\d+))?/);
-        if (verMatch) {
-          score += Number(verMatch[1]) * 100 + Number(verMatch[2] || 0) * 10;
-        }
-        if (!low.includes('lite')) score += 20;
+        if (verMatch) score += Number(verMatch[1]) * 100 + Number(verMatch[2] || 0) * 10;
         if (!low.includes('exp') && !low.includes('preview')) score += 5;
         return score;
       };
-
       eligible.sort((a, b) => scoreModel(b) - scoreModel(a));
       return eligible[0];
     }
 
-    /**
-     * Primary self-healing Gemini helper:
-     * Tries preferredModel -> static fallback chain -> ListModels auto-discovery,
-     * caches the working model in state + vault, and updates the UI model badge.
-     */
-    async function callGeminiWithFallback({ apiKey, preferredModel, prompt, useSearch = false, expectJson = false, timeoutMs = 18000, maxOutputTokens = 2048, temperature = 0.2 }) {
+    async function callGemini1CallEngine({ apiKey, preferredModel, prompt, expectJson = true, timeoutMs = SINGLE_CALL_TIMEOUT_MS, maxOutputTokens = 8192 }) {
       const key = String(apiKey || secrets.geminiKey || '').trim();
       if (!key) throw new Error('Missing Gemini API key');
 
       const startModel = migrateGeminiModel(preferredModel || discoveredModelCache || secrets.geminiModel);
-      const rawChain = [startModel, discoveredModelCache, ...STATIC_GEMINI_FALLBACK_CHAIN].filter(Boolean);
-      const candidates = [...new Set(rawChain.map(m => String(m).trim().replace(/^models\//, '')))];
+      const candidates = [...new Set([startModel, discoveredModelCache, ...STATIC_GEMINI_FALLBACK_CHAIN].filter(Boolean))];
 
       let lastErr = null;
-      let saw404 = false;
+      let all404 = true;
 
       for (const candModel of candidates) {
         try {
+          appendLog(`1-Call request -> ${candModel} (timeout ${timeoutMs / 1000}s)...`);
           const res = await executeSingleGeminiCall({
             apiKey: key,
             model: candModel,
             prompt,
-            useSearch,
             expectJson,
             timeoutMs,
-            maxOutputTokens,
-            temperature
+            maxOutputTokens
           });
 
-          // Cache working model if we fell back from a broken preferred model
           if (candModel !== secrets.geminiModel) {
-            appendLog(`Fallback succeeded: switched active Gemini model to ${candModel}.`);
             secrets.geminiModel = candModel;
             discoveredModelCache = candModel;
             saveSecrets();
@@ -1786,28 +1676,27 @@
           }
 
           return {
-            parsed: expectJson || useSearch ? parseSafeJsonFromLlm(res.rawText) : res.rawText,
+            parsed: expectJson ? parseSafeJsonFromLlm(res.rawText) : res.rawText,
             rawText: res.rawText,
             httpStatus: res.httpStatus,
-            model: candModel
+            model: candModel,
+            latencyMs: res.latencyMs
           };
         } catch (err) {
           lastErr = err;
-          if (isModelNotFoundError(err)) {
-            saw404 = true;
-            appendLog(`Model ${candModel} unavailable (${err.message}) — trying next fallback...`);
+          if (!isModelNotFoundError(err)) all404 = false;
+          if (isFallbackTriggerError(err)) {
+            appendLog(`${candModel} failed (${err.message}) — falling back to next candidate...`);
             continue;
           }
-          // Non-404 error (e.g., 401/403 invalid key, 429 rate limit, 408 timeout, 400 bad payload) -> stop fallback loop
           throw err;
         }
       }
 
-      // SELF-HEALING ListModels AUTO-DISCOVERY if all static candidates 404'd
-      if (saw404) {
-        appendLog('All static candidates returned 404 — running ListModels auto-discovery...');
+      if (all404) {
+        appendLog('All static candidates 404 — running ListModels auto-discovery...');
         const discovered = await discoverWorkingGeminiModel(key);
-        appendLog(`ListModels discovered newest Flash model: ${discovered}. Caching & retrying...`);
+        appendLog(`ListModels discovered: ${discovered}. Retrying...`);
         discoveredModelCache = discovered;
         secrets.geminiModel = discovered;
         saveSecrets();
@@ -1816,41 +1705,31 @@
           apiKey: key,
           model: discovered,
           prompt,
-          useSearch,
           expectJson,
           timeoutMs,
-          maxOutputTokens,
-          temperature
+          maxOutputTokens
         });
-
         updateActiveModelBadges(discovered);
         return {
-          parsed: expectJson || useSearch ? parseSafeJsonFromLlm(retryRes.rawText) : retryRes.rawText,
+          parsed: expectJson ? parseSafeJsonFromLlm(retryRes.rawText) : retryRes.rawText,
           rawText: retryRes.rawText,
           httpStatus: retryRes.httpStatus,
-          model: discovered
+          model: discovered,
+          latencyMs: retryRes.latencyMs
         };
       }
 
-      throw lastErr || new Error('Gemini request failed');
+      throw lastErr || new Error('Gemini 1-Call request failed');
     }
 
     // =========================================================================
-    // 6. 3-STAGE PARALLEL QUANT PIPELINE (10/2 iOS-SAFE FUNNEL)
+    // 6. STAGE 1 (ODDS API) + STAGE 2 (1-CALL ENGINE) + RAW DK SLATE FORMATTER
     // =========================================================================
-    async function fetchStage1DraftKingsOdds(partition) {
+    async function fetchStage1DraftKingsOdds(partition = null) {
       const key = secrets.oddsKey.trim();
-      if (!key) {
-        return {
-          usedOddsApi: false,
-          upcomingGames: [],
-          startedSkippedCount: partition.frozenPicks.length + partition.nonPickStartedGames.length,
-          frozenPreservedCount: partition.frozenPicks.length,
-          tomorrowDeferredCount: 0
-        };
-      }
+      if (!key) throw new Error('Add your Odds API key in API Setup to fetch live DraftKings lines.');
 
-      const url = `https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?regions=us&markets=h2h,spreads,totals&oddsFormat=american&bookmakers=draftkings&apiKey=${encodeURIComponent(key)}`;
+      const url = `https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?regions=us&markets=spreads,totals&oddsFormat=american&bookmakers=draftkings&apiKey=${encodeURIComponent(key)}`;
       const res = await fetch(url);
       const events = await res.json();
       if (!res.ok) throw new Error(events?.message || `The Odds API HTTP ${res.status}`);
@@ -1864,7 +1743,6 @@
 
       const upcomingGames = [];
       let apiStartedSkipped = 0;
-      let tomorrowDeferred = 0;
 
       (Array.isArray(events) ? events : []).forEach(ev => {
         const commenceDate = ev.commence_time ? new Date(ev.commence_time) : new Date(nowTs + 3600000);
@@ -1873,33 +1751,25 @@
         const matchup = `${ev.away_team} vs. ${ev.home_team}`;
         const mKey = normalizeMatchupKey(matchup);
 
-        if (commenceTs <= nowTs || partition.skipIds.has(String(ev.id)) || (mKey && partition.skipMatchupKeys.has(mKey))) {
+        if (commenceTs <= nowTs || (partition && (partition.skipIds.has(String(ev.id)) || (mKey && partition.skipMatchupKeys.has(mKey))))) {
           apiStartedSkipped++;
           return;
         }
 
         if (isTodayOnly) {
-          if (!(evLocalKey === todayKey && commenceTs <= endOfTodayMs)) {
-            tomorrowDeferred++;
-            return;
-          }
+          if (!(evLocalKey === todayKey && commenceTs <= endOfTodayMs)) return;
         } else if (commenceTs > cutoff24hMs) {
-          tomorrowDeferred++;
           return;
         }
 
         const dk = (ev.bookmakers || []).find(b => b.key === 'draftkings');
         const spreads = dk?.markets?.find(m => m.key === 'spreads')?.outcomes || [];
         const totals = dk?.markets?.find(m => m.key === 'totals')?.outcomes || [];
-        const h2h = dk?.markets?.find(m => m.key === 'h2h')?.outcomes || [];
 
         const homeSpr = spreads.find(o => o.name === ev.home_team);
         const awaySpr = spreads.find(o => o.name === ev.away_team);
         const overTot = totals.find(o => (o.name || '').toLowerCase() === 'over');
         const underTot = totals.find(o => (o.name || '').toLowerCase() === 'under');
-        const homeMl = h2h.find(o => o.name === ev.home_team);
-        const awayMl = h2h.find(o => o.name === ev.away_team);
-        const absSpread = homeSpr ? Math.abs(Number(homeSpr.point) || 0) : 0;
 
         upcomingGames.push({
           id: ev.id || `dk-${mKey.slice(0, 18)}`,
@@ -1910,174 +1780,41 @@
           commenceTime: ev.commence_time,
           commenceTs,
           tipTime: commenceDate.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }),
-          lowPriority: absSpread > 28,
           dk: {
-            homeSpread: homeSpr ? `${homeSpr.point > 0 ? '+' : ''}${homeSpr.point} (${formatOdds(homeSpr.price)})` : null,
             awaySpread: awaySpr ? `${awaySpr.point > 0 ? '+' : ''}${awaySpr.point} (${formatOdds(awaySpr.price)})` : null,
-            total: overTot ? `${overTot.point} (O ${formatOdds(overTot.price)} / U ${formatOdds(underTot?.price ?? -110)})` : null,
-            ml: (homeMl && awayMl) ? `${ev.away_team} ${formatOdds(awayMl.price)} / ${ev.home_team} ${formatOdds(homeMl.price)}` : null
+            homeSpread: homeSpr ? `${homeSpr.point > 0 ? '+' : ''}${homeSpr.point} (${formatOdds(homeSpr.price)})` : null,
+            total: overTot ? `${overTot.point} (O ${formatOdds(overTot.price)} / U ${formatOdds(underTot?.price ?? -110)})` : null
           }
         });
       });
 
+      upcomingGames.sort((a, b) => (a.commenceTs || 0) - (b.commenceTs || 0));
       appState.latestLiveOddsSnapshot = upcomingGames;
       saveState();
 
       return {
-        usedOddsApi: true,
         upcomingGames,
-        startedSkippedCount: Math.max(apiStartedSkipped, partition.frozenPicks.length + partition.nonPickStartedGames.length),
-        frozenPreservedCount: partition.frozenPicks.length,
-        tomorrowDeferredCount: tomorrowDeferred
+        startedSkippedCount: Math.max(apiStartedSkipped, partition ? (partition.frozenPicks.length + partition.nonPickStartedGames.length) : 0),
+        frozenPreservedCount: partition ? partition.frozenPicks.length : 0
       };
     }
 
-    /**
-     * Pass 1: Pure Math Triage (10 games/batch, 18s timeout, 2 concurrent, strict JSON, NO tools).
-     */
-    async function runPass1Triage(upcomingGames) {
-      const batchSize = Math.max(4, Number(appState.pass1BatchSize) || 10);
-      const concurrency = Math.max(1, Number(appState.concurrency) || 2);
-      const batches = chunkArray(upcomingGames, batchSize);
-      const scoredGames = [];
-      const failedPass1Batches = [];
-      let completedCount = 0;
-
-      await runWithConcurrency(batches, concurrency, async (batch, idx) => {
-        const compactList = batch.map(g => ({ id: g.id, matchup: g.matchup, tip: g.tipTime, dk: g.dk }));
-        const prompt = `Fast CBB quant triage (NO web search). Estimate fair line, win prob %, and raw edge % vs DraftKings using KenPom/Four Factors priors. Return ONLY valid JSON array:
-[{"id":"...","matchup":"...","selection":"Team -3.5 or Under 145.5","market":"Spread|Total|Moneyline","line":-3.5,"odds":-110,"fairProb":58.0,"impliedProb":52.4,"edge":5.6,"fairLine":"Team -6.0","angle":"1-sentence math reason"}]
-Games:
-${JSON.stringify(compactList)}`;
-
-        try {
-          const { parsed } = await callGeminiWithFallback({
-            apiKey: secrets.geminiKey,
-            preferredModel: secrets.geminiModel,
-            prompt,
-            useSearch: false,
-            expectJson: true,
-            temperature: 0.2,
-            timeoutMs: PASS1_TIMEOUT_MS,
-            maxOutputTokens: 2048
-          });
-          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.games) ? parsed.games : []);
-          if (!arr.length) throw new Error('Empty Pass 1 JSON array');
-          scoredGames.push(...arr);
-          completedCount++;
-          updatePipelineProgress(`Pass 1 Triage (${completedCount}/${batches.length} batches)`, 20 + Math.round((completedCount / batches.length) * 30));
-        } catch (err) {
-          const reason = err?.message || 'Unknown error';
-          appendLog(`Pass 1 Batch ${idx + 1}/${batches.length} FAILED: ${reason}`);
-          failedPass1Batches.push({ stage: 'Pass 1', batchIndex: idx + 1, totalBatches: batches.length, error: reason, games: batch });
-        }
+    function formatRawDkSlateForChat(games) {
+      const todayLabel = new Date().toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+      const lines = [
+        `LIVE DRAFTKINGS NCAAB SLATE (${todayLabel}) — ${games.length} Pre-Tip Games`,
+        `Daily Budget: $${getDailyBudgetCap().toFixed(2)} | Max Bet: ${getMaxSingleBetCap() !== null ? '$' + getMaxSingleBetCap().toFixed(2) : 'None'} | Min Edge Floor: >${getMinEdgeFloor().toFixed(1)}%`,
+        `Please evaluate these exact DraftKings lines and return the >${getMinEdgeFloor().toFixed(1)}% edge picks + AI Sync JSON array:`,
+        ''
+      ];
+      games.forEach((g, i) => {
+        const sp = g.dk?.awaySpread && g.dk?.homeSpread
+          ? `Spread: ${g.awayTeam} ${g.dk.awaySpread} / ${g.homeTeam} ${g.dk.homeSpread}`
+          : 'Spread: N/A';
+        const tot = g.dk?.total ? `Total: ${g.dk.total}` : 'Total: N/A';
+        lines.push(`${i + 1}. [${g.tipTime}] ${g.matchup} | ${sp} | ${tot}`);
       });
-
-      return { scoredGames, failedPass1Batches };
-    }
-
-    /**
-     * 1-Call Slate-Wide Injury Radar (18s timeout, Google Search grounding, NO responseMimeType).
-     */
-    async function runSlateInjuryRadar(upcomingGames) {
-      const teamSample = upcomingGames.slice(0, 60).map(g => g.matchup).join('; ');
-      const todayLabel = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
-      const prompt = `Search live sports news from the last 12 hours for major NCAA Division I men's basketball starter injuries, scratches, or lineup changes affecting games today (${todayLabel}).
-Slate sample: ${teamSample || 'Today D-I CBB slate'}
-Return ONLY valid JSON:
-{"flaggedTeams":[{"team":"Team Name","status":"OUT / Questionable","note":"Short 1-sentence injury report"}]}`;
-
-      try {
-        const { parsed } = await callGeminiWithFallback({
-          apiKey: secrets.geminiKey,
-          preferredModel: secrets.geminiModel,
-          prompt,
-          useSearch: true,
-          expectJson: false,
-          temperature: 0.1,
-          timeoutMs: RADAR_TIMEOUT_MS,
-          maxOutputTokens: 1024
-        });
-        const flagged = Array.isArray(parsed?.flaggedTeams) ? parsed.flaggedTeams : [];
-        appendLog(`Injury Radar: ${flagged.length} team(s) flagged with major lineup news.`);
-        return flagged;
-      } catch (err) {
-        appendLog(`Injury Radar skipped (${err.message}) — continuing with Pass 1 triage.`);
-        return [];
-      }
-    }
-
-    /**
-     * Pass 2: Grounded Verification (2 games/batch, 22s timeout, 2 concurrent, 1 auto-retry, NO responseMimeType).
-     */
-    async function runPass2GroundedBatches(batches, useWebGrounding = true) {
-      const concurrency = Math.max(1, Number(appState.concurrency) || 2);
-      const verifiedGames = [];
-      const failedBatches = [];
-      let doneCount = 0;
-
-      await runWithConcurrency(batches, concurrency, async (batch, idx) => {
-        const payload = batch.map(c => ({
-          id: c.id,
-          matchup: c.matchup,
-          tipTime: c.tipTime,
-          dk: c.dk,
-          pass1Pick: c.pass1Pick,
-          pass1Edge: c.pass1Edge,
-          radarAlert: c.radarAlert || null
-        }));
-
-        const prompt = `Institutional CBB quant verification. ${useWebGrounding ? 'Use Google Search to verify last-12h injury reports, starter availability, venue, and Four Factors efficiency.' : 'Verify using internal efficiency priors.'}
-Confirm or adjust the best market (Spread, Total, or Moneyline) against DraftKings odds and compute exact net edge = fairProb - impliedProb.
-Return ONLY valid JSON array (no markdown text):
-[{"id":"...","matchup":"...","selection":"...","market":"Spread|Total|Moneyline","line":-3.5,"odds":-110,"fairProb":58.5,"impliedProb":52.4,"edge":6.1,"fairLine":"...","tipTime":"...","venue":"...","injuryStatus":"Clean — Verified | Out/GTD note","injuryNotes":"Concise verified roster report","angle":"Concise efficiency & situational rationale"}]
-Candidates:
-${JSON.stringify(payload)}`;
-
-        let batchRes = null;
-        let lastErr = null;
-        for (let attempt = 1; attempt <= 2; attempt++) {
-          try {
-            const out = await callGeminiWithFallback({
-              apiKey: secrets.geminiKey,
-              preferredModel: secrets.geminiModel,
-              prompt,
-              useSearch: useWebGrounding,
-              expectJson: !useWebGrounding,
-              temperature: 0.1,
-              timeoutMs: PASS2_TIMEOUT_MS,
-              maxOutputTokens: 2048
-            });
-            batchRes = out.parsed;
-            lastErr = null;
-            break;
-          } catch (err) {
-            lastErr = err;
-            if (attempt === 1) appendLog(`Pass 2 Batch ${idx + 1}/${batches.length} retry (${err.message})`);
-          }
-        }
-
-        doneCount++;
-        updatePipelineProgress(`Pass 2 Grounded Batch ${doneCount}/${batches.length}`, 55 + Math.round((doneCount / batches.length) * 40));
-
-        if (batchRes) {
-          const arr = Array.isArray(batchRes) ? batchRes : (Array.isArray(batchRes.slateReplace) ? batchRes.slateReplace : []);
-          if (arr.length > 0) {
-            verifiedGames.push(...arr);
-            appendLog(`Pass 2 Batch ${idx + 1}/${batches.length} verified (${arr.length} game(s)).`);
-          } else {
-            const msg = 'Returned empty JSON array';
-            appendLog(`Pass 2 Batch ${idx + 1}/${batches.length} FAILED: ${msg}`);
-            failedBatches.push({ stage: 'Pass 2', batchIndex: idx + 1, totalBatches: batches.length, error: msg, games: batch });
-          }
-        } else {
-          const msg = lastErr?.message || 'Timeout';
-          appendLog(`Pass 2 Batch ${idx + 1}/${batches.length} FAILED: ${msg}`);
-          failedBatches.push({ stage: 'Pass 2', batchIndex: idx + 1, totalBatches: batches.length, error: msg, games: batch });
-        }
-      });
-
-      return { verifiedGames, failedBatches };
+      return lines.join('\n');
     }
 
     function startStopwatch() {
@@ -2106,211 +1843,117 @@ ${JSON.stringify(payload)}`;
       document.getElementById('pipelineProgressBar').style.width = `${clamped}%`;
     }
 
-    function renderBatchFailureBanner(failedList) {
-      const banner = document.getElementById('batchFailureBanner');
-      if (!failedList || failedList.length === 0) {
+    function renderScanErrorBanner(errObj) {
+      const banner = document.getElementById('scanErrorBanner');
+      if (!errObj) {
         banner.classList.add('hidden');
         banner.classList.remove('flex');
         return;
       }
       banner.classList.remove('hidden');
       banner.classList.add('flex');
-      document.getElementById('batchFailureCountBadge').textContent = `${failedList.length} failed`;
-      document.getElementById('batchFailureDetails').innerHTML = failedList.map(f =>
-        `<div><strong>${escapeHtml(f.stage)} Batch ${f.batchIndex}/${f.totalBatches}:</strong> ${escapeHtml(f.error)} (${f.games.length} game(s) excluded — no +0.0% fallback)</div>`
-      ).join('');
+      document.getElementById('scanErrorCodeBadge').textContent = errObj.httpStatus ? `HTTP ${errObj.httpStatus}` : 'Error';
+      document.getElementById('scanErrorDetail').textContent = errObj.message || String(errObj);
     }
 
-    async function runFullLiveAnalysis({ retryFailedOnly = false, useWebGrounding = true } = {}) {
+    /**
+     * v5.0 Main Pipeline: 1 Odds API Call -> 1 Gemini JSON Call (45s) -> Stage 3 Sizing
+     */
+    async function runFullLiveAnalysis() {
       if (isAnalysisRunning) return;
-      if (!secrets.geminiKey.trim() && !secrets.oddsKey.trim()) {
+      if (!secrets.oddsKey.trim() || !secrets.geminiKey.trim()) {
         openApiModal();
-        showToast('Enter your Gemini API key and The Odds API key in API Setup.');
+        showToast('Enter both The Odds API key and Gemini API key in API Setup.');
         return;
       }
 
       purgeStaleDayCards(true);
-
       isAnalysisRunning = true;
+      lastScanError = null;
       setAnalysisButtonsDisabled(true);
       document.getElementById('sameDayEmptyBanner').classList.add('hidden');
-      renderBatchFailureBanner([]);
+      renderScanErrorBanner(null);
       startStopwatch();
 
       try {
         const nowTs = Date.now();
-        let partition = partitionSlateBeforeScan(appState.slate, nowTs);
-        let pass2Batches = [];
-        let auditRejectedFromPass1 = [];
-        let alreadyVerified = [];
-        let evaluatedCount = 0;
-        let combinedFailures = [];
+        const partition = partitionSlateBeforeScan(appState.slate, nowTs);
 
-        if (retryFailedOnly && failedPass2RecoveryState && failedPass2RecoveryState.failedBatches.length > 0) {
-          partition = failedPass2RecoveryState.partition;
-          pass2Batches = failedPass2RecoveryState.failedBatches.map(f => f.games);
-          auditRejectedFromPass1 = failedPass2RecoveryState.auditRejectedFromPass1 || [];
-          alreadyVerified = failedPass2RecoveryState.alreadyVerified || [];
-          evaluatedCount = failedPass2RecoveryState.evaluatedCount || 0;
-          appendLog(`Retrying ${pass2Batches.length} failed batch(es) using ${activeResolvedModel}...`);
-          updatePipelineProgress(`Retrying ${pass2Batches.length} Failed Batch(es)`, 60);
-        } else {
-          failedPass2RecoveryState = null;
-          lastScanFailedBatches = [];
-          updatePipelineProgress('Stage 1: Fetching DraftKings Odds...', 10);
-          setStepStatus(1, 'active', 'Fetching...', 'Pulling live pre-tip DraftKings lines...');
+        // STAGE 1: Live DraftKings Odds (1 Call)
+        updatePipelineProgress('Stage 1: Fetching DraftKings Odds...', 18);
+        setStepStatus(1, 'active', 'Fetching...', 'Pulling live DraftKings spreads & totals...');
 
-          const s1 = await fetchStage1DraftKingsOdds(partition);
-          evaluatedCount = s1.upcomingGames.length;
-          const s1Summary = `${s1.upcomingGames.length} pre-tip queued • ${s1.startedSkippedCount} started/final skipped (${s1.frozenPreservedCount} locked preserved)`;
-          setStepStatus(1, s1.upcomingGames.length > 0 ? 'done' : 'warn', `${s1.upcomingGames.length} Pre-Tip`, s1Summary);
-          appendLog(`Stage 1: ${s1Summary}`);
+        const s1 = await fetchStage1DraftKingsOdds(partition);
+        const s1Summary = `${s1.upcomingGames.length} pre-tip queued • ${s1.startedSkippedCount} started/final skipped (${s1.frozenPreservedCount} locked preserved)`;
+        setStepStatus(1, s1.upcomingGames.length > 0 ? 'done' : 'warn', `${s1.upcomingGames.length} Pre-Tip`, s1Summary);
+        appendLog(`Stage 1: ${s1Summary}`);
 
-          if (appState.slateWindow === 'today' && s1.usedOddsApi && s1.upcomingGames.length === 0) {
-            appState.lastScanEvaluatedCount = 0;
-            appState.cardClearReason = 'scan_zero_edge';
-            ingestSlateArray([], partition);
-            setStepStatus(2, 'warn', '0 Pre-Tip Left', 'No unstarted games left before midnight');
-            setStepStatus(3, 'done', `${partition.frozenPicks.length} Locked`, 'Today\'s locked picks preserved');
-            document.getElementById('sameDayEmptyMsg').textContent = `0 pre-tip games left today (${s1.frozenPreservedCount} locked pick(s) preserved). Switch to Next 24 Hours (+Tomorrow) to scan tomorrow's board.`;
-            document.getElementById('sameDayEmptyBanner').classList.remove('hidden');
-            updatePipelineProgress('Complete (0 Pre-Tip Left Today)', 100);
-            showToast('0 pre-tip games left today.');
-            return;
-          }
-
-          if (!secrets.geminiKey.trim()) {
-            setStepStatus(2, 'warn', 'No Gemini Key', 'Add Gemini key in API Setup');
-            showToast('Odds synced. Add Gemini key in API Setup to run 2-Pass Funnel.');
-            return;
-          }
-
-          const gamesToTriage = s1.upcomingGames;
-          if (gamesToTriage.length === 0) {
-            setStepStatus(2, 'active', 'Search Mode', 'No Odds key — running direct grounded scan...');
-            updatePipelineProgress('Direct Grounded Scan (No Odds Key)', 50);
-            pass2Batches = [[{ id: 'live-scan', matchup: 'Today D-I CBB Top Pre-Tip Matchups', tipTime: 'Today', dk: null, pass1Pick: null, pass1Edge: 6.0 }]];
-          } else {
-            setStepStatus(2, 'active', 'Pass 1 + Radar', `Triaging ${gamesToTriage.length} games (10/batch) + Injury Radar...`);
-            updatePipelineProgress(`Pass 1 Triage (${gamesToTriage.length} games) + Injury Radar`, 25);
-
-            const [p1Out, radarFlags] = await Promise.all([
-              runPass1Triage(gamesToTriage),
-              runSlateInjuryRadar(gamesToTriage)
-            ]);
-
-            combinedFailures.push(...p1Out.failedPass1Batches);
-            const triageById = new Map(p1Out.scoredGames.map(t => [String(t.id), t]));
-            const pass1Threshold = Number(appState.pass1Threshold) || 3.5;
-            const shortlist = [];
-
-            gamesToTriage.forEach(g => {
-              const t = triageById.get(String(g.id));
-              if (!t || !Number.isFinite(Number(t.edge))) return;
-
-              const rawEdge = Number(t.edge);
-              const matchedRadar = radarFlags.find(r =>
-                teamsRoughlyMatch(r.team, g.awayTeam) || teamsRoughlyMatch(r.team, g.homeTeam)
-              );
-
-              if ((rawEdge >= pass1Threshold && !g.lowPriority) || matchedRadar) {
-                shortlist.push({
-                  id: g.id,
-                  slateDate: g.slateDate,
-                  matchup: g.matchup,
-                  tipTime: g.tipTime,
-                  commenceTime: g.commenceTime,
-                  commenceTs: g.commenceTs,
-                  dk: g.dk,
-                  pass1Pick: t.selection || null,
-                  pass1Edge: rawEdge,
-                  radarAlert: matchedRadar ? `${matchedRadar.team} (${matchedRadar.status}): ${matchedRadar.note}` : null,
-                  priorityScore: rawEdge + (matchedRadar ? 5.0 : 0)
-                });
-              } else {
-                auditRejectedFromPass1.push({
-                  id: g.id,
-                  slateDate: g.slateDate,
-                  matchup: g.matchup,
-                  selection: t.selection || `${g.homeTeam} Line`,
-                  market: t.market || 'Spread',
-                  line: Number(t.line) || 0,
-                  odds: Number(t.odds) || -110,
-                  fairProb: Number(t.fairProb) || 52.4,
-                  impliedProb: Number(t.impliedProb) || 52.4,
-                  edge: rawEdge,
-                  fairLine: t.fairLine || 'Fair',
-                  commenceTime: g.commenceTime,
-                  commenceTs: g.commenceTs,
-                  tipTime: g.tipTime,
-                  injuryStatus: 'Pass 1 Filtered',
-                  injuryNotes: g.lowPriority ? 'Extreme chalk (|spread| > 28) deprioritized.' : 'No Injury Radar alert.',
-                  angle: `Pass 1 Triage (<${pass1Threshold}%): ${t.angle || 'Insufficient raw mathematical edge.'}`,
-                  status: 'upcoming',
-                  isPick: false
-                });
-              }
-            });
-
-            shortlist.sort((a, b) => b.priorityScore - a.priorityScore);
-            const topCandidates = shortlist.slice(0, MAX_PASS2_CANDIDATES);
-            shortlist.slice(MAX_PASS2_CANDIDATES).forEach(c => {
-              auditRejectedFromPass1.push({
-                id: c.id,
-                slateDate: c.slateDate,
-                matchup: c.matchup,
-                selection: c.pass1Pick || c.matchup,
-                market: 'Spread',
-                line: 0,
-                odds: -110,
-                fairProb: 52.4 + c.pass1Edge,
-                impliedProb: 52.4,
-                edge: Math.min(getMinEdgeFloor() - 0.1, c.pass1Edge),
-                fairLine: 'N/A',
-                commenceTime: c.commenceTime,
-                commenceTs: c.commenceTs,
-                tipTime: c.tipTime,
-                injuryStatus: 'Capped (Top 12)',
-                angle: `Outside Top ${MAX_PASS2_CANDIDATES} Pass 2 shortlist (Pass 1 raw edge +${c.pass1Edge.toFixed(1)}%).`,
-                status: 'upcoming',
-                isPick: false
-              });
-            });
-
-            appendLog(`Funnel: ${gamesToTriage.length} pre-tip -> ${topCandidates.length} shortlisted for Pass 2 (${auditRejectedFromPass1.length} fast-filtered).`);
-            const p2Size = Math.max(1, Number(appState.pass2BatchSize) || 2);
-            pass2Batches = chunkArray(topCandidates, p2Size);
-          }
+        if (appState.slateWindow === 'today' && s1.upcomingGames.length === 0) {
+          appState.lastScanEvaluatedCount = 0;
+          appState.cardClearReason = 'scan_zero_edge';
+          ingestSlateArray([], partition);
+          setStepStatus(2, 'warn', '0 Pre-Tip Left', 'No unstarted games left today');
+          setStepStatus(3, 'done', `${partition.frozenPicks.length} Locked`, 'Today\'s locked picks preserved');
+          document.getElementById('sameDayEmptyMsg').textContent = `0 pre-tip games left today (${s1.frozenPreservedCount} locked pick(s) preserved). Switch to Next 24 Hours (+Tomorrow) to scan tomorrow's board.`;
+          document.getElementById('sameDayEmptyBanner').classList.remove('hidden');
+          updatePipelineProgress('Complete (0 Pre-Tip Left Today)', 100);
+          stopStopwatch();
+          return;
         }
 
-        let verifiedGames = [...alreadyVerified];
-        let failedPass2 = [];
+        // STAGE 2: 1-Call Gemini Analysis (ALL pre-tip games in 1 compact JSON request)
+        const floor = getMinEdgeFloor();
+        const compactSlate = s1.upcomingGames.map(g => ({
+          id: g.id,
+          m: g.matchup,
+          t: g.tipTime,
+          as: g.dk.awaySpread,
+          hs: g.dk.homeSpread,
+          ou: g.dk.total
+        }));
 
-        if (pass2Batches.length > 0) {
-          setStepStatus(2, 'active', `Pass 2 (0/${pass2Batches.length})`, `Grounded verification on ${pass2Batches.flat().length} shortlisted game(s)...`);
-          const p2Res = await runPass2GroundedBatches(pass2Batches, useWebGrounding);
-          verifiedGames.push(...p2Res.verifiedGames);
-          failedPass2 = p2Res.failedBatches;
-          combinedFailures.push(...failedPass2);
-        }
+        updatePipelineProgress(`Stage 2: 1-Call Analysis (${compactSlate.length} games)...`, 48);
+        setStepStatus(2, 'active', '1-Call Running', `Analyzing all ${compactSlate.length} games in 1 JSON call...`);
 
-        const snapMap = new Map((appState.latestLiveOddsSnapshot || []).map(g => [String(g.id), g]));
+        const prompt = `You are an institutional NCAA D-I CBB quant bettor. Analyze ALL ${compactSlate.length} pre-tip DraftKings games below using KenPom/Four Factors efficiency, tempo, rest/travel, and contrarian value.
+For EACH game, select the single highest-edge market (Spread or Total) using the EXACT DraftKings line & American odds provided. Compute exact impliedProb from the DK American odds, estimate true fairProb %, and net edge = fairProb - impliedProb (rounded to 1 decimal).
+Be disciplined and realistic: only genuine mispricings should clear >${floor.toFixed(1)}% edge (typically 2 to 6 plays on a full slate).
+Return ONLY a valid JSON object:
+{"games":[{"id":"exact id from input","matchup":"Away vs. Home","selection":"Team -3.5 or Over/Under 145.5","market":"Spread or Total","line":-3.5,"odds":-110,"fairProb":58.4,"impliedProb":51.7,"edge":6.7,"fairLine":"Team -6.0 or Total 151.0","angle":"Concise 1-sentence quant rationale"}]}
+Games:
+${JSON.stringify(compactSlate)}`;
+
+        const gRes = await callGemini1CallEngine({
+          apiKey: secrets.geminiKey,
+          preferredModel: secrets.geminiModel,
+          prompt,
+          expectJson: true,
+          timeoutMs: SINGLE_CALL_TIMEOUT_MS,
+          maxOutputTokens: 8192
+        });
+
+        const parsed = gRes.parsed;
+        const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.games) ? parsed.games : (Array.isArray(parsed?.slateReplace) ? parsed.slateReplace : []));
+        if (!arr.length) throw new Error(`Model ${gRes.model} returned an empty games array.`);
+
+        const snapMap = new Map(s1.upcomingGames.map(g => [String(g.id), g]));
         const todayStr = getLocalDateString();
-        const enrichedVerified = verifiedGames.map(v => {
-          const s = snapMap.get(String(v.id));
+        const enriched = arr.map(item => {
+          const src = snapMap.get(String(item.id));
           return {
-            ...v,
-            slateDate: v.slateDate || s?.slateDate || todayStr,
-            commenceTime: v.commenceTime || s?.commenceTime || '',
-            commenceTs: v.commenceTs || s?.commenceTs,
-            tipTime: v.tipTime || s?.tipTime || 'Today'
+            ...item,
+            matchup: item.matchup || src?.matchup || 'Away vs. Home',
+            slateDate: src?.slateDate || todayStr,
+            commenceTime: src?.commenceTime || '',
+            commenceTs: src?.commenceTs,
+            tipTime: src?.tipTime || item.tipTime || 'Today',
+            injuryStatus: item.injuryStatus || 'Model Evaluated'
           };
         });
 
-        lastScanFailedBatches = combinedFailures;
-        appState.lastScanEvaluatedCount = Math.max(evaluatedCount, enrichedVerified.length + auditRejectedFromPass1.length);
-        appState.cardClearReason = combinedFailures.length > 0 ? 'scan_with_failures' : 'scan_zero_edge';
-        ingestSlateArray([...enrichedVerified, ...auditRejectedFromPass1], partition);
+        appState.lastScanEvaluatedCount = Math.max(s1.upcomingGames.length, enriched.length);
+        appState.cardClearReason = 'scan_zero_edge';
+        ingestSlateArray(enriched, partition);
 
         const elapsed = stopStopwatch();
         const qCount = getQualifiedGames().length;
@@ -2320,33 +1963,18 @@ ${JSON.stringify(payload)}`;
         saveState();
         renderAll();
 
-        setStepStatus(3, 'done', `${qCount} Qualified`, `${qCount} >${getMinEdgeFloor().toFixed(1)}% on card • ${fCount} in Audit`);
-        updatePipelineProgress(`Finished in ${elapsed}s (${activeResolvedModel})`, 100);
-
-        if (combinedFailures.length > 0) {
-          failedPass2RecoveryState = {
-            partition,
-            failedBatches: combinedFailures,
-            auditRejectedFromPass1,
-            alreadyVerified: verifiedGames,
-            evaluatedCount
-          };
-          setStepStatus(2, 'warn', `${combinedFailures.length} Batch Failed`, `See exact HTTP error in red banner`);
-          renderBatchFailureBanner(combinedFailures);
-          showToast(`Scan finished in ${elapsed}s with ${combinedFailures.length} failed batch(es).`);
-        } else {
-          failedPass2RecoveryState = null;
-          renderBatchFailureBanner([]);
-          setStepStatus(2, 'done', `Verified (${elapsed}s)`, `${verifiedGames.length} grounded • ${auditRejectedFromPass1.length} fast-filtered (${activeResolvedModel})`);
-          showToast(qCount > 0
-            ? `Clean scan in ${elapsed}s: ${qCount} pick(s) cleared >${getMinEdgeFloor().toFixed(1)}% edge!`
-            : `Clean scan in ${elapsed}s: 0 picks cleared >${getMinEdgeFloor().toFixed(1)}% edge.`);
-        }
+        setStepStatus(2, 'done', `1-Call (${(gRes.latencyMs / 1000).toFixed(1)}s)`, `${enriched.length} games scored via ${gRes.model}`);
+        setStepStatus(3, 'done', `${qCount} Qualified`, `${qCount} >${floor.toFixed(1)}% on card • ${fCount} in Audit`);
+        updatePipelineProgress(`Complete in ${elapsed}s (${gRes.model})`, 100);
+        appendLog(`1-Call Success: ${enriched.length} games evaluated in ${(gRes.latencyMs / 1000).toFixed(1)}s via ${gRes.model} -> ${qCount} qualified.`);
+        showToast(qCount > 0 ? `Done in ${elapsed}s: ${qCount} pick(s) cleared >${floor.toFixed(1)}%!` : `Done in ${elapsed}s: 0 picks cleared >${floor.toFixed(1)}%.`);
       } catch (err) {
         stopStopwatch();
-        setStepStatus(2, 'warn', 'Error', err.message || 'Pipeline error');
-        appendLog(`Pipeline error: ${err.message || err}`);
-        showToast(`Analysis error: ${err.message || err}`);
+        lastScanError = err;
+        setStepStatus(2, 'warn', err.httpStatus ? `HTTP ${err.httpStatus}` : 'Failed', 'See red diagnostics banner below');
+        renderScanErrorBanner(err);
+        appendLog(`1-Call Error: ${err.message || err}`);
+        showToast(`Scan failed: ${err.message || err}`);
       } finally {
         isAnalysisRunning = false;
         setAnalysisButtonsDisabled(false);
@@ -2354,7 +1982,7 @@ ${JSON.stringify(payload)}`;
     }
 
     function setAnalysisButtonsDisabled(disabled) {
-      ['btnHeaderRunAnalysis', 'btnMainRunAnalysis', 'btnRetryFailedBatches'].forEach(id => {
+      ['btnHeaderRunAnalysis', 'btnMainRunAnalysis', 'btnRetryScan'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.disabled = disabled;
       });
@@ -2390,6 +2018,10 @@ ${JSON.stringify(payload)}`;
         const venueTxt = g.venue ? ` • ${g.venue}` : '';
         const tipDisplay = (g.tipTime || 'Today') + (g.tipTime && g.venue && !String(g.tipTime).includes(g.venue) ? venueTxt : '');
 
+        if (g.stake !== undefined && Number(g.stake) > 0) {
+          appState.customStakes[idStr] = Number(g.stake);
+        }
+
         normalizedFresh.push({
           id: idStr,
           slateDate: itemDate,
@@ -2405,8 +2037,7 @@ ${JSON.stringify(payload)}`;
           commenceTime: g.commenceTime || '',
           commenceTs: Number.isNaN(cTs) ? undefined : cTs,
           tipTime: tipDisplay,
-          injuryStatus: g.injuryStatus || g.rosterStatus || 'Clean — Verified',
-          injuryNotes: g.injuryNotes || '',
+          injuryStatus: g.injuryStatus || g.rosterStatus || 'Model Evaluated',
           angle: g.angle || g.rationale || 'Quantitative projection edge.',
           status: 'upcoming',
           isPick: edgeVal > floor
@@ -2423,7 +2054,7 @@ ${JSON.stringify(payload)}`;
     }
 
     // =========================================================================
-    // 7. AUTO-GRADE ENGINE (THE ODDS API SCORES + SELF-HEALING GEMINI FALLBACK)
+    // 7. AUTO-GRADE ENGINE (THE ODDS API SCORES ENDPOINT)
     // =========================================================================
     function normalizeTeamText(str) {
       return String(str || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\b(university|college|state|st|the|basketball|men|mens)\b/g, ' ').replace(/\s+/g, ' ').trim();
@@ -2475,13 +2106,13 @@ ${JSON.stringify(payload)}`;
       banner.classList.remove('hidden');
       banner.classList.add('flex');
 
-      if (pending.length === 0) {
+      if (!pending.length) {
         txt.textContent = 'No Pending picks to check.';
         showToast('All tracked picks are already graded.');
         return;
       }
-      if (!secrets.oddsKey.trim() && !secrets.geminiKey.trim()) {
-        txt.textContent = 'Add The Odds API or Gemini key in API Setup to auto-grade.';
+      if (!secrets.oddsKey.trim()) {
+        txt.textContent = 'Add The Odds API key in API Setup to auto-grade scores.';
         openApiModal();
         return;
       }
@@ -2490,65 +2121,30 @@ ${JSON.stringify(payload)}`;
       btn.disabled = true;
       txt.textContent = `Checking ${pending.length} pending pick(s) via The Odds API scores...`;
       let graded = 0;
-      const unresolved = [];
 
       try {
-        if (secrets.oddsKey.trim()) {
-          const res = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_ncaab/scores/?daysFrom=3&apiKey=${encodeURIComponent(secrets.oddsKey.trim())}`);
-          const events = await res.json();
-          if (res.ok && Array.isArray(events)) {
-            pending.forEach(p => {
-              const parts = String(p.matchup || '').split(/\s+(?:vs\.?|@|at)\s+/i);
-              const t1 = parts[0] || p.selection, t2 = parts[1] || '';
-              const ev = events.find(e =>
-                (teamsRoughlyMatch(t1, e.home_team) && (!t2 || teamsRoughlyMatch(t2, e.away_team))) ||
-                (teamsRoughlyMatch(t1, e.away_team) && (!t2 || teamsRoughlyMatch(t2, e.home_team)))
-              );
-              if (!ev) { unresolved.push(p); return; }
-              if (!ev.completed) return;
-              const hObj = (ev.scores || []).find(s => s.name === ev.home_team);
-              const aObj = (ev.scores || []).find(s => s.name === ev.away_team);
-              if (!hObj || !aObj) { unresolved.push(p); return; }
-              const g = evaluatePickAgainstFinalScore(p, ev.away_team, aObj.score, ev.home_team, hObj.score);
-              if (g) {
-                p.result = g;
-                p.resultScore = `Final: ${ev.away_team} ${aObj.score}, ${ev.home_team} ${hObj.score}`;
-                graded++;
-              } else {
-                unresolved.push(p);
-              }
-            });
-          } else {
-            unresolved.push(...pending);
-          }
-        } else {
-          unresolved.push(...pending);
-        }
+        const res = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_ncaab/scores/?daysFrom=3&apiKey=${encodeURIComponent(secrets.oddsKey.trim())}`);
+        const events = await res.json();
+        if (!res.ok) throw new Error(events?.message || `HTTP ${res.status}`);
 
-        if (unresolved.length > 0 && secrets.geminiKey.trim()) {
-          txt.textContent = `Checking ${unresolved.length} pick(s) via ${activeResolvedModel} + Google Search...`;
-          const prompt = `Search live web for final NCAA D-I men's basketball scores for these bets:
-${JSON.stringify(unresolved.map(p => ({ uid: p.uid, date: p.date, matchup: p.matchup, selection: p.selection })))}
-Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"...","awayScore":70,"homeTeam":"...","homeScore":75,"finalScoreText":"Final: Away 70, Home 75"}]}`;
-          const { parsed } = await callGeminiWithFallback({
-            apiKey: secrets.geminiKey,
-            preferredModel: secrets.geminiModel,
-            prompt,
-            useSearch: true,
-            expectJson: false,
-            timeoutMs: 22000
-          });
-          (parsed?.results || []).forEach(r => {
-            const target = unresolved.find(p => p.uid === r.uid);
-            if (!target || !r.completed) return;
-            const g = evaluatePickAgainstFinalScore(target, r.awayTeam, r.awayScore, r.homeTeam, r.homeScore);
-            if (g) {
-              target.result = g;
-              target.resultScore = r.finalScoreText || `Final: ${r.awayTeam} ${r.awayScore}, ${r.homeTeam} ${r.homeScore}`;
-              graded++;
-            }
-          });
-        }
+        pending.forEach(p => {
+          const parts = String(p.matchup || '').split(/\s+(?:vs\.?|@|at)\s+/i);
+          const t1 = parts[0] || p.selection, t2 = parts[1] || '';
+          const ev = (Array.isArray(events) ? events : []).find(e =>
+            (teamsRoughlyMatch(t1, e.home_team) && (!t2 || teamsRoughlyMatch(t2, e.away_team))) ||
+            (teamsRoughlyMatch(t1, e.away_team) && (!t2 || teamsRoughlyMatch(t2, e.home_team)))
+          );
+          if (!ev || !ev.completed) return;
+          const hObj = (ev.scores || []).find(s => s.name === ev.home_team);
+          const aObj = (ev.scores || []).find(s => s.name === ev.away_team);
+          if (!hObj || !aObj) return;
+          const g = evaluatePickAgainstFinalScore(p, ev.away_team, aObj.score, ev.home_team, hObj.score);
+          if (g) {
+            p.result = g;
+            p.resultScore = `Final: ${ev.away_team} ${aObj.score}, ${ev.home_team} ${hObj.score}`;
+            graded++;
+          }
+        });
 
         saveState();
         renderAll();
@@ -2566,7 +2162,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
     }
 
     // =========================================================================
-    // 8. UI RENDERING & SAFARI CLIPBOARD FALLBACK
+    // 8. UI RENDERING & SAFARI CLIPBOARD HELPER
     // =========================================================================
     function escapeHtml(str) {
       return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -2579,11 +2175,14 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       el._t = setTimeout(() => el.classList.remove('show'), 3200);
     }
     function appendLog(msg) {
-      const el = document.getElementById('pipelineLogConsole');
-      if (!el) return;
       const t = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' });
-      el.textContent += `\n[${t}] ${msg}`;
-      el.scrollTop = el.scrollHeight;
+      const line = `\n[${t}] ${msg}`;
+      ['pipelineLogConsole', 'pipelineLogInline'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent += line;
+        el.scrollTop = el.scrollHeight;
+      });
     }
     function setStepStatus(num, state, label, detail) {
       const box = document.getElementById(`step${num}Box`);
@@ -2631,8 +2230,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       const hasOdds = Boolean(secrets.oddsKey.trim());
       const hasGh = Boolean(secrets.githubPat.trim());
 
-      const dot = document.getElementById('apiDot');
-      dot.className = 'inline-block h-2 w-2 rounded-full ' + ((hasGem && hasOdds) ? 'bg-emerald-400' : 'bg-amber-400');
+      document.getElementById('apiDot').className = 'inline-block h-2 w-2 rounded-full ' + ((hasGem && hasOdds) ? 'bg-emerald-400' : 'bg-amber-400');
 
       const gs = document.getElementById('badgeGeminiStatus');
       gs.textContent = hasGem ? `Saved (${secrets.geminiModel})` : 'Not Saved';
@@ -2671,10 +2269,6 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       setIfNotFocused('cfgMinEdge', appState.minEdge);
       setIfNotFocused('inlineStakeRounding', appState.stakeRounding);
       setIfNotFocused('cfgStakeRounding', appState.stakeRounding);
-      setIfNotFocused('cfgPass1Threshold', appState.pass1Threshold);
-      setIfNotFocused('cfgPass1Batch', appState.pass1BatchSize);
-      setIfNotFocused('cfgPass2Batch', appState.pass2BatchSize);
-      setIfNotFocused('cfgConcurrency', appState.concurrency);
     }
 
     function renderAll() {
@@ -2694,6 +2288,14 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       syncEditableBudgetInputs();
       document.getElementById('inlineBudgetDrawer').classList.toggle('hidden', !inlineBudgetOpen);
 
+      // Update cached raw DK slate button visibility
+      const cachedCount = (appState.latestLiveOddsSnapshot || []).length;
+      const btnCached = document.getElementById('btnCopyCachedRawDk');
+      if (btnCached) {
+        btnCached.classList.toggle('hidden', cachedCount === 0);
+        document.getElementById('cachedDkCount').textContent = cachedCount;
+      }
+
       const isToday = appState.slateWindow === 'today';
       const todayShort = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
       document.getElementById('btnScopeToday').className = `min-h-[34px] rounded-md px-3 py-1 text-[11px] font-extrabold transition ${isToday ? 'bg-emerald-500 text-slate-950 shadow' : 'text-slate-400'}`;
@@ -2705,19 +2307,12 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       document.getElementById('activeSlateDateBadge').textContent = `Slate: ${appState.slateDate}`;
       document.getElementById('auditTrayLabel').textContent = `Audit Tray: Passed (≤${minEdge.toFixed(1)}% Edge) & Started Non-Picks`;
       document.getElementById('selectSizingMode').value = appState.sizingMode;
+      document.getElementById('cfgSizingMode').value = appState.sizingMode;
 
       const maxCapTxt = maxSingle !== null ? `$${maxSingle.toFixed(2)}` : 'No Cap';
       document.getElementById('inlineUnitPreview').textContent = `1u = $${unitSize.toFixed(2)}`;
       document.getElementById('rulesUnitCalcPreview').textContent = `1u = $${unitSize.toFixed(2)}`;
-      document.getElementById('inlineCapStatusHint').textContent = `Single-Bet Cap: ${maxCapTxt}`;
       document.getElementById('previewUnitValue').textContent = `$${unitSize.toFixed(2)} (${getBaseUnitPct().toFixed(2)}%)`;
-
-      const bSample = decimalProfitMultiplier(-110);
-      const pSample = impliedProbFromAmerican(-110) + 0.06;
-      const sampleRaw = 0.5 * Math.max(0, (bSample * pSample - (1 - pSample)) / bSample) * rollingBankroll;
-      const sampleCapped = maxSingle !== null ? Math.min(maxSingle, sampleRaw) : sampleRaw;
-      const sampleRounded = roundToIncrement(Math.min(dailyCap, sampleCapped), roundStep);
-      document.getElementById('previewKellySample').textContent = `$${sampleRounded.toFixed(2)}`;
       document.getElementById('previewCapGuardrail').textContent = `${maxSingle !== null ? `Max $${maxSingle.toFixed(2)}/bet` : 'No Single Cap'} • $${dailyCap.toFixed(2)}/day`;
       document.getElementById('step3Detail').textContent = `>${minEdge.toFixed(1)}% edge • ${maxSingle !== null ? `Max $${maxSingle.toFixed(2)}/bet` : 'No single cap'} • $${dailyCap.toFixed(2)}/day`;
 
@@ -2753,7 +2348,8 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
 
       const sorted = [...qualified].sort((a, b) => {
         const ord = { upcoming: 0, live: 1, final: 2 };
-        return (ord[getEffectiveGameLifecycle(a, nowTs)] ?? 0) - (ord[getEffectiveGameLifecycle(b, nowTs)] ?? 0);
+        const diff = (ord[getEffectiveGameLifecycle(a, nowTs)] ?? 0) - (ord[getEffectiveGameLifecycle(b, nowTs)] ?? 0);
+        return diff !== 0 ? diff : (Number(b.edge) || 0) - (Number(a.edge) || 0);
       });
       const lockedCount = sorted.filter(g => isGameStartedOrCompleted(g, nowTs)).length;
       const preTipCount = sorted.length - lockedCount;
@@ -2765,39 +2361,28 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       const qContainer = document.getElementById('qualifiedPicksContainer');
       if (sorted.length === 0) {
         const isManualClear = appState.cardClearReason === 'manual_clear';
-        const hadFailures = lastScanFailedBatches.length > 0 || appState.cardClearReason === 'scan_with_failures';
+        const hadError = Boolean(lastScanError);
         const scannedCount = Math.max(filtered.length, Number(appState.lastScanEvaluatedCount) || 0);
-        const nearMiss = filtered.length > 0
-          ? [...filtered].sort((a, b) => (Number(b.edge) || 0) - (Number(a.edge) || 0))[0]
-          : null;
 
         const headline = isManualClear
-          ? 'Card Cleared — Ready for Live Scan'
-          : hadFailures
-            ? 'Scan Incomplete — Batch Errors Detected'
-            : `No Picks Passed the >${minEdge.toFixed(1)}% Edge Test Today`;
+          ? 'Card Cleared — Ready for 1-Call Live Scan'
+          : hadError
+            ? '1-Call Scan Failed — Retry or Copy Raw DK Slate'
+            : `No Picks Cleared the >${minEdge.toFixed(1)}% Edge Floor`;
 
         const subline = isManualClear
-          ? `Today's Card and Audit Tray were cleared. Your rolling bankroll ($${rollingBankroll.toFixed(2)}), Pick Tracker & CLV history, and API Vault remain untouched.`
-          : hadFailures
-            ? `${lastScanFailedBatches.length} batch(es) timed out or returned an API error. Failed games were NOT written as +0.0% — inspect the exact error in the red banner above and tap Retry Failed.`
-            : `${scannedCount} game${scannedCount === 1 ? '' : 's'} scanned &bull; 0 cleared the >${minEdge.toFixed(1)}% edge floor. Your $${dailyCap.toFixed(2)} daily budget is 100% preserved.`;
-
-        const nearMissHtml = (!isManualClear && nearMiss)
-          ? `<div class="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-left text-xs text-amber-200">
-               <div class="font-bold text-amber-300">Closest Near-Miss in Audit Tray:</div>
-               <div class="mt-0.5 font-mono text-[11px]">${escapeHtml(nearMiss.matchup)} &mdash; <strong>${escapeHtml(nearMiss.selection)}</strong> (${formatOdds(nearMiss.odds)}) &bull; <strong>+${Number(nearMiss.edge).toFixed(1)}% Edge</strong></div>
-             </div>`
-          : '';
+          ? `Today's Card was cleared. Your rolling bankroll ($${rollingBankroll.toFixed(2)}), Pick Tracker history, and API Vault remain untouched.`
+          : hadError
+            ? `No silent +0.0% fallbacks were written. Inspect the exact HTTP error above, tap Retry Scan, or copy the raw DraftKings slate into Gemini chat.`
+            : `${scannedCount} game${scannedCount === 1 ? '' : 's'} evaluated &bull; 0 cleared >${minEdge.toFixed(1)}%. Your $${dailyCap.toFixed(2)} daily budget is 100% preserved.`;
 
         qContainer.innerHTML = `
-          <div class="rounded-2xl border ${hadFailures ? 'border-rose-500/60' : 'border-slate-700/80'} bg-gradient-to-b from-obsidian-surface to-obsidian-deep p-5 text-center shadow-xl">
-            <div class="mx-auto mb-2.5 flex h-11 w-11 items-center justify-center rounded-2xl border ${hadFailures ? 'border-rose-500/40 bg-rose-500/15' : 'border-emerald-500/40 bg-emerald-500/15'} text-lg">
-              ${isManualClear ? '&#10024;' : hadFailures ? '&#9888;&#65039;' : '&#128737;&#65039;'}
+          <div class="rounded-2xl border ${hadError ? 'border-rose-500/60' : 'border-slate-700/80'} bg-gradient-to-b from-obsidian-surface to-obsidian-deep p-5 text-center shadow-xl">
+            <div class="mx-auto mb-2.5 flex h-11 w-11 items-center justify-center rounded-2xl border ${hadError ? 'border-rose-500/40 bg-rose-500/15' : 'border-emerald-500/40 bg-emerald-500/15'} text-lg">
+              ${isManualClear ? '&#10024;' : hadError ? '&#9888;&#65039;' : '&#128737;&#65039;'}
             </div>
             <h3 class="text-base font-extrabold text-white">${headline}</h3>
             <p class="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-slate-400">${subline}</p>
-            ${nearMissHtml}
             <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
               <button type="button" id="btnEmptyRunLive" class="min-h-[40px] rounded-xl border border-emerald-400 bg-emerald-500 px-4 py-2 text-xs font-extrabold text-slate-950 active:scale-95">
                 &#9889; Run Live Scan
@@ -2822,15 +2407,8 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
           const statusBadge = isPreTip
             ? `<span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-emerald-300">PRE-TIP &bull; ACTIVE PICK</span>`
             : isLive
-              ? `<span class="rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-amber-300">LIVE &bull; IN PROGRESS (LOCKED PICK)</span>`
-              : `<span class="rounded-full border border-sky-500/40 bg-sky-500/15 px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-sky-300">FINAL &bull; COMPLETED (LOCKED PICK)</span>`;
-
-          const injLow = String(g.injuryStatus || '').toLowerCase();
-          const injBadgeCls = (injLow.includes('out') || injLow.includes('doubt'))
-            ? 'border-rose-500/40 bg-rose-500/15 text-rose-300'
-            : (injLow.includes('q') || injLow.includes('gtd'))
-              ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
-              : 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300';
+              ? `<span class="rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-amber-300">LIVE &bull; LOCKED PICK</span>`
+              : `<span class="rounded-full border border-sky-500/40 bg-sky-500/15 px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-sky-300">FINAL &bull; LOCKED PICK</span>`;
 
           return `
             <article class="flex flex-col gap-3 rounded-2xl border border-slate-800 border-l-4 ${borderCls} bg-gradient-to-b from-obsidian-surface to-obsidian-deep p-3.5 shadow-lg">
@@ -2844,13 +2422,13 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
                 </div>
                 <div class="flex flex-col items-end gap-1">
                   ${statusBadge}
-                  <span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-emerald-300">+${Number(g.edge).toFixed(1)}% Edge &bull; Model: ${escapeHtml(g.fairLine || 'N/A')}</span>
+                  <span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-emerald-300">+${Number(g.edge).toFixed(1)}% Edge &bull; Fair: ${escapeHtml(g.fairLine || 'N/A')}</span>
                 </div>
               </div>
 
               <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
                 <span>${escapeHtml(g.tipTime)}</span>
-                <span class="rounded-full border px-2 py-0.5 text-[10px] font-bold ${injBadgeCls}">${escapeHtml(g.injuryStatus || 'Clean — Verified')}</span>
+                <span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">${escapeHtml(g.injuryStatus || 'Model Evaluated')}</span>
               </div>
 
               <div class="grid grid-cols-3 gap-2 rounded-xl border border-slate-800 bg-obsidian-bg/70 px-3 py-2 font-mono text-[11px]">
@@ -2860,8 +2438,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
               </div>
 
               <div class="rounded-xl border border-slate-800 bg-obsidian-bg/60 p-2.5 text-xs leading-relaxed text-slate-300">
-                <div>${escapeHtml(g.angle)}</div>
-                ${g.injuryNotes ? `<div class="mt-1.5 text-[11px] text-sky-300"><strong>Roster Scan:</strong> ${escapeHtml(g.injuryNotes)}</div>` : ''}
+                ${escapeHtml(g.angle)}
               </div>
 
               ${isPreTip ? `
@@ -2889,7 +2466,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
                     &#127942; Bet on DraftKings (Copy $${stake.toFixed(2)} Stake) &rarr;
                   </button>
                   <button type="button" data-log-single="${g.id}" class="min-h-[42px] rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2 text-xs font-extrabold text-emerald-300 active:scale-[0.98]">
-                    Track Pick
+                    Lock &amp; Log
                   </button>
                 </div>
               ` : `
@@ -2913,10 +2490,11 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       auditEl.classList.toggle('flex', auditExpanded);
       document.getElementById('auditChevron').innerHTML = auditExpanded ? 'Hide &#9652;' : 'Show &#9662;';
 
-      if (filtered.length === 0) {
+      if (!filtered.length) {
         auditEl.innerHTML = `<div class="rounded-xl border border-slate-800 bg-obsidian-deep p-3 text-center text-xs text-slate-400">No passed or excluded games in the Audit Tray.</div>`;
       } else {
-        auditEl.innerHTML = filtered.map(g => {
+        const sortedAudit = [...filtered].sort((a, b) => (Number(b.edge) || 0) - (Number(a.edge) || 0));
+        auditEl.innerHTML = sortedAudit.map(g => {
           const started = isGameStartedOrCompleted(g, nowTs);
           return `
             <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-obsidian-deep p-2.5">
@@ -2925,7 +2503,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
                 <div class="mt-0.5 text-[11px] text-slate-400">${escapeHtml(g.angle)}</div>
               </div>
               <span class="rounded-full border px-2 py-0.5 font-mono text-[10px] font-bold ${started ? 'border-rose-500/40 bg-rose-500/15 text-rose-300' : 'border-amber-500/40 bg-amber-500/15 text-amber-300'}">
-                ${started ? 'Started • Skipped' : `+${Number(g.edge).toFixed(1)}% (≤${minEdge.toFixed(1)}%)`}
+                ${started ? 'Started • Skipped' : `${Number(g.edge) >= 0 ? '+' : ''}${Number(g.edge).toFixed(1)}% (≤${minEdge.toFixed(1)}%)`}
               </span>
             </div>`;
         }).join('');
@@ -2969,11 +2547,11 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       document.getElementById('trkAvgClv').textContent = `${avgClvPts >= 0 ? '+' : ''}${avgClvPts.toFixed(2)}pt`;
 
       const listEl = document.getElementById('trackerListContainer');
-      if (appState.picks.length === 0) {
+      if (!appState.picks.length) {
         listEl.innerHTML = `
           <div class="rounded-2xl border border-slate-800 bg-obsidian-surface p-6 text-center">
             <div class="text-sm font-extrabold text-white">Tracker Empty (0-0-0 &bull; $${startingBankroll.toFixed(2)} Bankroll)</div>
-            <p class="mt-1 text-xs text-slate-400">Tap <strong>Track Pick</strong> on any pick card or use <strong>+ Log Manual Pick</strong> above.</p>
+            <p class="mt-1 text-xs text-slate-400">Tap <strong>Lock &amp; Log</strong> on any pick card or use <strong>+ Log Manual</strong> above.</p>
           </div>`;
         return;
       }
@@ -3003,7 +2581,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
             <div class="grid grid-cols-3 gap-2">
               <div class="flex flex-col gap-0.5">
                 <label class="text-[10px] font-bold text-slate-400">Stake ($)</label>
-                <input type="number" step="0.01" min="0" value="${pk.stake}" data-trk-stake="${pk.uid}" class="rounded-lg border border-slate-700 bg-obsidian-deep px-2 py-1 font-mono text-xs text-white outline-none" />
+                <input type="number" step="0.50" min="0" value="${pk.stake}" data-trk-stake="${pk.uid}" class="rounded-lg border border-slate-700 bg-obsidian-deep px-2 py-1 font-mono text-xs text-white outline-none" />
               </div>
               <div class="flex flex-col gap-0.5">
                 <label class="text-[10px] font-bold text-slate-400">Bet Line</label>
@@ -3059,7 +2637,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
     }
 
     // =========================================================================
-    // 9. EVENT HANDLERS, CACHE-BUSTER & 1-TAP GITHUB DEPLOY
+    // 9. EVENT HANDLERS, RAW DK SLATE COPY & 1-TAP GITHUB DEPLOY
     // =========================================================================
     function openApiModal() {
       const cleanModel = migrateGeminiModel(secrets.geminiModel);
@@ -3130,7 +2708,52 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       appState.customStakes = {};
       saveState();
       renderAll();
-      showToast('Reset to defaults ($100 bankroll / $25 daily cap / $6.50 max bet).');
+      showToast('Reset to defaults ($157.19 bankroll / $90 daily cap / $35 max bet).');
+    }
+
+    async function handleFetchAndCopyRawDkSlate() {
+      const btn = document.getElementById('btnFetchCopyRawDk');
+      const st = document.getElementById('rawDkCopyStatus');
+      if (!secrets.oddsKey.trim()) {
+        openApiModal();
+        showToast('Add The Odds API key in API Setup first.');
+        return;
+      }
+      btn.disabled = true;
+      st.classList.remove('hidden');
+      st.textContent = 'Fetching live DraftKings NCAAB lines...';
+      try {
+        const s1 = await fetchStage1DraftKingsOdds(null);
+        if (!s1.upcomingGames.length) {
+          st.textContent = '0 pre-tip DraftKings games found for the active scope.';
+          showToast('0 pre-tip games found.');
+          return;
+        }
+        const formatted = formatRawDkSlateForChat(s1.upcomingGames);
+        copyToClipboard(formatted);
+        st.textContent = `Copied ${s1.upcomingGames.length} live DraftKings pre-tip games to clipboard! Paste directly into Gemini chat.`;
+        renderAll();
+        showToast(`Copied ${s1.upcomingGames.length} live DK games!`);
+      } catch (err) {
+        st.textContent = `Fetch error: ${err.message}`;
+        showToast(`Odds API error: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function handleCopyCachedDkSlate() {
+      const games = appState.latestLiveOddsSnapshot || [];
+      if (!games.length) {
+        handleFetchAndCopyRawDkSlate();
+        return;
+      }
+      const formatted = formatRawDkSlateForChat(games);
+      copyToClipboard(formatted);
+      const st = document.getElementById('rawDkCopyStatus');
+      st.classList.remove('hidden');
+      st.textContent = `Copied ${games.length} cached DraftKings pre-tip games to clipboard!`;
+      showToast(`Copied ${games.length} cached DK games!`);
     }
 
     function initEvents() {
@@ -3145,6 +2768,12 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         } catch (_) {
           window.location.href = `${window.location.pathname}?v=${Date.now()}`;
         }
+      });
+
+      document.getElementById('btnTogglePipelineLog').addEventListener('click', () => {
+        inlineLogOpen = !inlineLogOpen;
+        document.getElementById('pipelineLogInlineWrap').classList.toggle('hidden', !inlineLogOpen);
+        document.getElementById('telemetryChevron').innerHTML = inlineLogOpen ? 'Hide &#9652;' : 'Show &#9662;';
       });
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -3175,11 +2804,6 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       bindEditableBudgetField(['inlineMinEdge', 'cfgMinEdge'], 'minEdge', { minVal: 0, fallback: 0 });
       bindEditableBudgetField(['inlineStakeRounding', 'cfgStakeRounding'], 'stakeRounding', { minVal: 0.01, fallback: 0.50 });
 
-      bindEditableBudgetField(['cfgPass1Threshold'], 'pass1Threshold', { minVal: 0.5, fallback: 3.5 });
-      bindEditableBudgetField(['cfgPass1Batch'], 'pass1BatchSize', { minVal: 4, fallback: 10 });
-      bindEditableBudgetField(['cfgPass2Batch'], 'pass2BatchSize', { minVal: 1, fallback: 2 });
-      bindEditableBudgetField(['cfgConcurrency'], 'concurrency', { minVal: 1, fallback: 2 });
-
       document.querySelectorAll('[data-round-preset]').forEach(btn => {
         btn.addEventListener('click', () => {
           appState.stakeRounding = Number(btn.dataset.roundPreset);
@@ -3196,27 +2820,35 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         appState.customStakes = {};
         appState.cardClearReason = 'manual_clear';
         appState.lastScanEvaluatedCount = 0;
-        failedPass2RecoveryState = null;
-        lastScanFailedBatches = [];
+        lastScanError = null;
         document.getElementById('sameDayEmptyBanner').classList.add('hidden');
-        renderBatchFailureBanner([]);
-        setStepStatus(1, 'idle', 'Ready', 'Card cleared — ready for live scan');
-        setStepStatus(2, 'idle', 'Ready', 'Pass 1 (10/b) + Radar → Pass 2 (2/b grounded)');
+        renderScanErrorBanner(null);
+        setStepStatus(1, 'idle', 'Ready', 'Card cleared — ready for 1-Call live scan');
+        setStepStatus(2, 'idle', 'Ready', 'Single JSON request • 45s timeout • Auto-fallback');
         setStepStatus(3, 'done', 'Enforced', 'Dynamic sizing using your editable limits');
         saveState(); renderAll();
         showToast('Card cleared. Bankroll, Tracker & API Vault untouched.');
       });
 
-      document.getElementById('btnHeaderRunAnalysis').addEventListener('click', () => runFullLiveAnalysis());
-      document.getElementById('btnMainRunAnalysis').addEventListener('click', () => runFullLiveAnalysis());
-      document.getElementById('btnRetryFailedBatches').addEventListener('click', () => runFullLiveAnalysis({ retryFailedOnly: true, useWebGrounding: true }));
-      document.getElementById('btnRunNoGroundingFallback').addEventListener('click', () => runFullLiveAnalysis({ retryFailedOnly: true, useWebGrounding: false }));
+      document.getElementById('btnHeaderRunAnalysis').addEventListener('click', runFullLiveAnalysis);
+      document.getElementById('btnMainRunAnalysis').addEventListener('click', runFullLiveAnalysis);
+      document.getElementById('btnRetryScan').addEventListener('click', runFullLiveAnalysis);
+      document.getElementById('btnErrorCopyRawDk').addEventListener('click', handleCopyCachedDkSlate);
+
+      document.getElementById('btnFetchCopyRawDk').addEventListener('click', handleFetchAndCopyRawDkSlate);
+      document.getElementById('btnCopyCachedRawDk').addEventListener('click', handleCopyCachedDkSlate);
 
       document.getElementById('btnScopeToday').addEventListener('click', () => { appState.slateWindow = 'today'; saveState(); renderAll(); showToast('Scope: Today Only (Same Day)'); });
       document.getElementById('btnScope24h').addEventListener('click', () => { appState.slateWindow = '24h'; saveState(); renderAll(); showToast('Scope: Next 24 Hours (+Tomorrow)'); });
       document.getElementById('btnSwitch24hAndScan').addEventListener('click', () => { appState.slateWindow = '24h'; saveState(); renderAll(); runFullLiveAnalysis(); });
 
-      document.getElementById('selectSizingMode').addEventListener('change', e => { appState.sizingMode = e.target.value; saveState(); renderAll(); });
+      ['selectSizingMode', 'cfgSizingMode'].forEach(id => {
+        document.getElementById(id).addEventListener('change', e => {
+          appState.sizingMode = e.target.value;
+          saveState(); renderAll();
+        });
+      });
+
       document.getElementById('btnResetAllOverrides').addEventListener('click', () => { appState.customStakes = {}; saveState(); renderAll(); showToast('Custom stakes reset to auto.'); });
 
       document.getElementById('qualifiedPicksContainer').addEventListener('input', e => {
@@ -3258,14 +2890,14 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
           const val = Object.prototype.hasOwnProperty.call(appState.customStakes, id) ? Number(appState.customStakes[id]) : (stakesMap[id] || 0);
           copyToClipboard(val.toFixed(2));
           if (g) { ensureGameLoggedInTracker(g, val); saveState(); renderAll(); }
-          showToast(`Copied $${val.toFixed(2)} & tracked — Opening DraftKings...`);
+          showToast(`Copied $${val.toFixed(2)} & logged — Opening DraftKings...`);
           window.open(DRAFTKINGS_NCAAB_URL, '_blank', 'noopener,noreferrer');
           return;
         }
         const logBtn = e.target.closest('[data-log-single]');
         if (logBtn) {
           const g = appState.slate.find(x => x.id === logBtn.dataset.logSingle);
-          if (g) { ensureGameLoggedInTracker(g); saveState(); renderAll(); showToast(`Tracked ${g.selection} in Pick Tracker!`); }
+          if (g) { ensureGameLoggedInTracker(g); saveState(); renderAll(); showToast(`Logged ${g.selection} in Pick Tracker!`); }
           return;
         }
         const agBtn = e.target.closest('[data-frozen-autograde]');
@@ -3359,6 +2991,25 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         showToast('Tracker cleared.');
       });
 
+      // Export CSV
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        const header = ['Date', 'Matchup', 'Selection', 'Market', 'Line', 'ClosingLine', 'Odds', 'Edge%', 'Stake', 'Result', 'Notes'];
+        const rows = appState.picks.map(p => [
+          p.date, p.matchup, p.selection, p.market, p.line, p.closingLine ?? '', p.odds, p.edge, p.stake, p.result, p.resultScore || ''
+        ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+        const csv = [header.join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `cbb-edge-picks-${getLocalDateString()}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Exported Pick Tracker CSV.');
+      });
+
       // AI Sync & Bridge Tab
       document.getElementById('btnCopyCardSummary').addEventListener('click', () => {
         const q = getQualifiedGames();
@@ -3390,16 +3041,19 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         if (!raw) { showToast('Paste JSON payload first.'); return; }
         try {
           const parsed = parseSafeJsonFromLlm(raw);
-          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.slateReplace) ? parsed.slateReplace : []);
+          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.slateReplace) ? parsed.slateReplace : (Array.isArray(parsed.games) ? parsed.games : []));
           if (!arr.length) throw new Error('Expected JSON array or {"slateReplace":[...]}');
           const todayStr = getLocalDateString();
           const stamped = arr.map(item => ({ ...item, slateDate: todayStr }));
           const partition = partitionSlateBeforeScan(appState.slate, Date.now());
           appState.cardClearReason = null;
+          lastScanError = null;
+          renderScanErrorBanner(null);
           if (mergeMode) {
             const existingPreTip = appState.slate.filter(g => !isGameStartedOrCompleted(g));
             ingestSlateArray([...stamped, ...existingPreTip], partition);
           } else {
+            appState.customStakes = {};
             ingestSlateArray(stamped, partition);
           }
           document.getElementById('txtBridgeJson').value = '';
@@ -3412,7 +3066,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
       document.getElementById('btnMergeBridgeJson').addEventListener('click', () => handleBridgeApply(true));
       document.getElementById('btnReplaceBridgeJson').addEventListener('click', () => handleBridgeApply(false));
 
-      // API Setup Modal & Self-Healing Tests
+      // API Setup Modal & Latency Ping
       document.getElementById('btnOpenApiModal').addEventListener('click', openApiModal);
       document.getElementById('btnCloseApiModal').addEventListener('click', closeApiModal);
 
@@ -3437,23 +3091,22 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         const st = document.getElementById('statusGeminiTest');
         if (!secrets.geminiKey) { st.textContent = 'Enter Gemini key first.'; return; }
         st.className = 'font-mono text-[11px] text-sky-300';
-        st.textContent = `Pinging ${secrets.geminiModel} (with self-healing discovery if needed)...`;
+        st.textContent = `Pinging ${secrets.geminiModel} with low-latency thinkingConfig...`;
         try {
-          const out = await callGeminiWithFallback({
+          const out = await callGemini1CallEngine({
             apiKey: secrets.geminiKey,
             preferredModel: secrets.geminiModel,
-            prompt: 'Reply with OK only.',
-            useSearch: false,
-            expectJson: false,
-            timeoutMs: 15000,
-            maxOutputTokens: 32
+            prompt: '{"status":"ok"} — reply with valid JSON {"status":"ok"} only.',
+            expectJson: true,
+            timeoutMs: 20000,
+            maxOutputTokens: 64
           });
           ensureDropdownHasModel(out.model);
           document.getElementById('selectGeminiModel').value = out.model;
           updateApiIndicators();
           st.className = 'font-mono text-[11px] text-emerald-400';
-          st.textContent = `HTTP ${out.httpStatus} OK — Working Model Resolved: ${out.model}`;
-          showToast(`Gemini Connected (${out.model})`);
+          st.textContent = `HTTP ${out.httpStatus} OK (${out.latencyMs}ms) — Resolved Model: ${out.model}`;
+          showToast(`Gemini OK (${out.latencyMs}ms)`);
         } catch (err) {
           st.className = 'font-mono text-[11px] text-rose-400';
           st.textContent = `Gemini Error: ${err.message}`;
@@ -3467,7 +3120,7 @@ Return ONLY valid JSON: {"results":[{"uid":"...","completed":true,"awayTeam":"..
         st.className = 'font-mono text-[11px] text-sky-300';
         st.textContent = 'Testing DraftKings NCAAB feed...';
         try {
-          const res = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?regions=us&markets=spreads&oddsFormat=american&bookmakers=draftkings&apiKey=${encodeURIComponent(secrets.oddsKey)}`);
+          const res = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?regions=us&markets=spreads,totals&oddsFormat=american&bookmakers=draftkings&apiKey=${encodeURIComponent(secrets.oddsKey)}`);
           const data = await res.json();
           if (!res.ok) throw new Error(`HTTP ${res.status}: ${data?.message || res.statusText}`);
           const rem = res.headers.get('x-requests-remaining');
