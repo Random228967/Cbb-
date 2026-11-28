@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>CBB High-Edge Engine</title>
 
-  <!-- iOS Home Screen Full-Screen Web App Meta Tags -->
+  <!-- iOS Safari Home Screen Full-Screen Web App Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="CBB Edge" />
@@ -30,8 +30,6 @@
       --emerald-bright: #34d399;
       --emerald-soft: rgba(16, 185, 129, 0.14);
       --emerald-border: rgba(16, 185, 129, 0.42);
-      --dk-green: #61b510;
-      --dk-green-dark: #4b8f0a;
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.15);
       --amber-border: rgba(245, 158, 11, 0.45);
@@ -216,9 +214,9 @@
       gap: 5px;
       padding: 3.5px 9px;
       border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
       white-space: nowrap;
     }
 
@@ -236,10 +234,10 @@
       display: inline-block;
     }
 
-    /* Top KPI Strip */
+    /* Top 6-Metric KPI Strip */
     .kpi-strip {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 6px;
     }
 
@@ -455,7 +453,7 @@
 
     .input:focus, .select:focus, .textarea:focus { border-color: var(--emerald); }
 
-    /* Active Pick Card */
+    /* Active & Frozen Pick Cards */
     .pick-card {
       background: linear-gradient(180deg, var(--surface), var(--surface-2));
       border: 1px solid var(--border-strong);
@@ -468,6 +466,14 @@
     }
 
     .pick-card.override-active { border-left-color: var(--amber); }
+    .pick-card.frozen-live {
+      border-left-color: var(--amber);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.06), var(--surface-2));
+    }
+    .pick-card.frozen-final {
+      border-left-color: var(--cyan);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.06), var(--surface-2));
+    }
 
     .pick-top {
       display: flex;
@@ -563,6 +569,20 @@
 
     .stake-input:focus { border-color: var(--amber); outline: none; }
 
+    .locked-stake-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-3);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
     .payout-stat { text-align: right; }
 
     .payout-stat .lbl {
@@ -577,6 +597,18 @@
       font-weight: 800;
       font-family: var(--font-mono);
       margin-top: 2px;
+    }
+
+    .frozen-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(11, 15, 23, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
     }
 
     /* Audit Tray */
@@ -795,7 +827,7 @@
     .pulsing { animation: pulseDot 1.1s infinite ease-in-out; }
 
     @media (max-width: 760px) {
-      .kpi-strip { grid-template-columns: repeat(4, 1fr); }
+      .kpi-strip { grid-template-columns: repeat(3, 1fr); }
       .pipeline-steps { grid-template-columns: 1fr; }
     }
 
@@ -812,7 +844,8 @@
   <!-- ==================== STICKY FINANCIAL TERMINAL HEADER ==================== -->
   <header class="app-header">
     <div class="header-inner">
-          <div class="brand">
+      <div class="header-top">
+        <div class="brand">
           <div class="brand-logo" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
               <circle cx="12" cy="12" r="9" stroke="#10b981" stroke-width="2.2"/>
@@ -823,7 +856,7 @@
           <div>
             <h1 class="brand-title">CBB High-Edge Engine</h1>
             <div class="brand-sub">
-              <span id="liveClockBadge" class="mono">Fri, Nov 27, 2026 &bull; 11:01 PM EST</span>
+              <span id="liveClockBadge" class="mono">Fri, Nov 27, 2026 &bull; 11:09 PM EST</span>
               <span class="badge badge-emerald">Hard Floor: &gt;5.0% Edge Only</span>
               <span id="headerScopeBadge" class="badge badge-emerald mono">Scope: Today Only</span>
             </div>
@@ -842,14 +875,10 @@
         </div>
       </div>
 
-      <!-- 7-Metric Live Bankroll & Risk Strip (Default Starting Bankroll = $100) -->
+      <!-- 6-Metric Live Bankroll & Risk Strip (Default Starting Bankroll = $100.00) -->
       <div class="kpi-strip">
         <div class="kpi-pill">
-          <div class="kpi-label">Start Bankroll</div>
-          <input type="number" id="inputStartingBankroll" class="kpi-inline-input" min="1" step="5" value="100" aria-label="Starting Bankroll" />
-        </div>
-        <div class="kpi-pill">
-          <div class="kpi-label">Curr. Bankroll</div>
+          <div class="kpi-label">Current Bankroll</div>
           <div class="kpi-value" id="kpiBankroll" style="color:var(--emerald-bright);">$100.00</div>
         </div>
         <div class="kpi-pill">
@@ -858,11 +887,11 @@
         </div>
         <div class="kpi-pill">
           <div class="kpi-label">Allocated Risk</div>
-          <div class="kpi-value" id="kpiCardRisk">$0.00</div>
+          <div class="kpi-value" id="kpiCardRisk">$25.00</div>
         </div>
         <div class="kpi-pill">
           <div class="kpi-label">Est. EV / Profit</div>
-          <div class="kpi-value" id="kpiEstProfit" style="color:var(--emerald-bright);">+$0.00</div>
+          <div class="kpi-value" id="kpiEstProfit" style="color:var(--emerald-bright);">+$22.73</div>
         </div>
         <div class="kpi-pill">
           <div class="kpi-label">Record &amp; Units</div>
@@ -888,7 +917,7 @@
               <span class="badge badge-cyan mono">DraftKings API + gemini-3.8-flash</span>
             </div>
             <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">
-              Fetches pre-tip DraftKings lines (strictly same-day by default), auto-batches last-12h injury reports &amp; Four Factors, and enforces the hard &gt;5.0% edge gate.
+              Skips started/completed games (preserving locked picks on card), auto-batches unstarted pre-tip games in 8-game chunks, and enforces the hard &gt;5.0% edge gate.
             </div>
           </div>
           <button type="button" class="btn btn-emerald" id="btnMainRunAnalysis">
@@ -917,21 +946,21 @@
               <span>Stage 1: DraftKings Odds</span>
               <span id="step1State" class="mono" style="color:var(--muted);">Ready</span>
             </div>
-            <div id="step1Detail" style="color:var(--muted);">Strictly pre-tip games before midnight tonight</div>
+            <div id="step1Detail" style="color:var(--muted);">1 pre-tip queued &bull; 3 locked picks preserved on card</div>
           </div>
           <div class="step-box" id="step2Box">
             <div class="step-title">
               <span>Stage 2: Injury &amp; Model Scan</span>
               <span id="step2State" class="mono" style="color:var(--muted);">Ready</span>
             </div>
-            <div id="step2Detail" style="color:var(--muted);">Auto-batched GTD/Out starters &amp; Four Factors</div>
+            <div id="step2Detail" style="color:var(--muted);">Only scans unstarted pre-tip games (8/batch)</div>
           </div>
           <div class="step-box" id="step3Box">
             <div class="step-title">
               <span>Stage 3: &gt;5.0% Edge Gate</span>
               <span id="step3State" class="mono" style="color:#34d399;">Enforced</span>
             </div>
-            <div id="step3Detail" style="color:var(--muted);">Edge-weighted / Half-Kelly sizing &amp; audit filter</div>
+            <div id="step3Detail" style="color:var(--muted);">Merges fresh &gt;5.0% plays with frozen card picks</div>
           </div>
         </div>
 
@@ -952,7 +981,7 @@
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-emerald-soft btn-sm hidden" id="btnRetryFailedBatches">&#128260; Retry Failed Batch(es)</button>
-            <button type="button" class="btn btn-amber btn-sm" id="btnFallbackNoSearch">Run Remaining Without Web Grounding</button>
+            <button type="button" class="btn btn-amber btn-sm" id="btnFallbackNoSearch">Run Model Without Web Grounding</button>
             <button type="button" class="btn btn-cyan btn-sm" id="btnFallbackCopyBridge">Copy Enriched Prompt to AI Bridge</button>
           </div>
         </div>
@@ -964,13 +993,13 @@
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <label for="selectSizingMode" style="font-size:11.5px;font-weight:700;color:var(--muted);">Sizing Mode:</label>
             <select id="selectSizingMode" class="select" style="width:auto;padding:6px 10px;font-size:12px;">
+              <option value="half-kelly">Half-Kelly</option>
               <option value="edge">Edge-Weighted</option>
-              <option value="kelly">Half-Kelly</option>
             </select>
             <button type="button" class="btn btn-amber btn-sm hidden" id="btnResetAllOverrides">Reset Custom Stakes</button>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="mono" style="font-size:11.5px;color:var(--emerald-bright);" id="slateAvgEdgeTag">Avg Edge: +0.0%</span>
+            <span class="mono" style="font-size:11.5px;color:var(--emerald-bright);" id="slateAvgEdgeTag">Avg Edge: +6.5%</span>
             <span class="mono" style="font-size:11.5px;color:var(--muted);" id="remainingBudgetTag">Rem: $0.00</span>
           </div>
         </div>
@@ -979,9 +1008,9 @@
       <!-- Qualified Picks Header -->
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
         <div style="font-size:13.5px;font-weight:800;color:var(--emerald-bright);" id="qualifiedCountHeader">
-          Today's Qualified Card (&gt; 5.0% Edge)
+          Today's Card (&gt;5.0% Edge)
         </div>
-        <span class="mono" style="font-size:11px;color:var(--muted);" id="unitSizeHint">1u = 2.0% ($2.00) &bull; Edit any $ stake inline</span>
+        <span class="mono" style="font-size:11px;color:var(--muted);" id="unitSizeHint">1u = 2.0% ($2.00) &bull; Started/final picks stay locked</span>
       </div>
 
       <div id="qualifiedPicksContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
@@ -996,7 +1025,7 @@
         <button type="button" class="btn audit-toggle" id="btnToggleAudit">
           <span style="display:flex;align-items:center;gap:8px;">
             <span class="badge badge-slate mono" id="auditCountBadge">0</span>
-            <span>Audit Tray: Filtered Out (&le;5.0% Edge or Started)</span>
+            <span>Audit Tray: Filtered Out (&le;5.0% Edge or Started/Completed)</span>
           </span>
           <span class="mono" id="auditChevron" style="font-size:11px;color:var(--muted);">Show &#9662;</span>
         </button>
@@ -1062,7 +1091,7 @@
           Quick-Fill: Virginia -6.5 vs. Xavier (Won 83-71)
         </button>
         <button type="button" class="btn btn-emerald-soft btn-sm" id="btnQuickFillWvu" style="width:100%;">
-          Quick-Fill: West Virginia -2.5 vs. North Carolina (Won 72-59)
+          Quick-Fill: West Virginia -2.5 vs. UNC (Won 72-59)
         </button>
 
         <form id="formManualPick" class="manual-form-grid">
@@ -1112,7 +1141,7 @@
 
           <div class="field">
             <label for="mpStake">Stake ($)</label>
-            <input type="number" id="mpStake" class="input" step="0.5" min="0.5" value="10" required />
+            <input type="number" id="mpStake" class="input" step="0.5" min="0.5" value="6.5" required />
           </div>
 
           <div class="field">
@@ -1144,21 +1173,21 @@
           <span class="badge badge-emerald mono">gemini-3.8-flash + Search</span>
         </div>
         <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.45;">
-          Executes Stage 1 (The Odds API DraftKings live feed + tipoff filter) and Stage 2 (<strong>gemini-3.8-flash</strong> with Google Search grounding for last-12h injury reports, minutes restrictions, Four Factors &amp; travel spots), then enforces the strict <strong>&gt;5.0% edge gate</strong>.
+          Executes Stage 1 (The Odds API DraftKings live feed + strict pre-tip filter that skips started/completed games while preserving frozen picks on Today's Card) and Stage 2 (<strong>gemini-3.8-flash</strong> with Google Search grounding in 8-game batches), then enforces the strict <strong>&gt;5.0% edge gate</strong>.
         </p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
           <button type="button" class="btn btn-emerald" id="btnSyncTabRunAnalysis">&#9889; Run Full Live Analysis</button>
           <button type="button" class="btn btn-cyan" id="btnSyncTabOddsOnly">Stage 1: DraftKings Odds Only</button>
           <button type="button" class="btn" id="btnOpenApiFromSync">API Setup &amp; Deploy</button>
         </div>
-        <div id="pipelineLogConsole" class="log-console">[Ready] Starting Bankroll initialized to $100.00 (1u = $2.00). Tap "Run Full Live Analysis" to scan today's NCAAB slate.</div>
+        <div id="pipelineLogConsole" class="log-console">[Ready] Starting Bankroll = $100.00 (1u = $2.00). Frozen started/completed picks stay locked on Today's Card and are excluded from re-analysis.</div>
       </div>
 
       <!-- Injury & Situational Scan Summary -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">Latest Injury &amp; Situational Scan</h2>
-          <span id="injuryScanTimestamp" class="badge badge-slate mono">Fri, Nov 27, 2026 &bull; 11:01 PM EST</span>
+          <span id="injuryScanTimestamp" class="badge badge-slate mono">Fri, Nov 27, 2026 &bull; 11:09 PM EST</span>
         </div>
         <div id="injurySummaryList" style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
@@ -1167,10 +1196,10 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">Zero-Key Copy / Paste AI Bridge</h2>
-          <span class="badge badge-cyan">Embeds Live DK Lines</span>
+          <span class="badge badge-cyan">Embeds Unstarted DK Lines</span>
         </div>
         <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;line-height:1.45;">
-          Tap <strong>Copy Enriched Prompt</strong> (automatically embeds live DraftKings lines fetched from The Odds API), paste into Gemini chat, and paste the returned JSON below.
+          Tap <strong>Copy Enriched Prompt for Gemini</strong> (automatically embeds live pre-tip DraftKings lines while excluding started/completed games), paste into Gemini chat, and paste the returned JSON below.
         </p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
           <button type="button" class="btn btn-emerald-soft btn-sm" id="btnCopyPrompt">Copy Enriched Prompt for Gemini</button>
@@ -1218,20 +1247,20 @@
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;color:#d1d5db;line-height:1.5;">
           <div class="api-section">
-            <strong style="color:var(--cyan);">2. $100 Starting Bankroll &amp; Two-Wave Execution Strategy</strong>
-            <div>Your bankroll initializes at <strong>$100.00</strong> (1u = 2.0% = <strong>$2.00</strong>; Daily Card Budget = <strong>$25.00</strong>) and updates dynamically in real time as picks are graded <code class="mono">W</code>, <code class="mono">L</code>, or <code class="mono">P</code>. Optimal daily execution splits budget into <strong>Wave 1 (9:30 AM EST — up to $15.00 / 60% on soft openers &amp; totals)</strong> and <strong>Wave 2 (3:00 PM EST — remaining $10.00 + unused budget after shootaround injury scans)</strong>, with inline manual dollar overrides per bet.</div>
+            <strong style="color:var(--emerald-bright);">1. Hard &gt;5.0% Edge Floor &amp; Frozen Pick Protection</strong>
+            <div>Only pre-tip games (<code class="mono">commenceTs &gt; nowTs</code>) are ever sent to Stage 2 (<code class="mono">gemini-3.8-flash</code>) for analysis. Any qualifying pick on Today's Card that has already tipped off or finished stays pinned on Today's Card with its locked stake and edge intact, while non-pick started/final games are filtered to the Audit Tray without re-analysis.</div>
           </div>
           <div class="api-section">
-            <strong style="color:var(--cyan);">2. $100 Starting Bankroll &amp; Fractional Sizing</strong>
-            <div>Your bankroll initializes at <strong>$100.00</strong> (1u = 2.0% = <strong>$2.00</strong>; Daily Card Budget = <strong>$25.00</strong>) and updates dynamically in real time as picks are graded <code class="mono">W</code>, <code class="mono">L</code>, or <code class="mono">P</code>. Stakes are distributed across qualified &gt;5.0% plays via Edge-Weighted or Half-Kelly sizing, with inline manual dollar overrides per bet.</div>
+            <strong style="color:var(--cyan);">2. $100.00 Starting Bankroll &amp; Two-Wave Execution Strategy</strong>
+            <div>Bankroll initializes at <strong>$100.00</strong> (1u = 2.0% = <strong>$2.00</strong>; Daily Budget = <strong>$25.00</strong>; Half-Kelly or Edge-Weighted sizing). Optimal daily execution splits capital across <strong>Wave 1 (9:30 AM EST — up to $15.00 / 60% on soft openers &amp; totals)</strong> and <strong>Wave 2 (3:00 PM EST — remaining $10.00 + unused budget after shootaround injury scans)</strong>.</div>
           </div>
           <div class="api-section">
             <strong style="color:#84e12a;">3. 1-Tap DraftKings Execution &amp; Auto-Grade</strong>
-            <div>Tap <strong>Bet on DraftKings</strong> on any active card to copy your exact dollar stake to the iPhone clipboard and launch DraftKings NCAAB. After games finish, tap <strong>Refresh &amp; Auto-Grade Scores</strong> in Pick Tracker to automatically pull final scores via The Odds API (with <code class="mono">gemini-3.8-flash</code> fallback) and grade spreads, totals, and moneylines.</div>
+            <div>Tap <strong>Bet on DraftKings</strong> on any active pre-tip card to copy your exact dollar stake to your iPhone clipboard and launch DraftKings NCAAB. After games finish, tap <strong>Refresh &amp; Auto-Grade Scores</strong> in Pick Tracker (or directly on a completed pick card) to fetch final scores via The Odds API with <code class="mono">gemini-3.8-flash</code> fallback.</div>
           </div>
           <div class="api-section">
-            <strong style="color:var(--emerald-bright);">4. Multi-Layer Persistent Credential Vault</strong>
-            <div>API keys and your GitHub PAT are mirrored across <code class="mono">localStorage</code>, <code class="mono">IndexedDB</code> (<code class="mono">CBBHighEdgeVaultDB</code>), and redundant fallback keys under version-independent names so code updates via <strong>Push to Live Site</strong> never erase your credentials.</div>
+            <strong style="color:var(--amber);">4. Multi-Layer Persistent Credential Vault</strong>
+            <div>API keys and your GitHub PAT are mirrored across <code class="mono">localStorage</code> (<code class="mono">cbb_edge_credentials_permanent</code>) and <code class="mono">IndexedDB</code> (<code class="mono">CBBHighEdgeVaultDB</code>, object store <code class="mono">vault</code>, key <code class="mono">credentials</code>) so code updates via <strong>Push to Live Site</strong> never wipe your credentials.</div>
           </div>
         </div>
       </div>
@@ -1283,7 +1312,7 @@
       </div>
 
       <p style="font-size:11.5px;color:var(--muted);margin:0;line-height:1.4;">
-        Credentials are mirrored across <code class="mono">localStorage</code> + <code class="mono">IndexedDB</code> (<code class="mono">CBBHighEdgeVaultDB</code>) under permanent keys so code updates never wipe them, and are <strong>stripped from standard ledger exports</strong>.
+        Credentials are mirrored across <code class="mono">localStorage</code> + <code class="mono">IndexedDB</code> (<code class="mono">CBBHighEdgeVaultDB</code>) under permanent key <code class="mono">cbb_edge_credentials_permanent</code> so code updates never wipe them, and are <strong>stripped from standard ledger exports</strong>.
       </p>
 
       <!-- Section 1: Google Gemini API Key -->
@@ -1314,7 +1343,7 @@
           <button type="button" class="btn btn-sm" id="btnToggleOddsVis">Show</button>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-cyan btn-sm" id="btnTestOdds">Test Odds API</button>
+          <button type="button" class="btn btn-cyan btn-sm" id="btnTestOdds">Test DraftKings Odds</button>
         </div>
         <div id="statusTestOdds" class="mono" style="font-size:11px;color:var(--muted);"></div>
       </div>
@@ -1395,7 +1424,7 @@
       </div>
       <div class="field">
         <label for="txtImportJson">Or Paste Backup JSON Directly</label>
-        <textarea id="txtImportJson" class="textarea" placeholder='{"version":8,"startingBankroll":100,"picks":[...]}'></textarea>
+        <textarea id="txtImportJson" class="textarea" placeholder='{"version":10,"startingBankroll":100,"picks":[...]}'></textarea>
       </div>
       <button type="button" class="btn btn-emerald" id="btnConfirmImport">Restore Ledger Data</button>
     </div>
@@ -1405,32 +1434,47 @@
     // =========================================================================
     // 1. PERSISTENT VAULT & ENGINE CONSTANTS
     // =========================================================================
-    const STORAGE_KEY = 'cbb_edge_state_v8';
-    const LEGACY_STATE_KEYS = ['cbb_edge_state_v7', 'cbb_edge_state_v6', 'cbb_edge_state_v5', 'cbb_edge_state_v4'];
+    const STORAGE_KEY = 'cbb_edge_state_v10';
+    const LEGACY_STATE_KEYS = [
+      'cbb_edge_state_v9',
+      'cbb_edge_state_v8',
+      'cbb_edge_state_v7',
+      'cbb_edge_state_v6',
+      'cbb_edge_state_v5',
+      'cbb_edge_state_v4'
+    ];
     const PERMANENT_SECRETS_KEY = 'cbb_edge_credentials_permanent';
-    const LEGACY_SECRET_KEYS = ['cbb_edge_secrets_v5', 'cbb_edge_secrets_v4', 'cbb_edge_secrets_v3', 'cbb_edge_secrets_v2', 'cbb_edge_secrets_v1'];
+    const LEGACY_SECRET_KEYS = [
+      'cbb_edge_secrets_v6',
+      'cbb_edge_secrets_v5',
+      'cbb_edge_secrets_v4',
+      'cbb_edge_secrets_v3',
+      'cbb_edge_secrets_v2',
+      'cbb_edge_secrets_v1'
+    ];
     const FALLBACK_KEYS = {
-      geminiKey: 'cbb_vault_gemini_key',
-      oddsKey: 'cbb_vault_odds_key',
-      githubToken: 'cbb_vault_github_pat'
+      geminiKey: 'gemini_api_key',
+      oddsKey: 'odds_api_key',
+      githubToken: 'github_pat'
     };
     const IDB_DB_NAME = 'CBBHighEdgeVaultDB';
-    const IDB_STORE_NAME = 'credentials';
-    const IDB_RECORD_ID = 'primary_vault';
+    const IDB_STORE_NAME = 'vault';
+    const IDB_RECORD_ID = 'credentials';
 
     const MIN_EDGE = 5.0; // Hard floor: strictly > 5.0% edge only
     const GEMINI_MODEL = 'gemini-3.8-flash';
     const BATCH_SIZE = 8; // 8 games per Gemini batch to prevent iOS Safari timeouts
     const BATCH_TIMEOUT_MS = 35000; // 35s per batch AbortController timeout
-    const DEFAULT_STARTING_BANKROLL = 100;
-    const DEFAULT_DAILY_BUDGET = 25;
+    const DEFAULT_STARTING_BANKROLL = 100.00;
+    const DEFAULT_DAILY_BUDGET = 25.00;
     const DEFAULT_UNIT_PCT = 2.0; // $2.00 per unit on $100 starting bankroll
     const DRAFTKINGS_NCAAB_URL = 'https://sportsbook.draftkings.com/leagues/basketball/ncaab';
 
     // =========================================================================
-    // 2. TODAY'S SLATE (FRIDAY NOV 27, 2026 — 11:01 PM EST) & TOMORROW PREVIEW
+    // 2. CALIBRATED FRIDAY, NOV 27, 2026 (11:09 PM EST) STARTER SLATE
     // =========================================================================
     const DEFAULT_SLATE_TODAY_NOV27 = [
+      // 1) Active Pre-Tip Pick on Today's Card (11:30 PM EST)
       {
         id: 'ttu-sdsu-under-20261127',
         matchup: '#5 Texas Tech vs. San Diego State',
@@ -1443,52 +1487,41 @@
         fairProb: 58.2,
         impliedProb: 52.4,
         edge: 5.8,
-        fairLine: 'Total 137.4',
-        tipTime: 'Tonight (Fri Nov 27) • 11:30 PM EST • Michelob ULTRA Arena, Las Vegas, NV (Players Era Fifth Place)',
+        fairLine: 'Total 136.8',
+        commenceTime: '2026-11-27T23:30:00-05:00',
+        commenceTs: new Date('2026-11-27T23:30:00-05:00').getTime(),
+        tipTime: 'Tonight (Fri Nov 27) • 11:30 PM EST • Michelob ULTRA Arena, Las Vegas',
         injuryStatus: 'Clean — Verified',
-        injuryNotes: 'Texas Tech primary perimeter defenders active; late-night Vegas back-to-back legs favor half-court grind.',
-        angle: 'Texas Tech holds opponents to 55.3 PPG with top-15 half-court defensive efficiency, dictating a slower tempo against San Diego State in the final game of the Players Era Festival.',
-        status: 'upcoming'
+        injuryNotes: 'Texas Tech elite perimeter defenders active; 3rd game in 4 days in Las Vegas favors half-court grind.',
+        angle: 'Texas Tech holds opponents to 55.3 PPG (36.3% FG allowed) while San Diego State ranks top-30 in opponent eFG%, projecting a 136.8 half-court total.',
+        status: 'upcoming',
+        isPick: true
       },
-      // Audit Tray Items (Already Started / Completed Friday Nov 27 Games)
+      // 2) Frozen Started Pick Preserved on Today's Card (LIVE • 11:00 PM EST)
       {
-        id: 'crei-gonz-20261127',
-        matchup: 'Creighton vs. #22 Gonzaga',
-        selection: '#22 Gonzaga -6.5',
+        id: 'gonz-crei-20261127',
+        matchup: '#22 Gonzaga vs. Creighton',
+        selection: 'Gonzaga -6.5',
         team: 'Gonzaga',
         opponent: 'Creighton',
         market: 'Spread',
         line: -6.5,
         odds: -110,
-        fairProb: 59.5,
+        fairProb: 58.9,
         impliedProb: 52.4,
-        edge: 7.1,
-        fairLine: 'GONZ -9.4',
-        tipTime: 'In Progress • Tipped 11:00 PM EST (Players Era Championship, Las Vegas)',
-        injuryStatus: 'Started',
-        injuryNotes: 'Tipped off at 11:00 PM EST — locked out from pre-tip cards.',
-        angle: 'Tipped 11:00 PM EST (Closed Gonzaga -6.5, O/U 160.5 — In Progress & locked out).',
-        status: 'started'
+        edge: 6.5,
+        fairLine: 'GONZ -9.2',
+        commenceTime: '2026-11-27T23:00:00-05:00',
+        commenceTs: new Date('2026-11-27T23:00:00-05:00').getTime(),
+        tipTime: 'Fri, Nov 27 • 11:00 PM EST • T-Mobile Arena, Las Vegas',
+        injuryStatus: 'Clean — Verified',
+        injuryNotes: 'Gonzaga full frontcourt rotation cleared for Players Era finale.',
+        angle: 'Top-10 offensive efficiency, transition pace advantage, and interior rebounding edge against Creighton.',
+        status: 'live',
+        isPick: true,
+        lockedStake: 4.5
       },
-      {
-        id: 'uva-xav-20261127',
-        matchup: 'Virginia vs. Xavier',
-        selection: 'Virginia -6.5',
-        team: 'Virginia',
-        opponent: 'Xavier',
-        market: 'Spread',
-        line: -6.5,
-        odds: -110,
-        fairProb: 58.6,
-        impliedProb: 52.4,
-        edge: 6.2,
-        fairLine: 'UVA -9.0',
-        tipTime: 'Final: Virginia 83, Xavier 71 (Fri Nov 27)',
-        injuryStatus: 'Final',
-        injuryNotes: 'Completed Friday Nov 27.',
-        angle: 'Final (83–71 W — Covered -6.5; log via 1-tap Quick-Fill in Pick Tracker).',
-        status: 'completed'
-      },
+      // 3) Frozen Completed Pick Preserved on Today's Card (FINAL • W)
       {
         id: 'wvu-unc-20261127',
         matchup: 'West Virginia vs. North Carolina',
@@ -1502,35 +1535,71 @@
         impliedProb: 52.4,
         edge: 7.4,
         fairLine: 'WVU -5.8',
-        tipTime: 'Final: West Virginia 72, North Carolina 59 (Fri Nov 27)',
-        injuryStatus: 'Final',
-        injuryNotes: 'Completed Friday Nov 27.',
-        angle: 'Final (72–59 W — Covered -2.5; log via 1-tap Quick-Fill in Pick Tracker).',
-        status: 'completed'
+        commenceTime: '2026-11-27T19:00:00-05:00',
+        commenceTs: new Date('2026-11-27T19:00:00-05:00').getTime(),
+        tipTime: 'Fri, Nov 27 • 7:00 PM EST • Charlotte, NC',
+        injuryStatus: 'Clean — Verified',
+        injuryNotes: 'Full primary WVU rotation active; held UNC to 34.8% shooting.',
+        angle: 'Dominant defensive rebounding and physical perimeter pressure overwhelmed UNC for a 13-point cover (72–59 W).',
+        status: 'final',
+        isPick: true,
+        lockedStake: 9.5,
+        finalScore: 'Final: WVU 72, UNC 59',
+        finalGrade: 'W'
       },
+      // 4) Frozen Completed Pick Preserved on Today's Card (FINAL • W)
+      {
+        id: 'uva-xav-20261127',
+        matchup: 'Virginia vs. Xavier',
+        selection: 'Virginia -6.5',
+        team: 'Virginia',
+        opponent: 'Xavier',
+        market: 'Spread',
+        line: -6.5,
+        odds: -110,
+        fairProb: 58.6,
+        impliedProb: 52.4,
+        edge: 6.2,
+        fairLine: 'UVA -9.4',
+        commenceTime: '2026-11-27T12:00:00-05:00',
+        commenceTs: new Date('2026-11-27T12:00:00-05:00').getTime(),
+        tipTime: 'Fri, Nov 27 • Final',
+        injuryStatus: 'Clean — Verified',
+        injuryNotes: 'Full Virginia starting five active; Xavier short-handed on the defensive glass.',
+        angle: 'Virginia controlled half-court tempo and dominated second-chance points to cover -6.5 cleanly (83–71 W).',
+        status: 'final',
+        isPick: true,
+        lockedStake: 6.5,
+        finalScore: 'Final: UVA 83, XAV 71',
+        finalGrade: 'W'
+      },
+      // Collapsible Audit Tray (<= 5.0% or Non-Pick Started/Completed Games)
       {
         id: 'mem-wake-20261127',
         matchup: 'Memphis vs. Wake Forest',
-        selection: 'Memphis +2.5',
+        selection: 'Memphis 88, Wake Forest 85',
         team: 'Memphis',
         opponent: 'Wake Forest',
         market: 'Spread',
         line: 2.5,
         odds: -110,
-        fairProb: 56.1,
+        fairProb: 55.8,
         impliedProb: 52.4,
-        edge: 3.7,
+        edge: 3.4,
         fairLine: 'WAKE -1.0',
-        tipTime: 'Final: Memphis 88, Wake Forest 85 (Fri Nov 27)',
+        commenceTime: '2026-11-27T14:30:00-05:00',
+        commenceTs: new Date('2026-11-27T14:30:00-05:00').getTime(),
+        tipTime: 'Final: Memphis 88, Wake Forest 85',
         injuryStatus: 'Final',
         injuryNotes: 'Completed Friday Nov 27.',
-        angle: 'Final (88–85 — Completed & locked out).',
-        status: 'completed'
+        angle: 'Filtered out: Game already started/completed (no re-analysis) — Final non-pick.',
+        status: 'final',
+        isPick: false
       },
       {
         id: 'bc-cin-20261127',
         matchup: 'Boston College vs. Cincinnati',
-        selection: 'Boston College +6.5',
+        selection: 'Boston College 70, Cincinnati 59',
         team: 'Boston College',
         opponent: 'Cincinnati',
         market: 'Spread',
@@ -1540,54 +1609,63 @@
         impliedProb: 52.4,
         edge: 3.0,
         fairLine: 'CIN -4.5',
-        tipTime: 'Final: Boston College 70, Cincinnati 59 (Fri Nov 27)',
+        commenceTime: '2026-11-27T16:00:00-05:00',
+        commenceTs: new Date('2026-11-27T16:00:00-05:00').getTime(),
+        tipTime: 'Final: Boston College 70, Cincinnati 59',
         injuryStatus: 'Final',
         injuryNotes: 'Completed Friday Nov 27.',
-        angle: 'Final (70–59 — Completed & locked out).',
-        status: 'completed'
+        angle: 'Filtered out: Game already started/completed (no re-analysis) — Final non-pick.',
+        status: 'final',
+        isPick: false
       },
       {
         id: 'odu-vt-20261127',
         matchup: 'Old Dominion vs. Virginia Tech',
-        selection: 'Old Dominion +8.5',
+        selection: 'Old Dominion 70, Virginia Tech 61',
         team: 'Old Dominion',
         opponent: 'Virginia Tech',
         market: 'Spread',
-        line: 8.5,
+        line: 7.0,
         odds: -110,
-        fairProb: 55.0,
+        fairProb: 55.1,
         impliedProb: 52.4,
-        edge: 2.6,
-        fairLine: 'VT -6.5',
-        tipTime: 'Final: Old Dominion 70, Virginia Tech 61 (Fri Nov 27)',
+        edge: 2.7,
+        fairLine: 'VT -5.0',
+        commenceTime: '2026-11-27T16:30:00-05:00',
+        commenceTs: new Date('2026-11-27T16:30:00-05:00').getTime(),
+        tipTime: 'Final: Old Dominion 70, Virginia Tech 61',
         injuryStatus: 'Final',
         injuryNotes: 'Completed Friday Nov 27.',
-        angle: 'Final (70–61 — Completed & locked out).',
-        status: 'completed'
+        angle: 'Filtered out: Game already started/completed (no re-analysis) — Final non-pick.',
+        status: 'final',
+        isPick: false
+      },
+      {
+        id: 'tex-smc-20261127',
+        matchup: 'Texas vs. Saint Mary\'s',
+        selection: 'Texas -7.5',
+        team: 'Texas',
+        opponent: 'Saint Mary\'s',
+        market: 'Spread',
+        line: -7.5,
+        odds: -110,
+        fairProb: 56.2,
+        impliedProb: 52.4,
+        edge: 3.8,
+        fairLine: 'TEX -9.2',
+        commenceTime: '2026-11-27T17:00:00-05:00',
+        commenceTs: new Date('2026-11-27T17:00:00-05:00').getTime(),
+        tipTime: 'Started 5:00 PM EST • +3.8% edge',
+        injuryStatus: 'Started',
+        injuryNotes: 'Tipped off at 5:00 PM EST.',
+        angle: 'Filtered out: Game already started/completed (no re-analysis) & +3.8% edge below >5.0% floor.',
+        status: 'final',
+        isPick: false
       }
     ];
 
     const DEFAULT_SLATE_24H_PREVIEW = [
       ...DEFAULT_SLATE_TODAY_NOV27,
-      {
-        id: 'siena-hall-20261128',
-        matchup: 'Siena vs. Seton Hall',
-        selection: 'Seton Hall -11.5',
-        team: 'Seton Hall',
-        opponent: 'Siena',
-        market: 'Spread',
-        line: -11.5,
-        odds: -110,
-        fairProb: 58.8,
-        impliedProb: 52.4,
-        edge: 6.4,
-        fairLine: 'HALL -14.2',
-        tipTime: 'Tomorrow (Sat Nov 28) • 12:00 PM EST • Prudential Center, Newark, NJ',
-        injuryStatus: 'Clean — Verified',
-        injuryNotes: 'Full Pirates defensive frontcourt active.',
-        angle: 'Seton Hall\'s top-35 turnover creation and interior physicality overwhelm Siena\'s young backcourt.',
-        status: 'upcoming'
-      },
       {
         id: 'prin-stthom-20261128',
         matchup: 'Princeton vs. St. Thomas',
@@ -1601,11 +1679,14 @@
         impliedProb: 52.4,
         edge: 6.9,
         fairLine: 'PRIN -1.8',
+        commenceTime: '2026-11-28T12:00:00-05:00',
+        commenceTs: new Date('2026-11-28T12:00:00-05:00').getTime(),
         tipTime: 'Tomorrow (Sat Nov 28) • 12:00 PM EST • Schoenecker Arena, St. Paul, MN',
         injuryStatus: 'Clean — Verified',
         injuryNotes: 'Full Tigers starting backcourt cleared.',
         angle: 'Princeton\'s disciplined half-court motion offense and defensive rebounding rate neutralize St. Thomas\'s 3PT variance.',
-        status: 'upcoming'
+        status: 'upcoming',
+        isPick: true
       },
       {
         id: 'lib-uncw-20261128',
@@ -1620,30 +1701,14 @@
         impliedProb: 52.4,
         edge: 6.2,
         fairLine: 'LIB -5.1',
+        commenceTime: '2026-11-28T15:00:00-05:00',
+        commenceTs: new Date('2026-11-28T15:00:00-05:00').getTime(),
         tipTime: 'Tomorrow (Sat Nov 28) • 3:00 PM EST • Trask Coliseum, Wilmington, NC',
         injuryStatus: 'Clean — Verified',
         injuryNotes: 'All primary rotation guards active for Liberty.',
         angle: 'Elite eFG% efficiency and low turnover rate give Liberty a clean possession advantage on the road.',
-        status: 'upcoming'
-      },
-      {
-        id: 'unt-bsu-20261128',
-        matchup: 'North Texas vs. Boise State',
-        selection: 'Under 134.5',
-        team: 'Under',
-        opponent: 'Boise State',
-        market: 'Total',
-        line: 134.5,
-        odds: -110,
-        fairProb: 57.9,
-        impliedProb: 52.4,
-        edge: 5.5,
-        fairLine: 'Total 129.8',
-        tipTime: 'Tomorrow (Sat Nov 28) • 3:30 PM EST • ExtraMile Arena, Boise, ID',
-        injuryStatus: 'Clean — Verified',
-        injuryNotes: 'Both defensive units at full strength; bottom-30 adjusted tempo matchup.',
-        angle: 'North Texas ranks bottom-15 nationally in pace and forces late-shot-clock possessions against Boise State.',
-        status: 'upcoming'
+        status: 'upcoming',
+        isPick: true
       }
     ];
 
@@ -1654,19 +1719,21 @@
       const start = Math.max(1, Number(startingValue) || DEFAULT_STARTING_BANKROLL);
       return {
         startingBankroll: start,
-        dailyBudget: Math.max(1, Math.round(start * 0.25)), // $25 on $100 bankroll
-        unitPct: DEFAULT_UNIT_PCT // 2.0% = $2.00 per unit on $100 bankroll
+        dailyBudget: Math.max(1, Math.round(start * 0.25)), // $25.00 on $100.00 bankroll
+        unitPct: DEFAULT_UNIT_PCT, // 2.0% = $2.00 per unit on $100.00 bankroll
+        minEdge: MIN_EDGE // Strictly 5.0% hard edge floor
       };
     }
 
     const initialBankrollDefaults = createDefaultBankrollConfig(DEFAULT_STARTING_BANKROLL);
 
     let appState = {
-      version: 8,
+      version: 10,
       startingBankroll: initialBankrollDefaults.startingBankroll,
       dailyBudget: initialBankrollDefaults.dailyBudget,
       unitPct: initialBankrollDefaults.unitPct,
-      sizingMode: 'edge',
+      minEdge: initialBankrollDefaults.minEdge,
+      sizingMode: 'half-kelly',
       slateWindow: 'today', // Strictly defaults to 'today' (same calendar day before midnight)
       slateDate: '2026-11-27',
       slate: JSON.parse(JSON.stringify(DEFAULT_SLATE_TODAY_NOV27)),
@@ -1674,7 +1741,7 @@
       picks: [],
       lastBackupAt: null,
       picksSinceBackup: 0,
-      lastScanAt: 'Fri, Nov 27, 2026 • 11:01 PM EST',
+      lastScanAt: 'Fri, Nov 27, 2026 • 11:09 PM EST',
       latestLiveOddsSnapshot: []
     };
 
@@ -1694,6 +1761,9 @@
     let isAutoGrading = false;
     let lastFailedBatchesState = null;
 
+    // =========================================================================
+    // 4. GAME LIFECYCLE & FROZEN PICK PARTITIONING (NO RE-ANALYSIS OF STARTED)
+    // =========================================================================
     function getLocalDateKey(dateObj = new Date()) {
       const y = dateObj.getFullYear();
       const m = String(dateObj.getMonth() + 1).padStart(2, '0');
@@ -1704,6 +1774,114 @@
     function getEndOfTodayLocalMs(nowDate = new Date()) {
       const end = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate(), 23, 59, 59, 999);
       return end.getTime();
+    }
+
+    function normalizeMatchupKey(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/#\d+\s*/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\b(vs|at|university|college|state|st|the|basketball|men|mens)\b/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function resolveCommenceTimestamp(game) {
+      if (typeof game.commenceTs === 'number' && !Number.isNaN(game.commenceTs)) {
+        return game.commenceTs;
+      }
+      if (game.commenceTime) {
+        const parsed = new Date(game.commenceTime).getTime();
+        if (!Number.isNaN(parsed)) return parsed;
+      }
+      return NaN;
+    }
+
+    function getEffectiveGameLifecycle(game, nowTs = Date.now()) {
+      const rawStatus = String(game.status || '').toLowerCase();
+      if (rawStatus === 'final' || rawStatus === 'completed') return 'final';
+
+      const commenceTs = resolveCommenceTimestamp(game);
+      if (!Number.isNaN(commenceTs)) {
+        if (commenceTs <= nowTs) {
+          const elapsedHrs = (nowTs - commenceTs) / (1000 * 60 * 60);
+          return elapsedHrs >= 2.75 ? 'final' : 'live';
+        }
+        return 'upcoming';
+      }
+
+      if (rawStatus === 'live' || rawStatus === 'started' || rawStatus === 'in_progress') {
+        return 'live';
+      }
+      return 'upcoming';
+    }
+
+    function isGameStartedOrCompleted(game, nowTs = Date.now()) {
+      const lc = getEffectiveGameLifecycle(game, nowTs);
+      return lc === 'live' || lc === 'final';
+    }
+
+    function isQualifyingPickItem(game) {
+      return Number(game.edge) > MIN_EDGE || Boolean(game.isPick);
+    }
+
+    /**
+     * Partitions slate before any live API call or Gemini scan:
+     * - Frozen Started/Completed Picks (`edge > 5.0` or `isPick === true` with `commenceTs <= nowTs` or live/final):
+     *   Preserved intact on Today's Card with original line, model fair %, edge %, and locked stake.
+     * - Non-Pick Started/Completed Games (`edge <= 5.0`):
+     *   Placed in collapsible Audit Tray with `"Filtered out: Game already started/completed (no re-analysis)"`.
+     * - Unstarted Pre-Tip Games (`commenceTs > nowTs`):
+     *   Eligible for Stage 2 analysis and merged alongside frozen picks.
+     */
+    function partitionSlateBeforeScan(slate = appState.slate, nowTs = Date.now()) {
+      const frozenPicks = [];
+      const nonPickStartedGames = [];
+      const unstartedGames = [];
+      const skipIds = new Set();
+      const skipMatchupKeys = new Set();
+
+      const currentQualified = (Array.isArray(slate) ? slate : []).filter(g => isQualifyingPickItem(g));
+      const currentStakeMap = computeCardStakes(currentQualified, nowTs);
+
+      (Array.isArray(slate) ? slate : []).forEach(g => {
+        const startedOrDone = isGameStartedOrCompleted(g, nowTs);
+        if (!startedOrDone) {
+          unstartedGames.push(g);
+          return;
+        }
+
+        const lc = getEffectiveGameLifecycle(g, nowTs);
+        if (g.id) skipIds.add(String(g.id));
+        const mKey = normalizeMatchupKey(g.matchup);
+        if (mKey) skipMatchupKeys.add(mKey);
+
+        if (isQualifyingPickItem(g)) {
+          const preservedStake = g.lockedStake !== undefined && g.lockedStake !== null
+            ? Number(g.lockedStake)
+            : (Object.prototype.hasOwnProperty.call(appState.customStakes, g.id)
+                ? Number(appState.customStakes[g.id])
+                : (currentStakeMap[g.id] ?? 0));
+
+          frozenPicks.push({
+            ...g,
+            status: lc,
+            isPick: true,
+            lockedStake: Math.round(preservedStake * 100) / 100
+          });
+        } else {
+          nonPickStartedGames.push({
+            ...g,
+            status: lc,
+            isPick: false,
+            angle: g.angle && g.angle.includes('no re-analysis')
+              ? g.angle
+              : `Filtered out: Game already started/completed (no re-analysis). ${g.angle || ''}`.trim()
+          });
+        }
+      });
+
+      return { frozenPicks, nonPickStartedGames, unstartedGames, skipIds, skipMatchupKeys };
     }
 
     function formatScopeDescriptions() {
@@ -1733,11 +1911,11 @@
           reject(new Error('IndexedDB unavailable'));
           return;
         }
-        const req = indexedDB.open(IDB_DB_NAME, 1);
+        const req = indexedDB.open(IDB_DB_NAME, 2);
         req.onupgradeneeded = () => {
           const db = req.result;
           if (!db.objectStoreNames.contains(IDB_STORE_NAME)) {
-            db.createObjectStore(IDB_STORE_NAME, { keyPath: 'id' });
+            db.createObjectStore(IDB_STORE_NAME);
           }
         };
         req.onsuccess = () => resolve(req.result);
@@ -1752,7 +1930,7 @@
           const tx = db.transaction(IDB_STORE_NAME, 'readonly');
           const store = tx.objectStore(IDB_STORE_NAME);
           const getReq = store.get(IDB_RECORD_ID);
-          getReq.onsuccess = () => resolve(getReq.result?.payload || null);
+          getReq.onsuccess = () => resolve(getReq.result || null);
           getReq.onerror = () => resolve(null);
         });
       } catch (_) {
@@ -1766,7 +1944,7 @@
         await new Promise((resolve) => {
           const tx = db.transaction(IDB_STORE_NAME, 'readwrite');
           const store = tx.objectStore(IDB_STORE_NAME);
-          store.put({ id: IDB_RECORD_ID, payload, updatedAt: Date.now() });
+          store.put({ ...payload, updatedAt: Date.now() }, IDB_RECORD_ID);
           tx.oncomplete = () => resolve();
           tx.onerror = () => resolve();
         });
@@ -1808,7 +1986,7 @@
           appState.dailyBudget = cfg.dailyBudget;
           appState.unitPct = cfg.unitPct;
         }
-        appState.version = 8;
+        appState.version = 10;
         saveState();
       }
 
@@ -1821,10 +1999,10 @@
       if (!appState.unitPct || Number(appState.unitPct) <= 0) {
         appState.unitPct = DEFAULT_UNIT_PCT;
       }
+      appState.minEdge = MIN_EDGE;
       if (!Array.isArray(appState.slate) || appState.slate.length === 0) {
         appState.slate = JSON.parse(JSON.stringify(DEFAULT_SLATE_TODAY_NOV27));
       }
-      // Strictly default slateWindow to 'today' unless user explicitly toggled '24h'
       if (appState.slateWindow !== 'today' && appState.slateWindow !== '24h') {
         appState.slateWindow = 'today';
       }
@@ -1849,9 +2027,9 @@
       });
 
       const redundantLookups = {
-        geminiKey: [FALLBACK_KEYS.geminiKey, 'cbb_gemini_key', 'gemini_api_key', 'GEMINI_API_KEY'],
-        oddsKey: [FALLBACK_KEYS.oddsKey, 'cbb_odds_key', 'odds_api_key', 'ODDS_API_KEY'],
-        githubToken: [FALLBACK_KEYS.githubToken, 'cbb_github_token', 'github_pat', 'GITHUB_TOKEN']
+        geminiKey: [FALLBACK_KEYS.geminiKey, 'cbb_vault_gemini_key', 'cbb_gemini_key', 'GEMINI_API_KEY'],
+        oddsKey: [FALLBACK_KEYS.oddsKey, 'cbb_vault_odds_key', 'cbb_odds_key', 'ODDS_API_KEY'],
+        githubToken: [FALLBACK_KEYS.githubToken, 'cbb_vault_github_pat', 'cbb_github_token', 'GITHUB_TOKEN']
       };
       Object.entries(redundantLookups).forEach(([field, keys]) => {
         if (!recovered[field]) {
@@ -1882,7 +2060,8 @@
 
     function saveState() {
       try {
-        appState.version = 8;
+        appState.version = 10;
+        appState.minEdge = MIN_EDGE;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (_) {
         showToast('Storage warning: unable to persist locally.');
@@ -1926,7 +2105,7 @@
     }
 
     // =========================================================================
-    // 4. QUANT BANKROLL & EDGE MATH (ANCHORED TO $100 STARTING BANKROLL)
+    // 5. QUANT BANKROLL & EDGE MATH (ANCHORED TO $100.00 STARTING BANKROLL)
     // =========================================================================
     function formatOdds(odds) {
       const n = Number(odds);
@@ -1991,21 +2170,50 @@
     }
 
     function getQualifiedGames() {
-      return appState.slate.filter(g => g.status === 'upcoming' && Number(g.edge) > MIN_EDGE);
+      return appState.slate.filter(g => Number(g.edge) > MIN_EDGE);
     }
 
     function getFilteredGames() {
-      return appState.slate.filter(g => !(g.status === 'upcoming' && Number(g.edge) > MIN_EDGE));
+      return appState.slate.filter(g => !(Number(g.edge) > MIN_EDGE));
     }
 
-    function computeAutoStakes(qualifiedGames) {
+    /**
+     * Computes stakes for Today's Card:
+     * - Frozen picks (live or final) keep their exact `lockedStake` untouched.
+     * - Remaining daily budget is allocated across active pre-tip picks via Half-Kelly or Edge-Weighted ($0.50 increments).
+     */
+    function computeCardStakes(qualifiedGames, nowTs = Date.now()) {
       const budget = Math.max(0, Number(appState.dailyBudget) || 0);
       const stakes = {};
-      if (qualifiedGames.length === 0 || budget <= 0) return stakes;
+      if (qualifiedGames.length === 0) return stakes;
 
-      const weights = qualifiedGames.map(g => {
+      let frozenAllocated = 0;
+      const activePreTipGames = [];
+
+      qualifiedGames.forEach(g => {
+        const startedOrDone = isGameStartedOrCompleted(g, nowTs);
+        if (startedOrDone) {
+          const locked = g.lockedStake !== undefined && g.lockedStake !== null
+            ? Math.max(0, Number(g.lockedStake) || 0)
+            : (Object.prototype.hasOwnProperty.call(appState.customStakes, g.id)
+                ? Math.max(0, Number(appState.customStakes[g.id]) || 0)
+                : 0);
+          stakes[g.id] = locked;
+          frozenAllocated += locked;
+        } else {
+          activePreTipGames.push(g);
+        }
+      });
+
+      const remainingBudget = Math.max(0, budget - frozenAllocated);
+      if (activePreTipGames.length === 0 || remainingBudget <= 0) {
+        activePreTipGames.forEach(g => { stakes[g.id] = 0; });
+        return stakes;
+      }
+
+      const weights = activePreTipGames.map(g => {
         const edgeVal = Math.max(0.2, Number(g.edge) || 5.1);
-        if (appState.sizingMode === 'kelly') {
+        if (appState.sizingMode === 'half-kelly' || appState.sizingMode === 'kelly') {
           const imp = impliedProbFromAmerican(g.odds);
           const winP = Math.min(0.92, Math.max(0.05, imp + (edgeVal / 100)));
           const b = Number(g.odds) > 0 ? Number(g.odds) / 100 : 100 / Math.abs(Number(g.odds) || 110);
@@ -2016,16 +2224,17 @@
       });
 
       const totalW = weights.reduce((a, b) => a + b, 0) || 1;
-      let allocated = 0;
-      qualifiedGames.forEach((g, idx) => {
-        if (idx === qualifiedGames.length - 1) {
-          stakes[g.id] = Math.max(0, Math.round((budget - allocated) * 100) / 100);
+      let allocatedActive = 0;
+      activePreTipGames.forEach((g, idx) => {
+        if (idx === activePreTipGames.length - 1) {
+          stakes[g.id] = Math.max(0, Math.round((remainingBudget - allocatedActive) * 100) / 100);
         } else {
-          const raw = Math.round(budget * (weights[idx] / totalW) * 2) / 2;
+          const raw = Math.round(remainingBudget * (weights[idx] / totalW) * 2) / 2;
           stakes[g.id] = raw;
-          allocated += raw;
+          allocatedActive += raw;
         }
       });
+
       return stakes;
     }
 
@@ -2044,7 +2253,7 @@
     }
 
     // =========================================================================
-    // 5. AUTO-GRADE ENGINE (THE ODDS API SCORES + GEMINI 3.8 FLASH FALLBACK)
+    // 6. AUTO-GRADE ENGINE (THE ODDS API SCORES + GEMINI 3.8 FLASH FALLBACK)
     // =========================================================================
     function normalizeTeamText(str) {
       return String(str || '')
@@ -2078,7 +2287,6 @@
         ? Number(pick.line)
         : extractNumericLineFromText(sel);
 
-      // 1. Totals (Over / Under)
       if (marketLower.includes('total') || selLower.startsWith('over') || selLower.startsWith('under') || /\b(over|under)\b/i.test(selLower)) {
         const combined = sA + sB;
         const isOver = selLower.includes('over');
@@ -2086,7 +2294,6 @@
         return isOver ? (combined > lineNum ? 'W' : 'L') : (combined < lineNum ? 'W' : 'L');
       }
 
-      // Identify which team was backed
       const backedTeamText = sel.replace(/[+-]?\d+(?:\.\d+)?/g, '').replace(/\b(ml|moneyline|pk|pick)\b/gi, '').trim();
       const matchedA = teamsRoughlyMatch(backedTeamText, teamA);
       const matchedB = teamsRoughlyMatch(backedTeamText, teamB);
@@ -2095,13 +2302,11 @@
       const backedScore = matchedA ? sA : sB;
       const oppScore = matchedA ? sB : sA;
 
-      // 2. Moneyline
       if (marketLower.includes('money') || marketLower.includes('h2h') || /\b(ml|moneyline)\b/i.test(selLower)) {
         if (backedScore === oppScore) return 'P';
         return backedScore > oppScore ? 'W' : 'L';
       }
 
-      // 3. Spread (default)
       const adjusted = backedScore + lineNum;
       if (adjusted === oppScore) return 'P';
       return adjusted > oppScore ? 'W' : 'L';
@@ -2134,11 +2339,9 @@
       statusText.textContent = `Checking ${pendingPicks.length} pending pick(s) via The Odds API scores...`;
 
       let gradedCount = 0;
-      let stillLiveOrUpcoming = 0;
       const unresolvedPicks = [];
 
       try {
-        // STEP 1: The Odds API Scores Endpoint (daysFrom=3)
         if (secrets.oddsKey.trim()) {
           const scoresUrl = `https://api.the-odds-api.com/v4/sports/basketball_ncaab/scores/?daysFrom=3&apiKey=${encodeURIComponent(secrets.oddsKey.trim())}`;
           const res = await fetch(scoresUrl);
@@ -2162,7 +2365,6 @@
               }
 
               if (!matchEv.completed) {
-                stillLiveOrUpcoming++;
                 return;
               }
 
@@ -2184,7 +2386,13 @@
 
               if (grade) {
                 pick.result = grade;
-                pick.resultScore = `${matchEv.away_team} ${awayObj.score}, ${matchEv.home_team} ${homeObj.score} (Final)`;
+                pick.resultScore = `Final: ${matchEv.away_team} ${awayObj.score}, ${matchEv.home_team} ${homeObj.score}`;
+                const cardItem = appState.slate.find(g => g.id === pick.gameId || normalizeMatchupKey(g.matchup) === normalizeMatchupKey(pick.matchup));
+                if (cardItem) {
+                  cardItem.status = 'final';
+                  cardItem.finalScore = pick.resultScore;
+                  cardItem.finalGrade = grade;
+                }
                 gradedCount++;
               } else {
                 unresolvedPicks.push(pick);
@@ -2197,7 +2405,6 @@
           unresolvedPicks.push(...pendingPicks);
         }
 
-        // STEP 2: Fallback to gemini-3.8-flash + Google Search Grounding for any unresolved pending picks
         if (unresolvedPicks.length > 0 && secrets.geminiKey.trim()) {
           statusText.textContent = `Checking ${unresolvedPicks.length} remaining pick(s) via gemini-3.8-flash + Google Search...`;
           const queryList = unresolvedPicks.map(p => ({
@@ -2209,7 +2416,7 @@
             line: p.line
           }));
 
-          const prompt = `Search the live web for final NCAA Division I men's basketball scores for these pending bets:\n${JSON.stringify(queryList, null, 2)}\n\nReturn ONLY valid JSON (no markdown) with this exact schema:\n{"results":[{"uid":"...","completed":true,"awayTeam":"...","awayScore":71,"homeTeam":"...","homeScore":83,"finalScoreText":"Virginia 83, Xavier 71 (Final)"}]}\nIf a game has not finished yet, set "completed": false.`;
+          const prompt = `Search the live web for final NCAA Division I men's basketball scores for these pending bets:\n${JSON.stringify(queryList, null, 2)}\n\nReturn ONLY valid JSON (no markdown) with this exact schema:\n{"results":[{"uid":"...","completed":true,"awayTeam":"...","awayScore":71,"homeTeam":"...","homeScore":83,"finalScoreText":"Final: Virginia 83, Xavier 71"}]}\nIf a game has not finished yet, set "completed": false.`;
 
           const gemUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(secrets.geminiKey.trim())}`;
           const gemRes = await fetch(gemUrl, {
@@ -2230,11 +2437,7 @@
 
             resultsArr.forEach(item => {
               const target = unresolvedPicks.find(p => p.uid === item.uid);
-              if (!target) return;
-              if (!item.completed) {
-                stillLiveOrUpcoming++;
-                return;
-              }
+              if (!target || !item.completed) return;
               const grade = evaluatePickAgainstFinalScore(
                 target,
                 item.awayTeam,
@@ -2244,7 +2447,13 @@
               );
               if (grade) {
                 target.result = grade;
-                target.resultScore = item.finalScoreText || `${item.awayTeam} ${item.awayScore}, ${item.homeTeam} ${item.homeScore} (Final)`;
+                target.resultScore = item.finalScoreText || `Final: ${item.awayTeam} ${item.awayScore}, ${item.homeTeam} ${item.homeScore}`;
+                const cardItem = appState.slate.find(g => g.id === target.gameId || normalizeMatchupKey(g.matchup) === normalizeMatchupKey(target.matchup));
+                if (cardItem) {
+                  cardItem.status = 'final';
+                  cardItem.finalScore = target.resultScore;
+                  cardItem.finalGrade = grade;
+                }
                 gradedCount++;
               }
             });
@@ -2272,7 +2481,7 @@
     }
 
     // =========================================================================
-    // 6. UI RENDERING & LIVE STATUS UPDATES
+    // 7. UI RENDERING & LIVE STATUS UPDATES
     // =========================================================================
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -2326,7 +2535,7 @@
         });
         document.getElementById('liveClockBadge').textContent = `${est} EST`;
       } catch (_) {
-        document.getElementById('liveClockBadge').textContent = 'Fri, Nov 27, 2026 • 11:01 PM EST';
+        document.getElementById('liveClockBadge').textContent = 'Fri, Nov 27, 2026 • 11:09 PM EST';
       }
     }
 
@@ -2388,18 +2597,16 @@
     }
 
     function renderAll() {
+      const nowTs = Date.now();
       const qualified = getQualifiedGames();
       const filtered = getFilteredGames();
-      const autoStakes = computeAutoStakes(qualified);
+      const cardStakes = computeCardStakes(qualified, nowTs);
       const { startingBankroll, realizedPnL, rollingBankroll } = computeRollingBankroll();
       const unitSize = getUnitDollarSize();
 
-      // Sync bankroll & budget inputs
-      document.getElementById('inputStartingBankroll').value = startingBankroll;
       document.getElementById('inputDailyBudget').value = appState.dailyBudget;
       document.getElementById('selectSizingMode').value = appState.sizingMode;
 
-      // Sync Slate Window Segmented Toggle & Scope Labels
       const isTodayMode = (appState.slateWindow || 'today') === 'today';
       const scopeInfo = formatScopeDescriptions();
       const btnToday = document.getElementById('btnScopeToday');
@@ -2424,9 +2631,8 @@
       document.getElementById('rulesDailyBudget').value = appState.dailyBudget;
       document.getElementById('rulesUnitPct').value = appState.unitPct;
       document.getElementById('rulesComputedUnitDisplay').value = `$${unitSize.toFixed(2)}`;
-      document.getElementById('unitSizeHint').textContent = `1u = ${Number(appState.unitPct).toFixed(1)}% ($${unitSize.toFixed(2)}) • Edit any $ stake inline`;
+      document.getElementById('unitSizeHint').textContent = `1u = ${Number(appState.unitPct).toFixed(1)}% ($${unitSize.toFixed(2)}) • Started/final picks stay locked`;
 
-      // Record & Units
       let wins = 0, losses = 0, pushes = 0;
       appState.picks.forEach(p => {
         const st = normalizeStatus(p.result);
@@ -2436,19 +2642,18 @@
       });
       const netUnits = realizedPnL / unitSize;
 
-      // CLV Metrics
       const clvVals = appState.picks
         .map(p => computeClv(p.line, p.closingLine, p.market, p.selection))
         .filter(Boolean);
       const avgClvPts = clvVals.length > 0 ? clvVals.reduce((a, c) => a + c.pts, 0) / clvVals.length : 0;
       const avgClvPct = clvVals.length > 0 ? clvVals.reduce((a, c) => a + c.pctEdge, 0) / clvVals.length : 0;
 
-      // Active Card Totals
       let totalRisk = 0;
       let totalEstProfit = 0;
       qualified.forEach(g => {
-        const hasOverride = Object.prototype.hasOwnProperty.call(appState.customStakes, g.id);
-        const stake = hasOverride ? Math.max(0, Number(appState.customStakes[g.id]) || 0) : (autoStakes[g.id] || 0);
+        const startedOrDone = isGameStartedOrCompleted(g, nowTs);
+        const hasOverride = !startedOrDone && Object.prototype.hasOwnProperty.call(appState.customStakes, g.id);
+        const stake = hasOverride ? Math.max(0, Number(appState.customStakes[g.id]) || 0) : (cardStakes[g.id] || 0);
         totalRisk += stake;
         totalEstProfit += calcProfitFromAmerican(stake, g.odds);
       });
@@ -2463,7 +2668,6 @@
       remTag.textContent = `Rem: ${remaining < 0 ? '-' : ''}$${Math.abs(remaining).toFixed(2)}`;
       remTag.style.color = remaining < 0 ? '#fda4af' : '#9ca3af';
 
-      // Top KPI Strip
       const bkEl = document.getElementById('kpiBankroll');
       bkEl.textContent = `$${rollingBankroll.toFixed(2)}`;
       bkEl.style.color = rollingBankroll >= startingBankroll ? 'var(--emerald-bright)' : '#fda4af';
@@ -2473,14 +2677,26 @@
       document.getElementById('kpiRecordUnits').textContent = `${wins}-${losses}-${pushes} (${netUnits >= 0 ? '+' : ''}${netUnits.toFixed(1)}u)`;
       document.getElementById('kpiAvgClv').textContent = `${avgClvPts >= 0 ? '+' : ''}${avgClvPts.toFixed(2)}pt / ${avgClvPct >= 0 ? '+' : ''}${avgClvPct.toFixed(1)}%`;
 
-      const hasAnyOverride = qualified.some(g => Object.prototype.hasOwnProperty.call(appState.customStakes, g.id));
+      const hasAnyOverride = qualified.some(g => !isGameStartedOrCompleted(g, nowTs) && Object.prototype.hasOwnProperty.call(appState.customStakes, g.id));
       document.getElementById('btnResetAllOverrides').classList.toggle('hidden', !hasAnyOverride);
 
-      // Render Active Qualified Picks (> 5.0% Edge Only) + 1-Tap Bet on DraftKings
+      // Sort Today's Card: Pre-Tip Active Picks first, then Live In-Progress Locked Picks, then Final Completed Locked Picks
+      const sortedQualified = [...qualified].sort((a, b) => {
+        const order = { upcoming: 0, live: 1, final: 2 };
+        const lcA = getEffectiveGameLifecycle(a, nowTs);
+        const lcB = getEffectiveGameLifecycle(b, nowTs);
+        return (order[lcA] ?? 0) - (order[lcB] ?? 0);
+      });
+
+      const frozenCount = sortedQualified.filter(g => isGameStartedOrCompleted(g, nowTs)).length;
+      const preTipCount = sortedQualified.length - frozenCount;
       const scopeSuffix = isTodayMode ? scopeInfo.todayShort : 'Next 24h';
-      document.getElementById('qualifiedCountHeader').textContent = `Qualified Card (${scopeSuffix} • >5.0% Edge) — ${qualified.length} Active`;
+
+      document.getElementById('qualifiedCountHeader').textContent =
+        `Today's Card (${scopeSuffix} • >5.0% Edge) — ${preTipCount} Pre-Tip, ${frozenCount} Locked`;
+
       const qContainer = document.getElementById('qualifiedPicksContainer');
-      if (qualified.length === 0) {
+      if (sortedQualified.length === 0) {
         qContainer.innerHTML = `
           <div class="card" style="text-align:center;padding:24px;display:flex;flex-direction:column;align-items:center;gap:10px;">
             <div style="font-weight:800;font-size:14px;">
@@ -2493,17 +2709,40 @@
           </div>
         `;
       } else {
-        qContainer.innerHTML = qualified.map(g => {
-          const hasOverride = Object.prototype.hasOwnProperty.call(appState.customStakes, g.id);
-          const autoVal = autoStakes[g.id] || 0;
+        qContainer.innerHTML = sortedQualified.map(g => {
+          const lifecycle = getEffectiveGameLifecycle(g, nowTs);
+          const isPreTip = lifecycle === 'upcoming';
+          const isLive = lifecycle === 'live';
+          const isFinal = lifecycle === 'final';
+
+          const hasOverride = isPreTip && Object.prototype.hasOwnProperty.call(appState.customStakes, g.id);
+          const autoVal = cardStakes[g.id] || 0;
           const stake = hasOverride ? Math.max(0, Number(appState.customStakes[g.id]) || 0) : autoVal;
           const estProfit = calcProfitFromAmerican(stake, g.odds);
           const estPayout = stake + estProfit;
           const fairProb = Number(g.fairProb || (impliedProbFromAmerican(g.odds) * 100 + Number(g.edge))).toFixed(1);
           const impProb = Number(g.impliedProb || (impliedProbFromAmerican(g.odds) * 100)).toFixed(1);
 
+          const trackedEntry = appState.picks.find(p =>
+            p.gameId === g.id || normalizeMatchupKey(p.matchup) === normalizeMatchupKey(g.matchup)
+          );
+          const resolvedScoreText = g.finalScore || (trackedEntry && trackedEntry.resultScore) || '';
+          const resolvedGrade = g.finalGrade || (trackedEntry && trackedEntry.result !== 'Pending' ? trackedEntry.result : '');
+
+          const cardClass = isLive
+            ? 'pick-card frozen-live'
+            : isFinal
+              ? 'pick-card frozen-final'
+              : `pick-card ${hasOverride ? 'override-active' : ''}`;
+
+          const statusBadgeHtml = isPreTip
+            ? `<span class="badge badge-emerald mono">PRE-TIP &bull; ACTIVE PICK</span>`
+            : isLive
+              ? `<span class="badge badge-amber mono"><span class="dot pulsing" style="color:#fbbf24;"></span> LIVE &bull; IN PROGRESS (LOCKED PICK)</span>`
+              : `<span class="badge badge-cyan mono">FINAL &bull; COMPLETED (LOCKED PICK)${resolvedGrade ? ` &bull; ${escapeHtml(resolvedGrade)}` : ''}</span>`;
+
           return `
-            <article class="pick-card ${hasOverride ? 'override-active' : ''}" data-game-id="${g.id}">
+            <article class="${cardClass}" data-game-id="${g.id}">
               <div class="pick-top">
                 <div>
                   <div class="pick-matchup">${escapeHtml(g.matchup)}</div>
@@ -2514,13 +2753,14 @@
                   </div>
                 </div>
                 <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
-                  <span class="badge badge-emerald mono" style="font-size:12px;">+${Number(g.edge).toFixed(1)}% Edge</span>
-                  <span class="mono" style="font-size:11px;color:var(--muted);">Model: ${escapeHtml(g.fairLine || 'N/A')}</span>
+                  ${statusBadgeHtml}
+                  <span class="badge badge-emerald mono" style="font-size:11.5px;">+${Number(g.edge).toFixed(1)}% Edge &bull; Model: ${escapeHtml(g.fairLine || 'N/A')}</span>
                 </div>
               </div>
 
               <div class="pick-meta">
                 <span>${escapeHtml(g.tipTime)}</span>
+                ${resolvedScoreText ? `<span class="badge badge-emerald mono">${escapeHtml(resolvedScoreText)}</span>` : ''}
                 ${getInjuryBadgeHtml(g.injuryStatus)}
               </div>
 
@@ -2535,46 +2775,89 @@
                 ${g.injuryNotes ? `<div style="margin-top:5px;font-size:11.5px;color:#93c5fd;"><strong>Roster/Injury Scan:</strong> ${escapeHtml(g.injuryNotes)}</div>` : ''}
               </div>
 
-              <div class="stake-box">
-                <div>
-                  <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:4px;">
-                    $ Stake (Auto: $${autoVal.toFixed(2)})
+              ${isPreTip ? `
+                <div class="stake-box">
+                  <div>
+                    <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:4px;">
+                      $ Stake (Auto: $${autoVal.toFixed(2)})
+                    </div>
+                    <div class="stake-input-wrap">
+                      <span class="stake-prefix">$</span>
+                      <input
+                        type="number"
+                        class="stake-input"
+                        step="0.5"
+                        min="0"
+                        value="${stake}"
+                        data-stake-input="${g.id}"
+                        aria-label="Dollar stake for ${escapeHtml(g.selection)}"
+                      />
+                      <button type="button" class="btn btn-sm" data-reset-stake="${g.id}" title="Reset to auto stake">Reset</button>
+                    </div>
                   </div>
-                  <div class="stake-input-wrap">
-                    <span class="stake-prefix">$</span>
-                    <input
-                      type="number"
-                      class="stake-input"
-                      step="0.5"
-                      min="0"
-                      value="${stake}"
-                      data-stake-input="${g.id}"
-                      aria-label="Dollar stake for ${escapeHtml(g.selection)}"
-                    />
-                    <button type="button" class="btn btn-sm" data-reset-stake="${g.id}" title="Reset to auto stake">Reset</button>
+
+                  <div class="payout-stat">
+                    <div class="lbl">Est. Profit</div>
+                    <div class="val" style="color:var(--emerald-bright);" data-profit-display="${g.id}">+$${estProfit.toFixed(2)}</div>
+                  </div>
+
+                  <div class="payout-stat">
+                    <div class="lbl">Est. Payout</div>
+                    <div class="val" data-payout-display="${g.id}">$${estPayout.toFixed(2)}</div>
                   </div>
                 </div>
 
-                <div class="payout-stat">
-                  <div class="lbl">Est. Profit</div>
-                  <div class="val" style="color:var(--emerald-bright);" data-profit-display="${g.id}">+$${estProfit.toFixed(2)}</div>
+                <!-- 1-Tap Bet on DraftKings + Auto-Copy Stake -->
+                <button
+                  type="button"
+                  class="btn btn-dk"
+                  style="width:100%;"
+                  data-bet-dk="${g.id}"
+                >
+                  &#127942; Bet on DraftKings (Copy $${stake.toFixed(2)} Stake) &rarr;
+                </button>
+              ` : `
+                <div class="stake-box">
+                  <div>
+                    <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:4px;">
+                      Locked Stake (Read-Only)
+                    </div>
+                    <div class="locked-stake-pill">
+                      <span>&#128274;</span>
+                      <span>$${stake.toFixed(2)}</span>
+                    </div>
+                  </div>
+
+                  <div class="payout-stat">
+                    <div class="lbl">${resolvedGrade === 'W' ? 'Won Profit' : 'Est. Profit'}</div>
+                    <div class="val" style="color:var(--emerald-bright);">+$${estProfit.toFixed(2)}</div>
+                  </div>
+
+                  <div class="payout-stat">
+                    <div class="lbl">Est. Payout</div>
+                    <div class="val">$${estPayout.toFixed(2)}</div>
+                  </div>
                 </div>
 
-                <div class="payout-stat">
-                  <div class="lbl">Est. Payout</div>
-                  <div class="val" data-payout-display="${g.id}">$${estPayout.toFixed(2)}</div>
+                <div class="frozen-footer-bar">
+                  <span class="mono" style="font-size:11px;color:var(--muted);">
+                    ${isLive ? 'Game Started &bull; Excluded from Re-Analysis' : 'Game Completed &bull; Excluded from Re-Analysis'}
+                  </span>
+                  ${isLive ? `
+                    <button type="button" class="btn btn-amber btn-sm" data-frozen-track="${g.id}">
+                      Track / Grade &rarr;
+                    </button>
+                  ` : `
+                    ${(!trackedEntry || normalizeStatus(trackedEntry.result) === 'Pending') ? `
+                      <button type="button" class="btn btn-cyan btn-sm" data-frozen-autograde="${g.id}">
+                        &#128260; Auto-Grade Score
+                      </button>
+                    ` : `
+                      <span class="badge badge-emerald mono">Logged &amp; Graded (${escapeHtml(normalizeStatus(trackedEntry.result))})</span>
+                    `}
+                  `}
                 </div>
-              </div>
-
-              <!-- 1-Tap Bet on DraftKings + Auto-Copy Stake -->
-              <button
-                type="button"
-                class="btn btn-dk"
-                style="width:100%;"
-                data-bet-dk="${g.id}"
-              >
-                &#127942; Bet on DraftKings (Copy $${stake.toFixed(2)} Stake) &rarr;
-              </button>
+              `}
             </article>
           `;
         }).join('');
@@ -2587,13 +2870,11 @@
       document.getElementById('auditChevron').innerHTML = auditExpanded ? 'Hide &#9652;' : 'Show &#9662;';
 
       auditContainer.innerHTML = filtered.map(g => {
-        const isLocked = g.status === 'completed' || g.status === 'started';
-        const badgeCls = isLocked ? 'badge-rose' : 'badge-amber';
-        const reason = g.status === 'completed'
-          ? 'Final — Locked Out'
-          : g.status === 'started'
-            ? 'In Progress / Started — Locked Out'
-            : `+${Number(g.edge).toFixed(1)}% edge — below >5.0% floor`;
+        const startedOrDone = isGameStartedOrCompleted(g, nowTs);
+        const badgeCls = startedOrDone ? 'badge-rose' : 'badge-amber';
+        const reason = startedOrDone
+          ? 'Filtered out: Game already started/completed (no re-analysis)'
+          : `+${Number(g.edge).toFixed(1)}% edge — below >5.0% floor`;
         return `
           <div class="audit-row">
             <div>
@@ -2606,7 +2887,7 @@
       }).join('');
 
       // Render Injury Summary in Tab 3
-      document.getElementById('injuryScanTimestamp').textContent = appState.lastScanAt || 'Fri, Nov 27, 2026 • 11:01 PM EST';
+      document.getElementById('injuryScanTimestamp').textContent = appState.lastScanAt || 'Fri, Nov 27, 2026 • 11:09 PM EST';
       const injList = document.getElementById('injurySummaryList');
       injList.innerHTML = appState.slate.map(g => `
         <div class="audit-row">
@@ -2654,7 +2935,7 @@
         listEl.innerHTML = `
           <div class="card" style="text-align:center;padding:26px;">
             <div style="font-weight:800;font-size:14px;margin-bottom:4px;">Pick Tracker Ready (0-0-0 &bull; $${startingBankroll.toFixed(2)} Bankroll)</div>
-            <div style="font-size:12px;color:var(--muted);">Tap <strong>+ Log Manual Pick</strong> to record <strong>Virginia -6.5 (Won 83-71)</strong>, or lock today's card from Tab 1 and tap <strong>Refresh &amp; Auto-Grade Scores</strong> after games finish.</div>
+            <div style="font-size:12px;color:var(--muted);">Tap <strong>Lock &amp; Log Today's Card to Tracker</strong> on Tab 1 or use <strong>+ Log Manual Pick</strong> (with 1-tap Virginia -6.5 &amp; West Virginia -2.5 Quick-Fills) to log bets.</div>
           </div>
         `;
         return;
@@ -2732,11 +3013,20 @@
     }
 
     // =========================================================================
-    // 7. 3-STAGE LIVE QUANT PIPELINE (SAME-DAY STRICT FILTER + EXPLICIT 24H)
+    // 8. 3-STAGE LIVE QUANT PIPELINE (SKIPS STARTED/COMPLETED & FROZEN PICKS)
     // =========================================================================
-    async function fetchStage1DraftKingsOdds() {
+    async function fetchStage1DraftKingsOdds(partition = null) {
       const key = secrets.oddsKey.trim();
-      if (!key) return { usedOddsApi: false, upcomingGames: [], lockedGames: [], tomorrowDeferredCount: 0 };
+      const activePartition = partition || partitionSlateBeforeScan(appState.slate, Date.now());
+      if (!key) {
+        return {
+          usedOddsApi: false,
+          upcomingGames: [],
+          startedSkippedCount: activePartition.frozenPicks.length + activePartition.nonPickStartedGames.length,
+          frozenPreservedCount: activePartition.frozenPicks.length,
+          tomorrowDeferredCount: 0
+        };
+      }
 
       const url = `https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?regions=us&markets=spreads,totals,h2h&oddsFormat=american&bookmakers=draftkings&apiKey=${encodeURIComponent(key)}`;
       const res = await fetch(url);
@@ -2746,20 +3036,47 @@
       }
 
       const nowDate = new Date();
-      const nowMs = nowDate.getTime();
+      const nowTs = nowDate.getTime();
       const todayKey = getLocalDateKey(nowDate);
       const endOfTodayMs = getEndOfTodayLocalMs(nowDate);
-      const cutoff24hMs = nowMs + (24 * 60 * 60 * 1000);
+      const cutoff24hMs = nowTs + (24 * 60 * 60 * 1000);
       const isTodayOnly = (appState.slateWindow || 'today') === 'today';
 
       const upcomingGames = [];
-      const lockedGames = [];
+      let apiStartedSkippedCount = 0;
       let tomorrowDeferredCount = 0;
 
       (Array.isArray(events) ? events : []).forEach(ev => {
-        const commenceDate = ev.commence_time ? new Date(ev.commence_time) : new Date(nowMs + 3600000);
-        const commenceMs = commenceDate.getTime();
+        const commenceDate = ev.commence_time ? new Date(ev.commence_time) : new Date(nowTs + 3600000);
+        const commenceTs = commenceDate.getTime();
         const eventLocalDateKey = getLocalDateKey(commenceDate);
+        const matchup = `${ev.away_team} vs. ${ev.home_team}`;
+        const normKey = normalizeMatchupKey(matchup);
+
+        // 1) Strictly filter out any game that has already started or occurred (commenceTs <= nowTs)
+        if (commenceTs <= nowTs) {
+          apiStartedSkippedCount++;
+          return;
+        }
+
+        // 2) Strictly skip any game already frozen as a pick or already tracked as started/completed
+        if ((ev.id && activePartition.skipIds.has(String(ev.id))) || (normKey && activePartition.skipMatchupKeys.has(normKey))) {
+          apiStartedSkippedCount++;
+          return;
+        }
+
+        // 3) Apply Today Only vs. Next 24 Hours date window filter
+        if (isTodayOnly) {
+          if (!(eventLocalDateKey === todayKey && commenceTs <= endOfTodayMs)) {
+            tomorrowDeferredCount++;
+            return;
+          }
+        } else {
+          if (commenceTs > cutoff24hMs) {
+            tomorrowDeferredCount++;
+            return;
+          }
+        }
 
         const tipLocal = ev.commence_time
           ? commenceDate.toLocaleString('en-US', {
@@ -2770,7 +3087,6 @@
               minute: '2-digit'
             })
           : 'TBD';
-        const matchup = `${ev.away_team} vs. ${ev.home_team}`;
 
         const dk = (ev.bookmakers || []).find(b => b.key === 'draftkings');
         const spreads = dk?.markets?.find(m => m.key === 'spreads')?.outcomes || [];
@@ -2788,12 +3104,13 @@
           ? computeNoVigPair(homeSpr.price, awaySpr.price)
           : { probA: 50.0, probB: 50.0 };
 
-        const summaryObj = {
+        upcomingGames.push({
           id: ev.id || `${ev.away_team}-${ev.home_team}`,
           matchup,
           awayTeam: ev.away_team,
           homeTeam: ev.home_team,
           commenceTime: ev.commence_time,
+          commenceTs,
           tipTime: tipLocal,
           draftkings: {
             homeSpread: homeSpr ? { point: homeSpr.point, price: homeSpr.price, noVigProb: noVigSpread.probA } : null,
@@ -2801,54 +3118,24 @@
             total: overTot ? { point: overTot.point, overPrice: overTot.price, underPrice: underTot?.price ?? -110 } : null,
             moneyline: (homeMl && awayMl) ? { home: homeMl.price, away: awayMl.price } : null
           }
-        };
-
-        if (commenceMs <= nowMs) {
-          // Only list today's started games in the audit tray (ignore yesterday's stale events)
-          if (eventLocalDateKey === todayKey) {
-            lockedGames.push({
-              id: summaryObj.id,
-              matchup,
-              selection: homeSpr ? `${ev.home_team} ${formatLine(homeSpr.point)}` : matchup,
-              team: ev.home_team,
-              opponent: ev.away_team,
-              market: 'Spread',
-              line: homeSpr ? Number(homeSpr.point) : 0,
-              odds: homeSpr ? Number(homeSpr.price) : -110,
-              fairProb: 50.0,
-              impliedProb: 52.4,
-              edge: 0,
-              fairLine: 'Locked',
-              tipTime: tipLocal,
-              injuryStatus: 'Started',
-              injuryNotes: 'Game already tipped off prior to scan.',
-              angle: `Started — Locked Out (Tipped ${tipLocal})`,
-              status: 'started'
-            });
-          }
-          return;
-        }
-
-        if (isTodayOnly) {
-          // Strictly same calendar day (between now and 11:59:59 PM tonight)
-          if (eventLocalDateKey === todayKey && commenceMs <= endOfTodayMs) {
-            upcomingGames.push(summaryObj);
-          } else {
-            tomorrowDeferredCount++;
-          }
-        } else {
-          // Explicit Next 24 Hours mode
-          if (commenceMs <= cutoff24hMs) {
-            upcomingGames.push(summaryObj);
-          } else {
-            tomorrowDeferredCount++;
-          }
-        }
+        });
       });
+
+      const totalStartedSkipped = Math.max(
+        apiStartedSkippedCount,
+        activePartition.frozenPicks.length + activePartition.nonPickStartedGames.length
+      );
 
       appState.latestLiveOddsSnapshot = upcomingGames;
       saveState();
-      return { usedOddsApi: true, upcomingGames, lockedGames, tomorrowDeferredCount };
+
+      return {
+        usedOddsApi: true,
+        upcomingGames,
+        startedSkippedCount: totalStartedSkipped,
+        frozenPreservedCount: activePartition.frozenPicks.length,
+        tomorrowDeferredCount
+      };
     }
 
     function chunkArray(arr, size) {
@@ -2859,7 +3146,7 @@
       return chunks;
     }
 
-    function buildFullQuantPrompt(batchGames, batchLabel = '') {
+    function buildFullQuantPrompt(batchGames, batchLabel = '', excludedMatchups = []) {
       const nowDate = new Date();
       const nowStr = nowDate.toLocaleString('en-US', {
         weekday: 'short',
@@ -2871,18 +3158,22 @@
       });
       const isTodayOnly = (appState.slateWindow || 'today') === 'today';
       const scopeInstruction = isTodayOnly
-        ? `STRICT DATE SCOPE: ONLY include games tipping off TODAY (${nowDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}) before 11:59 PM. Do NOT include tomorrow's games.`
-        : `DATE SCOPE: Include upcoming games tipping off within the next 24 hours after ${nowStr}.`;
+        ? `STRICT DATE SCOPE: ONLY include unstarted pre-tip games tipping off TODAY (${nowDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}) AFTER ${nowStr} and BEFORE 11:59 PM. Do NOT include games that have already tipped off or finished, and do NOT include tomorrow's games.`
+        : `DATE SCOPE: Include unstarted pre-tip games tipping off AFTER ${nowStr} within the next 24 hours. Do NOT include games that have already tipped off or finished.`;
+
+      const exclusionNotice = excludedMatchups.length > 0
+        ? `\nDO NOT ANALYZE OR RETURN THESE ALREADY-STARTED/COMPLETED GAMES:\n${excludedMatchups.map(m => `- ${m}`).join('\n')}\n`
+        : '';
 
       const oddsContext = batchGames && batchGames.length > 0
-        ? `\nLIVE DRAFTKINGS UPCOMING SLATE ${batchLabel} (PRE-TIP GAMES):\n${JSON.stringify(batchGames, null, 2)}\n`
-        : `\nFetch upcoming NCAA Division I men's basketball games along with current DraftKings spreads/totals.\n`;
+        ? `\nLIVE DRAFTKINGS UPCOMING SLATE ${batchLabel} (STRICTLY PRE-TIP GAMES):\n${JSON.stringify(batchGames, null, 2)}\n`
+        : `\nFetch ONLY unstarted upcoming NCAA Division I men's basketball games tipping off after ${nowStr} along with current DraftKings spreads/totals.\n`;
 
       return `You are an institutional college basketball quantitative analyst. Current local time: ${nowStr}.
 ${scopeInstruction}
-${oddsContext}
+${exclusionNotice}${oddsContext}
 TASK:
-1. Search live sports news, official team injury reports, beat reporters, and KenPom/EvanMiya/BartTorvik efficiency metrics from the last 12 hours for EVERY matchup listed above.
+1. Search live sports news, official team injury reports, beat reporters, and KenPom/EvanMiya/BartTorvik efficiency metrics from the last 12 hours for EVERY unstarted matchup above.
 2. Evaluate:
    - Injury & Availability Reports: questionable/out starters, minutes restrictions, transfer/eligibility updates.
    - Four Factors & Efficiency: AdjOE, AdjDE, eFG%, ORB%, TOV%, FTR, and pace/tempo mismatches.
@@ -2904,7 +3195,8 @@ TASK:
       "impliedProb": 52.4,
       "edge": 6.8,
       "fairLine": "TEAM -6.0",
-      "tipTime": "Tonight • 11:00 PM • Venue",
+      "commenceTime": "2026-11-27T23:30:00-05:00",
+      "tipTime": "Tonight • 11:30 PM EST • Venue",
       "injuryStatus": "Clean — Verified",
       "injuryNotes": "Specific starter injury/lineup report summary from last 12h",
       "angle": "Concise Four Factors, tempo & situational edge rationale",
@@ -2915,9 +3207,9 @@ TASK:
 Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pass reason in angle) so the deterministic >5.0% gate can audit them.`;
     }
 
-    async function fetchGeminiBatchWithTimeout(batchGames, batchIndex, totalBatches, useWebGrounding) {
+    async function fetchGeminiBatchWithTimeout(batchGames, batchIndex, totalBatches, useWebGrounding, excludedMatchups = []) {
       const batchLabel = totalBatches > 0 ? `(Batch ${batchIndex + 1}/${totalBatches})` : '';
-      const prompt = buildFullQuantPrompt(batchGames, batchLabel);
+      const prompt = buildFullQuantPrompt(batchGames, batchLabel, excludedMatchups);
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(secrets.geminiKey.trim())}`;
 
       const reqBody = {
@@ -2963,34 +3255,37 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
       }
     }
 
-    async function executeBatchedGeminiScan(batches, lockedGames, existingSuccessfulGames = [], useWebGrounding = true) {
+    async function executeBatchedGeminiScan(batches, partition, existingSuccessfulGames = [], useWebGrounding = true) {
       const mergedGames = [...existingSuccessfulGames];
       const failedBatches = [];
       let fatalBillingMsg = null;
 
+      const excludedMatchups = [
+        ...partition.frozenPicks.map(g => g.matchup),
+        ...partition.nonPickStartedGames.map(g => g.matchup)
+      ];
+
       for (let i = 0; i < batches.length; i++) {
         const batch = batches[i];
-        const statusMsg = `Scanning Batch ${i + 1}/${batches.length} (${batch.length} games)...`;
+        const statusMsg = `Scanning Batch ${i + 1}/${batches.length} (${batch.length || 'live'} pre-tip games)...`;
         setStepStatus(2, 'active', `Batch ${i + 1}/${batches.length}`, statusMsg);
         appendLog(`Stage 2: ${statusMsg}`);
 
         let batchResult = null;
         let lastErr = null;
 
-        // Up to 2 attempts per batch (initial + 1 automatic retry if Safari drops connection)
         for (let attempt = 1; attempt <= 2; attempt++) {
           try {
             if (attempt === 2) {
               appendLog(`Stage 2: Retrying Batch ${i + 1}/${batches.length} (attempt 2/2)...`);
               setStepStatus(2, 'active', `Retry ${i + 1}/${batches.length}`, `Retrying Batch ${i + 1}/${batches.length}...`);
             }
-            batchResult = await fetchGeminiBatchWithTimeout(batch, i, batches.length, useWebGrounding);
+            batchResult = await fetchGeminiBatchWithTimeout(batch, i, batches.length, useWebGrounding, excludedMatchups);
             lastErr = null;
             break;
           } catch (err) {
             lastErr = err;
             const errStr = String(err.message || err).toLowerCase();
-            // Do not retry non-transient billing/quota/auth errors
             if (errStr.includes('billing') || errStr.includes('quota') || errStr.includes('api key') || errStr.includes('403') || errStr.includes('400')) {
               fatalBillingMsg = String(err.message || err);
               break;
@@ -3000,13 +3295,12 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
 
         if (batchResult) {
           mergedGames.push(...batchResult);
-          appendLog(`Stage 2: Batch ${i + 1}/${batches.length} complete (${batchResult.length} games analyzed).`);
+          appendLog(`Stage 2: Batch ${i + 1}/${batches.length} complete (${batchResult.length} pre-tip games analyzed).`);
         } else {
           const reason = lastErr ? (lastErr.message || String(lastErr)) : 'Unknown error';
           appendLog(`Stage 2 Warning: Batch ${i + 1}/${batches.length} failed (${reason}).`);
           failedBatches.push(batch);
           if (fatalBillingMsg) {
-            // Queue remaining batches for fallback without grounding
             for (let rem = i + 1; rem < batches.length; rem++) {
               failedBatches.push(batches[rem]);
             }
@@ -3015,9 +3309,8 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
         }
       }
 
-      // Apply all successful games immediately so partial progress is never lost
-      if (mergedGames.length > 0 || lockedGames.length > 0) {
-        ingestSlateArray(mergedGames, lockedGames);
+      if (mergedGames.length > 0 || partition.frozenPicks.length > 0 || partition.nonPickStartedGames.length > 0) {
+        ingestSlateArray(mergedGames, partition);
       }
 
       return { mergedGames, failedBatches, fatalBillingMsg };
@@ -3046,86 +3339,74 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
       document.getElementById('sameDayEmptyBanner').classList.add('hidden');
 
       try {
+        const nowTs = Date.now();
         let batches = [];
-        let lockedGames = [];
+        let partition = partitionSlateBeforeScan(appState.slate, nowTs);
         let existingGames = [];
         const isTodayOnly = (appState.slateWindow || 'today') === 'today';
         const scopeInfo = formatScopeDescriptions();
 
         if (retryOnlyMode && lastFailedBatchesState && lastFailedBatchesState.batches.length > 0) {
           batches = lastFailedBatchesState.batches;
-          lockedGames = lastFailedBatchesState.lockedGames || [];
+          partition = lastFailedBatchesState.partition || partition;
           existingGames = lastFailedBatchesState.successfulGames || [];
-          appendLog(`Resuming ${batches.length} failed batch(es) (${batches.reduce((a, b) => a + b.length, 0)} games)...`);
+          appendLog(`Resuming ${batches.length} failed batch(es) (${batches.reduce((a, b) => a + b.length, 0)} pre-tip games)...`);
         } else {
           lastFailedBatchesState = null;
-          let stage1Data = { usedOddsApi: false, upcomingGames: [], lockedGames: [], tomorrowDeferredCount: 0 };
 
-          // STAGE 1: Live DraftKings Odds + Strict Same-Day vs. Next-24h Filter
           if (hasOdds) {
             const filterDesc = isTodayOnly ? `${scopeInfo.todayShort} only` : 'Next 24h';
-            setStepStatus(1, 'active', 'Fetching...', `Pulling DraftKings lines (${filterDesc})...`);
-            appendLog(`Stage 1: Querying The Odds API (window=${isTodayOnly ? 'today_only' : 'next_24h'})...`);
-            stage1Data = await fetchStage1DraftKingsOdds();
+            setStepStatus(1, 'active', 'Fetching...', `Pulling unstarted DraftKings lines (${filterDesc})...`);
+            appendLog(`Stage 1: Querying The Odds API (window=${isTodayOnly ? 'today_only' : 'next_24h'}; preserving ${partition.frozenPicks.length} locked picks)...`);
+            const stage1Data = await fetchStage1DraftKingsOdds(partition);
 
-            const defNote = stage1Data.tomorrowDeferredCount > 0
-              ? `, ${stage1Data.tomorrowDeferredCount} tomorrow/future held`
-              : '';
+            const stage1Summary = `${stage1Data.upcomingGames.length} pre-tip queued • ${stage1Data.startedSkippedCount} started/final skipped (${stage1Data.frozenPreservedCount} locked picks preserved on card)`;
             setStepStatus(
               1,
               stage1Data.upcomingGames.length > 0 ? 'done' : 'warn',
-              `${stage1Data.upcomingGames.length} ${isTodayOnly ? 'Today' : 'Next 24h'}`,
-              `${stage1Data.upcomingGames.length} pre-tip, ${stage1Data.lockedGames.length} started${defNote}`
+              `${stage1Data.upcomingGames.length} Pre-Tip`,
+              stage1Summary
             );
-            appendLog(`Stage 1 complete: ${stage1Data.upcomingGames.length} pre-tip games (${filterDesc}), ${stage1Data.lockedGames.length} started locked out${defNote}.`);
+            appendLog(`Stage 1 complete: ${stage1Summary}.`);
 
-            // If Today Only has 0 pre-tip games left before midnight, do NOT automatically roll into tomorrow
             if (isTodayOnly && stage1Data.upcomingGames.length === 0) {
-              ingestSlateArray([], stage1Data.lockedGames);
-              setStepStatus(2, 'warn', '0 Left Today', 'No pre-tip games remaining before midnight');
-              setStepStatus(3, 'done', '0 Qualified', 'Capital preserved until tomorrow');
-              const emptyMsg = `0 pre-tip games left today (${scopeInfo.todayShort}) — tap "Next 24 Hours (+Tomorrow)" to scan ${scopeInfo.tomorrowShort}'s board.`;
+              ingestSlateArray([], partition);
+              setStepStatus(2, 'warn', '0 Pre-Tip Left', 'Skipped re-analysis of started/final games');
+              setStepStatus(
+                3,
+                'done',
+                `${partition.frozenPicks.length} Locked`,
+                `${partition.frozenPicks.length} locked pick(s) preserved on card`
+              );
+              const emptyMsg = `0 pre-tip games left today (${scopeInfo.todayShort}) — ${partition.frozenPicks.length} locked pick(s) preserved on card. Tap "Next 24 Hours (+Tomorrow)" to scan ${scopeInfo.tomorrowShort}'s board.`;
               document.getElementById('sameDayEmptyMsg').textContent = emptyMsg;
               document.getElementById('sameDayEmptyBanner').classList.remove('hidden');
               appendLog(emptyMsg);
-              showToast(`0 pre-tip games left today (${scopeInfo.todayShort}).`);
+              showToast(`0 pre-tip games left today (${scopeInfo.todayShort}). Locked picks preserved.`);
               return;
             }
+
+            if (!hasGemini) {
+              setStepStatus(2, 'warn', 'No Gemini Key', 'Add Gemini key in API Setup for injury/model scan');
+              appendLog('Stage 2 skipped: No Gemini API key saved.');
+              showToast('Stage 1 DraftKings lines synced. Add Gemini key for injury & edge scan.');
+              return;
+            }
+
+            batches = stage1Data.upcomingGames.length > 0
+              ? chunkArray(stage1Data.upcomingGames, BATCH_SIZE)
+              : [[]];
           } else {
-            setStepStatus(1, 'warn', 'Skipped', 'No Odds API key — Gemini will search DK lines');
-            appendLog('Stage 1: No Odds API key saved; delegating line lookup to Gemini.');
+            const stage1Summary = `Search mode • ${partition.frozenPicks.length + partition.nonPickStartedGames.length} started/final skipped (${partition.frozenPicks.length} locked picks preserved on card)`;
+            setStepStatus(1, 'warn', 'Search Mode', stage1Summary);
+            appendLog(`Stage 1: No Odds API key saved; ${stage1Summary}.`);
+            batches = [[]];
           }
-
-          if (!hasGemini) {
-            setStepStatus(2, 'warn', 'No Gemini Key', 'Add Gemini key in API Setup for injury/model scan');
-            appendLog('Stage 2 skipped: No Gemini API key saved.');
-            showToast('Stage 1 DraftKings lines synced. Add Gemini key for injury & edge scan.');
-            return;
-          }
-
-          lockedGames = stage1Data.lockedGames;
-          batches = stage1Data.upcomingGames.length > 0
-            ? chunkArray(stage1Data.upcomingGames, BATCH_SIZE)
-            : [[]];
         }
 
-          if (!hasGemini) {
-            setStepStatus(2, 'warn', 'No Gemini Key', 'Add Gemini key in API Setup for injury/model scan');
-            appendLog('Stage 2 skipped: No Gemini API key saved.');
-            showToast('Stage 1 DraftKings lines synced. Add Gemini key for injury & edge scan.');
-            return;
-          }
-
-          lockedGames = stage1Data.lockedGames;
-          batches = stage1Data.upcomingGames.length > 0
-            ? chunkArray(stage1Data.upcomingGames, BATCH_SIZE)
-            : [[]]; // Single search batch if Odds API key wasn't provided
-        }
-
-        // STAGE 2: Auto-Batched Gemini 3.8 Flash Injury & Efficiency Grounding
         const { mergedGames, failedBatches, fatalBillingMsg } = await executeBatchedGeminiScan(
           batches,
-          lockedGames,
+          partition,
           existingGames,
           useWebGrounding
         );
@@ -3142,20 +3423,24 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
         saveState();
         renderAll();
 
-        // STAGE 3: Deterministic >5.0% Edge Gate
         const qCount = getQualifiedGames().length;
         const fCount = getFilteredGames().length;
-        setStepStatus(3, 'done', `${qCount} Qualified`, `${qCount} >5.0% plays active • ${fCount} filtered out`);
+        setStepStatus(
+          3,
+          'done',
+          `${qCount} on Card`,
+          `${qCount} total (${partition.frozenPicks.length} locked + ${Math.max(0, qCount - partition.frozenPicks.length)} fresh >5.0%) • ${fCount} in Audit`
+        );
 
         if (failedBatches.length === 0) {
           lastFailedBatchesState = null;
-          setStepStatus(2, 'done', 'All Verified', `${mergedGames.length} games scanned across ${batches.length} batch(es)`);
-          appendLog(`Stage 3 complete: ${qCount} qualified (>5.0% edge) plays active; ${fCount} games in Audit Tray.`);
-          showToast(`Live Analysis Complete: ${qCount} play(s) cleared >5.0% edge!`);
+          setStepStatus(2, 'done', 'All Verified', `${mergedGames.length} unstarted games scanned across ${batches.length} batch(es)`);
+          appendLog(`Stage 3 complete: ${qCount} picks on Today's Card (${partition.frozenPicks.length} locked preserved); ${fCount} games in Audit Tray.`);
+          showToast(`Live Analysis Complete: ${qCount} active/locked pick(s) on Today's Card!`);
         } else {
           lastFailedBatchesState = {
             batches: failedBatches,
-            lockedGames,
+            partition,
             successfulGames: mergedGames
           };
           const completedBatches = batches.length - failedBatches.length;
@@ -3190,7 +3475,7 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
     }
 
     // =========================================================================
-    // 8. EVENT WIRING, 1-TAP DRAFTKINGS, 1-TAP GITHUB DEPLOY & BACKUPS
+    // 9. EVENT WIRING, 1-TAP DRAFTKINGS, 1-TAP GITHUB DEPLOY & BACKUPS
     // =========================================================================
     function updateStartingBankrollValue(newVal) {
       const start = Math.max(1, Number(newVal) || DEFAULT_STARTING_BANKROLL);
@@ -3228,7 +3513,6 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
 
       const switchSlateWindowMode = (mode, autoRunAfter = false) => {
         appState.slateWindow = mode === '24h' ? '24h' : 'today';
-        // If user hasn't run a live API scan yet, switch starter preview slate to match their chosen scope
         if (!appState.latestLiveOddsSnapshot || appState.latestLiveOddsSnapshot.length === 0) {
           appState.slate = JSON.parse(JSON.stringify(
             appState.slateWindow === '24h' ? DEFAULT_SLATE_24H_PREVIEW : DEFAULT_SLATE_TODAY_NOV27
@@ -3248,20 +3532,73 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
       document.getElementById('btnScope24h').addEventListener('click', () => switchSlateWindowMode('24h', false));
       document.getElementById('btnSwitch24hAndScan').addEventListener('click', () => switchSlateWindowMode('24h', true));
 
-      document.getElementById('qualifiedPicksContainer').addEventListener('click', e => {
+      document.getElementById('qualifiedPicksContainer').addEventListener('click', async e => {
         if (e.target && e.target.id === 'btnEmptyCardSwitch24h') {
           switchSlateWindowMode('24h', false);
+          return;
+        }
+
+        const resetId = e.target.dataset.resetStake;
+        if (resetId) {
+          delete appState.customStakes[resetId];
+          saveState();
+          renderAll();
+          showToast('Stake reset to model allocation.');
+          return;
+        }
+
+        const dkBtn = e.target.closest('[data-bet-dk]');
+        if (dkBtn) {
+          const gameId = dkBtn.dataset.betDk;
+          const qualified = getQualifiedGames();
+          const cardStakes = computeCardStakes(qualified);
+          const hasOverride = Object.prototype.hasOwnProperty.call(appState.customStakes, gameId);
+          const stakeVal = hasOverride ? Math.max(0, Number(appState.customStakes[gameId]) || 0) : (cardStakes[gameId] || 0);
+          const stakeFormatted = stakeVal.toFixed(2);
+
+          await copyToClipboard(stakeFormatted);
+          showToast(`Copied $${stakeFormatted} — Opening DraftKings...`);
+          window.open(DRAFTKINGS_NCAAB_URL, '_blank', 'noopener,noreferrer');
+          return;
+        }
+
+        const trackBtn = e.target.closest('[data-frozen-track]');
+        if (trackBtn) {
+          const gameId = trackBtn.dataset.frozenTrack;
+          const g = appState.slate.find(item => item.id === gameId);
+          if (g) {
+            ensureGameLoggedInTracker(g);
+            document.querySelector('[data-tab="tabTracker"]').click();
+            showToast(`Opened ${g.selection} in Pick Tracker.`);
+          }
+          return;
+        }
+
+        const autoGradeBtn = e.target.closest('[data-frozen-autograde]');
+        if (autoGradeBtn) {
+          const gameId = autoGradeBtn.dataset.frozenAutograde;
+          const g = appState.slate.find(item => item.id === gameId);
+          if (g) {
+            ensureGameLoggedInTracker(g);
+            document.querySelector('[data-tab="tabTracker"]').click();
+            await refreshAndAutoGradeScores();
+          }
         }
       });
 
       document.getElementById('btnFallbackCopyBridge').addEventListener('click', async () => {
+        const partition = partitionSlateBeforeScan(appState.slate, Date.now());
+        const excludedMatchups = [
+          ...partition.frozenPicks.map(g => g.matchup),
+          ...partition.nonPickStartedGames.map(g => g.matchup)
+        ];
         const targetGames = (lastFailedBatchesState && lastFailedBatchesState.batches.length > 0)
           ? lastFailedBatchesState.batches.flat()
           : appState.latestLiveOddsSnapshot;
-        const prompt = buildFullQuantPrompt(targetGames);
+        const prompt = buildFullQuantPrompt(targetGames, '', excludedMatchups);
         await copyToClipboard(prompt);
         document.querySelector('[data-tab="tabAiSync"]').click();
-        showToast('Enriched prompt with live odds copied! Paste into Gemini chat.');
+        showToast('Enriched prompt with unstarted live odds copied! Paste into Gemini chat.');
       });
 
       // Stage 1 Odds Only Button
@@ -3273,16 +3610,13 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
         }
         try {
           const isTodayOnly = (appState.slateWindow || 'today') === 'today';
-          setStepStatus(1, 'active', 'Fetching...', `Syncing DraftKings lines (${isTodayOnly ? 'Today Only' : 'Next 24h'})...`);
-          const res = await fetchStage1DraftKingsOdds();
-          setStepStatus(
-            1,
-            res.upcomingGames.length > 0 ? 'done' : 'warn',
-            `${res.upcomingGames.length} ${isTodayOnly ? 'Today' : 'Next 24h'}`,
-            `${res.upcomingGames.length} pre-tip, ${res.tomorrowDeferredCount} tomorrow held`
-          );
-          appendLog(`Stage 1 Odds Only: ${res.upcomingGames.length} pre-tip games (${isTodayOnly ? 'Today Only' : 'Next 24h'}), ${res.tomorrowDeferredCount} tomorrow held.`);
-          showToast(`Fetched ${res.upcomingGames.length} pre-tip games (${isTodayOnly ? 'Today Only' : 'Next 24h'}).`);
+          const partition = partitionSlateBeforeScan(appState.slate, Date.now());
+          setStepStatus(1, 'active', 'Fetching...', `Syncing unstarted DraftKings lines (${isTodayOnly ? 'Today Only' : 'Next 24h'})...`);
+          const res = await fetchStage1DraftKingsOdds(partition);
+          const summary = `${res.upcomingGames.length} pre-tip queued • ${res.startedSkippedCount} started/final skipped (${res.frozenPreservedCount} locked picks preserved on card)`;
+          setStepStatus(1, res.upcomingGames.length > 0 ? 'done' : 'warn', `${res.upcomingGames.length} Pre-Tip`, summary);
+          appendLog(`Stage 1 Odds Only: ${summary}.`);
+          showToast(`Stage 1: ${res.upcomingGames.length} pre-tip queued, ${res.frozenPreservedCount} locked picks preserved.`);
         } catch (err) {
           setStepStatus(1, 'warn', 'Error', err.message);
           appendLog(`Odds API error: ${err.message}`);
@@ -3297,9 +3631,7 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
       });
 
       // Bankroll, Daily Budget & Unit Calibration Controls
-      document.getElementById('inputStartingBankroll').addEventListener('input', e => updateStartingBankrollValue(e.target.value));
       document.getElementById('rulesStartingBankroll').addEventListener('input', e => updateStartingBankrollValue(e.target.value));
-
       document.getElementById('inputDailyBudget').addEventListener('input', e => updateDailyBudgetValue(e.target.value));
       document.getElementById('rulesDailyBudget').addEventListener('input', e => updateDailyBudgetValue(e.target.value));
 
@@ -3314,6 +3646,7 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
         appState.startingBankroll = cfg.startingBankroll;
         appState.dailyBudget = cfg.dailyBudget;
         appState.unitPct = cfg.unitPct;
+        appState.minEdge = cfg.minEdge;
         appState.customStakes = {};
         saveState();
         renderAll();
@@ -3326,55 +3659,30 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
         renderAll();
       });
 
-      // Per-Bet Manual Dollar Stake Overrides + 1-Tap "Bet on DraftKings"
+      // Per-Bet Manual Dollar Stake Overrides (Pre-Tip Picks Only)
       document.getElementById('qualifiedPicksContainer').addEventListener('input', e => {
         const id = e.target.dataset.stakeInput;
         if (!id) return;
+        const game = appState.slate.find(g => g.id === id);
+        if (!game || isGameStartedOrCompleted(game)) return;
+
         const val = Math.max(0, Number(e.target.value) || 0);
         appState.customStakes[id] = val;
         saveState();
 
-        const game = appState.slate.find(g => g.id === id);
-        if (game) {
-          const prof = calcProfitFromAmerican(val, game.odds);
-          const pay = val + prof;
-          const profEl = document.querySelector(`[data-profit-display="${id}"]`);
-          const payEl = document.querySelector(`[data-payout-display="${id}"]`);
-          const dkBtn = document.querySelector(`[data-bet-dk="${id}"]`);
-          if (profEl) profEl.textContent = `+$${prof.toFixed(2)}`;
-          if (payEl) payEl.textContent = `$${pay.toFixed(2)}`;
-          if (dkBtn) dkBtn.innerHTML = `&#127942; Bet on DraftKings (Copy $${val.toFixed(2)} Stake) &rarr;`;
-        }
+        const prof = calcProfitFromAmerican(val, game.odds);
+        const pay = val + prof;
+        const profEl = document.querySelector(`[data-profit-display="${id}"]`);
+        const payEl = document.querySelector(`[data-payout-display="${id}"]`);
+        const dkBtn = document.querySelector(`[data-bet-dk="${id}"]`);
+        if (profEl) profEl.textContent = `+$${prof.toFixed(2)}`;
+        if (payEl) payEl.textContent = `$${pay.toFixed(2)}`;
+        if (dkBtn) dkBtn.innerHTML = `&#127942; Bet on DraftKings (Copy $${val.toFixed(2)} Stake) &rarr;`;
         updateTotalsOnly();
       });
 
       document.getElementById('qualifiedPicksContainer').addEventListener('change', e => {
         if (e.target.dataset.stakeInput) renderAll();
-      });
-
-      document.getElementById('qualifiedPicksContainer').addEventListener('click', async e => {
-        const resetId = e.target.dataset.resetStake;
-        if (resetId) {
-          delete appState.customStakes[resetId];
-          saveState();
-          renderAll();
-          showToast('Stake reset to model allocation.');
-          return;
-        }
-
-        const dkBtn = e.target.closest('[data-bet-dk]');
-        if (dkBtn) {
-          const gameId = dkBtn.dataset.betDk;
-          const qualified = getQualifiedGames();
-          const autoStakes = computeAutoStakes(qualified);
-          const hasOverride = Object.prototype.hasOwnProperty.call(appState.customStakes, gameId);
-          const stakeVal = hasOverride ? Math.max(0, Number(appState.customStakes[gameId]) || 0) : (autoStakes[gameId] || 0);
-          const stakeFormatted = stakeVal.toFixed(2);
-
-          await copyToClipboard(stakeFormatted);
-          showToast(`Copied $${stakeFormatted} — Opening DraftKings...`);
-          window.open(DRAFTKINGS_NCAAB_URL, '_blank', 'noopener,noreferrer');
-        }
       });
 
       document.getElementById('btnResetAllOverrides').addEventListener('click', () => {
@@ -3391,40 +3699,19 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
           showToast('No >5.0% edge plays available to log.');
           return;
         }
-        const autoStakes = computeAutoStakes(qualified);
+        const cardStakes = computeCardStakes(qualified);
         let added = 0;
 
         qualified.forEach(g => {
-          const hasOverride = Object.prototype.hasOwnProperty.call(appState.customStakes, g.id);
-          const stake = hasOverride ? Math.max(0, Number(appState.customStakes[g.id]) || 0) : (autoStakes[g.id] || 0);
+          const startedOrDone = isGameStartedOrCompleted(g);
+          const hasOverride = !startedOrDone && Object.prototype.hasOwnProperty.call(appState.customStakes, g.id);
+          const stake = hasOverride ? Math.max(0, Number(appState.customStakes[g.id]) || 0) : (cardStakes[g.id] || 0);
           if (stake <= 0) return;
 
-          const existingIdx = appState.picks.findIndex(p => p.gameId === g.id && p.date === appState.slateDate);
-          const entry = {
-            uid: existingIdx >= 0 ? appState.picks[existingIdx].uid : `${g.id}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            gameId: g.id,
-            date: appState.slateDate,
-            matchup: g.matchup,
-            selection: g.selection,
-            market: g.market || 'Spread',
-            line: Number(g.line),
-            closingLine: existingIdx >= 0 ? appState.picks[existingIdx].closingLine : null,
-            odds: Number(g.odds),
-            edge: Number(g.edge),
-            stake,
-            result: existingIdx >= 0 ? normalizeStatus(appState.picks[existingIdx].result) : 'Pending',
-            resultScore: existingIdx >= 0 ? (appState.picks[existingIdx].resultScore || '') : ''
-          };
-
-          if (existingIdx >= 0) {
-            appState.picks[existingIdx] = entry;
-          } else {
-            appState.picks.unshift(entry);
-            added++;
-          }
+          const wasAdded = ensureGameLoggedInTracker(g, stake);
+          if (wasAdded) added++;
         });
 
-        appState.picksSinceBackup += added;
         saveState();
         renderAll();
         showToast(added > 0 ? `Locked & logged ${added} pick(s) to Tracker!` : 'Updated existing logged picks with current stakes.');
@@ -3448,7 +3735,7 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
         document.getElementById('mpMarket').value = 'Spread';
         document.getElementById('mpOdds').value = '-110';
         document.getElementById('mpEdge').value = '6.2';
-        document.getElementById('mpStake').value = '10';
+        document.getElementById('mpStake').value = '6.5';
         document.getElementById('mpClosingLine').value = '';
         document.getElementById('mpResultNote').value = '';
       };
@@ -3469,7 +3756,7 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
         document.getElementById('mpMarket').value = 'Spread';
         document.getElementById('mpOdds').value = '-110';
         document.getElementById('mpEdge').value = '6.2';
-        document.getElementById('mpStake').value = '10';
+        document.getElementById('mpStake').value = '6.5';
         document.getElementById('mpClosingLine').value = '-6.5';
         document.getElementById('mpResultNote').value = 'Virginia 83, Xavier 71';
         showToast('Pre-filled Virginia -6.5 (Won 83-71). Adjust stake if needed & tap Save.');
@@ -3483,7 +3770,7 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
         document.getElementById('mpMarket').value = 'Spread';
         document.getElementById('mpOdds').value = '-110';
         document.getElementById('mpEdge').value = '7.4';
-        document.getElementById('mpStake').value = '10';
+        document.getElementById('mpStake').value = '9.5';
         document.getElementById('mpClosingLine').value = '-2.5';
         document.getElementById('mpResultNote').value = 'West Virginia 72, North Carolina 59';
         showToast('Pre-filled West Virginia -2.5 (Won 72-59). Adjust stake if needed & tap Save.');
@@ -3557,6 +3844,10 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
           const pick = appState.picks.find(p => p.uid === uid);
           if (pick) {
             pick.result = normalizeStatus(result);
+            const cardItem = appState.slate.find(g => g.id === pick.gameId || normalizeMatchupKey(g.matchup) === normalizeMatchupKey(pick.matchup));
+            if (cardItem && pick.result !== 'Pending') {
+              cardItem.finalGrade = pick.result;
+            }
             saveState();
             renderAll();
             showToast(`Marked ${pick.selection} as ${pick.result}.`);
@@ -3837,10 +4128,15 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
 
       // Copy/Paste AI Bridge
       document.getElementById('btnCopyPrompt').addEventListener('click', async () => {
+        const partition = partitionSlateBeforeScan(appState.slate, Date.now());
+        const excludedMatchups = [
+          ...partition.frozenPicks.map(g => g.matchup),
+          ...partition.nonPickStartedGames.map(g => g.matchup)
+        ];
         if (secrets.oddsKey.trim() && (!appState.latestLiveOddsSnapshot || appState.latestLiveOddsSnapshot.length === 0)) {
-          try { await fetchStage1DraftKingsOdds(); } catch (_) {}
+          try { await fetchStage1DraftKingsOdds(partition); } catch (_) {}
         }
-        const prompt = buildFullQuantPrompt(appState.latestLiveOddsSnapshot);
+        const prompt = buildFullQuantPrompt(appState.latestLiveOddsSnapshot, '', excludedMatchups);
         await copyToClipboard(prompt);
         showToast('Enriched Gemini prompt copied to clipboard!');
       });
@@ -3954,6 +4250,52 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
       });
     }
 
+    function ensureGameLoggedInTracker(g, explicitStake = null) {
+      const qualified = getQualifiedGames();
+      const cardStakes = computeCardStakes(qualified);
+      const stake = explicitStake !== null
+        ? explicitStake
+        : (g.lockedStake !== undefined && g.lockedStake !== null
+            ? Number(g.lockedStake)
+            : (Object.prototype.hasOwnProperty.call(appState.customStakes, g.id)
+                ? Math.max(0, Number(appState.customStakes[g.id]) || 0)
+                : (cardStakes[g.id] || 0)));
+
+      const existingIdx = appState.picks.findIndex(p =>
+        (p.gameId === g.id || normalizeMatchupKey(p.matchup) === normalizeMatchupKey(g.matchup)) &&
+        p.date === appState.slateDate
+      );
+
+      const entry = {
+        uid: existingIdx >= 0 ? appState.picks[existingIdx].uid : `${g.id}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        gameId: g.id,
+        date: appState.slateDate,
+        matchup: g.matchup,
+        selection: g.selection,
+        market: g.market || 'Spread',
+        line: Number(g.line),
+        closingLine: existingIdx >= 0 ? appState.picks[existingIdx].closingLine : null,
+        odds: Number(g.odds),
+        edge: Number(g.edge),
+        stake: Math.max(0, Number(stake) || 0),
+        result: existingIdx >= 0
+          ? normalizeStatus(appState.picks[existingIdx].result)
+          : (g.finalGrade ? normalizeStatus(g.finalGrade) : 'Pending'),
+        resultScore: existingIdx >= 0
+          ? (appState.picks[existingIdx].resultScore || g.finalScore || '')
+          : (g.finalScore || '')
+      };
+
+      if (existingIdx >= 0) {
+        appState.picks[existingIdx] = entry;
+        return false;
+      } else {
+        appState.picks.unshift(entry);
+        appState.picksSinceBackup += 1;
+        return true;
+      }
+    }
+
     async function copyToClipboard(text) {
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3973,13 +4315,15 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
     }
 
     function updateTotalsOnly() {
+      const nowTs = Date.now();
       const qualified = getQualifiedGames();
-      const autoStakes = computeAutoStakes(qualified);
+      const cardStakes = computeCardStakes(qualified, nowTs);
       let totalRisk = 0;
       let totalEstProfit = 0;
       qualified.forEach(g => {
-        const hasOverride = Object.prototype.hasOwnProperty.call(appState.customStakes, g.id);
-        const stake = hasOverride ? Math.max(0, Number(appState.customStakes[g.id]) || 0) : (autoStakes[g.id] || 0);
+        const startedOrDone = isGameStartedOrCompleted(g, nowTs);
+        const hasOverride = !startedOrDone && Object.prototype.hasOwnProperty.call(appState.customStakes, g.id);
+        const stake = hasOverride ? Math.max(0, Number(appState.customStakes[g.id]) || 0) : (cardStakes[g.id] || 0);
         totalRisk += stake;
         totalEstProfit += calcProfitFromAmerican(stake, g.odds);
       });
@@ -3991,21 +4335,22 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
       remTag.style.color = remaining < 0 ? '#fda4af' : '#9ca3af';
     }
 
-    function applyBridgePayload(rawText, extraLockedGames = []) {
+    function applyBridgePayload(rawText) {
       const cleaned = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
       const parsed = JSON.parse(cleaned);
+      const partition = partitionSlateBeforeScan(appState.slate, Date.now());
 
       if (Array.isArray(parsed)) {
-        ingestSlateArray(parsed, extraLockedGames);
-        showToast(`Loaded ${parsed.length} games (>5.0% edge plays active).`);
+        ingestSlateArray(parsed, partition);
+        showToast(`Loaded ${parsed.length} pre-tip games (${partition.frozenPicks.length} locked picks preserved).`);
         return;
       }
 
       let actions = [];
 
       if (Array.isArray(parsed.slateReplace)) {
-        ingestSlateArray(parsed.slateReplace, extraLockedGames);
-        actions.push(`slate (${parsed.slateReplace.length} games)`);
+        ingestSlateArray(parsed.slateReplace, partition);
+        actions.push(`slate (${parsed.slateReplace.length} pre-tip games, ${partition.frozenPicks.length} locked preserved)`);
       }
 
       if (Array.isArray(parsed.trackerAppend)) {
@@ -4058,14 +4403,33 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
       showToast(`Applied payload: ${actions.join(', ')}.`);
     }
 
-    function ingestSlateArray(arr, extraLockedGames = []) {
-      const normalized = arr.map((g, idx) => {
+    function ingestSlateArray(freshPreTipArray, partition = null) {
+      const nowTs = Date.now();
+      const activePartition = partition || partitionSlateBeforeScan(appState.slate, nowTs);
+
+      const frozenIds = new Set(activePartition.frozenPicks.map(g => String(g.id)));
+      const frozenMatchups = new Set(activePartition.frozenPicks.map(g => normalizeMatchupKey(g.matchup)));
+      const startedAuditIds = new Set(activePartition.nonPickStartedGames.map(g => String(g.id)));
+      const startedAuditMatchups = new Set(activePartition.nonPickStartedGames.map(g => normalizeMatchupKey(g.matchup)));
+
+      const freshNormalized = [];
+      (Array.isArray(freshPreTipArray) ? freshPreTipArray : []).forEach((g, idx) => {
+        const idStr = String(g.id || `game-${Date.now()}-${idx}`);
+        const mKey = normalizeMatchupKey(g.matchup);
+
+        if (frozenIds.has(idStr) || (mKey && frozenMatchups.has(mKey))) return;
+        if (startedAuditIds.has(idStr) || (mKey && startedAuditMatchups.has(mKey))) return;
+
+        const cTs = resolveCommenceTimestamp(g);
+        if (!Number.isNaN(cTs) && cTs <= nowTs) return;
+
         const oddsVal = Number(g.odds) || -110;
         const impVal = Number(g.impliedProb) || Math.round(impliedProbFromAmerican(oddsVal) * 1000) / 10;
         const edgeVal = Number(g.edge) || 0;
         const fairVal = Number(g.fairProb) || Math.round((impVal + edgeVal) * 10) / 10;
-        return {
-          id: g.id || `game-${Date.now()}-${idx}`,
+
+        freshNormalized.push({
+          id: idStr,
           matchup: g.matchup || 'Away vs. Home',
           selection: g.selection || 'TBD',
           team: g.team || (g.selection ? g.selection.split(' ')[0] : 'Team'),
@@ -4077,19 +4441,30 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
           impliedProb: impVal,
           edge: edgeVal,
           fairLine: g.fairLine || 'N/A',
+          commenceTime: g.commenceTime || '',
+          commenceTs: Number.isNaN(cTs) ? undefined : cTs,
           tipTime: g.tipTime || 'TBD',
           injuryStatus: g.injuryStatus || 'Clean — Verified',
           injuryNotes: g.injuryNotes || '',
           angle: g.angle || 'Model projection edge.',
-          status: g.status || 'upcoming'
-        };
+          status: 'upcoming',
+          isPick: edgeVal > MIN_EDGE
+        });
       });
 
-      const seenIds = new Set(normalized.map(n => n.id));
-      const mergedLocked = (extraLockedGames || []).filter(l => !seenIds.has(l.id));
+      const preservedCustomStakes = {};
+      freshNormalized.forEach(g => {
+        if (Object.prototype.hasOwnProperty.call(appState.customStakes, g.id)) {
+          preservedCustomStakes[g.id] = appState.customStakes[g.id];
+        }
+      });
 
-      appState.slate = [...normalized, ...mergedLocked];
-      appState.customStakes = {};
+      appState.slate = [
+        ...freshNormalized,
+        ...activePartition.frozenPicks,
+        ...activePartition.nonPickStartedGames
+      ];
+      appState.customStakes = preservedCustomStakes;
       saveState();
       renderAll();
     }
@@ -4099,7 +4474,10 @@ Include both >5.0% edge plays and <=5.0% plays (with accurate edge <= 5.0 and pa
       loadPersistedState();
       requestDurableStorage();
       updateClockBadge();
-      setInterval(updateClockBadge, 15000);
+      setInterval(() => {
+        updateClockBadge();
+        renderAll();
+      }, 15000);
       initEvents();
       renderAll();
       hydrateAndSyncCredentials();
