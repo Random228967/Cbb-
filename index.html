@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v6.2.1">
+<html lang="en" data-build="v6.2.2">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="app-version" content="v6.2.1" />
-  <title>CBB Deep Edge Engine — v6.2.1</title>
+  <meta name="app-version" content="v6.2.2" />
+  <title>CBB Deep Edge Engine — v6.2.2</title>
 
   <!-- iOS Safari Home Screen Standalone PWA Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -781,7 +781,7 @@
           <div class="brand-title-wrap">
             <div class="brand-title-line">
               <h1 class="brand-title">CBB Deep Edge Engine</h1>
-              <span class="version-glow-badge">v6.2.1 &bull; Market-First</span>
+              <span class="version-glow-badge">v6.2.2 &bull; 12-Game Audit</span>
             </div>
             <div class="brand-meta">
               <span id="liveClock" class="mono">--:--</span>
@@ -1110,7 +1110,7 @@
 
         <div class="field" style="margin-top:8px;">
           <label for="inpGhCommitMsg">Commit Message</label>
-          <input type="text" id="inpGhCommitMsg" class="input" value="Update CBB Deep Edge Engine" placeholder="Update CBB Deep Edge Engine" />
+          <input type="text" id="inpGhCommitMsg" class="input" value="Update CBB Deep Edge Engine v6.2.2" placeholder="Update CBB Deep Edge Engine v6.2.2" />
         </div>
 
         <!-- RESTORED PASTE NEW CODE TEXTAREA -->
@@ -1144,7 +1144,7 @@
           </div>
         </div>
         <div id="telemetryWrap" class="hidden">
-          <div id="telemetryLog" class="log-box thin-scroll">[v6.2.1 Boot] Initializing Market-First Deep Edge Engine (iOS Stability Fix)...</div>
+          <div id="telemetryLog" class="log-box thin-scroll">[v6.2.2 Boot] Initializing Market-First Deep Edge Engine (12-Game Audit)...</div>
         </div>
       </div>
     </section>
@@ -1195,8 +1195,8 @@
           <input type="number" id="mRounding" class="input mono" min="0.01" max="25" step="0.01" />
         </div>
         <div class="field">
-          <label for="mMaxFinalists">Max Finalists (4-7)</label>
-          <input type="number" id="mMaxFinalists" class="input mono" min="4" max="7" step="1" />
+          <label for="mMaxFinalists">Max Finalists (4-12)</label>
+          <input type="number" id="mMaxFinalists" class="input mono" min="4" max="12" step="1" />
         </div>
       </div>
 
@@ -1258,12 +1258,12 @@
       // =========================================================================
       // 2. CONSTANTS, STORAGE KEYS & MODEL LISTS
       // =========================================================================
-      var APP_VERSION = 'v6.2.1';
+      var APP_VERSION = 'v6.2.2';
       var VAULT_PRIMARY_KEY = 'cbb_v6_vault';
       var VAULT_BACKUP_KEY = 'cbb_dual_vault_backup';
-      var SETTINGS_KEY = 'cbb_v6_2_1_settings';
-      var CARD_CACHE_KEY = 'cbb_v6_2_1_card_cache';
-      var RAW_DK_CACHE_KEY = 'cbb_v6_2_1_raw_dk_cache';
+      var SETTINGS_KEY = 'cbb_v6_2_2_settings';
+      var CARD_CACHE_KEY = 'cbb_v6_2_2_card_cache';
+      var RAW_DK_CACHE_KEY = 'cbb_v6_2_2_raw_dk_cache';
       var IDB_NAME = 'CBBHighEdgeVaultDB';
       var IDB_STORE = 'vault';
       var GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
@@ -1273,7 +1273,7 @@
       var STAGE3_MODELS = ['gemini-4-argon', 'gemini-4-carbon', 'gemini-4-hydrogen', 'gemini-3.8-flash'];
 
       var LEGACY_KEYS = [
-        'cbb_v6_2_settings', 'cbb_v6_1_settings', 'cbb_deep_engine_v6',
+        'cbb_v6_2_1_settings', 'cbb_v6_2_settings', 'cbb_v6_1_settings', 'cbb_deep_engine_v6',
         'cbb_engine_v5_1_1', 'cbb_engine_v5_1', 'cbb_engine_v5_0',
         'cbb_engine_v4_5', 'cbb_engine_v4_4', 'cbb_engine_v4_3',
         'cbb_edge_state_v511', 'cbb_edge_state_v51', 'cbb_edge_state_v50',
@@ -1324,7 +1324,7 @@
           maxSingleBet: 35.00,
           edgeFloor: 5.0,
           stakeRounding: 0.50,
-          maxFinalists: 7
+          maxFinalists: 12
         };
       }
 
@@ -1506,7 +1506,7 @@
             req.onsuccess = function (e) {
               var db = e.target.result;
               var tx = db.transaction(IDB_STORE, 'readwrite');
-              tx.objectStore(IDB_STORE).put(vault, 'credentials_v6_2_1');
+              tx.objectStore(IDB_STORE).put(vault, 'credentials_v6_2_2');
             };
           }
         } catch (_) {}
@@ -1514,125 +1514,7 @@
 
       function saveCardCache() {
         try {
-          localStorage.setItem(CARD_CACHE_KEY, JSON.stringify(cardState));
-        } catch (_) {}
-      }
-
-      function harvestLegacyObject(obj, sourceName, allowSettings) {
-        if (!obj || typeof obj !== 'object') return false;
-        var found = false;
-        var v = obj.vault && typeof obj.vault === 'object' ? obj.vault : obj;
-        var c = obj.config && typeof obj.config === 'object' ? obj.config : obj;
-
-        var oddsKey = v.oddsApiKey || v.oddsKey || obj.oddsApiKey || obj.oddsKey;
-        var gemKey = v.geminiApiKey || v.geminiKey || obj.geminiApiKey || obj.geminiKey;
-        var ghTok = v.ghToken || v.githubPat || v.githubToken || obj.ghToken || obj.githubPat;
-        var ghRepo = v.ghRepo || obj.ghRepo;
-        if (!ghRepo && v.githubOwner && v.githubRepo) ghRepo = v.githubOwner + '/' + v.githubRepo;
-        var ghBranch = v.ghBranch || v.githubBranch || obj.ghBranch;
-        var ghPath = v.ghPath || v.githubPath || obj.ghPath;
-
-        if (!vault.oddsApiKey && typeof oddsKey === 'string' && oddsKey.trim()) {
-          vault.oddsApiKey = oddsKey.trim();
-          found = true;
-        }
-        if (!vault.geminiApiKey && typeof gemKey === 'string' && gemKey.trim()) {
-          vault.geminiApiKey = gemKey.trim();
-          found = true;
-        }
-        if (!vault.ghToken && typeof ghTok === 'string' && ghTok.trim()) {
-          vault.ghToken = ghTok.trim();
-          found = true;
-        }
-        if ((!vault.ghRepo || vault.ghRepo === 'Random228967/Cbb-') && typeof ghRepo === 'string' && ghRepo.trim() && ghRepo.indexOf('/') > 0) {
-          vault.ghRepo = ghRepo.trim();
-        }
-        if (typeof ghBranch === 'string' && ghBranch.trim() && vault.ghBranch === 'main') {
-          vault.ghBranch = ghBranch.trim();
-        }
-        if (typeof ghPath === 'string' && ghPath.trim() && vault.ghPath === 'index.html') {
-          vault.ghPath = ghPath.trim();
-        }
-
-        if (allowSettings) {
-          var bk = c.rollingBankroll !== undefined ? c.rollingBankroll : c.startingBankroll;
-          if (Number.isFinite(Number(bk)) && Number(bk) > 0) settings.rollingBankroll = Number(bk);
-          if (Number.isFinite(Number(c.dailyBudget)) && Number(c.dailyBudget) > 0) settings.dailyBudget = Number(c.dailyBudget);
-          if (Number.isFinite(Number(c.maxSingleBet)) && Number(c.maxSingleBet) > 0) settings.maxSingleBet = Number(c.maxSingleBet);
-          var fl = c.edgeFloor !== undefined ? c.edgeFloor : c.minEdge;
-          if (Number.isFinite(Number(fl)) && Number(fl) >= 0) settings.edgeFloor = Number(fl);
-          if (Number.isFinite(Number(c.stakeRounding)) && Number(c.stakeRounding) > 0) settings.stakeRounding = Number(c.stakeRounding);
-        }
-
-        if (found && !vault.migratedFrom) vault.migratedFrom = sourceName;
-        return found;
-      }
-
-      function loadAndMigrateVaultSafe() {
-        var hadVault = false;
-        var hadSettings = false;
-
-        try {
-          var vRaw = localStorage.getItem(VAULT_PRIMARY_KEY) || localStorage.getItem(VAULT_BACKUP_KEY);
-          if (vRaw) {
-            var vParsed = JSON.parse(vRaw);
-            if (vParsed && typeof vParsed === 'object') {
-              Object.assign(vault, vParsed);
-              hadVault = Boolean(vault.oddsApiKey && vault.geminiApiKey);
-            }
-          }
-        } catch (err) {
-          logTelemetry('Vault read warning: ' + err.message);
-        }
-
-        try {
-          var sRaw = localStorage.getItem(SETTINGS_KEY);
-          if (sRaw) {
-            var sParsed = JSON.parse(sRaw);
-            if (sParsed && typeof sParsed === 'object') {
-              Object.assign(settings, sParsed);
-              hadSettings = true;
-            }
-          }
-        } catch (_) {}
-
-        if (!hadVault || !hadSettings) {
-          var migrated = false;
-          for (var i = 0; i < LEGACY_KEYS.length; i++) {
-            try {
-              var raw = localStorage.getItem(LEGACY_KEYS[i]);
-              if (raw && raw.indexOf('{') >= 0) {
-                if (harvestLegacyObject(JSON.parse(raw), LEGACY_KEYS[i], !hadSettings)) migrated = true;
-              }
-            } catch (_) {}
-          }
-          try {
-            for (var j = 0; j < localStorage.length; j++) {
-              var k = localStorage.key(j);
-              if (!k || k === VAULT_PRIMARY_KEY || k === VAULT_BACKUP_KEY || k === SETTINGS_KEY) continue;
-              var val = localStorage.getItem(k) || '';
-              if (val.indexOf('oddsApiKey') >= 0 || val.indexOf('geminiApiKey') >= 0 || val.indexOf('oddsKey') >= 0 || val.indexOf('geminiKey') >= 0) {
-                try {
-                  if (harvestLegacyObject(JSON.parse(val), k, !hadSettings)) migrated = true;
-                } catch (_) {}
-              }
-            }
-          } catch (_) {}
-
-          if (migrated) {
-            logTelemetry('Auto-migrated credentials from ' + vault.migratedFrom);
-            saveVaultAndSettings();
-          }
-        }
-
-        if (STAGE2_MODELS.indexOf(settings.stage2Model) === -1) settings.stage2Model = 'gemini-3.8-flash';
-        if (STAGE3_MODELS.indexOf(settings.stage3Model) === -1) settings.stage3Model = 'gemini-4-argon';
-        if (!vault.ghRepo) vault.ghRepo = 'Random228967/Cbb-';
-        if (!vault.ghBranch) vault.ghBranch = 'main';
-        if (!vault.ghPath) vault.ghPath = 'index.html';
-
-        try {
-          var cRaw = localStorage.getItem(CARD_CACHE_KEY) || localStorage.getItem('cbb_v6_2_card_cache');
+          var cRaw = localStorage.getItem(CARD_CACHE_KEY) || localStorage.getItem('cbb_v6_2_1_card_cache') || localStorage.getItem('cbb_v6_2_card_cache');
           if (cRaw) {
             var cParsed = JSON.parse(cRaw);
             if (cParsed && cParsed.slateDate === todayIsoDate()) {
@@ -1645,7 +1527,7 @@
         } catch (_) {}
 
         try {
-          var dkRaw = localStorage.getItem(RAW_DK_CACHE_KEY) || localStorage.getItem('cbb_v6_2_raw_dk_cache') || localStorage.getItem('cbb_v6_1_raw_dk_cache');
+          var dkRaw = localStorage.getItem(RAW_DK_CACHE_KEY) || localStorage.getItem('cbb_v6_2_1_raw_dk_cache') || localStorage.getItem('cbb_v6_2_raw_dk_cache') || localStorage.getItem('cbb_v6_1_raw_dk_cache');
           if (dkRaw) {
             var arr = JSON.parse(dkRaw);
             if (Array.isArray(arr)) cachedRawDkGames = arr;
@@ -2168,7 +2050,7 @@
           var todayIso = todayIsoDate();
           var todayHuman = todayHumanDate();
           var floor = Number(settings.edgeFloor) || 5.0;
-          var maxFin = Math.min(7, Math.max(4, Number(settings.maxFinalists) || 7));
+          var maxFin = Math.min(12, Math.max(4, Number(settings.maxFinalists) || 12));
 
           cardState.slateDate = todayIso;
           cardState.verifiedPicks = [];
@@ -2207,11 +2089,12 @@
 
           var prompt2A =
             'You are a sharp, market-first NCAA Division I men\'s college basketball handicapper.\n' +
-            'Today is ' + todayHuman + ' (2026-27 season). Scan ALL ' + dkGames.length + ' pre-tip DraftKings games below and shortlist the top 5 to ' + maxFin + ' highest-potential spread or total candidates.\n\n' +
-            'PRIORITIZE:\n' +
-            '1. Reduced-vig DraftKings outliers (-105, -104, -103, -106).\n' +
-            '2. MTE/tournament fatigue (3 games in 3 days, OT turnarounds from yesterday).\n' +
-            '3. Structural pace and free-throw rate mismatches.\n' +
+            'Today is ' + todayHuman + ' (2026-27 season). Scan ALL ' + dkGames.length + ' pre-tip DraftKings games below and shortlist UP TO ' + maxFin + ' highest-potential spread or total candidates (target 9 to ' + maxFin + ' finalists when the slate has 15+ games).\n\n' +
+            'BALANCE YOUR SHORTLIST ACROSS ALL FOUR BUCKETS:\n' +
+            '1. Reduced-vig DraftKings outliers (-103 to -106).\n' +
+            '2. Structural totals & unders (slow-pace / low-FT-rate / halfcourt grind matchups).\n' +
+            '3. MTE/tournament fatigue (3 games in 3 days, OT turnarounds from yesterday).\n' +
+            '4. Standard -110 mid-major efficiency mismatches (do NOT fill every slot with -103/-104 spreads alone).\n' +
             'DE-PRIORITIZE: 20.0+ point favorites unless there is an unmistakable pricing or injury anomaly.\n\n' +
             'Return ONLY valid JSON:\n' +
             '{"candidates":[{"id":"exact_game_id","matchup":"Away at Home","lean":"Team +6.5 or Under 135.5","reason":"1 concise sentence"}]}\n\n' +
@@ -2264,7 +2147,7 @@
             logTelemetry('Stage 2B non-fatal warning: ' + err2B.message);
           }
 
-          // Merge & Deduplicate Finalists (News hits first, hard cap 7)
+          // Merge & Deduplicate Finalists (News hits first, hard cap 12)
           var finalists = [];
           var seen = {};
           list2B.forEach(function (h) {
@@ -2907,7 +2790,7 @@
           if (Number.isFinite(mb) && mb >= 0) settings.maxSingleBet = mb;
           if (Number.isFinite(ef) && ef >= 0) settings.edgeFloor = ef;
           if (Number.isFinite(rd) && rd > 0) settings.stakeRounding = rd;
-          if (Number.isFinite(mf)) settings.maxFinalists = Math.min(7, Math.max(4, mf));
+          if (Number.isFinite(mf)) settings.maxFinalists = Math.min(12, Math.max(4, mf));
 
           saveVaultAndSettings();
           renderAll();
@@ -3171,7 +3054,7 @@
           updateClock();
           setInterval(updateClock, 15000);
           renderAll();
-          logTelemetry('v6.2.1 ready (Non-Streaming Stage 3 + GitHub Code Paste Box). Stage2=' + settings.stage2Model + ', Stage3=' + settings.stage3Model + '.');
+          logTelemetry('v6.2.2 ready (12-Game Audit + Non-Streaming Stage 3 + GitHub Code Paste Box). Stage2=' + settings.stage2Model + ', Stage3=' + settings.stage3Model + '.');
         } catch (err) {
           showDiagnosticError('Initial Render Error: ' + err.message);
         }
