@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v6.3.0">
+<html lang="en" data-build="v6.3.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="CBB Deep Edge" />
-  <meta name="theme-color" content="#070c14" />
-  <title>CBB Deep Edge Engine — Build v6.3.0</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23070c14'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='%2310b981' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23070c14'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='%2310b981' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0a0f1a" />
+  <title>CBB Deep Edge Engine — Build v6.3.1</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230a0f1a'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='%2310b981' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230a0f1a'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='%2310b981' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
     /* =========================================================================
-       ZERO-CDN iOS SAFARI OBSIDIAN BETTING TERMINAL THEME (v6.3.0)
+       ZERO-CDN iOS SAFARI DARK PWA BETTING TERMINAL THEME (v6.3.1)
        ========================================================================= */
     :root {
-      --bg: #070c14;
-      --bg-deep: #04070d;
+      --bg: #0a0f1a;
+      --bg-deep: #060a12;
       --card: #0f172a;
       --card-elev: #162036;
       --border: #1e293b;
@@ -31,11 +31,11 @@
       --amber: #f59e0b;
       --amber-bright: #fbbf24;
       --amber-bg: rgba(245, 158, 11, 0.14);
-      --amber-border: rgba(245, 158, 11, 0.45);
+      --amber-border: rgba(245, 158, 11, 0.46);
       --red: #ef4444;
       --red-bright: #f87171;
-      --red-bg: rgba(239, 68, 68, 0.15);
-      --red-border: rgba(239, 68, 68, 0.48);
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --red-border: rgba(239, 68, 68, 0.5);
       --cyan: #38bdf8;
       --cyan-bg: rgba(56, 189, 248, 0.13);
       --cyan-border: rgba(56, 189, 248, 0.42);
@@ -90,7 +90,7 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(7, 12, 20, 0.94);
+      background: rgba(10, 15, 26, 0.95);
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -99,12 +99,17 @@
     .top-bar-inner {
       max-width: 820px;
       margin: 0 auto;
-      padding: 9px 12px;
+      padding: 10px 12px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .brand-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
     .brand-group { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -123,7 +128,7 @@
 
     .brand-name {
       margin: 0;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: #fff;
@@ -133,17 +138,17 @@
     .build-pill {
       display: inline-flex;
       align-items: center;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       border: 1px solid var(--emerald-border);
       background: var(--emerald-bg);
       color: var(--emerald-bright);
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
     }
 
-    .util-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .util-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
     .util-pill {
       display: inline-flex;
@@ -151,7 +156,7 @@
       justify-content: center;
       gap: 5px;
       min-height: 32px;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card);
@@ -169,14 +174,14 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--amber);
-      box-shadow: 0 0 7px rgba(245, 158, 11, 0.7);
+      background: var(--red);
+      box-shadow: 0 0 7px rgba(239, 68, 68, 0.8);
       display: inline-block;
     }
 
     .status-dot.ready {
       background: var(--emerald);
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
     }
 
     /* ==================== WORKSPACE & CARDS ==================== */
@@ -215,7 +220,7 @@
 
     /* ==================== RUNTIME DIAGNOSTIC ERROR BANNER ==================== */
     .error-banner {
-      background: rgba(69, 10, 10, 0.95);
+      background: rgba(69, 10, 10, 0.96);
       border: 1.5px solid var(--red);
       border-radius: var(--radius);
       padding: 11px 13px;
@@ -510,9 +515,7 @@
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34);
     }
 
-    .play-card.is-fallback {
-      border-color: var(--amber-border);
-    }
+    .play-card.is-fallback { border-color: var(--amber-border); }
 
     .play-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .play-matchup { font-size: 12px; font-weight: 700; color: var(--text-dim); }
@@ -588,7 +591,7 @@
     }
 
     .thesis-box {
-      background: rgba(4, 7, 13, 0.78);
+      background: rgba(6, 10, 18, 0.8);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 10px 11px;
@@ -657,6 +660,18 @@
     }
 
     .audit-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .audit-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-dim);
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+    }
     .audit-reason { font-size: 11.5px; color: #cbd5e1; line-height: 1.45; }
 
     /* ==================== FORM CONTROLS & TOGGLES (TAB 2) ==================== */
@@ -744,7 +759,7 @@
 
     .telemetry-box {
       margin-top: 8px;
-      max-height: 250px;
+      max-height: 260px;
       overflow-y: auto;
       padding: 10px;
       border-radius: 10px;
@@ -764,7 +779,7 @@
       right: 0;
       bottom: 0;
       z-index: 60;
-      background: rgba(7, 12, 20, 0.96);
+      background: rgba(10, 15, 26, 0.96);
       border-top: 1px solid var(--border);
       padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
       backdrop-filter: blur(14px);
@@ -831,7 +846,7 @@
       position: fixed;
       inset: 0;
       z-index: 160;
-      background: rgba(4, 7, 13, 0.85);
+      background: rgba(6, 10, 18, 0.85);
       backdrop-filter: blur(6px);
       display: flex;
       align-items: flex-end;
@@ -863,16 +878,19 @@
   <!-- ==================== STICKY TOP HEADER ==================== -->
   <header class="top-bar">
     <div class="top-bar-inner">
-      <div class="brand-group">
-        <div class="brand-logo" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="9" stroke="#10b981" stroke-width="2.2" />
-            <path d="M3 12h18M12 3v18" stroke="#10b981" stroke-width="1.5" />
-            <path d="M6 17l4-3 3 1.5 5-4.5" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
+      <div class="brand-row">
+        <div class="brand-group">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="#10b981" stroke-width="2.2" />
+              <path d="M3 12h18M12 3v18" stroke="#10b981" stroke-width="1.5" />
+              <path d="M6 17l4-3 3 1.5 5-4.5" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h1 class="brand-name">CBB Deep Edge</h1>
+          <span class="build-pill">v6.3.1</span>
         </div>
-        <h1 class="brand-name">CBB Deep Edge</h1>
-        <span class="build-pill">v6.3.0</span>
+        <span id="wakeLockBadge" class="pill pill-cyan hidden">WakeLock</span>
       </div>
 
       <div class="util-actions">
@@ -884,7 +902,7 @@
           <span>&#129529;</span>
           <span>Clear Cache</span>
         </button>
-        <button type="button" id="btnApiStatus" class="util-pill" title="Open Setup & Bridge">
+        <button type="button" id="btnApiStatus" class="util-pill" title="Open Setup &amp; Bridge">
           <span>API</span>
           <span id="apiStatusDot" class="status-dot"></span>
         </button>
@@ -950,15 +968,14 @@
       <div class="card card-emerald">
         <div class="card-head">
           <div>
-            <h2 class="card-title">Instant Multi-Book JS Scanner (regions=us)</h2>
+            <h2 class="card-title">Market-First Deep Scanner (Non-Streaming)</h2>
             <p id="scannerSubtitle" class="card-sub">
-              Pure JS Power De-Vig &rarr; gemini-4-argon (85s) &bull; No-Odds-Search + 20+ Chalk Guard
+              Instant US Multi-Book JS &rarr; gemini-4-argon &bull; MEDIUM Reasoning + Market-Level Chalk Rules
             </p>
           </div>
-          <span id="wakeLockBadge" class="pill pill-cyan hidden">WakeLock</span>
         </div>
 
-        <!-- 3-Way EST Slate Window Toggle -->
+        <!-- 3-Way EST Slate Window Selector -->
         <div class="window-bar">
           <span class="window-label">Slate Window</span>
           <div class="seg-group" role="group" aria-label="Slate Window">
@@ -969,19 +986,19 @@
         </div>
 
         <div class="cta-row">
-          <button type="button" id="btnRunScan" class="btn btn-primary cta-main">&#9889; Run Multi-Book Deep Scan</button>
+          <button type="button" id="btnRunScan" class="btn btn-primary cta-main">&#9889; Run Market-First Deep Scan</button>
           <button type="button" id="btnStopScan" class="btn btn-danger cta-main hidden">&#9632; Stop Scan (0s)</button>
           <button type="button" id="btnClearCard" class="btn btn-ghost">Clear Card</button>
         </div>
 
-        <!-- 4-Stage Live Status Tiles -->
+        <!-- 4-Stage Pipeline Status Grid -->
         <div class="stage-grid">
           <div id="stageTile1" class="stage-tile">
             <span class="stage-name">1. US Multi-Book Odds</span>
             <span id="stageStatus1" class="stage-status">Idle</span>
           </div>
           <div id="stageTile2A" class="stage-tile">
-            <span class="stage-name">2A. Instant JS Power Math</span>
+            <span class="stage-name">2A. Instant JS Power De-Vig</span>
             <span id="stageStatus2A" class="stage-status">Idle (&lt;10ms)</span>
           </div>
           <div id="stageTile2B" class="stage-tile">
@@ -989,7 +1006,7 @@
             <span id="stageStatus2B" class="stage-status">Idle</span>
           </div>
           <div id="stageTile3" class="stage-tile">
-            <span class="stage-name">3. Sequential Audit (85s)</span>
+            <span class="stage-name">3. Sequential Audit</span>
             <span id="stageStatus3" class="stage-status">Ready</span>
           </div>
         </div>
@@ -1008,9 +1025,9 @@
         </div>
       </div>
 
-      <!-- Today's Verified Card Section -->
+      <!-- Today's Verified Card Section (Clean — No Near-Miss Watchlist) -->
       <div class="section-bar">
-        <div id="verifiedHeaderTitle" class="section-title">Verified Card (&gt;5.0% Edge) — 0 Plays</div>
+        <div id="verifiedHeaderTitle" class="section-title">Today's Verified Card (&gt;5.0% Edge) — 0 Plays</div>
         <div style="display:flex;align-items:center;gap:6px;">
           <span id="slateDatePill" class="pill pill-cyan">--</span>
           <button type="button" id="btnCopyCard" class="btn btn-sm btn-ghost">Copy Card</button>
@@ -1047,7 +1064,7 @@
         <div class="card-head">
           <div>
             <h2 class="card-title">API &amp; Engine Vault</h2>
-            <p class="card-sub">Dual-Vault auto-migration (v4.x&ndash;v6.2.6) &bull; Preserved across Clear Cache.</p>
+            <p class="card-sub">Dual-Vault auto-migration &bull; Preserved across Clear Cache.</p>
           </div>
           <span id="vaultMigrationPill" class="pill pill-emerald">Dual-Vault</span>
         </div>
@@ -1112,8 +1129,8 @@
 
         <div class="toggle-row">
           <div>
-            <div style="font-size:12px;font-weight:800;color:#fff;">20+ Point Chalk Auto-Reject</div>
-            <div style="font-size:11px;color:var(--text-dim);">Disqualifies laying &ge;20.0 pts (spread &le; -20.0); still allows +20.0 underdogs.</div>
+            <div style="font-size:12px;font-weight:800;color:#fff;">Market-Level 20+ Point Chalk Guard</div>
+            <div style="font-size:11px;color:var(--text-dim);">Blocks ONLY favorite spreads &le; -20.0. Over/Under totals and +20.0 underdogs remain 100% eligible.</div>
           </div>
           <label class="switch">
             <input type="checkbox" id="chkRejectChalk20" checked />
@@ -1131,12 +1148,12 @@
         <div class="card-head">
           <div>
             <h2 class="card-title">3-Way API Tester</h2>
-            <p class="card-sub">Tests Odds API (regions=us), gemini-3.8-flash, and gemini-4-argon sequentially.</p>
+            <p class="card-sub">Tests The Odds API (regions=us), gemini-3.8-flash, and gemini-4-argon sequentially.</p>
           </div>
         </div>
 
         <div class="btn-row" style="margin-top:0;">
-          <button type="button" id="btnTestAll3" class="btn btn-sm btn-primary">&#9889; Run 3-Way API Test</button>
+          <button type="button" id="btnTestAll3" class="btn btn-sm btn-primary">&#9889; 3-Way API Tester</button>
           <button type="button" id="btnTestOdds" class="btn btn-sm btn-cyan">Odds API (us)</button>
           <button type="button" id="btnTestStage2" class="btn btn-sm btn-cyan">3.8-flash</button>
           <button type="button" id="btnTestStage3" class="btn btn-sm btn-amber">4-argon</button>
@@ -1145,15 +1162,15 @@
         <div id="apiTestOutput" class="output-box hidden"></div>
       </div>
 
-      <!-- 3. Pipeline Telemetry Live Log Viewer -->
+      <!-- 3. Pipeline Telemetry Console Log -->
       <div class="card">
         <div class="card-head" style="margin-bottom:0;">
           <button type="button" id="btnToggleTelemetry" style="display:flex;align-items:center;gap:7px;color:#fff;font-size:13.5px;font-weight:800;padding:0;">
-            <span>Pipeline Telemetry &amp; Diagnostic Log</span>
+            <span>Pipeline Telemetry</span>
             <span id="telemetryToggleArrow" class="mono" style="font-size:11px;color:var(--text-dim);">Hide &#9652;</span>
           </button>
           <div style="display:flex;gap:6px;">
-            <button type="button" id="btnCopyTelemetry" class="btn btn-sm btn-ghost">Copy</button>
+            <button type="button" id="btnCopyTelemetry" class="btn btn-sm btn-ghost">Copy Log</button>
             <button type="button" id="btnClearTelemetry" class="btn btn-sm btn-ghost">Clear</button>
           </div>
         </div>
@@ -1166,7 +1183,7 @@
       <div class="card">
         <div class="card-head">
           <div>
-            <h2 class="card-title">&#128640; 1-Tap GitHub Direct Deploy</h2>
+            <h2 class="card-title">&#128640; GitHub Direct Deploy</h2>
             <p class="card-sub">Push updated <span class="mono">index.html</span> directly via GitHub Contents API.</p>
           </div>
           <span id="ghCodeStats" class="pill pill-amber">0 chars &bull; 0.0 KB</span>
@@ -1174,13 +1191,8 @@
 
         <div class="form-grid form-grid-2">
           <div class="field">
-            <label for="inpGhOwner">Owner</label>
-            <input type="text" id="inpGhOwner" class="input mono" value="Random228967" />
-          </div>
-
-          <div class="field">
-            <label for="inpGhRepo">Repo</label>
-            <input type="text" id="inpGhRepo" class="input mono" value="Cbb-" />
+            <label for="inpGhOwnerRepo">Owner / Repo</label>
+            <input type="text" id="inpGhOwnerRepo" class="input mono" value="Random228967/Cbb-" placeholder="owner/repo" />
           </div>
 
           <div class="field">
@@ -1192,9 +1204,7 @@
             <label for="inpGhPath">File Path</label>
             <input type="text" id="inpGhPath" class="input mono" value="index.html" />
           </div>
-        </div>
 
-        <div class="form-grid form-grid-2" style="margin-top:8px;">
           <div class="field">
             <label for="inpGhPat">GitHub PAT (repo scope)</label>
             <div class="input-row">
@@ -1202,22 +1212,22 @@
               <button type="button" class="btn btn-sm btn-ghost" data-toggle-mask="inpGhPat">Show</button>
             </div>
           </div>
+        </div>
 
-          <div class="field">
-            <label for="inpGhCommitMsg">Commit Message</label>
-            <input type="text" id="inpGhCommitMsg" class="input" value="Deploy CBB Deep Edge Engine v6.3.0" />
-          </div>
+        <div class="field" style="margin-top:8px;">
+          <label for="inpGhCommitMsg">Commit Message</label>
+          <input type="text" id="inpGhCommitMsg" class="input" value="Deploy CBB Deep Edge Engine v6.3.1" />
         </div>
 
         <div class="field" style="margin-top:10px;">
-          <label for="txtGhCode">Paste New Code (index.html)</label>
+          <label for="txtGhCode">Paste Full Code (index.html)</label>
           <textarea id="txtGhCode" rows="7" class="textarea code-area thin-scroll" placeholder="Paste full index.html code here..." spellcheck="false"></textarea>
         </div>
 
         <div class="btn-row">
-          <button type="button" id="btnPasteCode" class="btn btn-sm btn-cyan">&#128203; Paste from Clipboard</button>
+          <button type="button" id="btnPasteCode" class="btn btn-sm btn-cyan">&#128203; Paste</button>
           <button type="button" id="btnClearCode" class="btn btn-sm btn-ghost">Clear Box</button>
-          <button type="button" id="btnPushGitHub" class="btn btn-amber" style="flex:1 1 180px;">&#128640; Push Code to GitHub</button>
+          <button type="button" id="btnPushGitHub" class="btn btn-amber" style="flex:1 1 180px;">&#128640; Deploy to GitHub</button>
         </div>
 
         <div id="ghDeployOutput" class="output-box hidden"></div>
@@ -1343,15 +1353,15 @@
     })();
   </script>
 
-  <!-- ==================== MAIN APPLICATION ENGINE (v6.3.0) ==================== -->
+  <!-- ==================== MAIN APPLICATION ENGINE (v6.3.1) ==================== -->
   <script>
     (function () {
       'use strict';
 
-      var CURRENT_BUILD = 'v6.3.0';
+      var CURRENT_BUILD = 'v6.3.1';
       var VAULT_PRIMARY_KEY = 'cbb_deep_edge_vault_v6';
       var VAULT_BACKUP_KEY = 'cbb_deep_edge_vault_backup';
-      var CARD_CACHE_KEY = 'cbb_deep_edge_card_cache_v63';
+      var CARD_CACHE_KEY = 'cbb_deep_edge_card_cache_v631';
 
       var vault = {
         oddsApiKey: '',
@@ -1499,7 +1509,7 @@
       function logTelemetry(msg) {
         var line = '[' + getNowTimeStr() + '] ' + String(msg || '');
         telemetryLogs.push(line);
-        if (telemetryLogs.length > 400) telemetryLogs.shift();
+        if (telemetryLogs.length > 450) telemetryLogs.shift();
         var box = $('telemetryLogBox');
         if (box) {
           box.textContent = telemetryLogs.join('\n');
@@ -1805,7 +1815,7 @@
       }
 
       // =========================================================================
-      // STAKE ALLOCATION (EDGE-WEIGHTED, STEP ROUNDED, HALF-CAP ON FALLBACK)
+      // STAKE ALLOCATION (EDGE-WEIGHTED / HALF-KELLY, STEP ROUNDED, ½ FALLBACK CAP)
       // =========================================================================
       function computeEdgeWeightedStakes(plays) {
         if (!Array.isArray(plays) || !plays.length) return [];
@@ -2014,7 +2024,7 @@
       }
 
       // =========================================================================
-      // STAGE 2A: INSTANT MULTI-BOOK JS POWER DE-VIG & TWO-BUCKET SELECTION (<10ms)
+      // STAGE 2A: INSTANT MULTI-BOOK JS POWER DE-VIG & MARKET-LEVEL CHALK FIX
       // =========================================================================
       function findMarket(book, key) {
         if (!book || !Array.isArray(book.markets)) return null;
@@ -2044,11 +2054,14 @@
 
       function evaluateGameMultiBook(game) {
         var candidates = [];
-        var chalkRejected = [];
+        var chalkBlockedSides = [];
+        var preservedTotalsCount = 0;
+        var preservedDogsCount = 0;
+        var hasBlowoutSpread = false;
         var books = game.bookmakers || [];
         var dk = game.dkBook;
 
-        // 1. SPREADS
+        // 1. SPREADS — Market-Level 20+ Chalk Guard (NEVER drops the game)
         var dkSpread = findMarket(dk, 'spreads');
         if (dkSpread && Array.isArray(dkSpread.outcomes) && dkSpread.outcomes.length === 2) {
           var s0 = dkSpread.outcomes[0];
@@ -2060,16 +2073,20 @@
 
           for (var si = 0; si < teamSides.length; si++) {
             var side = teamSides[si];
-            // 20+ Point Chalk Auto-Reject Rule (disqualify laying >= 20.0; allow +20.0 underdogs)
+            if (Math.abs(side.point) >= 20.0) hasBlowoutSpread = true;
+
+            // STRICT MARKET-LEVEL RULE: Block ONLY laying -20.0 or worse.
             if (vault.rejectChalk20 && side.point <= -20.0) {
-              chalkRejected.push({
-                market: 'spread',
+              chalkBlockedSides.push({
+                market: 'spreads',
                 selection: side.name + ' ' + formatPoint(side.point),
-                point: side.point,
+                line: side.point,
                 dk_odds: side.price
               });
               continue;
             }
+
+            if (side.point >= 20.0) preservedDogsCount++;
 
             var otherFairProbs = [];
             var allPoints = [side.point];
@@ -2087,7 +2104,6 @@
               if (bk.key !== 'draftkings') {
                 allPoints.push(pt);
                 var dv = powerDevigPair(oMatch.price, oOpp.price);
-                // Adjust fair prob to DK's exact spread line (~3.2% per point in CBB)
                 var lineDiff = side.point - pt;
                 var adjProb = clampNum(dv.p1 + (lineDiff * 0.032), 0.05, 0.95, dv.p1);
                 otherFairProbs.push(adjProb);
@@ -2102,7 +2118,8 @@
             var mktEdge = (consFair - dkImp) * 100;
 
             candidates.push({
-              market: 'spread',
+              market: 'spreads',
+              line: side.point,
               selection: side.name + ' ' + formatPoint(side.point),
               dk_odds: side.price,
               dk_implied_pct: Number((dkImp * 100).toFixed(2)),
@@ -2116,7 +2133,7 @@
           }
         }
 
-        // 2. TOTALS
+        // 2. TOTALS — 100% ELIGIBLE EVEN IN 20+ POINT BLOWOUT SPREAD GAMES
         var dkTotal = findMarket(dk, 'totals');
         if (dkTotal && Array.isArray(dkTotal.outcomes) && dkTotal.outcomes.length === 2) {
           var t0 = dkTotal.outcomes[0];
@@ -2125,6 +2142,8 @@
             { name: t0.name, point: Number(t0.point), price: Number(t0.price), oppPrice: Number(t1.price) },
             { name: t1.name, point: Number(t1.point), price: Number(t1.price), oppPrice: Number(t0.price) }
           ];
+
+          if (hasBlowoutSpread) preservedTotalsCount += 2;
 
           for (var ti = 0; ti < totalSides.length; ti++) {
             var ts = totalSides[ti];
@@ -2145,7 +2164,6 @@
               if (tbk.key !== 'draftkings') {
                 tAllPoints.push(tpt);
                 var tdv = powerDevigPair(tmMatch.price, tmOpp.price);
-                // Adjust fair prob to DK's exact total (~2.5% per point in CBB)
                 var favorableDiff = isUnder ? (ts.point - tpt) : (tpt - ts.point);
                 var tAdjProb = clampNum(tdv.p1 + (favorableDiff * 0.025), 0.05, 0.95, tdv.p1);
                 tFairProbs.push(tAdjProb);
@@ -2160,7 +2178,8 @@
             var tMktEdge = (tConsFair - tDkImp) * 100;
 
             candidates.push({
-              market: 'total',
+              market: 'totals',
+              line: ts.point,
               selection: ts.name + ' ' + ts.point,
               dk_odds: ts.price,
               dk_implied_pct: Number((tDkImp * 100).toFixed(2)),
@@ -2174,7 +2193,7 @@
           }
         }
 
-        // 3. MONEYLINE (H2H) - only consider reasonable range (-260 to +280)
+        // 3. MONEYLINE (H2H) — reasonable range (-260 to +280)
         var dkH2h = findMarket(dk, 'h2h');
         if (dkH2h && Array.isArray(dkH2h.outcomes) && dkH2h.outcomes.length === 2) {
           var m0 = dkH2h.outcomes[0];
@@ -2209,7 +2228,8 @@
             var mMktEdge = (mConsFair - mDkImp) * 100;
 
             candidates.push({
-              market: 'moneyline',
+              market: 'h2h',
+              line: 0,
               selection: ms.name + ' ML',
               dk_odds: ms.price,
               dk_implied_pct: Number((mDkImp * 100).toFixed(2)),
@@ -2224,7 +2244,15 @@
         }
 
         if (!candidates.length) {
-          return { game: game, bestPrice: null, bestGap: null, chalkRejected: chalkRejected };
+          return {
+            game: game,
+            bestPrice: null,
+            bestGap: null,
+            eligibleMarkets: [],
+            chalkBlockedSides: chalkBlockedSides,
+            preservedTotalsCount: preservedTotalsCount,
+            preservedDogsCount: preservedDogsCount
+          };
         }
 
         var byPrice = candidates.slice().sort(function (a, b) { return b.market_edge_pct - a.market_edge_pct; });
@@ -2237,44 +2265,25 @@
           game: game,
           bestPrice: byPrice[0],
           bestGap: byGap[0],
-          chalkRejected: chalkRejected
+          eligibleMarkets: candidates,
+          chalkBlockedSides: chalkBlockedSides,
+          preservedTotalsCount: preservedTotalsCount,
+          preservedDogsCount: preservedDogsCount
         };
       }
 
       function runInstantStage2A(games) {
         var t0 = performance.now ? performance.now() : Date.now();
         var evaluated = [];
-        var chalkCount = 0;
-        var chalkAuditRecords = [];
+        var chalkSidesBlocked = 0;
+        var preservedTotals = 0;
+        var preservedDogs = 0;
 
         for (var i = 0; i < games.length; i++) {
           var ev = evaluateGameMultiBook(games[i]);
-          if (ev.chalkRejected.length) {
-            chalkCount += ev.chalkRejected.length;
-            for (var c = 0; c < ev.chalkRejected.length; c++) {
-              var ch = ev.chalkRejected[c];
-              chalkAuditRecords.push({
-                id: games[i].id + '-chalk',
-                matchup: games[i].matchup,
-                commence_time: games[i].commence_time,
-                tip_label: games[i].tip_label,
-                best_play: ch.selection,
-                dk_odds: ch.dk_odds,
-                dk_implied_pct: Number((americanToImpliedDec(ch.dk_odds) * 100).toFixed(1)),
-                model_prob_pct: 50.0,
-                edge_pct: 0.0,
-                fair_line: 'Auto-Rejected',
-                consensus_verdict: '20+ Chalk Rule',
-                reasoning: 'Auto-disqualified in Stage 2A: laying ' + ch.point + ' points violates the 20+ Point Chalk rule.',
-                status: 'rejected',
-                rejection_code: 'chalk_penalty',
-                isFallback: false,
-                model_used: 'JS Stage 2A',
-                latency_sec: '0.0s',
-                sources: []
-              });
-            }
-          }
+          chalkSidesBlocked += ev.chalkBlockedSides.length;
+          preservedTotals += ev.preservedTotalsCount;
+          preservedDogs += ev.preservedDogsCount;
           if (ev.bestPrice) evaluated.push(ev);
         }
 
@@ -2282,7 +2291,7 @@
         var bucketACap = maxFin === 12 ? 7 : Math.max(2, Math.ceil(maxFin * (7 / 12)));
         var bucketBCap = Math.max(1, maxFin - bucketACap);
 
-        // Bucket A: Top Price / Vig Outliers (DK beats US consensus implied prob)
+        // Bucket A: Top Price / Vig Outliers
         var sortedA = evaluated.slice().sort(function (a, b) {
           return b.bestPrice.market_edge_pct - a.bestPrice.market_edge_pct;
         });
@@ -2304,13 +2313,15 @@
               commence_time: itemA.game.commence_time,
               tip_label: itemA.game.tip_label
             },
-            candidate: itemA.bestPrice
+            candidate: itemA.bestPrice,
+            eligibleMarkets: itemA.eligibleMarkets,
+            chalkBlockedSides: itemA.chalkBlockedSides
           });
         }
 
-        // Bucket B: Top Distinct Line Disagreement / Steam (>= 0.5 pt gap across US books)
+        // Bucket B: Top Line Disagreement / Steam (>= 1.0 pt gap across US books)
         var remainingB = evaluated.filter(function (ev) {
-          return !usedGameIds[ev.game.id] && ev.bestGap && ev.bestGap.line_gap >= 0.5;
+          return !usedGameIds[ev.game.id] && ev.bestGap && ev.bestGap.line_gap >= 1.0;
         }).sort(function (a, b) {
           if (b.bestGap.line_gap !== a.bestGap.line_gap) return b.bestGap.line_gap - a.bestGap.line_gap;
           return b.bestGap.market_edge_pct - a.bestGap.market_edge_pct;
@@ -2323,7 +2334,7 @@
           addedB++;
           finalists.push({
             id: itemB.game.id,
-            bucket: 'Bucket B (Steam/Gap ' + itemB.bestGap.line_gap + 'pt)',
+            bucket: 'Bucket B (Gap ' + itemB.bestGap.line_gap + 'pt)',
             game: {
               id: itemB.game.id,
               matchup: itemB.game.matchup,
@@ -2332,11 +2343,13 @@
               commence_time: itemB.game.commence_time,
               tip_label: itemB.game.tip_label
             },
-            candidate: itemB.bestGap
+            candidate: itemB.bestGap,
+            eligibleMarkets: itemB.eligibleMarkets,
+            chalkBlockedSides: itemB.chalkBlockedSides
           });
         }
 
-        // Fill any remaining slots up to maxFin from next best Bucket A games
+        // Fill remaining slots up to maxFin from next best Bucket A games
         for (var f = 0; f < sortedA.length && finalists.length < maxFin; f++) {
           var itemF = sortedA[f];
           if (usedGameIds[itemF.game.id]) continue;
@@ -2352,7 +2365,9 @@
               commence_time: itemF.game.commence_time,
               tip_label: itemF.game.tip_label
             },
-            candidate: itemF.bestPrice
+            candidate: itemF.bestPrice,
+            eligibleMarkets: itemF.eligibleMarkets,
+            chalkBlockedSides: itemF.chalkBlockedSides
           });
         }
 
@@ -2361,8 +2376,9 @@
           finalists: finalists,
           bucketACount: finalists.length - addedB,
           bucketBCount: addedB,
-          chalkCount: chalkCount,
-          chalkAuditRecords: chalkAuditRecords,
+          chalkSidesBlocked: chalkSidesBlocked,
+          preservedTotals: preservedTotals,
+          preservedDogs: preservedDogs,
           elapsedMs: elapsedMs
         };
       }
@@ -2469,7 +2485,33 @@
       }
 
       // =========================================================================
-      // STAGE 3 SINGLE FINALIST AUDIT (NO ODDS SEARCHING + 85s + FALLBACK)
+      // POST-AUDIT MARKET-LEVEL CHALK SPREAD VALIDATOR
+      // =========================================================================
+      function isForbiddenChalkSpread(market, line, bestPlayStr) {
+        if (!vault.rejectChalk20) return false;
+        var mkt = String(market || '').toLowerCase();
+        var playTxt = String(bestPlayStr || '').toLowerCase();
+
+        // Totals (Over/Under) are NEVER disqualified by the 20+ chalk spread rule
+        if (mkt === 'totals' || mkt === 'total' || playTxt.indexOf('over ') === 0 || playTxt.indexOf('under ') === 0) {
+          return false;
+        }
+
+        if (mkt === 'spreads' || mkt === 'spread') {
+          var numLine = Number(line);
+          if (Number.isFinite(numLine) && numLine <= -20.0) return true;
+        }
+
+        // Safety regex check on spread string (e.g., "Houston -36.5")
+        var negMatch = playTxt.match(/(?:^|\s)(-\d+(?:\.\d+)?)(?:\s|$)/);
+        if (negMatch && Number(negMatch[1]) <= -20.0 && playTxt.indexOf('ml') === -1) {
+          return true;
+        }
+        return false;
+      }
+
+      // =========================================================================
+      // STAGE 3 SINGLE FINALIST AUDIT (MARKET-LEVEL CHALK GUARD + 85s + FALLBACK)
       // =========================================================================
       async function auditSingleFinalist(fin, newsSummary, signal) {
         var g = fin.game;
@@ -2484,9 +2526,12 @@
             matchup: g.matchup,
             commence_time: g.commence_time,
             tip_label: g.tip_label,
+            market: c.market,
+            line: c.line,
             best_play: c.selection,
             dk_odds: c.dk_odds,
             dk_implied_pct: c.dk_implied_pct,
+            consensus_fair_pct: c.consensus_fair_pct,
             model_prob_pct: c.consensus_fair_pct,
             edge_pct: 0.0,
             fair_line: c.consensus_line,
@@ -2503,28 +2548,36 @@
           };
         }
 
+        var eligibleListTxt = (fin.eligibleMarkets || [c]).map(function (m) {
+          return '- [' + m.market + '] ' + m.selection + ' (' + formatOdds(m.dk_odds) + ' | Imp ' + m.dk_implied_pct.toFixed(1) + '% | US No-Vig Fair ' + m.consensus_fair_pct.toFixed(1) + '% | Gap ' + m.line_gap + 'pt | Books: ' + m.book_summary + ')';
+        }).join('\n');
+
+        var blockedNote = (fin.chalkBlockedSides && fin.chalkBlockedSides.length)
+          ? ('BLOCKED MARKET (DO NOT SELECT): ' + fin.chalkBlockedSides.map(function (b) { return b.selection; }).join(', ') + ' — blocked by Market-Level 20+ Chalk Rule. Totals (Over/Under) and +20.0 underdogs in this game ARE 100% ELIGIBLE.\n')
+          : '';
+
         var prompt3 = 'Perform a Market-First Deep Edge Audit on this pre-tip NCAAB game (' + getTodayEstStr() + '):\n' +
           'Matchup: ' + g.matchup + ' (' + g.tip_label + ')\n' +
-          'Candidate DraftKings Play: ' + c.selection + ' (' + formatOdds(c.dk_odds) + ' | Implied: ' + c.dk_implied_pct.toFixed(1) + '%)\n' +
+          'Top Candidate DraftKings Play: [' + c.market + '] ' + c.selection + ' (' + formatOdds(c.dk_odds) + ' | Implied: ' + c.dk_implied_pct.toFixed(1) + '%)\n' +
           'PRE-CALCULATED US MULTI-BOOK CONSENSUS (ALREADY VERIFIED — DO NOT SEARCH FOR ODDS):\n' +
-          '- Consensus Line: ' + c.consensus_line + ' (Max US Book Gap: ' + c.line_gap + ' pts)\n' +
-          '- Power De-Vig No-Vig Fair Prob at DK Line: ' + c.consensus_fair_pct.toFixed(1) + '% (Market Price Edge: ' + (c.market_edge_pct >= 0 ? '+' : '') + c.market_edge_pct.toFixed(1) + '%)\n' +
-          '- Other US Books: ' + c.book_summary + '\n' +
-          '- Selection Bucket: ' + fin.bucket + '\n' +
+          eligibleListTxt + '\n' +
+          blockedNote +
+          'Selection Bucket: ' + fin.bucket + '\n' +
           'Stage 2B Injury/News Radar: ' + (newsSummary || 'No major alerts.') + '\n\n' +
           'CRITICAL INSTRUCTIONS:\n' +
-          '1) DO NOT waste Google Search queries looking up sportsbook odds or betting lines — they are already provided above.\n' +
+          '1) DO NOT waste Google Search queries looking up sportsbook odds or betting lines — all US book consensus numbers are already provided above.\n' +
           '2) Focus your search strictly on matchup efficiency (KenPom/Torvik/tempo/eFG%/turnover rate), situational spots (rest, travel, home court), and confirming injuries/lineups.\n' +
-          '3) Combine the pre-calculated US no-vig consensus (' + c.consensus_fair_pct.toFixed(1) + '%) with your matchup handicap to produce a disciplined model_prob_pct. Edge = model_prob_pct - ' + c.dk_implied_pct.toFixed(1) + '.\n' +
-          '4) Only set status: "verified" if edge_pct > ' + vault.edgeFloor.toFixed(1) + ' AND the matchup fundamentals support the price.\n\n' +
+          '3) MARKET-LEVEL CHALK RULE: Laying -20.0 or worse on a favorite spread is STRICTLY FORBIDDEN. However, Over/Under totals and +20.0 (or bigger) underdogs in blowout-spread games ARE 100% ELIGIBLE and must be evaluated strictly on their own merits.\n' +
+          '4) Combine the pre-calculated US no-vig consensus with your matchup handicap to produce a disciplined model_prob_pct. Edge = model_prob_pct - dk_implied_pct.\n' +
+          '5) Only set status: "verified" if edge_pct > ' + vault.edgeFloor.toFixed(1) + ' AND the matchup fundamentals support the price.\n\n' +
           'Return ONLY a valid JSON object:\n' +
-          '{"status":"verified"|"rejected","rejection_code":"none"|"below_floor"|"matchup_fade","best_play":"' + c.selection + '","dk_odds":' + c.dk_odds + ',"model_prob_pct":58.2,"edge_pct":6.7,"fair_line":"Model Fair Spread or Total","consensus_verdict":"Beats Consensus / Line Gap Value","reasoning":"Concise 2-3 sentence thesis covering efficiency, pace, injuries, and why the DK price has edge."}';
+          '{"status":"verified"|"rejected","rejection_code":"none"|"below_floor"|"chalk_spread_rejected","market":"' + c.market + '","line":' + Number(c.line || 0) + ',"best_play":"' + c.selection + '","dk_odds":' + c.dk_odds + ',"model_prob_pct":58.2,"edge_pct":6.7,"fair_line":"Model Fair Spread or Total","consensus_verdict":"Beats Consensus","reasoning":"Concise 2-3 sentence thesis covering efficiency, pace, injuries, and why the DK price has edge."}';
 
         var res3 = null;
         var isFallback = false;
 
         try {
-          logTelemetry('Stage 3 -> ' + vault.stage3Primary + ' (MEDIUM, 85s, no-odds-search) | ' + g.matchup);
+          logTelemetry('Stage 3 -> ' + vault.stage3Primary + ' (MEDIUM, 85s, no-odds-search) | ' + g.matchup + ' [' + c.market + ']');
           res3 = await callGeminiWithSilentRetry({
             model: vault.stage3Primary,
             prompt: prompt3,
@@ -2538,7 +2591,7 @@
           });
         } catch (errPrimary) {
           if (errPrimary && errPrimary.isCancelled) throw errPrimary;
-          logTelemetry('Stage 3 primary failed (' + errPrimary.message + ') -> fallback ' + vault.stage3Fallback + ' (45s, 1/2 stake cap)');
+          logTelemetry('Stage 3 primary failed (' + errPrimary.message + ') -> fallback ' + vault.stage3Fallback + ' (45s, ½ stake cap)');
           isFallback = true;
           try {
             res3 = await callGeminiWithSilentRetry({
@@ -2558,9 +2611,12 @@
               matchup: g.matchup,
               commence_time: g.commence_time,
               tip_label: g.tip_label,
+              market: c.market,
+              line: c.line,
               best_play: c.selection,
               dk_odds: c.dk_odds,
               dk_implied_pct: c.dk_implied_pct,
+              consensus_fair_pct: c.consensus_fair_pct,
               model_prob_pct: c.consensus_fair_pct,
               edge_pct: c.market_edge_pct,
               fair_line: c.consensus_line,
@@ -2587,9 +2643,12 @@
             matchup: g.matchup,
             commence_time: g.commence_time,
             tip_label: g.tip_label,
+            market: c.market,
+            line: c.line,
             best_play: c.selection,
             dk_odds: c.dk_odds,
             dk_implied_pct: c.dk_implied_pct,
+            consensus_fair_pct: c.consensus_fair_pct,
             model_prob_pct: c.consensus_fair_pct,
             edge_pct: 0.0,
             fair_line: c.consensus_line,
@@ -2606,13 +2665,46 @@
           };
         }
 
+        var retMarket = String(p3.market || c.market).toLowerCase();
+        var retLine = p3.line !== undefined ? Number(p3.line) : Number(c.line || 0);
+        var retPlay = String(p3.best_play || c.selection);
         var oddsNum = Number(p3.dk_odds) || c.dk_odds;
         var impPct = Number((americanToImpliedDec(oddsNum) * 100).toFixed(1));
         var modPct = Number.isFinite(Number(p3.model_prob_pct)) ? Number(p3.model_prob_pct) : c.consensus_fair_pct;
         var edgePct = Number((modPct - impPct).toFixed(1));
         var rejCode = String(p3.rejection_code || 'none').toLowerCase();
-        var isVerified = String(p3.status || '').toLowerCase() === 'verified' && edgePct > vault.edgeFloor && rejCode === 'none';
 
+        // Post-Audit JS Enforcement: Reject ONLY spreads <= -20.0; allow Totals & +20.0 Underdogs
+        if (isForbiddenChalkSpread(retMarket, retLine, retPlay)) {
+          logTelemetry('[CHALK SPREAD REJECTED] | ' + g.matchup + ' -> ' + retPlay);
+          return {
+            id: g.id,
+            matchup: g.matchup,
+            commence_time: g.commence_time,
+            tip_label: g.tip_label,
+            market: retMarket,
+            line: retLine,
+            best_play: retPlay,
+            dk_odds: oddsNum,
+            dk_implied_pct: impPct,
+            consensus_fair_pct: c.consensus_fair_pct,
+            model_prob_pct: Number(modPct.toFixed(1)),
+            edge_pct: edgePct,
+            fair_line: String(p3.fair_line || c.consensus_line),
+            consensus_verdict: 'Chalk Spread Blocked',
+            consensus_summary: 'US Fair ' + c.consensus_fair_pct.toFixed(1) + '% • ' + c.book_summary,
+            bucket: fin.bucket,
+            reasoning: 'Post-audit JS guard rejected laying ' + retLine + ' chalk on spread (Market-Level 20+ Chalk Rule).',
+            status: 'rejected',
+            rejection_code: 'chalk_spread_rejected',
+            isFallback: isFallback,
+            model_used: res3.model,
+            latency_sec: latSec,
+            sources: res3.sources
+          };
+        }
+
+        var isVerified = String(p3.status || '').toLowerCase() === 'verified' && edgePct > vault.edgeFloor && rejCode === 'none';
         if (!isVerified && rejCode === 'none') rejCode = 'below_floor';
 
         return {
@@ -2620,13 +2712,16 @@
           matchup: g.matchup,
           commence_time: g.commence_time,
           tip_label: g.tip_label,
-          best_play: String(p3.best_play || c.selection),
+          market: retMarket,
+          line: retLine,
+          best_play: retPlay,
           dk_odds: oddsNum,
           dk_implied_pct: impPct,
+          consensus_fair_pct: c.consensus_fair_pct,
           model_prob_pct: Number(modPct.toFixed(1)),
           edge_pct: edgePct,
           fair_line: String(p3.fair_line || c.consensus_line),
-          consensus_verdict: String(p3.consensus_verdict || (c.market_edge_pct > 0 ? 'Beats US Consensus' : 'Line Gap Value')),
+          consensus_verdict: String(p3.consensus_verdict || 'Beats Consensus'),
           consensus_summary: 'US Fair ' + c.consensus_fair_pct.toFixed(1) + '% • Gap ' + c.line_gap + 'pt • ' + c.book_summary,
           bucket: fin.bucket,
           reasoning: String(p3.reasoning || ''),
@@ -2680,8 +2775,8 @@
           setStageTile('1', 'active', 'Fetching US books...');
           var dkRes = await fetchUsMultiBookGames(signal);
           var dkGames = dkRes.games;
-          setStageTile('1', 'done', dkGames.length + ' pre-tip');
-          logTelemetry('Stage 1 OK: ' + dkGames.length + ' pre-tip games | Excluded: ' + dkRes.excludedStarted + ' started, ' + dkRes.excludedOutOfWindow + ' out-of-window (' + slateWindowMode + '), ' + dkRes.excludedNoDk + ' no-DK | ' + dkRes.latencyMs + 'ms | Quota left: ' + dkRes.remaining);
+          setStageTile('1', 'done', dkGames.length + ' pre-tip (' + dkRes.excludedStarted + ' started)');
+          logTelemetry('Stage 1 OK: ' + dkGames.length + ' pre-tip games | Excluded: ' + dkRes.excludedStarted + ' started/live, ' + dkRes.excludedOutOfWindow + ' out-of-window (' + slateWindowMode + '), ' + dkRes.excludedNoDk + ' no-DK | ' + dkRes.latencyMs + 'ms | Quota left: ' + dkRes.remaining);
 
           if (!dkGames.length) {
             setStageTile('2A', 'done', '0 games');
@@ -2696,22 +2791,20 @@
           var res2A = runInstantStage2A(dkGames);
           var finalists = res2A.finalists;
 
-          for (var ch = 0; ch < res2A.chalkAuditRecords.length; ch++) {
-            upsertAuditRecord(res2A.chalkAuditRecords[ch]);
-          }
           for (var fi = 0; fi < finalists.length; fi++) {
             cardCache.finalistsById[finalists[fi].id] = finalists[fi];
           }
           saveCardCache();
 
-          setStageTile('2A', 'done', finalists.length + ' picks (' + res2A.elapsedMs.toFixed(1) + 'ms)');
-          logTelemetry('Stage 2A JS Math OK (' + res2A.elapsedMs.toFixed(1) + 'ms, 0 LLM calls): ' + finalists.length + ' finalists [Bucket A: ' + res2A.bucketACount + ', Bucket B: ' + res2A.bucketBCount + '] | 20+ Chalk auto-rejected: ' + res2A.chalkCount);
+          setStageTile('2A', 'done', finalists.length + ' (A:' + res2A.bucketACount + ' B:' + res2A.bucketBCount + ') ' + res2A.elapsedMs.toFixed(1) + 'ms');
+          logTelemetry('Stage 2A JS Math OK (' + res2A.elapsedMs.toFixed(1) + 'ms, 0 LLM calls): ' + finalists.length + ' finalists [Bucket A: ' + res2A.bucketACount + ', Bucket B: ' + res2A.bucketBCount + ']');
+          logTelemetry('Market-Level 20+ Chalk Guard: Blocked ' + res2A.chalkSidesBlocked + ' favorite spread side(s) <= -20.0 while preserving ' + res2A.preservedTotals + ' Over/Under side(s) & ' + res2A.preservedDogs + ' +20+ underdog side(s).');
 
           if (!finalists.length) {
             setStageTile('2B', 'done', 'Skipped');
             setStageTile('3', 'done', '0 finalists');
             renderAll();
-            showToast('All games filtered out by Stage 2A rules.', 'warn');
+            showToast('No eligible markets found in Stage 2A.', 'warn');
             return;
           }
 
@@ -2781,7 +2874,7 @@
             renderResearchFeed(true);
             renderAll();
 
-            logTelemetry((rec.status === 'verified' ? 'PASS' : 'AUDIT [' + rec.rejection_code + ']') + ' (' + rec.model_used + ', ' + rec.latency_sec + '): ' + rec.best_play + ' ' + (rec.edge_pct >= 0 ? '+' : '') + rec.edge_pct.toFixed(1) + '%');
+            logTelemetry((rec.status === 'verified' ? 'PASS' : 'AUDIT [' + rec.rejection_code + ']') + ' (' + rec.model_used + ', ' + rec.latency_sec + '): [' + rec.market + '] ' + rec.best_play + ' ' + (rec.edge_pct >= 0 ? '+' : '') + rec.edge_pct.toFixed(1) + '%');
           }
 
           setStageTile('3', 'done', cardCache.verified.length + ' Verified • ' + cardCache.auditLog.length + ' Logged');
@@ -2807,7 +2900,7 @@
       }
 
       // =========================================================================
-      // RETRY TIMED-OUT / FALLBACK GAMES ONLY (NO STAGE 1 RE-SCAN)
+      // RETRY TIMED-OUT / FALLBACK GAMES ONLY (NO FULL SLATE RE-SCAN)
       // =========================================================================
       async function retryFailedOrFallbackGames() {
         if (scanRunning) return;
@@ -2977,16 +3070,16 @@
       }
 
       function formatStatusPillText(rec) {
-        if (rec.status === 'verified') return rec.isFallback ? 'Flash Fallback' : 'Verified';
-        if (rec.status === 'error' || rec.rejection_code === 'error') return 'Timeout/Error';
-        if (rec.rejection_code === 'chalk_penalty') return '20+ Chalk';
-        if (rec.rejection_code === 'game_started') return 'Game Started';
-        return '<' + vault.edgeFloor.toFixed(1) + '% Edge';
+        if (rec.status === 'verified') return '✓ Verified';
+        if (rec.status === 'error' || rec.rejection_code === 'error') return '⚠ Timeout / Error';
+        if (rec.rejection_code === 'chalk_spread_rejected' || rec.rejection_code === 'chalk_penalty') return '✗ Chalk Spread Rejected';
+        if (rec.rejection_code === 'game_started') return '✗ Game Started';
+        return '✗ Below Floor';
       }
 
       function formatStatusPillClass(rec) {
-        if (rec.status === 'verified') return rec.isFallback ? 'pill-amber' : 'pill-emerald';
-        if (rec.status === 'error' || rec.rejection_code === 'error' || rec.rejection_code === 'chalk_penalty') return 'pill-red';
+        if (rec.status === 'verified') return 'pill-emerald';
+        if (rec.status === 'error' || rec.rejection_code === 'error' || rec.rejection_code === 'chalk_spread_rejected' || rec.rejection_code === 'chalk_penalty') return 'pill-red';
         if (rec.rejection_code === 'game_started') return 'pill-slate';
         return 'pill-amber';
       }
@@ -3001,11 +3094,8 @@
 
         renderWindowToggle();
 
-        // API Dot & Subtitle
+        // API Dot (Green if both keys set, Red if missing)
         if ($('apiStatusDot')) $('apiStatusDot').classList.toggle('ready', !!(vault.oddsApiKey && vault.geminiApiKey));
-        if ($('scannerSubtitle')) {
-          $('scannerSubtitle').textContent = 'Pure JS Power De-Vig → ' + vault.stage3Primary + ' (85s) • ' + (vault.rejectChalk20 ? '20+ Chalk ON' : '20+ Chalk OFF');
-        }
 
         // KPI Grid
         if ($('kpiBankroll')) $('kpiBankroll').textContent = '$' + vault.bankroll.toFixed(2);
@@ -3020,16 +3110,16 @@
         if ($('navVerifiedCount')) $('navVerifiedCount').textContent = String(verified.length);
         if ($('slateDatePill')) $('slateDatePill').textContent = (cardCache.slateDate || getTodayEstStr()) + ' • ' + slateWindowMode.toUpperCase();
         if ($('verifiedHeaderTitle')) {
-          $('verifiedHeaderTitle').textContent = 'Verified Card (>' + vault.edgeFloor.toFixed(1) + '% Edge) — ' + verified.length + (verified.length === 1 ? ' Play' : ' Plays');
+          $('verifiedHeaderTitle').textContent = "Today's Verified Card (>" + vault.edgeFloor.toFixed(1) + '% Edge) — ' + verified.length + (verified.length === 1 ? ' Play' : ' Plays');
         }
 
-        // Verified Card List
+        // Verified Card List (Clean — no Near-Miss Watchlist)
         var vList = $('verifiedCardList');
         if (vList) {
           if (!verified.length) {
             vList.innerHTML = '<div class="empty-card">' +
               '<h3>No Verified Plays Above &gt;' + vault.edgeFloor.toFixed(1) + '% Edge</h3>' +
-              '<p>Tap <strong>Run Multi-Book Deep Scan</strong> above to run instant US Power de-vig across all pre-tip games.</p>' +
+              '<p>Tap <strong>Run Market-First Deep Scan</strong> above to audit live US multi-book lines. Check the Audit Tray below for near-misses.</p>' +
             '</div>';
           } else {
             var vHtml = '';
@@ -3043,7 +3133,7 @@
                 }).join('') + '</div>';
               }
 
-              var fallbackBadge = p.isFallback ? '<span class="pill pill-amber">&#9888;&#65039; Flash Fallback (&frac12; Stake Cap)</span>' : '';
+              var fallbackBadge = p.isFallback ? '<span class="pill pill-amber">&#9889; Flash Fallback (&frac12; Stake Cap)</span>' : '';
 
               vHtml += '<article class="play-card' + (p.isFallback ? ' is-fallback' : '') + '">' +
                 '<div class="play-top">' +
@@ -3056,8 +3146,8 @@
                   '</div>' +
                   '<div class="play-badges">' +
                     '<span class="edge-badge-lg">+' + Number(p.edge_pct).toFixed(1) + '% Edge</span>' +
+                    '<span class="pill pill-cyan">' + escapeHtml(p.consensus_verdict || 'Beats Consensus') + '</span>' +
                     fallbackBadge +
-                    (p.consensus_verdict ? '<span class="pill pill-cyan">' + escapeHtml(p.consensus_verdict) + '</span>' : '') +
                   '</div>' +
                 '</div>' +
                 '<div class="metrics-grid">' +
@@ -3067,7 +3157,7 @@
                 '</div>' +
                 (p.consensus_summary ? '<div class="consensus-strip">' + escapeHtml(p.consensus_summary) + '</div>' : '') +
                 '<div class="stake-strip' + (p.isFallback ? ' fallback-strip' : '') + '">' +
-                  '<span style="font-size:11px;font-weight:800;color:' + (p.isFallback ? '#fde68a' : '#a7f3d0') + ';">' + (p.isFallback ? 'RECOMMENDED STAKE (½ FALLBACK CAP)' : 'RECOMMENDED STAKE (EDGE-WEIGHTED)') + '</span>' +
+                  '<span style="font-size:10.5px;font-weight:800;color:' + (p.isFallback ? '#fde68a' : '#a7f3d0') + ';">' + (p.isFallback ? 'RECOMMENDED STAKE (HALF-KELLY • ½ FALLBACK CAP)' : 'RECOMMENDED STAKE (HALF-KELLY / EDGE-WEIGHTED)') + '</span>' +
                   '<span class="mono" style="font-size:16px;font-weight:900;color:' + (p.isFallback ? 'var(--amber-bright)' : 'var(--emerald-bright)') + ';">$' + stake.toFixed(2) + '</span>' +
                 '</div>' +
                 '<div class="thesis-box">' +
@@ -3100,18 +3190,25 @@
               var item = auditLog[r];
               var pillCls = formatStatusPillClass(item);
               var pillTxt = formatStatusPillText(item);
+              var fbBadge = item.isFallback ? '<span class="pill pill-amber">&#9889; Flash Fallback</span>' : '';
+              var consProbTxt = Number.isFinite(Number(item.consensus_fair_pct)) ? (Number(item.consensus_fair_pct).toFixed(1) + '%') : '--';
 
               aHtml += '<div class="audit-card">' +
                 '<div class="audit-top">' +
                   '<div>' +
                     '<div style="font-size:12px;font-weight:800;color:#fff;">' + escapeHtml(item.matchup) + ' &bull; <span class="mono" style="color:var(--cyan);font-size:10.5px;">' + escapeHtml(item.tip_label || 'EST') + '</span></div>' +
-                    '<div class="mono" style="font-size:10.5px;color:var(--text-dim);">' + escapeHtml(item.best_play) + ' (' + escapeHtml(formatOdds(item.dk_odds)) + ') &bull; ' + escapeHtml(item.model_used || '') + ' (' + escapeHtml(item.latency_sec || '0s') + ')</div>' +
+                    '<div class="mono" style="font-size:10.5px;color:var(--text-dim);">[' + escapeHtml(item.market || 'mkt') + '] ' + escapeHtml(item.best_play) + ' (' + escapeHtml(formatOdds(item.dk_odds)) + ') &bull; ' + escapeHtml(item.model_used || '') + ' (' + escapeHtml(item.latency_sec || '0s') + ')</div>' +
                   '</div>' +
-                  '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+                  '<div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;">' +
                     '<span class="pill ' + pillCls + '">' + escapeHtml(pillTxt) + '</span>' +
-                    (item.isFallback && item.status === 'verified' ? '<span class="pill pill-emerald">Verified</span>' : '') +
+                    fbBadge +
                     '<span class="pill pill-slate">' + (Number(item.edge_pct) >= 0 ? '+' : '') + Number(item.edge_pct || 0).toFixed(1) + '%</span>' +
                   '</div>' +
+                '</div>' +
+                '<div class="audit-meta-row">' +
+                  '<span>US No-Vig: <strong>' + consProbTxt + '</strong></span>' +
+                  '<span>Model: <strong>' + Number(item.model_prob_pct || 0).toFixed(1) + '%</strong></span>' +
+                  '<span>DK Imp: <strong>' + Number(item.dk_implied_pct || 0).toFixed(1) + '%</strong></span>' +
                 '</div>' +
                 '<div class="audit-reason">' + escapeHtml(item.reasoning || 'Audited.') + '</div>' +
               '</div>';
@@ -3136,8 +3233,7 @@
         if ($('inpStage2Model')) $('inpStage2Model').value = vault.stage2Model;
         if ($('inpStage3Primary')) $('inpStage3Primary').value = vault.stage3Primary;
         if ($('chkRejectChalk20')) $('chkRejectChalk20').checked = !!vault.rejectChalk20;
-        if ($('inpGhOwner')) $('inpGhOwner').value = vault.ghOwner;
-        if ($('inpGhRepo')) $('inpGhRepo').value = vault.ghRepo;
+        if ($('inpGhOwnerRepo')) $('inpGhOwnerRepo').value = vault.ghOwner + '/' + vault.ghRepo;
         if ($('inpGhBranch')) $('inpGhBranch').value = vault.ghBranch;
         if ($('inpGhPath')) $('inpGhPath').value = vault.ghPath;
         if ($('inpGhPat')) $('inpGhPat').value = vault.ghPat;
@@ -3243,6 +3339,15 @@
         pill.textContent = len.toLocaleString() + ' chars • ' + kb + ' KB';
       }
 
+      function parseOwnerRepoInput() {
+        var raw = $('inpGhOwnerRepo') ? $('inpGhOwnerRepo').value.trim() : '';
+        if (raw && raw.indexOf('/') !== -1) {
+          var parts = raw.split('/');
+          return { owner: parts[0].trim() || vault.ghOwner, repo: parts[1].trim() || vault.ghRepo };
+        }
+        return { owner: vault.ghOwner, repo: vault.ghRepo };
+      }
+
       async function pushCodeToGitHub() {
         var out = $('ghDeployOutput');
         var ta = $('txtGhCode');
@@ -3251,13 +3356,14 @@
         var code = ta.value.trim();
         if (!code || code.toLowerCase().indexOf('<!doctype html>') === -1 || code.toLowerCase().indexOf('</html>') === -1) {
           out.classList.remove('hidden');
-          out.textContent = '✗ Safety Guard: Paste complete HTML (must include <!DOCTYPE html> and </html>) before pushing.';
+          out.textContent = '✗ Safety Guard: Paste complete HTML (must include <!DOCTYPE html> and </html>) before deploying.';
           showToast('Invalid or empty HTML code box.', 'err');
           return;
         }
 
-        var owner = ($('inpGhOwner') ? $('inpGhOwner').value.trim() : '') || vault.ghOwner;
-        var repo = ($('inpGhRepo') ? $('inpGhRepo').value.trim() : '') || vault.ghRepo;
+        var orObj = parseOwnerRepoInput();
+        var owner = orObj.owner;
+        var repo = orObj.repo;
         var branch = ($('inpGhBranch') ? $('inpGhBranch').value.trim() : '') || 'main';
         var path = ($('inpGhPath') ? $('inpGhPath').value.trim() : '') || 'index.html';
         var pat = ($('inpGhPat') ? $('inpGhPat').value.trim() : '') || vault.ghPat;
@@ -3365,7 +3471,7 @@
         syncFormFromVault();
         renderAll();
 
-        logTelemetry('[' + CURRENT_BUILD + ' Boot] Instant Multi-Book JS Scanner (regions=us) ready. Default window: ' + slateWindowMode.toUpperCase() + '.');
+        logTelemetry('[' + CURRENT_BUILD + ' Boot] Market-Level 20+ Chalk Fix & US Multi-Book JS Scanner ready. Default window: ' + slateWindowMode.toUpperCase() + '.');
 
         // Layer 3 Auto-Prune every 60 seconds
         setInterval(function () {
@@ -3568,8 +3674,9 @@
             if ($('inpStage2Model')) vault.stage2Model = $('inpStage2Model').value.trim() || 'gemini-3.8-flash';
             if ($('inpStage3Primary')) vault.stage3Primary = $('inpStage3Primary').value.trim() || 'gemini-4-argon';
             if ($('chkRejectChalk20')) vault.rejectChalk20 = !!$('chkRejectChalk20').checked;
-            if ($('inpGhOwner')) vault.ghOwner = $('inpGhOwner').value.trim() || 'Random228967';
-            if ($('inpGhRepo')) vault.ghRepo = $('inpGhRepo').value.trim() || 'Cbb-';
+            var orObj = parseOwnerRepoInput();
+            vault.ghOwner = orObj.owner;
+            vault.ghRepo = orObj.repo;
             if ($('inpGhBranch')) vault.ghBranch = $('inpGhBranch').value.trim() || 'main';
             if ($('inpGhPath')) vault.ghPath = $('inpGhPath').value.trim() || 'index.html';
             if ($('inpGhPat')) vault.ghPat = $('inpGhPat').value.trim();
