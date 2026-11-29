@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v7.0.0">
+<html lang="en" data-build="v7.1.0-alpha">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="CBB Deep Edge" />
   <meta name="theme-color" content="#090e17" />
-  <title>CBB Deep Edge Engine — Build v7.0.0</title>
+  <title>CBB Deep Edge Engine — Build v7.1.0-alpha</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23090e17'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='%2310b981' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23090e17'/%3E%3Ccircle cx='90' cy='76' r='36' fill='none' stroke='%2310b981' stroke-width='7'/%3E%3Cpath d='M54 76h72M90 40v72' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 138l28-16 22 10 46-32' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
     /* =========================================================================
-       CBB DEEP EDGE ENGINE v7.0.0 — ZERO-CDN iOS SAFARI FINANCIAL TERMINAL UI
+       CBB DEEP EDGE ENGINE v7.1.0-alpha — ZERO-CDN iOS SAFARI TERMINAL UI
        ========================================================================= */
     :root {
       --bg: #090e17;
@@ -64,7 +64,7 @@
 
     body {
       padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      padding-bottom: calc(86px + env(safe-area-inset-bottom));
     }
 
     button, input, select, textarea { font-family: inherit; color: inherit; }
@@ -139,7 +139,7 @@
       background: var(--emerald-bg);
       color: var(--emerald-bright);
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
     }
 
@@ -198,6 +198,7 @@
     }
 
     .card-emerald { border-color: var(--emerald-border); }
+    .card-cyan { border-color: var(--cyan-border); }
 
     .card-head {
       display: flex;
@@ -254,7 +255,7 @@
       overflow-y: auto;
     }
 
-    /* ==================== INLINE-EDITABLE 2x2 STATS BAR ==================== */
+    /* ==================== INLINE-EDITABLE STATS BAR ==================== */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -288,18 +289,8 @@
       justify-content: space-between;
     }
 
-    .stat-input-wrap {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .stat-prefix {
-      font-family: var(--font-mono);
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text-muted);
-    }
+    .stat-input-wrap { display: flex; align-items: center; gap: 3px; }
+    .stat-prefix { font-family: var(--font-mono); font-size: 15px; font-weight: 800; color: var(--text-muted); }
 
     .stat-input {
       width: 100%;
@@ -317,10 +308,10 @@
     .stat-input.emerald { color: var(--emerald-bright); }
     .stat-input.cyan { color: var(--cyan); }
     .stat-input.amber { color: var(--amber-bright); }
-
+    .stat-val { font-family: var(--font-mono); font-size: 16px; font-weight: 800; color: #fff; }
     .stat-sub { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
 
-    /* ==================== SEGMENTED SLATE WINDOW CONTROL ==================== */
+    /* ==================== SEGMENTED CONTROLS ==================== */
     .window-bar {
       display: flex;
       align-items: center;
@@ -400,6 +391,7 @@
     }
 
     .btn-sm { min-height: 32px; padding: 5px 10px; border-radius: 9px; font-size: 11px; }
+    .btn-xs { min-height: 28px; padding: 3px 8px; border-radius: 7px; font-size: 10.5px; }
 
     .btn-primary {
       background: linear-gradient(180deg, #10b981 0%, #059669 100%);
@@ -704,14 +696,151 @@
 
     .audit-reason { font-size: 11.5px; color: #cbd5e1; line-height: 1.45; }
 
-    /* ==================== FORM CONTROLS (TAB 2) ==================== */
+    /* ==================== LEDGER & GRADER VIEW (TAB 2) ==================== */
+    .ledger-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    @media (min-width: 620px) {
+      .ledger-summary-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+
+    .ledger-kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ledger-kpi-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .ledger-kpi-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .toggle-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: #cbd5e1;
+      margin-top: 8px;
+    }
+
+    .toggle-switch-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .ledger-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ledger-row.status-win { border-color: var(--emerald-border); }
+    .ledger-row.status-loss { border-color: var(--red-border); }
+    .ledger-row.status-push { border-color: var(--amber-border); }
+
+    .ledger-row-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ledger-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-dim);
+    }
+
+    @media (min-width: 580px) {
+      .ledger-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .ledger-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .grade-pill-group { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+
+    .grade-btn {
+      min-height: 28px;
+      min-width: 30px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-deep);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #cbd5e1;
+    }
+
+    .grade-btn.active-win { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-bright); }
+    .grade-btn.active-loss { background: var(--red-bg); border-color: var(--red-border); color: var(--red-bright); }
+    .grade-btn.active-push { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-bright); }
+    .grade-btn.active-void { background: rgba(100, 116, 139, 0.25); border-color: #64748b; color: #f8fafc; }
+    .grade-btn.del-btn { border-color: rgba(239, 68, 68, 0.35); color: #fca5a5; }
+
+    .roadmap-banner {
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px dashed var(--cyan-border);
+      border-radius: var(--radius);
+      padding: 11px 13px;
+      font-size: 11.5px;
+      color: #bae6fd;
+      line-height: 1.5;
+    }
+
+    /* ==================== FORM CONTROLS (TAB 3) ==================== */
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 600px) { .form-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field label { font-size: 11px; font-weight: 700; color: var(--text-dim); }
     .input-row { display: flex; gap: 6px; }
 
-    .input, .textarea {
+    .input, .select, .textarea {
       width: 100%;
       padding: 9px 11px;
       border-radius: 10px;
@@ -722,7 +851,7 @@
       outline: none;
     }
 
-    .input:focus, .textarea:focus { border-color: var(--emerald); }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--emerald); }
     .textarea { font-family: var(--font-mono); resize: vertical; line-height: 1.45; }
     .code-area { min-height: 140px; max-height: 300px; border-color: var(--amber-border); }
     .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
@@ -756,7 +885,7 @@
       color: #cbd5e1;
     }
 
-    /* ==================== FIXED 2-TAB BOTTOM NAV ==================== */
+    /* ==================== FIXED 3-TAB BOTTOM NAV ==================== */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -765,7 +894,7 @@
       z-index: 60;
       background: rgba(9, 14, 23, 0.96);
       border-top: 1px solid var(--border);
-      padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
@@ -774,12 +903,13 @@
       max-width: 820px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
     }
 
     .nav-btn {
       min-height: 46px;
+      padding: 4px 6px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--card);
@@ -787,9 +917,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      font-size: 12.5px;
+      gap: 5px;
+      font-size: 11.5px;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .nav-btn.active {
@@ -803,7 +934,7 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(74px + env(safe-area-inset-bottom));
+      bottom: calc(76px + env(safe-area-inset-bottom));
       z-index: 190;
       max-width: 92vw;
       padding: 10px 16px;
@@ -841,7 +972,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       background: var(--card);
       border: 1px solid #334155;
       border-radius: var(--radius);
@@ -849,7 +980,9 @@
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.72);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
+      max-height: 88vh;
+      overflow-y: auto;
     }
   </style>
 </head>
@@ -867,7 +1000,7 @@
           </svg>
         </div>
         <h1 class="brand-name">CBB Deep Edge</h1>
-        <span class="build-pill">v7.0.0</span>
+        <span class="build-pill">v7.1.0-alpha</span>
       </div>
 
       <div class="header-right">
@@ -921,7 +1054,7 @@
             <span class="stat-prefix">$</span>
             <input type="number" id="statMaxStake" class="stat-input" min="0.50" step="0.50" value="35.00" />
           </div>
-          <div class="stat-sub">$0.50 step &bull; ½ FB cap</div>
+          <div class="stat-sub">$0.50 step &bull; &frac12; FB cap</div>
         </div>
 
         <div class="stat-card">
@@ -941,10 +1074,10 @@
           <div>
             <h2 class="card-title">Scout &amp; Sniper Parallel Engine</h2>
             <p class="card-sub">
-              2-Credit US Odds &rarr; JS Power De-Vig &rarr; 4&times; Flash Scout &rarr; 3&times; Argon Contrarian Sniper (~60s)
+              2-Credit US Odds &rarr; JS Power De-Vig &rarr; 4&times; Scout &rarr; 3&times; Sniper + Auto-Ledger &amp; CLV Snapshot
             </p>
           </div>
-          <span id="concurrencyPill" class="pill pill-cyan">Idle</span>
+          <span id="concurrencyPill" class="pill pill-slate">Idle</span>
         </div>
 
         <!-- Slate Window Segmented Control -->
@@ -993,7 +1126,7 @@
           </div>
         </div>
 
-        <!-- 2-Second Hybrid Bridge (Appears Immediately After Stage 2A) -->
+        <!-- 2-Second Hybrid Bridge -->
         <div id="hybridBridgeBar" class="bridge-bar hidden">
           <div>
             <div style="font-size:12px;font-weight:800;color:#bae6fd;">&#128203; 2-Second Hybrid Bridge Ready</div>
@@ -1019,7 +1152,7 @@
         <button type="button" id="btnToggleAudit" class="tray-toggle">
           <span style="display:flex;align-items:center;gap:8px;">
             <span id="auditCountBadge" class="pill pill-cyan">0</span>
-            <span>Audit Tray (All 8 Finalists: Scout &amp; Sniper)</span>
+            <span>Audit Tray (All 8 Finalists + Counterfactual Log)</span>
           </span>
           <span id="auditToggleLabel" class="mono" style="font-size:11px;color:var(--text-dim);">Show &#9662;</span>
         </button>
@@ -1034,7 +1167,89 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: SETUP & BRIDGE ==================== -->
+    <!-- ==================== TAB 2: LEDGER & GRADER ==================== -->
+    <section id="tabLedger" class="tab-panel hidden">
+
+      <!-- 6-KPI Summary Strip -->
+      <div class="ledger-summary-grid">
+        <div class="ledger-kpi">
+          <span class="ledger-kpi-label">Record (W-L-P)</span>
+          <span id="kpiRecord" class="ledger-kpi-val">0-0-0</span>
+        </div>
+        <div class="ledger-kpi">
+          <span class="ledger-kpi-label">Win %</span>
+          <span id="kpiWinPct" class="ledger-kpi-val" style="color:var(--cyan);">0.0%</span>
+        </div>
+        <div class="ledger-kpi">
+          <span class="ledger-kpi-label">Net P&amp;L</span>
+          <span id="kpiNetPnl" class="ledger-kpi-val">$0.00</span>
+        </div>
+        <div class="ledger-kpi">
+          <span class="ledger-kpi-label">ROI %</span>
+          <span id="kpiRoi" class="ledger-kpi-val">0.0%</span>
+        </div>
+        <div class="ledger-kpi">
+          <span class="ledger-kpi-label">Avg CLV</span>
+          <span id="kpiAvgClv" class="ledger-kpi-val" style="color:var(--emerald-bright);">+0.00%</span>
+        </div>
+        <div class="ledger-kpi">
+          <span class="ledger-kpi-label">Open Risk</span>
+          <span id="kpiOpenRisk" class="ledger-kpi-val" style="color:var(--amber-bright);">$0.00</span>
+        </div>
+      </div>
+
+      <!-- Automated Grader, CLV Snapshot & GitHub Ledger Sync Card -->
+      <div class="card card-cyan">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">&#128210; Immutable Pick Ledger &amp; Auto-Grader</h2>
+            <p class="card-sub">
+              Auto-captures Verified picks, tracks pre-tip CLV, grades finals via Odds API (2cr), &amp; syncs <span class="mono">ledger.json</span>.
+            </p>
+          </div>
+          <span id="ledgerSyncPill" class="pill pill-slate">Local Only</span>
+        </div>
+
+        <div class="cta-row">
+          <button type="button" id="btnGradeScores" class="btn btn-primary" style="flex:1 1 175px;">&#9989; Grade Completed Games</button>
+          <button type="button" id="btnSnapshotClv" class="btn btn-cyan" style="flex:1 1 165px;">&#128248; Snapshot Closing Lines</button>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="btnSyncLedgerGh" class="btn btn-sm btn-amber" style="flex:1 1 150px;">&#9729;&#65039; Sync Ledger to GitHub</button>
+          <button type="button" id="btnOpenManualBet" class="btn btn-sm btn-ghost">+ Manual Bet</button>
+          <button type="button" id="btnExportLedger" class="btn btn-sm btn-ghost">Copy JSON</button>
+        </div>
+
+        <label class="toggle-switch-row" for="chkAutoBankroll">
+          <span>Auto-adjust active Bankroll when grading games (Win / Loss / Push)</span>
+          <input type="checkbox" id="chkAutoBankroll" checked />
+        </label>
+
+        <div id="ledgerActionOutput" class="output-box hidden"></div>
+      </div>
+
+      <!-- Filter Bar & Pick List -->
+      <div class="section-bar">
+        <div class="seg-group" role="group" aria-label="Ledger Filter">
+          <button type="button" class="seg-btn active" data-ledger-filter="all">All (<span id="cntLedgerAll">0</span>)</button>
+          <button type="button" class="seg-btn" data-ledger-filter="open">Open (<span id="cntLedgerOpen">0</span>)</button>
+          <button type="button" class="seg-btn" data-ledger-filter="settled">Settled (<span id="cntLedgerSettled">0</span>)</button>
+          <button type="button" class="seg-btn" data-ledger-filter="nearmiss">Near-Miss (<span id="cntLedgerNear">0</span>)</button>
+        </div>
+        <span id="ledgerUpdatedLabel" class="mono" style="font-size:10.5px;color:var(--text-muted);">cbb_ledger_v1</span>
+      </div>
+
+      <div id="ledgerListContainer" class="picks-stack"></div>
+
+      <!-- Pass 2 Calibration & What-If Lab Roadmap Banner -->
+      <div class="roadmap-banner">
+        <strong>&#128300; Pass 2 Roadmap (Next Build — v7.1.0 Calibration &amp; What-If Tuning Lab):</strong>
+        Every bet and counterfactual near-miss logged here captures exact open US Power Fair probability, closing CLV, bucket source (A vs. B), and engine tier (<span class="mono">argon</span> vs. <span class="mono">flash</span>) to power Brier calibration curves, segment attribution, and interactive Edge Floor / Kelly simulators in Pass 2.
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SETUP & BRIDGE ==================== -->
     <section id="tabSetup" class="tab-panel hidden">
 
       <!-- 1. API Key Vault -->
@@ -1132,7 +1347,7 @@
         <div class="btn-row">
           <button type="button" id="btnCopySource" class="btn btn-sm btn-cyan">&#128203; Copy Current App Source</button>
           <button type="button" id="btnClearCode" class="btn btn-sm btn-ghost">Clear Box</button>
-          <button type="button" id="btnPushGitHub" class="btn btn-amber" style="flex:1 1 180px;">&#128640; Push to GitHub</button>
+          <button type="button" id="btnPushGitHub" class="btn btn-amber" style="flex:1 1 180px;">&#128640; Deploy to GitHub Pages</button>
         </div>
 
         <div id="ghDeployOutput" class="output-box hidden"></div>
@@ -1143,7 +1358,7 @@
         <div class="card-head" style="margin-bottom:0;">
           <div>
             <h2 class="card-title">Pipeline Telemetry</h2>
-            <p class="card-sub">Live concurrency, chalk guard counts, and timing logs.</p>
+            <p class="card-sub">Live concurrency, chalk guard counts, CLV snapshots &amp; grading logs.</p>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button type="button" id="btnCopyTelemetry" class="btn btn-sm btn-ghost">Copy Logs</button>
@@ -1155,23 +1370,83 @@
     </section>
   </main>
 
-  <!-- ==================== FIXED 2-TAB BOTTOM NAV ==================== -->
+  <!-- ==================== FIXED 3-TAB BOTTOM NAV ==================== -->
   <nav class="bottom-nav" aria-label="Bottom Navigation">
     <div class="bottom-nav-inner">
       <button type="button" class="nav-btn active" data-tab="tabScanner">
         <span>&#9889;</span>
-        <span>Deep Scanner</span>
+        <span>Scanner</span>
         <span id="navVerifiedCount" class="pill pill-emerald">0</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="tabLedger">
+        <span>&#128210;</span>
+        <span>Ledger &amp; Grader</span>
+        <span id="navLedgerOpenCount" class="pill pill-cyan">0</span>
       </button>
       <button type="button" class="nav-btn" data-tab="tabSetup">
         <span>&#9881;&#65039;</span>
-        <span>Setup &amp; Bridge</span>
+        <span>Setup</span>
       </button>
     </div>
   </nav>
 
   <!-- ==================== CUSTOM BOTTOM TOAST ==================== -->
   <div id="toastEl" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==================== MANUAL BET MODAL ==================== -->
+  <div id="manualBetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="manualBetTitle">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 id="manualBetTitle" style="margin:0;font-size:14.5px;font-weight:800;color:#fff;">+ Log Manual Bet to Ledger</h3>
+        <button type="button" id="btnCloseManualModal" class="btn btn-sm btn-ghost">&times;</button>
+      </div>
+
+      <div class="field">
+        <label for="mbMatchup">Matchup (Away at Home)</label>
+        <input type="text" id="mbMatchup" class="input" placeholder="e.g. Davidson Wildcats at Florida Atlantic Owls" />
+      </div>
+
+      <div class="form-grid form-grid-2">
+        <div class="field">
+          <label for="mbMarket">Market</label>
+          <select id="mbMarket" class="select">
+            <option value="totals">Totals (Over/Under)</option>
+            <option value="spreads">Spreads</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="mbSelection">Selection &amp; Line</label>
+          <input type="text" id="mbSelection" class="input" placeholder="e.g. Under 144.5 or UMass +1.5" />
+        </div>
+
+        <div class="field">
+          <label for="mbOdds">DK American Odds</label>
+          <input type="number" id="mbOdds" class="input mono" value="-110" />
+        </div>
+
+        <div class="field">
+          <label for="mbStake">Stake ($)</label>
+          <input type="number" id="mbStake" class="input mono" step="0.50" value="25.00" />
+        </div>
+
+        <div class="field">
+          <label for="mbModelProb">Model Win Prob (%)</label>
+          <input type="number" id="mbModelProb" class="input mono" step="0.1" value="57.5" />
+        </div>
+
+        <div class="field">
+          <label for="mbUsFair">US Power Fair (%)</label>
+          <input type="number" id="mbUsFair" class="input mono" step="0.1" value="51.5" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="btnCancelManualModal" class="btn btn-ghost" style="flex:1;">Cancel</button>
+        <button type="button" id="btnSaveManualBet" class="btn btn-primary" style="flex:1;">Save to Ledger</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== CLEAR CACHE CONFIRMATION MODAL ==================== -->
   <div id="clearCacheModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="clearCacheTitle">
@@ -1184,7 +1459,7 @@
         Clears cached scan cards, Cache Storage, and service workers, then reloads a fresh copy.
       </p>
       <div style="padding:9px 11px;border-radius:10px;border:1px solid var(--emerald-border);background:var(--emerald-bg);font-size:12px;font-weight:700;color:#a7f3d0;">
-        &#10003; Strictly preserves your Dual-Vault API keys, bankroll, budget &amp; GitHub settings.
+        &#10003; Strictly preserves your Dual-Vault API keys, Pick Ledger (<span class="mono">cbb_ledger_v1</span>), bankroll &amp; GitHub settings.
       </div>
       <div class="btn-row">
         <button type="button" id="btnCancelClearModal" class="btn btn-ghost" style="flex:1;">Cancel</button>
@@ -1218,12 +1493,12 @@
     })();
   </script>
 
-  <!-- ==================== MODULAR APPLICATION ENGINE (v7.0.0) ==================== -->
+  <!-- ==================== MODULAR APPLICATION ENGINE (v7.1.0-alpha) ==================== -->
   <script>
     (function () {
       'use strict';
 
-      var BUILD = 'v7.0.0';
+      var BUILD = 'v7.1.0-alpha';
       var MODEL_SCOUT = 'gemini-3.8-flash';
       var MODEL_SNIPER = 'gemini-4-argon';
       var STAKE_STEP = 0.50;
@@ -1262,6 +1537,10 @@
         var n = Number(pt);
         if (!Number.isFinite(n)) return '';
         return n > 0 ? ('+' + n) : String(n);
+      }
+
+      function normTeam(name) {
+        return String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
       }
 
       function getEstParts(dateObj) {
@@ -1360,6 +1639,14 @@
         return btoa(binary);
       }
 
+      function base64ToUtf8(b64) {
+        var clean = String(b64 || '').replace(/\s+/g, '');
+        var binary = atob(clean);
+        var bytes = new Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
       // Reusable Async Concurrency Pool with AbortController support
       async function runPool(items, concurrency, workerFn, signal) {
         var list = Array.isArray(items) ? items : [];
@@ -1402,7 +1689,8 @@
           dailyBudget: 90.00,
           maxStake: 35.00,
           minEdge: 5.0,
-          slateWindow: defaultSlateWindow()
+          slateWindow: defaultSlateWindow(),
+          autoAdjustBankroll: true
         };
 
         var card = {
@@ -1415,7 +1703,7 @@
 
         function log(msg) {
           logs.push('[' + nowStamp() + '] ' + String(msg || ''));
-          if (logs.length > 400) logs.shift();
+          if (logs.length > 450) logs.shift();
           var box = $('telemetryLogBox');
           if (box) {
             box.textContent = logs.join('\n');
@@ -1450,7 +1738,6 @@
               } catch (e) {}
             }
 
-            // Preserve any standalone legacy keys if vault fields are blank
             if (!merged.oddsApiKey) merged.oddsApiKey = localStorage.getItem('odds_api_key') || '';
             if (!merged.geminiApiKey) merged.geminiApiKey = localStorage.getItem('gemini_api_key') || '';
             if (!merged.githubToken && !merged.ghPat) merged.githubToken = localStorage.getItem('github_pat') || '';
@@ -1474,6 +1761,7 @@
             vault.dailyBudget = clamp(merged.dailyBudget, 1, 1000000, 90.00);
             vault.maxStake = clamp(merged.maxStake !== undefined ? merged.maxStake : merged.singleBetCap, 0.5, 100000, 35.00);
             vault.minEdge = clamp(merged.minEdge !== undefined ? merged.minEdge : merged.edgeFloor, 0, 35, 5.0);
+            vault.autoAdjustBankroll = merged.autoAdjustBankroll !== undefined ? !!merged.autoAdjustBankroll : true;
 
             if (merged.slateWindow === 'today_est' || merged.slateWindow === '24h' || merged.slateWindow === '48h') {
               vault.slateWindow = merged.slateWindow;
@@ -1555,7 +1843,7 @@
               upsertAudit(Object.assign({}, p, {
                 status: 'rejected',
                 stage_badge: 'Game Started',
-                reasoning: 'Auto-pruned: game already tipped off.'
+                reasoning: 'Auto-pruned: game already tipped off (preserved in Pick Ledger).'
               }));
             } else {
               kept.push(p);
@@ -1566,7 +1854,7 @@
             card.verified = kept;
             saveCard();
             log('Auto-Prune: Removed ' + pruned + ' started game(s) from Verified Card.');
-            if (!silent && UI.toast) UI.toast('Pruned ' + pruned + ' started game(s).', 'warn');
+            if (!silent && UI.toast) UI.toast('Pruned ' + pruned + ' started game(s) from active card.', 'warn');
           }
           return pruned;
         }
@@ -1588,13 +1876,29 @@
       })();
 
       // =========================================================================
-      // MODULE 2: MATH ENGINE (EXACT POWER DE-VIG, CHALK GUARD, KELLY SIZING)
+      // MODULE 2: MATH ENGINE (EXACT POWER DE-VIG, CHALK GUARD, KELLY & P&L)
       // =========================================================================
       var MathEngine = (function () {
         function americanToImplied(odds) {
           var n = Number(odds);
           if (!Number.isFinite(n) || n === 0) return 0.5238095;
           return n < 0 ? (-n) / ((-n) + 100) : 100 / (n + 100);
+        }
+
+        function americanToDecimal(odds) {
+          var n = Number(odds);
+          if (!Number.isFinite(n) || n === 0) return 1.90909;
+          return n > 0 ? (1 + n / 100) : (1 + 100 / (-n));
+        }
+
+        function computeProfit(status, stake, americanOdds) {
+          var st = Number(stake) || 0;
+          if (status === 'win') {
+            var dec = americanToDecimal(americanOdds);
+            return Number((st * (dec - 1)).toFixed(2));
+          }
+          if (status === 'loss') return Number((-st).toFixed(2));
+          return 0.00;
         }
 
         // Solve p1^k + p2^k = 1 via bisection
@@ -1656,6 +1960,76 @@
           return !!(negMatch && Number(negMatch[1]) <= -20.0);
         }
 
+        // Compute current US Power Fair for a specific market/selection on a raw game object (used for CLV & evaluation)
+        function computeSideMetrics(g, market, selectionName, linePoint) {
+          var books = g.bookmakers || [];
+          var dk = g.dkBook;
+          var mktKey = String(market || '').toLowerCase();
+          var targetName = String(selectionName || '').trim();
+          var pt = Number(linePoint);
+
+          var dkOdds = null;
+          var dkOppOdds = null;
+          var dkBookMkt = findMarket(dk, mktKey);
+          if (dkBookMkt && Array.isArray(dkBookMkt.outcomes) && dkBookMkt.outcomes.length === 2) {
+            var o0 = dkBookMkt.outcomes[0];
+            var o1 = dkBookMkt.outcomes[1];
+            if (normTeam(o0.name) === normTeam(targetName)) {
+              dkOdds = Number(o0.price);
+              dkOppOdds = Number(o1.price);
+            } else if (normTeam(o1.name) === normTeam(targetName)) {
+              dkOdds = Number(o1.price);
+              dkOppOdds = Number(o0.price);
+            }
+          }
+
+          var otherProbs = [];
+          var pts = Number.isFinite(pt) ? [pt] : [];
+          var snips = [];
+
+          for (var bi = 0; bi < books.length; bi++) {
+            var bk = books[bi];
+            if (bk.key === 'draftkings') continue;
+            var mk = findMarket(bk, mktKey);
+            if (!mk || !Array.isArray(mk.outcomes) || mk.outcomes.length !== 2) continue;
+
+            var om = normTeam(mk.outcomes[0].name) === normTeam(targetName)
+              ? mk.outcomes[0]
+              : (normTeam(mk.outcomes[1].name) === normTeam(targetName) ? mk.outcomes[1] : null);
+            var oo = om === mk.outcomes[0] ? mk.outcomes[1] : (om === mk.outcomes[1] ? mk.outcomes[0] : null);
+            if (!om || !oo) continue;
+
+            var bPt = Number(om.point);
+            if (Number.isFinite(bPt)) pts.push(bPt);
+            var dv = powerDevig(om.price, oo.price);
+
+            var adj = dv.p1;
+            if (Number.isFinite(pt) && Number.isFinite(bPt)) {
+              if (mktKey === 'totals') {
+                var isUnder = targetName.toLowerCase() === 'under';
+                var favDiff = isUnder ? (pt - bPt) : (bPt - pt);
+                adj = clamp(dv.p1 + (favDiff * 0.025), 0.05, 0.95, dv.p1);
+              } else {
+                adj = clamp(dv.p1 + ((pt - bPt) * 0.032), 0.05, 0.95, dv.p1);
+              }
+            }
+            otherProbs.push(adj);
+            snips.push(shortBook(bk.key) + ' ' + (mktKey === 'totals' ? targetName[0] + bPt : fmtPt(bPt)) + ' (' + fmtOdds(om.price) + ')');
+          }
+
+          var consFair = otherProbs.length
+            ? (otherProbs.reduce(function (a, b) { return a + b; }, 0) / otherProbs.length)
+            : (dkOdds !== null && dkOppOdds !== null ? powerDevig(dkOdds, dkOppOdds).p1 : null);
+
+          return {
+            dk_odds: dkOdds,
+            consensus_fair_pct: consFair !== null ? Number((consFair * 100).toFixed(2)) : null,
+            consensus_point: pts.length ? median(pts) : pt,
+            line_gap: pts.length ? Number((Math.max.apply(null, pts) - Math.min.apply(null, pts)).toFixed(1)) : 0,
+            book_summary: snips.slice(0, 5).join(', ') || 'DK Only'
+          };
+        }
+
         function evaluateGames(games) {
           var t0 = performance.now ? performance.now() : Date.now();
           var evaluated = [];
@@ -1666,7 +2040,6 @@
 
           for (var gi = 0; gi < games.length; gi++) {
             var g = games[gi];
-            var books = g.bookmakers || [];
             var dk = g.dkBook;
             var cands = [];
             var chalkBlocked = [];
@@ -1678,8 +2051,8 @@
               var s0 = dkSpread.outcomes[0];
               var s1 = dkSpread.outcomes[1];
               var sides = [
-                { name: s0.name, point: Number(s0.point), price: Number(s0.price), oppPrice: Number(s1.price) },
-                { name: s1.name, point: Number(s1.point), price: Number(s1.price), oppPrice: Number(s0.price) }
+                { name: s0.name, point: Number(s0.point), price: Number(s0.price) },
+                { name: s1.name, point: Number(s1.point), price: Number(s1.price) }
               ];
 
               for (var si = 0; si < sides.length; si++) {
@@ -1694,49 +2067,29 @@
                 }
                 if (side.point >= 20.0) preservedDogs++;
 
-                var otherProbs = [];
-                var pts = [side.point];
-                var snips = [];
-
-                for (var bi = 0; bi < books.length; bi++) {
-                  var bk = books[bi];
-                  if (bk.key === 'draftkings') continue;
-                  var mk = findMarket(bk, 'spreads');
-                  if (!mk || !Array.isArray(mk.outcomes) || mk.outcomes.length !== 2) continue;
-                  var om = mk.outcomes[0].name === side.name ? mk.outcomes[0] : (mk.outcomes[1].name === side.name ? mk.outcomes[1] : null);
-                  var oo = mk.outcomes[0].name === side.name ? mk.outcomes[1] : (mk.outcomes[1].name === side.name ? mk.outcomes[0] : null);
-                  if (!om || !oo) continue;
-
-                  var pt = Number(om.point);
-                  pts.push(pt);
-                  var dv = powerDevig(om.price, oo.price);
-                  var adj = clamp(dv.p1 + ((side.point - pt) * 0.032), 0.05, 0.95, dv.p1);
-                  otherProbs.push(adj);
-                  snips.push(shortBook(bk.key) + ' ' + fmtPt(pt) + ' (' + fmtOdds(om.price) + ')');
-                }
-
+                var sm = computeSideMetrics(g, 'spreads', side.name, side.point);
                 var dkImp = americanToImplied(side.price);
-                var consFair = otherProbs.length
-                  ? (otherProbs.reduce(function (a, b) { return a + b; }, 0) / otherProbs.length)
-                  : powerDevig(side.price, side.oppPrice).p1;
-                var consPt = median(pts);
-                var gap = Math.max.apply(null, pts) - Math.min.apply(null, pts);
-                var mktEdge = (consFair - dkImp) * 100;
+                var consFairPct = sm.consensus_fair_pct !== null ? sm.consensus_fair_pct : Number((dkImp * 100).toFixed(2));
+                var mktEdge = consFairPct - (dkImp * 100);
 
                 var sc = {
                   gameId: g.id,
+                  home_team: g.home_team,
+                  away_team: g.away_team,
                   matchup: g.matchup,
+                  commence_time: g.commence_time,
                   tip_label: g.tip_label,
                   market: 'spreads',
+                  outcome_name: side.name,
                   line: side.point,
                   selection: side.name + ' ' + fmtPt(side.point),
                   dk_odds: side.price,
                   dk_implied_pct: Number((dkImp * 100).toFixed(2)),
-                  consensus_fair_pct: Number((consFair * 100).toFixed(2)),
+                  consensus_fair_pct: consFairPct,
                   market_edge_pct: Number(mktEdge.toFixed(2)),
-                  consensus_line: side.name + ' ' + fmtPt(consPt),
-                  line_gap: Number(gap.toFixed(1)),
-                  book_summary: snips.slice(0, 5).join(', ') || 'DK Only'
+                  consensus_line: side.name + ' ' + fmtPt(sm.consensus_point),
+                  line_gap: sm.line_gap,
+                  book_summary: sm.book_summary
                 };
                 cands.push(sc);
                 allCandidates.push(sc);
@@ -1746,61 +2099,39 @@
             // 2) TOTALS (100% Eligible Even in 20+ Blowout Spread Games)
             var dkTotal = findMarket(dk, 'totals');
             if (dkTotal && Array.isArray(dkTotal.outcomes) && dkTotal.outcomes.length === 2) {
-              var t0 = dkTotal.outcomes[0];
-              var t1 = dkTotal.outcomes[1];
+              var t0Out = dkTotal.outcomes[0];
+              var t1Out = dkTotal.outcomes[1];
               var tSides = [
-                { name: t0.name, point: Number(t0.point), price: Number(t0.price), oppPrice: Number(t1.price) },
-                { name: t1.name, point: Number(t1.point), price: Number(t1.price), oppPrice: Number(t0.price) }
+                { name: t0Out.name, point: Number(t0Out.point), price: Number(t0Out.price) },
+                { name: t1Out.name, point: Number(t1Out.point), price: Number(t1Out.price) }
               ];
               if (hasBlowoutSpread) preservedTotals += 2;
 
               for (var ti = 0; ti < tSides.length; ti++) {
                 var ts = tSides[ti];
-                var isUnder = String(ts.name).toLowerCase() === 'under';
-                var tProbs = [];
-                var tPts = [ts.point];
-                var tSnips = [];
-
-                for (var tb = 0; tb < books.length; tb++) {
-                  var tbk = books[tb];
-                  if (tbk.key === 'draftkings') continue;
-                  var tmk = findMarket(tbk, 'totals');
-                  if (!tmk || !Array.isArray(tmk.outcomes) || tmk.outcomes.length !== 2) continue;
-                  var tm = tmk.outcomes[0].name === ts.name ? tmk.outcomes[0] : (tmk.outcomes[1].name === ts.name ? tmk.outcomes[1] : null);
-                  var to = tmk.outcomes[0].name === ts.name ? tmk.outcomes[1] : (tmk.outcomes[1].name === ts.name ? tmk.outcomes[0] : null);
-                  if (!tm || !to) continue;
-
-                  var tpt = Number(tm.point);
-                  tPts.push(tpt);
-                  var tdv = powerDevig(tm.price, to.price);
-                  var favDiff = isUnder ? (ts.point - tpt) : (tpt - ts.point);
-                  var tAdj = clamp(tdv.p1 + (favDiff * 0.025), 0.05, 0.95, tdv.p1);
-                  tProbs.push(tAdj);
-                  tSnips.push(shortBook(tbk.key) + ' ' + ts.name[0] + tpt + ' (' + fmtOdds(tm.price) + ')');
-                }
-
+                var tm = computeSideMetrics(g, 'totals', ts.name, ts.point);
                 var tDkImp = americanToImplied(ts.price);
-                var tConsFair = tProbs.length
-                  ? (tProbs.reduce(function (a, b) { return a + b; }, 0) / tProbs.length)
-                  : powerDevig(ts.price, ts.oppPrice).p1;
-                var tConsPt = median(tPts);
-                var tGap = Math.max.apply(null, tPts) - Math.min.apply(null, tPts);
-                var tMktEdge = (tConsFair - tDkImp) * 100;
+                var tConsFairPct = tm.consensus_fair_pct !== null ? tm.consensus_fair_pct : Number((tDkImp * 100).toFixed(2));
+                var tMktEdge = tConsFairPct - (tDkImp * 100);
 
                 var tc = {
                   gameId: g.id,
+                  home_team: g.home_team,
+                  away_team: g.away_team,
                   matchup: g.matchup,
+                  commence_time: g.commence_time,
                   tip_label: g.tip_label,
                   market: 'totals',
+                  outcome_name: ts.name,
                   line: ts.point,
                   selection: ts.name + ' ' + ts.point,
                   dk_odds: ts.price,
                   dk_implied_pct: Number((tDkImp * 100).toFixed(2)),
-                  consensus_fair_pct: Number((tConsFair * 100).toFixed(2)),
+                  consensus_fair_pct: tConsFairPct,
                   market_edge_pct: Number(tMktEdge.toFixed(2)),
-                  consensus_line: 'Total ' + tConsPt,
-                  line_gap: Number(tGap.toFixed(1)),
-                  book_summary: tSnips.slice(0, 5).join(', ') || 'DK Only'
+                  consensus_line: 'Total ' + tm.consensus_point,
+                  line_gap: tm.line_gap,
+                  book_summary: tm.book_summary
                 };
                 cands.push(tc);
                 allCandidates.push(tc);
@@ -1818,6 +2149,8 @@
             evaluated.push({
               game: {
                 id: g.id,
+                home_team: g.home_team,
+                away_team: g.away_team,
                 matchup: g.matchup,
                 commence_time: g.commence_time,
                 tip_label: g.tip_label
@@ -1867,7 +2200,6 @@
             });
           }
 
-          // Backfill to 8 from Bucket A if fewer than 3 gap outliers exist
           for (var f = 0; f < sortedA.length && finalists.length < 8; f++) {
             if (used[sortedA[f].game.id]) continue;
             used[sortedA[f].game.id] = true;
@@ -1881,7 +2213,6 @@
             });
           }
 
-          // Top 10 Hybrid Bridge Table (deduplicated per game+market, sorted by Market Edge)
           var top10 = allCandidates.slice().sort(function (x, y) {
             if (y.market_edge_pct !== x.market_edge_pct) return y.market_edge_pct - x.market_edge_pct;
             return y.line_gap - x.line_gap;
@@ -1948,8 +2279,11 @@
 
         return {
           americanToImplied: americanToImplied,
+          americanToDecimal: americanToDecimal,
+          computeProfit: computeProfit,
           powerDevig: powerDevig,
           isForbiddenChalkSpread: isForbiddenChalkSpread,
+          computeSideMetrics: computeSideMetrics,
           evaluateGames: evaluateGames,
           computeStakes: computeStakes,
           buildMarkdownOddsTable: buildMarkdownOddsTable
@@ -1957,7 +2291,7 @@
       })();
 
       // =========================================================================
-      // MODULE 3: ODDS CLIENT (STAGE 1 — LEAN 2-CREDIT US MULTI-BOOK FETCH)
+      // MODULE 3: ODDS CLIENT (STAGE 1 ODDS + SCORES ENDPOINT FOR AUTO-GRADING)
       // =========================================================================
       var OddsClient = (function () {
         async function fetchPreTipGames(signal) {
@@ -1965,7 +2299,6 @@
             throw new Error('Missing The Odds API Key. Add it in Setup & Bridge.');
           }
 
-          // Lean 2-credit call: spreads + totals only (h2h dropped to save 33% credits)
           var url = 'https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?apiKey=' +
             encodeURIComponent(Store.vault.oddsApiKey) +
             '&regions=us&markets=spreads,totals&oddsFormat=american';
@@ -1994,6 +2327,7 @@
             var maxMs = winMode === '48h' ? (now + 48 * 3600000) : (now + 24 * 3600000);
 
             var games = [];
+            var allPreTipMap = {};
             var excludedStarted = 0;
             var excludedWindow = 0;
             var excludedNoDk = 0;
@@ -2007,6 +2341,24 @@
                 continue;
               }
 
+              var bks = Array.isArray(g.bookmakers) ? g.bookmakers : [];
+              var dk = null;
+              for (var b = 0; b < bks.length; b++) {
+                if (bks[b].key === 'draftkings') { dk = bks[b]; break; }
+              }
+
+              var gameObj = {
+                id: g.id || ('g-' + i),
+                home_team: g.home_team,
+                away_team: g.away_team,
+                matchup: g.away_team + ' at ' + g.home_team,
+                commence_time: g.commence_time,
+                tip_label: fmtEstTip(g.commence_time),
+                bookmakers: bks,
+                dkBook: dk
+              };
+              allPreTipMap[gameObj.id] = gameObj;
+
               if (winMode === 'today_est') {
                 if (getEstParts(new Date(tipMs)).dateStr !== todayStr) {
                   excludedWindow++;
@@ -2017,24 +2369,12 @@
                 continue;
               }
 
-              var bks = Array.isArray(g.bookmakers) ? g.bookmakers : [];
-              var dk = null;
-              for (var b = 0; b < bks.length; b++) {
-                if (bks[b].key === 'draftkings') { dk = bks[b]; break; }
-              }
               if (!dk || !Array.isArray(dk.markets) || !dk.markets.length) {
                 excludedNoDk++;
                 continue;
               }
 
-              games.push({
-                id: g.id || ('g-' + i),
-                matchup: g.away_team + ' at ' + g.home_team,
-                commence_time: g.commence_time,
-                tip_label: fmtEstTip(g.commence_time),
-                bookmakers: bks,
-                dkBook: dk
-              });
+              games.push(gameObj);
             }
 
             games.sort(function (a, b) {
@@ -2043,6 +2383,7 @@
 
             return {
               games: games,
+              allPreTipMap: allPreTipMap,
               excludedStarted: excludedStarted,
               excludedWindow: excludedWindow,
               excludedNoDk: excludedNoDk,
@@ -2058,14 +2399,48 @@
           }
         }
 
-        return { fetchPreTipGames: fetchPreTipGames };
+        async function fetchCompletedScores() {
+          if (!Store.vault.oddsApiKey) {
+            throw new Error('Missing The Odds API Key. Add it in Setup & Bridge.');
+          }
+          var url = 'https://api.the-odds-api.com/v4/sports/basketball_ncaab/scores/?daysFrom=3&apiKey=' +
+            encodeURIComponent(Store.vault.oddsApiKey);
+
+          var t0 = Date.now();
+          var ac = new AbortController();
+          var timer = setTimeout(function () { ac.abort(); }, 20000);
+
+          try {
+            var resp = await fetch(url, { signal: ac.signal, cache: 'no-store' });
+            clearTimeout(timer);
+            if (!resp.ok) {
+              var txt = await resp.text();
+              throw new Error('Scores API HTTP ' + resp.status + ': ' + txt.slice(0, 140));
+            }
+            var remaining = resp.headers.get('x-requests-remaining') || '?';
+            var list = await resp.json();
+            return {
+              scores: Array.isArray(list) ? list : [],
+              remaining: remaining,
+              latencyMs: Date.now() - t0
+            };
+          } catch (err) {
+            clearTimeout(timer);
+            if (err && err.name === 'AbortError') throw new Error('Scores API timed out after 20s');
+            throw err;
+          }
+        }
+
+        return {
+          fetchPreTipGames: fetchPreTipGames,
+          fetchCompletedScores: fetchCompletedScores
+        };
       })();
 
       // =========================================================================
       // MODULE 4: GEMINI CLIENT (BALANCED-BRACE JSON + SILENT RETRY)
       // =========================================================================
       var GeminiClient = (function () {
-        // Balanced-brace JSON extractor (safe with google_search prose / markdown)
         function extractBalancedJson(text) {
           var str = String(text || '').trim();
           if (!str) return null;
@@ -2129,7 +2504,6 @@
           var url = 'https://generativelanguage.googleapis.com/v1beta/models/' +
             encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(Store.vault.geminiApiKey);
 
-          // Never combine responseMimeType: application/json with google_search
           var genConfig = { temperature: typeof opts.temperature === 'number' ? opts.temperature : 0.2 };
           if (opts.thinkingLevel) genConfig.thinkingConfig = { thinkingLevel: opts.thinkingLevel };
 
@@ -2216,7 +2590,465 @@
       })();
 
       // =========================================================================
-      // MODULE 5: PIPELINE (SCOUT 4x -> SNIPER 3x + QUICK ODDS + RETRY)
+      // MODULE 5: LEDGER MANAGER (IMMUTABLE LEDGER, CLV, SCORES GRADER, GH SYNC)
+      // =========================================================================
+      var LedgerManager = (function () {
+        var LEDGER_KEY = 'cbb_ledger_v1';
+        var picks = [];
+        var filterMode = 'all';
+        var lastSyncLabel = 'Local Only';
+
+        function load() {
+          try {
+            var raw = localStorage.getItem(LEDGER_KEY);
+            if (!raw) { picks = []; return; }
+            var parsed = JSON.parse(raw);
+            picks = Array.isArray(parsed) ? parsed : [];
+          } catch (e) {
+            picks = [];
+          }
+        }
+
+        function save() {
+          try {
+            picks.sort(function (a, b) {
+              return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
+            });
+            localStorage.setItem(LEDGER_KEY, JSON.stringify(picks));
+          } catch (e) {
+            Store.log('Ledger save warning: ' + e.message);
+          }
+        }
+
+        function parseSelectionParts(selection, market, homeTeam, awayTeam) {
+          var sel = String(selection || '').trim();
+          var mkt = String(market || '').toLowerCase();
+          if (mkt === 'totals' || /^over\b/i.test(sel) || /^under\b/i.test(sel)) {
+            var mTot = sel.match(/^(Over|Under)\s+([0-9]+(?:\.[0-9]+)?)/i);
+            return {
+              market: 'totals',
+              outcome_name: mTot ? (mTot[1][0].toUpperCase() + mTot[1].slice(1).toLowerCase()) : 'Over',
+              line: mTot ? Number(mTot[2]) : NaN
+            };
+          }
+          var mSpd = sel.match(/^(.+?)\s+([+-]?[0-9]+(?:\.[0-9]+)?)$/);
+          return {
+            market: 'spreads',
+            outcome_name: mSpd ? mSpd[1].trim() : sel,
+            line: mSpd ? Number(mSpd[2]) : NaN
+          };
+        }
+
+        function makePickId(eventId, market, selection) {
+          return String(eventId || 'manual') + '__' + String(market || 'mkt').toLowerCase() + '__' + normTeam(selection);
+        }
+
+        // Deduplicated by event_id + market + selection; preserves original open odds/fair on re-runs
+        function recordPick(rec, opts) {
+          var options = opts || {};
+          var parsed = parseSelectionParts(rec.best_play || rec.selection, rec.market, rec.home_team, rec.away_team);
+          var pickId = makePickId(rec.id || rec.event_id, parsed.market, rec.best_play || rec.selection);
+          var openOdds = Number(rec.dk_odds) || -110;
+          var openImp = Number(rec.dk_implied_pct) || Number((MathEngine.americanToImplied(openOdds) * 100).toFixed(2));
+          var openFair = Number(rec.consensus_fair_pct) || openImp;
+          var modelProb = Number(rec.model_prob_pct) || openFair;
+          var edgePct = Number(rec.edge_pct !== undefined ? rec.edge_pct : (modelProb - openImp).toFixed(1));
+          var stake = Number(options.stake !== undefined ? options.stake : (rec.stake || 0));
+
+          var existingIdx = -1;
+          for (var i = 0; i < picks.length; i++) {
+            if (picks[i].pick_id === pickId) { existingIdx = i; break; }
+          }
+
+          if (existingIdx >= 0) {
+            var ex = picks[existingIdx];
+            // Update mutable fields (e.g., upgraded from near-miss to verified, or updated model thesis) while preserving immutable open snapshot
+            if (!options.isNearMiss && ex.is_near_miss) ex.is_near_miss = false;
+            if (stake > 0 && ex.status === 'open') ex.stake = stake;
+            ex.model_prob = modelProb;
+            ex.final_edge = edgePct;
+            ex.engine = rec.model_used || ex.engine;
+            ex.is_fallback = !!rec.isFallback;
+            ex.updated_at = new Date().toISOString();
+            save();
+            return ex;
+          }
+
+          var entry = {
+            pick_id: pickId,
+            event_id: String(rec.id || rec.event_id || ('manual-' + Date.now())),
+            slate_date: rec.slate_date || todayEstStr(),
+            matchup: String(rec.matchup || 'Manual Matchup'),
+            home_team: String(rec.home_team || ''),
+            away_team: String(rec.away_team || ''),
+            commence_time: rec.commence_time || '',
+            tip_label: rec.tip_label || (rec.commence_time ? fmtEstTip(rec.commence_time) : 'Manual'),
+            market: parsed.market,
+            outcome_name: rec.outcome_name || parsed.outcome_name,
+            line: Number.isFinite(Number(rec.line)) ? Number(rec.line) : parsed.line,
+            selection: String(rec.best_play || rec.selection || ''),
+            open_dk_odds: openOdds,
+            open_dk_imp: openImp,
+            open_us_fair: openFair,
+            open_mkt_edge: Number((openFair - openImp).toFixed(2)),
+            close_dk_odds: openOdds,
+            close_us_fair: openFair,
+            clv_pct: Number((openFair - openImp).toFixed(2)),
+            model_prob: modelProb,
+            final_edge: edgePct,
+            stake: stake,
+            bucket: String(rec.bucket || 'Bucket A'),
+            engine: String(rec.model_used || MODEL_SNIPER),
+            is_fallback: !!rec.isFallback,
+            is_near_miss: !!options.isNearMiss,
+            status: 'open', // open | win | loss | push | void
+            final_score: '',
+            pnl: 0.00,
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+          };
+
+          picks.unshift(entry);
+          save();
+          return entry;
+        }
+
+        function recordVerifiedBatch(verifiedPlays, stakes) {
+          if (!Array.isArray(verifiedPlays) || !verifiedPlays.length) return 0;
+          var count = 0;
+          for (var i = 0; i < verifiedPlays.length; i++) {
+            recordPick(verifiedPlays[i], { stake: stakes[i] || 0, isNearMiss: false });
+            count++;
+          }
+          Store.log('Ledger Auto-Log: Recorded/updated ' + count + ' Verified play(s) into cbb_ledger_v1.');
+          return count;
+        }
+
+        // Pre-Tip CLV Snapshot: updates close_us_fair, close_dk_odds, and clv_pct on open pre-tip picks
+        function snapshotClosingLinesFromMap(allPreTipMap) {
+          if (!allPreTipMap || !picks.length) return 0;
+          var now = Date.now();
+          var updated = 0;
+
+          for (var i = 0; i < picks.length; i++) {
+            var p = picks[i];
+            if (p.status !== 'open') continue;
+            var tipMs = p.commence_time ? new Date(p.commence_time).getTime() : NaN;
+            if (Number.isFinite(tipMs) && tipMs <= now) continue;
+
+            var g = allPreTipMap[p.event_id];
+            if (!g) {
+              // Fallback match by normalized team names
+              var keys = Object.keys(allPreTipMap);
+              for (var k = 0; k < keys.length; k++) {
+                var candG = allPreTipMap[keys[k]];
+                if (normTeam(candG.matchup) === normTeam(p.matchup)) { g = candG; break; }
+              }
+            }
+            if (!g) continue;
+
+            var m = MathEngine.computeSideMetrics(g, p.market, p.outcome_name, p.line);
+            if (m && m.consensus_fair_pct !== null) {
+              p.close_us_fair = m.consensus_fair_pct;
+              if (m.dk_odds !== null) p.close_dk_odds = m.dk_odds;
+              p.clv_pct = Number((p.close_us_fair - p.open_dk_imp).toFixed(2));
+              p.updated_at = new Date().toISOString();
+              updated++;
+            }
+          }
+
+          if (updated > 0) {
+            save();
+            Store.log('CLV Snapshot: Updated closing US Power Fair on ' + updated + ' open pre-tip pick(s).');
+          }
+          return updated;
+        }
+
+        function setPickStatus(pickId, newStatus, finalScoreStr) {
+          for (var i = 0; i < picks.length; i++) {
+            var p = picks[i];
+            if (p.pick_id !== pickId) continue;
+
+            var oldPnl = Number(p.pnl) || 0;
+            var wasSettled = (p.status === 'win' || p.status === 'loss' || p.status === 'push');
+            var newPnl = MathEngine.computeProfit(newStatus, p.stake, p.open_dk_odds);
+            var isNowSettled = (newStatus === 'win' || newStatus === 'loss' || newStatus === 'push');
+
+            // Adjust bankroll cleanly by net delta if auto-adjust is enabled & not a near-miss
+            if (Store.vault.autoAdjustBankroll && !p.is_near_miss && Number(p.stake) > 0) {
+              var delta = (isNowSettled ? newPnl : 0) - (wasSettled ? oldPnl : 0);
+              if (Math.abs(delta) > 0.001) {
+                Store.vault.bankroll = Math.max(1, Number((Store.vault.bankroll + delta).toFixed(2)));
+                Store.saveVault();
+                UI.syncInputsFromVault();
+              }
+            }
+
+            p.status = newStatus;
+            p.pnl = newPnl;
+            if (finalScoreStr !== undefined) p.final_score = finalScoreStr;
+            p.updated_at = new Date().toISOString();
+            save();
+            return p;
+          }
+          return null;
+        }
+
+        function deletePick(pickId) {
+          var next = [];
+          for (var i = 0; i < picks.length; i++) {
+            if (picks[i].pick_id !== pickId) next.push(picks[i]);
+          }
+          picks = next;
+          save();
+        }
+
+        // Resolve single game score against pick line
+        function resolveOutcomeFromScore(p, homeTeam, awayTeam, homeScore, awayScore) {
+          var scoreStr = awayTeam + ' ' + awayScore + ' @ ' + homeTeam + ' ' + homeScore;
+          var line = Number(p.line);
+          if (!Number.isFinite(line)) return null;
+
+          if (p.market === 'totals') {
+            var totalPts = homeScore + awayScore;
+            var isOver = String(p.outcome_name || p.selection).toLowerCase().indexOf('over') !== -1;
+            if (Math.abs(totalPts - line) < 0.001) return { status: 'push', scoreStr: scoreStr };
+            var wonTot = isOver ? (totalPts > line) : (totalPts < line);
+            return { status: wonTot ? 'win' : 'loss', scoreStr: scoreStr };
+          }
+
+          // Spreads
+          var pickNorm = normTeam(p.outcome_name);
+          var isHome = normTeam(homeTeam) === pickNorm || normTeam(homeTeam).indexOf(pickNorm) !== -1 || pickNorm.indexOf(normTeam(homeTeam)) !== -1;
+          var isAway = normTeam(awayTeam) === pickNorm || normTeam(awayTeam).indexOf(pickNorm) !== -1 || pickNorm.indexOf(normTeam(awayTeam)) !== -1;
+          if (!isHome && !isAway) return null;
+
+          var teamScore = isHome ? homeScore : awayScore;
+          var oppScore = isHome ? awayScore : homeScore;
+          var margin = (teamScore + line) - oppScore;
+          if (Math.abs(margin) < 0.001) return { status: 'push', scoreStr: scoreStr };
+          return { status: margin > 0 ? 'win' : 'loss', scoreStr: scoreStr };
+        }
+
+        async function gradeCompletedGames() {
+          var openPicks = picks.filter(function (p) { return p.status === 'open'; });
+          if (!openPicks.length) {
+            UI.toast('No open picks to grade.', 'warn');
+            return { graded: 0, remaining: '?' };
+          }
+
+          var res = await OddsClient.fetchCompletedScores();
+          var byId = {};
+          var completedList = [];
+          for (var i = 0; i < res.scores.length; i++) {
+            var g = res.scores[i];
+            if (g && g.id) byId[g.id] = g;
+            if (g && g.completed === true) completedList.push(g);
+          }
+
+          var gradedCount = 0;
+          for (var j = 0; j < openPicks.length; j++) {
+            var p = openPicks[j];
+            var match = byId[p.event_id];
+            if (!match || match.completed !== true) {
+              // Team name fallback match
+              var pMatchNorm = normTeam(p.matchup);
+              for (var k = 0; k < completedList.length; k++) {
+                var cg = completedList[k];
+                var cgNorm = normTeam(cg.away_team + 'at' + cg.home_team);
+                if (cgNorm === pMatchNorm) { match = cg; break; }
+              }
+            }
+            if (!match || match.completed !== true || !Array.isArray(match.scores) || match.scores.length < 2) continue;
+
+            var hScore = NaN;
+            var aScore = NaN;
+            for (var s = 0; s < match.scores.length; s++) {
+              if (normTeam(match.scores[s].name) === normTeam(match.home_team)) hScore = Number(match.scores[s].score);
+              if (normTeam(match.scores[s].name) === normTeam(match.away_team)) aScore = Number(match.scores[s].score);
+            }
+            if (!Number.isFinite(hScore) || !Number.isFinite(aScore)) continue;
+
+            var outcome = resolveOutcomeFromScore(p, match.home_team, match.away_team, hScore, aScore);
+            if (outcome) {
+              setPickStatus(p.pick_id, outcome.status, outcome.scoreStr);
+              gradedCount++;
+              Store.log('Auto-Graded [' + outcome.status.toUpperCase() + ']: ' + p.selection + ' (' + outcome.scoreStr + ')');
+            }
+          }
+
+          return { graded: gradedCount, openTotal: openPicks.length, remaining: res.remaining };
+        }
+
+        // Cross-Device GitHub ledger.json Sync (Deep-Merge Local + Remote)
+        async function syncWithGitHub() {
+          var repo = Store.vault.githubRepo || 'Random228967/Cbb-';
+          var branch = Store.vault.githubBranch || 'main';
+          var token = Store.vault.githubToken;
+          if (!token || repo.indexOf('/') === -1) {
+            throw new Error('Configure GitHub Repo and Token in Setup & Bridge first.');
+          }
+
+          var apiUrl = 'https://api.github.com/repos/' + repo + '/contents/ledger.json';
+          var headers = {
+            'Accept': 'application/vnd.github+json',
+            'Authorization': 'Bearer ' + token,
+            'Content-Type': 'application/json'
+          };
+
+          var sha = '';
+          var remotePicks = [];
+          var gResp = await fetch(apiUrl + '?ref=' + encodeURIComponent(branch), { headers: headers, cache: 'no-store' });
+          if (gResp.ok) {
+            var gJson = await gResp.json();
+            sha = gJson.sha || '';
+            if (gJson.content) {
+              try {
+                var decoded = base64ToUtf8(gJson.content);
+                var parsed = JSON.parse(decoded);
+                remotePicks = Array.isArray(parsed.picks) ? parsed.picks : (Array.isArray(parsed) ? parsed : []);
+              } catch (e) {}
+            }
+          } else if (gResp.status !== 404) {
+            var errTxt = await gResp.text();
+            throw new Error('GitHub GET HTTP ' + gResp.status + ': ' + errTxt.slice(0, 140));
+          }
+
+          // Deep-merge local and remote by pick_id (preferring settled status & newer updated_at)
+          var map = {};
+          for (var r = 0; r < remotePicks.length; r++) {
+            if (remotePicks[r] && remotePicks[r].pick_id) map[remotePicks[r].pick_id] = remotePicks[r];
+          }
+          for (var l = 0; l < picks.length; l++) {
+            var lp = picks[l];
+            if (!lp || !lp.pick_id) continue;
+            var rp = map[lp.pick_id];
+            if (!rp) {
+              map[lp.pick_id] = lp;
+            } else {
+              var lSettled = lp.status !== 'open';
+              var rSettled = rp.status !== 'open';
+              if (lSettled && !rSettled) map[lp.pick_id] = lp;
+              else if (rSettled && !lSettled) map[lp.pick_id] = rp;
+              else {
+                var lt = new Date(lp.updated_at || lp.created_at || 0).getTime();
+                var rt = new Date(rp.updated_at || rp.created_at || 0).getTime();
+                map[lp.pick_id] = lt >= rt ? lp : rp;
+              }
+            }
+          }
+
+          picks = Object.keys(map).map(function (k) { return map[k]; });
+          save();
+
+          var doc = {
+            schema: 'cbb_ledger_v1',
+            build: BUILD,
+            synced_at: new Date().toISOString(),
+            total_picks: picks.length,
+            picks: picks
+          };
+
+          var payload = {
+            message: 'Sync CBB Pick Ledger (' + picks.length + ' picks) via ' + BUILD,
+            content: utf8ToBase64(JSON.stringify(doc, null, 2)),
+            branch: branch
+          };
+          if (sha) payload.sha = sha;
+
+          var pResp = await fetch(apiUrl, { method: 'PUT', headers: headers, body: JSON.stringify(payload) });
+          if (!pResp.ok) {
+            var pErr = await pResp.text();
+            throw new Error('GitHub PUT HTTP ' + pResp.status + ': ' + pErr.slice(0, 140));
+          }
+
+          lastSyncLabel = 'Synced ' + nowStamp();
+          Store.log('GitHub Ledger Sync OK: Merged ' + picks.length + ' total pick(s) to ' + repo + '/ledger.json');
+          return { total: picks.length, remoteCount: remotePicks.length };
+        }
+
+        function getStats() {
+          var wins = 0;
+          var losses = 0;
+          var pushes = 0;
+          var netPnl = 0;
+          var settledRisk = 0;
+          var openRisk = 0;
+          var clvSum = 0;
+          var clvCount = 0;
+          var openCount = 0;
+          var settledCount = 0;
+          var nearMissCount = 0;
+
+          for (var i = 0; i < picks.length; i++) {
+            var p = picks[i];
+            if (p.is_near_miss) {
+              nearMissCount++;
+              continue;
+            }
+            var st = Number(p.stake) || 0;
+            if (p.status === 'open') {
+              openCount++;
+              openRisk += st;
+            } else if (p.status === 'win' || p.status === 'loss' || p.status === 'push') {
+              settledCount++;
+              settledRisk += st;
+              netPnl += (Number(p.pnl) || 0);
+              if (p.status === 'win') wins++;
+              else if (p.status === 'loss') losses++;
+              else if (p.status === 'push') pushes++;
+            } else if (p.status === 'void') {
+              settledCount++;
+            }
+
+            if (Number.isFinite(Number(p.clv_pct))) {
+              clvSum += Number(p.clv_pct);
+              clvCount++;
+            }
+          }
+
+          var dec = wins + losses;
+          var winPct = dec > 0 ? (wins / dec) * 100 : 0;
+          var roiPct = settledRisk > 0 ? (netPnl / settledRisk) * 100 : 0;
+          var avgClv = clvCount > 0 ? (clvSum / clvCount) : 0;
+
+          return {
+            wins: wins,
+            losses: losses,
+            pushes: pushes,
+            winPct: winPct,
+            netPnl: netPnl,
+            roiPct: roiPct,
+            avgClv: avgClv,
+            openRisk: openRisk,
+            totalReal: picks.length - nearMissCount,
+            openCount: openCount,
+            settledCount: settledCount,
+            nearMissCount: nearMissCount
+          };
+        }
+
+        return {
+          LEDGER_KEY: LEDGER_KEY,
+          load: load,
+          save: save,
+          getAll: function () { return picks; },
+          getFilter: function () { return filterMode; },
+          setFilter: function (f) { filterMode = f || 'all'; },
+          getLastSyncLabel: function () { return lastSyncLabel; },
+          recordPick: recordPick,
+          recordVerifiedBatch: recordVerifiedBatch,
+          snapshotClosingLinesFromMap: snapshotClosingLinesFromMap,
+          setPickStatus: setPickStatus,
+          deletePick: deletePick,
+          gradeCompletedGames: gradeCompletedGames,
+          syncWithGitHub: syncWithGitHub,
+          getStats: getStats
+        };
+      })();
+
+      // =========================================================================
+      // MODULE 6: PIPELINE (SCOUT 4x -> SNIPER 3x + AUTO-LEDGER + CLV SNAPSHOT)
       // =========================================================================
       var Pipeline = (function () {
         var running = false;
@@ -2288,7 +3120,6 @@
         }
 
         async function runScoutOne(fin, signal) {
-          var g = fin.game;
           var c = fin.candidate;
           try {
             var res = await GeminiClient.callWithRetry({
@@ -2308,7 +3139,6 @@
             var pProb = Number.isFinite(Number(j.prelim_prob_pct)) ? Number(j.prelim_prob_pct) : c.consensus_fair_pct;
             var pEdge = Number((pProb - imp).toFixed(1));
 
-            // Guard against Scout picking a forbidden chalk spread
             if (MathEngine.isForbiddenChalkSpread(mkt, line, sel)) {
               sel = c.selection; mkt = c.market; line = c.line; odds = c.dk_odds;
               imp = c.dk_implied_pct; pProb = c.consensus_fair_pct; pEdge = Number(c.market_edge_pct.toFixed(1));
@@ -2356,15 +3186,17 @@
           var g = fin.game;
           var c = fin.candidate;
 
-          // Layer 2 Pre-Tip Guard right before Stage 3 Sniper
           var tipMs = new Date(g.commence_time).getTime();
           if (Number.isFinite(tipMs) && tipMs <= Date.now()) {
             Store.log('[SKIPPED — GAME STARTED] | ' + g.matchup);
             return {
               id: g.id,
+              home_team: g.home_team,
+              away_team: g.away_team,
               matchup: g.matchup,
               commence_time: g.commence_time,
               tip_label: g.tip_label,
+              bucket: fin.bucket,
               market: c.market,
               line: c.line,
               best_play: c.selection,
@@ -2418,9 +3250,12 @@
               if (errFb && errFb.isCancelled) throw errFb;
               return {
                 id: g.id,
+                home_team: g.home_team,
+                away_team: g.away_team,
                 matchup: g.matchup,
                 commence_time: g.commence_time,
                 tip_label: g.tip_label,
+                bucket: fin.bucket,
                 market: c.market,
                 line: c.line,
                 best_play: (scout && scout.selection) || c.selection,
@@ -2450,9 +3285,12 @@
           if (!j || typeof j !== 'object') {
             return {
               id: g.id,
+              home_team: g.home_team,
+              away_team: g.away_team,
               matchup: g.matchup,
               commence_time: g.commence_time,
               tip_label: g.tip_label,
+              bucket: fin.bucket,
               market: c.market,
               line: c.line,
               best_play: (scout && scout.selection) || c.selection,
@@ -2481,12 +3319,10 @@
           var retPlay = String(j.best_play || (scout && scout.selection) || c.selection);
           var retOdds = Number(j.dk_odds) || (scout && scout.dk_odds) || c.dk_odds;
 
-          // Post-Audit Hard Validation in JS
           var impPct = Number((MathEngine.americanToImplied(retOdds) * 100).toFixed(1));
           var modPct = Number.isFinite(Number(j.model_prob_pct)) ? Number(j.model_prob_pct) : c.consensus_fair_pct;
           var exactEdge = Number((modPct - impPct).toFixed(1));
 
-          // Merge Scout + Sniper sources cleanly
           var allSrc = (res.sources || []).concat(scout ? (scout.sources || []) : []);
           var uniqSrc = [];
           var seenUri = {};
@@ -2497,14 +3333,16 @@
             }
           }
 
-          // Hard Chalk Spread Rejection (NEVER rejects Totals or +20 Underdogs)
           if (MathEngine.isForbiddenChalkSpread(retMkt, retLine, retPlay)) {
             Store.log('[CHALK SPREAD BLOCKED POST-AUDIT] | ' + g.matchup + ' -> ' + retPlay);
             return {
               id: g.id,
+              home_team: g.home_team,
+              away_team: g.away_team,
               matchup: g.matchup,
               commence_time: g.commence_time,
               tip_label: g.tip_label,
+              bucket: fin.bucket,
               market: retMkt,
               line: retLine,
               best_play: retPlay,
@@ -2531,9 +3369,12 @@
           var passed = exactEdge >= Store.vault.minEdge;
           return {
             id: g.id,
+            home_team: g.home_team,
+            away_team: g.away_team,
             matchup: g.matchup,
             commence_time: g.commence_time,
             tip_label: g.tip_label,
+            bucket: fin.bucket,
             market: retMkt,
             line: retLine,
             best_play: retPlay,
@@ -2557,7 +3398,7 @@
           };
         }
 
-        async function runQuickOddsOnly() {
+        async function runQuickOddsOnly(isClvOnly) {
           if (running) return;
           if (!Store.vault.oddsApiKey) {
             UI.toast('Add The Odds API Key in Setup & Bridge.', 'warn');
@@ -2567,7 +3408,7 @@
 
           running = true;
           abortCtrl = new AbortController();
-          UI.setRunning(true, 'Quick Odds (2s)');
+          UI.setRunning(true, isClvOnly ? 'CLV Snapshot' : 'Quick Odds (2s)');
           startTimer();
           UI.setProgress(15, 'Fetching 2-credit US multi-book odds...');
           UI.setStage('1', 'active', 'Fetching...');
@@ -2578,7 +3419,7 @@
           try {
             var res1 = await OddsClient.fetchPreTipGames(abortCtrl.signal);
             UI.setStage('1', 'done', res1.games.length + ' pre-tip');
-            Store.log('Quick Odds Stage 1 OK: ' + res1.games.length + ' pre-tip | Excluded: ' + res1.excludedStarted + ' started, ' + res1.excludedWindow + ' out-of-window | Credits left: ' + res1.remaining);
+            var clvUpdated = LedgerManager.snapshotClosingLinesFromMap(res1.allPreTipMap);
 
             UI.setProgress(75, 'Solving US Power de-vig in JS...');
             UI.setStage('2A', 'active', 'Computing...');
@@ -2587,13 +3428,19 @@
             Store.saveCard();
 
             UI.setStage('2A', 'done', res2A.elapsedMs.toFixed(1) + 'ms');
-            UI.setProgress(100, 'Quick Odds Table ready (' + res2A.top10Table.length + ' outliers)');
-            Store.log('Stage 2A JS Math (' + res2A.elapsedMs.toFixed(1) + 'ms): Blocked ' + res2A.blockedChalkSpreads + ' chalk spreads <= -20.0 | Preserved ' + res2A.preservedTotals + ' totals & ' + res2A.preservedDogs + ' +20 dogs.');
+            UI.setProgress(100, 'Ready (' + res2A.top10Table.length + ' outliers | ' + clvUpdated + ' CLV updated)');
+            Store.log('Quick Odds OK: ' + res1.games.length + ' pre-tip | CLV updated on ' + clvUpdated + ' open pick(s) | Credits left: ' + res1.remaining);
             UI.renderAll();
-            UI.toast('Live Odds Table ready! Tap Copy Live Odds Table.');
+
+            if (isClvOnly) {
+              UI.toast('CLV Snapshot updated ' + clvUpdated + ' open pre-tip pick(s).');
+              UI.showLedgerOutput('✓ Snapshot Closing Lines complete: Updated US Power Fair & CLV on ' + clvUpdated + ' open pre-tip pick(s). (Credits left: ' + res1.remaining + ')');
+            } else {
+              UI.toast('Live Odds Table ready' + (clvUpdated ? ' (+' + clvUpdated + ' CLV updated)' : '') + '!');
+            }
           } catch (err) {
             UI.setStage('1', 'fail', 'Error');
-            if (window.__showFatalError) window.__showFatalError('Quick Odds Error: ' + err.message);
+            if (window.__showFatalError) window.__showFatalError('Odds Fetch Error: ' + err.message);
           } finally {
             running = false;
             abortCtrl = null;
@@ -2631,10 +3478,10 @@
           Store.log('=== START ' + BUILD + ' SCOUT & SNIPER SCAN (' + Store.vault.slateWindow.toUpperCase() + ') ===');
 
           try {
-            // STAGE 1: US MULTI-BOOK ODDS (2 CREDITS)
             var res1 = await OddsClient.fetchPreTipGames(signal);
             UI.setStage('1', 'done', res1.games.length + ' pre-tip');
-            Store.log('Stage 1 OK (' + res1.latencyMs + 'ms): ' + res1.games.length + ' pre-tip | Excluded: ' + res1.excludedStarted + ' started, ' + res1.excludedWindow + ' out-of-window, ' + res1.excludedNoDk + ' no-DK | Credits left: ' + res1.remaining);
+            var clvUpdated = LedgerManager.snapshotClosingLinesFromMap(res1.allPreTipMap);
+            Store.log('Stage 1 OK (' + res1.latencyMs + 'ms): ' + res1.games.length + ' pre-tip | CLV updated: ' + clvUpdated + ' | Excluded: ' + res1.excludedStarted + ' started, ' + res1.excludedWindow + ' out-of-window | Credits left: ' + res1.remaining);
 
             if (!res1.games.length) {
               UI.setProgress(100, 'No pre-tip games in selected window.');
@@ -2642,7 +3489,6 @@
               return;
             }
 
-            // STAGE 2A: INSTANT JS POWER DE-VIG & TOP-8 TWO-BUCKET SELECTION
             UI.setStage('2A', 'active', 'Power de-vig...');
             UI.setProgress(18, 'Stage 2A: Solving US Power de-vig across all books...');
             var res2A = MathEngine.evaluateGames(res1.games);
@@ -2663,7 +3509,6 @@
               return;
             }
 
-            // STAGE 2B: PARALLEL FAST SCOUT (4x CONCURRENCY, gemini-3.8-flash)
             UI.setConcurrency('4× Scout');
             UI.setStage('2B', 'active', '0/' + finalists.length + ' (4×)');
             UI.setProgress(25, 'Stage 2B: Running 4× Parallel Flash Scout on Top ' + finalists.length + '...');
@@ -2680,7 +3525,6 @@
 
             if (signal.aborted) throw new Error('Scan cancelled by user');
 
-            // Promotion Gate: prelim_edge >= 2.5% OR major_catalyst === true (cap Top 4, min Top 2 if any >= 1.5%)
             var validScouts = scoutResults.filter(Boolean);
             var sortedScouts = validScouts.slice().sort(function (a, b) {
               if (a.major_catalyst !== b.major_catalyst) return a.major_catalyst ? -1 : 1;
@@ -2706,15 +3550,17 @@
               Store.card.finalistsById[promoted[pi].fin.id].scoutCache = promoted[pi];
             }
 
-            // Log non-promoted finalists cleanly as "Scout Passed"
             for (var si = 0; si < validScouts.length; si++) {
               var sc = validScouts[si];
               if (!promotedIds[sc.fin.id]) {
                 Store.upsertAudit({
                   id: sc.fin.id,
+                  home_team: sc.fin.game.home_team,
+                  away_team: sc.fin.game.away_team,
                   matchup: sc.fin.game.matchup,
                   commence_time: sc.fin.game.commence_time,
                   tip_label: sc.fin.game.tip_label,
+                  bucket: sc.fin.bucket,
                   market: sc.market,
                   line: sc.line,
                   best_play: sc.selection,
@@ -2751,7 +3597,6 @@
               return;
             }
 
-            // STAGE 3: PARALLEL DEEP CONTRARIAN SNIPER (3x CONCURRENCY, gemini-4-argon)
             UI.setConcurrency('3× Sniper');
             UI.setStage('3', 'active', '0/' + promoted.length + ' (3×)');
             UI.setProgress(60, 'Stage 3: Running 3× Parallel Argon Contrarian Sniper on ' + promoted.length + ' contenders...');
@@ -2761,10 +3606,15 @@
               var rec = await runSniperOne(sc.fin, sc, signal);
               sniperDone++;
 
-              // Incremental Auto-Save immediately as each game finishes
               Store.upsertAudit(rec);
               Store.upsertVerified(rec);
               Store.saveCard();
+
+              // Auto-log Verified Card plays immediately into Immutable Pick Ledger
+              if (Store.card.verified.length) {
+                var currentStakes = MathEngine.computeStakes(Store.card.verified);
+                LedgerManager.recordVerifiedBatch(Store.card.verified, currentStakes);
+              }
               UI.renderAll();
 
               UI.setStage('3', 'active', sniperDone + '/' + promoted.length + ' (3×)');
@@ -2774,9 +3624,9 @@
             }, signal);
 
             UI.setStage('3', 'done', Store.card.verified.length + ' Verified');
-            UI.setProgress(100, 'Complete: ' + Store.card.verified.length + ' verified play(s)');
+            UI.setProgress(100, 'Complete: ' + Store.card.verified.length + ' verified play(s) logged to Ledger');
             Store.log('=== SCAN COMPLETE in ' + ((Date.now() - startMs) / 1000).toFixed(1) + 's: ' + Store.card.verified.length + ' Verified ===');
-            UI.toast('Scan complete: ' + Store.card.verified.length + ' verified play(s).');
+            UI.toast('Scan complete: ' + Store.card.verified.length + ' verified play(s)' + (Store.card.verified.length ? ' saved to Ledger!' : '.'));
           } catch (err) {
             var msg = err && err.message ? err.message : String(err);
             UI.setStage('3', 'fail', 'Stopped');
@@ -2830,6 +3680,9 @@
               Store.upsertAudit(rec);
               Store.upsertVerified(rec);
               Store.saveCard();
+              if (Store.card.verified.length) {
+                LedgerManager.recordVerifiedBatch(Store.card.verified, MathEngine.computeStakes(Store.card.verified));
+              }
               UI.renderAll();
               UI.setStage('3', 'active', 'Retry ' + done + '/' + targets.length);
               UI.setProgress(25 + Math.round((done / targets.length) * 75), 'Retried ' + done + '/' + targets.length + '...');
@@ -2865,7 +3718,7 @@
       })();
 
       // =========================================================================
-      // MODULE 6: UI (RENDERING, 3-WAY TESTER, GITHUB DEPLOY, EVENT BINDINGS)
+      // MODULE 7: UI (SCANNER, LEDGER & GRADER, SETUP, 3-WAY TESTER, GH DEPLOY)
       // =========================================================================
       var UI = (function () {
         var toastTimer = null;
@@ -2879,8 +3732,16 @@
           toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3200);
         }
 
+        function showLedgerOutput(msg) {
+          var box = $('ledgerActionOutput');
+          if (!box) return;
+          box.textContent = String(msg || '');
+          box.classList.remove('hidden');
+        }
+
         function switchTab(tabId) {
           if ($('tabScanner')) $('tabScanner').classList.toggle('hidden', tabId !== 'tabScanner');
+          if ($('tabLedger')) $('tabLedger').classList.toggle('hidden', tabId !== 'tabLedger');
           if ($('tabSetup')) $('tabSetup').classList.toggle('hidden', tabId !== 'tabSetup');
           var btns = document.querySelectorAll('.nav-btn');
           for (var i = 0; i < btns.length; i++) {
@@ -2921,6 +3782,7 @@
           if ($('statDailyBudget')) $('statDailyBudget').value = v.dailyBudget.toFixed(2);
           if ($('statMaxStake')) $('statMaxStake').value = v.maxStake.toFixed(2);
           if ($('statMinEdge')) $('statMinEdge').value = v.minEdge.toFixed(1);
+          if ($('chkAutoBankroll')) $('chkAutoBankroll').checked = !!v.autoAdjustBankroll;
           if ($('inpOddsApiKey')) $('inpOddsApiKey').value = v.oddsApiKey;
           if ($('inpGeminiApiKey')) $('inpGeminiApiKey').value = v.geminiApiKey;
           if ($('inpGhRepo')) $('inpGhRepo').value = v.githubRepo;
@@ -2935,6 +3797,115 @@
           if (!ta || !pill) return;
           var kb = (new TextEncoder().encode(ta.value).length / 1024).toFixed(1);
           pill.textContent = ta.value.length.toLocaleString() + ' chars • ' + kb + ' KB';
+        }
+
+        function renderLedger() {
+          var stats = LedgerManager.getStats();
+          var allPicks = LedgerManager.getAll();
+          var filter = LedgerManager.getFilter();
+
+          if ($('navLedgerOpenCount')) $('navLedgerOpenCount').textContent = String(stats.openCount);
+          if ($('kpiRecord')) $('kpiRecord').textContent = stats.wins + '-' + stats.losses + '-' + stats.pushes;
+          if ($('kpiWinPct')) $('kpiWinPct').textContent = stats.winPct.toFixed(1) + '%';
+
+          if ($('kpiNetPnl')) {
+            $('kpiNetPnl').textContent = (stats.netPnl >= 0 ? '+$' : '-$') + Math.abs(stats.netPnl).toFixed(2);
+            $('kpiNetPnl').style.color = stats.netPnl > 0 ? 'var(--emerald-bright)' : (stats.netPnl < 0 ? 'var(--red-bright)' : '#fff');
+          }
+          if ($('kpiRoi')) {
+            $('kpiRoi').textContent = (stats.roiPct >= 0 ? '+' : '') + stats.roiPct.toFixed(1) + '%';
+            $('kpiRoi').style.color = stats.roiPct > 0 ? 'var(--emerald-bright)' : (stats.roiPct < 0 ? 'var(--red-bright)' : '#fff');
+          }
+          if ($('kpiAvgClv')) {
+            $('kpiAvgClv').textContent = (stats.avgClv >= 0 ? '+' : '') + stats.avgClv.toFixed(2) + '%';
+            $('kpiAvgClv').style.color = stats.avgClv >= 0 ? 'var(--emerald-bright)' : 'var(--amber-bright)';
+          }
+          if ($('kpiOpenRisk')) $('kpiOpenRisk').textContent = '$' + stats.openRisk.toFixed(2);
+
+          if ($('cntLedgerAll')) $('cntLedgerAll').textContent = String(stats.totalReal);
+          if ($('cntLedgerOpen')) $('cntLedgerOpen').textContent = String(stats.openCount);
+          if ($('cntLedgerSettled')) $('cntLedgerSettled').textContent = String(stats.settledCount);
+          if ($('cntLedgerNear')) $('cntLedgerNear').textContent = String(stats.nearMissCount);
+
+          var syncPill = $('ledgerSyncPill');
+          if (syncPill) {
+            var lbl = LedgerManager.getLastSyncLabel();
+            syncPill.textContent = lbl;
+            syncPill.className = 'pill ' + (lbl.indexOf('Synced') === 0 ? 'pill-emerald' : 'pill-slate');
+          }
+
+          var fBtns = document.querySelectorAll('[data-ledger-filter]');
+          for (var f = 0; f < fBtns.length; f++) {
+            fBtns[f].classList.toggle('active', fBtns[f].getAttribute('data-ledger-filter') === filter);
+          }
+
+          var filtered = allPicks.filter(function (p) {
+            if (filter === 'nearmiss') return !!p.is_near_miss;
+            if (p.is_near_miss) return false;
+            if (filter === 'open') return p.status === 'open';
+            if (filter === 'settled') return p.status !== 'open';
+            return true;
+          });
+
+          var listEl = $('ledgerListContainer');
+          if (!listEl) return;
+
+          if (!filtered.length) {
+            listEl.innerHTML = '<div class="empty-card">' +
+              '<h3>No Picks in This Ledger View</h3>' +
+              '<p>Verified Card plays auto-log here after Stage 3, or tap <strong>+ Log Near-Miss</strong> in the Audit Tray / <strong>+ Manual Bet</strong> above.</p>' +
+            '</div>';
+            return;
+          }
+
+          var html = '';
+          for (var i = 0; i < filtered.length; i++) {
+            var p = filtered[i];
+            var stCls = p.status === 'win' ? 'status-win' : (p.status === 'loss' ? 'status-loss' : (p.status === 'push' ? 'status-push' : ''));
+            var stPillCls = p.status === 'win' ? 'pill-emerald' : (p.status === 'loss' ? 'pill-red' : (p.status === 'push' ? 'pill-amber' : 'pill-cyan'));
+            var clvVal = Number(p.clv_pct) || 0;
+            var clvPillCls = clvVal >= 0.5 ? 'pill-emerald' : (clvVal < -0.5 ? 'pill-red' : 'pill-slate');
+            var pnlVal = Number(p.pnl) || 0;
+            var pnlStr = p.status === 'open'
+              ? ('Risk $' + Number(p.stake || 0).toFixed(2))
+              : ((pnlVal >= 0 ? '+$' : '-$') + Math.abs(pnlVal).toFixed(2));
+            var pnlColor = p.status === 'win' ? 'var(--emerald-bright)' : (p.status === 'loss' ? 'var(--red-bright)' : '#cbd5e1');
+
+            html += '<article class="ledger-row ' + stCls + '">' +
+              '<div class="ledger-row-top">' +
+                '<div>' +
+                  '<div class="play-matchup">' + escapeHtml(p.matchup) + ' &bull; <span class="play-tip-tag">' + escapeHtml(p.tip_label || p.slate_date) + '</span></div>' +
+                  '<div class="play-line-row">' +
+                    '<span style="font-size:15px;font-weight:900;color:#fff;">' + escapeHtml(p.selection) + '</span>' +
+                    '<span class="odds-chip">' + escapeHtml(fmtOdds(p.open_dk_odds)) + '</span>' +
+                    (p.is_near_miss ? '<span class="pill pill-amber">Near-Miss</span>' : '') +
+                  '</div>' +
+                '</div>' +
+                '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">' +
+                  '<span class="pill ' + stPillCls + '">' + escapeHtml(p.status.toUpperCase()) + ' &bull; ' + pnlStr + '</span>' +
+                  '<span class="pill ' + clvPillCls + '">CLV ' + (clvVal >= 0 ? '+' : '') + clvVal.toFixed(2) + '%</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="ledger-metrics">' +
+                '<div><span style="color:var(--text-muted);">OPEN FAIR:</span> <strong>' + Number(p.open_us_fair || 0).toFixed(1) + '%</strong></div>' +
+                '<div><span style="color:var(--text-muted);">CLOSE FAIR:</span> <strong>' + Number(p.close_us_fair || 0).toFixed(1) + '%</strong></div>' +
+                '<div><span style="color:var(--text-muted);">MODEL EDGE:</span> <strong style="color:var(--cyan);">+' + Number(p.final_edge || 0).toFixed(1) + '%</strong></div>' +
+                '<div><span style="color:var(--text-muted);">STAKE:</span> <strong style="color:' + pnlColor + ';">$' + Number(p.stake || 0).toFixed(2) + '</strong></div>' +
+              '</div>' +
+              (p.final_score ? '<div class="mono" style="font-size:10.5px;color:#a7f3d0;">Final: ' + escapeHtml(p.final_score) + '</div>' : '') +
+              '<div class="ledger-actions">' +
+                '<span class="mono" style="font-size:10px;color:var(--text-muted);">' + escapeHtml(p.bucket || '') + ' &bull; ' + escapeHtml(p.engine || '') + (p.is_fallback ? ' (FB)' : '') + '</span>' +
+                '<div class="grade-pill-group">' +
+                  '<button type="button" class="grade-btn' + (p.status === 'win' ? ' active-win' : '') + '" data-grade-id="' + escapeHtml(p.pick_id) + '" data-grade-val="win">W</button>' +
+                  '<button type="button" class="grade-btn' + (p.status === 'loss' ? ' active-loss' : '') + '" data-grade-id="' + escapeHtml(p.pick_id) + '" data-grade-val="loss">L</button>' +
+                  '<button type="button" class="grade-btn' + (p.status === 'push' ? ' active-push' : '') + '" data-grade-id="' + escapeHtml(p.pick_id) + '" data-grade-val="push">P</button>' +
+                  '<button type="button" class="grade-btn' + (p.status === 'void' ? ' active-void' : '') + '" data-grade-id="' + escapeHtml(p.pick_id) + '" data-grade-val="void">Void</button>' +
+                  '<button type="button" class="grade-btn del-btn" data-del-pick="' + escapeHtml(p.pick_id) + '" title="Delete">&times;</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>';
+          }
+          listEl.innerHTML = html;
         }
 
         function renderAll() {
@@ -2952,13 +3923,11 @@
           if ($('statAvgEdgeSub')) $('statAvgEdgeSub').textContent = 'Avg +' + avgEdge.toFixed(1) + '%';
           if ($('navVerifiedCount')) $('navVerifiedCount').textContent = String(verified.length);
 
-          // Window toggle
           var wBtns = document.querySelectorAll('[data-window]');
           for (var w = 0; w < wBtns.length; w++) {
             wBtns[w].classList.toggle('active', wBtns[w].getAttribute('data-window') === v.slateWindow);
           }
 
-          // Hybrid Bridge bar
           if ($('hybridBridgeBar')) {
             $('hybridBridgeBar').classList.toggle('hidden', !top10.length);
             if ($('hybridBridgeSub') && top10.length) {
@@ -2966,19 +3935,17 @@
             }
           }
 
-          // Verified Card header
           if ($('slateDatePill')) $('slateDatePill').textContent = Store.card.slateDate + ' • ' + v.slateWindow.replace('_', ' ').toUpperCase();
           if ($('verifiedHeaderTitle')) {
             $('verifiedHeaderTitle').textContent = "Today's Verified Card (>" + v.minEdge.toFixed(1) + '% Edge) — ' + verified.length + (verified.length === 1 ? ' Play' : ' Plays');
           }
 
-          // Verified Card list
           var vList = $('verifiedCardList');
           if (vList) {
             if (!verified.length) {
               vList.innerHTML = '<div class="empty-card">' +
                 '<h3>No Verified Plays Above &gt;' + v.minEdge.toFixed(1) + '% Edge</h3>' +
-                '<p>Tap <strong>Run Scout &amp; Sniper Scan</strong> (~60s) or <strong>Quick Odds Table (2s)</strong>. Check the Audit Tray below for Scout &amp; Sniper near-misses.</p>' +
+                '<p>Tap <strong>Run Scout &amp; Sniper Scan</strong> (~60s) or <strong>Quick Odds Table (2s)</strong>. Any Verified plays auto-log to <strong>Ledger &amp; Grader</strong>.</p>' +
               '</div>';
             } else {
               var vHtml = '';
@@ -3028,7 +3995,7 @@
             }
           }
 
-          // Audit Tray
+          // Audit Tray (with + Log Near-Miss counterfactual button)
           if ($('auditCountBadge')) $('auditCountBadge').textContent = String(audit.length);
           var retryables = Pipeline.getRetryables();
           if ($('retryToolbar')) {
@@ -3052,6 +4019,9 @@
                 var scoutTxt = item.scout_edge_pct !== null && item.scout_edge_pct !== undefined
                   ? ((item.scout_edge_pct >= 0 ? '+' : '') + Number(item.scout_edge_pct).toFixed(1) + '%') : '--';
                 var sniperTxt = badge === 'Scout Passed' ? '--' : ((Number(item.edge_pct) >= 0 ? '+' : '') + Number(item.edge_pct || 0).toFixed(1) + '%');
+                var nearBtn = item.status !== 'verified'
+                  ? '<button type="button" class="btn btn-xs btn-cyan" data-log-nearmiss="' + escapeHtml(item.id) + '">+ Log Near-Miss</button>'
+                  : '<span class="pill pill-emerald">&#10003; In Ledger</span>';
 
                 aHtml += '<div class="audit-card">' +
                   '<div class="audit-top">' +
@@ -3059,8 +4029,8 @@
                       '<div style="font-size:12px;font-weight:800;color:#fff;">' + escapeHtml(item.matchup) + ' &bull; <span class="mono" style="color:var(--cyan);font-size:10.5px;">' + escapeHtml(item.tip_label || 'EST') + '</span></div>' +
                       '<div class="mono" style="font-size:10.5px;color:var(--text-dim);">[' + escapeHtml(item.market || 'mkt') + '] ' + escapeHtml(item.best_play) + ' (' + escapeHtml(fmtOdds(item.dk_odds)) + ') &bull; ' + escapeHtml(item.model_used || '') + ' (' + escapeHtml(item.latency_sec || '0s') + ')</div>' +
                     '</div>' +
-                    '<div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;">' +
-                      '<span class="pill ' + cls + '">' + escapeHtml(badge) + '</span>' + fb +
+                    '<div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;align-items:center;">' +
+                      '<span class="pill ' + cls + '">' + escapeHtml(badge) + '</span>' + fb + nearBtn +
                     '</div>' +
                   '</div>' +
                   '<div class="audit-meta-row">' +
@@ -3074,6 +4044,8 @@
               aList.innerHTML = aHtml;
             }
           }
+
+          renderLedger();
         }
 
         // 3-Way API Tester
@@ -3220,14 +4192,12 @@
         }
 
         function bindEvents() {
-          // Error banner dismiss
           if ($('btnDismissError')) {
             $('btnDismissError').addEventListener('click', function () {
               if ($('errorBanner')) $('errorBanner').classList.add('hidden');
             });
           }
 
-          // Header API dot & bottom nav tabs
           if ($('btnApiStatus')) $('btnApiStatus').addEventListener('click', function () { switchTab('tabSetup'); });
           var navBtns = document.querySelectorAll('.nav-btn');
           for (var n = 0; n < navBtns.length; n++) {
@@ -3261,7 +4231,7 @@
 
           // Scanner CTA Buttons
           if ($('btnRunFull')) $('btnRunFull').addEventListener('click', Pipeline.runFullScan);
-          if ($('btnQuickOdds')) $('btnQuickOdds').addEventListener('click', Pipeline.runQuickOddsOnly);
+          if ($('btnQuickOdds')) $('btnQuickOdds').addEventListener('click', function () { Pipeline.runQuickOddsOnly(false); });
           if ($('btnStopScan')) $('btnStopScan').addEventListener('click', Pipeline.stop);
           if ($('btnRetryFailed')) $('btnRetryFailed').addEventListener('click', Pipeline.retryTimedOutOrFallback);
 
@@ -3296,7 +4266,7 @@
             });
           }
 
-          // Collapsible Audit Tray
+          // Collapsible Audit Tray + Delegated + Log Near-Miss click
           if ($('btnToggleAudit')) {
             $('btnToggleAudit').addEventListener('click', function () {
               var wrap = $('auditTrayWrap');
@@ -3306,7 +4276,161 @@
             });
           }
 
-          // Setup Tab: Mask toggles & Save Vault
+          if ($('auditTrayList')) {
+            $('auditTrayList').addEventListener('click', function (e) {
+              var btn = e.target.closest('[data-log-nearmiss]');
+              if (!btn) return;
+              var id = btn.getAttribute('data-log-nearmiss');
+              var item = null;
+              for (var i = 0; i < Store.card.auditLog.length; i++) {
+                if (Store.card.auditLog[i].id === id) { item = Store.card.auditLog[i]; break; }
+              }
+              if (!item) return;
+              LedgerManager.recordPick(item, { stake: 0, isNearMiss: true });
+              renderLedger();
+              toast('Logged Near-Miss to Ledger for counterfactual tracking.');
+            });
+          }
+
+          // ==================== TAB 2: LEDGER & GRADER EVENTS ====================
+          if ($('btnGradeScores')) {
+            $('btnGradeScores').addEventListener('click', async function () {
+              var btn = $('btnGradeScores');
+              btn.disabled = true;
+              showLedgerOutput('Fetching completed CBB scores (daysFrom=3, 2 credits)...');
+              try {
+                var r = await LedgerManager.gradeCompletedGames();
+                renderAll();
+                showLedgerOutput('✓ Grading complete: Settled ' + r.graded + ' of ' + r.openTotal + ' open pick(s). (Odds API credits left: ' + r.remaining + ')');
+                toast('Graded ' + r.graded + ' completed game(s)!');
+              } catch (err) {
+                showLedgerOutput('✗ Auto-Grade Failed: ' + err.message);
+                toast('Auto-grade failed.', 'err');
+              } finally {
+                btn.disabled = false;
+              }
+            });
+          }
+
+          if ($('btnSnapshotClv')) {
+            $('btnSnapshotClv').addEventListener('click', function () {
+              Pipeline.runQuickOddsOnly(true);
+            });
+          }
+
+          if ($('btnSyncLedgerGh')) {
+            $('btnSyncLedgerGh').addEventListener('click', async function () {
+              var btn = $('btnSyncLedgerGh');
+              btn.disabled = true;
+              showLedgerOutput('Fetching & deep-merging ledger.json with GitHub...');
+              try {
+                var r = await LedgerManager.syncWithGitHub();
+                renderLedger();
+                showLedgerOutput('✓ GitHub Ledger Sync complete: Merged ' + r.total + ' total pick(s) (remote had ' + r.remoteCount + ') to ledger.json.');
+                toast('Ledger synced to GitHub (' + r.total + ' picks)!');
+              } catch (err) {
+                showLedgerOutput('✗ GitHub Ledger Sync Failed: ' + err.message);
+                toast('Ledger sync failed.', 'err');
+              } finally {
+                btn.disabled = false;
+              }
+            });
+          }
+
+          if ($('chkAutoBankroll')) {
+            $('chkAutoBankroll').addEventListener('change', function () {
+              Store.vault.autoAdjustBankroll = !!this.checked;
+              Store.saveVault();
+              toast('Auto-adjust bankroll: ' + (Store.vault.autoAdjustBankroll ? 'ON' : 'OFF'));
+            });
+          }
+
+          if ($('btnExportLedger')) {
+            $('btnExportLedger').addEventListener('click', function () {
+              var json = JSON.stringify({ schema: 'cbb_ledger_v1', exported_at: new Date().toISOString(), picks: LedgerManager.getAll() }, null, 2);
+              copyTextSafe(json).then(function (ok) {
+                toast(ok ? 'Ledger JSON copied to clipboard!' : 'Copy failed.', ok ? '' : 'err');
+              });
+            });
+          }
+
+          // Ledger filter pills
+          var lfBtns = document.querySelectorAll('[data-ledger-filter]');
+          for (var lf = 0; lf < lfBtns.length; lf++) {
+            lfBtns[lf].addEventListener('click', function () {
+              LedgerManager.setFilter(this.getAttribute('data-ledger-filter') || 'all');
+              renderLedger();
+            });
+          }
+
+          // Delegated Manual Grade / Delete buttons in Ledger list
+          if ($('ledgerListContainer')) {
+            $('ledgerListContainer').addEventListener('click', function (e) {
+              var gBtn = e.target.closest('[data-grade-id]');
+              if (gBtn) {
+                var pid = gBtn.getAttribute('data-grade-id');
+                var val = gBtn.getAttribute('data-grade-val');
+                LedgerManager.setPickStatus(pid, val);
+                renderAll();
+                toast('Marked pick as ' + val.toUpperCase() + '.');
+                return;
+              }
+              var dBtn = e.target.closest('[data-del-pick]');
+              if (dBtn) {
+                var delId = dBtn.getAttribute('data-del-pick');
+                LedgerManager.deletePick(delId);
+                renderAll();
+                toast('Removed pick from ledger.', 'warn');
+              }
+            });
+          }
+
+          // Manual Bet Modal
+          function closeManualModal() { if ($('manualBetModal')) $('manualBetModal').classList.add('hidden'); }
+          if ($('btnOpenManualBet')) {
+            $('btnOpenManualBet').addEventListener('click', function () {
+              if ($('manualBetModal')) $('manualBetModal').classList.remove('hidden');
+            });
+          }
+          if ($('btnCloseManualModal')) $('btnCloseManualModal').addEventListener('click', closeManualModal);
+          if ($('btnCancelManualModal')) $('btnCancelManualModal').addEventListener('click', closeManualModal);
+          if ($('btnSaveManualBet')) {
+            $('btnSaveManualBet').addEventListener('click', function () {
+              var matchup = ($('mbMatchup').value || '').trim();
+              var selection = ($('mbSelection').value || '').trim();
+              if (!matchup || !selection) {
+                toast('Enter both Matchup and Selection.', 'warn');
+                return;
+              }
+              var mkt = $('mbMarket').value || 'totals';
+              var odds = Number($('mbOdds').value) || -110;
+              var stake = clamp($('mbStake').value, 0.5, 100000, 25.00);
+              var modProb = clamp($('mbModelProb').value, 1, 99, 57.5);
+              var usFair = clamp($('mbUsFair').value, 1, 99, 51.5);
+              var imp = Number((MathEngine.americanToImplied(odds) * 100).toFixed(1));
+
+              LedgerManager.recordPick({
+                id: 'manual-' + Date.now(),
+                matchup: matchup,
+                tip_label: todayEstStr() + ' (Manual)',
+                market: mkt,
+                best_play: selection,
+                dk_odds: odds,
+                dk_implied_pct: imp,
+                consensus_fair_pct: usFair,
+                model_prob_pct: modProb,
+                edge_pct: Number((modProb - imp).toFixed(1)),
+                bucket: 'Manual Entry',
+                model_used: 'Manual'
+              }, { stake: stake, isNearMiss: false });
+
+              closeManualModal();
+              renderLedger();
+              toast('Manual bet added to Ledger.');
+            });
+          }
+
+          // ==================== TAB 3: SETUP & BRIDGE EVENTS ====================
           var maskBtns = document.querySelectorAll('[data-toggle-mask]');
           for (var m = 0; m < maskBtns.length; m++) {
             maskBtns[m].addEventListener('click', function () {
@@ -3332,13 +4456,11 @@
             });
           }
 
-          // 3-Way API Tester buttons
           if ($('btnTestAll3')) $('btnTestAll3').addEventListener('click', function () { runApiTest('all'); });
           if ($('btnTestOdds')) $('btnTestOdds').addEventListener('click', function () { runApiTest('odds'); });
           if ($('btnTestGemini')) $('btnTestGemini').addEventListener('click', function () { runApiTest('gemini'); });
           if ($('btnTestGitHub')) $('btnTestGitHub').addEventListener('click', function () { runApiTest('github'); });
 
-          // GitHub Direct Deploy controls
           if ($('txtGhCode')) $('txtGhCode').addEventListener('input', updateCodeStats);
           if ($('btnCopySource')) {
             $('btnCopySource').addEventListener('click', function () {
@@ -3359,7 +4481,6 @@
           }
           if ($('btnPushGitHub')) $('btnPushGitHub').addEventListener('click', pushGitHub);
 
-          // Telemetry Copy & Clear Cache Modal
           if ($('btnCopyTelemetry')) {
             $('btnCopyTelemetry').addEventListener('click', function () {
               copyTextSafe(Store.logs.join('\n')).then(function (ok) {
@@ -3380,12 +4501,14 @@
 
         return {
           toast: toast,
+          showLedgerOutput: showLedgerOutput,
           switchTab: switchTab,
           setRunning: setRunning,
           setConcurrency: setConcurrency,
           setProgress: setProgress,
           setStage: setStage,
           syncInputsFromVault: syncInputsFromVault,
+          renderLedger: renderLedger,
           renderAll: renderAll,
           bindEvents: bindEvents
         };
@@ -3397,14 +4520,14 @@
       document.addEventListener('DOMContentLoaded', function () {
         Store.loadAndMigrateVaultSafe();
         Store.loadCard();
+        LedgerManager.load();
         Store.pruneStartedPlays(true);
         UI.syncInputsFromVault();
         UI.bindEvents();
         UI.renderAll();
 
-        Store.log('[' + BUILD + ' Boot] Scout & Sniper Parallel Engine ready. Window: ' + Store.vault.slateWindow.toUpperCase() + '.');
+        Store.log('[' + BUILD + ' Boot] Scout & Sniper + Pick Ledger (' + LedgerManager.getAll().length + ' picks) ready.');
 
-        // Layer 3 Auto-Prune every 60 seconds
         setInterval(function () {
           if (Store.pruneStartedPlays(false) > 0) UI.renderAll();
         }, 60000);
