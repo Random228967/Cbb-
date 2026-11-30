@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 
 const env = process.env;
-const SCHEDULE_MODES = { '0 13 * * *': 'grade', '30 16 * * *': 'scan' };
+const SCHEDULE_MODES = { '17 12 * * *': 'grade', '23 15 * * *': 'scan', '0 13 * * *': 'grade', '30 16 * * *': 'scan' };
 const MODE = env.MODE_INPUT || SCHEDULE_MODES[env.SCHEDULE] || (env.SCHEDULE ? 'snapshot' : 'scan');
 const REPO = env.GITHUB_REPOSITORY, TOKEN = env.GITHUB_TOKEN, BRANCH = env.GITHUB_REF_NAME || 'main';
 const RESERVE = Number(env.CREDIT_RESERVE || 100);

@@ -2,12 +2,13 @@
 name: CBB auto-run
 on:
   schedule:
-    - cron: '0 13 * * *'     # 8:00 AM ET   grade last night's games
-    - cron: '30 16 * * *'    # 11:30 AM ET  scan today's slate (+ Gemini news check)
-    - cron: '30 18 * * 0,6'  # 1:30 PM ET   closing lines (weekends)
-    - cron: '30 20 * * 0,6'  # 3:30 PM ET   closing lines (weekends)
-    - cron: '30 23 * * *'    # 6:30 PM ET   closing lines
-    - cron: '30 1 * * *'     # 8:30 PM ET   closing lines
+    # Odd minutes on purpose: GitHub delays runs most at :00 and :30. Runs can still start up to ~1h late.
+    - cron: '17 12 * * *'    # 7:17 AM ET   grade last night's games
+    - cron: '23 15 * * *'    # 10:23 AM ET  scan today's slate (+ Gemini news check)
+    - cron: '47 16 * * 0,6'  # 11:47 AM ET  closing lines (weekends)
+    - cron: '47 18 * * 0,6'  # 1:47 PM ET   closing lines (weekends)
+    - cron: '47 22 * * *'    # 5:47 PM ET   closing lines (7 PM tips)
+    - cron: '47 0 * * *'     # 7:47 PM ET   closing lines (9 PM tips)
   workflow_dispatch:
     inputs:
       mode:
@@ -25,10 +26,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
       - name: Run engine
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
