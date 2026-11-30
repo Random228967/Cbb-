@@ -4,16 +4,9 @@ jobs:
   c:
     runs-on: ubuntu-latest
     steps:
-      - env: { K: "${{ secrets.EXA_API_KEY }}" }
-        run: |
+      - run: |
           O=https://random228967.github.io
-          for H in "content-type,x-api-key" "content-type,authorization" "content-type"; do
-            echo "== preflight headers: $H"
-            curl -s -o /dev/null -D - -X OPTIONS https://api.exa.ai/search -H "Origin: $O" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: $H" | grep -iE "^HTTP|access-control"
-          done
-          echo "== POST x-api-key"
-          curl -s -D - -o /tmp/b1 -X POST https://api.exa.ai/search -H "Origin: $O" -H "content-type: application/json" -H "x-api-key: $K" -d '{"query":"Duke basketball","numResults":1}' | grep -iE "^HTTP|access-control"; head -c 200 /tmp/b1; echo
-          echo "== POST bearer"
-          curl -s -D - -o /tmp/b2 -X POST https://api.exa.ai/search -H "Origin: $O" -H "content-type: application/json" -H "Authorization: Bearer $K" -d '{"query":"Duke basketball","numResults":1}' | grep -iE "^HTTP|access-control"; head -c 200 /tmp/b2; echo
-          echo "== POST full body"
-          curl -s -D - -o /tmp/b3 -X POST https://api.exa.ai/search -H "Origin: $O" -H "content-type: application/json" -H "x-api-key: $K" -d '{"query":"Duke Blue Devils men college basketball injury news","type":"auto","numResults":4,"startPublishedDate":"2026-11-26T00:00:00.000Z","contents":{"highlights":{"numSentences":3,"highlightsPerUrl":2,"query":"injury"},"text":{"maxCharacters":700}}}' | grep -iE "^HTTP|access-control"; head -c 300 /tmp/b3; echo
+          echo "== TAVILY POST"; curl -s -D - -o /tmp/t -X POST https://api.tavily.com/search -H "Origin: $O" -H "content-type: application/json" -H "Authorization: Bearer tvly-bad" -d '{"query":"Duke basketball"}' | grep -iE "^HTTP|access-control-allow-origin"; head -c 120 /tmp/t; echo
+          echo "== SERPER POST"; curl -s -D - -o /tmp/s -X POST https://google.serper.dev/news -H "Origin: $O" -H "content-type: application/json" -H "X-API-KEY: bad" -d '{"q":"Duke basketball"}' | grep -iE "^HTTP|access-control-allow-origin"; head -c 120 /tmp/s; echo
+          echo "== EXA bad key"; curl -s -D - -o /tmp/e -X POST https://api.exa.ai/search -H "Origin: $O" -H "content-type: application/json" -H "x-api-key: bad" -d '{"query":"Duke"}' | grep -iE "^HTTP|access-control-allow-origin"; echo
+          echo "== EXA contents GET-ish"; curl -s -D - -o /dev/null "https://api.exa.ai/search?query=Duke" -H "Origin: $O" | grep -iE "^HTTP|access-control-allow-origin"
