@@ -1,0 +1,19 @@
+name: CORS check (temporary)
+on: workflow_dispatch
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { K: "${{ secrets.EXA_API_KEY }}" }
+        run: |
+          O=https://random228967.github.io
+          for H in "content-type,x-api-key" "content-type,authorization" "content-type"; do
+            echo "== preflight headers: $H"
+            curl -s -o /dev/null -D - -X OPTIONS https://api.exa.ai/search -H "Origin: $O" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: $H" | grep -iE "^HTTP|access-control"
+          done
+          echo "== POST x-api-key"
+          curl -s -D - -o /tmp/b1 -X POST https://api.exa.ai/search -H "Origin: $O" -H "content-type: application/json" -H "x-api-key: $K" -d '{"query":"Duke basketball","numResults":1}' | grep -iE "^HTTP|access-control"; head -c 200 /tmp/b1; echo
+          echo "== POST bearer"
+          curl -s -D - -o /tmp/b2 -X POST https://api.exa.ai/search -H "Origin: $O" -H "content-type: application/json" -H "Authorization: Bearer $K" -d '{"query":"Duke basketball","numResults":1}' | grep -iE "^HTTP|access-control"; head -c 200 /tmp/b2; echo
+          echo "== POST full body"
+          curl -s -D - -o /tmp/b3 -X POST https://api.exa.ai/search -H "Origin: $O" -H "content-type: application/json" -H "x-api-key: $K" -d '{"query":"Duke Blue Devils men college basketball injury news","type":"auto","numResults":4,"startPublishedDate":"2026-11-26T00:00:00.000Z","contents":{"highlights":{"numSentences":3,"highlightsPerUrl":2,"query":"injury"},"text":{"maxCharacters":700}}}' | grep -iE "^HTTP|access-control"; head -c 300 /tmp/b3; echo
