@@ -1033,7 +1033,8 @@
           var queries = gm && (gm.webSearchQueries || gm.web_search_queries) || [];
           var sources = chunks.map(function (ch) { var w = ch.web || {}; return { title: w.title || w.domain || 'source', uri: w.uri || '' }; }).filter(function (s) { return s.uri; }).slice(0, 4);
           var um = data.usageMetadata || {}; aiUsage.calls++; aiUsage.inTok += um.promptTokenCount || 0; aiUsage.outTok += um.candidatesTokenCount || 0; if (opts.useSearch && (chunks.length || queries.length)) aiUsage.searches++;
-          return { text: txt, json: extractJsonObject(txt), modelUsed: clean, grounded: !!opts.useSearch && (chunks.length > 0 || queries.length > 0), sources: sources };
+          var dbg = 'finish=' + (cand && cand.finishReason) + ' cand=[' + Object.keys(cand || {}).join(',') + '] gm=' + (gm ? '[' + Object.keys(gm).join(',') + ']' : 'none') + ' parts=' + parts.length + ' tools=' + JSON.stringify(body.tools || null) + ' text=' + JSON.stringify(txt.slice(0, 90));
+          return { text: txt, json: extractJsonObject(txt), modelUsed: clean, grounded: !!opts.useSearch && (chunks.length > 0 || queries.length > 0), sources: sources, dbg: dbg };
         })()]); }
         catch (err) { if (err && err.name === 'AbortError' && !(opts.signal && opts.signal.aborted)) { var te = new Error('Gemini timed out after ' + Math.round(ms / 1000) + 's'); te.isTimeout = true; throw te; } throw err; }
         finally { clearTimeout(timer); clearTimeout(backstop); }
@@ -1193,6 +1194,7 @@
                 }
                 var j = res.json || {};
                 c.ai.model = res.modelUsed; c.ai.grounded = res.grounded; c.ai.sources = res.sources; c.ai.retried = !!res.retried;
+                if (!res.grounded) logLine('  [diag] ' + (res.dbg || ''));
                 c.ai.facts = Array.isArray(j.facts) ? j.facts.slice(0, 5).map(String) : [];
                 c.ai.thesis = String(j.thesis || '');
                 if (res.grounded) {
