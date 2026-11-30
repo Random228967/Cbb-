@@ -77,7 +77,7 @@ const need = MODE === 'snapshot' ? RESERVE : Math.round(RESERVE / 2);
 console.log(`Engine ${H.version} | mode ${MODE} | Odds API credits left ${remaining} (this mode needs > ${need})`);
 
 const before = await readLedger();
-H.init({ settings: before.data.settings, ratings: before.data.ratings, picks: before.data.picks || [],
+H.init({ settings: before.data.settings, ratings: before.data.ratings, picks: before.data.picks || [], ground: before.data.ground_stats,
   keys: { oddsApiKey: env.ODDS_API_KEY, geminiApiKey: env.GEMINI_API_KEY || '' } });
 
 let ran = false;
@@ -92,7 +92,7 @@ const auto = { last_mode: MODE, last_run: new Date().toISOString(), ran, credits
 for (let attempt = 0; attempt < 4; attempt++) {
   const cur = attempt === 0 ? before : await readLedger();
   const picks = mergeLedgers(H.picks(), cur.data.picks || []);
-  const payload = Object.assign({}, cur.data, { schema: 'cbb_ledger_v1', synced_at: new Date().toISOString(), picks, auto });
+  const payload = Object.assign({}, cur.data, { schema: 'cbb_ledger_v1', synced_at: new Date().toISOString(), picks, auto, ground_stats: H.ground ? H.ground() : cur.data.ground_stats });
   const body = { message: `Auto ${MODE}: ${picks.length} rows`, branch: BRANCH, content: Buffer.from(JSON.stringify(payload)).toString('base64') };
   if (cur.sha) body.sha = cur.sha;
   const r = await realFetch(ghUrl('ledger.json'), { method: 'PUT', headers: ghHeaders, body: JSON.stringify(body) });
