@@ -89,11 +89,13 @@ else if (MODE === 'grade') { await H.grade(); ran = true; }
 const logs = H.logs();
 logs.forEach((l) => console.log(l));
 
-const auto = { last_mode: MODE, last_run: new Date().toISOString(), ran, credits_left_before: remaining, version: H.version, log: logs.slice(-25) };
+const auto = { last_mode: MODE, last_run: new Date().toISOString(), ran, credits_left_before: remaining, version: H.version, log: logs.slice(MODE === 'scan' ? -60 : -25) };
+const lastScan = MODE === 'scan' && ran && H.lastScan ? H.lastScan() : null;
 for (let attempt = 0; attempt < 4; attempt++) {
   const cur = attempt === 0 ? before : await readLedger();
   const picks = mergeLedgers(H.picks(), cur.data.picks || []);
   const payload = Object.assign({}, cur.data, { schema: 'cbb_ledger_v1', synced_at: new Date().toISOString(), picks, auto, ground_stats: H.ground ? H.ground() : cur.data.ground_stats });
+  if (lastScan) payload.last_scan = lastScan;
   const body = { message: `Auto ${MODE}: ${picks.length} rows`, branch: BRANCH, content: Buffer.from(JSON.stringify(payload)).toString('base64') };
   if (cur.sha) body.sha = cur.sha;
   const r = await realFetch(ghUrl('ledger.json'), { method: 'PUT', headers: ghHeaders, body: JSON.stringify(body) });
