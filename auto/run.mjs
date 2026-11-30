@@ -12,6 +12,7 @@ const APP = env.APP_PATH || 'index.html';
 const done = (msg) => { console.log(msg); process.exit(0); };
 const fail = (msg) => { console.error('ERROR: ' + msg); process.exit(1); };   // red X in GitHub Actions
 if (!env.ODDS_API_KEY) fail('ODDS_API_KEY secret is missing or empty: add it under Settings > Secrets and variables > Actions.');
+if (!env.EXA_API_KEY) console.log('Note: EXA_API_KEY secret is empty, so the news check uses Gemini search (less reliable).');
 if (!env.GEMINI_API_KEY) console.log('Note: GEMINI_API_KEY secret is empty, so scans run math-only (no news check).');
 
 // ---------- minimal browser stand-ins so the app's script can run in Node ----------
@@ -78,7 +79,7 @@ console.log(`Engine ${H.version} | mode ${MODE} | Odds API credits left ${remain
 
 const before = await readLedger();
 H.init({ settings: before.data.settings, ratings: before.data.ratings, picks: before.data.picks || [], ground: before.data.ground_stats,
-  keys: { oddsApiKey: env.ODDS_API_KEY, geminiApiKey: env.GEMINI_API_KEY || '' } });
+  keys: { oddsApiKey: env.ODDS_API_KEY, geminiApiKey: env.GEMINI_API_KEY || '', exaApiKey: env.EXA_API_KEY || '' } });
 
 let ran = false;
 if (Number.isFinite(remaining) && remaining <= need) console.log(`Skipping ${MODE}: keeping credits in reserve for your manual scans.`);
