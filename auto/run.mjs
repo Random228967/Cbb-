@@ -10,7 +10,9 @@ const REPO = env.GITHUB_REPOSITORY, TOKEN = env.GITHUB_TOKEN, BRANCH = env.GITHU
 const RESERVE = Number(env.CREDIT_RESERVE || 100);
 const APP = env.APP_PATH || 'index.html';
 const done = (msg) => { console.log(msg); process.exit(0); };
-if (!env.ODDS_API_KEY) done('ODDS_API_KEY secret is missing: add it under Settings > Secrets and variables > Actions.');
+const fail = (msg) => { console.error('ERROR: ' + msg); process.exit(1); };   // red X in GitHub Actions
+if (!env.ODDS_API_KEY) fail('ODDS_API_KEY secret is missing or empty: add it under Settings > Secrets and variables > Actions.');
+if (!env.GEMINI_API_KEY) console.log('Note: GEMINI_API_KEY secret is empty, so scans run math-only (no news check).');
 
 // ---------- minimal browser stand-ins so the app's script can run in Node ----------
 const store = new Map();
@@ -63,13 +65,13 @@ function mergeLedgers(local, remote) {
 // ---------- run ----------
 const html = fs.readFileSync(APP, 'utf8');
 const script = (html.match(/<script>([\s\S]*?)<\/script>/) || [])[1];
-if (!script) done(`Could not find the app script in ${APP}.`);
+if (!script) fail(`Could not find the app script in ${APP}.`);
 new Function(script)();
 const H = globalThis.CBB_HEADLESS;
-if (!H) done(`${APP} is older than v8.4.0 and has no headless engine. Install v8.4.0 or later.`);
+if (!H) fail(`${APP} is older than v8.4.0 and has no headless engine. Install v8.4.0 or later.`);
 
 const sports = await realFetch(`https://api.the-odds-api.com/v4/sports/?apiKey=${encodeURIComponent(env.ODDS_API_KEY)}`); // free call
-if (!sports.ok) done(`Odds API key check failed: HTTP ${sports.status}`);
+if (!sports.ok) fail(`Odds API key check failed: HTTP ${sports.status}`);
 const remaining = Number(sports.headers.get('x-requests-remaining'));
 const need = MODE === 'snapshot' ? RESERVE : Math.round(RESERVE / 2);
 console.log(`Engine ${H.version} | mode ${MODE} | Odds API credits left ${remaining} (this mode needs > ${need})`);
