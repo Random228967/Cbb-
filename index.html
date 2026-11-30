@@ -1181,11 +1181,14 @@
               var t0 = Date.now();
               try {
                 var ranked = rankedScouts();
-                var res = await callGemini({ tier: 'scout', model: ranked[0], prompt: scoutPrompt(c), useSearch: true, timeoutMs: 30000, deadline: aiDeadline, signal: signal });
+                var res = await callGemini({ tier: 'scout', model: ranked[0], prompt: scoutPromptForced(c), useSearch: true, timeoutMs: 30000, deadline: aiDeadline, signal: signal });
                 recordGround(res.modelUsed, res.grounded);
-                if (!res.grounded && aiDeadline - Date.now() > 20000) {
-                  // It answered without searching: ask again, explicitly, on the next-best model.
-                  var alt = ranked.filter(function (m) { return m !== res.modelUsed; })[0] || res.modelUsed;
+                // It answered without searching: ask again on up to 2 other models (best search record first).
+                var triedModels = [res.modelUsed];
+                for (var rt = 0; rt < 2 && !res.grounded && aiDeadline - Date.now() > 20000; rt++) {
+                  var alt = rankedScouts().filter(function (m) { return triedModels.indexOf(m) === -1; })[0];
+                  if (!alt) break;
+                  triedModels.push(alt);
                   try {
                     var res2 = await callGemini({ tier: 'scout', model: alt, prompt: scoutPromptForced(c), useSearch: true, timeoutMs: 30000, deadline: aiDeadline, signal: signal });
                     recordGround(res2.modelUsed, res2.grounded);
@@ -1194,7 +1197,6 @@
                 }
                 var j = res.json || {};
                 c.ai.model = res.modelUsed; c.ai.grounded = res.grounded; c.ai.sources = res.sources; c.ai.retried = !!res.retried;
-                if (!res.grounded) logLine('  [diag] ' + (res.dbg || ''));
                 c.ai.facts = Array.isArray(j.facts) ? j.facts.slice(0, 5).map(String) : [];
                 c.ai.thesis = String(j.thesis || '');
                 if (res.grounded) {
