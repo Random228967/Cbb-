@@ -1,0 +1,40 @@
+# CBB Deep Edge auto-run. Times are US Eastern (standard time); GitHub may start runs a few minutes late.
+name: CBB auto-run
+on:
+  schedule:
+    - cron: '0 13 * * *'     # 8:00 AM ET   grade last night's games
+    - cron: '30 16 * * *'    # 11:30 AM ET  scan today's slate (+ Gemini news check)
+    - cron: '30 18 * * 0,6'  # 1:30 PM ET   closing lines (weekends)
+    - cron: '30 20 * * 0,6'  # 3:30 PM ET   closing lines (weekends)
+    - cron: '30 23 * * *'    # 6:30 PM ET   closing lines
+    - cron: '30 1 * * *'     # 8:30 PM ET   closing lines
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: What to run
+        type: choice
+        options: [scan, snapshot, grade]
+        default: scan
+permissions:
+  contents: write
+concurrency:
+  group: cbb-auto
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run engine
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SCHEDULE: ${{ github.event.schedule }}
+          MODE_INPUT: ${{ inputs.mode }}
+          CREDIT_RESERVE: '100'
+        run: node auto/run.mjs
