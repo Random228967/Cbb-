@@ -1,0 +1,18 @@
+{
+ "START": "20190119",
+ "END": "20250120",
+ "EVERY": 365,
+ "SOURCES": [
+  "espn",
+  "an"
+ ],
+ "stats": {
+  "espn_games": 322,
+  "espn_with_odds": 321,
+  "espn_with_open": 68,
+  "an_games": 0,
+  "an_with_odds": 0,
+  "errors": 7
+ },
+ "at": "2026-12-01T03:22:31.103Z"
+}
