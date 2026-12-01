@@ -56,11 +56,26 @@ function mergePick(a, b) {
   out.updated_at = newer.updated_at;
   return out;
 }
+// One row per bet (event + market + outcome). A shadow row and a real row for the same bet collapse into one; real wins.
+function betKey(p) { return String(p.event_id || '') + '|' + String(p.market || '') + '|' + String(p.outcome_name || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+function dedupeLedger(arr) {
+  var byKey = {}, out = [];
+  (arr || []).forEach(function (p) {
+    if (!p || !p.pick_id) return;
+    var k = betKey(p);
+    if (!byKey[k]) { byKey[k] = p; out.push(p); return; }
+    var cur = byKey[k], keep = !cur.is_shadow ? cur : p, other = keep === cur ? p : cur;
+    if (keep.close_fair == null && other.close_fair != null) { keep.close_fair = other.close_fair; keep.close_ev = other.close_ev; keep.clv_pct = other.clv_pct; keep.closed_at = other.closed_at; }
+    if (keep !== cur) out[out.indexOf(cur)] = keep;
+    byKey[k] = keep;
+  });
+  return out;
+}
 function mergeLedgers(local, remote) {
   var map = {};
   (remote || []).forEach(function (p) { if (p && p.pick_id) map[p.pick_id] = p; });
   (local || []).forEach(function (p) { if (p && p.pick_id) map[p.pick_id] = mergePick(p, map[p.pick_id]); });
-  return Object.keys(map).map(function (k) { return map[k]; });
+  return dedupeLedger(Object.keys(map).map(function (k) { return map[k]; }));
 }
 
 // ---------- run ----------
