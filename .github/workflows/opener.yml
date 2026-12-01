@@ -1,0 +1,30 @@
+# Opener strategy (shadow picks only, free ESPN data). Logs early DraftKings numbers the market ratings disagree with,
+# then records the closing line and grades them. Shares the cbb-auto lock so it never writes ledger.json at the same time.
+name: Opener strategy
+on:
+  schedule:
+    - cron: '43 2 * * *'     # 9:43 PM ET  log tomorrow's openers (+ late games today)
+    - cron: '37 14 * * *'    # 9:37 AM ET  learn from last night's closes, grade, log anything new
+    - cron: '13 21 * * *'    # 4:13 PM ET  record closes for early tips, log late-posted lines
+  workflow_dispatch:
+    inputs:
+      edge_min: { description: 'Minimum edge in points', required: true, default: '2' }
+permissions:
+  contents: write
+concurrency:
+  group: cbb-auto
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Run opener strategy
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EDGE_MIN: ${{ inputs.edge_min || '2' }}
+          TZ: America/New_York
+        run: node auto/opener.mjs
