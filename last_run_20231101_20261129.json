@@ -1,0 +1,17 @@
+{
+ "START": "20231101",
+ "END": "20261129",
+ "EVERY": 1,
+ "SOURCES": [
+  "espn"
+ ],
+ "stats": {
+  "espn_games": 20465,
+  "espn_with_odds": 18638,
+  "espn_with_open": 18638,
+  "an_games": 0,
+  "an_with_odds": 0,
+  "errors": 0
+ },
+ "at": "2026-12-01T03:39:06.032Z"
+}
