@@ -12,6 +12,10 @@ const env = process.env;
 const REPO = env.GITHUB_REPOSITORY, TOKEN = env.GITHUB_TOKEN, BRANCH = env.GITHUB_REF_NAME || 'main';
 const EDGE_MIN = Number(env.EDGE_MIN || 2);
 const ENGINE = 'opener-v1';
+// "Core" subset (added Dec 7, 2026, tracked as a clean forward test): edge of 3+ pts on a spread under 20.
+// Only picks whose game had not started when this rule existed get the flag, so the record is not hindsight.
+const CORE_EDGE = 3, CORE_MAX_SPREAD = 20;
+const isCore = (p) => Number(p.edge_pts) >= CORE_EDGE && Math.abs(Number(p.line)) < CORE_MAX_SPREAD;
 const DRY = !!env.DRY_RUN;            // local testing: read/write files instead of GitHub
 const UA = { 'User-Agent': 'Mozilla/5.0 (personal research)', Accept: 'application/json' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -134,7 +138,14 @@ for (const p of mine) {
   }
   p.updated_at = new Date().toISOString(); touched.set(p.pick_id, p);
 }
-log(`opener picks: ${closed} closing lines recorded, ${graded} graded`);
+// tag not-yet-started picks with the core flag (never retroactively on started games)
+let tagged = 0;
+for (const p of picks) {
+  if (p.engine !== ENGINE || p.deleted || p.status !== 'OPEN' || p.core !== undefined) continue;
+  if (new Date(p.commence_time).getTime() <= now) continue;
+  p.core = isCore(p); p.updated_at = new Date().toISOString(); touched.set(p.pick_id, p); tagged++;
+}
+log(`opener picks: ${closed} closing lines recorded, ${graded} graded, ${tagged} tagged core/non-core`);
 
 // ---------- 3) log new opener picks ----------
 const have = new Set(picks.filter((p) => p.engine === ENGINE).map((p) => String(p.event_id)));
@@ -158,7 +169,7 @@ for (const day of [today, addDays(today, 1)]) {
       market: 'spreads', outcome_name: team.name, line, selection: `${team.name} ${line > 0 ? '+' : ''}${line}`,
       book: (L.book || 'DraftKings').toLowerCase().replace(/\s+/g, ''), open_odds: price, open_dk_odds: price, open_imp: imp(price), p_fair,
       p_model: null, p_base: null, p_final: null, model_prob: null, ev: null, final_edge: Number(Math.abs(edge).toFixed(2)),
-      edge_pts: Number(Math.abs(edge).toFixed(2)), mkt_margin: Number(pred.toFixed(2)), tier: 'Opener', is_shadow: true, stake: 0, status: 'OPEN', pnl: 0, score: '',
+      edge_pts: Number(Math.abs(edge).toFixed(2)), mkt_margin: Number(pred.toFixed(2)), tier: 'Opener', is_shadow: true, core: Math.abs(edge) >= CORE_EDGE && Math.abs(line) < CORE_MAX_SPREAD, stake: 0, status: 'OPEN', pnl: 0, score: '',
       thesis: `Market ratings make ${team.name} about ${Math.abs(edge).toFixed(1)} pts better than this ${L.book || 'DraftKings'} number.`,
       close_fair: null, close_ev: null, clv_pct: null, close_odds: null, close_line: null, close_ts: null
     });
