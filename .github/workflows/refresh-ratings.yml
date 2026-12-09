@@ -1,0 +1,29 @@
+# Weekly refresh of built-in team ratings. Edits only the ratings data lines in index.html.
+name: Refresh team ratings
+on:
+  schedule: [{ cron: '23 9 * * 1' }]   # Mondays ~5 AM ET
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: cbb-ratings, cancel-in-progress: false }
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: node auto/refresh_ratings.mjs
+      - name: Syntax check and push
+        run: |
+          python3 - <<'PY'
+          import re
+          s=open('index.html').read()
+          open('/tmp/app.js','w').write('\n'.join(re.findall(r'<script>(.*?)</script>',s,re.S)))
+          PY
+          node --check /tmp/app.js
+          git config user.name "ratings-bot"; git config user.email "actions@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Weekly ratings refresh"
+          for i in 1 2 3 4; do git push origin HEAD:main && break; git pull --rebase origin main || exit 1; done
