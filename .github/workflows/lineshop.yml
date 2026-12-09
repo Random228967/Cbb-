@@ -1,0 +1,29 @@
+# Line-shopping shadow strategy (auto/lineshop.mjs). Free: SportsbookReview board. Writes ledger.json on main.
+name: Line shop (shadow picks)
+on:
+  schedule:
+    - cron: '7,37 15-23 * * *'   # 10:07 AM - 7:37 PM ET
+    - cron: '7,37 0-4 * * *'     # 7:07 PM - 11:37 PM ET
+  workflow_dispatch:
+    inputs:
+      dry: { description: 'Dry run (no ledger write): 1 or blank', required: false, default: '' }
+      gap_min: { description: 'Min points better than market median', required: false, default: '1.5' }
+permissions:
+  contents: write
+concurrency:
+  group: cbb-shop
+  cancel-in-progress: false
+jobs:
+  shop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Run line shop
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ inputs.dry }}
+          GAP_MIN: ${{ inputs.gap_min || '1.5' }}
+        run: node auto/lineshop.mjs
