@@ -44,7 +44,7 @@ for (; d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
     for (const g of rows) {
       const v = g.gameView || {}; const id = v.gameId; if (!id) continue;
       const G = games[id] ||= { day, gid: id, start: v.startDate, status: v.gameStatusText, home: v.homeTeam?.fullName, away: v.awayTeam?.fullName,
-        hs: v.homeTeamScore, as: v.awayTeamScore, books: {} };
+        hs: v.homeTeamScore, as: v.awayTeamScore, books: {}, cons: v.consensus || null };
       for (const o of g.oddsViews || []) {
         if (!o?.sportsbook) continue;
         const B = G.books[o.sportsbook] ||= {};

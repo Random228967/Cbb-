@@ -27,3 +27,19 @@ BetRivers, Caesars), NCAAB, seasons 2024-25, 2025-26, and 2026-27 through 2026-1
 Primary: pooled spreads+totals at close, any book: ROI > 0 with one-sided p < 0.05 (game-clustered bootstrap).
 Secondary: each market and the DraftKings-only variant reported regardless of outcome.
 If the primary test fails, the strategy is reported as not confirmed. No re-tuning of the cutoff on this data.
+
+## RESULT (run 2026-12-09 ~06:00 UTC, exactly as pre-registered)
+- PRIMARY (close, any book, spreads+totals, seasons 2024-26): n=2,362, 54.0%, ROI +2.54%, 95% CI [-0.8, +5.9], one-sided p=0.068 -> NOT CONFIRMED at p<0.05.
+- Spreads +2.1% (n=830), totals +2.8% (n=1,532). By season +1.5% / +2.7% / +12.7% (n=121, 2026-27 to date).
+- DraftKings-only at close: -6.0% (n=513).
+- Openers (secondary): any book +1.2%; DraftKings-only +7.2% (n=1,186, p=0.006) but books post openers at different
+  times, so other books' openers can carry information DraftKings did not have yet; treat as unconfirmed.
+- 2023-24 SBR cross-check (not part of the test): +4.9% (n=3,145), consistent with ESPN.
+- Reading: positive in every dataset, shrinking over time (+8.4% -> +4.9% -> +2.5%). Forward test (shop-v1) continues.
+
+---
+# Pre-registration 2: fade the public (written 2026-12-09 ~06:05 UTC, before collecting consensus data)
+Data: SportsbookReview consensus pick percentages (gameView.consensus) for NCAAB, seasons 2019-20 .. 2026-27.
+Rule: bet AGAINST the side with >= 70% of spread picks (and separately >= 80%), at DraftKings' closing spread and price;
+same for totals (fade over/under >= 70%). Graded at DraftKings' price. Pushes excluded.
+Stages: build 2019-21, screen 2022, holdout 2023-26. Success: ROI > 0 in all three stages and holdout one-sided p < 0.05.
