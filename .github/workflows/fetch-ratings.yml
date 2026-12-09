@@ -1,0 +1,21 @@
+# Saves the raw MacFax NCAA ratings page to the odds-data branch (manual). Does not touch main's app files.
+name: Fetch team ratings page
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          curl -sSL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0 Safari/537.36" -o ratings.html -w "http %{http_code} %{size_download}\n" https://macfax.usu.edu/ncaa/ratings
+          gzip -9 ratings.html
+      - run: |
+          for i in 1 2 3 4 5; do
+            rm -rf data && git clone -q --depth 1 --branch odds-data "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" data
+            mkdir -p data/ratings && cp ratings.html.gz data/ratings/macfax_$(date -u +%Y%m%d).html.gz
+            cd data && git config user.name collector && git config user.email actions@users.noreply.github.com
+            git add -A && (git commit -q -m "macfax ratings page" || true)
+            git push -q origin HEAD:odds-data && break
+            cd ..; sleep 7
+          done
