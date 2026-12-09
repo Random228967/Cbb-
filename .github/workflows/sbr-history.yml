@@ -1,0 +1,31 @@
+# Collects SportsbookReview per-book NCAAB lines into the odds-data branch. Manual only; never touches main.
+name: SBR history collector
+on:
+  workflow_dispatch:
+    inputs:
+      start: { description: 'Start date YYYYMMDD', required: true, default: '20241104' }
+      end: { description: 'End date YYYYMMDD', required: true, default: '20250407' }
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+        with: { path: app }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Collect
+        env: { START: '${{ inputs.start }}', END: '${{ inputs.end }}', OUT: '${{ github.workspace }}/out' }
+        run: mkdir -p out && node app/auto/sbr_history.mjs
+      - name: Commit to odds-data
+        run: |
+          for i in 1 2 3 4 5; do
+            rm -rf data && git clone -q --depth 1 --branch odds-data "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" data
+            mkdir -p data/sbr && cp -r out/sbr/. data/sbr/ && cp out/last_run_sbr_*.json data/
+            cd data && git config user.name "odds-collector" && git config user.email "actions@users.noreply.github.com"
+            git add -A && (git commit -q -m "sbr ${{ inputs.start }}-${{ inputs.end }}" || true)
+            git push -q origin HEAD:odds-data && break
+            cd ..; sleep $((RANDOM % 20 + 5))
+          done
