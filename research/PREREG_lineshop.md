@@ -43,3 +43,8 @@ Data: SportsbookReview consensus pick percentages (gameView.consensus) for NCAAB
 Rule: bet AGAINST the side with >= 70% of spread picks (and separately >= 80%), at DraftKings' closing spread and price;
 same for totals (fade over/under >= 70%). Graded at DraftKings' price. Pushes excluded.
 Stages: build 2019-21, screen 2022, holdout 2023-26. Success: ROI > 0 in all three stages and holdout one-sided p < 0.05.
+
+## RESULT 2 (2026-12-09 ~06:15 UTC): fade the public -> FAILED
+SBR consensus exists from 2021-22 on (so build = 2021 only). Fading spread sides with >= 70% of picks at DraftKings' close:
+build -5.3% (n=592), screen -5.8% (n=784), holdout -4.5% (n=2,087). Totals >= 70%: -31% / -1.7% / -7.1%. >= 80%: -2.4% (spreads), -6.8% (totals).
+Losing in every stage; no edge from fading SBR consensus picks.
