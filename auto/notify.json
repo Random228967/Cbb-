@@ -1,4 +1,6 @@
 {
   "ntfy_topic": "cbb-edge-2d325fdac05ec53c",
-  "note": "Phone alerts for +EV scanner picks. Subscribe to this topic in the free ntfy app. Set to \"\" to turn alerts off. A repo secret NTFY_TOPIC overrides this."
+  "note": "Phone alerts for +EV picks via the free ntfy app. style: \"discreet\" (short text, no betting details) or \"detailed\". title: the sender name shown. Set ntfy_topic to \"\" to turn alerts off.",
+  "style": "discreet",
+  "title": "Message"
 }

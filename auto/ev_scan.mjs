@@ -11,7 +11,8 @@ const env = process.env;
 const REPO = env.GITHUB_REPOSITORY, TOKEN = env.GITHUB_TOKEN, BRANCH = env.GITHUB_REF_NAME || 'main';
 const EV_MIN = Number(env.EV_MIN || 0.05), MIN_OTHERS = 4, PRICE_LO = -250, PRICE_HI = 250;
 const FULL = env.FULL !== '0';   // fast passes (FULL=0): today only, no grading, save only when something new
-const NTFY = env.NTFY_TOPIC || (() => { try { return JSON.parse(fs.readFileSync('auto/notify.json', 'utf8')).ntfy_topic || ''; } catch (e) { return ''; } })();
+const NOTIFY = (() => { try { return JSON.parse(fs.readFileSync('auto/notify.json', 'utf8')) || {}; } catch (e) { return {}; } })();
+const NTFY = env.NTFY_TOPIC || NOTIFY.ntfy_topic || '';
 const DRY = !!env.DRY_RUN, FILE = 'ev_ledger.json', PFILE = 'ev_pin_ledger.json';
 const MINE = { draftkings: 'DraftKings', fanduel: 'FanDuel', fanatics: 'Fanatics' };
 const BOOKNAME = { ...MINE, betmgm: 'BetMGM', bet365: 'bet365', bet_rivers_co: 'BetRivers', bet_rivers_ny: 'BetRivers', caesars: 'Caesars', hardrock: 'Hard Rock', espnbet: 'ESPN BET' };
@@ -433,11 +434,17 @@ if (NTFY && !DRY) {
       p.slip_link ? `Tap to open ${p.book_name} with this bet in your slip.` : `Tap to open ${p.book_name}.`,
       `Real edge is usually ~1/3 of the estimate. Check the price in the app first. Nothing is bet unless you place it.`,
     ].join('\n');
+    const click = p.slip_link || p.event_link || bookUrl(p.book, p.league);
+    // Discreet (default): reads like a short text, no teams, books, odds, money words or emoji.
+    const timeOnly = new Date(p.commence_time).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+    const discreet = NOTIFY.style !== 'detailed';
+    const headers = discreet
+      ? { Title: NOTIFY.title || 'Message', Priority: 'default', Click: click, Actions: `view, Open, ${click}` }
+      : { Title: `Bet? ${p.selection} ${am(p.price)} @ ${p.book_name}`, Tags: 'moneybag', Priority: (both || p.both_agree) ? 'high' : 'default', Click: click,
+          Actions: p.slip_link ? `view, Make bet (opens bet slip), ${p.slip_link}` : `view, Open ${p.book_name}, ${p.event_link || bookUrl(p.book, p.league)}` };
+    const text = discreet ? `Got one for ${timeOnly}. Tap to see it.` : body;
     try {
-      await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body,
-        headers: { Title: `Bet? ${p.selection} ${am(p.price)} @ ${p.book_name}`, Tags: 'moneybag', Priority: (both || p.both_agree) ? 'high' : 'default',
-          Click: p.slip_link || p.event_link || bookUrl(p.book, p.league),
-          Actions: p.slip_link ? `view, Make bet (opens bet slip), ${p.slip_link}` : `view, Open ${p.book_name}, ${p.event_link || bookUrl(p.book, p.league)}` } });
+      await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: text, headers });
       console.log('alert sent:', p.selection);
     } catch (e) { console.log('alert failed', e.message); }
   }
