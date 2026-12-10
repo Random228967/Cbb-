@@ -48,11 +48,12 @@ function sidesOf(mk, e) {
 }
 function evFor(cfg, mk, ents, book, side) {
   const e = ents.find(([b]) => b === book)?.[1]; if (!e) return null;
-  if (mk === 'x') { const f3 = fair3(ents, book); if (!f3) return null; const p = f3.p3[X_IDX[side]], price = e[X_IDX[side]]; return { p, n: f3.n, price, line: null, ev: p * dec(price) - 1 }; }
+  const gap = (mk === 's' || mk === 't') ? Math.abs(e[0] - median(ents.filter(([b]) => b !== book).map(([, x]) => x[0]))) : 0;
+  if (mk === 'x') { const f3 = fair3(ents, book); if (!f3) return null; const p = f3.p3[X_IDX[side]], price = e[X_IDX[side]]; return { p, n: f3.n, price, line: null, gap: 0, ev: p * dec(price) - 1 }; }
   const f = fairA(cfg, mk, ents, mk === 'm' ? null : e[0], book); if (!f) return null;
   const sd = sidesOf(mk, e).find((x) => x[0] === side);
   const p = side === 'home' || side === 'over' ? f.p : 1 - f.p;
-  return { p, n: f.n, price: sd[1], line: sd[2], ev: p * dec(sd[1]) - 1 };
+  return { p, n: f.n, price: sd[1], line: sd[2], gap, ev: p * dec(sd[1]) - 1 };
 }
 // closing consensus (all books) probability for a side at a given line
 function closeFair(cfg, mk, ents, side, line) {
@@ -107,7 +108,7 @@ for (const { sport, g } of load()) {
         const pnl = r === 1 ? dec(x.price) - 1 : r === 0 ? -1 : 0;
         let clv = null;
         if (timing === 'open' && C.length >= 3) { const cp = closeFair(cfg, mk, C, side, x.line); if (cp != null) clv = cp * dec(x.price) - 1; }
-        bets.push({ sport: cfg.label, season: g.day.slice(0, 4) + (+g.day.slice(4, 6) >= 8 ? 'a' : 'b'), day: g.day, mk, side, timing, book, price: x.price, ev: x.ev, n: x.n, r, pnl, clv });
+        bets.push({ sport: cfg.label, season: g.day.slice(0, 4) + (+g.day.slice(4, 6) >= 8 ? 'a' : 'b'), day: g.day, mk, side, timing, book, price: x.price, ev: x.ev, gap: x.gap, n: x.n, r, pnl, clv });
       }
     }
   }

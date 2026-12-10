@@ -384,7 +384,7 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
 }
 // ---------- bet-slip links (Odds API, 1 credit per sport+market) for picks BOTH methods agree on ----------
 const ODDS_KEY = env.ODDS_API_KEY || '';
-const LINK_CAP = Number(env.LINK_CAP || 5), CREDIT_FLOOR = 100;
+const LINK_CAP = Number(env.LINK_CAP || 10), CREDIT_FLOOR = 100;
 const OA_SPORT = { EPL: 'soccer_epl', NCAAB: 'basketball_ncaab', NBA: 'basketball_nba', WNBA: 'basketball_wnba', NFL: 'americanfootball_nfl', NCAAF: 'americanfootball_ncaaf', NHL: 'icehockey_nhl', MLB: 'baseball_mlb' };
 const OA_MK = { m: 'h2h', s: 'spreads', t: 'totals', x: 'h2h' };
 const linkLog = file.data.link_calls || {};
@@ -399,27 +399,37 @@ for (const [p, T, kind] of [...picks.map((x) => [x, touched, 'c']), ...fresh.map
   if (p.status !== 'OPEN') continue;
   const k = keyOf2(p.pick_id), g = groups.get(k) || {}; g[kind] = [p, T]; groups.set(k, g);
 }
-const betList = [];
+// Candidate bets -> sanity checks -> live check at the book -> alert. Blocked candidates are marked once (bet_block) and never retried.
+const MAX_GAP = 2;   // backtest Dec 10: spreads/totals 1-2 pts off the other books' median = +6.1% ROI; >2 pts = -0.4% (mostly bad feed lines)
+const lineGap = (c, q, p) => {
+  if (p.mk !== 's' && p.mk !== 't') return 0;
+  const sn = c && c.snapshot;
+  if (sn && sn[p.book]) { const others = Object.entries(sn).filter(([b]) => b !== p.book).map(([, e]) => e[0]); if (others.length) return Math.abs(sn[p.book][0] - median(others)); }
+  const pin = q && q.pin && (p.mk === 's' ? q.pin.s : q.pin.t);
+  if (pin) { const own = p.mk === 's' ? (p.side === 'home' ? p.line : -p.line) : p.line; return Math.abs(own - pin[0]); }
+  return 0;
+};
+const block = (g, why) => { const ts = new Date().toISOString(); for (const kind of ['c', 'p']) if (g[kind]) { Object.assign(g[kind][0], { bet_block: why, bet_block_at: ts }); g[kind][1].set(g[kind][0].pick_id, g[kind][0]); } console.log('  not a bet:', (g.c || g.p)[0].selection, '-', why); };
+const cands = [];
 for (const [k, g] of groups) {
   const c = g.c?.[0], q = g.p?.[0], p = c || q;
   if (NO_BET.has(p.league) || new Date(p.commence_time).getTime() < now + 10 * 60e3) continue;
+  if ((c && (c.alerted_at || c.bet_block)) || (q && (q.alerted_at || q.bet_block))) continue;
   const cons = c ? c.ev : q.cons_ev, pin = q ? q.ev : c.pin_ev;
   if (!(cons >= EV_MIN && pin >= EV_MIN)) continue;
-  const pcf = (c && c.pin_close_fair) ?? (q && q.pin_close_fair);
-  if (pcf != null && pcf * dec(p.price) - 1 < 0.03) continue;                // Pinnacle has moved against it since
-  if ((c && c.alerted_at) || (q && q.alerted_at)) continue;
-  const ts = new Date().toISOString();
-  for (const kind of ['c', 'p']) if (g[kind]) { g[kind][0].alerted_at = ts; g[kind][0].bet = true; g[kind][1].set(g[kind][0].pick_id, g[kind][0]); }
-  betList.push({ ...p, cons_ev: cons, pin_ev: pin, both_agree: true });
+  const pinP = (c && c.pin_close_fair) ?? (q && q.pin_close_fair) ?? (q ? q.fair_p : (pin + 1) / dec(p.price));
+  if (pinP * dec(p.price) - 1 < 0.03) continue;                                   // Pinnacle has moved against it since
+  const gap = lineGap(c, q, p);
+  if (gap > MAX_GAP + 1e-9) { block(g, `line ${gap} pts from the other books (likely a bad feed line)`); continue; }
+  cands.push({ k, g, p, cons, pin, pinP, gap });
 }
-if (betList.length) console.log('BET picks:', betList.map((p) => p.selection).join('; '));
-const agreeKeys = new Set(betList.map((p) => keyOf2(p.pick_id)));
+// Live check at DraftKings / FanDuel (The Odds API): the exact line must be offered now, still 3%+ at the live price. Fanatics can't be checked.
 let linkCalls = 0;
-if (ODDS_KEY && !DRY && agreeKeys.size && NOTIFY.alerts !== 'paused') try {
+const live = new Map();   // key -> { found, price, link, eventLink } ; absent = could not check this pass
+if (ODDS_KEY && !DRY && cands.length && NOTIFY.alerts !== 'paused') try {
   const oaCache = new Map();
-  for (const k of agreeKeys) {
-    const p = [...fresh, ...freshP, ...picks, ...ppicks].find((x) => keyOf2(x.pick_id) === k);
-    if (!p || !['draftkings', 'fanduel'].includes(p.book) || !OA_SPORT[p.league]) continue;
+  for (const { k, p } of cands) {
+    if (!['draftkings', 'fanduel'].includes(p.book) || !OA_SPORT[p.league]) continue;
     const ck = p.league + p.mk;
     if (!oaCache.has(ck)) {
       if ((linkLog[etDay] || 0) >= LINK_CAP) { console.log('link cap reached for today'); break; }
@@ -427,30 +437,45 @@ if (ODDS_KEY && !DRY && agreeKeys.size && NOTIFY.alerts !== 'paused') try {
       try {
         const r = await fetch(u); const left = Number(r.headers.get('x-requests-remaining'));
         linkLog[etDay] = (linkLog[etDay] || 0) + 1; linkCalls++;
-        oaCache.set(ck, r.ok ? await r.json() : []);
-        console.log(`odds api link lookup ${ck}: HTTP ${r.status}, credits left ${left}`);
+        oaCache.set(ck, r.ok ? await r.json() : null);
+        console.log(`odds api live check ${ck}: HTTP ${r.status}, credits left ${left}`);
         if (Number.isFinite(left) && left < CREDIT_FLOOR) { console.log('credits below floor, no more lookups'); linkLog[etDay] = LINK_CAP; }
-      } catch (e) { oaCache.set(ck, []); }
+      } catch (e) { oaCache.set(ck, null); }
     }
+    const games = oaCache.get(ck); if (!games) continue;
     const t = new Date(p.commence_time).getTime();
-    const g = (oaCache.get(ck) || []).find((x) => Math.abs(new Date(x.commence_time).getTime() - t) < 3 * 3600e3 &&
+    const g = games.find((x) => Math.abs(new Date(x.commence_time).getTime() - t) < 3 * 3600e3 &&
       ((nameHit(x.home_team, [p.home || p.matchup.split(' @ ')[1]]) && nameHit(x.away_team, [p.away || p.matchup.split(' @ ')[0]])) ||
        (nameHit(p.matchup.split(' @ ')[1], [x.home_team]) && nameHit(p.matchup.split(' @ ')[0], [x.away_team]))));
-    const bk = g && (g.bookmakers || []).find((b) => b.key === p.book);
+    if (!g) continue;                                                              // game not matched: can't tell, try again next pass
+    const bk = (g.bookmakers || []).find((b) => b.key === p.book);
     const mkt = bk && (bk.markets || []).find((m) => m.key === OA_MK[p.mk]);
-    if (!mkt) continue;
-    const homeSide = p.side === 'home', team = homeSide ? g.home_team : g.away_team;
-    const out = (mkt.outcomes || []).find((o) => p.mk === 't' ? o.name.toLowerCase() === p.side && Number(o.point) === Number(p.line)
+    const team = p.side === 'home' ? g.home_team : g.away_team;
+    const out = mkt && (mkt.outcomes || []).find((o) => p.mk === 't' ? o.name.toLowerCase() === p.side && Number(o.point) === Number(p.line)
       : p.mk === 's' ? o.name === team && Number(o.point) === Number(p.line) : p.side === 'draw' ? o.name === 'Draw' : o.name === team);
-    const link = (out && out.link) || null;
-    for (const x of [...fresh, ...freshP, ...picks, ...ppicks, ...betList]) if (keyOf2(x.pick_id) === k) {
-      x.both_agree = true;
-      if (picks.includes(x)) touched.set(x.pick_id, x); if (ppicks.includes(x)) ptouched.set(x.pick_id, x);
-      if (link) { x.slip_link = link; x.slip_price = out.price; } else x.event_link = (mkt && mkt.link) || (bk && bk.link) || null;
-    }
-    console.log(`  link for ${p.selection} @ ${p.book}: ${link ? 'bet slip' : 'not found (line moved?)'}`);
+    live.set(k, { found: !!out, price: out ? out.price : null, link: (out && out.link) || null, eventLink: (mkt && mkt.link) || (bk && bk.link) || null });
   }
-} catch (e) { console.log('link lookup error (picks still saved):', e.message); }
+} catch (e) { console.log('live check error:', e.message); }
+const betList = [];
+for (const { k, g, p, cons, pin, pinP, gap } of cands) {
+  let verified = null, price = p.price, lv = live.get(k);
+  if (p.book === 'draftkings' || p.book === 'fanduel') {
+    if (!lv) { console.log('  waiting for live check:', p.selection); continue; }     // retry next pass
+    if (!lv.found) { block(g, `${p.book_name} does not offer ${p.selection} right now (feed line was false or gone)`); continue; }
+    price = lv.price;
+    if (pinP * dec(price) - 1 < 0.03) { block(g, `${p.book_name} price is now ${price > 0 ? '+' : ''}${price}; edge gone`); continue; }
+    verified = true;
+  }
+  const ts = new Date().toISOString();
+  for (const kind of ['c', 'p']) if (g[kind]) {
+    const x = g[kind][0];
+    Object.assign(x, { alerted_at: ts, bet: true, both_agree: true, verified, line_gap: gap });
+    if (lv && lv.link) { x.slip_link = lv.link; x.slip_price = lv.price; } else if (lv) x.event_link = lv.eventLink;
+    g[kind][1].set(x.pick_id, x);
+  }
+  betList.push({ ...p, cons_ev: cons, pin_ev: pin, price, verified, slip_link: lv && lv.link || null, both_agree: true });
+}
+if (betList.length) console.log('BET picks:', betList.map((p) => p.selection + (p.verified ? ' (checked live)' : ' (Fanatics: not checkable)')).join('; '));
 for (const d of Object.keys(linkLog)) if (d < addDays(etDay, -14)) delete linkLog[d];
 
 try {
