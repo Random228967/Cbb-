@@ -1,0 +1,60 @@
+# Backtest data: SportsbookReview per-book opening/closing lines + scores for every scanner sport. Manual only; writes the odds-data branch.
+name: SBR multi-sport history
+on:
+  workflow_dispatch:
+    inputs:
+      only: { description: 'Optional: one SBR slug to collect (blank = all)', required: false, default: '' }
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        job:
+          - { sport: nba-basketball, start: '20241022', end: '20250615' }
+          - { sport: nba-basketball, start: '20251021', end: '20260615' }
+          - { sport: nba-basketball, start: '20261020', end: '20261209' }
+          - { sport: nhl-hockey, start: '20241004', end: '20250615' }
+          - { sport: nhl-hockey, start: '20251007', end: '20260615' }
+          - { sport: nhl-hockey, start: '20261007', end: '20261209' }
+          - { sport: nfl-football, start: '20240905', end: '20250210' }
+          - { sport: nfl-football, start: '20250904', end: '20260210' }
+          - { sport: nfl-football, start: '20260909', end: '20261209' }
+          - { sport: college-football, start: '20240824', end: '20250121' }
+          - { sport: college-football, start: '20250823', end: '20260120' }
+          - { sport: college-football, start: '20260829', end: '20261209' }
+          - { sport: english-premier-league, start: '20240816', end: '20250525' }
+          - { sport: english-premier-league, start: '20250815', end: '20260524' }
+          - { sport: english-premier-league, start: '20260821', end: '20261209' }
+          - { sport: ncaa-basketball, start: '20241104', end: '20250407' }
+          - { sport: ncaa-basketball, start: '20251103', end: '20260406' }
+          - { sport: ncaa-basketball, start: '20261102', end: '20261209' }
+    steps:
+      - name: Skip if not selected
+        id: sel
+        run: echo "go=${{ inputs.only == '' || inputs.only == matrix.job.sport }}" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v5
+        if: steps.sel.outputs.go == 'true'
+        with: { path: app }
+      - uses: actions/setup-node@v5
+        if: steps.sel.outputs.go == 'true'
+        with: { node-version: 22 }
+      - name: Collect
+        if: steps.sel.outputs.go == 'true'
+        env: { SPORT: '${{ matrix.job.sport }}', START: '${{ matrix.job.start }}', END: '${{ matrix.job.end }}', OUT: '${{ github.workspace }}/out' }
+        run: mkdir -p out && node app/auto/sbr_multi.mjs
+      - name: Commit to odds-data
+        if: steps.sel.outputs.go == 'true'
+        run: |
+          for i in 1 2 3 4 5 6 7 8; do
+            rm -rf data && git clone -q --depth 1 --branch odds-data "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" data
+            mkdir -p data/sbr2 && cp -r out/sbr2/. data/sbr2/ && cp out/last_run_sbr2_*.json data/
+            cd data && git config user.name "odds-collector" && git config user.email "actions@users.noreply.github.com"
+            git add -A && (git commit -q -m "sbr2 ${{ matrix.job.sport }} ${{ matrix.job.start }}-${{ matrix.job.end }}" || true)
+            git push -q origin HEAD:odds-data && break
+            cd ..; sleep $((RANDOM % 40 + 10))
+          done
