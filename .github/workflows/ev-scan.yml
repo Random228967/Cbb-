@@ -1,0 +1,29 @@
+# Multi-sport +EV scanner (auto/ev_scan.mjs). Shadow picks only; writes ev_ledger.json (never ledger.json).
+name: +EV scanner (shadow picks)
+on:
+  schedule:
+    - cron: '17,47 15-23 * * *'   # ~10 AM - 7 PM ET
+    - cron: '17,47 0-4 * * *'     # ~7 PM - midnight ET
+  workflow_dispatch:
+    inputs:
+      dry: { description: 'Dry run (no write): 1 or blank', required: false, default: '' }
+      ev_min: { description: 'Minimum EV (0.05 = 5%)', required: false, default: '0.05' }
+permissions:
+  contents: write
+concurrency:
+  group: cbb-ev
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Scan
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ inputs.dry }}
+          EV_MIN: ${{ inputs.ev_min || '0.05' }}
+        run: node auto/ev_scan.mjs
