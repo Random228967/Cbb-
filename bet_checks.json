@@ -1,0 +1,22 @@
+{
+ "updated_at": "2026-12-10T23:17:01.969Z",
+ "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
+ "checks": {
+  "ev|NCAAB_389992_s_away": {
+   "placed_at": "2026-12-10T17:26:57.411Z",
+   "updated_at": "2026-12-10T17:26:57.411Z"
+  },
+  "ev|NBA_396507_s_home": {
+   "missing_at": "2026-12-10T23:17:00.596Z",
+   "updated_at": "2026-12-10T23:17:00.596Z",
+   "selection": "Brooklyn Nets +1.5",
+   "book": "fanduel",
+   "price": -115,
+   "line": 1.5,
+   "league": "NBA",
+   "matchup": "New Orleans Pelicans @ Brooklyn Nets",
+   "commence_time": "2026-12-11T00:30:00+00:00",
+   "pick_id": "ev_NBA_396507_s_home"
+  }
+ }
+}
