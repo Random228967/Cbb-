@@ -1,0 +1,4 @@
+{
+  "ntfy_topic": "cbb-edge-2d325fdac05ec53c",
+  "note": "Phone alerts for +EV scanner picks. Subscribe to this topic in the free ntfy app. Set to \"\" to turn alerts off. A repo secret NTFY_TOPIC overrides this."
+}

@@ -11,7 +11,7 @@ const env = process.env;
 const REPO = env.GITHUB_REPOSITORY, TOKEN = env.GITHUB_TOKEN, BRANCH = env.GITHUB_REF_NAME || 'main';
 const EV_MIN = Number(env.EV_MIN || 0.05), MIN_OTHERS = 4, PRICE_LO = -250, PRICE_HI = 250;
 const FULL = env.FULL !== '0';   // fast passes (FULL=0): today only, no grading, save only when something new
-const NTFY = env.NTFY_TOPIC || '';
+const NTFY = env.NTFY_TOPIC || (() => { try { return JSON.parse(fs.readFileSync('auto/notify.json', 'utf8')).ntfy_topic || ''; } catch (e) { return ''; } })();
 const DRY = !!env.DRY_RUN, FILE = 'ev_ledger.json', PFILE = 'ev_pin_ledger.json';
 const MINE = { draftkings: 'DraftKings', fanduel: 'FanDuel', fanatics: 'Fanatics' };
 const BOOKNAME = { ...MINE, betmgm: 'BetMGM', bet365: 'bet365', bet_rivers_co: 'BetRivers', bet_rivers_ny: 'BetRivers', caesars: 'Caesars', hardrock: 'Hard Rock', espnbet: 'ESPN BET' };
