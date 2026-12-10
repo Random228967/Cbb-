@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v9.6.1">
+<html lang="en" data-build="v9.7.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v9.6.1</title>
+  <title>CBB Deep Edge Engine — Build v9.7.0</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v9.6.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v9.7.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -275,7 +275,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v9.6.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v9.7.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -605,7 +605,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v9.6.1';
+      var BUILD_VERSION = 'v9.7.0';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2713,7 +2713,9 @@
           $(ids[0]).textContent = t.w + '–' + t.l;
           $(ids[1]).textContent = fmtSigned(t.u, '', 1); $(ids[1]).className = 'nu-v ' + (t.u > 0 ? 'nu-pos' : t.u < 0 ? 'nu-neg' : '');
           $(ids[2]).textContent = t.beat === null ? '—' : Math.round(t.beat) + '%';
-          $(ids[3]).innerHTML = '<b style="color:#E9EDF2">' + logged + ' picks logged</b> · ' + t.n + ' graded · ' + esc(label) + ' since Dec 9';
+          var lr = nuLastRun(ids[0] === 'nuCRec' ? 'cbb' : 'ev');
+          $(ids[3]).innerHTML = '<b style="color:#E9EDF2">' + logged + ' / 300 picks logged</b> · ' + t.n + ' graded · ' + esc(label) + ' since Dec 9' +
+            '<br>' + (lr ? 'Last ran ' + esc(nuAgo(lr)) : 'Last ran: waiting for the first run') + ' · updates itself';
         };
         var logged;
         logged = nuLoggedCount('ev'); setRec(['nuRec', 'nuUnits', 'nuClv', 'nuTestLine'], nuTestCombined('ev'), 'scanner test');
@@ -2957,7 +2959,19 @@
         try { state.nuEv = await loadEv(); } catch (e) { console.log('nu ev', e.message); }
         try { var xf = await ghGetFile('ev_pass_ledger.json'); state.nuPass = xf && xf.content ? JSON.parse(xf.content) : null; } catch (e) { console.log('nu pass', e.message); }
         try { var pf = await ghGetFile('ev_pin_ledger.json'); state.nuPin = pf && pf.content ? JSON.parse(pf.content) : null; } catch (e) { console.log('nu pin', e.message); }
+        if (!state.running) { try { await syncLedgerWithGitHub(true); } catch (e) { console.log('nu cbb sync', e.message); } }
         nuRenderSafe();
+      }
+      function nuAgo(iso) {
+        var t = new Date(iso).getTime(); if (!isFinite(t)) return '';
+        var m = Math.max(0, Math.round((Date.now() - t) / 60000));
+        var clock = ''; try { clock = new Date(t).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }); } catch (e) {}
+        return clock + ' ET (' + (m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min ago') + ')';
+      }
+      function nuLastRun(scope) {
+        var xs = scope === 'cbb' ? [state.meta && state.meta.auto && state.meta.auto.last_run] : [state.nuEv && state.nuEv.last_run, state.nuPin && state.nuPin.last_run, state.nuPass && state.nuPass.last_run];
+        var best = 0; xs.forEach(function (x) { var t = new Date(x).getTime(); if (isFinite(t) && t > best) best = t; });
+        return best ? new Date(best).toISOString() : '';
       }
       function nuInit() {
         if (!document.getElementById('nu')) return;
@@ -2997,7 +3011,7 @@
         setInterval(function () { if (!$('nuCScan')) return; $('nuCScan').disabled = !!state.running; $('nuCScanLbl').textContent = state.running ? 'Scanning…' : 'Scan'; }, 800);
         nuApply();
         nuFromHash(); window.addEventListener('hashchange', nuFromHash);
-        setTimeout(nuLoadEv, 2500); setInterval(nuLoadEv, 5 * 60000);
+        setTimeout(nuLoadEv, 2500); setInterval(function () { if (document.visibilityState === 'visible') nuLoadEv(); }, 60000); setInterval(function () { if (document.visibilityState === 'visible') nuRenderSafe(); }, 30000);
         $('nuUpdBar').addEventListener('click', function () { location.replace(location.pathname + '?v=' + encodeURIComponent($('nuUpdBar').getAttribute('data-v') || Date.now()) + location.hash); });
         setTimeout(nuCheckVersion, 4000); setInterval(nuCheckVersion, 10 * 60000);
         document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { nuCheckVersion(); nuLoadEv(); } });
