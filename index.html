@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.0.3">
+<html lang="en" data-build="v10.1.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.0.3</title>
+  <title>CBB Deep Edge Engine — Build v10.1.0</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.0.3 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.1.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -175,6 +175,9 @@
     .nu-price { font-size: 14px; } .nu-price b { color: #E9EDF2; } .nu-price span { color: #9AA4B2; }
     .nu-go { height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #3DDC84; color: #08140D; font: 700 15px inherit; font-family: inherit; cursor: pointer; white-space: nowrap; }
     .nu-go.soft { background: #232A35; color: #E9EDF2; font-weight: 600; }
+    .nu-placed { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: #AEB6C2; cursor: pointer; user-select: none; }
+    .nu-placed input { width: 20px; height: 20px; accent-color: #3DDC84; margin: 0; }
+    .nu-card.done { border-color: #2A313C; }
     .nu-empty { text-align: center; color: #9AA4B2; padding: 36px 12px; font-size: 14px; line-height: 1.5; }
     .nu-nav { position: fixed; left: 0; right: 0; bottom: 0; height: calc(68px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: #0E1116; border-top: 1px solid #1F252E; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); z-index: 20; }
     .nu-nav button { background: none; border: 0; color: #9AA4B2; font: 500 12px inherit; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
@@ -275,7 +278,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.0.3 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.1.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -605,7 +608,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.0.3';
+      var BUILD_VERSION = 'v10.1.0';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2673,6 +2676,9 @@
       function nuBookName(k) { return NU_BOOKS[k] || BOOK_NAMES[k] || k; }
       function nuRenderSafe() { try { if (document.getElementById('nu')) nuRender(); } catch (e) { console.log('nu render', e); } }
       var nuCbbList = [];
+      // "I placed this" checkmarks for BET picks (kept on this phone)
+      function nuPlacedMap() { try { return JSON.parse(localStorage.getItem('nu_placed') || '{}') || {}; } catch (e) { return {}; } }
+      function nuSetPlaced(key, on) { var m = nuPlacedMap(); if (on) m[key] = new Date().toISOString(); else delete m[key]; try { localStorage.setItem('nu_placed', JSON.stringify(m)); } catch (e) {} }
       function nuCollect(kind) {
         var out = [], now = Date.now();
         if (kind === 'cbb') state.scan.bets.concat(state.scan.leans).forEach(function (c) {
@@ -2743,13 +2749,15 @@
           if (x.tier === 'Test') return '<article class="nu-card" style="opacity:.6"><div class="nu-meta"><span>' + esc(x.league + (x.when ? ' · ' + x.when : '')) + '</span><span class="nu-tag" style="background:#232A35;color:#AEB6C2">TEST ONLY</span></div>' +
             '<div class="nu-pick" style="font-size:17px">' + esc(x.pick) + '</div><div class="nu-game">' + esc(x.game) + '</div>' +
             '<div class="nu-sub" style="margin-top:6px">' + fmtOdds(x.price) + ' ' + esc(nuBookName(x.book)) + ' · ' + esc(x.why) + '. Logged and graded, don\'t bet.' + (x.found ? '<br>Found ' + esc(nuAgo(x.found)) : '') + '</div></article>';
-          var bet = x.tier === 'Bet';
-          return '<article class="nu-card' + (bet ? ' bet' : '') + '"><div class="nu-meta"><span>' + esc(x.league + (x.when ? ' · ' + x.when : '')) + '</span>' +
+          var bet = x.tier === 'Bet', placedAt = list === 'ev' && bet ? nuPlacedMap()[x.key] : null;
+          return '<article class="nu-card' + (bet ? (placedAt ? ' done' : ' bet') : '') + '"><div class="nu-meta"><span>' + esc(x.league + (x.when ? ' · ' + x.when : '')) + '</span>' +
             '<span class="nu-tag ' + (bet ? 'bet' : 'lean') + '">' + (bet ? 'BET · 1u' : 'LEAN · ½u') + '</span></div>' +
             '<div class="nu-pick">' + esc(x.pick) + '</div><div class="nu-game">' + esc(x.game) + '</div>' +
             (x.found ? '<div class="nu-sub" style="margin-top:4px">' + (x.betAt && x.betAt !== x.found ? 'Bet signal ' + esc(nuAgo(x.betAt)) + ' · first found ' + esc(nuAgo(x.found).replace(/ \(.*\)$/, '')) : 'Found ' + esc(nuAgo(x.found))) + '</div>' : '') +
             '<div class="nu-row"><div class="nu-price"><b>' + fmtOdds(x.price) + '</b> <span>' + esc(nuBookName(x.book)) + ' · ' + (x.est ? 'est. ' : '') + 'edge ' + Number(x.edge).toFixed(1) + '%</span></div>' +
-            '<button type="button" class="nu-go' + (bet ? '' : ' soft') + '" data-nu-open="' + list + ':' + i + '">' + (bet ? 'Make bet' : 'Open') + '</button></div></article>';
+            '<button type="button" class="nu-go' + (bet && !placedAt ? '' : ' soft') + '" data-nu-open="' + list + ':' + i + '">' + (placedAt ? 'Bet more' : bet ? 'Make bet' : 'Open') + '</button></div>' +
+            (list === 'ev' && bet ? '<label class="nu-placed"><input type="checkbox" data-nu-placed="' + esc(x.key) + '"' + (placedAt ? ' checked' : '') + '> ' +
+              (placedAt ? 'Placed ' + esc(nuAgo(placedAt).replace(/ \(.*\)$/, '')) : 'I placed this bet') + '</label>' : '') + '</article>';
         };
         var allEv = nuCollect('ev'), testList = allEv.filter(function (x) { return x.tier === 'Test'; });
         nuList = allEv.filter(function (x) { return x.tier !== 'Test'; });
@@ -3067,6 +3075,7 @@
         var openFrom = function (e) { var b = e.target.closest('[data-nu-open]'); if (!b) return; var v = b.getAttribute('data-nu-open').split(':'); var x = (v[0] === 'cbb' ? nuCbbList : nuList)[Number(v[1])]; if (x) nuOpenSheet(x); };
         $('nuCbbPicks').addEventListener('click', openFrom);
         $('nuPicks').addEventListener('click', function (e) { openFrom(e); });
+        $('nuPicks').addEventListener('change', function (e) { var c = e.target.closest('[data-nu-placed]'); if (!c) return; nuSetPlaced(c.getAttribute('data-nu-placed'), c.checked); nuRenderSafe(); });
         $('nuShade').addEventListener('click', nuCloseSheet);
         $('nuResults').addEventListener('click', function (e) {
           var f = e.target.closest('[data-nu-logf]'); if (f) { state.nuLogF = f.getAttribute('data-nu-logf'); state.nuLogN = 40; nuRenderResults(); return; }
