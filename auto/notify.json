@@ -1,6 +1,8 @@
 {
   "ntfy_topic": "cbb-edge-2d325fdac05ec53c",
-  "note": "Phone alerts for +EV picks via the free ntfy app. style: \"discreet\" (short text, no betting details) or \"detailed\". title: the sender name shown. Set ntfy_topic to \"\" to turn alerts off.",
+  "note": "Phone alerts for +EV picks via the free ntfy app. style: \"discreet\" (short text, no betting details) or \"detailed\". title: the sender name shown. Set ntfy_topic to \"\" to turn alerts off. open: \"app\" (tap opens Deep Edge on that pick) or \"sportsbook\".",
   "style": "discreet",
-  "title": "Message"
+  "title": "Message",
+  "open": "app",
+  "app_url": "https://random228967.github.io/Cbb-/"
 }
