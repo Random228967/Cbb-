@@ -13,7 +13,8 @@ const EV_MIN = Number(env.EV_MIN || 0.05), MIN_OTHERS = 4, PRICE_LO = -250, PRIC
 const FULL = env.FULL !== '0';   // fast passes (FULL=0): today only, no grading, save only when something new
 const NOTIFY = (() => { try { return JSON.parse(fs.readFileSync('auto/notify.json', 'utf8')) || {}; } catch (e) { return {}; } })();
 const NTFY = env.NTFY_TOPIC || NOTIFY.ntfy_topic || '';
-const DRY = !!env.DRY_RUN, FILE = 'ev_ledger.json', PFILE = 'ev_pin_ledger.json';
+const DRY = !!env.DRY_RUN, FILE = 'ev_ledger.json', PFILE = 'ev_pin_ledger.json', XFILE = 'ev_pass_ledger.json';
+const PASS_MIN = Number(env.PASS_MIN || 0.02);   // reviewed-but-passed bets with est. edge in [PASS_MIN, EV_MIN) are logged and graded for comparison
 const MINE = { draftkings: 'DraftKings', fanduel: 'FanDuel', fanatics: 'Fanatics' };
 const BOOKNAME = { ...MINE, betmgm: 'BetMGM', bet365: 'bet365', bet_rivers_co: 'BetRivers', bet_rivers_ny: 'BetRivers', caesars: 'Caesars', hardrock: 'Hard Rock', espnbet: 'ESPN BET' };
 // slope = change in cover/over probability per point of line; maxDiff = how far another book's line may be and still count
@@ -207,11 +208,12 @@ async function writeFile(data, sha, msg, FILE = 'ev_ledger.json') {
 // ---------- 1) grade ----------
 const file = await readFile();
 const pfile = await readFile(PFILE);
-const picks = file.data.picks || [], ppicks = pfile.data.picks || [];
-const ptouched = new Map();
+const xfile = await readFile(XFILE);
+const picks = file.data.picks || [], ppicks = pfile.data.picks || [], xpicks = xfile.data.picks || [];
+const ptouched = new Map(), xtouched = new Map();
 const now = Date.now(), touched = new Map();
 let graded = 0;
-for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x, ptouched])].filter(([x]) => x.status === 'OPEN')) {
+for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x, ptouched]), ...xpicks.map((x) => [x, xtouched])].filter(([x]) => x.status === 'OPEN')) {
   if (!FULL || new Date(p.commence_time).getTime() > now - 2.5 * 3600e3) continue;
   const G = (await games(p.sport, p.sbr_day)).get(p.gid);
   if (!G) { if (now - new Date(p.commence_time).getTime() > 4 * 86400e3) { p.status = 'VOID'; p.note = 'game not found'; T.set(p.pick_id, p); } continue; }
@@ -238,10 +240,10 @@ for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x
 }
 
 // ---------- 2) scan ----------
-const have = new Set([...picks, ...ppicks].map((p) => p.pick_id));
+const have = new Set([...picks, ...ppicks, ...xpicks].map((p) => p.pick_id));
 const before = new Set(have); let urgent = false;
-const openBy = new Map(); for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x, ptouched])]) if (p.status === 'OPEN') (openBy.get(p.sport + p.gid) || openBy.set(p.sport + p.gid, []).get(p.sport + p.gid)).push([p, T]);
-const freshP = [];
+const openBy = new Map(); for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x, ptouched]), ...xpicks.map((x) => [x, xtouched])]) if (p.status === 'OPEN') (openBy.get(p.sport + p.gid) || openBy.set(p.sport + p.gid, []).get(p.sport + p.gid)).push([p, T]);
+const freshP = [], freshX = [];
 const fresh = []; const scanned = {}; const near = []; const seenG = new Set();
 const today = ymd(etNow());
 for (const [sport, cfg] of Object.entries(SPORTS)) {
@@ -297,6 +299,18 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
           }
           const best = Object.entries(mine).filter(([, x]) => x.price >= PRICE_LO && x.price <= (mk === 'x' ? 300 : PRICE_HI)).sort((a, b) => b[1].ev - a[1].ev)[0];
           if (best) near.push(`${cfg.label} ${mk} ${side} ${G.away}@${G.home} ${best[0]} ${best[1].price} line ${best[1].line} fair ${best[1].p.toFixed(3)} n${best[1].n} EV ${(100 * best[1].ev).toFixed(1)}%`);
+          if (best && best[1].ev >= PASS_MIN && best[1].ev < EV_MIN) {
+            const xid = `pass_${cfg.label}_${G.gid}_${mk}_${side}`;
+            if (!have.has(xid)) {
+              const [xb, xx] = best, team = side === 'home' ? G.home : side === 'away' ? G.away : null;
+              const sel = mk === 'x' ? (side === 'draw' ? 'Draw' : `${team} to win`) : mk === 'm' ? `${team} ML` : mk === 's' ? `${team} ${xx.line > 0 ? '+' : ''}${xx.line}` : `${side === 'over' ? 'Over' : 'Under'} ${xx.line}`;
+              const pq = P ? pinFair(cfg, mk, P, side, xx.line) : null;
+              freshX.push({ pick_id: xid, sport, league: cfg.label, gid: G.gid, sbr_day: day, mk, side, commence_time: G.start, matchup: `${G.away} @ ${G.home}`, selection: sel, line: xx.line,
+                book: xb, book_name: MINE[xb], price: xx.price, fair_p: Number(xx.p.toFixed(4)), ev: Number(xx.ev.toFixed(4)), pin_ev: pq == null ? null : Number((pq * dec(xx.price) - 1).toFixed(4)),
+                status: 'OPEN', pnl: 0, logged_at: new Date().toISOString(), is_shadow: true, engine: 'ev-pass' });
+              have.add(xid);
+            }
+          }
           if (!best || best[1].ev < EV_MIN) continue;
           const [book, x] = best;
           // sanity: a 'value' this large is usually a stale or wrong line, not a gift
@@ -403,6 +417,20 @@ if (freshP.length || urgent || (FULL && ptouched.size) || !pfile.sha) {
     const r = await writeFile(out, cur.sha, `Pinnacle EV: +${freshP.length} picks`, PFILE);
     if (r.ok) { console.log('saved pin'); break; }
     if (r.status !== 409 && r.status !== 422) throw new Error(`PUT ${PFILE} HTTP ${r.status}`);
+    await sleep(1500);
+  }
+}
+
+if (freshX.length || (FULL && xtouched.size) || urgent || !xfile.sha) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const cur = attempt === 0 ? xfile : await readFile(XFILE);
+    const map = new Map((cur.data.picks || []).map((p) => [p.pick_id, p]));
+    for (const [id, p] of xtouched) map.set(id, p);
+    for (const p of freshX) if (!map.has(p.pick_id)) map.set(p.pick_id, p);
+    const out = { schema: 'cbb_ev_pass_ledger_v1', note: 'Bets the scanner reviewed and passed on (est. edge between PASS_MIN and EV_MIN). Graded for comparison only; never alerted.', picks: [...map.values()], last_run: new Date().toISOString(), pass_min: PASS_MIN, ev_min: EV_MIN };
+    const r = await writeFile(out, cur.sha, `Passes: +${freshX.length}`, XFILE);
+    if (r.ok) { console.log(`saved ${freshX.length} passes`); break; }
+    if (r.status !== 409 && r.status !== 422) throw new Error(`PUT ${XFILE} HTTP ${r.status}`);
     await sleep(1500);
   }
 }
