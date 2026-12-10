@@ -153,12 +153,13 @@ for (const p of picks.filter((x) => x.status === 'OPEN')) {
 
 // ---------- 2) scan ----------
 const have = new Set(picks.map((p) => p.pick_id));
-const fresh = []; const scanned = {}; const near = [];
+const fresh = []; const scanned = {}; const near = []; const seenG = new Set();
 const today = ymd(etNow());
 for (const [sport, cfg] of Object.entries(SPORTS)) {
   for (const day of [today, addDays(today, 1)]) {
     for (const G of (await games(sport, day)).values()) {
       if (!G.start || G.final || new Date(G.start).getTime() < now + 10 * 60e3) continue;
+      if (seenG.has(sport + G.gid)) continue; seenG.add(sport + G.gid);
       scanned[cfg.label] = (scanned[cfg.label] || 0) + 1;
       for (const mk of ['m', 's', 't']) {
         const ents = Object.entries(G.books).filter(([, B]) => B[mk]).map(([b, B]) => [b, B[mk]]);
