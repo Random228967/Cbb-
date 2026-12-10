@@ -299,6 +299,55 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
     }
   }
 }
+// ---------- bet-slip links (Odds API, 1 credit per sport+market) for picks BOTH methods agree on ----------
+const ODDS_KEY = env.ODDS_API_KEY || '';
+const LINK_CAP = Number(env.LINK_CAP || 5), CREDIT_FLOOR = 100;
+const OA_SPORT = { NCAAB: 'basketball_ncaab', NBA: 'basketball_nba', WNBA: 'basketball_wnba', NFL: 'americanfootball_nfl', NCAAF: 'americanfootball_ncaaf', NHL: 'icehockey_nhl', MLB: 'baseball_mlb' };
+const OA_MK = { m: 'h2h', s: 'spreads', t: 'totals' };
+const linkLog = file.data.link_calls || {};
+const etDay = ymd(etNow());
+const agreeKeys = new Set();
+const keyOf2 = (id) => id.replace(/^evp?_/, '');
+for (const p of fresh) if (p.pin_ev != null && p.pin_ev >= EV_MIN) agreeKeys.add(keyOf2(p.pick_id));
+for (const p of freshP) if (p.cons_ev != null && p.cons_ev >= EV_MIN) agreeKeys.add(keyOf2(p.pick_id));
+let linkCalls = 0;
+if (ODDS_KEY && !DRY && agreeKeys.size) try {
+  const oaCache = new Map();
+  for (const k of agreeKeys) {
+    const p = [...fresh, ...freshP].find((x) => keyOf2(x.pick_id) === k);
+    if (!p || !['draftkings', 'fanduel'].includes(p.book) || !OA_SPORT[p.league]) continue;
+    const ck = p.league + p.mk;
+    if (!oaCache.has(ck)) {
+      if ((linkLog[etDay] || 0) >= LINK_CAP) { console.log('link cap reached for today'); break; }
+      const u = `https://api.the-odds-api.com/v4/sports/${OA_SPORT[p.league]}/odds/?apiKey=${encodeURIComponent(ODDS_KEY)}&markets=${OA_MK[p.mk]}&bookmakers=draftkings,fanduel&oddsFormat=american&includeLinks=true&includeSids=true`;
+      try {
+        const r = await fetch(u); const left = Number(r.headers.get('x-requests-remaining'));
+        linkLog[etDay] = (linkLog[etDay] || 0) + 1; linkCalls++;
+        oaCache.set(ck, r.ok ? await r.json() : []);
+        console.log(`odds api link lookup ${ck}: HTTP ${r.status}, credits left ${left}`);
+        if (Number.isFinite(left) && left < CREDIT_FLOOR) { console.log('credits below floor, no more lookups'); linkLog[etDay] = LINK_CAP; }
+      } catch (e) { oaCache.set(ck, []); }
+    }
+    const t = new Date(p.commence_time).getTime();
+    const g = (oaCache.get(ck) || []).find((x) => Math.abs(new Date(x.commence_time).getTime() - t) < 3 * 3600e3 &&
+      ((nameHit(x.home_team, [p.home || p.matchup.split(' @ ')[1]]) && nameHit(x.away_team, [p.away || p.matchup.split(' @ ')[0]])) ||
+       (nameHit(p.matchup.split(' @ ')[1], [x.home_team]) && nameHit(p.matchup.split(' @ ')[0], [x.away_team]))));
+    const bk = g && (g.bookmakers || []).find((b) => b.key === p.book);
+    const mkt = bk && (bk.markets || []).find((m) => m.key === OA_MK[p.mk]);
+    if (!mkt) continue;
+    const homeSide = p.side === 'home', team = homeSide ? g.home_team : g.away_team;
+    const out = (mkt.outcomes || []).find((o) => p.mk === 't' ? o.name.toLowerCase() === p.side && Number(o.point) === Number(p.line)
+      : p.mk === 's' ? o.name === team && Number(o.point) === Number(p.line) : o.name === team);
+    const link = (out && out.link) || null;
+    for (const x of [...fresh, ...freshP]) if (keyOf2(x.pick_id) === k) {
+      x.both_agree = true;
+      if (link) { x.slip_link = link; x.slip_price = out.price; } else x.event_link = (mkt && mkt.link) || (bk && bk.link) || null;
+    }
+    console.log(`  link for ${p.selection} @ ${p.book}: ${link ? 'bet slip' : 'not found (line moved?)'}`);
+  }
+} catch (e) { console.log('link lookup error (picks still saved):', e.message); }
+for (const d of Object.keys(linkLog)) if (d < addDays(etDay, -14)) delete linkLog[d];
+
 log();
 if (env.DEBUG) { near.sort((a, b) => parseFloat(b.split('EV ')[1]) - parseFloat(a.split('EV ')[1])); console.log('top candidates:\n  ' + near.slice(0, 15).join('\n  ')); console.log('candidates evaluated:', near.length); }
 function log() {
@@ -309,13 +358,13 @@ function log() {
 }
 
 // ---------- save ----------
-if (fresh.length || urgent || (FULL && touched.size) || !file.sha) {
+if (fresh.length || urgent || linkCalls || (FULL && touched.size) || !file.sha) {
   for (let attempt = 0; attempt < 4; attempt++) {
     const cur = attempt === 0 ? file : await readFile();
     const map = new Map((cur.data.picks || []).map((p) => [p.pick_id, p]));
     for (const [id, p] of touched) map.set(id, p);
     for (const p of fresh) if (!map.has(p.pick_id)) map.set(p.pick_id, p);
-    const out = { schema: 'cbb_ev_ledger_v1', picks: [...map.values()], last_run: new Date().toISOString(), ev_min: EV_MIN, scanned, logged: fresh.length, graded };
+    const out = { schema: 'cbb_ev_ledger_v1', picks: [...map.values()], last_run: new Date().toISOString(), ev_min: EV_MIN, scanned, logged: fresh.length, graded, link_calls: linkLog };
     const r = await writeFile(out, cur.sha, `+EV scan: +${fresh.length} picks, ${graded} graded`);
     if (r.ok) { console.log('saved'); break; }
     if (r.status !== 409 && r.status !== 422) throw new Error(`PUT ${FILE} HTTP ${r.status}`);
@@ -360,12 +409,14 @@ if (NTFY && !DRY) {
       `${p.matchup} (${p.league}), ${start} ET`,
       `${p.book_name} ${am(p.price)} | fair ${am(fairOdds)} (${p.fair_src === 'pinnacle' ? 'Pinnacle' : '8-book consensus'})`,
       `Est. edge: Pinnacle ${pinEv == null ? 'n/a' : (100 * pinEv).toFixed(1) + '%'}, consensus ${consEv == null ? 'n/a' : (100 * consEv).toFixed(1) + '%'}${both ? ' (both agree)' : ''}`,
+      p.slip_link ? `Tap to open ${p.book_name} with this bet in your slip.` : `Tap to open ${p.book_name}.`,
       `Real edge is usually ~1/3 of the estimate. Check the price in the app first. Nothing is bet unless you place it.`,
     ].join('\n');
     try {
       await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body,
-        headers: { Title: `Bet? ${p.selection} ${am(p.price)} @ ${p.book_name}`, Tags: 'moneybag', Priority: both ? 'high' : 'default', Click: bookUrl(p.book, p.league),
-          Actions: `view, Open ${p.book_name}, ${bookUrl(p.book, p.league)}` } });
+        headers: { Title: `Bet? ${p.selection} ${am(p.price)} @ ${p.book_name}`, Tags: 'moneybag', Priority: (both || p.both_agree) ? 'high' : 'default',
+          Click: p.slip_link || p.event_link || bookUrl(p.book, p.league),
+          Actions: p.slip_link ? `view, Make bet (opens bet slip), ${p.slip_link}` : `view, Open ${p.book_name}, ${p.event_link || bookUrl(p.book, p.league)}` } });
       console.log('alert sent:', p.selection);
     } catch (e) { console.log('alert failed', e.message); }
   }

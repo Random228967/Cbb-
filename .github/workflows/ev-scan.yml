@@ -28,6 +28,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           DRY_RUN: ${{ inputs.dry }}
           DEBUG: ${{ inputs.dry }}
           EV_MIN: ${{ inputs.ev_min || '0.05' }}
