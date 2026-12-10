@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T23:17:08.110Z",
+ "updated_at": "2026-12-10T23:38:41.465Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -17,6 +17,18 @@
    "matchup": "New Orleans Pelicans @ Brooklyn Nets",
    "commence_time": "2026-12-11T00:30:00+00:00",
    "pick_id": "ev_NBA_396507_s_home"
+  },
+  "ev|NBA_396508_s_home": {
+   "missing_at": null,
+   "updated_at": "2026-12-10T23:38:40.075Z",
+   "selection": "Miami Heat +1.5",
+   "book": "draftkings",
+   "price": -115,
+   "line": 1.5,
+   "league": "NBA",
+   "matchup": "Cleveland Cavaliers @ Miami Heat",
+   "commence_time": "2026-12-11T00:30:00+00:00",
+   "pick_id": "ev_NBA_396508_s_home"
   }
  }
 }
