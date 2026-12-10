@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v9.7.0">
+<html lang="en" data-build="v9.7.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v9.7.0</title>
+  <title>CBB Deep Edge Engine — Build v9.7.1</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v9.7.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v9.7.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -226,7 +226,7 @@
     </section>
     <section class="nu-view" id="nuVCbb">
       <div class="nu-rec" aria-label="College basketball test record">
-        <div><div class="nu-k">CBB test</div><div class="nu-v" id="nuCRec">0–0</div></div>
+        <div><div class="nu-k">CBB record</div><div class="nu-v" id="nuCRec">0–0</div></div>
         <div><div class="nu-k">Units</div><div class="nu-v" id="nuCUnits">+0.0</div></div>
         <div><div class="nu-k">Beat close</div><div class="nu-v" id="nuCClv">—</div></div>
         <div class="nu-sub" id="nuCLine" style="grid-column:1/-1;font-size:12px">College basketball test</div>
@@ -275,7 +275,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v9.7.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v9.7.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -605,7 +605,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v9.7.0';
+      var BUILD_VERSION = 'v9.7.1';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2719,7 +2719,14 @@
         };
         var logged;
         logged = nuLoggedCount('ev'); setRec(['nuRec', 'nuUnits', 'nuClv', 'nuTestLine'], nuTestCombined('ev'), 'scanner test');
-        logged = nuLoggedCount('cbb'); setRec(['nuCRec', 'nuCUnits', 'nuCClv', 'nuCLine'], nuTestCombined('cbb'), 'CBB test');
+        logged = nuLoggedCount('cbb'); setRec(['nuCRec', 'nuCUnits', 'nuCClv', 'nuCLine'], nuTestCombined('cbb', true), 'all-time');
+        (function () {
+          var op = state.ledger.filter(function (x) { return !x.deleted && x.status !== 'VOID' && x.engine === 'opener-v1' && nuInTest(x); }).length;
+          var lr = nuLastRun('cbb');
+          $('nuCLine').innerHTML = '<b style="color:#E9EDF2">Full record since tracking began</b> · ' + nuTestCombined('cbb', true).n + ' graded' +
+            '<br>Opener test (current rules): <b style="color:#E9EDF2">' + op + ' / 300</b> logged since Dec 9' +
+            '<br>' + (lr ? 'Last ran ' + esc(nuAgo(lr)) : 'Last ran: waiting for the first run') + ' · updates itself';
+        })();
         var card = function (x, i, list) {
           var bet = x.tier === 'Bet';
           return '<article class="nu-card' + (bet ? ' bet' : '') + '"><div class="nu-meta"><span>' + esc(x.league + (x.when ? ' · ' + x.when : '')) + '</span>' +
@@ -2777,14 +2784,14 @@
         });
         return n;
       }
-      function nuTestCombined(scope) {
+      function nuTestCombined(scope, allTime) {
         var seen = {}, rows = [];
         if (scope !== 'cbb') (state.nuEv && state.nuEv.picks || []).concat(state.nuPin && state.nuPin.picks || []).forEach(function (p) {
           if (p.status === 'VOID' || !nuInTest(p)) return; var k = String(p.pick_id).replace(/^evp?_/, ''); if (seen[k]) return; seen[k] = 1;
           rows.push({ status: p.status, price: p.price, clv: isNum(p.pin_clv_ev) ? Number(p.pin_clv_ev) : isNum(p.clv_ev) ? Number(p.clv_ev) : null });
         });
         if (scope !== 'ev') state.ledger.forEach(function (p) {
-          if (p.deleted || !nuInTest(p)) return;
+          if (p.deleted || p.status === 'VOID' || (!allTime && !nuInTest(p))) return;
           var model = (p.tier === 'Bet' || p.tier === 'Lean') && p.src !== 'espn' && p.src !== 'sbr' && p.engine !== 'opener-v1' && p.engine !== 'shop-v1';
           if (p.engine !== 'shop-v1' && p.engine !== 'opener-v1' && !model) return;
           var c = p.engine === 'shop-v1' ? p.clv_pts : p.clv_pct;
@@ -2798,7 +2805,13 @@
         var pinP = (state.nuPin && state.nuPin.picks || []).filter(function (p) { return p.status !== 'VOID' && nuInTest(p); });
         var evClv = function (p) { return isNum(p.pin_clv_ev) ? p.pin_clv_ev * 100 : isNum(p.clv_ev) ? p.clv_ev * 100 : null; };
         var pctFmt = function (v) { return fmtSigned(v, '%', 1); }, ptFmt = function (v) { return fmtSigned(v, ' pts', 2); };
-        return '<div class="nu-group"><h3>300-pick test · since Dec 9, 7 PM ET</h3><div class="nu-box">' +
+        var A = state.ledger.filter(function (p) { return !p.deleted && p.status !== 'VOID'; });
+        var allT = '<div class="nu-group"><h3>College basketball · full record since tracking began</h3><div class="nu-box">' +
+          nuTestRow('Line shopping', nuTestStats(A.filter(function (p) { return p.engine === 'shop-v1'; }), function (p) { return p.clv_pts; }), 'line vs close', ptFmt) +
+          nuTestRow('Opener strategy', nuTestStats(A.filter(function (p) { return p.engine === 'opener-v1'; }), function (p) { return p.clv_pct; }), 'closing edge', pctFmt) +
+          nuTestRow('Model picks', nuTestStats(nuModelRows().filter(function (p) { return p.status !== 'VOID'; }), function (p) { return p.clv_pct; }), 'closing edge', pctFmt) +
+          '</div><div class="nu-fine" style="text-align:left;margin:6px 0 14px">Older picks followed the same rules as today, except the opener strategy, which now skips picks priced worse than -112.</div></div>';
+        return allT + '<div class="nu-group"><h3>300-pick test · since Dec 9, 7 PM ET</h3><div class="nu-box">' +
           nuTestRow('+EV scanner: 8-book consensus', nuTestStats(evP, evClv), 'closing edge', pctFmt) +
           nuTestRow('+EV scanner: Pinnacle method', nuTestStats(pinP, evClv), 'closing edge', pctFmt) +
           (function () {
