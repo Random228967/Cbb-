@@ -149,6 +149,47 @@ function pinFair(cfg, mk, P, side, line) {
   return side === 'home' || side === 'over' ? pa : 1 - pa;
 }
 
+// ---------- Kalshi (public market data, no key): prediction-market moneyline prices as an extra sharp reference ----------
+const KAL_SERIES = { 'ncaa-basketball': 'KXNCAAMBGAME', 'nba-basketball': 'KXNBAGAME', 'wnba-basketball': 'KXWNBAGAME', 'nfl-football': 'KXNFLGAME',
+  'college-football': 'KXNCAAFGAME', 'nhl-hockey': 'KXNHLGAME', 'mlb-baseball': 'KXMLBGAME', 'english-premier-league': 'KXEPLGAME' };
+const kalCache = {};
+async function kalEvents(sport) {
+  if (kalCache[sport]) return kalCache[sport];
+  const ser = KAL_SERIES[sport]; const out = [];
+  if (ser) {
+    let cursor = '';
+    for (let page = 0; page < 3; page++) {
+      try {
+        const r = await fetch(`https://api.elections.kalshi.com/trade-api/v2/events?series_ticker=${ser}&status=open&with_nested_markets=true&limit=200${cursor ? '&cursor=' + cursor : ''}`, { headers: { accept: 'application/json', 'user-agent': UA['user-agent'] } });
+        if (!r.ok) break; const j = await r.json();
+        for (const e of j.events || []) {
+          const mk = (e.markets || []).map((m) => ({ name: m.yes_sub_title || '', bid: Number(m.yes_bid_dollars), ask: Number(m.yes_ask_dollars), occ: m.occurrence_datetime || m.expected_expiration_time }))
+            .filter((m) => m.bid > 0 && m.ask > 0 && m.ask >= m.bid && m.ask - m.bid <= 0.06);   // two-sided, reasonably tight markets only
+          if (mk.length >= 2) out.push({ title: e.title, markets: mk, occ: mk[0].occ });
+        }
+        cursor = j.cursor; if (!cursor) break;
+      } catch (e) { break; }
+    }
+  }
+  return (kalCache[sport] = out);
+}
+// Kalshi no-vig probability for a pick's side (moneyline 'm' or 3-way 'x'); null if no confident match
+function kalFor(evts, p) {
+  if (!evts || !evts.length || (p.mk !== 'm' && p.mk !== 'x')) return null;
+  const [away, home] = String(p.matchup || '').split(' @ '); const t = new Date(p.commence_time).getTime();
+  for (const e of evts) {
+    if (e.occ && Math.abs(new Date(e.occ).getTime() - t) > 8 * 3600e3) continue;
+    const mh = e.markets.find((m) => nameHit(m.name, [home])), ma = e.markets.find((m) => nameHit(m.name, [away]));
+    if (!mh || !ma || mh === ma) continue;
+    const md = e.markets.find((m) => /^(tie|draw)$/i.test(m.name));
+    if (p.mk === 'x' && !md) continue;
+    const mids = { home: (mh.bid + mh.ask) / 2, away: (ma.bid + ma.ask) / 2, draw: md ? (md.bid + md.ask) / 2 : 0 };
+    const tot = mids.home + mids.away + mids.draw; if (!(tot > 0.8 && tot < 1.2)) continue;
+    return mids[p.side] / tot;
+  }
+  return null;
+}
+
 // Probability that side A (home for s/m, over for t) wins at line L, from a set of [book, entry] (excluding `skip`).
 function fairA(cfg, mk, ents, L, skip) {
   const v = [];
@@ -235,6 +276,7 @@ for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x
   if (f && mk === 'x') { p.close_fair = Number(f.p.toFixed(4)); p.clv_ev = Number((f.p * dec(p.price) - 1).toFixed(4)); }
   else if (f) { const pc = p.side === 'home' || p.side === 'over' ? f.p : 1 - f.p; p.close_fair = Number(pc.toFixed(4)); p.clv_ev = Number((pc * dec(p.price) - 1).toFixed(4)); }
   if (isFinite(p.pin_close_fair)) p.pin_clv_ev = Number((p.pin_close_fair * dec(p.price) - 1).toFixed(4));
+  if (isFinite(p.kal_close_p)) p.kal_clv_ev = Number((p.kal_close_p * dec(p.price) - 1).toFixed(4));
   p.score = `${G.away} ${G.as} @ ${G.home} ${G.hs}`; p.graded_at = new Date().toISOString();
   delete p.snapshot;
   T.set(p.pick_id, p); graded++;
@@ -388,6 +430,23 @@ if (ODDS_KEY && !DRY && agreeKeys.size && NOTIFY.alerts !== 'paused') try {
   }
 } catch (e) { console.log('link lookup error (picks still saved):', e.message); }
 for (const d of Object.keys(linkLog)) if (d < addDays(etDay, -14)) delete linkLog[d];
+
+try {
+  const kalStats = { picks: 0, matched: 0 };
+  for (const p of [...fresh, ...freshP, ...freshX]) {
+    if (p.mk !== 'm' && p.mk !== 'x') continue; kalStats.picks++;
+    const q = kalFor(await kalEvents(p.sport), p);
+    if (q != null) { p.kal_p = Number(q.toFixed(4)); p.kal_ev = Number((q * dec(p.price) - 1).toFixed(4)); kalStats.matched++; }
+  }
+  for (const [, list] of openBy) for (const [op, T] of list) {
+    if ((op.mk !== 'm' && op.mk !== 'x') || !op.commence_time) continue;
+    const mins = (new Date(op.commence_time).getTime() - now) / 60e3;
+    if (mins <= 0 || (!FULL && mins > 25)) continue;                 // close: refreshed every pass in the last 25 min
+    const q = kalFor(await kalEvents(op.sport), op);
+    if (q != null && q !== op.kal_close_p) { op.kal_close_p = Number(q.toFixed(4)); op.kal_close_at = new Date().toISOString(); T.set(op.pick_id, op); if (mins < 20) urgent = true; }
+  }
+  if (kalStats.picks) console.log(`kalshi: matched ${kalStats.matched}/${kalStats.picks} new moneyline picks/passes`);
+} catch (e) { console.log('kalshi annotate error (scan unaffected):', e.message); }
 
 log();
 if (env.DEBUG) { near.sort((a, b) => parseFloat(b.split('EV ')[1]) - parseFloat(a.split('EV ')[1])); console.log('top candidates:\n  ' + near.slice(0, 15).join('\n  ')); console.log('candidates evaluated:', near.length); }
