@@ -420,7 +420,7 @@ for (const [k, g] of groups) {
   const pinP = (c && c.pin_close_fair) ?? (q && q.pin_close_fair) ?? (q ? q.fair_p : (pin + 1) / dec(p.price));
   if (pinP * dec(p.price) - 1 < 0.03) continue;                                   // Pinnacle has moved against it since
   const gap = lineGap(c, q, p);
-  if (gap > MAX_GAP + 1e-9) { block(g, `line ${gap} pts from the other books (likely a bad feed line)`); continue; }
+  if (gap > MAX_GAP + 1e-9) { block(g, `line ${gap} pts from the other books' median (books split or bad feed line; bets this far off had no edge in the backtest)`); continue; }
   cands.push({ k, g, p, cons, pin, pinP, gap });
 }
 // Live check at DraftKings / FanDuel (The Odds API): the exact line must be offered now, still 3%+ at the live price. Fanatics can't be checked.

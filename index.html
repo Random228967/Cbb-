@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.2.0">
+<html lang="en" data-build="v10.2.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.2.0</title>
+  <title>CBB Deep Edge Engine — Build v10.2.1</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.2.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.2.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -278,7 +278,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.2.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.2.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -608,7 +608,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.2.0';
+      var BUILD_VERSION = 'v10.2.1';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2749,7 +2749,7 @@
             if (signalled && c && c.snapshot && c.snapshot[c.book] && (c.mk === 's' || c.mk === 't') && !c.line_gap && c.line_gap !== 0) {    // signalled before the Dec 10 line check existed
               var oth = Object.keys(c.snapshot).filter(function (b) { return b !== c.book; }).map(function (b) { return c.snapshot[b][0]; }).sort(function (a, b) { return a - b; });
               var med = oth.length % 2 ? oth[(oth.length - 1) / 2] : (oth[oth.length / 2 - 1] + oth[oth.length / 2]) / 2, gp = Math.abs(c.snapshot[c.book][0] - med);
-              if (gp > 2) gapWarn = 'Signalled before the false-line check: its line was ' + gp + ' pts off the other books, so it would be blocked now';
+              if (gp > 2) gapWarn = 'Signalled before the new line check: its line was ' + gp + ' pts from the other books\' median (books split, or a bad feed line). Bets that far off had no edge in the backtest, so it would be blocked now';
             }
             var isBet = signalled;
             var why = isBet ? '' : block ? block : football ? 'Football: untested' : moved ? 'Line moved against it' : !(pin >= 0.05) ? 'Pinnacle disagrees' : !(cons >= 0.05) ? 'Other books disagree' : 'Waiting for a live check at the book';
