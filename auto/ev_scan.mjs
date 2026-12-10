@@ -10,6 +10,8 @@ import fs from 'node:fs';
 const env = process.env;
 const REPO = env.GITHUB_REPOSITORY, TOKEN = env.GITHUB_TOKEN, BRANCH = env.GITHUB_REF_NAME || 'main';
 const EV_MIN = Number(env.EV_MIN || 0.05), MIN_OTHERS = 4, PRICE_LO = -250, PRICE_HI = 250;
+const FULL = env.FULL !== '0';   // fast passes (FULL=0): today only, no grading, save only when something new
+const NTFY = env.NTFY_TOPIC || '';
 const DRY = !!env.DRY_RUN, FILE = 'ev_ledger.json', PFILE = 'ev_pin_ledger.json';
 const MINE = { draftkings: 'DraftKings', fanduel: 'FanDuel', fanatics: 'Fanatics' };
 const BOOKNAME = { ...MINE, betmgm: 'BetMGM', bet365: 'bet365', bet_rivers_co: 'BetRivers', bet_rivers_ny: 'BetRivers', caesars: 'Caesars', hardrock: 'Hard Rock', espnbet: 'ESPN BET' };
@@ -192,7 +194,7 @@ const ptouched = new Map();
 const now = Date.now(), touched = new Map();
 let graded = 0;
 for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x, ptouched])].filter(([x]) => x.status === 'OPEN')) {
-  if (new Date(p.commence_time).getTime() > now - 2.5 * 3600e3) continue;
+  if (!FULL || new Date(p.commence_time).getTime() > now - 2.5 * 3600e3) continue;
   const G = (await games(p.sport, p.sbr_day)).get(p.gid);
   if (!G) { if (now - new Date(p.commence_time).getTime() > 4 * 86400e3) { p.status = 'VOID'; p.note = 'game not found'; T.set(p.pick_id, p); } continue; }
   if (!G.final || !Number.isFinite(G.hs) || !Number.isFinite(G.as)) continue;
@@ -217,6 +219,7 @@ for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x
 
 // ---------- 2) scan ----------
 const have = new Set([...picks, ...ppicks].map((p) => p.pick_id));
+const before = new Set(have); let urgent = false;
 const openBy = new Map(); for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x, ptouched])]) if (p.status === 'OPEN') (openBy.get(p.sport + p.gid) || openBy.set(p.sport + p.gid, []).get(p.sport + p.gid)).push([p, T]);
 const freshP = [];
 const fresh = []; const scanned = {}; const near = []; const seenG = new Set();
@@ -224,7 +227,7 @@ const today = ymd(etNow());
 for (const [sport, cfg] of Object.entries(SPORTS)) {
   const pgs = await pinGames(sport);
   if (env.DEBUG && pgs.length) console.log(`PINLIST ${sport}: ` + pgs.map((g) => `${g.away} @ ${g.home} ${String(g.start).slice(5, 16)}`).join(' | '));
-  for (const day of [today, addDays(today, 1)]) {
+  for (const day of FULL ? [today, addDays(today, 1)] : [today]) {
     for (const G of (await games(sport, day)).values()) {
       if (!G.start || G.final || new Date(G.start).getTime() < now + 10 * 60e3) continue;
       if (seenG.has(sport + G.gid)) continue; seenG.add(sport + G.gid);
@@ -234,7 +237,7 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
       // last Pinnacle price seen before the game = Pinnacle 'close' for every open pick on this game
       for (const [op, T] of openBy.get(sport + G.gid) || []) {
         const pf = P && pinFair(cfg, op.mk, P, op.side, op.line);
-        if (pf != null) { op.pin_close_fair = Number(pf.toFixed(4)); op.pin_close_at = new Date().toISOString(); T.set(op.pick_id, op); }
+        if (pf != null && pf !== op.pin_close_fair) { op.pin_close_fair = Number(pf.toFixed(4)); op.pin_close_at = new Date().toISOString(); T.set(op.pick_id, op); if (new Date(G.start).getTime() - now < 20 * 60e3) urgent = true; }
       }
       for (const mk of ['m', 's', 't']) {
         const ents = Object.entries(G.books).filter(([, B]) => B[mk]).map(([b, B]) => [b, B[mk]]);
@@ -306,7 +309,7 @@ function log() {
 }
 
 // ---------- save ----------
-if (fresh.length || touched.size || !file.sha) {
+if (fresh.length || urgent || (FULL && touched.size) || !file.sha) {
   for (let attempt = 0; attempt < 4; attempt++) {
     const cur = attempt === 0 ? file : await readFile();
     const map = new Map((cur.data.picks || []).map((p) => [p.pick_id, p]));
@@ -319,7 +322,7 @@ if (fresh.length || touched.size || !file.sha) {
     await sleep(1500);
   }
 } else console.log('nothing to save');
-if (freshP.length || ptouched.size || !pfile.sha) {
+if (freshP.length || urgent || (FULL && ptouched.size) || !pfile.sha) {
   for (let attempt = 0; attempt < 4; attempt++) {
     const cur = attempt === 0 ? pfile : await readFile(PFILE);
     const map = new Map((cur.data.picks || []).map((p) => [p.pick_id, p]));
@@ -330,5 +333,40 @@ if (freshP.length || ptouched.size || !pfile.sha) {
     if (r.ok) { console.log('saved pin'); break; }
     if (r.status !== 409 && r.status !== 422) throw new Error(`PUT ${PFILE} HTTP ${r.status}`);
     await sleep(1500);
+  }
+}
+
+// ---------- phone alerts (ntfy). Opens the book's app on that league; YOU place (or skip) the bet. ----------
+const LEAGUE_URL = {
+  draftkings: { NCAAB: 'leagues/basketball/ncaab', NBA: 'leagues/basketball/nba', WNBA: 'leagues/basketball/wnba', NFL: 'leagues/football/nfl', NCAAF: 'leagues/football/ncaaf', NHL: 'leagues/hockey/nhl', MLB: 'leagues/baseball/mlb' },
+  fanduel: { NCAAB: 'navigation/ncaab', NBA: 'navigation/nba', WNBA: 'navigation/wnba', NFL: 'navigation/nfl', NCAAF: 'navigation/ncaaf', NHL: 'navigation/nhl', MLB: 'navigation/mlb' },
+};
+const bookUrl = (b, lg) => b === 'draftkings' ? `https://sportsbook.draftkings.com/${LEAGUE_URL.draftkings[lg] || ''}` : b === 'fanduel' ? `https://sportsbook.fanduel.com/${LEAGUE_URL.fanduel[lg] || ''}` : 'https://sportsbook.fanatics.com/';
+const am = (o) => (o > 0 ? '+' : '') + o;
+if (NTFY && !DRY) {
+  const keyOf = (id) => id.replace(/^evp?_/, '');
+  const sent = new Set();
+  for (const p of [...fresh, ...freshP]) {
+    const k = keyOf(p.pick_id);
+    if (sent.has(k)) continue;
+    const otherId = (p.pick_id.startsWith('evp_') ? 'ev_' : 'evp_') + k;
+    if (before.has(otherId)) continue;                       // already alerted for this exact bet earlier
+    sent.add(k);
+    const both = [...fresh, ...freshP].filter((x) => keyOf(x.pick_id) === k).length > 1;
+    const pinEv = p.fair_src === 'pinnacle' ? p.ev : p.pin_ev, consEv = p.fair_src === 'pinnacle' ? p.cons_ev : p.ev;
+    const fairOdds = p.fair_p >= 0.5 ? -Math.round(100 * p.fair_p / (1 - p.fair_p)) : Math.round(100 * (1 - p.fair_p) / p.fair_p);
+    const start = new Date(p.commence_time).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' });
+    const body = [
+      `${p.matchup} (${p.league}), ${start} ET`,
+      `${p.book_name} ${am(p.price)} | fair ${am(fairOdds)} (${p.fair_src === 'pinnacle' ? 'Pinnacle' : '8-book consensus'})`,
+      `Est. edge: Pinnacle ${pinEv == null ? 'n/a' : (100 * pinEv).toFixed(1) + '%'}, consensus ${consEv == null ? 'n/a' : (100 * consEv).toFixed(1) + '%'}${both ? ' (both agree)' : ''}`,
+      `Real edge is usually ~1/3 of the estimate. Check the price in the app first. Nothing is bet unless you place it.`,
+    ].join('\n');
+    try {
+      await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body,
+        headers: { Title: `Bet? ${p.selection} ${am(p.price)} @ ${p.book_name}`, Tags: 'moneybag', Priority: both ? 'high' : 'default', Click: bookUrl(p.book, p.league),
+          Actions: `view, Open ${p.book_name}, ${bookUrl(p.book, p.league)}` } });
+      console.log('alert sent:', p.selection);
+    } catch (e) { console.log('alert failed', e.message); }
   }
 }

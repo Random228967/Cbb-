@@ -1,13 +1,16 @@
-# Multi-sport +EV scanner (auto/ev_scan.mjs). Shadow picks only; writes ev_ledger.json (never ledger.json).
+# Multi-sport +EV scanner (auto/ev_scan.mjs). Shadow picks + phone alerts; never places bets.
+# Three long windows cover 10 AM - midnight ET. Inside each: a pass every ~3 min, full sweep (both days + grading) every ~30 min.
 name: +EV scanner (shadow picks)
 on:
   schedule:
-    - cron: '17,47 15-23 * * *'   # ~10 AM - 7 PM ET
-    - cron: '17,47 0-4 * * *'     # ~7 PM - midnight ET
+    - cron: '0 15 * * *'    # 10:00 AM ET  -> runs until ~3:40 PM
+    - cron: '45 20 * * *'   # 3:45 PM ET  -> runs until ~9:25 PM
+    - cron: '30 2 * * *'    # 9:30 PM ET  -> runs until midnight ET
   workflow_dispatch:
     inputs:
-      dry: { description: 'Dry run (no write): 1 or blank', required: false, default: '' }
+      dry: { description: 'Dry run, single pass (no write, no alerts): 1 or blank', required: false, default: '' }
       ev_min: { description: 'Minimum EV (0.05 = 5%)', required: false, default: '0.05' }
+      minutes: { description: 'How long to keep scanning (minutes)', required: false, default: '340' }
 permissions:
   contents: write
 concurrency:
@@ -16,15 +19,26 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
-      - name: Scan
+      - name: Scan loop
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           DRY_RUN: ${{ inputs.dry }}
-          EV_MIN: ${{ inputs.ev_min || '0.05' }}
           DEBUG: ${{ inputs.dry }}
-        run: node auto/ev_scan.mjs
+          EV_MIN: ${{ inputs.ev_min || '0.05' }}
+        run: |
+          if [ -n "$DRY_RUN" ]; then FULL=1 node auto/ev_scan.mjs; exit 0; fi
+          END=$(( $(date +%s) + ${{ inputs.minutes || '340' }} * 60 ))
+          MID=$(( $(TZ=America/New_York date -d 'tomorrow 00:05' +%s) ))   # stop just after midnight ET
+          [ $MID -lt $END ] && END=$MID
+          i=0
+          while [ $(date +%s) -lt $END ]; do
+            if [ $((i % 10)) -eq 0 ]; then F=1; else F=0; fi
+            FULL=$F node auto/ev_scan.mjs || echo "pass $i failed, continuing"
+            i=$((i+1)); sleep 120
+          done
