@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v9.7.1">
+<html lang="en" data-build="v9.8.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v9.7.1</title>
+  <title>CBB Deep Edge Engine — Build v9.8.0</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v9.7.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v9.8.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -275,7 +275,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v9.7.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v9.8.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -605,7 +605,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v9.7.1';
+      var BUILD_VERSION = 'v9.8.0';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2725,6 +2725,7 @@
           var lr = nuLastRun('cbb');
           $('nuCLine').innerHTML = '<b style="color:#E9EDF2">Full record since tracking began</b> · ' + nuTestCombined('cbb', true).n + ' graded' +
             '<br>Opener test (current rules): <b style="color:#E9EDF2">' + op + ' / 300</b> logged since Dec 9' +
+            '<br>Filtered opener test: <b style="color:#E9EDF2">' + state.ledger.filter(function (x) { return !x.deleted && x.status !== 'VOID' && x.engine === 'opener-v1' && x.sel2 === true; }).length + ' / 100</b> logged' +
             '<br>' + (lr ? 'Last ran ' + esc(nuAgo(lr)) : 'Last ran: waiting for the first run') + ' · updates itself';
         })();
         var card = function (x, i, list) {
@@ -2821,6 +2822,7 @@
           })() +
           nuTestRow('Line shopping (NCAAB)', nuTestStats(L.filter(function (p) { return p.engine === 'shop-v1'; }), function (p) { return p.clv_pts; }), 'line vs close', ptFmt) +
           nuTestRow('Opener strategy (NCAAB)', nuTestStats(L.filter(function (p) { return p.engine === 'opener-v1'; }), function (p) { return p.clv_pct; }), 'closing edge', pctFmt) +
+          nuTestRow('Opener, filtered: 3+ pt edge, 3-12 pt spread (100-pick test)', nuTestStats(A.filter(function (p) { return p.engine === 'opener-v1' && p.sel2 === true; }), function (p) { return p.clv_pct; }), 'closing edge', pctFmt) +
           nuTestRow('Model picks (NCAAB)', nuTestStats(nuModelRows().filter(nuInTest), function (p) { return p.clv_pct; }), 'closing edge', pctFmt) +
           '</div><div class="nu-fine" style="text-align:left;margin-top:8px">Beating the closing line is the early signal: after 100 picks, a strategy is on track if it beats the close on 52%+ of picks with a positive average. Win-loss needs the full 300. The passes row is a comparison only and is not part of the test. Alerts and pop-ups are paused during the test.</div></div>';
       }
