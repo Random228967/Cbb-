@@ -91,6 +91,7 @@ const PIN = 'https://guest.api.arcadia.pinnacle.com/0.1';
 const PIN_HDR = { 'user-agent': UA['user-agent'], accept: 'application/json', origin: 'https://www.pinnacle.com', referer: 'https://www.pinnacle.com/' };
 const PIN_LEAGUE = { 'english-premier-league': [29, 'England - Premier League'], 'ncaa-basketball': [4, 'NCAA'], 'nba-basketball': [4, 'NBA'], 'wnba-basketball': [4, 'WNBA'], 'nfl-football': [15, 'NFL'], 'college-football': [15, 'NCAA'], 'nhl-hockey': [19, 'NHL'], 'mlb-baseball': [3, 'MLB'] };
 const pinStats = { ok: true, games: 0, matched: 0, unmatched: [] };
+const pinArchive = [];   // every Pinnacle pre-game line seen this pass (archived to the odds-data branch below)
 async function pinJson(u) { try { const r = await fetch(u, { headers: PIN_HDR }); if (!r.ok) return null; return await r.json(); } catch (e) { return null; } }
 const pinLeagues = {};
 // returns [{home, away, start, m:[hp,ap], s:[homeLine,hp,ap], t:[total,op,up], lim:{m,s,t}}]
@@ -249,6 +250,7 @@ const today = ymd(etNow());
 for (const [sport, cfg] of Object.entries(SPORTS)) {
  try {
   const pgs = await pinGames(sport);
+  for (const g of pgs) pinArchive.push({ ...g, lg: cfg.label });
   if (env.DEBUG && pgs.length) console.log(`PINLIST ${sport}: ` + pgs.map((g) => `${g.away} @ ${g.home} ${String(g.start).slice(5, 16)}`).join(' | '));
   for (const day of FULL ? [today, addDays(today, 1)] : [today]) {
     for (const G of (await games(sport, day)).values()) {
@@ -479,4 +481,38 @@ if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
       console.log('alert sent:', p.selection);
     } catch (e) { console.log('alert failed', e.message); }
   }
+}
+
+// ---------- Pinnacle line archive (odds-data branch): opening = first seen, closing = last seen before start ----------
+// Pinnacle publishes no history, so this builds our own. One file per game date (ET): pinnacle/YYYY/MM/DD.json
+if (!DRY && pinArchive.length) {
+  try {
+    const AB = env.ARCHIVE_BRANCH || 'odds-data';
+    const etDate = (t) => new Date(new Date(t).toLocaleString('en-US', { timeZone: 'America/New_York' }));
+    const pathFor = (t) => { const d = etDate(t); return `pinnacle/${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}.json`; };
+    const nowIso = new Date().toISOString(), nowMs = Date.now();
+    const byFile = new Map();
+    for (const g of pinArchive) { if (!g.start || new Date(g.start).getTime() <= nowMs) continue; const f = pathFor(g.start); (byFile.get(f) || byFile.set(f, []).get(f)).push(g); }
+    for (const [path, list] of byFile) {
+      const soon = list.some((g) => new Date(g.start).getTime() - nowMs < 20 * 60e3);
+      if (!FULL && !soon) continue;                       // fast passes only refresh games about to start (sharpest closing line)
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const r0 = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}?ref=${AB}`, { headers: gh });
+        let sha = null, data = { schema: 'pinnacle_lines_v1', note: 'Pinnacle pre-game lines from its public site. m=[home,away] moneyline, s=[home spread,home price,away price], t=[total,over,under], x=[home,draw,away]; lim = max stake.', games: {} };
+        if (r0.ok) { const j = await r0.json(); sha = j.sha; let raw = j.content ? Buffer.from(j.content, 'base64').toString('utf8') : ''; if (!raw && j.download_url) raw = await (await fetch(j.download_url, { headers: gh })).text(); if (raw) data = JSON.parse(raw); }
+        else if (r0.status !== 404) throw new Error('archive read HTTP ' + r0.status);
+        for (const g of list) {
+          const snap = { at: nowIso, m: g.m || null, s: g.s || null, t: g.t || null, x: g.x || null, lim: g.lim || {} };
+          const e = data.games[g.id] || (data.games[g.id] = { lg: g.lg, home: g.home, away: g.away, start: g.start, open: snap, n: 0 });
+          e.start = g.start; e.close = snap; e.n = (e.n || 0) + 1;
+        }
+        const body = { message: `Pinnacle lines ${path.slice(9, 19)} (${list.length} games)`, branch: AB, content: Buffer.from(JSON.stringify(data)).toString('base64') };
+        if (sha) body.sha = sha;
+        const w = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { method: 'PUT', headers: gh, body: JSON.stringify(body) });
+        if (w.ok) { console.log(`archived ${list.length} Pinnacle games -> ${AB}:${path}`); break; }
+        if (w.status !== 409 && w.status !== 422) throw new Error('archive write HTTP ' + w.status);
+        await sleep(1200);
+      }
+    }
+  } catch (e) { console.log('pinnacle archive error (scan unaffected):', e.message); }
 }
