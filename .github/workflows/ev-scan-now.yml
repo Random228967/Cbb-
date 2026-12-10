@@ -1,0 +1,25 @@
+# One full scan pass on demand (the app's "Scan now" button). Separate from the long scheduled windows so it never waits behind them.
+# Safe to overlap: auto/ev_scan.mjs re-reads and retries on write conflicts (HTTP 409/422).
+name: +EV scan now
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cbb-ev-now
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: One full pass
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          EV_MIN: '0.05'
+        run: FULL=1 node auto/ev_scan.mjs

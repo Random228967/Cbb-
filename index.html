@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v9.8.0">
+<html lang="en" data-build="v9.9.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v9.8.0</title>
+  <title>CBB Deep Edge Engine — Build v9.9.0</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v9.8.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v9.9.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -211,7 +211,7 @@
   <div id="nu">
     <header class="nu-hd">
       <div><div class="nu-brand" style="display:flex;align-items:center;gap:10px"><img src="icon.svg?v=4" alt="" width="30" height="30" style="border-radius:8px">Deep Edge</div><div class="nu-sub" id="nuSub">Today</div></div>
-      <button type="button" class="nu-btn" id="nuRefresh" aria-label="Refresh picks"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Refresh</button>
+      <button type="button" class="nu-btn" id="nuRefresh" aria-label="Scan now"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><span id="nuRefLbl">Scan now</span></button>
     </header>
     <button type="button" id="nuUpdBar" style="display:none;margin:0 20px 12px;width:calc(100% - 40px);height:44px;border-radius:12px;border:1px solid #23413A;background:#173A2B;color:#3DDC84;font:600 14px Inter,sans-serif;cursor:pointer">New version ready · tap to update</button>
     <section class="nu-view on" id="nuVPicks">
@@ -231,7 +231,7 @@
         <div><div class="nu-k">Beat close</div><div class="nu-v" id="nuCClv">—</div></div>
         <div class="nu-sub" id="nuCLine" style="grid-column:1/-1;font-size:12px">College basketball test</div>
       </div>
-      <div class="nu-sec"><h2>College basketball</h2><button type="button" class="nu-btn" id="nuCScan" style="height:40px"><span id="nuCScanLbl">Scan</span></button></div>
+      <div class="nu-sec"><h2>College basketball</h2><button type="button" class="nu-btn" id="nuCScan" style="height:40px"><span id="nuCScanLbl">Scan now</span></button></div>
       <div class="nu-sub" style="padding:0 20px 10px;font-size:12px">Model picks (Bets &amp; Leans). Line-shopping and opener picks log automatically; see Results.</div>
       <div class="nu-list" id="nuCbbPicks"></div>
     </section>
@@ -275,7 +275,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v9.8.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v9.9.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -605,7 +605,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v9.8.0';
+      var BUILD_VERSION = 'v9.9.0';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2988,6 +2988,36 @@
         var best = 0; xs.forEach(function (x) { var t = new Date(x).getTime(); if (isFinite(t) && t > best) best = t; });
         return best ? new Date(best).toISOString() : '';
       }
+      // ---- Scan now: starts the scanner on GitHub right away, waits for it, then reloads ----
+      var nuScanBusy = false;
+      async function nuScanNow(kind) {
+        if (nuScanBusy) return;
+        if (!S.githubPat || String(S.githubRepo || '').indexOf('/') === -1) { toast('Add your GitHub token in Settings first.', 'warn'); return; }
+        var repo = String(S.githubRepo).trim(), wfs = kind === 'cbb' ? ['opener.yml', 'lineshop.yml'] : ['ev-scan-now.yml'];
+        var lbls = [$('nuRefLbl'), $('nuCScanLbl')], t0 = Date.now() - 5000, setL = function (t) { lbls.forEach(function (l) { if (l) l.textContent = t; }); };
+        nuScanBusy = true; setL('Starting…');
+        try {
+          for (var i = 0; i < wfs.length; i++) {
+            var r = await fetch('https://api.github.com/repos/' + repo + '/actions/workflows/' + wfs[i] + '/dispatches', { method: 'POST', headers: ghHeaders(), body: JSON.stringify({ ref: 'main' }) });
+            if (r.status !== 204) { toast('Could not start the scan (HTTP ' + r.status + (r.status === 403 || r.status === 401 ? ': the token needs Actions read and write' : '') + ').', 'err'); return; }
+          }
+          var st = Date.now();
+          for (var n = 0; n < 60; n++) {
+            await sleep(n === 0 ? 8000 : 5000);
+            var done = 0;
+            for (var k = 0; k < wfs.length; k++) {
+              var rr = await fetch('https://api.github.com/repos/' + repo + '/actions/workflows/' + wfs[k] + '/runs?event=workflow_dispatch&per_page=5', { headers: ghHeaders() });
+              var j = rr.ok ? await rr.json() : { workflow_runs: [] };
+              var run = (j.workflow_runs || []).find(function (x) { return new Date(x.created_at).getTime() >= t0; });
+              if (run && run.status === 'completed') done++;
+            }
+            var sec = Math.round((Date.now() - st) / 1000); setL('Scanning ' + Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'));
+            if (done === wfs.length) break;
+          }
+          setL('Loading…'); await nuLoadEv(); toast('Scan finished.');
+        } catch (e) { toast('Scan failed: ' + e.message, 'err'); }
+        finally { nuScanBusy = false; setL('Scan now'); }
+      }
       function nuInit() {
         if (!document.getElementById('nu')) return;
         document.querySelectorAll('[data-nu]').forEach(function (b) {
@@ -3007,8 +3037,8 @@
           if (e.target.closest('#nuLogCsv')) nuLogCsv();
         });
         $('nuResults').addEventListener('change', function (e) { if (e.target.id === 'nuLogS') { state.nuLogS = e.target.value; state.nuLogN = 40; nuRenderResults(); } });
-        $('nuCScan').addEventListener('click', function () { if (state.running) return; if (S.cloudScan === 0) runScan(true); else runCloudScan(); });
-        $('nuRefresh').addEventListener('click', function () { nuLoadEv().then(function () { toast('Picks refreshed.'); }); });
+        $('nuCScan').addEventListener('click', function () { nuScanNow('cbb'); });
+        $('nuRefresh').addEventListener('click', function () { var cbbOn = document.querySelector('[data-nu="nuVCbb"].on'); nuScanNow(cbbOn ? 'cbb' : 'ev'); });
         $('nuUnit').addEventListener('change', function () { var v = Number(String($('nuUnit').value).replace(/[^0-9.]/g, '')); if (v > 0) { S.unitSize = v; saveSettings(); nuRender(); } });
         $('nuBooks').addEventListener('click', function (e) {
           var b = e.target.closest('[data-nu-book]'); if (!b) return;
@@ -3023,7 +3053,7 @@
         $('nuUpd').addEventListener('click', function () { nuToClassic('viewSettings'); setTimeout(function () { if ($('btnCheckUpdate')) $('btnCheckUpdate').click(); }, 200); });
         $('nuClassic').addEventListener('click', function () { S.uiMode = 'classic'; saveSettings(); nuApply(); toast('Classic app. Tap "Back to new look" anytime.'); });
         $('nuBack').addEventListener('click', function () { document.body.classList.remove('classic-from-nu'); S.uiMode = 'new'; saveSettings(); nuApply(); });
-        setInterval(function () { if (!$('nuCScan')) return; $('nuCScan').disabled = !!state.running; $('nuCScanLbl').textContent = state.running ? 'Scanning…' : 'Scan'; }, 800);
+        setInterval(function () { if (!$('nuCScan')) return; $('nuCScan').disabled = nuScanBusy; $('nuRefresh').disabled = nuScanBusy; }, 800);
         nuApply();
         nuFromHash(); window.addEventListener('hashchange', nuFromHash);
         setTimeout(nuLoadEv, 2500); setInterval(function () { if (document.visibilityState === 'visible') nuLoadEv(); }, 60000); setInterval(function () { if (document.visibilityState === 'visible') nuRenderSafe(); }, 30000);
