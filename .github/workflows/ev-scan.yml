@@ -26,4 +26,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DRY_RUN: ${{ inputs.dry }}
           EV_MIN: ${{ inputs.ev_min || '0.05' }}
+          DEBUG: ${{ inputs.dry }}
         run: node auto/ev_scan.mjs

@@ -153,7 +153,7 @@ for (const p of picks.filter((x) => x.status === 'OPEN')) {
 
 // ---------- 2) scan ----------
 const have = new Set(picks.map((p) => p.pick_id));
-const fresh = []; const scanned = {};
+const fresh = []; const scanned = {}; const near = [];
 const today = ymd(etNow());
 for (const [sport, cfg] of Object.entries(SPORTS)) {
   for (const day of [today, addDays(today, 1)]) {
@@ -173,6 +173,7 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
             if (x) mine[b] = x;
           }
           const best = Object.entries(mine).filter(([, x]) => x.price >= PRICE_LO && x.price <= PRICE_HI).sort((a, b) => b[1].ev - a[1].ev)[0];
+          if (best) near.push(`${cfg.label} ${mk} ${side} ${G.away}@${G.home} ${best[0]} ${best[1].price} line ${best[1].line} fair ${best[1].p.toFixed(3)} n${best[1].n} EV ${(100 * best[1].ev).toFixed(1)}%`);
           if (!best || best[1].ev < EV_MIN) continue;
           const [book, x] = best;
           // sanity: a 'value' this large is usually a stale or wrong line, not a gift
@@ -196,6 +197,7 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
   }
 }
 log();
+if (env.DEBUG) { near.sort((a, b) => parseFloat(b.split('EV ')[1]) - parseFloat(a.split('EV ')[1])); console.log('top candidates:\n  ' + near.slice(0, 15).join('\n  ')); console.log('candidates evaluated:', near.length); }
 function log() {
   console.log(`ev: scanned ${JSON.stringify(scanned)} | ${fresh.length} new picks | ${graded} graded`);
   for (const p of fresh) console.log(`  [${p.league}] ${p.selection} @ ${p.book_name} ${p.price > 0 ? '+' : ''}${p.price} | fair ${p.fair_odds > 0 ? '+' : ''}${p.fair_odds} | EV ${(100 * p.ev).toFixed(1)}% | ${p.books_n} books`);
