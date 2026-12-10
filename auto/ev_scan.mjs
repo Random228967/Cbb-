@@ -412,12 +412,17 @@ const lineGap = (c, q, p) => {
 const block = (g, why) => { const ts = new Date().toISOString(); for (const kind of ['c', 'p']) if (g[kind]) { Object.assign(g[kind][0], { bet_block: why, bet_block_at: ts }); g[kind][1].set(g[kind][0].pick_id, g[kind][0]); } console.log('  not a bet:', (g.c || g.p)[0].selection, '-', why); };
 const cands = [];
 for (const [k, g] of groups) {
-  const c = g.c?.[0], q = g.p?.[0], p = c || q;
-  if (NO_BET.has(p.league) || new Date(p.commence_time).getTime() < now + 10 * 60e3) continue;
+  const c = g.c?.[0], q = g.p?.[0], any = c || q;
+  if (NO_BET.has(any.league) || new Date(any.commence_time).getTime() < now + 10 * 60e3) continue;
   if ((c && (c.alerted_at || c.bet_block)) || (q && (q.alerted_at || q.bet_block))) continue;
-  const cons = c ? c.ev : q.cons_ev, pin = q ? q.ev : c.pin_ev;
-  if (!(cons >= EV_MIN && pin >= EV_MIN)) continue;
-  const pinP = (c && c.pin_close_fair) ?? (q && q.pin_close_fair) ?? (q ? q.fair_p : (pin + 1) / dec(p.price));
+  // Both methods must agree on the SAME book and price (the consensus pick and the Pinnacle pick can be at different books).
+  const opts = [];
+  if (c && c.ev >= EV_MIN && c.pin_ev >= EV_MIN) opts.push({ p: c, cons: c.ev, pin: c.pin_ev });
+  if (q && q.cons_ev >= EV_MIN && q.ev >= EV_MIN) opts.push({ p: q, cons: q.cons_ev, pin: q.ev });
+  if (!opts.length) continue;
+  opts.sort((a, b) => Math.min(b.cons, b.pin) - Math.min(a.cons, a.pin));
+  const { p, cons, pin } = opts[0];
+  const pinP = p.pin_close_fair ?? (p === q ? q.fair_p : (pin + 1) / dec(p.price));
   if (pinP * dec(p.price) - 1 < 0.03) continue;                                   // Pinnacle has moved against it since
   const gap = lineGap(c, q, p);
   if (gap > MAX_GAP + 1e-9) { block(g, `line ${gap} pts from the other books' median (books split or bad feed line; bets this far off had no edge in the backtest)`); continue; }
@@ -469,6 +474,7 @@ for (const { k, g, p, cons, pin, pinP, gap } of cands) {
   const ts = new Date().toISOString();
   for (const kind of ['c', 'p']) if (g[kind]) {
     const x = g[kind][0];
+    if (x.book !== p.book || Number(x.line) !== Number(p.line)) { Object.assign(x, { alerted_at: ts, bet_elsewhere: p.book }); g[kind][1].set(x.pick_id, x); continue; }
     Object.assign(x, { alerted_at: ts, bet: true, both_agree: true, verified, line_gap: gap });
     if (lv && lv.link) { x.slip_link = lv.link; x.slip_price = lv.price; } else if (lv) x.event_link = lv.eventLink;
     g[kind][1].set(x.pick_id, x);

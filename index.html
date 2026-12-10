@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.2.1">
+<html lang="en" data-build="v10.2.2">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.2.1</title>
+  <title>CBB Deep Edge Engine — Build v10.2.2</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.2.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.2.2 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -278,7 +278,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.2.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.2.2 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -608,7 +608,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.2.1';
+      var BUILD_VERSION = 'v10.2.2';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2686,7 +2686,7 @@
       }
       function nuSaveChecks(m) { try { localStorage.setItem('nu_checks', JSON.stringify(m)); } catch (e) {} }
       function nuPlacedMap() { var m = nuChecks(), o = {}; Object.keys(m).forEach(function (k) { if (m[k].placed_at) o[k] = m[k].placed_at; }); return o; }
-      var nuCheckTimer = null, nuCheckInfo = {};
+      var nuCheckTimer = null, nuCheckInfo = {}, nuTestOpen = false;
       function nuSetCheck(key, field, on) {
         var m = nuChecks(), e = m[key] || {}, ts = new Date().toISOString();
         e[field] = on ? ts : null; e.updated_at = ts;
@@ -2716,10 +2716,17 @@
         } catch (e) { console.log('nu checks pull', e.message); }
       }
       // The main screen holds one betting day: from 1:00 AM ET to 1:00 AM ET the next day.
-      function nuDayStart() {
-        var now = new Date(), et = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' })), off = now.getTime() - et.getTime();
-        var d = new Date(et.getTime()); d.setHours(1, 0, 0, 0); if (et.getHours() < 1) d.setDate(d.getDate() - 1);
-        return d.getTime() + off;
+      function nuDayStart(nowMs) {
+        // ET wall clock via formatToParts (works the same in iPhone Safari and Chrome)
+        var now = nowMs || Date.now(), parts = {};
+        new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
+          .formatToParts(new Date(now)).forEach(function (x) { parts[x.type] = Number(x.value); });
+        var etAsUtc = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour % 24, parts.minute, parts.second), off = now - etAsUtc;   // ET offset in ms
+        var base = Date.UTC(parts.year, parts.month - 1, parts.day, 1, 0, 0) - ((parts.hour % 24) < 1 ? 24 * 3600e3 : 0);
+        var guess = base + off, q = {};                                     // re-measure the ET offset at 1:00 AM itself (daylight-saving days)
+        new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
+          .formatToParts(new Date(guess)).forEach(function (x) { q[x.type] = Number(x.value); });
+        return base + (guess - Date.UTC(q.year, q.month - 1, q.day, q.hour % 24, q.minute, q.second));
       }
       function nuCollect(kind) {
         var out = [], now = Date.now();
@@ -2753,7 +2760,7 @@
             }
             var isBet = signalled;
             var why = isBet ? '' : block ? block : football ? 'Football: untested' : moved ? 'Line moved against it' : !(pin >= 0.05) ? 'Pinnacle disagrees' : !(cons >= 0.05) ? 'Other books disagree' : 'Waiting for a live check at the book';
-            if (isBet && (c && c.slip_link || q && q.slip_link)) p = (c && c.slip_link) ? c : q;
+            if (isBet) { var bc = c && c.bet ? c : null, bq = q && q.bet ? q : null; p = (bc && bc.slip_link) ? bc : (bq && bq.slip_link) ? bq : (bc || bq || p); }
             nuCheckInfo['ev|' + k] = { selection: p.selection, book: p.book, price: p.price, line: p.line, league: p.league, matchup: p.matchup, commence_time: p.commence_time, pick_id: p.pick_id };
             var found = [c && c.logged_at, q && q.logged_at].filter(Boolean).sort()[0] || null, betAt = (c && c.alerted_at) || (q && q.alerted_at) || null;
             out.push({ src: 'ev', key: 'ev|' + k, tier: isBet ? 'Bet' : 'Test', why: why, cons: cons, pin: pin, found: found, betAt: betAt, started: started, status: p.status, moved: isBet && moved, gapWarn: gapWarn, verified: (c && c.verified) || (q && q.verified) || null, league: p.league, when: etTime(p.commence_time), start: p.commence_time, pick: p.selection, game: p.matchup,
@@ -2804,6 +2811,7 @@
           if (x.status === 'PUSH' || x.status === 'VOID') return '<span class="nu-tag" style="background:#232A35;color:#E9EDF2">' + x.status + '</span>';
           return '<span class="nu-tag" style="background:#232A35;color:#AEB6C2">STARTED</span>';
         };
+        var td = $('nuTestDetails'); if (td) nuTestOpen = td.open;
         var card = function (x, i, list) {
           if (x.tier === 'Test') return '<article class="nu-card" style="opacity:.6"><div class="nu-meta"><span>' + esc(x.league + (x.when ? ' · ' + x.when : '')) + '</span>' + (x.started ? resTag(x) : '<span class="nu-tag" style="background:#232A35;color:#AEB6C2">TEST ONLY</span>') + '</div>' +
             '<div class="nu-pick" style="font-size:17px">' + esc(x.pick) + '</div><div class="nu-game">' + esc(x.game) + '</div>' +
@@ -2830,7 +2838,7 @@
         $('nuPicks').innerHTML = (nuList.length ? nuList.map(function (x, i) { return card(x, i, 'ev'); }).join('') +
           '<div class="nu-fine">Both pricing methods agree on these. Real edge is about 2-3%, less than shown. Check the price in the sportsbook before betting.</div>'
           : '<div class="nu-empty">No bets yet today.<br>You\'ll get a text-style alert the moment a bet qualifies. The scanner checks every couple of minutes, 7:15 AM to midnight ET; most bets show up in the morning.</div>') +
-          (testList.length ? '<details style="margin-top:14px"><summary class="nu-sub" style="cursor:pointer;padding:6px 0">Logged for the test only (' + testList.length + ') · don\'t bet these</summary><div style="display:grid;gap:10px;margin-top:8px">' +
+          (testList.length ? '<details id="nuTestDetails" style="margin-top:14px"' + (nuTestOpen ? ' open' : '') + '><summary class="nu-sub" style="cursor:pointer;padding:6px 0">Logged for the test only (' + testList.length + ') · don\'t bet these</summary><div style="display:grid;gap:10px;margin-top:8px">' +
             testList.map(function (x, i) { return card(x, i, 'test'); }).join('') + '</div></details>' : '');
         nuCbbList = nuCollect('cbb');
         $('nuCbbPicks').innerHTML = nuCbbList.length ? nuCbbList.map(function (x, i) { return card(x, i, 'cbb'); }).join('')
@@ -3141,6 +3149,7 @@
         var openFrom = function (e) { var b = e.target.closest('[data-nu-open]'); if (!b) return; var v = b.getAttribute('data-nu-open').split(':'); var x = (v[0] === 'cbb' ? nuCbbList : nuList)[Number(v[1])]; if (x) nuOpenSheet(x); };
         $('nuCbbPicks').addEventListener('click', openFrom);
         $('nuPicks').addEventListener('click', function (e) { openFrom(e); });
+        $('nuPicks').addEventListener('toggle', function (e) { if (e.target && e.target.id === 'nuTestDetails') nuTestOpen = e.target.open; }, true);
         $('nuPicks').addEventListener('change', function (e) { var c = e.target.closest('[data-nu-check]'); if (!c) return; nuSetCheck(c.getAttribute('data-nu-key'), c.getAttribute('data-nu-check'), c.checked); nuRenderSafe(); });
         $('nuShade').addEventListener('click', nuCloseSheet);
         $('nuResults').addEventListener('click', function (e) {
