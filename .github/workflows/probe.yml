@@ -19,3 +19,4 @@ jobs:
       - run: node auto/${{ github.event.inputs.script || 'probe_sources.mjs' }}
         env:
           HIST: ${{ github.event.inputs.hist }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
