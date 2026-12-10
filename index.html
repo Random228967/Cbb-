@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.0.0">
+<html lang="en" data-build="v10.0.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.0.0</title>
+  <title>CBB Deep Edge Engine — Build v10.0.1</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.0.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.0.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -275,7 +275,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.0.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.0.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -605,7 +605,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.0.0';
+      var BUILD_VERSION = 'v10.0.1';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2986,17 +2986,31 @@
         } catch (e) {}
       }
       function nuToClassic(view) { document.body.classList.add('classic-from-nu'); nuApply(); switchMainTab(view || 'viewSettings'); window.scrollTo(0, 0); }
+      // Loads scanner data in parallel, shows it right away, then syncs the CBB ledger. Last data is cached so the app opens with numbers already filled in.
+      var nuLoading = null;
+      function nuCacheLoad() {
+        try { var c = JSON.parse(localStorage.getItem('nu_ev_cache') || 'null'); if (c) { state.nuEv = c.ev; state.nuPin = c.pin; state.nuPass = c.pass; state.nuHb = c.hb; } } catch (e) {}
+      }
+      function nuCacheSave() {
+        try { localStorage.setItem('nu_ev_cache', JSON.stringify({ ev: state.nuEv, pin: state.nuPin, pass: state.nuPass, hb: state.nuHb })); } catch (e) {}
+      }
       async function nuLoadEv() {
         if (!S.evMode || !S.githubPat) return;
-        try { state.nuEv = await loadEv(); } catch (e) { console.log('nu ev', e.message); }
-        try { var xf = await ghGetFile('ev_pass_ledger.json'); state.nuPass = xf && xf.content ? JSON.parse(xf.content) : null; } catch (e) { console.log('nu pass', e.message); }
-        try {
-          var hr = await fetch(ghUrl('status/ev_scan.json') + '?ref=odds-data', { headers: ghHeaders(), cache: 'no-store' });
-          if (hr.ok) { var hj = await hr.json(); state.nuHb = JSON.parse(fromBase64Utf8(hj.content || '')); }
-        } catch (e) { console.log('nu heartbeat', e.message); }
-        try { var pf = await ghGetFile('ev_pin_ledger.json'); state.nuPin = pf && pf.content ? JSON.parse(pf.content) : null; } catch (e) { console.log('nu pin', e.message); }
-        if (!state.running) { try { await syncLedgerWithGitHub(true); } catch (e) { console.log('nu cbb sync', e.message); } }
-        nuRenderSafe();
+        if (nuLoading) return nuLoading;
+        nuLoading = (async function () {
+          var get = function (f) { return ghGetFile(f).then(function (x) { return x && x.content ? JSON.parse(x.content) : null; }).catch(function (e) { console.log('nu ' + f, e.message); return undefined; }); };
+          var hb = fetch(ghUrl('status/ev_scan.json') + '?ref=odds-data', { headers: ghHeaders(), cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j && j.content ? JSON.parse(fromBase64Utf8(j.content)) : null; }).catch(function () { return undefined; });
+          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb]);
+          if (res[0] !== undefined) state.nuEv = res[0] || { picks: [] };
+          if (res[1] !== undefined) state.nuPin = res[1];
+          if (res[2] !== undefined) state.nuPass = res[2];
+          if (res[3] !== undefined && res[3]) state.nuHb = res[3];
+          nuCacheSave(); nuRenderSafe();                         // scanner numbers on screen now
+          if (!state.running) { try { await syncLedgerWithGitHub(true); } catch (e) { console.log('nu cbb sync', e.message); } }
+          nuRenderSafe();
+        })();
+        try { await nuLoading; } finally { nuLoading = null; }
       }
       function nuAgo(iso) {
         var t = new Date(iso).getTime(); if (!isFinite(t)) return '';
@@ -3077,7 +3091,10 @@
         setInterval(function () { if (!$('nuCScan')) return; $('nuCScan').disabled = nuScanBusy; $('nuRefresh').disabled = nuScanBusy; }, 800);
         nuApply();
         nuFromHash(); window.addEventListener('hashchange', nuFromHash);
-        setTimeout(nuLoadEv, 2500); setInterval(function () { if (document.visibilityState === 'visible') nuLoadEv(); }, 60000); setInterval(function () { if (document.visibilityState === 'visible') nuRenderSafe(); }, 30000);
+        nuCacheLoad(); nuRenderSafe(); nuLoadEv(); setInterval(function () { if (document.visibilityState === 'visible') nuLoadEv(); }, 60000);
+        document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { nuRenderSafe(); nuLoadEv(); } });
+        window.addEventListener('pageshow', function () { nuRenderSafe(); nuLoadEv(); });   // iPhone home-screen app resuming from the background
+        setInterval(function () { if (document.visibilityState === 'visible') nuRenderSafe(); }, 30000);
         $('nuUpdBar').addEventListener('click', function () { location.replace(location.pathname + '?v=' + encodeURIComponent($('nuUpdBar').getAttribute('data-v') || Date.now()) + location.hash); });
         setTimeout(nuCheckVersion, 4000); setInterval(nuCheckVersion, 10 * 60000);
         document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { nuCheckVersion(); nuLoadEv(); } });
