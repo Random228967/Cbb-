@@ -1,0 +1,13 @@
+{
+ "SPORT": "ncaa-basketball",
+ "START": "20251103",
+ "END": "20260406",
+ "stats": {
+  "days": 136,
+  "games": 5870,
+  "with_books": 5319,
+  "finals": 5870,
+  "errors": 0
+ },
+ "at": "2026-12-10T16:26:08.260Z"
+}
