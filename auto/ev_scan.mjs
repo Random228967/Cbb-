@@ -24,6 +24,7 @@ const SPORTS = {
   'college-football': { label: 'NCAAF', s: [0, 0], t: [0, 0] },
   'nhl-hockey': { label: 'NHL', s: [0, 0], t: [0, 0] },
   'mlb-baseball': { label: 'MLB', s: [0, 0], t: [0, 0] },
+  'english-premier-league': { label: 'EPL', three: true, s: [0, 0], t: [0, 0] },   // soccer: 3-way moneyline ('x') + totals
 };
 const PAGES = { s: '', m: 'money-line/full-game/', t: 'totals/full-game/' };
 const UA = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', accept: 'text/html' };
@@ -60,7 +61,7 @@ async function board(sport, day, kind) {
 // game: {gid, start, final, home, away, hs, as, books:{book:{s:[line,hp,ap], m:[hp,ap], t:[line,op,up]}}}
 async function games(sport, day) {
   const out = new Map();
-  for (const kind of ['s', 'm', 't']) {
+  for (const kind of SPORTS[sport]?.three ? ['s', 't'] : ['s', 'm', 't']) {
     for (const g of await board(sport, day, kind)) {
       const v = g.gameView || {}; if (!v.gameId) continue;
       const G = out.get(v.gameId) || { gid: String(v.gameId), start: v.startDate, status: v.gameStatusText || '', home: v.homeTeam?.fullName || v.homeTeam?.name, away: v.awayTeam?.fullName || v.awayTeam?.name,
@@ -69,8 +70,11 @@ async function games(sport, day) {
       G.final = /final/i.test(G.status);
       for (const o of g.oddsViews || []) {
         const c = o?.currentLine; if (!o?.sportsbook || !c) continue;
-        if (Number(c.drawOdds)) continue;                                   // 3-way markets: skip
         const B = G.books[o.sportsbook.replace('bet_rivers_ny', 'bet_rivers_co')] ||= {};
+        if (Number(c.drawOdds)) {                                           // 3-way market: soccer only
+          if (kind === 's' && SPORTS[sport]?.three && okP(c.homeOdds) && okP(c.drawOdds) && okP(c.awayOdds)) B.x = [c.homeOdds, c.drawOdds, c.awayOdds];
+          continue;
+        }
         if (kind === 's' && Number.isFinite(c.homeSpread) && okP(c.homeOdds) && okP(c.awayOdds)) B.s = [c.homeSpread, c.homeOdds, c.awayOdds];
         if (kind === 'm' && okP(c.homeOdds) && okP(c.awayOdds)) B.m = [c.homeOdds, c.awayOdds];
         if (kind === 't' && Number.isFinite(c.total) && okP(c.overOdds) && okP(c.underOdds)) B.t = [c.total, c.overOdds, c.underOdds];
@@ -83,7 +87,7 @@ async function games(sport, day) {
 // ---------- Pinnacle (public guest feed of pinnacle.com; unofficial) ----------
 const PIN = 'https://guest.api.arcadia.pinnacle.com/0.1';
 const PIN_HDR = { 'user-agent': UA['user-agent'], accept: 'application/json', origin: 'https://www.pinnacle.com', referer: 'https://www.pinnacle.com/' };
-const PIN_LEAGUE = { 'ncaa-basketball': [4, 'NCAA'], 'nba-basketball': [4, 'NBA'], 'wnba-basketball': [4, 'WNBA'], 'nfl-football': [15, 'NFL'], 'college-football': [15, 'NCAA'], 'nhl-hockey': [19, 'NHL'], 'mlb-baseball': [3, 'MLB'] };
+const PIN_LEAGUE = { 'english-premier-league': [29, 'England - Premier League'], 'ncaa-basketball': [4, 'NCAA'], 'nba-basketball': [4, 'NBA'], 'wnba-basketball': [4, 'WNBA'], 'nfl-football': [15, 'NFL'], 'college-football': [15, 'NCAA'], 'nhl-hockey': [19, 'NHL'], 'mlb-baseball': [3, 'MLB'] };
 const pinStats = { ok: true, games: 0, matched: 0, unmatched: [] };
 async function pinJson(u) { try { const r = await fetch(u, { headers: PIN_HDR }); if (!r.ok) return null; return await r.json(); } catch (e) { return null; } }
 const pinLeagues = {};
@@ -106,6 +110,7 @@ async function pinGames(sport) {
     const pr = Object.fromEntries((k.prices || []).map((x) => [x.designation, x]));
     const lim = (k.limits || []).find((x) => x.type === 'maxRiskStake')?.amount;
     if (k.type === 'moneyline' && pr.home && pr.away && !pr.draw) { G.m = [pr.home.price, pr.away.price]; G.lim.m = lim; }
+    if (k.type === 'moneyline' && pr.home && pr.away && pr.draw) { G.x = [pr.home.price, pr.draw.price, pr.away.price]; G.lim.x = lim; }
     if (k.type === 'spread' && pr.home && pr.away && Number.isFinite(pr.home.points)) { G.s = [pr.home.points, pr.home.price, pr.away.price]; G.lim.s = lim; }
     if (k.type === 'total' && pr.over && pr.under && Number.isFinite(pr.over.points)) { G.t = [pr.over.points, pr.over.price, pr.under.price]; G.lim.t = lim; }
   }
@@ -124,13 +129,14 @@ function matchPin(G, pgs) {
   for (const P of pgs) {
     if (Math.abs(new Date(P.start).getTime() - t) > 3 * 3600e3) continue;
     if (nameHit(P.home, G.hn) && nameHit(P.away, G.an)) return P;
-    if (nameHit(P.home, G.an) && nameHit(P.away, G.hn)) return { ...P, m: P.m && [P.m[1], P.m[0]], s: P.s && [-P.s[0], P.s[2], P.s[1]], t: P.t, swapped: true };
+    if (nameHit(P.home, G.an) && nameHit(P.away, G.hn)) return { ...P, x: P.x && [P.x[2], P.x[1], P.x[0]], m: P.m && [P.m[1], P.m[0]], s: P.s && [-P.s[0], P.s[2], P.s[1]], t: P.t, swapped: true };
   }
   return null;
 }
 // Pinnacle no-vig probability of side at a given line (basketball translates up to 3 pts; others exact line)
 function pinFair(cfg, mk, P, side, line) {
   const e = P && P[mk]; if (!e) return null;
+  if (mk === 'x') return nv3(e)[X_IDX[side]];
   if (mk === 'm') { const ph = imp(e[0]) / (imp(e[0]) + imp(e[1])); return side === 'home' ? ph : 1 - ph; }
   const [slope, maxDiff] = cfg[mk];
   const pA = imp(e[1]) / (imp(e[1]) + imp(e[2]));
@@ -153,13 +159,24 @@ function fairA(cfg, mk, ents, L, skip) {
   }
   return v.length >= (skip ? MIN_OTHERS : 3) ? { p: median(v), n: v.length } : null;
 }
+// 3-way (soccer) fair: median no-vig probability per outcome across books, renormalised
+const nv3 = (e) => { const q = e.map(imp), t = q[0] + q[1] + q[2]; return q.map((x) => x / t); };
+function fair3(ents, skip) {
+  const v = ents.filter(([b]) => b !== skip).map(([, e]) => nv3(e));
+  if (v.length < (skip ? MIN_OTHERS : 3)) return null;
+  const m = [0, 1, 2].map((i) => median(v.map((x) => x[i]))), t = m[0] + m[1] + m[2];
+  return { p3: m.map((x) => x / t), n: v.length };
+}
+const X_IDX = { home: 0, draw: 1, away: 2 };
 function sidesOf(mk, e) {   // [side, price, line-for-side]
+  if (mk === 'x') return [['home', e[0], null], ['draw', e[1], null], ['away', e[2], null]];
   if (mk === 'm') return [['home', e[0], null], ['away', e[1], null]];
   if (mk === 's') return [['home', e[1], e[0]], ['away', e[2], -e[0]]];
   return [['over', e[1], e[0]], ['under', e[2], e[0]]];
 }
 function evFor(cfg, mk, ents, book, side, exclude) {
   const e = ents.find(([b]) => b === book)?.[1]; if (!e) return null;
+  if (mk === 'x') { const f3 = fair3(ents, exclude ? book : null); if (!f3) return null; const p = f3.p3[X_IDX[side]], price = e[X_IDX[side]]; return { p, n: f3.n, price, line: null, ev: p * dec(price) - 1 }; }
   const L = mk === 'm' ? null : e[0];
   const f = fairA(cfg, mk, ents, L, exclude ? book : null); if (!f) return null;
   const sd = sidesOf(mk, e).find((x) => x[0] === side);
@@ -200,7 +217,8 @@ for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x
   if (!G.final || !Number.isFinite(G.hs) || !Number.isFinite(G.as)) continue;
   const mk = p.mk, m = G.hs - G.as, tot = G.hs + G.as;
   let r;
-  if (mk === 'm') r = p.side === 'home' ? m : -m;
+  if (mk === 'x') r = p.side === 'draw' ? (m === 0 ? 1 : -1) : p.side === 'home' ? m : -m;
+  else if (mk === 'm') r = p.side === 'home' ? m : -m;
   else if (mk === 's') r = (p.side === 'home' ? m : -m) + Number(p.line);
   else r = p.side === 'over' ? tot - Number(p.line) : Number(p.line) - tot;
   p.status = r > 0 ? 'WIN' : r < 0 ? 'LOSS' : 'PUSH';
@@ -209,8 +227,9 @@ for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x
   const ents = Object.entries(G.books).filter(([, B]) => B[mk]).map(([b, B]) => [b, B[mk]]);
   const cfg = SPORTS[p.sport];
   const fakeE = mk === 'm' ? null : (mk === 's' ? [p.side === 'home' ? Number(p.line) : -Number(p.line)] : [Number(p.line)]);
-  const f = fairA(cfg, mk, ents, fakeE ? fakeE[0] : null, null);
-  if (f) { const pc = p.side === 'home' || p.side === 'over' ? f.p : 1 - f.p; p.close_fair = Number(pc.toFixed(4)); p.clv_ev = Number((pc * dec(p.price) - 1).toFixed(4)); }
+  const f = mk === 'x' ? ((q) => q && { p: q.p3[X_IDX[p.side]] })(fair3(ents, null)) : fairA(cfg, mk, ents, fakeE ? fakeE[0] : null, null);
+  if (f && mk === 'x') { p.close_fair = Number(f.p.toFixed(4)); p.clv_ev = Number((f.p * dec(p.price) - 1).toFixed(4)); }
+  else if (f) { const pc = p.side === 'home' || p.side === 'over' ? f.p : 1 - f.p; p.close_fair = Number(pc.toFixed(4)); p.clv_ev = Number((pc * dec(p.price) - 1).toFixed(4)); }
   if (isFinite(p.pin_close_fair)) p.pin_clv_ev = Number((p.pin_close_fair * dec(p.price) - 1).toFixed(4));
   p.score = `${G.away} ${G.as} @ ${G.home} ${G.hs}`; p.graded_at = new Date().toISOString();
   delete p.snapshot;
@@ -225,6 +244,7 @@ const freshP = [];
 const fresh = []; const scanned = {}; const near = []; const seenG = new Set();
 const today = ymd(etNow());
 for (const [sport, cfg] of Object.entries(SPORTS)) {
+ try {
   const pgs = await pinGames(sport);
   if (env.DEBUG && pgs.length) console.log(`PINLIST ${sport}: ` + pgs.map((g) => `${g.away} @ ${g.home} ${String(g.start).slice(5, 16)}`).join(' | '));
   for (const day of FULL ? [today, addDays(today, 1)] : [today]) {
@@ -239,11 +259,11 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
         const pf = P && pinFair(cfg, op.mk, P, op.side, op.line);
         if (pf != null && pf !== op.pin_close_fair) { op.pin_close_fair = Number(pf.toFixed(4)); op.pin_close_at = new Date().toISOString(); T.set(op.pick_id, op); if (new Date(G.start).getTime() - now < 20 * 60e3) urgent = true; }
       }
-      for (const mk of ['m', 's', 't']) {
+      for (const mk of cfg.three ? ['x', 't'] : ['m', 's', 't']) {
         const ents = Object.entries(G.books).filter(([, B]) => B[mk]).map(([b, B]) => [b, B[mk]]);
         if (ents.length < MIN_OTHERS + 1) continue;
         if (mk === 's' && ents.some(([, e]) => Math.abs(e[0]) > 60)) continue;
-        for (const side of mk === 't' ? ['over', 'under'] : ['home', 'away']) {
+        for (const side of mk === 't' ? ['over', 'under'] : mk === 'x' ? ['home', 'draw', 'away'] : ['home', 'away']) {
           const pick_id = `ev_${cfg.label}_${G.gid}_${mk}_${side}`;
           const pid2 = `evp_${cfg.label}_${G.gid}_${mk}_${side}`;
           if (P && !have.has(pid2)) {
@@ -254,13 +274,13 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
               const pf = pinFair(cfg, mk, P, side, sd[2]); if (pf == null) continue;
               pm[b] = { p: pf, price: sd[1], line: sd[2], ev: pf * dec(sd[1]) - 1 };
             }
-            const bp = Object.entries(pm).filter(([, x]) => x.price >= PRICE_LO && x.price <= PRICE_HI).sort((a, b) => b[1].ev - a[1].ev)[0];
+            const bp = Object.entries(pm).filter(([, x]) => x.price >= PRICE_LO && x.price <= (mk === 'x' ? 300 : PRICE_HI)).sort((a, b) => b[1].ev - a[1].ev)[0];
             if (bp && bp[1].ev >= EV_MIN && bp[1].ev <= 0.25) {
               const [book, x] = bp;
               const team = side === 'home' ? G.home : side === 'away' ? G.away : null;
-              const sel = mk === 'm' ? `${team} ML` : mk === 's' ? `${team} ${x.line > 0 ? '+' : ''}${x.line}` : `${side === 'over' ? 'Over' : 'Under'} ${x.line}`;
+              const sel = mk === 'x' ? (side === 'draw' ? 'Draw' : `${team} to win`) : mk === 'm' ? `${team} ML` : mk === 's' ? `${team} ${x.line > 0 ? '+' : ''}${x.line}` : `${side === 'over' ? 'Over' : 'Under'} ${x.line}`;
               const cons = evFor(cfg, mk, Object.entries(G.books).filter(([, B]) => B[mk]).map(([b, B]) => [b, B[mk]]), book, side, true);
-              freshP.push({ pick_id: pid2, sport, league: cfg.label, gid: G.gid, sbr_day: day, mk, market: mk === 'm' ? 'moneyline' : mk === 's' ? 'spread' : 'total', side,
+              freshP.push({ pick_id: pid2, sport, league: cfg.label, gid: G.gid, sbr_day: day, mk, market: mk === 'x' ? 'moneyline (3-way)' : mk === 'm' ? 'moneyline' : mk === 's' ? 'spread' : 'total', side,
                 commence_time: G.start, matchup: `${G.away} @ ${G.home}`, selection: sel, line: x.line, book, book_name: MINE[book], price: x.price,
                 fair_src: 'pinnacle', fair_p: Number(x.p.toFixed(4)), ev: Number(x.ev.toFixed(4)), cons_ev: cons ? Number(cons.ev.toFixed(4)) : null,
                 pin: { home: P.home, away: P.away, [mk]: P[mk], limit: P.lim[mk] ?? null, swapped: !!P.swapped },
@@ -274,18 +294,18 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
             const x = evFor(cfg, mk, ents, b, side, true);
             if (x) mine[b] = x;
           }
-          const best = Object.entries(mine).filter(([, x]) => x.price >= PRICE_LO && x.price <= PRICE_HI).sort((a, b) => b[1].ev - a[1].ev)[0];
+          const best = Object.entries(mine).filter(([, x]) => x.price >= PRICE_LO && x.price <= (mk === 'x' ? 300 : PRICE_HI)).sort((a, b) => b[1].ev - a[1].ev)[0];
           if (best) near.push(`${cfg.label} ${mk} ${side} ${G.away}@${G.home} ${best[0]} ${best[1].price} line ${best[1].line} fair ${best[1].p.toFixed(3)} n${best[1].n} EV ${(100 * best[1].ev).toFixed(1)}%`);
           if (!best || best[1].ev < EV_MIN) continue;
           const [book, x] = best;
           // sanity: a 'value' this large is usually a stale or wrong line, not a gift
           if (x.ev > 0.25) continue;
           const team = side === 'home' ? G.home : side === 'away' ? G.away : null;
-          const sel = mk === 'm' ? `${team} ML` : mk === 's' ? `${team} ${x.line > 0 ? '+' : ''}${x.line}` : `${side === 'over' ? 'Over' : 'Under'} ${x.line}`;
+          const sel = mk === 'x' ? (side === 'draw' ? 'Draw' : `${team} to win`) : mk === 'm' ? `${team} ML` : mk === 's' ? `${team} ${x.line > 0 ? '+' : ''}${x.line}` : `${side === 'over' ? 'Over' : 'Under'} ${x.line}`;
           const fairOdds = x.p >= 0.5 ? -Math.round(100 * x.p / (1 - x.p)) : Math.round(100 * (1 - x.p) / x.p);
           const ts = new Date().toISOString();
           fresh.push({
-            pick_id, sport, league: cfg.label, gid: G.gid, sbr_day: day, mk, market: mk === 'm' ? 'moneyline' : mk === 's' ? 'spread' : 'total', side,
+            pick_id, sport, league: cfg.label, gid: G.gid, sbr_day: day, mk, market: mk === 'x' ? 'moneyline (3-way)' : mk === 'm' ? 'moneyline' : mk === 's' ? 'spread' : 'total', side,
             commence_time: G.start, matchup: `${G.away} @ ${G.home}`, home: G.home, away: G.away, selection: sel, line: x.line,
             book, book_name: MINE[book], price: x.price, fair_p: Number(x.p.toFixed(4)), fair_odds: fairOdds, ev: Number(x.ev.toFixed(4)), books_n: x.n + 1,
             alt: Object.fromEntries(Object.entries(mine).filter(([b]) => b !== book).map(([b, y]) => [b, { price: y.price, line: y.line, ev: Number(y.ev.toFixed(4)) }])),
@@ -298,12 +318,13 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
       }
     }
   }
+ } catch (e) { console.log(`scan error in ${sport} (other sports continue):`, e.message); }
 }
 // ---------- bet-slip links (Odds API, 1 credit per sport+market) for picks BOTH methods agree on ----------
 const ODDS_KEY = env.ODDS_API_KEY || '';
 const LINK_CAP = Number(env.LINK_CAP || 5), CREDIT_FLOOR = 100;
-const OA_SPORT = { NCAAB: 'basketball_ncaab', NBA: 'basketball_nba', WNBA: 'basketball_wnba', NFL: 'americanfootball_nfl', NCAAF: 'americanfootball_ncaaf', NHL: 'icehockey_nhl', MLB: 'baseball_mlb' };
-const OA_MK = { m: 'h2h', s: 'spreads', t: 'totals' };
+const OA_SPORT = { EPL: 'soccer_epl', NCAAB: 'basketball_ncaab', NBA: 'basketball_nba', WNBA: 'basketball_wnba', NFL: 'americanfootball_nfl', NCAAF: 'americanfootball_ncaaf', NHL: 'icehockey_nhl', MLB: 'baseball_mlb' };
+const OA_MK = { m: 'h2h', s: 'spreads', t: 'totals', x: 'h2h' };
 const linkLog = file.data.link_calls || {};
 const etDay = ymd(etNow());
 const agreeKeys = new Set();
@@ -337,7 +358,7 @@ if (ODDS_KEY && !DRY && agreeKeys.size) try {
     if (!mkt) continue;
     const homeSide = p.side === 'home', team = homeSide ? g.home_team : g.away_team;
     const out = (mkt.outcomes || []).find((o) => p.mk === 't' ? o.name.toLowerCase() === p.side && Number(o.point) === Number(p.line)
-      : p.mk === 's' ? o.name === team && Number(o.point) === Number(p.line) : o.name === team);
+      : p.mk === 's' ? o.name === team && Number(o.point) === Number(p.line) : p.side === 'draw' ? o.name === 'Draw' : o.name === team);
     const link = (out && out.link) || null;
     for (const x of [...fresh, ...freshP]) if (keyOf2(x.pick_id) === k) {
       x.both_agree = true;
@@ -387,8 +408,8 @@ if (freshP.length || urgent || (FULL && ptouched.size) || !pfile.sha) {
 
 // ---------- phone alerts (ntfy). Opens the book's app on that league; YOU place (or skip) the bet. ----------
 const LEAGUE_URL = {
-  draftkings: { NCAAB: 'leagues/basketball/ncaab', NBA: 'leagues/basketball/nba', WNBA: 'leagues/basketball/wnba', NFL: 'leagues/football/nfl', NCAAF: 'leagues/football/ncaaf', NHL: 'leagues/hockey/nhl', MLB: 'leagues/baseball/mlb' },
-  fanduel: { NCAAB: 'navigation/ncaab', NBA: 'navigation/nba', WNBA: 'navigation/wnba', NFL: 'navigation/nfl', NCAAF: 'navigation/ncaaf', NHL: 'navigation/nhl', MLB: 'navigation/mlb' },
+  draftkings: { EPL: 'leagues/soccer/england---premier-league', NCAAB: 'leagues/basketball/ncaab', NBA: 'leagues/basketball/nba', WNBA: 'leagues/basketball/wnba', NFL: 'leagues/football/nfl', NCAAF: 'leagues/football/ncaaf', NHL: 'leagues/hockey/nhl', MLB: 'leagues/baseball/mlb' },
+  fanduel: { EPL: 'navigation/epl', NCAAB: 'navigation/ncaab', NBA: 'navigation/nba', WNBA: 'navigation/wnba', NFL: 'navigation/nfl', NCAAF: 'navigation/ncaaf', NHL: 'navigation/nhl', MLB: 'navigation/mlb' },
 };
 const bookUrl = (b, lg) => b === 'draftkings' ? `https://sportsbook.draftkings.com/${LEAGUE_URL.draftkings[lg] || ''}` : b === 'fanduel' ? `https://sportsbook.fanduel.com/${LEAGUE_URL.fanduel[lg] || ''}` : 'https://sportsbook.fanatics.com/';
 const am = (o) => (o > 0 ? '+' : '') + o;
