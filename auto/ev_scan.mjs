@@ -10,7 +10,7 @@ import fs from 'node:fs';
 const env = process.env;
 const REPO = env.GITHUB_REPOSITORY, TOKEN = env.GITHUB_TOKEN, BRANCH = env.GITHUB_REF_NAME || 'main';
 const EV_MIN = Number(env.EV_MIN || 0.05), MIN_OTHERS = 4, PRICE_LO = -250, PRICE_HI = 250;
-const DRY = !!env.DRY_RUN, FILE = 'ev_ledger.json';
+const DRY = !!env.DRY_RUN, FILE = 'ev_ledger.json', PFILE = 'ev_pin_ledger.json';
 const MINE = { draftkings: 'DraftKings', fanduel: 'FanDuel', fanatics: 'Fanatics' };
 const BOOKNAME = { ...MINE, betmgm: 'BetMGM', bet365: 'bet365', bet_rivers_co: 'BetRivers', bet_rivers_ny: 'BetRivers', caesars: 'Caesars', hardrock: 'Hard Rock', espnbet: 'ESPN BET' };
 // slope = change in cover/over probability per point of line; maxDiff = how far another book's line may be and still count
@@ -62,7 +62,8 @@ async function games(sport, day) {
     for (const g of await board(sport, day, kind)) {
       const v = g.gameView || {}; if (!v.gameId) continue;
       const G = out.get(v.gameId) || { gid: String(v.gameId), start: v.startDate, status: v.gameStatusText || '', home: v.homeTeam?.fullName || v.homeTeam?.name, away: v.awayTeam?.fullName || v.awayTeam?.name,
-        hs: Number(v.homeTeamScore), as: Number(v.awayTeamScore), books: {} };
+        hs: Number(v.homeTeamScore), as: Number(v.awayTeamScore), books: {},
+        hn: [v.homeTeam?.fullName, v.homeTeam?.name, v.homeTeam?.shortName, v.homeTeam?.displayName, v.homeTeam?.nickname].filter(Boolean), an: [v.awayTeam?.fullName, v.awayTeam?.name, v.awayTeam?.shortName, v.awayTeam?.displayName, v.awayTeam?.nickname].filter(Boolean) };
       G.final = /final/i.test(G.status);
       for (const o of g.oddsViews || []) {
         const c = o?.currentLine; if (!o?.sportsbook || !c) continue;
@@ -77,6 +78,61 @@ async function games(sport, day) {
   }
   return out;
 }
+// ---------- Pinnacle (public guest feed of pinnacle.com; unofficial) ----------
+const PIN = 'https://guest.api.arcadia.pinnacle.com/0.1';
+const PIN_HDR = { 'user-agent': UA['user-agent'], accept: 'application/json', origin: 'https://www.pinnacle.com', referer: 'https://www.pinnacle.com/' };
+const PIN_LEAGUE = { 'ncaa-basketball': [4, 'NCAA'], 'nba-basketball': [4, 'NBA'], 'wnba-basketball': [4, 'WNBA'], 'nfl-football': [15, 'NFL'], 'college-football': [15, 'NCAA'], 'nhl-hockey': [19, 'NHL'], 'mlb-baseball': [3, 'MLB'] };
+const pinStats = { ok: true, games: 0, matched: 0, unmatched: [] };
+async function pinJson(u) { try { const r = await fetch(u, { headers: PIN_HDR }); if (!r.ok) return null; return await r.json(); } catch (e) { return null; } }
+const pinLeagues = {};
+// returns [{home, away, start, m:[hp,ap], s:[homeLine,hp,ap], t:[total,op,up], lim:{m,s,t}}]
+async function pinGames(sport) {
+  const L = PIN_LEAGUE[sport]; if (!L) return [];
+  if (!pinLeagues[L[0]]) pinLeagues[L[0]] = (await pinJson(`${PIN}/sports/${L[0]}/leagues?all=false`)) || [];
+  const lg = pinLeagues[L[0]].find((x) => x.name === L[1]); if (!lg) return [];
+  const [mus, mks] = await Promise.all([pinJson(`${PIN}/leagues/${lg.id}/matchups`), pinJson(`${PIN}/leagues/${lg.id}/markets/straight`)]);
+  if (!mus || !mks) { pinStats.ok = false; return []; }
+  const games = new Map();
+  for (const m of mus) {
+    if (m.type !== 'matchup' || m.parentId || m.isLive) continue;
+    const h = (m.participants || []).find((x) => x.alignment === 'home'), a = (m.participants || []).find((x) => x.alignment === 'away');
+    if (!h || !a || /\(.*(games|sets|corners)\)/i.test(h.name + a.name)) continue;
+    games.set(m.id, { id: m.id, home: h.name, away: a.name, start: m.startTime, lim: {} });
+  }
+  for (const k of mks) {
+    const G = games.get(k.matchupId); if (!G || k.period !== 0 || k.isAlternate || k.status !== 'open') continue;
+    const pr = Object.fromEntries((k.prices || []).map((x) => [x.designation, x]));
+    const lim = (k.limits || []).find((x) => x.type === 'maxRiskStake')?.amount;
+    if (k.type === 'moneyline' && pr.home && pr.away && !pr.draw) { G.m = [pr.home.price, pr.away.price]; G.lim.m = lim; }
+    if (k.type === 'spread' && pr.home && pr.away && Number.isFinite(pr.home.points)) { G.s = [pr.home.points, pr.home.price, pr.away.price]; G.lim.s = lim; }
+    if (k.type === 'total' && pr.over && pr.under && Number.isFinite(pr.over.points)) { G.t = [pr.over.points, pr.over.price, pr.under.price]; G.lim.t = lim; }
+  }
+  return [...games.values()];
+}
+const norm = (x) => String(x || '').toLowerCase().replace(/&/g, ' and ').replace(/\bst\.?(?=\s|$)/g, 'state').replace(/\bsaint\b/g, 'st').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+const nameHit = (pin, names) => { const p = norm(pin); return p.length >= 3 && names.some((n) => { const q = norm(n); return q === p || q.startsWith(p + ' ') || p.startsWith(q + ' '); }); };
+// attach .pin to SBR game G (swap sides if Pinnacle lists them the other way)
+function matchPin(G, pgs) {
+  const t = new Date(G.start).getTime();
+  for (const P of pgs) {
+    if (Math.abs(new Date(P.start).getTime() - t) > 3 * 3600e3) continue;
+    if (nameHit(P.home, G.hn) && nameHit(P.away, G.an)) return P;
+    if (nameHit(P.home, G.an) && nameHit(P.away, G.hn)) return { ...P, m: P.m && [P.m[1], P.m[0]], s: P.s && [-P.s[0], P.s[2], P.s[1]], t: P.t, swapped: true };
+  }
+  return null;
+}
+// Pinnacle no-vig probability of side at a given line (basketball translates up to 3 pts; others exact line)
+function pinFair(cfg, mk, P, side, line) {
+  const e = P && P[mk]; if (!e) return null;
+  if (mk === 'm') { const ph = imp(e[0]) / (imp(e[0]) + imp(e[1])); return side === 'home' ? ph : 1 - ph; }
+  const [slope, maxDiff] = cfg[mk];
+  const pA = imp(e[1]) / (imp(e[1]) + imp(e[2]));
+  const L = mk === 's' ? (side === 'home' ? line : -line) : line;      // home line / total
+  const d = L - e[0]; if (Math.abs(d) > maxDiff + 1e-9) return null;
+  const pa = mk === 's' ? pA + slope * d : pA - slope * d;
+  return side === 'home' || side === 'over' ? pa : 1 - pa;
+}
+
 // Probability that side A (home for s/m, over for t) wins at line L, from a set of [book, entry] (excluding `skip`).
 function fairA(cfg, mk, ents, L, skip) {
   const v = [];
@@ -106,7 +162,7 @@ function evFor(cfg, mk, ents, book, side, exclude) {
 
 // ---------- GitHub contents ----------
 const gh = { Authorization: `Bearer ${TOKEN}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
-async function readFile() {
+async function readFile(FILE = 'ev_ledger.json') {
   if (DRY) return { sha: null, data: fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : { picks: [] } };
   const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}?ref=${BRANCH}`, { headers: gh });
   if (r.status === 404) return { sha: null, data: { picks: [] } };
@@ -116,7 +172,7 @@ async function readFile() {
   if (!raw && j.download_url) raw = await (await fetch(j.download_url, { headers: gh })).text();
   return { sha: j.sha, data: raw ? JSON.parse(raw) : { picks: [] } };
 }
-async function writeFile(data, sha, msg) {
+async function writeFile(data, sha, msg, FILE = 'ev_ledger.json') {
   if (DRY) { fs.writeFileSync(FILE, JSON.stringify(data)); return { ok: true }; }
   const body = { message: msg, branch: BRANCH, content: Buffer.from(JSON.stringify(data)).toString('base64') };
   if (sha) body.sha = sha;
@@ -125,13 +181,15 @@ async function writeFile(data, sha, msg) {
 
 // ---------- 1) grade ----------
 const file = await readFile();
-const picks = file.data.picks || [];
+const pfile = await readFile(PFILE);
+const picks = file.data.picks || [], ppicks = pfile.data.picks || [];
+const ptouched = new Map();
 const now = Date.now(), touched = new Map();
 let graded = 0;
-for (const p of picks.filter((x) => x.status === 'OPEN')) {
+for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x, ptouched])].filter(([x]) => x.status === 'OPEN')) {
   if (new Date(p.commence_time).getTime() > now - 2.5 * 3600e3) continue;
   const G = (await games(p.sport, p.sbr_day)).get(p.gid);
-  if (!G) { if (now - new Date(p.commence_time).getTime() > 4 * 86400e3) { p.status = 'VOID'; p.note = 'game not found'; touched.set(p.pick_id, p); } continue; }
+  if (!G) { if (now - new Date(p.commence_time).getTime() > 4 * 86400e3) { p.status = 'VOID'; p.note = 'game not found'; T.set(p.pick_id, p); } continue; }
   if (!G.final || !Number.isFinite(G.hs) || !Number.isFinite(G.as)) continue;
   const mk = p.mk, m = G.hs - G.as, tot = G.hs + G.as;
   let r;
@@ -146,27 +204,61 @@ for (const p of picks.filter((x) => x.status === 'OPEN')) {
   const fakeE = mk === 'm' ? null : (mk === 's' ? [p.side === 'home' ? Number(p.line) : -Number(p.line)] : [Number(p.line)]);
   const f = fairA(cfg, mk, ents, fakeE ? fakeE[0] : null, null);
   if (f) { const pc = p.side === 'home' || p.side === 'over' ? f.p : 1 - f.p; p.close_fair = Number(pc.toFixed(4)); p.clv_ev = Number((pc * dec(p.price) - 1).toFixed(4)); }
+  if (isFinite(p.pin_close_fair)) p.pin_clv_ev = Number((p.pin_close_fair * dec(p.price) - 1).toFixed(4));
   p.score = `${G.away} ${G.as} @ ${G.home} ${G.hs}`; p.graded_at = new Date().toISOString();
   delete p.snapshot;
-  touched.set(p.pick_id, p); graded++;
+  T.set(p.pick_id, p); graded++;
 }
 
 // ---------- 2) scan ----------
-const have = new Set(picks.map((p) => p.pick_id));
+const have = new Set([...picks, ...ppicks].map((p) => p.pick_id));
+const openBy = new Map(); for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x, ptouched])]) if (p.status === 'OPEN') (openBy.get(p.sport + p.gid) || openBy.set(p.sport + p.gid, []).get(p.sport + p.gid)).push([p, T]);
+const freshP = [];
 const fresh = []; const scanned = {}; const near = []; const seenG = new Set();
 const today = ymd(etNow());
 for (const [sport, cfg] of Object.entries(SPORTS)) {
+  const pgs = await pinGames(sport);
   for (const day of [today, addDays(today, 1)]) {
     for (const G of (await games(sport, day)).values()) {
       if (!G.start || G.final || new Date(G.start).getTime() < now + 10 * 60e3) continue;
       if (seenG.has(sport + G.gid)) continue; seenG.add(sport + G.gid);
       scanned[cfg.label] = (scanned[cfg.label] || 0) + 1;
+      const P = pgs.length ? matchPin(G, pgs) : null;
+      if (pgs.length) { pinStats.games++; if (P) pinStats.matched++; else if (pinStats.unmatched.length < 12) pinStats.unmatched.push(`${cfg.label}: ${G.away} @ ${G.home}`); }
+      // last Pinnacle price seen before the game = Pinnacle 'close' for every open pick on this game
+      for (const [op, T] of openBy.get(sport + G.gid) || []) {
+        const pf = P && pinFair(cfg, op.mk, P, op.side, op.line);
+        if (pf != null) { op.pin_close_fair = Number(pf.toFixed(4)); op.pin_close_at = new Date().toISOString(); T.set(op.pick_id, op); }
+      }
       for (const mk of ['m', 's', 't']) {
         const ents = Object.entries(G.books).filter(([, B]) => B[mk]).map(([b, B]) => [b, B[mk]]);
         if (ents.length < MIN_OTHERS + 1) continue;
         if (mk === 's' && ents.some(([, e]) => Math.abs(e[0]) > 60)) continue;
         for (const side of mk === 't' ? ['over', 'under'] : ['home', 'away']) {
           const pick_id = `ev_${cfg.label}_${G.gid}_${mk}_${side}`;
+          const pid2 = `evp_${cfg.label}_${G.gid}_${mk}_${side}`;
+          if (P && !have.has(pid2)) {
+            const pm = {};
+            for (const b of Object.keys(MINE)) {
+              const e = G.books[b]?.[mk]; if (!e) continue;
+              const sd = sidesOf(mk, e).find((x) => x[0] === side);
+              const pf = pinFair(cfg, mk, P, side, sd[2]); if (pf == null) continue;
+              pm[b] = { p: pf, price: sd[1], line: sd[2], ev: pf * dec(sd[1]) - 1 };
+            }
+            const bp = Object.entries(pm).filter(([, x]) => x.price >= PRICE_LO && x.price <= PRICE_HI).sort((a, b) => b[1].ev - a[1].ev)[0];
+            if (bp && bp[1].ev >= EV_MIN && bp[1].ev <= 0.25) {
+              const [book, x] = bp;
+              const team = side === 'home' ? G.home : side === 'away' ? G.away : null;
+              const sel = mk === 'm' ? `${team} ML` : mk === 's' ? `${team} ${x.line > 0 ? '+' : ''}${x.line}` : `${side === 'over' ? 'Over' : 'Under'} ${x.line}`;
+              const cons = evFor(cfg, mk, Object.entries(G.books).filter(([, B]) => B[mk]).map(([b, B]) => [b, B[mk]]), book, side, true);
+              freshP.push({ pick_id: pid2, sport, league: cfg.label, gid: G.gid, sbr_day: day, mk, market: mk === 'm' ? 'moneyline' : mk === 's' ? 'spread' : 'total', side,
+                commence_time: G.start, matchup: `${G.away} @ ${G.home}`, selection: sel, line: x.line, book, book_name: MINE[book], price: x.price,
+                fair_src: 'pinnacle', fair_p: Number(x.p.toFixed(4)), ev: Number(x.ev.toFixed(4)), cons_ev: cons ? Number(cons.ev.toFixed(4)) : null,
+                pin: { home: P.home, away: P.away, [mk]: P[mk], limit: P.lim[mk] ?? null, swapped: !!P.swapped },
+                status: 'OPEN', pnl: 0, logged_at: new Date().toISOString(), is_shadow: true, engine: 'ev-pin' });
+              have.add(pid2);
+            }
+          }
           if (have.has(pick_id)) continue;
           const mine = {};
           for (const b of Object.keys(MINE)) {
@@ -188,7 +280,8 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
             commence_time: G.start, matchup: `${G.away} @ ${G.home}`, home: G.home, away: G.away, selection: sel, line: x.line,
             book, book_name: MINE[book], price: x.price, fair_p: Number(x.p.toFixed(4)), fair_odds: fairOdds, ev: Number(x.ev.toFixed(4)), books_n: x.n + 1,
             alt: Object.fromEntries(Object.entries(mine).filter(([b]) => b !== book).map(([b, y]) => [b, { price: y.price, line: y.line, ev: Number(y.ev.toFixed(4)) }])),
-            snapshot: Object.fromEntries(ents.map(([b, e]) => [b, e])),
+            snapshot: Object.fromEntries(ents.map(([b, e]) => [b, e])), fair_src: 'consensus',
+            pin_ev: P ? ((q) => q == null ? null : Number((q * dec(x.price) - 1).toFixed(4)))(pinFair(cfg, mk, P, side, x.line)) : null,
             status: 'OPEN', pnl: 0, logged_at: ts, is_shadow: true, engine: 'ev-v1',
           });
           have.add(pick_id);
@@ -200,7 +293,9 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
 log();
 if (env.DEBUG) { near.sort((a, b) => parseFloat(b.split('EV ')[1]) - parseFloat(a.split('EV ')[1])); console.log('top candidates:\n  ' + near.slice(0, 15).join('\n  ')); console.log('candidates evaluated:', near.length); }
 function log() {
-  console.log(`ev: scanned ${JSON.stringify(scanned)} | ${fresh.length} new picks | ${graded} graded`);
+  console.log(`ev: scanned ${JSON.stringify(scanned)} | ${fresh.length} consensus picks, ${freshP.length} Pinnacle picks | ${graded} graded`);
+  console.log(`pinnacle: feed ${pinStats.ok ? 'ok' : 'FAILED'}, matched ${pinStats.matched}/${pinStats.games} games` + (pinStats.unmatched.length ? ` | unmatched e.g. ${pinStats.unmatched.join('; ')}` : ''));
+  for (const p of freshP) console.log(`  [PIN ${p.league}] ${p.selection} @ ${p.book_name} ${p.price > 0 ? '+' : ''}${p.price} | EV ${(100 * p.ev).toFixed(1)}% (consensus says ${p.cons_ev == null ? 'n/a' : (100 * p.cons_ev).toFixed(1) + '%'})`);
   for (const p of fresh) console.log(`  [${p.league}] ${p.selection} @ ${p.book_name} ${p.price > 0 ? '+' : ''}${p.price} | fair ${p.fair_odds > 0 ? '+' : ''}${p.fair_odds} | EV ${(100 * p.ev).toFixed(1)}% | ${p.books_n} books`);
 }
 
@@ -218,3 +313,16 @@ if (fresh.length || touched.size || !file.sha) {
     await sleep(1500);
   }
 } else console.log('nothing to save');
+if (freshP.length || ptouched.size || !pfile.sha) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const cur = attempt === 0 ? pfile : await readFile(PFILE);
+    const map = new Map((cur.data.picks || []).map((p) => [p.pick_id, p]));
+    for (const [id, p] of ptouched) map.set(id, p);
+    for (const p of freshP) if (!map.has(p.pick_id)) map.set(p.pick_id, p);
+    const out = { schema: 'cbb_ev_pin_ledger_v1', picks: [...map.values()], last_run: new Date().toISOString(), ev_min: EV_MIN, pinnacle: { ok: pinStats.ok, matched: pinStats.matched, games: pinStats.games } };
+    const r = await writeFile(out, cur.sha, `Pinnacle EV: +${freshP.length} picks`, PFILE);
+    if (r.ok) { console.log('saved pin'); break; }
+    if (r.status !== 409 && r.status !== 422) throw new Error(`PUT ${PFILE} HTTP ${r.status}`);
+    await sleep(1500);
+  }
+}
