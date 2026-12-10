@@ -1,11 +1,10 @@
-// one-day check of auto/sbr_multi.mjs for each sport
-import { execFileSync } from 'node:child_process'; import fs from 'node:fs'; import zlib from 'node:zlib';
-const days = { 'nba-basketball': '20250115', 'nhl-hockey': '20250115', 'nfl-football': '20250105', 'college-football': '20241130', 'english-premier-league': '20250118', 'ncaa-basketball': '20250115' };
-for (const [s, d] of Object.entries(days)) {
-  execFileSync('node', ['auto/sbr_multi.mjs'], { env: { ...process.env, SPORT: s, START: d, END: d, OUT: '/tmp/o' }, stdio: 'inherit' });
-  const f = `/tmp/o/sbr2/${s}/${d.slice(0, 6)}.jsonl.gz`;
-  if (!fs.existsSync(f)) { console.log(s, 'NO FILE'); continue; }
-  const rows = zlib.gunzipSync(fs.readFileSync(f)).toString().split('\n').filter(Boolean).map(JSON.parse);
-  const g = rows[0]; const bk = Object.keys(g.books);
-  console.log(s, 'games', rows.length, 'score', g.hs, g.as, 'books', bk.join(','), JSON.stringify(g.books[bk[0]]).slice(0, 400));
+const UA = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', accept: 'text/html' };
+for (const [s, d] of [['nfl-football', '2025-01-05'], ['college-football', '2024-11-30'], ['nfl-football', '2024-12-01']]) {
+  const t = await (await fetch(`https://www.sportsbookreview.com/betting-odds/${s}/?date=${d}`, { headers: UA })).text();
+  const j = JSON.parse(t.match(/<script id="__NEXT_DATA__" type="application\/json">(.*?)<\/script>/s)[1]);
+  const rows = (j.props.pageProps.oddsTables || []).flatMap(tb => tb?.oddsTableModel?.gameRows || []);
+  console.log(s, d, rows.length);
+  for (const g of rows.slice(0, 4)) { const v = g.gameView; console.log(' ', v.startDate, v.awayTeam?.shortName, v.homeTeam?.shortName, v.awayTeamScore, v.homeTeamScore, v.gameStatusText, JSON.stringify(Object.keys(v))); }
 }
+const e = await (await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20250105')).json();
+console.log('espn nfl', e.events?.length, e.events?.[0]?.name, e.events?.[0]?.competitions?.[0]?.competitors?.map(c => c.score).join('-'));
