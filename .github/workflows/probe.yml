@@ -5,6 +5,9 @@ on:
       hist:
         description: historical date YYYYMMDD to probe
         default: '20240115'
+      script:
+        description: script in auto/
+        default: probe_sources.mjs
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -13,6 +16,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: node auto/probe_sources.mjs
+      - run: node auto/${{ github.event.inputs.script || 'probe_sources.mjs' }}
         env:
           HIST: ${{ github.event.inputs.hist }}
