@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v9.9.0">
+<html lang="en" data-build="v9.9.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v9.9.0</title>
+  <title>CBB Deep Edge Engine — Build v9.9.1</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v9.9.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v9.9.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -275,7 +275,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v9.9.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v9.9.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -605,7 +605,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v9.9.0';
+      var BUILD_VERSION = 'v9.9.1';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2688,7 +2688,7 @@
             var k = String(p.pick_id).replace(/^evp?_/, ''); if (seen[k]) return; seen[k] = 1;
             out.push({ src: 'ev', key: 'ev|' + k, tier: 'Bet', league: p.league, when: etTime(p.commence_time), start: p.commence_time, pick: p.selection, game: p.matchup,
               price: p.price, book: p.book, edge: Number(p.ev) * 100, fair: p.fair_p, link: p.slip_link || p.event_link || null,
-              alts: Object.keys(p.alt || {}).map(function (b) { return { book: b, odds: p.alt[b].price, link: null }; }), est: true });
+              alts: Object.keys(p.alt || {}).map(function (b) { return { book: b, odds: p.alt[b].price, line: p.alt[b].line, ev: p.alt[b].ev, link: null }; }), baseLine: p.line, est: true });
           });
         }
         out.sort(function (a, b) { return new Date(a.start || 0) - new Date(b.start || 0); });
@@ -2917,7 +2917,8 @@
           ? '<a class="nu-big" href="' + esc(x.link) + '" target="_blank" rel="noopener noreferrer">Make bet on ' + esc(bn) + ' <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>'
           : '<a class="nu-big" href="' + esc(NU_HOME[x.book] || '#') + '" target="_blank" rel="noopener noreferrer">Open ' + esc(bn) + '</a>';
         var alts = (x.alts || []).filter(function (a) { return a && a.book !== x.book; }).map(function (a) {
-          var t = esc(nuBookName(a.book) + ' ' + fmtOdds(a.odds));
+          var diff = isNum(a.line) && isNum(x.baseLine) && Math.abs(a.line - x.baseLine) > 0.01;   // a different number is a different bet: say so
+          var t = esc(nuBookName(a.book) + ' ' + fmtOdds(a.odds)) + (diff ? ' <small style="opacity:.75">at ' + esc((a.line > 0 ? '+' : '') + a.line) + '</small>' : '');
           return a.link ? '<a href="' + esc(a.link) + '" target="_blank" rel="noopener noreferrer">' + t + '</a>' : '<span>' + t + '</span>';
         });
         $('nuSheet').innerHTML = '<div class="nu-grab" aria-hidden="true"></div>' +
