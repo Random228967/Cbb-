@@ -1,0 +1,13 @@
+{
+ "SPORT": "english-premier-league",
+ "START": "20260821",
+ "END": "20261209",
+ "stats": {
+  "days": 26,
+  "games": 140,
+  "with_books": 137,
+  "finals": 140,
+  "errors": 0
+ },
+ "at": "2026-12-10T16:12:58.857Z"
+}
