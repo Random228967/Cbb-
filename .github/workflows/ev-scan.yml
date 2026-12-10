@@ -3,9 +3,14 @@
 name: +EV scanner (shadow picks)
 on:
   schedule:
-    - cron: '15 12 * * *'   # 7:15 AM ET  -> runs until ~12:55 PM
-    - cron: '0 18 * * *'    # 1:00 PM ET  -> runs until ~6:40 PM
-    - cron: '45 23 * * *'   # 6:45 PM ET  -> runs until midnight ET
+    # GitHub cron is UTC-only, so each window is listed for both EST and EDT;
+    # the 'ET clock gate' below skips whichever one doesn't land on the ET time.
+    - cron: '15 12 * * *'   # 7:15 AM EST
+    - cron: '15 11 * * *'   # 7:15 AM EDT
+    - cron: '0 18 * * *'    # 1:00 PM EST
+    - cron: '0 17 * * *'    # 1:00 PM EDT
+    - cron: '45 23 * * *'   # 6:45 PM EST
+    - cron: '45 22 * * *'   # 6:45 PM EDT
   workflow_dispatch:
     inputs:
       dry: { description: 'Dry run, single pass (no write, no alerts): 1 or blank', required: false, default: '' }
@@ -34,6 +39,11 @@ jobs:
           EV_MIN: ${{ inputs.ev_min || '0.05' }}
         run: |
           if [ -n "$DRY_RUN" ]; then FULL=1 node auto/ev_scan.mjs; exit 0; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then   # ET clock gate: only start at 7:15 AM, 1:00 PM or 6:45 PM ET (up to 50 min late)
+            NOW=$(( 10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M) )); OK=0
+            for S in 435 780 1125; do D=$(( NOW - S )); [ $D -ge 0 ] && [ $D -le 50 ] && OK=1; done
+            [ $OK -eq 1 ] || { echo "Not a start time in ET ($(TZ=America/New_York date +%H:%M)); skipping."; exit 0; }
+          fi
           END=$(( $(date +%s) + ${{ inputs.minutes || '340' }} * 60 ))
           MID=$(( $(TZ=America/New_York date -d 'tomorrow 00:05' +%s) ))   # stop just after midnight ET
           [ $MID -lt $END ] && END=$MID
