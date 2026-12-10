@@ -526,7 +526,7 @@ const LEAGUE_URL = {
   draftkings: { EPL: 'leagues/soccer/england---premier-league', NCAAB: 'leagues/basketball/ncaab', NBA: 'leagues/basketball/nba', WNBA: 'leagues/basketball/wnba', NFL: 'leagues/football/nfl', NCAAF: 'leagues/football/ncaaf', NHL: 'leagues/hockey/nhl', MLB: 'leagues/baseball/mlb' },
   fanduel: { EPL: 'navigation/epl', NCAAB: 'navigation/ncaab', NBA: 'navigation/nba', WNBA: 'navigation/wnba', NFL: 'navigation/nfl', NCAAF: 'navigation/ncaaf', NHL: 'navigation/nhl', MLB: 'navigation/mlb' },
 };
-const bookUrl = (b, lg) => b === 'draftkings' ? `https://sportsbook.draftkings.com/${LEAGUE_URL.draftkings[lg] || ''}` : b === 'fanduel' ? `https://sportsbook.fanduel.com/${LEAGUE_URL.fanduel[lg] || ''}` : 'https://sportsbook.fanatics.com/';
+const bookUrl = (b, lg) => b === 'draftkings' ? `https://sportsbook.draftkings.com/${LEAGUE_URL.draftkings[lg] || ''}` : b === 'fanduel' ? `https://sportsbook.fanduel.com/${LEAGUE_URL.fanduel[lg] || ''}` : 'https://fanatics.onelink.me/5kut/deepedge';
 const am = (o) => (o > 0 ? '+' : '') + o;
 if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
   const keyOf = (id) => id.replace(/^evp?_/, '');
