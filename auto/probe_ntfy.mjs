@@ -1,6 +1,4 @@
-for (const h of ['sportsbook.fanatics.com', 'betfanatics.com', 'www.betfanatics.com', 'fanatics.com', 'sports.fanatics.com', 'app.fanatics.com', 'fanaticssportsbook.onelink.me', 'fanatics.onelink.me']) {
-  for (const p of ['/.well-known/apple-app-site-association', '/apple-app-site-association']) {
-    try { const r = await fetch('https://' + h + p, { headers: { 'user-agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)' } }); const t = await r.text();
-      console.log('AASA', h + p, r.status, t.replace(/\s+/g, ' ').slice(0, 700)); } catch (e) { console.log('AASA', h + p, 'ERR', e.message); }
-  }
+for (const u of ['https://fanatics.onelink.me/.well-known/apple-app-site-association', 'https://www.betfanatics.com/.well-known/apple-app-site-association']) {
+  const j = await (await fetch(u)).json();
+  for (const d of j.applinks.details) { const id = d.appID || (d.appIDs || []).join(','); if (/com\.fbg\.sportsbook(,|$)/.test(id) || id === 'SU965TD59Y.com.fbg.sportsbook') console.log('AASA', u.split('/')[2], id, JSON.stringify(d.paths || d.components)); }
 }
