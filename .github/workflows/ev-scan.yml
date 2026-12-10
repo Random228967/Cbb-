@@ -1,18 +1,14 @@
 # Multi-sport +EV scanner (auto/ev_scan.mjs). Shadow picks + phone alerts; never places bets.
-# Three long windows cover 7:15 AM - midnight ET. Inside each: a pass every ~3 min, full sweep (both days + grading) every ~30 min.
+# Runs 7:15 AM - midnight ET in long windows. Inside each: a pass every ~2 min, full sweep (both days + grading) every ~20 min. Each pass writes a heartbeat.
 name: +EV scanner (shadow picks)
 on:
   schedule:
-    # GitHub cron is UTC-only, so each window is listed for both EST and EDT;
-    # the 'ET clock gate' below skips whichever one doesn't land on the ET time.
-    - cron: '15 12 * * *'   # 7:15 AM EST
-    - cron: '15 11 * * *'   # 7:15 AM EDT
-    - cron: '0 18 * * *'    # 1:00 PM EST
-    - cron: '0 17 * * *'    # 1:00 PM EDT
-    - cron: '45 23 * * *'   # 6:45 PM EST
-    - cron: '45 22 * * *'   # 6:45 PM EDT
-    - cron: '0 14 * * *'    # 9:00 AM EST backup (queues behind a running window)
-    - cron: '0 13 * * *'    # 9:00 AM EDT backup
+    # GitHub often starts scheduled runs late or skips them, so the scanner is self-healing:
+    # a start is requested every 30 min. If a window is already running, the request waits in line
+    # (one at most) and takes over the moment the current window ends, so there is never a gap.
+    # The ET gate below keeps it to 7:15 AM - 11:30 PM ET, year-round.
+    - cron: '15 11,12 * * *'      # 7:15 AM ET (EDT / EST)
+    - cron: '*/30 11-23,0-4 * * *'  # every 30 min through the day (UTC hours cover both EST and EDT)
   workflow_dispatch:
     inputs:
       dry: { description: 'Dry run, single pass (no write, no alerts): 1 or blank', required: false, default: '' }

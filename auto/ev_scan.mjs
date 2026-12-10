@@ -582,3 +582,22 @@ if (!DRY && pinArchive.length) {
     }
   } catch (e) { console.log('pinnacle archive error (scan unaffected):', e.message); }
 }
+
+// ---------- heartbeat (odds-data branch): proves every pass ran, even when nothing changed ----------
+// Ledgers are only rewritten when a pick changes, so their last_run can look stale; the app reads this file instead.
+if (!DRY) {
+  try {
+    const AB = env.ARCHIVE_BRANCH || 'odds-data', path = 'status/ev_scan.json';
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const r0 = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}?ref=${AB}`, { headers: gh });
+      const sha = r0.ok ? (await r0.json()).sha : null;
+      const hb = { last_run: new Date().toISOString(), full: !!FULL, scanned, logged: fresh.length + freshP.length, passes: freshX.length, run_id: env.GITHUB_RUN_ID || null };
+      const body = { message: 'scanner heartbeat', branch: AB, content: Buffer.from(JSON.stringify(hb)).toString('base64') };
+      if (sha) body.sha = sha;
+      const w = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { method: 'PUT', headers: gh, body: JSON.stringify(body) });
+      if (w.ok) break;
+      if (w.status !== 409 && w.status !== 422) throw new Error('heartbeat HTTP ' + w.status);
+      await sleep(800);
+    }
+  } catch (e) { console.log('heartbeat error (scan unaffected):', e.message); }
+}
