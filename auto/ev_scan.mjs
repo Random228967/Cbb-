@@ -389,15 +389,36 @@ const OA_SPORT = { EPL: 'soccer_epl', NCAAB: 'basketball_ncaab', NBA: 'basketbal
 const OA_MK = { m: 'h2h', s: 'spreads', t: 'totals', x: 'h2h' };
 const linkLog = file.data.link_calls || {};
 const etDay = ymd(etNow());
-const agreeKeys = new Set();
 const keyOf2 = (id) => id.replace(/^evp?_/, '');
-for (const p of fresh) if (p.pin_ev != null && p.pin_ev >= EV_MIN) agreeKeys.add(keyOf2(p.pick_id));
-for (const p of freshP) if (p.cons_ev != null && p.cons_ev >= EV_MIN) agreeKeys.add(keyOf2(p.pick_id));
+// ---------- BET picks: the ones worth real money (backtest Dec 10, 2026: 5%+ edge at early prices beat the close 61% of the time) ----------
+// Both methods must show EV_MIN+ (8-book consensus AND Pinnacle), Pinnacle's latest price must still show 3%+ (line hasn't moved away),
+// game 10+ min out, and no football (no historical data to test it). Each BET pick alerts once (alerted_at).
+const NO_BET = new Set(['NFL', 'NCAAF']);
+const groups = new Map();
+for (const [p, T, kind] of [...picks.map((x) => [x, touched, 'c']), ...fresh.map((x) => [x, touched, 'c']), ...ppicks.map((x) => [x, ptouched, 'p']), ...freshP.map((x) => [x, ptouched, 'p'])]) {
+  if (p.status !== 'OPEN') continue;
+  const k = keyOf2(p.pick_id), g = groups.get(k) || {}; g[kind] = [p, T]; groups.set(k, g);
+}
+const betList = [];
+for (const [k, g] of groups) {
+  const c = g.c?.[0], q = g.p?.[0], p = c || q;
+  if (NO_BET.has(p.league) || new Date(p.commence_time).getTime() < now + 10 * 60e3) continue;
+  const cons = c ? c.ev : q.cons_ev, pin = q ? q.ev : c.pin_ev;
+  if (!(cons >= EV_MIN && pin >= EV_MIN)) continue;
+  const pcf = (c && c.pin_close_fair) ?? (q && q.pin_close_fair);
+  if (pcf != null && pcf * dec(p.price) - 1 < 0.03) continue;                // Pinnacle has moved against it since
+  if ((c && c.alerted_at) || (q && q.alerted_at)) continue;
+  const ts = new Date().toISOString();
+  for (const kind of ['c', 'p']) if (g[kind]) { g[kind][0].alerted_at = ts; g[kind][0].bet = true; g[kind][1].set(g[kind][0].pick_id, g[kind][0]); }
+  betList.push({ ...p, cons_ev: cons, pin_ev: pin, both_agree: true });
+}
+if (betList.length) console.log('BET picks:', betList.map((p) => p.selection).join('; '));
+const agreeKeys = new Set(betList.map((p) => keyOf2(p.pick_id)));
 let linkCalls = 0;
 if (ODDS_KEY && !DRY && agreeKeys.size && NOTIFY.alerts !== 'paused') try {
   const oaCache = new Map();
   for (const k of agreeKeys) {
-    const p = [...fresh, ...freshP].find((x) => keyOf2(x.pick_id) === k);
+    const p = [...fresh, ...freshP, ...picks, ...ppicks].find((x) => keyOf2(x.pick_id) === k);
     if (!p || !['draftkings', 'fanduel'].includes(p.book) || !OA_SPORT[p.league]) continue;
     const ck = p.league + p.mk;
     if (!oaCache.has(ck)) {
@@ -422,8 +443,9 @@ if (ODDS_KEY && !DRY && agreeKeys.size && NOTIFY.alerts !== 'paused') try {
     const out = (mkt.outcomes || []).find((o) => p.mk === 't' ? o.name.toLowerCase() === p.side && Number(o.point) === Number(p.line)
       : p.mk === 's' ? o.name === team && Number(o.point) === Number(p.line) : p.side === 'draw' ? o.name === 'Draw' : o.name === team);
     const link = (out && out.link) || null;
-    for (const x of [...fresh, ...freshP]) if (keyOf2(x.pick_id) === k) {
+    for (const x of [...fresh, ...freshP, ...picks, ...ppicks, ...betList]) if (keyOf2(x.pick_id) === k) {
       x.both_agree = true;
+      if (picks.includes(x)) touched.set(x.pick_id, x); if (ppicks.includes(x)) ptouched.set(x.pick_id, x);
       if (link) { x.slip_link = link; x.slip_price = out.price; } else x.event_link = (mkt && mkt.link) || (bk && bk.link) || null;
     }
     console.log(`  link for ${p.selection} @ ${p.book}: ${link ? 'bet slip' : 'not found (line moved?)'}`);
@@ -458,7 +480,7 @@ function log() {
 }
 
 // ---------- save ----------
-if (fresh.length || urgent || linkCalls || (FULL && touched.size) || !file.sha) {
+if (fresh.length || urgent || linkCalls || betList.length || (FULL && touched.size) || !file.sha) {
   for (let attempt = 0; attempt < 4; attempt++) {
     const cur = attempt === 0 ? file : await readFile();
     const map = new Map((cur.data.picks || []).map((p) => [p.pick_id, p]));
@@ -471,7 +493,7 @@ if (fresh.length || urgent || linkCalls || (FULL && touched.size) || !file.sha) 
     await sleep(1500);
   }
 } else console.log('nothing to save');
-if (freshP.length || urgent || (FULL && ptouched.size) || !pfile.sha) {
+if (freshP.length || urgent || betList.length || (FULL && ptouched.size) || !pfile.sha) {
   for (let attempt = 0; attempt < 4; attempt++) {
     const cur = attempt === 0 ? pfile : await readFile(PFILE);
     const map = new Map((cur.data.picks || []).map((p) => [p.pick_id, p]));
@@ -508,15 +530,9 @@ const bookUrl = (b, lg) => b === 'draftkings' ? `https://sportsbook.draftkings.c
 const am = (o) => (o > 0 ? '+' : '') + o;
 if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
   const keyOf = (id) => id.replace(/^evp?_/, '');
-  const sent = new Set();
-  for (const p of [...fresh, ...freshP]) {
-    const k = keyOf(p.pick_id);
-    if (sent.has(k)) continue;
-    const otherId = (p.pick_id.startsWith('evp_') ? 'ev_' : 'evp_') + k;
-    if (before.has(otherId)) continue;                       // already alerted for this exact bet earlier
-    sent.add(k);
-    const both = [...fresh, ...freshP].filter((x) => keyOf(x.pick_id) === k).length > 1;
-    const pinEv = p.fair_src === 'pinnacle' ? p.ev : p.pin_ev, consEv = p.fair_src === 'pinnacle' ? p.cons_ev : p.ev;
+  for (const p of betList) {                                  // BET picks only, once each
+    const both = true;
+    const pinEv = p.pin_ev, consEv = p.cons_ev;
     const fairOdds = p.fair_p >= 0.5 ? -Math.round(100 * p.fair_p / (1 - p.fair_p)) : Math.round(100 * (1 - p.fair_p) / p.fair_p);
     const start = new Date(p.commence_time).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' });
     const body = [

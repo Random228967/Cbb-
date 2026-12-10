@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v9.9.2">
+<html lang="en" data-build="v10.0.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v9.9.2</title>
+  <title>CBB Deep Edge Engine — Build v10.0.0</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v9.9.2 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.0.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -275,7 +275,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v9.9.2 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.0.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -605,7 +605,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v9.9.2';
+      var BUILD_VERSION = 'v10.0.0';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2682,11 +2682,21 @@
             link: c.deep_link || null, alts: c.alt_links || [], cand: c, est: false });
         });
         if (kind !== 'cbb' && S.evMode && (state.nuEv || state.nuPin)) {
-          var seen = {};
-          (state.nuEv && state.nuEv.picks || []).concat(state.nuPin && state.nuPin.picks || []).forEach(function (p) {
+          // BET = worth real money (same rule as the scanner's alerts): consensus AND Pinnacle both 5%+, Pinnacle's latest price still 3%+, no football.
+          var grp = {};
+          (state.nuEv && state.nuEv.picks || []).forEach(function (p) { var k = String(p.pick_id).replace(/^evp?_/, ''); (grp[k] = grp[k] || {}).c = p; });
+          (state.nuPin && state.nuPin.picks || []).forEach(function (p) { var k = String(p.pick_id).replace(/^evp?_/, ''); (grp[k] = grp[k] || {}).q = p; });
+          Object.keys(grp).forEach(function (k) {
+            var c = grp[k].c, q = grp[k].q, p = c || q;
             if (p.status !== 'OPEN' || new Date(p.commence_time).getTime() < now) return;
-            var k = String(p.pick_id).replace(/^evp?_/, ''); if (seen[k]) return; seen[k] = 1;
-            out.push({ src: 'ev', key: 'ev|' + k, tier: 'Bet', league: p.league, when: etTime(p.commence_time), start: p.commence_time, pick: p.selection, game: p.matchup,
+            var cons = c ? c.ev : q.cons_ev, pin = q ? q.ev : c.pin_ev;
+            var pcf = (c && isNum(c.pin_close_fair)) ? c.pin_close_fair : (q && isNum(q.pin_close_fair)) ? q.pin_close_fair : null;
+            var pinNow = pcf != null ? pcf * americanToDecimal(p.price) - 1 : null;
+            var moved = pinNow != null && pinNow < 0.03, football = p.league === 'NFL' || p.league === 'NCAAF';
+            var isBet = cons >= 0.05 && pin >= 0.05 && !moved && !football;
+            var why = isBet ? '' : football ? 'Football: untested' : moved ? 'Line moved against it' : !(pin >= 0.05) ? 'Pinnacle disagrees' : 'Other books disagree';
+            if (isBet && (c && c.slip_link || q && q.slip_link)) p = (c && c.slip_link) ? c : q;
+            out.push({ src: 'ev', key: 'ev|' + k, tier: isBet ? 'Bet' : 'Test', why: why, cons: cons, pin: pin, league: p.league, when: etTime(p.commence_time), start: p.commence_time, pick: p.selection, game: p.matchup,
               price: p.price, book: p.book, edge: Number(p.ev) * 100, fair: p.fair_p, link: p.slip_link || p.event_link || null,
               alts: Object.keys(p.alt || {}).map(function (b) { return { book: b, odds: p.alt[b].price, line: p.alt[b].line, ev: p.alt[b].ev, link: null }; }), baseLine: p.line, est: true });
           });
@@ -2729,6 +2739,9 @@
             '<br>' + (lr ? 'Last ran ' + esc(nuAgo(lr)) : 'Last ran: waiting for the first run') + ' · updates itself';
         })();
         var card = function (x, i, list) {
+          if (x.tier === 'Test') return '<article class="nu-card" style="opacity:.6"><div class="nu-meta"><span>' + esc(x.league + (x.when ? ' · ' + x.when : '')) + '</span><span class="nu-tag" style="background:#232A35;color:#AEB6C2">TEST ONLY</span></div>' +
+            '<div class="nu-pick" style="font-size:17px">' + esc(x.pick) + '</div><div class="nu-game">' + esc(x.game) + '</div>' +
+            '<div class="nu-sub" style="margin-top:6px">' + fmtOdds(x.price) + ' ' + esc(nuBookName(x.book)) + ' · ' + esc(x.why) + '. Logged and graded, don\'t bet.</div></article>';
           var bet = x.tier === 'Bet';
           return '<article class="nu-card' + (bet ? ' bet' : '') + '"><div class="nu-meta"><span>' + esc(x.league + (x.when ? ' · ' + x.when : '')) + '</span>' +
             '<span class="nu-tag ' + (bet ? 'bet' : 'lean') + '">' + (bet ? 'BET · 1u' : 'LEAN · ½u') + '</span></div>' +
@@ -2736,11 +2749,14 @@
             '<div class="nu-row"><div class="nu-price"><b>' + fmtOdds(x.price) + '</b> <span>' + esc(nuBookName(x.book)) + ' · ' + (x.est ? 'est. ' : '') + 'edge ' + Number(x.edge).toFixed(1) + '%</span></div>' +
             '<button type="button" class="nu-go' + (bet ? '' : ' soft') + '" data-nu-open="' + list + ':' + i + '">' + (bet ? 'Make bet' : 'Open') + '</button></div></article>';
         };
-        nuList = nuCollect('ev');
-        $('nuCount').textContent = nuList.length + ' pick' + (nuList.length === 1 ? '' : 's');
-        $('nuPicks').innerHTML = nuList.length ? nuList.map(function (x, i) { return card(x, i, 'ev'); }).join('') +
-          '<div class="nu-fine">Est. edges from the scanner run about 3x high. Check the price in the sportsbook before betting.</div>'
-          : '<div class="nu-empty">No picks right now.<br>The scanner checks every few minutes from 7:15 AM to midnight ET. Most picks show up in the morning, when lines first post.</div>';
+        var allEv = nuCollect('ev'), testList = allEv.filter(function (x) { return x.tier === 'Test'; });
+        nuList = allEv.filter(function (x) { return x.tier !== 'Test'; });
+        $('nuCount').textContent = nuList.length + ' to bet';
+        $('nuPicks').innerHTML = (nuList.length ? nuList.map(function (x, i) { return card(x, i, 'ev'); }).join('') +
+          '<div class="nu-fine">Both pricing methods agree on these. Real edge is about 2-3%, less than shown. Check the price in the sportsbook before betting.</div>'
+          : '<div class="nu-empty">Nothing to bet right now.<br>You\'ll get a text-style alert the moment a bet qualifies. The scanner checks every couple of minutes, 7:15 AM to midnight ET; most bets show up in the morning.</div>') +
+          (testList.length ? '<details style="margin-top:14px"><summary class="nu-sub" style="cursor:pointer;padding:6px 0">Logged for the test only (' + testList.length + ') · don\'t bet these</summary><div style="display:grid;gap:10px;margin-top:8px">' +
+            testList.map(function (x, i) { return card(x, i, 'test'); }).join('') + '</div></details>' : '');
         nuCbbList = nuCollect('cbb');
         $('nuCbbPicks').innerHTML = nuCbbList.length ? nuCbbList.map(function (x, i) { return card(x, i, 'cbb'); }).join('')
           : '<div class="nu-empty">No college basketball picks right now.<br>Tap Scan, or wait for the twice-daily auto-run.</div>';
