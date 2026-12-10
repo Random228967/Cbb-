@@ -109,8 +109,13 @@ async function pinGames(sport) {
   }
   return [...games.values()];
 }
-const norm = (x) => String(x || '').toLowerCase().replace(/&/g, ' and ').replace(/\bst\.?(?=\s|$)/g, 'state').replace(/\bsaint\b/g, 'st').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-const nameHit = (pin, names) => { const p = norm(pin); return p.length >= 3 && names.some((n) => { const q = norm(n); return q === p || q.startsWith(p + ' ') || p.startsWith(q + ' '); }); };
+const norm = (x) => String(x || '').toLowerCase().replace(/['’.]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9 ]/g, ' ')
+  .replace(/\b(saint|state|st)\b/g, 'st').replace(/^se /, 'southeast ').replace(/^sw /, 'southwest ').replace(/^ne /, 'northeast ').replace(/\s+/g, ' ').trim();
+const STATE_TAG = / (ca|fl|oh|ny|pa|tx|md|in|il|mn|la|nc|sc)$/;
+const nameHit = (pin, names) => {
+  const ps = [norm(pin)]; if (STATE_TAG.test(ps[0])) ps.push(ps[0].replace(STATE_TAG, ''));
+  return names.some((n) => { const q = norm(n); return ps.some((p) => p.length >= 3 && (q === p || q.startsWith(p + ' ') || p.startsWith(q + ' '))); });
+};
 // attach .pin to SBR game G (swap sides if Pinnacle lists them the other way)
 function matchPin(G, pgs) {
   const t = new Date(G.start).getTime();
