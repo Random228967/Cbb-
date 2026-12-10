@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Deep Edge">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#161B24"/><stop offset="1" stop-color="#0A0D12"/></linearGradient>
+    <linearGradient id="blade" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#17A35A"/><stop offset="0.6" stop-color="#3DDC84"/><stop offset="1" stop-color="#7DF7B5"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g transform="translate(0,-26)"><rect x="64" y="356" width="384" height="22" rx="11" fill="#2B3441"/>
+  <path d="M84 356 C 214 344 326 268 432 96 L 396 356 Z" fill="url(#blade)"/>
+  <path d="M84 356 C 214 344 326 268 432 96" fill="none" stroke="#D9FFEA" stroke-width="7" stroke-linecap="round" opacity="0.6"/></g>
+</svg>
