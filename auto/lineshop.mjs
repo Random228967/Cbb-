@@ -113,7 +113,11 @@ const now = Date.now(), touched = new Map();
 let graded = 0;
 for (const p of picks.filter((x) => x.engine === ENGINE && x.status === 'OPEN' && !x.deleted)) {
   if (new Date(p.commence_time).getTime() > now - 2 * 3600e3) continue;   // give the game time to finish
-  const G = (await games(p.sbr_day)).get(p.event_id); if (!G || !G.final || !Number.isFinite(G.hs) || !Number.isFinite(G.as)) continue;
+  const G = (await games(p.sbr_day)).get(p.event_id);
+  if (!G || !G.final || !Number.isFinite(G.hs) || !Number.isFinite(G.as)) {
+    if (now - new Date(p.commence_time).getTime() > 3 * 86400e3) { p.status = 'VOID'; p.pnl = 0; p.score = 'no final score after 3 days (postponed/cancelled)'; p.updated_at = new Date().toISOString(); touched.set(p.pick_id, p); }
+    continue;
+  }
   const mk = p.market === 'spreads' ? 's' : 't';
   const res = (line) => mk === 's' ? (p.side === 'home' ? G.hs - G.as : G.as - G.hs) + line : (p.side === 'over' ? 1 : -1) * (G.hs + G.as - line);
   const r = res(Number(p.line));

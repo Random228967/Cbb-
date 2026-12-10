@@ -218,7 +218,7 @@ for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x
   if (!FULL || new Date(p.commence_time).getTime() > now - 2.5 * 3600e3) continue;
   const G = (await games(p.sport, p.sbr_day)).get(p.gid);
   if (!G) { if (now - new Date(p.commence_time).getTime() > 4 * 86400e3) { p.status = 'VOID'; p.note = 'game not found'; T.set(p.pick_id, p); } continue; }
-  if (!G.final || !Number.isFinite(G.hs) || !Number.isFinite(G.as)) continue;
+  if (!G.final || !Number.isFinite(G.hs) || !Number.isFinite(G.as)) { if (now - new Date(p.commence_time).getTime() > 3 * 86400e3) { p.status = 'VOID'; p.note = 'no final score after 3 days (postponed/cancelled)'; T.set(p.pick_id, p); } continue; }
   const mk = p.mk, m = G.hs - G.as, tot = G.hs + G.as;
   let r;
   if (mk === 'x') r = p.side === 'draw' ? (m === 0 ? 1 : -1) : p.side === 'home' ? m : -m;
@@ -247,7 +247,10 @@ const openBy = new Map(); for (const [p, T] of [...picks.map((x) => [x, touched]
 const freshP = [], freshX = [];
 const fresh = []; const scanned = {}; const near = []; const seenG = new Set();
 const today = ymd(etNow());
+const IN_SEASON = { 'ncaa-basketball': [11, 4], 'nba-basketball': [10, 6], 'wnba-basketball': [5, 10], 'nfl-football': [9, 2], 'college-football': [8, 1], 'nhl-hockey': [10, 6], 'mlb-baseball': [3, 11], 'english-premier-league': [8, 5] };
+const inSeason = (sport) => { const r = IN_SEASON[sport]; if (!r) return true; const mo = etNow().getMonth() + 1; return r[0] <= r[1] ? mo >= r[0] && mo <= r[1] : mo >= r[0] || mo <= r[1]; };
 for (const [sport, cfg] of Object.entries(SPORTS)) {
+ if (!inSeason(sport)) continue;
  try {
   const pgs = await pinGames(sport);
   for (const g of pgs) pinArchive.push({ ...g, lg: cfg.label });
@@ -349,7 +352,7 @@ const keyOf2 = (id) => id.replace(/^evp?_/, '');
 for (const p of fresh) if (p.pin_ev != null && p.pin_ev >= EV_MIN) agreeKeys.add(keyOf2(p.pick_id));
 for (const p of freshP) if (p.cons_ev != null && p.cons_ev >= EV_MIN) agreeKeys.add(keyOf2(p.pick_id));
 let linkCalls = 0;
-if (ODDS_KEY && !DRY && agreeKeys.size) try {
+if (ODDS_KEY && !DRY && agreeKeys.size && NOTIFY.alerts !== 'paused') try {
   const oaCache = new Map();
   for (const k of agreeKeys) {
     const p = [...fresh, ...freshP].find((x) => keyOf2(x.pick_id) === k);
@@ -501,11 +504,15 @@ if (!DRY && pinArchive.length) {
         let sha = null, data = { schema: 'pinnacle_lines_v1', note: 'Pinnacle pre-game lines from its public site. m=[home,away] moneyline, s=[home spread,home price,away price], t=[total,over,under], x=[home,draw,away]; lim = max stake.', games: {} };
         if (r0.ok) { const j = await r0.json(); sha = j.sha; let raw = j.content ? Buffer.from(j.content, 'base64').toString('utf8') : ''; if (!raw && j.download_url) raw = await (await fetch(j.download_url, { headers: gh })).text(); if (raw) data = JSON.parse(raw); }
         else if (r0.status !== 404) throw new Error('archive read HTTP ' + r0.status);
+        let changed = false;
+        const same = (a, b) => JSON.stringify([a.m, a.s, a.t, a.x]) === JSON.stringify([b.m, b.s, b.t, b.x]);
         for (const g of list) {
           const snap = { at: nowIso, m: g.m || null, s: g.s || null, t: g.t || null, x: g.x || null, lim: g.lim || {} };
-          const e = data.games[g.id] || (data.games[g.id] = { lg: g.lg, home: g.home, away: g.away, start: g.start, open: snap, n: 0 });
-          e.start = g.start; e.close = snap; e.n = (e.n || 0) + 1;
+          const e = data.games[g.id];
+          if (!e) { data.games[g.id] = { lg: g.lg, home: g.home, away: g.away, start: g.start, open: snap, close: snap, n: 1 }; changed = true; continue; }
+          if (e.start !== g.start || !e.close || !same(e.close, snap)) { e.start = g.start; e.close = snap; e.n = (e.n || 0) + 1; changed = true; }
         }
+        if (!changed) break;
         const body = { message: `Pinnacle lines ${path.slice(9, 19)} (${list.length} games)`, branch: AB, content: Buffer.from(JSON.stringify(data)).toString('base64') };
         if (sha) body.sha = sha;
         const w = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { method: 'PUT', headers: gh, body: JSON.stringify(body) });

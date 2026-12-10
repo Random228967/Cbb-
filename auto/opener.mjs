@@ -11,6 +11,8 @@ import fs from 'node:fs';
 const env = process.env;
 const REPO = env.GITHUB_REPOSITORY, TOKEN = env.GITHUB_TOKEN, BRANCH = env.GITHUB_REF_NAME || 'main';
 const EDGE_MIN = Number(env.EDGE_MIN || 2);
+// Live results to Dec 9, 2026: picks priced worse than -112 went 33-43 (-19% ROI) vs 64-60 (-1%) at -112 or better, matching the backtest (juiced prices weakest).
+const MIN_PRICE = Number(env.MIN_PRICE || -112);
 const ENGINE = 'opener-v1';
 // "Core" subset (added Dec 7, 2026, tracked as a clean forward test): edge of 3+ pts on a spread under 20.
 // Only picks whose game had not started when this rule existed get the flag, so the record is not hindsight.
@@ -117,7 +119,7 @@ for (const p of mine) {
   const day = ymd(etDay(new Date(p.commence_time)));
   const sb = await getJson(SB(day)); const ev = (sb?.events || []).find((e) => String(e.id) === String(p.event_id));
   if (!ev) continue;
-  const g = gameInfo(ev), isHome = p.side === 'home';
+  const g = gameInfo(ev), isHome = p.side === 'home'; let changed = false;
   const L = await lines(g.id); await sleep(80);
   const c = L?.close || L?.current;
   if (c && c.spread != null && !p.close_ts) {
@@ -127,16 +129,16 @@ for (const p of mine) {
     pf = Math.min(0.97, Math.max(0.03, pf));
     Object.assign(p, { close_line: sideLine, close_odds: sideP, close_fair: pf, close_sharp: false, clv_pct: (pf - imp(p.open_odds)) * 100,
       close_ev: (pf * dec(p.open_odds) - 1) * 100, close_ts: new Date().toISOString() });
-    closed++;
+    closed++; changed = true;
   }
   if (g.completed && Number.isFinite(g.home.score) && Number.isFinite(g.away.score)) {
     const margin = isHome ? g.home.score - g.away.score : g.away.score - g.home.score;
     const cov = margin + Number(p.line);
     p.status = cov > 0 ? 'WIN' : cov < 0 ? 'LOSS' : 'PUSH';
     p.score = `${g.away.name} ${g.away.score} @ ${g.home.name} ${g.home.score}`;
-    graded++;
-  }
-  p.updated_at = new Date().toISOString(); touched.set(p.pick_id, p);
+    graded++; changed = true;
+  } else if (now - new Date(p.commence_time).getTime() > 3 * 86400e3) { p.status = 'VOID'; p.score = 'no final score after 3 days (postponed/cancelled)'; changed = true; }
+  if (changed) { p.updated_at = new Date().toISOString(); touched.set(p.pick_id, p); }   // only write when something changed
 }
 // tag not-yet-started picks with the core flag (never retroactively on started games)
 let tagged = 0;
@@ -160,6 +162,7 @@ for (const day of [today, addDays(today, 1)]) {
     const pred = predict(g), edge = pred - (-cur.spread);       // >0: ratings like home vs this number
     if (Math.abs(edge) < EDGE_MIN) continue;
     const home = edge > 0, team = home ? g.home : g.away, line = home ? cur.spread : -cur.spread, price = home ? cur.hp : cur.ap;
+    if (price < MIN_PRICE) continue;                                  // skip juiced prices (see MIN_PRICE note)
     const p_fair = noVig(price, home ? cur.ap : cur.hp);
     const ts = new Date().toISOString();
     fresh.push({
