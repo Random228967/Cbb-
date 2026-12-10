@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.0.2">
+<html lang="en" data-build="v10.0.3">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.0.2</title>
+  <title>CBB Deep Edge Engine — Build v10.0.3</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.0.2 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.0.3 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -275,7 +275,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.0.2 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.0.3 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -605,7 +605,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.0.2';
+      var BUILD_VERSION = 'v10.0.3';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2663,7 +2663,7 @@
 
       // ==================== v9 SIMPLE UI ====================
       var NU_BOOKS = { draftkings: 'DraftKings', fanduel: 'FanDuel', fanatics: 'Fanatics' };
-      var NU_HOME = { draftkings: 'https://sportsbook.draftkings.com/', fanduel: 'https://sportsbook.fanduel.com/', fanatics: 'https://fanatics.onelink.me/5kut/deepedge' };   // Fanatics app link (registered to the iPhone app via fanatics.onelink.me); opens the app instead of the website
+      var NU_HOME = { draftkings: 'https://sportsbook.draftkings.com/', fanduel: 'https://sportsbook.fanduel.com/', fanatics: 'https://fanatics.onelink.me/5kut/katbw37x' };   // Fanatics app link (registered to the iPhone app via fanatics.onelink.me); opens the app instead of the website
       var nuList = [], nuSheetIdx = -1;
       function nuOn() { return S.uiMode !== 'classic' && !document.body.classList.contains('classic-from-nu'); }
       function nuApply() { document.body.classList.toggle('nu-on', nuOn()); if (nuOn()) nuRender(); }
@@ -2696,7 +2696,8 @@
             var isBet = cons >= 0.05 && pin >= 0.05 && !moved && !football;
             var why = isBet ? '' : football ? 'Football: untested' : moved ? 'Line moved against it' : !(pin >= 0.05) ? 'Pinnacle disagrees' : 'Other books disagree';
             if (isBet && (c && c.slip_link || q && q.slip_link)) p = (c && c.slip_link) ? c : q;
-            out.push({ src: 'ev', key: 'ev|' + k, tier: isBet ? 'Bet' : 'Test', why: why, cons: cons, pin: pin, league: p.league, when: etTime(p.commence_time), start: p.commence_time, pick: p.selection, game: p.matchup,
+            var found = [c && c.logged_at, q && q.logged_at].filter(Boolean).sort()[0] || null, betAt = (c && c.alerted_at) || (q && q.alerted_at) || null;
+            out.push({ src: 'ev', key: 'ev|' + k, tier: isBet ? 'Bet' : 'Test', why: why, cons: cons, pin: pin, found: found, betAt: betAt, league: p.league, when: etTime(p.commence_time), start: p.commence_time, pick: p.selection, game: p.matchup,
               price: p.price, book: p.book, edge: Number(p.ev) * 100, fair: p.fair_p, link: p.slip_link || p.event_link || null,
               alts: Object.keys(p.alt || {}).map(function (b) { return { book: b, odds: p.alt[b].price, line: p.alt[b].line, ev: p.alt[b].ev, link: null }; }), baseLine: p.line, est: true });
           });
@@ -2741,11 +2742,12 @@
         var card = function (x, i, list) {
           if (x.tier === 'Test') return '<article class="nu-card" style="opacity:.6"><div class="nu-meta"><span>' + esc(x.league + (x.when ? ' · ' + x.when : '')) + '</span><span class="nu-tag" style="background:#232A35;color:#AEB6C2">TEST ONLY</span></div>' +
             '<div class="nu-pick" style="font-size:17px">' + esc(x.pick) + '</div><div class="nu-game">' + esc(x.game) + '</div>' +
-            '<div class="nu-sub" style="margin-top:6px">' + fmtOdds(x.price) + ' ' + esc(nuBookName(x.book)) + ' · ' + esc(x.why) + '. Logged and graded, don\'t bet.</div></article>';
+            '<div class="nu-sub" style="margin-top:6px">' + fmtOdds(x.price) + ' ' + esc(nuBookName(x.book)) + ' · ' + esc(x.why) + '. Logged and graded, don\'t bet.' + (x.found ? '<br>Found ' + esc(nuAgo(x.found)) : '') + '</div></article>';
           var bet = x.tier === 'Bet';
           return '<article class="nu-card' + (bet ? ' bet' : '') + '"><div class="nu-meta"><span>' + esc(x.league + (x.when ? ' · ' + x.when : '')) + '</span>' +
             '<span class="nu-tag ' + (bet ? 'bet' : 'lean') + '">' + (bet ? 'BET · 1u' : 'LEAN · ½u') + '</span></div>' +
             '<div class="nu-pick">' + esc(x.pick) + '</div><div class="nu-game">' + esc(x.game) + '</div>' +
+            (x.found ? '<div class="nu-sub" style="margin-top:4px">' + (x.betAt && x.betAt !== x.found ? 'Bet signal ' + esc(nuAgo(x.betAt)) + ' · first found ' + esc(nuAgo(x.found).replace(/ \(.*\)$/, '')) : 'Found ' + esc(nuAgo(x.found))) + '</div>' : '') +
             '<div class="nu-row"><div class="nu-price"><b>' + fmtOdds(x.price) + '</b> <span>' + esc(nuBookName(x.book)) + ' · ' + (x.est ? 'est. ' : '') + 'edge ' + Number(x.edge).toFixed(1) + '%</span></div>' +
             '<button type="button" class="nu-go' + (bet ? '' : ' soft') + '" data-nu-open="' + list + ':' + i + '">' + (bet ? 'Make bet' : 'Open') + '</button></div></article>';
         };
