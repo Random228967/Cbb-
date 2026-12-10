@@ -414,7 +414,7 @@ const LEAGUE_URL = {
 };
 const bookUrl = (b, lg) => b === 'draftkings' ? `https://sportsbook.draftkings.com/${LEAGUE_URL.draftkings[lg] || ''}` : b === 'fanduel' ? `https://sportsbook.fanduel.com/${LEAGUE_URL.fanduel[lg] || ''}` : 'https://sportsbook.fanatics.com/';
 const am = (o) => (o > 0 ? '+' : '') + o;
-if (NTFY && !DRY) {
+if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
   const keyOf = (id) => id.replace(/^evp?_/, '');
   const sent = new Set();
   for (const p of [...fresh, ...freshP]) {
