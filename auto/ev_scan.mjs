@@ -218,6 +218,7 @@ const fresh = []; const scanned = {}; const near = []; const seenG = new Set();
 const today = ymd(etNow());
 for (const [sport, cfg] of Object.entries(SPORTS)) {
   const pgs = await pinGames(sport);
+  if (env.DEBUG && pgs.length) console.log(`PINLIST ${sport}: ` + pgs.map((g) => `${g.away} @ ${g.home} ${String(g.start).slice(5, 16)}`).join(' | '));
   for (const day of [today, addDays(today, 1)]) {
     for (const G of (await games(sport, day)).values()) {
       if (!G.start || G.final || new Date(G.start).getTime() < now + 10 * 60e3) continue;
