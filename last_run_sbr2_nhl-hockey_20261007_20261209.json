@@ -1,0 +1,13 @@
+{
+ "SPORT": "nhl-hockey",
+ "START": "20261007",
+ "END": "20261209",
+ "stats": {
+  "days": 62,
+  "games": 446,
+  "with_books": 446,
+  "finals": 446,
+  "errors": 0
+ },
+ "at": "2026-12-10T16:15:22.453Z"
+}
