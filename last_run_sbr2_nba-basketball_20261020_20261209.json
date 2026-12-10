@@ -1,0 +1,13 @@
+{
+ "SPORT": "nba-basketball",
+ "START": "20261020",
+ "END": "20261209",
+ "stats": {
+  "days": 48,
+  "games": 342,
+  "with_books": 342,
+  "finals": 342,
+  "errors": 0
+ },
+ "at": "2026-12-10T16:14:00.646Z"
+}
