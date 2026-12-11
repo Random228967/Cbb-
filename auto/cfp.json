@@ -1,0 +1,7 @@
+{
+ "note": "College football postseason: only College Football Playoff games are scanned (other bowls: team motivation too unpredictable). Update each December after Selection Day.",
+ "season": "2026-27",
+ "postseason_from": "2026-12-13",
+ "postseason_until": "2027-02-01",
+ "teams": ["Georgia Bulldogs", "Utah Utes", "Notre Dame Fighting Irish", "Wake Forest Demon Deacons", "Texas Longhorns", "Tennessee Volunteers", "Miami Hurricanes", "BYU Cougars", "Indiana Hoosiers", "Texas Tech Red Raiders", "Iowa Hawkeyes", "Boise State Broncos"]
+}

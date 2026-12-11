@@ -282,6 +282,25 @@ for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x
   T.set(p.pick_id, p); graded++;
 }
 
+// ---------- college football postseason: College Football Playoff games only (auto/cfp.json) ----------
+// Other bowls are skipped: they don't count, so team motivation (opt-outs, coaching changes) is too unpredictable.
+let CFP = null; try { CFP = JSON.parse(fs.readFileSync(new URL('./cfp.json', import.meta.url), 'utf8')); } catch (e) { console.log('cfp.json missing: all bowls scanned'); }
+const normTeam = (t) => String(t || '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z ]/g, '').replace(/\s+/g, ' ').trim();
+const CFP_SET = new Set((CFP?.teams || []).map(normTeam));
+const skipBowl = (sport, start, home, away) => {
+  if (sport !== 'college-football' || !CFP) return false;
+  const d = new Date(start).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  if (d < CFP.postseason_from || d >= CFP.postseason_until) return false;
+  return !(CFP_SET.has(normTeam(home)) && CFP_SET.has(normTeam(away)));
+};
+let bowlVoids = 0;
+for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x, ptouched]), ...xpicks.map((x) => [x, xtouched])]) {
+  if (p.status !== 'OPEN') continue;
+  const [away, home] = String(p.matchup || '').split(' @ ');
+  if (skipBowl(p.sport, p.commence_time, home, away)) { p.status = 'VOID'; p.note = 'non-playoff bowl game (excluded)'; T.set(p.pick_id, p); bowlVoids++; }
+}
+if (bowlVoids) console.log(`voided ${bowlVoids} picks on non-playoff bowl games`);
+
 // ---------- 2) scan ----------
 const have = new Set([...picks, ...ppicks, ...xpicks].map((p) => p.pick_id));
 const before = new Set(have); let urgent = false;
@@ -301,6 +320,7 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
     for (const G of (await games(sport, day)).values()) {
       if (!G.start || G.final || new Date(G.start).getTime() < now + 10 * 60e3) continue;
       if (seenG.has(sport + G.gid)) continue; seenG.add(sport + G.gid);
+      if (skipBowl(sport, G.start, G.home, G.away)) continue;                    // non-playoff bowl
       scanned[cfg.label] = (scanned[cfg.label] || 0) + 1;
       const P = pgs.length ? matchPin(G, pgs) : null;
       if (pgs.length) { pinStats.games++; if (P) pinStats.matched++; else if (pinStats.unmatched.length < 12) pinStats.unmatched.push(`${cfg.label}: ${G.away} @ ${G.home}`); }
@@ -541,7 +561,7 @@ function log() {
 }
 
 // ---------- save ----------
-if (fresh.length || urgent || linkCalls || betList.length || skipList.length || (FULL && touched.size) || !file.sha) {
+if (fresh.length || urgent || linkCalls || betList.length || skipList.length || bowlVoids || (FULL && touched.size) || !file.sha) {
   for (let attempt = 0; attempt < 4; attempt++) {
     const cur = attempt === 0 ? file : await readFile();
     const map = new Map((cur.data.picks || []).map((p) => [p.pick_id, p]));
@@ -554,7 +574,7 @@ if (fresh.length || urgent || linkCalls || betList.length || skipList.length || 
     await sleep(1500);
   }
 } else console.log('nothing to save');
-if (freshP.length || urgent || betList.length || skipList.length || (FULL && ptouched.size) || !pfile.sha) {
+if (freshP.length || urgent || betList.length || skipList.length || bowlVoids || (FULL && ptouched.size) || !pfile.sha) {
   for (let attempt = 0; attempt < 4; attempt++) {
     const cur = attempt === 0 ? pfile : await readFile(PFILE);
     const map = new Map((cur.data.picks || []).map((p) => [p.pick_id, p]));
@@ -568,7 +588,7 @@ if (freshP.length || urgent || betList.length || skipList.length || (FULL && pto
   }
 }
 
-if (freshX.length || (FULL && xtouched.size) || urgent || !xfile.sha) {
+if (freshX.length || bowlVoids || (FULL && xtouched.size) || urgent || !xfile.sha) {
   for (let attempt = 0; attempt < 4; attempt++) {
     const cur = attempt === 0 ? xfile : await readFile(XFILE);
     const map = new Map((cur.data.picks || []).map((p) => [p.pick_id, p]));
