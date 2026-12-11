@@ -66,7 +66,7 @@ async function games(sport, day) {
   for (const kind of SPORTS[sport]?.three ? ['s', 't'] : ['s', 'm', 't']) {
     for (const g of await board(sport, day, kind)) {
       const v = g.gameView || {}; if (!v.gameId) continue;
-      const G = out.get(v.gameId) || { gid: String(v.gameId), start: v.startDate, status: v.gameStatusText || '', home: v.homeTeam?.fullName || v.homeTeam?.name, away: v.awayTeam?.fullName || v.awayTeam?.name,
+      const G = out.get(String(v.gameId)) || { gid: String(v.gameId), start: v.startDate, status: v.gameStatusText || '', home: v.homeTeam?.fullName || v.homeTeam?.name, away: v.awayTeam?.fullName || v.awayTeam?.name,
         hs: Number(v.homeTeamScore), as: Number(v.awayTeamScore), books: {},
         hn: [v.homeTeam?.fullName, v.homeTeam?.name, v.homeTeam?.shortName, v.homeTeam?.displayName, v.homeTeam?.nickname].filter(Boolean), an: [v.awayTeam?.fullName, v.awayTeam?.name, v.awayTeam?.shortName, v.awayTeam?.displayName, v.awayTeam?.nickname].filter(Boolean) };
       G.final = /final/i.test(G.status);
@@ -81,7 +81,7 @@ async function games(sport, day) {
         if (kind === 'm' && okP(c.homeOdds) && okP(c.awayOdds)) B.m = [c.homeOdds, c.awayOdds];
         if (kind === 't' && Number.isFinite(c.total) && okP(c.overOdds) && okP(c.underOdds)) B.t = [c.total, c.overOdds, c.underOdds];
       }
-      out.set(v.gameId, G);
+      out.set(String(v.gameId), G);
     }
   }
   return out;
@@ -257,7 +257,7 @@ const now = Date.now(), touched = new Map();
 let graded = 0;
 for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x, ptouched]), ...xpicks.map((x) => [x, xtouched])].filter(([x]) => x.status === 'OPEN')) {
   if (!FULL || new Date(p.commence_time).getTime() > now - 2.5 * 3600e3) continue;
-  const G = (await games(p.sport, p.sbr_day)).get(p.gid);
+  const G = (await games(p.sport, p.sbr_day)).get(String(p.gid));   // ids as text on both sides (was number vs text: nothing ever matched)
   if (!G) { if (now - new Date(p.commence_time).getTime() > 4 * 86400e3) { p.status = 'VOID'; p.note = 'game not found'; T.set(p.pick_id, p); } continue; }
   if (!G.final || !Number.isFinite(G.hs) || !Number.isFinite(G.as)) { if (now - new Date(p.commence_time).getTime() > 3 * 86400e3) { p.status = 'VOID'; p.note = 'no final score after 3 days (postponed/cancelled)'; T.set(p.pick_id, p); } continue; }
   const mk = p.mk, m = G.hs - G.as, tot = G.hs + G.as;
