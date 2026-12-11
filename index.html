@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.3.0">
+<html lang="en" data-build="v10.3.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.3.0</title>
+  <title>CBB Deep Edge Engine — Build v10.3.1</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.3.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.3.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -235,7 +235,7 @@
         <div class="nu-sub" id="nuCLine" style="grid-column:1/-1;font-size:12px">College basketball test</div>
       </div>
       <div class="nu-sec"><h2>College basketball</h2><button type="button" class="nu-btn" id="nuCScan" style="height:40px"><span id="nuCScanLbl">Scan now</span></button></div>
-      <div class="nu-sub" style="padding:0 20px 10px;font-size:12px">Model picks (Bets &amp; Leans). Line-shopping and opener picks log automatically; see Results.</div>
+      <div class="nu-sub" style="padding:0 20px 10px;font-size:12px">The old college basketball model, kept as a test. Its picks are logged and graded but are not bets; bets you should place only appear on the Picks tab.</div>
       <div class="nu-list" id="nuCbbPicks"></div>
     </section>
     <section class="nu-view" id="nuVResults">
@@ -278,7 +278,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.3.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.3.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -608,7 +608,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.3.0';
+      var BUILD_VERSION = 'v10.3.1';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2842,7 +2842,15 @@
           (testList.length ? '<details id="nuTestDetails" style="margin-top:14px"' + (nuTestOpen ? ' open' : '') + '><summary class="nu-sub" style="cursor:pointer;padding:6px 0">Logged for the test only (' + testList.length + ') · don\'t bet these</summary><div style="display:grid;gap:10px;margin-top:8px">' +
             testList.map(function (x, i) { return card(x, i, 'test'); }).join('') + '</div></details>' : '');
         nuCbbList = nuCollect('cbb');
-        $('nuCbbPicks').innerHTML = nuCbbList.length ? nuCbbList.map(function (x, i) { return card(x, i, 'cbb'); }).join('')
+        // Old college basketball model: a test that logs itself. Never a bet button here; real bets only appear on the Picks tab.
+        var cbbCard = function (x) {
+          return '<article class="nu-card" style="opacity:.75"><div class="nu-meta"><span>' + esc(x.league + (x.when ? ' · ' + x.when : '')) + '</span>' +
+            '<span class="nu-tag" style="background:#232A35;color:#AEB6C2">MODEL · TEST ONLY</span></div>' +
+            '<div class="nu-pick" style="font-size:18px">' + esc(x.pick) + '</div><div class="nu-game">' + esc(x.game) + '</div>' +
+            '<div class="nu-sub" style="margin-top:6px">' + fmtOdds(x.price) + ' ' + esc(nuBookName(x.book)) + ' · model edge ' + Number(x.edge).toFixed(1) + '% (' + esc(x.tier) + ')' +
+            '<br>Logged and graded automatically. Don\'t bet: this model beats the closing line too rarely to trust yet.</div></article>';
+        };
+        $('nuCbbPicks').innerHTML = nuCbbList.length ? nuCbbList.map(cbbCard).join('')
           : '<div class="nu-empty">No college basketball picks right now.<br>Tap Scan, or wait for the twice-daily auto-run.</div>';
         nuRenderResults(); nuRenderSettings(); nuAutoPop();
       }
