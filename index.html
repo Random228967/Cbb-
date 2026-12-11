@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.3.1">
+<html lang="en" data-build="v10.3.2">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.3.1</title>
+  <title>CBB Deep Edge Engine — Build v10.3.2</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.3.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.3.2 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -278,7 +278,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.3.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.3.2 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -608,7 +608,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.3.1';
+      var BUILD_VERSION = 'v10.3.2';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2796,6 +2796,30 @@
         };
         var logged;
         logged = nuLoggedCount('ev'); setRec(['nuRec', 'nuUnits', 'nuClv', 'nuTestLine'], nuTestCombined('ev'), 'scanner test');
+        // Split record: bets the app signalled vs picks the filters kept off the bet list (and the 2-5% passes)
+        (function () {
+          var grp = {}, add = function (p, src) {
+            if (!p || p.deleted || p.status === 'VOID' || !nuInTest(p)) return;
+            var k = String(p.pick_id).replace(/^(evp?|pass)_/, ''), g = grp[k] = grp[k] || { bet: false, p: null, src: src };
+            if (p.bet) g.bet = true;
+            if (!g.p || (g.p.status === 'OPEN' && p.status !== 'OPEN') || (p.bet && !g.p.bet)) g.p = p;
+          };
+          (state.nuEv && state.nuEv.picks || []).forEach(function (p) { add(p, 'pick'); });
+          (state.nuPin && state.nuPin.picks || []).forEach(function (p) { add(p, 'pick'); });
+          var pass = {};
+          (state.nuPass && state.nuPass.picks || []).forEach(function (p) { if (!p.deleted && p.status !== 'VOID' && nuInTest(p)) pass[String(p.pick_id)] = p; });
+          var tally = function (list) {
+            var w = 0, l = 0, u = 0;
+            list.forEach(function (p) {
+              if (p.status === 'WIN') { w++; u += isNum(p.pnl) ? Number(p.pnl) : americanToDecimal(p.price) - 1; }
+              else if (p.status === 'LOSS') { l++; u += isNum(p.pnl) ? Number(p.pnl) : -1; }
+            });
+            return w + '–' + l + ' (' + fmtSigned(u, 'u', 1) + ')';
+          };
+          var bets = [], filt = [];
+          Object.keys(grp).forEach(function (k) { (grp[k].bet ? bets : filt).push(grp[k].p); });
+          $('nuTestLine').innerHTML += '<br><span style="color:#E9EDF2">Bets: <b>' + tally(bets) + '</b></span> · Filtered out: <b>' + tally(filt) + '</b> · 2-5% passes: ' + tally(Object.keys(pass).map(function (k) { return pass[k]; }));
+        })();
         logged = nuLoggedCount('cbb'); setRec(['nuCRec', 'nuCUnits', 'nuCClv', 'nuCLine'], nuTestCombined('cbb', true), 'all-time');
         (function () {
           var op = state.ledger.filter(function (x) { return !x.deleted && x.status !== 'VOID' && x.engine === 'opener-v1' && nuInTest(x); }).length;
