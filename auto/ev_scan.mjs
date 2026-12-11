@@ -410,6 +410,19 @@ const lineGap = (c, q, p) => {
   return 0;
 };
 const block = (g, why) => { const ts = new Date().toISOString(); for (const kind of ['c', 'p']) if (g[kind]) { Object.assign(g[kind][0], { bet_block: why, bet_block_at: ts }); g[kind][1].set(g[kind][0].pick_id, g[kind][0]); } console.log('  not a bet:', (g.c || g.p)[0].selection, '-', why); };
+// Never both sides: once a game has a BET signal or a bet you ticked as placed, the other side of it is never signalled.
+// Spreads, moneylines and 3-way share one side per game (home / away / draw); totals have their own (over / under).
+let placedChecks = {};
+if (!DRY) try { placedChecks = (await readFile('bet_checks.json')).data.checks || {}; } catch (e) { console.log('bet_checks read failed:', e.message); }
+const gameKey = (x) => `${x.league}_${x.gid}` + (x.mk === 't' ? '_t' : '');
+const taken = new Map();
+const takeSide = (x) => { const gk = gameKey(x); if (!taken.has(gk)) taken.set(gk, new Set()); taken.get(gk).add(x.side); };
+for (const x of [...picks, ...ppicks]) if (x.bet) takeSide(x);
+for (const [ck, e] of Object.entries(placedChecks)) {
+  const m = e && e.placed_at && ck.match(/^ev\|([A-Z0-9]+)_([^_]+)_(s|m|t|x)_(home|away|draw|over|under)$/);
+  if (m) takeSide({ league: m[1], gid: m[2], mk: m[3], side: m[4] });
+}
+const otherSideTaken = (x) => { const t = taken.get(gameKey(x)); return !!t && [...t].some((sd) => sd !== x.side); };
 const cands = [];
 for (const [k, g] of groups) {
   const c = g.c?.[0], q = g.p?.[0], any = c || q;
@@ -422,6 +435,7 @@ for (const [k, g] of groups) {
   if (!opts.length) continue;
   opts.sort((a, b) => Math.min(b.cons, b.pin) - Math.min(a.cons, a.pin));
   const { p, cons, pin } = opts[0];
+  if (otherSideTaken(p)) { block(g, 'the other side of this game was already signalled or placed (never bet both sides)'); continue; }
   const pinP = p.pin_close_fair ?? (p === q ? q.fair_p : (pin + 1) / dec(p.price));
   if (pinP * dec(p.price) - 1 < 0.03) continue;                                   // Pinnacle has moved against it since
   const gap = lineGap(c, q, p);
@@ -464,6 +478,7 @@ if (ODDS_KEY && !DRY && cands.length && NOTIFY.alerts !== 'paused') try {
 const betList = [];
 for (const { k, g, p, cons, pin, pinP, gap } of cands) {
   let verified = null, price = p.price, lv = live.get(k);
+  if (otherSideTaken(p)) { block(g, 'the other side of this game was signalled this pass (never bet both sides)'); continue; }
   if (p.book === 'draftkings' || p.book === 'fanduel') {
     if (!lv) { console.log('  waiting for live check:', p.selection); continue; }     // retry next pass
     if (!lv.found) { block(g, `${p.book_name} does not offer ${p.selection} right now (feed line was false or gone)`); continue; }
@@ -480,6 +495,21 @@ for (const { k, g, p, cons, pin, pinP, gap } of cands) {
     g[kind][1].set(x.pick_id, x);
   }
   betList.push({ ...p, cons_ev: cons, pin_ev: pin, price, verified, slip_link: lv && lv.link || null, both_agree: true });
+  takeSide(p);
+}
+// Edge gone before you bet: one "skip it" text per bet, only if you haven't ticked "I placed this bet". The bet stays logged and graded at its signal price.
+const skipList = [];
+for (const [k, g] of groups) {
+  const recs = ['c', 'p'].map((kind) => g[kind]).filter((x) => x && x[0].bet);
+  if (!recs.length || recs.some(([x]) => x.skip_alerted_at)) continue;
+  const x = recs[0][0];
+  if (new Date(x.commence_time).getTime() <= now || x.pin_close_fair == null) continue;
+  if ((placedChecks['ev|' + k] || {}).placed_at) continue;
+  const edgeNow = x.pin_close_fair * dec(x.slip_price || x.price) - 1;
+  if (edgeNow >= 0.01) continue;
+  const ts = new Date().toISOString();
+  for (const [r, T] of recs) { Object.assign(r, { skip_alerted_at: ts, edge_now: Number(edgeNow.toFixed(4)) }); T.set(r.pick_id, r); }
+  skipList.push(x); console.log(`  edge gone: ${x.selection} (now ${(100 * edgeNow).toFixed(1)}%) -> skip text`);
 }
 if (betList.length) console.log('BET picks:', betList.map((p) => p.selection + (p.verified ? ' (checked live)' : ' (Fanatics: not checkable)')).join('; '));
 for (const d of Object.keys(linkLog)) if (d < addDays(etDay, -14)) delete linkLog[d];
@@ -511,7 +541,7 @@ function log() {
 }
 
 // ---------- save ----------
-if (fresh.length || urgent || linkCalls || betList.length || (FULL && touched.size) || !file.sha) {
+if (fresh.length || urgent || linkCalls || betList.length || skipList.length || (FULL && touched.size) || !file.sha) {
   for (let attempt = 0; attempt < 4; attempt++) {
     const cur = attempt === 0 ? file : await readFile();
     const map = new Map((cur.data.picks || []).map((p) => [p.pick_id, p]));
@@ -524,7 +554,7 @@ if (fresh.length || urgent || linkCalls || betList.length || (FULL && touched.si
     await sleep(1500);
   }
 } else console.log('nothing to save');
-if (freshP.length || urgent || betList.length || (FULL && ptouched.size) || !pfile.sha) {
+if (freshP.length || urgent || betList.length || skipList.length || (FULL && ptouched.size) || !pfile.sha) {
   for (let attempt = 0; attempt < 4; attempt++) {
     const cur = attempt === 0 ? pfile : await readFile(PFILE);
     const map = new Map((cur.data.picks || []).map((p) => [p.pick_id, p]));
@@ -590,6 +620,15 @@ if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
       console.log('alert sent:', p.selection);
     } catch (e) { console.log('alert failed', e.message); }
   }
+}
+
+if (NTFY && !DRY && NOTIFY.alerts !== 'paused') for (const x of skipList) {
+  const timeOnly = new Date(x.commence_time).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+  const click = NOTIFY.app_url || 'https://random228967.github.io/Cbb-/';
+  try {
+    await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Skip the ${timeOnly}. Tap to see it.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'default', Click: click } });
+    console.log('skip text sent:', x.selection);
+  } catch (e) { console.log('skip text failed', e.message); }
 }
 
 // ---------- Pinnacle line archive (odds-data branch): opening = first seen, closing = last seen before start ----------
