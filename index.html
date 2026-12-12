@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.4.0">
+<html lang="en" data-build="v10.4.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.4.0</title>
+  <title>CBB Deep Edge Engine — Build v10.4.1</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.4.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.4.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -219,8 +219,8 @@
     <button type="button" id="nuUpdBar" style="display:none;margin:0 20px 12px;width:calc(100% - 40px);height:44px;border-radius:12px;border:1px solid #23413A;background:#173A2B;color:#3DDC84;font:600 14px Inter,sans-serif;cursor:pointer">New version ready · tap to update</button>
     <section class="nu-view on" id="nuVPicks">
       <div class="nu-rec" aria-label="Record">
-        <div><div class="nu-k">Test record</div><div class="nu-v" id="nuRec">0–0</div></div>
-        <div><div class="nu-k">Test units</div><div class="nu-v" id="nuUnits">+0.0</div></div>
+        <div><div class="nu-k">Bet record</div><div class="nu-v" id="nuRec">0–0</div></div>
+        <div><div class="nu-k">Bet units</div><div class="nu-v" id="nuUnits">+0.0</div></div>
         <div><div class="nu-k">Beat close</div><div class="nu-v" id="nuClv">—</div></div>
         <div class="nu-sub" id="nuTestLine" style="grid-column:1/-1;font-size:12px">300-pick test</div>
       </div>
@@ -278,7 +278,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.4.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.4.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -608,7 +608,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.4.0';
+      var BUILD_VERSION = 'v10.4.1';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2796,29 +2796,39 @@
         };
         var logged;
         logged = nuLoggedCount('ev'); setRec(['nuRec', 'nuUnits', 'nuClv', 'nuTestLine'], nuTestCombined('ev'), 'scanner test');
-        // Split record: bets the app signalled vs picks the filters kept off the bet list (and the 2-5% passes)
+        // Real-money record on top (picks the app signalled as bets); the test (every logged pick) underneath.
         (function () {
-          var grp = {}, add = function (p, src) {
+          var grp = {}, add = function (p) {
             if (!p || p.deleted || p.status === 'VOID' || !nuInTest(p)) return;
-            var k = String(p.pick_id).replace(/^(evp?|pass)_/, ''), g = grp[k] = grp[k] || { bet: false, p: null, src: src };
+            var k = String(p.pick_id).replace(/^(evp?|pass)_/, ''), g = grp[k] = grp[k] || { bet: false, p: null };
             if (p.bet) g.bet = true;
             if (!g.p || (g.p.status === 'OPEN' && p.status !== 'OPEN') || (p.bet && !g.p.bet)) g.p = p;
           };
-          (state.nuEv && state.nuEv.picks || []).forEach(function (p) { add(p, 'pick'); });
-          (state.nuPin && state.nuPin.picks || []).forEach(function (p) { add(p, 'pick'); });
-          var pass = {};
-          (state.nuPass && state.nuPass.picks || []).forEach(function (p) { if (!p.deleted && p.status !== 'VOID' && nuInTest(p)) pass[String(p.pick_id)] = p; });
-          var tally = function (list) {
-            var w = 0, l = 0, u = 0;
+          (state.nuEv && state.nuEv.picks || []).forEach(add);
+          (state.nuPin && state.nuPin.picks || []).forEach(add);
+          var pass = (state.nuPass && state.nuPass.picks || []).filter(function (p) { return !p.deleted && p.status !== 'VOID' && nuInTest(p); });
+          var t = function (list) {
+            var w = 0, l = 0, u = 0, cl = 0, beat = 0, open = 0;
             list.forEach(function (p) {
               if (p.status === 'WIN') { w++; u += isNum(p.pnl) ? Number(p.pnl) : americanToDecimal(p.price) - 1; }
               else if (p.status === 'LOSS') { l++; u += isNum(p.pnl) ? Number(p.pnl) : -1; }
+              else if (p.status === 'OPEN') open++;
+              var c = isNum(p.pin_clv_ev) ? p.pin_clv_ev : isNum(p.clv_ev) ? p.clv_ev : null;
+              if (c != null && p.status !== 'OPEN') { cl++; if (c > 0) beat++; }
             });
-            return w + '–' + l + ' (' + fmtSigned(u, 'u', 1) + ')';
+            return { w: w, l: l, u: u, open: open, beat: cl ? 100 * beat / cl : null, txt: w + '–' + l + ' (' + fmtSigned(u, 'u', 1) + ')' };
           };
           var bets = [], filt = [];
           Object.keys(grp).forEach(function (k) { (grp[k].bet ? bets : filt).push(grp[k].p); });
-          $('nuTestLine').innerHTML += '<br><span style="color:#E9EDF2">Bets: <b>' + tally(bets) + '</b></span> · Filtered out: <b>' + tally(filt) + '</b> · 2-5% passes: ' + tally(Object.keys(pass).map(function (k) { return pass[k]; }));
+          var B = t(bets), F = t(filt), P = t(pass), A = t(bets.concat(filt));
+          $('nuRec').textContent = B.w + '–' + B.l;
+          $('nuUnits').textContent = fmtSigned(B.u, '', 1); $('nuUnits').className = 'nu-v ' + (B.u > 0 ? 'nu-pos' : B.u < 0 ? 'nu-neg' : '');
+          $('nuClv').textContent = B.beat == null ? '—' : Math.round(B.beat) + '%';
+          var lr = nuLastRun('ev');
+          $('nuTestLine').innerHTML = '<b style="color:#E9EDF2">Real money: ' + bets.length + ' bet' + (bets.length === 1 ? '' : 's') + ' signalled</b>' + (B.open ? ' · ' + B.open + ' open' : '') + ' · since Dec 9' +
+            '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #232A35">Scanner test (every logged pick): <b style="color:#E9EDF2">' + A.txt + '</b> · ' + logged + ' / 300 logged' +
+            '<br>Filtered out: ' + F.txt + ' · 2-5% passes: ' + P.txt + '</div>' +
+            '<div style="margin-top:6px">' + (lr ? 'Last ran ' + esc(nuAgo(lr)) : 'Last ran: waiting for the first run') + ' · updates itself</div>';
         })();
         logged = nuLoggedCount('cbb'); setRec(['nuCRec', 'nuCUnits', 'nuCClv', 'nuCLine'], nuTestCombined('cbb', true), 'all-time');
         (function () {
