@@ -1,0 +1,10 @@
+const K = process.env.ODDS_API_KEY;
+const r = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/odds/?apiKey=${K}&regions=us&markets=h2h,spreads,totals&bookmakers=draftkings&oddsFormat=american`);
+const g = (await r.json()).find((x) => /Charlotte/.test(x.away_team + x.home_team));
+for (const b of g?.bookmakers || []) for (const m of b.markets) console.log('CHA DK', m.key, m.outcomes.map((o) => `${o.name} ${o.point ?? ''} ${o.price}`).join(' | '));
+const PIN = 'https://guest.api.arcadia.pinnacle.com/0.1', H = { 'user-agent': 'Mozilla/5.0 Chrome/124.0', accept: 'application/json', origin: 'https://www.pinnacle.com', referer: 'https://www.pinnacle.com/' };
+const lg = (await (await fetch(`${PIN}/sports/4/leagues?all=false`, { headers: H })).json()).find((x) => x.name === 'NBA');
+const mus = await (await fetch(`${PIN}/leagues/${lg.id}/matchups`, { headers: H })).json();
+const m = mus.find((x) => x.type === 'matchup' && !x.parentId && x.participants.some((p) => /Charlotte/.test(p.name)));
+const mk = await (await fetch(`${PIN}/matchups/${m.id}/markets/related/straight`, { headers: H })).json();
+for (const x of mk.filter((x) => x.period === 0 && x.status === 'open' && !x.isAlternate)) console.log('CHA PIN', x.type, x.prices.map((p) => `${p.designation || ''} ${p.points ?? ''} ${p.price}`).join(' | '));
