@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.5.3">
+<html lang="en" data-build="v10.5.5">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.5.3</title>
+  <title>CBB Deep Edge Engine — Build v10.5.5</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.5.3 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.5.5 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -278,7 +278,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.5.3 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.5.5 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -608,7 +608,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.5.3';
+      var BUILD_VERSION = 'v10.5.5';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2684,6 +2684,12 @@
         if (!m) { m = {}; try { var old = JSON.parse(localStorage.getItem('nu_placed') || '{}') || {}; Object.keys(old).forEach(function (k) { m[k] = { placed_at: old[k], updated_at: old[k] }; }); } catch (e) {} }
         return m;
       }
+      // A bet doesn't count if you ticked "Line wasn't there" within 10 minutes of the alert (and didn't place it): the line was never really available.
+      function nuNoLine(ck, alertAt) {
+        if (!ck || !ck.missing_at || ck.placed_at || !alertAt) return false;
+        var d = new Date(ck.missing_at) - new Date(alertAt);
+        return isFinite(d) && d <= 10 * 60000;
+      }
       function nuSaveChecks(m) { try { localStorage.setItem('nu_checks', JSON.stringify(m)); } catch (e) {} }
       function nuPlacedMap() { var m = nuChecks(), o = {}; Object.keys(m).forEach(function (k) { if (m[k].placed_at) o[k] = m[k].placed_at; }); return o; }
       var nuCheckTimer = null, nuCheckInfo = {}, nuTestOpen = false;
@@ -2817,6 +2823,7 @@
             if (!p || p.deleted || p.status === 'VOID' || !nuInTest(p)) return;
             var k = String(p.pick_id).replace(/^(evp?|pass)_/, ''), g = grp[k] = grp[k] || { bet: false, p: null };
             if (p.bet) { g.bet = true; if (p.bet_kind === 'small') g.small = true; }
+            if (p.alerted_at && (!g.alert || p.alerted_at < g.alert)) g.alert = p.alerted_at;
             if (!g.p || (g.p.status === 'OPEN' && p.status !== 'OPEN') || (p.bet && !g.p.bet)) g.p = p;
           };
           (state.nuEv && state.nuEv.picks || []).forEach(add);
@@ -2833,15 +2840,18 @@
             });
             return { w: w, l: l, u: u, open: open, beat: cl ? 100 * beat / cl : null, txt: w + '–' + l + ' (' + fmtSigned(u, 'u', 1) + ')' };
           };
-          var bets = [], small = [], filt = [];
-          Object.keys(grp).forEach(function (k) { (grp[k].bet ? (grp[k].small ? small : bets) : filt).push(grp[k].p); });
+          var bets = [], small = [], filt = [], noLine = 0, CK = nuChecks();
+          Object.keys(grp).forEach(function (k) {
+            if (grp[k].bet && nuNoLine(CK['ev|' + k], grp[k].alert)) { noLine++; return; }   // not counted anywhere
+            (grp[k].bet ? (grp[k].small ? small : bets) : filt).push(grp[k].p);
+          });
           var B = t(bets), Sm = t(small), F = t(filt), P = t(pass), A = t(bets.concat(small, filt));
           var smTxt = Sm.w + '–' + Sm.l + ' (' + fmtSigned(Sm.u * 0.5, 'u', 1) + ' at ½u)';
           $('nuRec').textContent = B.w + '–' + B.l;
           $('nuUnits').textContent = fmtSigned(B.u, '', 1); $('nuUnits').className = 'nu-v ' + (B.u > 0 ? 'nu-pos' : B.u < 0 ? 'nu-neg' : '');
           $('nuClv').textContent = B.beat == null ? '—' : Math.round(B.beat) + '%';
           var lr = nuLastRun('ev');
-          $('nuTestLine').innerHTML = '<b style="color:#E9EDF2">Full bets: ' + bets.length + ' signalled</b>' + (B.open ? ' · ' + B.open + ' open' : '') + ' · since Dec 9' +
+          $('nuTestLine').innerHTML = '<b style="color:#E9EDF2">Full bets: ' + bets.length + ' signalled</b>' + (B.open ? ' · ' + B.open + ' open' : '') + ' · since Dec 9' + (noLine ? '<br>Line wasn\'t there (within 10 min, not counted): ' + noLine : '') +
             '<br><span style="color:#FFD166">Small bets (½u, other books only): <b>' + smTxt + '</b>' + (Sm.open ? ' · ' + Sm.open + ' open' : '') + ' · since Dec 12</span>' +
             '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #232A35">Scanner test (every logged pick): <b style="color:#E9EDF2">' + A.txt + '</b> · ' + logged + ' / 300 logged' +
             '<br>Filtered out: ' + F.txt + ' · 2-5% passes: ' + P.txt + '</div>' +
@@ -2883,7 +2893,7 @@
             '<div class="nu-row"><div class="nu-price"><b>' + fmtOdds(x.price) + '</b> <span>' + esc(nuBookName(x.book)) + ' · ' + (x.est ? 'est. ' : '') + 'edge ' + Number(x.edge).toFixed(1) + '%</span></div>' +
             (live ? '<button type="button" class="nu-go' + (placedAt || missingAt || x.moved ? ' soft' : '') + '" data-nu-open="' + list + ':' + i + '">' + (placedAt ? 'Bet more' : 'Make bet') + (x.small ? ' <span style="background:#FFD166;color:#1A1300;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:700;margin-left:4px;vertical-align:1px">½u</span>' : '') + '</button>' : '') + '</div>' +
             (list === 'ev' ? '<label class="nu-placed"><input type="checkbox" data-nu-check="placed_at" data-nu-key="' + esc(x.key) + '"' + (placedAt ? ' checked' : '') + '> ' + (placedAt ? 'Placed ' + clock(placedAt) : 'I placed this bet') + '</label>' +
-              '<label class="nu-placed" style="margin-top:6px"><input type="checkbox" data-nu-check="missing_at" data-nu-key="' + esc(x.key) + '"' + (missingAt ? ' checked' : '') + '> ' + (missingAt ? 'Line wasn\'t there · ' + clock(missingAt) : 'Line wasn\'t there') + '</label>' : '') + '</article>';
+              '<label class="nu-placed" style="margin-top:6px"><input type="checkbox" data-nu-check="missing_at" data-nu-key="' + esc(x.key) + '"' + (missingAt ? ' checked' : '') + '> ' + (missingAt ? 'Line wasn\'t there · ' + clock(missingAt) + (nuNoLine(ck, x.betAt) ? ' · not counted' : '') : 'Line wasn\'t there') + '</label>' : '') + '</article>';
         };
         var allEv = nuCollect('ev'), testList = allEv.filter(function (x) { return x.tier === 'Test'; });
         nuList = allEv.filter(function (x) { return x.tier !== 'Test'; });
@@ -2892,7 +2902,6 @@
         $('nuPicks').innerHTML = (nuList.length ? nuList.map(function (x, i) { return card(x, i, 'ev'); }).join('') +
           '<div class="nu-fine">Both pricing methods agree on these. Real edge is about 2-3%, less than shown. Check the price in the sportsbook before betting.</div>'
           : '<div class="nu-empty">No bets yet today.<br>You\'ll get a text-style alert the moment a bet qualifies. The scanner checks every couple of minutes, 7:15 AM to midnight ET; most bets show up in the morning.</div>') +
-          '<a href="live.html" style="display:block;margin-top:14px;padding:12px 14px;border-radius:14px;background:#171B22;color:#E9EDF2;text-decoration:none;font-size:14px">Live Game Leader calculator <span style="color:#AEB6C2">· who leads in points, rebounds, assists, updated live</span> ›</a>' +
           (testList.length ? '<details id="nuTestDetails" style="margin-top:14px"' + (nuTestOpen ? ' open' : '') + '><summary class="nu-sub" style="cursor:pointer;padding:6px 0">Logged for the test only (' + testList.length + ') · don\'t bet these</summary><div style="display:grid;gap:10px;margin-top:8px">' +
             testList.map(function (x, i) { return card(x, i, 'test'); }).join('') + '</div></details>' : '');
         nuCbbList = nuCollect('cbb');
