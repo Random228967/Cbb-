@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T15:28:38.405Z",
+ "updated_at": "2026-12-12T19:00:56.136Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -41,6 +41,18 @@
    "matchup": "Texas Southern Tigers @ Georgia State Panthers",
    "commence_time": "2026-12-12T20:00:00+00:00",
    "pick_id": "ev_NCAAB_393668_t_under"
+  },
+  "ev|NCAAB_392579_t_under": {
+   "placed_at": "2026-12-12T19:00:54.744Z",
+   "updated_at": "2026-12-12T19:00:54.744Z",
+   "selection": "Under 169.5",
+   "book": "fanduel",
+   "price": -106,
+   "line": 169.5,
+   "league": "NCAAB",
+   "matchup": "Arkansas State Red Wolves @ St. Thomas Tommies",
+   "commence_time": "2026-12-12T20:00:00+00:00",
+   "pick_id": "ev_NCAAB_392579_t_under"
   }
  }
 }
