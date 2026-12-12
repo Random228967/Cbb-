@@ -129,6 +129,8 @@ async function pinGames(sport) {
 const norm = (x) => String(x || '').toLowerCase().replace(/['’.]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9 ]/g, ' ')
   .replace(/\b(saint|state|st)\b/g, 'st').replace(/^se /, 'southeast ').replace(/^sw /, 'southwest ').replace(/^ne /, 'northeast ').replace(/\s+/g, ' ').trim();
 const STATE_TAG = / (ca|fl|oh|ny|pa|tx|md|in|il|mn|la|nc|sc)$/;
+const oaNorm = (x) => norm(String(x || '').replace(/\(.*?\)/g, ' ')).replace(/\bstate\b/g, 'st').replace(/\bsaint\b/g, 'st').replace(/\s+/g, ' ').trim();
+const oaHit = (a, b) => { const x = oaNorm(a), y = oaNorm(b); return x.length >= 3 && y.length >= 3 && (x === y || x.startsWith(y + ' ') || y.startsWith(x + ' ')); };
 const nameHit = (pin, names) => {
   const ps = [norm(pin)]; if (STATE_TAG.test(ps[0])) ps.push(ps[0].replace(STATE_TAG, ''));
   return names.some((n) => { const q = norm(n); return ps.some((p) => p.length >= 3 && (q === p || q.startsWith(p + ' ') || p.startsWith(q + ' '))); });
@@ -413,7 +415,7 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
 }
 // ---------- bet-slip links (Odds API, 1 credit per sport+market) for picks BOTH methods agree on ----------
 const ODDS_KEY = env.ODDS_API_KEY || '';
-const LINK_CAP = Number(env.LINK_CAP || 10), CREDIT_FLOOR = 100;
+const LINK_CAP = Number(env.LINK_CAP || 15), CREDIT_FLOOR = 100;
 const OA_SPORT = { EPL: 'soccer_epl', NCAAB: 'basketball_ncaab', NBA: 'basketball_nba', WNBA: 'basketball_wnba', NFL: 'americanfootball_nfl', NCAAF: 'americanfootball_ncaaf', NHL: 'icehockey_nhl', MLB: 'baseball_mlb' };
 const OA_MK = { m: 'h2h', s: 'spreads', t: 'totals', x: 'h2h' };
 const linkLog = file.data.link_calls || {};
@@ -489,22 +491,30 @@ if (ODDS_KEY && !DRY && cands.length && NOTIFY.alerts !== 'paused') try {
     if (!['draftkings', 'fanduel', 'fanatics'].includes(p.book) || !OA_SPORT[p.league]) continue;   // Fanatics: checked against DK/FD's live line (proxy)
     const ck = p.league + p.mk;
     if (!oaCache.has(ck)) {
+      // Reuse a response from an earlier pass (passes are separate processes on the same runner) for 8 min, so retries don't burn the daily cap.
+      const cf = `/tmp/oa_cache_${ck}.json`;
+      try { const j = JSON.parse(await fs.promises.readFile(cf, 'utf8')); if (Date.now() - j.at < 8 * 60e3) { oaCache.set(ck, j.data); console.log(`odds api live check ${ck}: reused (${Math.round((Date.now() - j.at) / 1000)}s old)`); } } catch (e) {}
+    }
+    if (!oaCache.has(ck)) {
       if ((linkLog[etDay] || 0) >= LINK_CAP) { console.log('link cap reached for today'); break; }
       const u = `https://api.the-odds-api.com/v4/sports/${OA_SPORT[p.league]}/odds/?apiKey=${encodeURIComponent(ODDS_KEY)}&markets=${OA_MK[p.mk]}&bookmakers=draftkings,fanduel&oddsFormat=american&includeLinks=true&includeSids=true`;
       try {
         const r = await fetch(u); const left = Number(r.headers.get('x-requests-remaining'));
         linkLog[etDay] = (linkLog[etDay] || 0) + 1; linkCalls++;
         oaCache.set(ck, r.ok ? await r.json() : null);
+        if (oaCache.get(ck)) try { await fs.promises.writeFile(`/tmp/oa_cache_${ck}.json`, JSON.stringify({ at: Date.now(), data: oaCache.get(ck) })); } catch (e) {}
         console.log(`odds api live check ${ck}: HTTP ${r.status}, credits left ${left}`);
         if (Number.isFinite(left) && left < CREDIT_FLOOR) { console.log('credits below floor, no more lookups'); linkLog[etDay] = LINK_CAP; }
       } catch (e) { oaCache.set(ck, null); }
     }
     const games = oaCache.get(ck); if (!games) continue;
     const t = new Date(p.commence_time).getTime();
-    const g = games.find((x) => Math.abs(new Date(x.commence_time).getTime() - t) < 3 * 3600e3 &&
-      ((nameHit(x.home_team, [p.home || p.matchup.split(' @ ')[1]]) && nameHit(x.away_team, [p.away || p.matchup.split(' @ ')[0]])) ||
-       (nameHit(p.matchup.split(' @ ')[1], [x.home_team]) && nameHit(p.matchup.split(' @ ')[0], [x.away_team]))));
-    if (!g) continue;                                                              // game not matched: can't tell, try again next pass
+    // The odds feed spells teams differently ("Arkansas St", "St. Thomas (MN)"): match loosely, and accept one team + same start time.
+    const H = p.home || p.matchup.split(' @ ')[1], A = p.away || p.matchup.split(' @ ')[0];
+    const near = games.filter((x) => Math.abs(new Date(x.commence_time).getTime() - t) < 3 * 3600e3);
+    const g = near.find((x) => oaHit(x.home_team, H) && oaHit(x.away_team, A))
+      || near.filter((x) => Math.abs(new Date(x.commence_time).getTime() - t) <= 15 * 60e3 && (oaHit(x.home_team, H) || oaHit(x.away_team, A)))[0];
+    if (!g) { console.log('  live check: game not found in odds feed:', p.matchup); continue; }                                                              // game not matched: can't tell, try again next pass
     if (p.book === 'fanatics') {
       // Fanatics isn't in the free odds feed. If DraftKings/FanDuel have since moved this spread/total more than 1.5 pts, Fanatics almost surely has too.
       if (p.mk !== 's' && p.mk !== 't') { live.set(k, { proxy: true, found: true }); continue; }
