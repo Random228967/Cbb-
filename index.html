@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.5.5">
+<html lang="en" data-build="v10.6.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.5.5</title>
+  <title>CBB Deep Edge Engine — Build v10.6.0</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.5.5 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.6.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -278,7 +278,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.5.5 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.6.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -608,7 +608,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.5.5';
+      var BUILD_VERSION = 'v10.6.0';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2765,13 +2765,13 @@
               if (gp > 2) gapWarn = 'Signalled before the new line check: its line was ' + gp + ' pts from the other books\' median (books split, or a bad feed line). Bets that far off had no edge in the backtest, so it would be blocked now';
             }
             var isBet = signalled;
-            var why = isBet ? '' : block ? block : football ? 'Football: untested' : moved ? 'Line moved against it' : !(pin >= 0.05) ? 'Pinnacle disagrees' : !(cons >= 0.05) ? 'Other books disagree' : 'Waiting for a live check at the book';
+            var why = isBet ? '' : block ? block : football ? 'Football: untested' : moved ? 'Line moved against it' : !(pin >= 0.05) ? 'Pinnacle disagrees' : !(cons >= 0.05) && !(q && Number(q.pin && q.pin.limit || 0) >= 500) ? 'Other books disagree; Pinnacle line too soft (limit under $500)' : 'Waiting for a live check at the book';
             if (isBet) { var bc = c && c.bet ? c : null, bq = q && q.bet ? q : null; p = (bc && bc.slip_link) ? bc : (bq && bq.slip_link) ? bq : (bc || bq || p); }
             nuCheckInfo['ev|' + k] = { selection: p.selection, book: p.book, price: p.price, line: p.line, league: p.league, matchup: p.matchup, commence_time: p.commence_time, pick_id: p.pick_id };
             var found = [c && c.logged_at, q && q.logged_at].filter(Boolean).sort()[0] || null, betAt = (c && c.alerted_at) || (q && q.alerted_at) || null;
             var kind = (c && c.bet_kind) || (q && q.bet_kind) || 'full';
-            out.push({ src: 'ev', key: 'ev|' + k, tier: isBet ? 'Bet' : 'Test', small: isBet && kind === 'small', stakeU: isBet && kind === 'small' ? 0.5 : 1, why: why, cons: cons, pin: pin, found: found, betAt: betAt, started: started, status: p.status, moved: isBet && moved, edgeNow: pinNow, skipAt: (c && c.skip_alerted_at) || (q && q.skip_alerted_at) || null, gapWarn: gapWarn, verified: (c && c.verified) || (q && q.verified) || null, league: p.league, when: etTime(p.commence_time), start: p.commence_time, pick: p.selection, game: p.matchup,
-              price: p.price, book: p.book, edge: Number(p.ev) * 100, fair: p.fair_p, link: p.slip_link || p.event_link || null,
+            out.push({ src: 'ev', key: 'ev|' + k, tier: isBet ? 'Bet' : 'Test', small: isBet && kind === 'small', pinLed: isBet && kind === 'pin', stakeU: isBet && kind === 'small' ? 0.5 : 1, why: why, cons: cons, pin: pin, found: found, betAt: betAt, started: started, status: p.status, moved: isBet && moved, edgeNow: pinNow, skipAt: (c && c.skip_alerted_at) || (q && q.skip_alerted_at) || null, gapWarn: gapWarn, verified: (c && c.verified) || (q && q.verified) || null, league: p.league, when: etTime(p.commence_time), start: p.commence_time, pick: p.selection, game: p.matchup,
+              price: isBet && isNum(p.slip_price) ? Number(p.slip_price) : p.price, book: p.book, edge: Number(isBet && isNum(p.edge_at_alert) ? p.edge_at_alert : p.ev) * 100, fair: p.fair_p, link: p.slip_link || p.event_link || null,
               alts: Object.keys(p.alt || {}).map(function (b) { return { book: b, odds: p.alt[b].price, line: p.alt[b].line, ev: p.alt[b].ev, link: null }; }), baseLine: p.line, est: true });
           });
           // A bet you were just texted about shows right away, even if GitHub hasn't served the updated file to this phone yet.
@@ -2822,7 +2822,7 @@
           var grp = {}, add = function (p) {
             if (!p || p.deleted || p.status === 'VOID' || !nuInTest(p)) return;
             var k = String(p.pick_id).replace(/^(evp?|pass)_/, ''), g = grp[k] = grp[k] || { bet: false, p: null };
-            if (p.bet) { g.bet = true; if (p.bet_kind === 'small') g.small = true; }
+            if (p.bet) { g.bet = true; if (p.bet_kind === 'small') g.small = true; if (p.bet_kind === 'pin') g.pinLed = true; }
             if (p.alerted_at && (!g.alert || p.alerted_at < g.alert)) g.alert = p.alerted_at;
             if (!g.p || (g.p.status === 'OPEN' && p.status !== 'OPEN') || (p.bet && !g.p.bet)) g.p = p;
           };
@@ -2845,13 +2845,14 @@
             if (grp[k].bet && nuNoLine(CK['ev|' + k], grp[k].alert)) { noLine++; return; }   // not counted anywhere
             (grp[k].bet ? (grp[k].small ? small : bets) : filt).push(grp[k].p);
           });
-          var B = t(bets), Sm = t(small), F = t(filt), P = t(pass), A = t(bets.concat(small, filt));
+          var pinLed = Object.keys(grp).filter(function (k) { return grp[k].bet && grp[k].pinLed && !nuNoLine(CK['ev|' + k], grp[k].alert); }).map(function (k) { return grp[k].p; });
+          var B = t(bets), Sm = t(small), F = t(filt), P = t(pass), A = t(bets.concat(small, filt)), PL = t(pinLed);
           var smTxt = Sm.w + '–' + Sm.l + ' (' + fmtSigned(Sm.u * 0.5, 'u', 1) + ' at ½u)';
           $('nuRec').textContent = B.w + '–' + B.l;
           $('nuUnits').textContent = fmtSigned(B.u, '', 1); $('nuUnits').className = 'nu-v ' + (B.u > 0 ? 'nu-pos' : B.u < 0 ? 'nu-neg' : '');
           $('nuClv').textContent = B.beat == null ? '—' : Math.round(B.beat) + '%';
           var lr = nuLastRun('ev');
-          $('nuTestLine').innerHTML = '<b style="color:#E9EDF2">Full bets: ' + bets.length + ' signalled</b>' + (B.open ? ' · ' + B.open + ' open' : '') + ' · since Dec 9' + (noLine ? '<br>Line wasn\'t there (within 10 min, not counted): ' + noLine : '') +
+          $('nuTestLine').innerHTML = '<b style="color:#E9EDF2">Full bets: ' + bets.length + ' signalled</b>' + (B.open ? ' · ' + B.open + ' open' : '') + ' · since Dec 9' + (pinLed.length ? '<br>Pinnacle-led (part of full bets, since Dec 12): ' + PL.txt + (PL.open ? ' · ' + PL.open + ' open' : '') : '') + (noLine ? '<br>Line wasn\'t there (within 10 min, not counted): ' + noLine : '') +
             '<br><span style="color:#FFD166">Small bets (½u, other books only): <b>' + smTxt + '</b>' + (Sm.open ? ' · ' + Sm.open + ' open' : '') + ' · since Dec 12</span>' +
             '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #232A35">Scanner test (every logged pick): <b style="color:#E9EDF2">' + A.txt + '</b> · ' + logged + ' / 300 logged' +
             '<br>Filtered out: ' + F.txt + ' · 2-5% passes: ' + P.txt + '</div>' +
@@ -2888,6 +2889,7 @@
             (x.gapWarn ? '<div class="nu-sub" style="margin-top:4px;color:#FFB86B">' + esc(x.gapWarn) + '.</div>' : '') +
             (x.pending ? '<div class="nu-sub" style="margin-top:4px">From your alert · syncing the full details…</div>' : '') +
             (x.small ? '<div class="nu-sub" style="margin-top:4px;color:#FFD166">Small bet (½ unit): Pinnacle hasn\'t posted this game, so only the other books priced it. Tracked separately.</div>' : '') +
+            (x.pinLed ? '<div class="nu-sub" style="margin-top:4px">Pinnacle-led: Pinnacle moved and the other US books haven\'t caught up yet. Checked live at the book. Tracked separately.</div>' : '') +
             (live && x.moved && !placedAt ? '<div class="nu-sub" style="margin-top:4px;color:#FFB86B">' + (x.edgeNow < 0.01 ? '<b>Skip it.</b> The line moved and the edge is gone (now ' + (x.edgeNow * 100).toFixed(1) + '%). It stays logged and graded at the signal price.' : 'The line moved; edge is down to about ' + (x.edgeNow * 100).toFixed(1) + '%. Only bet if the price is still ' + fmtOdds(x.price) + ' or better.') + '</div>' : '') +
             (live && x.moved && placedAt ? '<div class="nu-sub" style="margin-top:4px">The line moved after you bet. That\'s normal: don\'t hedge or bet the other side.</div>' : '') +
             '<div class="nu-row"><div class="nu-price"><b>' + fmtOdds(x.price) + '</b> <span>' + esc(nuBookName(x.book)) + ' · ' + (x.est ? 'est. ' : '') + 'edge ' + Number(x.edge).toFixed(1) + '%</span></div>' +

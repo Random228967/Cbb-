@@ -126,23 +126,37 @@ async function pinGames(sport) {
   }
   return [...games.values()];
 }
-const norm = (x) => String(x || '').toLowerCase().replace(/['’.]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9 ]/g, ' ')
+// Team-name canon so the same school matches across feeds (SBR, Pinnacle, The Odds API, Kalshi). Aliases found by comparing the feeds' names, Dec 12.
+const ALIAS = [[/^uc (riverside|irvine|davis|san diego|santa barbara)\b/, 'cal $1'], [/^(csu|cal st|cs) (fullerton|northridge|bakersfield|sacramento)\b/, 'cs $2'],
+  [/^(wisc|wisconsin) (milwaukee|green bay)\b/, '$2'], [/^east tenn st\b/, 'east tennessee st'], [/^nc (wilmington|greensboro|asheville)\b/, 'unc $1'],
+  [/^arkansas little rock\b/, 'little rock'], [/^iu indianapolis\b/, 'iu indy'], [/^long island( university)?\b/, 'liu'], [/^illinois chicago\b/, 'uic'],
+  [/^miami florida\b/, 'miami fl'], [/^miami ohio\b/, 'miami oh'], [/^loyola (md|maryland)\b/, 'loyola maryland'], [/^umkc\b/, 'kansas city']];
+const norm = (x) => { let n = String(x || '').toLowerCase().replace(/\(([a-z]{2})\)/g, ' $1 ').replace(/['’.]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9 ]/g, ' ')
   .replace(/\b(saint|state|st)\b/g, 'st').replace(/^se /, 'southeast ').replace(/^sw /, 'southwest ').replace(/^ne /, 'northeast ').replace(/\s+/g, ' ').trim();
+  for (const [re, to] of ALIAS) n = n.replace(re, to);
+  return n; };
 const STATE_TAG = / (ca|fl|oh|ny|pa|tx|md|in|il|mn|la|nc|sc)$/;
 const oaNorm = (x) => norm(String(x || '').replace(/\(.*?\)/g, ' ')).replace(/\bstate\b/g, 'st').replace(/\bsaint\b/g, 'st').replace(/\s+/g, ' ').trim();
 const oaHit = (a, b) => { const x = oaNorm(a), y = oaNorm(b); return x.length >= 3 && y.length >= 3 && (x === y || x.startsWith(y + ' ') || y.startsWith(x + ' ')); };
 const nameHit = (pin, names) => {
-  const ps = [norm(pin)]; if (STATE_TAG.test(ps[0])) ps.push(ps[0].replace(STATE_TAG, ''));
+  const ps = [norm(pin)]; if (STATE_TAG.test(ps[0]) && !/^miami (fl|oh)$/.test(ps[0])) ps.push(ps[0].replace(STATE_TAG, ''));
   return names.some((n) => { const q = norm(n); return ps.some((p) => p.length >= 3 && (q === p || q.startsWith(p + ' ') || p.startsWith(q + ' '))); });
 };
 // attach .pin to SBR game G (swap sides if Pinnacle lists them the other way)
+const swapP = (P) => ({ ...P, x: P.x && [P.x[2], P.x[1], P.x[0]], m: P.m && [P.m[1], P.m[0]], s: P.s && [-P.s[0], P.s[2], P.s[1]], t: P.t, swapped: true });
+const exactHit = (a, names) => { const x = norm(a); return x.length >= 3 && names.some((n) => norm(n) === x); };
 function matchPin(G, pgs) {
   const t = new Date(G.start).getTime();
+  // Both teams match: feeds can disagree on the start time by hours (Murray St @ Santa Clara, Dec 12: 5 h apart), so allow 12 h.
   for (const P of pgs) {
-    if (Math.abs(new Date(P.start).getTime() - t) > 3 * 3600e3) continue;
+    if (Math.abs(new Date(P.start).getTime() - t) > 12 * 3600e3) continue;
     if (nameHit(P.home, G.hn) && nameHit(P.away, G.an)) return P;
-    if (nameHit(P.home, G.an) && nameHit(P.away, G.hn)) return { ...P, x: P.x && [P.x[2], P.x[1], P.x[0]], m: P.m && [P.m[1], P.m[0]], s: P.s && [-P.s[0], P.s[2], P.s[1]], t: P.t, swapped: true };
+    if (nameHit(P.home, G.an) && nameHit(P.away, G.hn)) return swapP(P);
   }
+  // One team matches exactly and the start time agrees within 20 min (the other school is spelled differently): accept only if unique.
+  const one = pgs.filter((P) => Math.abs(new Date(P.start).getTime() - t) <= 20 * 60e3 &&
+    (exactHit(P.home, G.hn) || exactHit(P.away, G.an) || exactHit(P.home, G.an) || exactHit(P.away, G.hn)));
+  if (one.length === 1) { const P = one[0]; return exactHit(P.home, G.an) || exactHit(P.away, G.hn) ? swapP(P) : P; }
   return null;
 }
 // Pinnacle no-vig probability of side at a given line (basketball translates up to 3 pts; others exact line)
@@ -276,7 +290,8 @@ for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x
   else if (mk === 's') r = (p.side === 'home' ? m : -m) + Number(p.line);
   else r = p.side === 'over' ? tot - Number(p.line) : Number(p.line) - tot;
   p.status = r > 0 ? 'WIN' : r < 0 ? 'LOSS' : 'PUSH';
-  p.pnl = p.status === 'WIN' ? dec(p.price) - 1 : p.status === 'LOSS' ? -1 : 0;
+  const gp = p.bet && Number.isFinite(Number(p.slip_price)) ? Number(p.slip_price) : p.price;   // bets: the price you were sent to
+  p.pnl = p.status === 'WIN' ? dec(gp) - 1 : p.status === 'LOSS' ? -1 : 0;
   // closing consensus (all books' last pre-game prices) at the pick's own line -> CLV
   const ents = Object.entries(G.books).filter(([, B]) => B[mk]).map(([b, B]) => [b, B[mk]]);
   const cfg = SPORTS[p.sport];
@@ -365,6 +380,7 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
                 commence_time: G.start, matchup: `${G.away} @ ${G.home}`, selection: sel, line: x.line, book, book_name: MINE[book], price: x.price,
                 fair_src: 'pinnacle', fair_p: Number(x.p.toFixed(4)), ev: Number(x.ev.toFixed(4)), cons_ev: cons ? Number(cons.ev.toFixed(4)) : null,
                 pin: { home: P.home, away: P.away, [mk]: P[mk], limit: P.lim[mk] ?? null, swapped: !!P.swapped },
+                snapshot: Object.fromEntries(Object.entries(G.books).filter(([, B]) => B[mk]).map(([b, B]) => [b, B[mk]])),
                 status: 'OPEN', pnl: 0, logged_at: new Date().toISOString(), is_shadow: true, engine: 'ev-pin' });
               have.add(pid2);
             }
@@ -415,7 +431,12 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
 }
 // ---------- bet-slip links (Odds API, 1 credit per sport+market) for picks BOTH methods agree on ----------
 const ODDS_KEY = env.ODDS_API_KEY || '';
-const LINK_CAP = Number(env.LINK_CAP || 15), CREDIT_FLOOR = 100;
+// Live checks are the only thing that turns a pick into a bet, so they get the Odds API budget: spread what's left evenly over the rest of the month.
+const CREDIT_FLOOR = 40;
+const lastLeft = Number(file.data.credits_left);
+const daysLeft = (() => { const d = etNow(); return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate() - d.getDate() + 1; })();
+const LINK_CAP = env.LINK_CAP ? Number(env.LINK_CAP) : Number.isFinite(lastLeft) ? Math.max(4, Math.min(25, Math.floor((lastLeft - CREDIT_FLOOR) / daysLeft))) : 12;
+let creditsLeft = Number.isFinite(lastLeft) ? lastLeft : null;
 const OA_SPORT = { EPL: 'soccer_epl', NCAAB: 'basketball_ncaab', NBA: 'basketball_nba', WNBA: 'basketball_wnba', NFL: 'americanfootball_nfl', NCAAF: 'americanfootball_ncaaf', NHL: 'icehockey_nhl', MLB: 'baseball_mlb' };
 const OA_MK = { m: 'h2h', s: 'spreads', t: 'totals', x: 'h2h' };
 const linkLog = file.data.link_calls || {};
@@ -459,36 +480,52 @@ for (const [ck, e] of Object.entries(placedChecks)) {
   if (m) takeSide({ league: m[1], gid: m[2], mk: m[3], side: m[4] });
 }
 const otherSideTaken = (x) => { const t = taken.get(gameKey(x)); return !!t && [...t].some((sd) => sd !== x.side); };
+// PINNACLE-LED bets (added Dec 12, from the results so far): Pinnacle says 5%+ but the other US books haven't moved yet. That is the classic
+// stale line. Of the Pinnacle picks graded so far, 5 of 6 beat the US books' closing line (avg +5%), and on Dec 12 the US books moved to
+// Pinnacle's number on 20 of 22 such picks within hours. Extra guards because only one method agrees: DraftKings/FanDuel only (checked live,
+// exact line), 5%+ against Pinnacle's latest price at the live price (15% max: bigger means bad data), Pinnacle's own line within 2 pts,
+// Pinnacle limit $500+ (lower limits are early, soft lines).
+const PIN_LED_MIN = 0.05, PIN_LED_MAX = 0.15, PIN_LED_GAP = 2, PIN_LED_LIMIT = 500;
+const pinGap = (q) => {
+  if (!q || !q.pin || (q.mk !== 's' && q.mk !== 't')) return 0;
+  const e = q.pin[q.mk]; if (!e) return 99;
+  const own = q.mk === 's' ? (q.side === 'home' ? Number(q.line) : -Number(q.line)) : Number(q.line);
+  return Math.abs(own - e[0]);
+};
+let blocks = 0;
 const cands = [];
 for (const [k, g] of QUIET ? [] : groups) {
   const c = g.c?.[0], q = g.p?.[0], any = c || q;
   if (NO_BET.has(any.league) || new Date(any.commence_time).getTime() < now + 10 * 60e3) continue;
   if ((c && (c.alerted_at || c.bet_block)) || (q && (q.alerted_at || q.bet_block))) continue;
-  // Both methods must agree on the SAME book and price (the consensus pick and the Pinnacle pick can be at different books).
+  // FULL: both methods agree on the same record (book and line).
   const opts = [];
-  if (c && c.ev >= EV_MIN && c.pin_ev >= EV_MIN) opts.push({ p: c, cons: c.ev, pin: c.pin_ev });
-  if (q && q.cons_ev >= EV_MIN && q.ev >= EV_MIN) opts.push({ p: q, cons: q.cons_ev, pin: q.ev });
+  if (c && c.ev >= EV_MIN && c.pin_ev >= EV_MIN) opts.push({ p: c, cons: c.ev, pin: c.pin_ev, kind: 'full' });
+  if (q && q.cons_ev >= EV_MIN && q.ev >= EV_MIN) opts.push({ p: q, cons: q.cons_ev, pin: q.ev, kind: 'full' });
+  if (!opts.length && q && q.ev >= EV_MIN && q.mk !== 'x' && Number(q.pin?.limit || 0) >= PIN_LED_LIMIT && pinGap(q) <= PIN_LED_GAP)
+    opts.push({ p: q, cons: q.cons_ev, pin: q.ev, kind: 'pin' });
   // SMALL bets (half unit, added Dec 12): Pinnacle hasn't posted this game yet, so only the other-books method can price it.
   // The backtest tested exactly that method (+3.3% on college basketball at the open). Must be DraftKings/FanDuel so the line is checked live.
   if (!opts.length && c && !q && c.pin_ev == null && c.pin_posted === false && c.ev >= EV_MIN && ['draftkings', 'fanduel'].includes(c.book))
-    opts.push({ p: c, cons: c.ev, pin: null, small: true });
+    opts.push({ p: c, cons: c.ev, pin: null, kind: 'small' });
   if (!opts.length) continue;
   opts.sort((a, b) => Math.min(b.cons, b.pin ?? b.cons) - Math.min(a.cons, a.pin ?? a.cons));
-  const { p, cons, pin, small } = opts[0];
-  if (otherSideTaken(p)) { block(g, 'the other side of this game was already signalled or placed (never bet both sides)'); continue; }
-  const pinP = p.pin_close_fair ?? (small ? p.fair_p : p === q ? q.fair_p : (pin + 1) / dec(p.price));
-  if (pinP * dec(p.price) - 1 < 0.03) continue;                                   // Pinnacle has moved against it since
-  const gap = lineGap(c, q, p);
-  if (gap > MAX_GAP + 1e-9) { block(g, `line ${gap} pts from the other books' median (books split or bad feed line; bets this far off had no edge in the backtest)`); continue; }
-  cands.push({ k, g, p, cons, pin, pinP, gap, small: !!small });
+  const { p, cons, pin, kind } = opts[0];
+  if (otherSideTaken(p)) { block(g, 'the other side of this game was already signalled or placed (never bet both sides)'); blocks++; continue; }
+  const pinP = p.pin_close_fair ?? (kind === 'small' ? p.fair_p : p === q ? q.fair_p : (pin + 1) / dec(p.price));
+  if (pinP * dec(p.price) - 1 < (kind === 'pin' ? PIN_LED_MIN : 0.03)) continue;            // Pinnacle has moved against it since
+  const gap = lineGap(c && c.snapshot ? c : q, q, p);
+  if (gap > MAX_GAP + 1e-9) { block(g, `line ${gap} pts from the other books' median (books split or bad feed line; bets this far off had no edge in the backtest)`); blocks++; continue; }
+  cands.push({ k, g, p, cons, pin, pinP, gap, kind });
 }
-// Live check at DraftKings / FanDuel (The Odds API): the exact line must be offered now, still 3%+ at the live price. Fanatics can't be checked.
+// Live check (The Odds API): DraftKings and FanDuel's lines right now. A bet goes to whichever of them offers the exact line at the best price;
+// a Fanatics pick moves there too when DraftKings/FanDuel have it (one-tap slip, checked). Fanatics itself isn't in the free feed.
 let linkCalls = 0;
-const live = new Map();   // key -> { found, price, link, eventLink } ; absent = could not check this pass
+const live = new Map();   // key -> { byBook: {draftkings|fanduel: {price, link}}, proxyLine, eventLink } ; absent = could not check this pass
 if (ODDS_KEY && !DRY && cands.length && NOTIFY.alerts !== 'paused') try {
   const oaCache = new Map();
   for (const { k, p } of cands) {
-    if (!['draftkings', 'fanduel', 'fanatics'].includes(p.book) || !OA_SPORT[p.league]) continue;   // Fanatics: checked against DK/FD's live line (proxy)
+    if (!OA_SPORT[p.league]) continue;
     const ck = p.league + p.mk;
     if (!oaCache.has(ck)) {
       // Reuse a response from an earlier pass (passes are separate processes on the same runner) for 8 min, so retries don't burn the daily cap.
@@ -496,65 +533,68 @@ if (ODDS_KEY && !DRY && cands.length && NOTIFY.alerts !== 'paused') try {
       try { const j = JSON.parse(await fs.promises.readFile(cf, 'utf8')); if (Date.now() - j.at < 8 * 60e3) { oaCache.set(ck, j.data); console.log(`odds api live check ${ck}: reused (${Math.round((Date.now() - j.at) / 1000)}s old)`); } } catch (e) {}
     }
     if (!oaCache.has(ck)) {
-      if ((linkLog[etDay] || 0) >= LINK_CAP) { console.log('link cap reached for today'); break; }
+      if ((linkLog[etDay] || 0) >= LINK_CAP) { console.log(`live-check cap reached for today (${LINK_CAP})`); break; }
+      if (creditsLeft != null && creditsLeft < CREDIT_FLOOR) { console.log('odds api credits below floor, no live checks'); break; }
       const u = `https://api.the-odds-api.com/v4/sports/${OA_SPORT[p.league]}/odds/?apiKey=${encodeURIComponent(ODDS_KEY)}&markets=${OA_MK[p.mk]}&bookmakers=draftkings,fanduel&oddsFormat=american&includeLinks=true&includeSids=true`;
       try {
         const r = await fetch(u); const left = Number(r.headers.get('x-requests-remaining'));
         linkLog[etDay] = (linkLog[etDay] || 0) + 1; linkCalls++;
+        if (Number.isFinite(left)) creditsLeft = left;
         oaCache.set(ck, r.ok ? await r.json() : null);
+        console.log(`odds api live check ${ck}: HTTP ${r.status}, credits left ${left}, ${linkLog[etDay]}/${LINK_CAP} today`);
         if (oaCache.get(ck)) try { await fs.promises.writeFile(`/tmp/oa_cache_${ck}.json`, JSON.stringify({ at: Date.now(), data: oaCache.get(ck) })); } catch (e) {}
-        console.log(`odds api live check ${ck}: HTTP ${r.status}, credits left ${left}`);
-        if (Number.isFinite(left) && left < CREDIT_FLOOR) { console.log('credits below floor, no more lookups'); linkLog[etDay] = LINK_CAP; }
       } catch (e) { oaCache.set(ck, null); }
     }
     const games = oaCache.get(ck); if (!games) continue;
     const t = new Date(p.commence_time).getTime();
     // The odds feed spells teams differently ("Arkansas St", "St. Thomas (MN)"): match loosely, and accept one team + same start time.
     const H = p.home || p.matchup.split(' @ ')[1], A = p.away || p.matchup.split(' @ ')[0];
-    const near = games.filter((x) => Math.abs(new Date(x.commence_time).getTime() - t) < 3 * 3600e3);
-    const g = near.find((x) => oaHit(x.home_team, H) && oaHit(x.away_team, A))
-      || near.filter((x) => Math.abs(new Date(x.commence_time).getTime() - t) <= 15 * 60e3 && (oaHit(x.home_team, H) || oaHit(x.away_team, A)))[0];
-    if (!g) { console.log('  live check: game not found in odds feed:', p.matchup); continue; }                                                              // game not matched: can't tell, try again next pass
-    if (p.book === 'fanatics') {
-      // Fanatics isn't in the free odds feed. If DraftKings/FanDuel have since moved this spread/total more than 1.5 pts, Fanatics almost surely has too.
-      if (p.mk !== 's' && p.mk !== 't') { live.set(k, { proxy: true, found: true }); continue; }
-      const team = p.side === 'home' ? g.home_team : g.away_team, pts = [];
-      for (const b of g.bookmakers || []) for (const m of (b.markets || []).filter((m) => m.key === OA_MK[p.mk])) for (const o of m.outcomes || [])
-        if (p.mk === 't' ? o.name.toLowerCase() === p.side : o.name === team) pts.push(Number(o.point));
-      if (!pts.length) continue;
-      const mid = pts.sort((a, b) => a - b)[Math.floor(pts.length / 2)];
-      live.set(k, { proxy: true, found: Math.abs(mid - Number(p.line)) <= 1.5, proxyLine: mid });
-      continue;
+    const near = games.filter((x) => Math.abs(new Date(x.commence_time).getTime() - t) < 12 * 3600e3);
+    const og = near.find((x) => oaHit(x.home_team, H) && oaHit(x.away_team, A))
+      || ((l) => l.length === 1 ? l[0] : null)(near.filter((x) => Math.abs(new Date(x.commence_time).getTime() - t) <= 20 * 60e3 && (oaHit(x.home_team, H) || oaHit(x.away_team, A))));
+    if (!og) { console.log('  live check: game not found in odds feed:', p.matchup); live.set(k, { missing: true, byBook: {}, proxyLine: null }); continue; }
+    const team = p.side === 'home' ? og.home_team : og.away_team;
+    const byBook = {}, pts = [];
+    let eventLink = null;
+    for (const bk of og.bookmakers || []) {
+      const mkt = (bk.markets || []).find((m) => m.key === OA_MK[p.mk]); if (!mkt) continue;
+      for (const o of mkt.outcomes || []) if (p.mk === 't' ? o.name.toLowerCase() === p.side : o.name === team) pts.push(Number(o.point));
+      const out = (mkt.outcomes || []).find((o) => p.mk === 't' ? o.name.toLowerCase() === p.side && Number(o.point) === Number(p.line)
+        : p.mk === 's' ? o.name === team && Number(o.point) === Number(p.line) : o.name === team);
+      if (out && ['draftkings', 'fanduel'].includes(bk.key)) byBook[bk.key] = { price: out.price, link: out.link || null };
+      if (bk.key === p.book) eventLink = mkt.link || bk.link || null;
     }
-    const bk = (g.bookmakers || []).find((b) => b.key === p.book);
-    const mkt = bk && (bk.markets || []).find((m) => m.key === OA_MK[p.mk]);
-    const team = p.side === 'home' ? g.home_team : g.away_team;
-    const out = mkt && (mkt.outcomes || []).find((o) => p.mk === 't' ? o.name.toLowerCase() === p.side && Number(o.point) === Number(p.line)
-      : p.mk === 's' ? o.name === team && Number(o.point) === Number(p.line) : p.side === 'draw' ? o.name === 'Draw' : o.name === team);
-    live.set(k, { found: !!out, price: out ? out.price : null, link: (out && out.link) || null, eventLink: (mkt && mkt.link) || (bk && bk.link) || null });
+    const proxyLine = pts.length ? pts.sort((a, b) => a - b)[Math.floor(pts.length / 2)] : null;
+    live.set(k, { byBook, proxyLine, eventLink });
   }
 } catch (e) { console.log('live check error:', e.message); }
 const betList = [];
-for (const { k, g, p, cons, pin, pinP, gap, small } of cands) {
-  let verified = null, price = p.price, lv = live.get(k);
-  if (otherSideTaken(p)) { block(g, 'the other side of this game was signalled this pass (never bet both sides)'); continue; }
-  if (p.book === 'fanatics' && lv && lv.proxy && !lv.found) { block(g, `market moved: DraftKings/FanDuel are now at ${lv.proxyLine} (bet line ${p.line}), so Fanatics' line is almost surely gone`); continue; }
-  if (p.book === 'draftkings' || p.book === 'fanduel') {
-    if (!lv) { console.log('  waiting for live check:', p.selection); continue; }     // retry next pass
-    if (!lv.found) { block(g, `${p.book_name} does not offer ${p.selection} right now (feed line was false or gone)`); continue; }
-    price = lv.price;
-    if (pinP * dec(price) - 1 < 0.03) { block(g, `${p.book_name} price is now ${price > 0 ? '+' : ''}${price}; edge gone`); continue; }
-    verified = true;
+for (const { k, g, p, cons, pin, pinP, gap, kind } of cands) {
+  const lv = live.get(k);
+  if (otherSideTaken(p)) { block(g, 'the other side of this game was signalled this pass (never bet both sides)'); blocks++; continue; }
+  if (!lv || (lv.missing && !(p.book === 'fanatics' && kind === 'full'))) { console.log('  waiting for live check:', p.selection); continue; }   // retry next pass
+  const need = kind === 'pin' ? PIN_LED_MIN : 0.03;
+  const pool = Object.entries(lv.byBook).map(([b, x]) => ({ b, price: x.price, link: x.link, ev: pinP * dec(x.price) - 1 })).sort((a, b) => b.ev - a.ev);
+  let pick = pool.find((x) => x.ev >= need) || null, verified = true;
+  if (!pick && p.book === 'fanatics' && kind === 'full' && (p.mk === 'm' || lv.missing || (lv.proxyLine != null && Math.abs(lv.proxyLine - Number(p.line)) <= 1.5)))
+    { pick = { b: 'fanatics', price: p.price, link: null, ev: pinP * dec(p.price) - 1 }; verified = null; }     // both methods agree; Fanatics can't be checked exactly
+  if (!pick) {
+    const own = lv.byBook[p.book];
+    block(g, p.book === 'fanatics' ? (lv.proxyLine != null && Math.abs(lv.proxyLine - Number(p.line)) > 1.5 ? `market moved: DraftKings/FanDuel are now at ${lv.proxyLine} (bet line ${p.line}), so Fanatics' line is almost surely gone` : `DraftKings/FanDuel don't offer ${p.selection} at a good price and Fanatics can't be checked`)
+      : own ? `${p.book_name} price is now ${own.price > 0 ? '+' : ''}${own.price}; edge gone` : `${p.book_name} does not offer ${p.selection} right now (feed line was false or gone)`);
+    blocks++; continue;
   }
-  const ts = new Date().toISOString();
-  for (const kind of ['c', 'p']) if (g[kind]) {
-    const x = g[kind][0];
-    if (x.book !== p.book || Number(x.line) !== Number(p.line)) { Object.assign(x, { alerted_at: ts, bet_elsewhere: p.book }); g[kind][1].set(x.pick_id, x); continue; }
-    Object.assign(x, { alerted_at: ts, bet: true, both_agree: !small, bet_kind: small ? 'small' : 'full', stake_u: small ? 0.5 : 1, verified, line_gap: gap });
-    if (lv && lv.link) { x.slip_link = lv.link; x.slip_price = lv.price; } else if (lv) x.event_link = lv.eventLink;
-    g[kind][1].set(x.pick_id, x);
+  if (kind === 'pin' && pick.ev > PIN_LED_MAX) { block(g, `edge ${(100 * pick.ev).toFixed(1)}% vs Pinnacle is too big to trust (likely a bad line)`); blocks++; continue; }
+  const ts = new Date().toISOString(), stake = kind === 'small' ? 0.5 : 1, ids = [];
+  for (const r of ['c', 'p']) if (g[r]) {
+    const x = g[r][0];
+    if (Number(x.line) !== Number(p.line) && x.mk !== 'm' && x.mk !== 'x') { Object.assign(x, { alerted_at: ts, bet_elsewhere: pick.b }); g[r][1].set(x.pick_id, x); continue; }
+    if (x.book !== pick.b) Object.assign(x, { logged_book: x.book, logged_price: x.price, book: pick.b, book_name: MINE[pick.b], price: pick.price });
+    Object.assign(x, { alerted_at: ts, bet: true, both_agree: kind === 'full', bet_kind: kind, stake_u: stake, verified, line_gap: gap, edge_at_alert: Number(pick.ev.toFixed(4)) });
+    if (pick.link) { x.slip_link = pick.link; x.slip_price = pick.price; } else if (verified) x.slip_price = pick.price; else if (lv.eventLink) x.event_link = lv.eventLink;
+    g[r][1].set(x.pick_id, x); ids.push(x.pick_id);
   }
-  betList.push({ ...p, cons_ev: cons, pin_ev: pin, price, verified, slip_link: lv && lv.link || null, both_agree: !small, bet_kind: small ? 'small' : 'full' });
+  betList.push({ ...p, book: pick.b, book_name: MINE[pick.b], price: pick.price, ev: pick.ev, cons_ev: cons, pin_ev: pin, verified, slip_link: pick.link, bet_kind: kind, both_agree: kind === 'full', ids, ts });
   takeSide(p);
 }
 // Edge gone before you bet: one "skip it" text per bet, only if you haven't ticked "I placed this bet". The bet stays logged and graded at its signal price.
@@ -571,7 +611,7 @@ for (const [k, g] of QUIET ? [] : groups) {
   for (const [r, T] of recs) { Object.assign(r, { skip_alerted_at: ts, edge_now: Number(edgeNow.toFixed(4)) }); T.set(r.pick_id, r); }
   skipList.push(x); console.log(`  edge gone: ${x.selection} (now ${(100 * edgeNow).toFixed(1)}%) -> skip text`);
 }
-if (betList.length) console.log('BET picks:', betList.map((p) => p.selection + (p.verified ? ' (checked live)' : ' (Fanatics: not checkable)')).join('; '));
+if (betList.length) console.log('BET picks:', betList.map((p) => `${p.selection} @ ${p.book_name} ${p.price} [${p.bet_kind}]` + (p.verified ? ' (checked live)' : ' (Fanatics: not checkable)')).join('; '));
 for (const d of Object.keys(linkLog)) if (d < addDays(etDay, -14)) delete linkLog[d];
 
 try {
@@ -601,23 +641,27 @@ function log() {
 }
 
 // ---------- save ----------
-if (fresh.length || urgent || linkCalls || betList.length || skipList.length || bowlVoids || (FULL && touched.size) || !file.sha) {
+// Another run (the Scan now button) may have alerted the same bet a moment ago: if the fresh file already has it, don't text twice.
+const dedupe = (map) => { for (const b of betList) if (b.ids.some((id) => map.get(id)?.alerted_at && map.get(id).alerted_at !== b.ts)) { b.dup = true; console.log('  already alerted by another run:', b.selection); } };
+if (fresh.length || urgent || linkCalls || blocks || betList.length || skipList.length || bowlVoids || (FULL && touched.size) || !file.sha) {
   for (let attempt = 0; attempt < 4; attempt++) {
     const cur = attempt === 0 ? file : await readFile();
     const map = new Map((cur.data.picks || []).map((p) => [p.pick_id, p]));
+    if (attempt) dedupe(map);
     for (const [id, p] of touched) map.set(id, p);
     for (const p of fresh) if (!map.has(p.pick_id)) map.set(p.pick_id, p);
-    const out = { schema: 'cbb_ev_ledger_v1', picks: [...map.values()], last_run: new Date().toISOString(), ev_min: EV_MIN, scanned, logged: fresh.length, graded, link_calls: linkLog };
+    const out = { schema: 'cbb_ev_ledger_v1', picks: [...map.values()], last_run: new Date().toISOString(), ev_min: EV_MIN, scanned, logged: fresh.length, graded, link_calls: linkLog, credits_left: creditsLeft ?? cur.data.credits_left ?? null };
     const r = await writeFile(out, cur.sha, `+EV scan: +${fresh.length} picks, ${graded} graded`);
     if (r.ok) { console.log('saved'); break; }
     if (r.status !== 409 && r.status !== 422) throw new Error(`PUT ${FILE} HTTP ${r.status}`);
     await sleep(1500);
   }
 } else console.log('nothing to save');
-if (freshP.length || urgent || betList.length || skipList.length || bowlVoids || (FULL && ptouched.size) || !pfile.sha) {
+if (freshP.length || urgent || blocks || betList.length || skipList.length || bowlVoids || (FULL && ptouched.size) || !pfile.sha) {
   for (let attempt = 0; attempt < 4; attempt++) {
     const cur = attempt === 0 ? pfile : await readFile(PFILE);
     const map = new Map((cur.data.picks || []).map((p) => [p.pick_id, p]));
+    if (attempt) dedupe(map);
     for (const [id, p] of ptouched) map.set(id, p);
     for (const p of freshP) if (!map.has(p.pick_id)) map.set(p.pick_id, p);
     const out = { schema: 'cbb_ev_pin_ledger_v1', picks: [...map.values()], last_run: new Date().toISOString(), ev_min: EV_MIN, pinnacle: { ok: pinStats.ok, matched: pinStats.matched, games: pinStats.games } };
@@ -651,7 +695,7 @@ const bookUrl = (b, lg) => b === 'draftkings' ? `https://sportsbook.draftkings.c
 const am = (o) => (o > 0 ? '+' : '') + o;
 if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
   const keyOf = (id) => id.replace(/^evp?_/, '');
-  for (const p of betList) {                                  // BET picks only, once each
+  for (const p of betList.filter((b) => !b.dup)) {           // BET picks only, once each
     const both = true;
     const pinEv = p.pin_ev, consEv = p.cons_ev;
     const fairOdds = p.fair_p >= 0.5 ? -Math.round(100 * p.fair_p / (1 - p.fair_p)) : Math.round(100 * (1 - p.fair_p) / p.fair_p);

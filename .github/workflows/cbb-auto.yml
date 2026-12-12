@@ -5,10 +5,8 @@ on:
     # Odd minutes on purpose: GitHub delays runs most at :00 and :30. Runs can still start up to ~1h late.
     - cron: '17 12 * * *'    # 7:17 AM ET   grade last night's games
     - cron: '23 15 * * *'    # 10:23 AM ET  scan today's slate (+ Gemini news check)
-    - cron: '47 16 * * 0,6'  # 11:47 AM ET  closing lines (weekends)
-    - cron: '47 18 * * 0,6'  # 1:47 PM ET   closing lines (weekends)
-    - cron: '47 22 * * *'    # 5:47 PM ET   closing lines (7 PM tips)
-    - cron: '47 0 * * *'     # 7:47 PM ET   closing lines (9 PM tips)
+    # Closing-line snapshots (4/day, ~2 Odds API credits each) were removed Dec 12: this old model is test-only, and the
+    # free credits are needed for the live checks that turn scanner picks into real bets. Run a snapshot by hand if wanted.
   workflow_dispatch:
     inputs:
       mode:
