@@ -479,7 +479,7 @@ const live = new Map();   // key -> { found, price, link, eventLink } ; absent =
 if (ODDS_KEY && !DRY && cands.length && NOTIFY.alerts !== 'paused') try {
   const oaCache = new Map();
   for (const { k, p } of cands) {
-    if (!['draftkings', 'fanduel'].includes(p.book) || !OA_SPORT[p.league]) continue;
+    if (!['draftkings', 'fanduel', 'fanatics'].includes(p.book) || !OA_SPORT[p.league]) continue;   // Fanatics: checked against DK/FD's live line (proxy)
     const ck = p.league + p.mk;
     if (!oaCache.has(ck)) {
       if ((linkLog[etDay] || 0) >= LINK_CAP) { console.log('link cap reached for today'); break; }
@@ -498,6 +498,17 @@ if (ODDS_KEY && !DRY && cands.length && NOTIFY.alerts !== 'paused') try {
       ((nameHit(x.home_team, [p.home || p.matchup.split(' @ ')[1]]) && nameHit(x.away_team, [p.away || p.matchup.split(' @ ')[0]])) ||
        (nameHit(p.matchup.split(' @ ')[1], [x.home_team]) && nameHit(p.matchup.split(' @ ')[0], [x.away_team]))));
     if (!g) continue;                                                              // game not matched: can't tell, try again next pass
+    if (p.book === 'fanatics') {
+      // Fanatics isn't in the free odds feed. If DraftKings/FanDuel have since moved this spread/total more than 1.5 pts, Fanatics almost surely has too.
+      if (p.mk !== 's' && p.mk !== 't') { live.set(k, { proxy: true, found: true }); continue; }
+      const team = p.side === 'home' ? g.home_team : g.away_team, pts = [];
+      for (const b of g.bookmakers || []) for (const m of (b.markets || []).filter((m) => m.key === OA_MK[p.mk])) for (const o of m.outcomes || [])
+        if (p.mk === 't' ? o.name.toLowerCase() === p.side : o.name === team) pts.push(Number(o.point));
+      if (!pts.length) continue;
+      const mid = pts.sort((a, b) => a - b)[Math.floor(pts.length / 2)];
+      live.set(k, { proxy: true, found: Math.abs(mid - Number(p.line)) <= 1.5, proxyLine: mid });
+      continue;
+    }
     const bk = (g.bookmakers || []).find((b) => b.key === p.book);
     const mkt = bk && (bk.markets || []).find((m) => m.key === OA_MK[p.mk]);
     const team = p.side === 'home' ? g.home_team : g.away_team;
@@ -510,6 +521,7 @@ const betList = [];
 for (const { k, g, p, cons, pin, pinP, gap, small } of cands) {
   let verified = null, price = p.price, lv = live.get(k);
   if (otherSideTaken(p)) { block(g, 'the other side of this game was signalled this pass (never bet both sides)'); continue; }
+  if (p.book === 'fanatics' && lv && lv.proxy && !lv.found) { block(g, `market moved: DraftKings/FanDuel are now at ${lv.proxyLine} (bet line ${p.line}), so Fanatics' line is almost surely gone`); continue; }
   if (p.book === 'draftkings' || p.book === 'fanduel') {
     if (!lv) { console.log('  waiting for live check:', p.selection); continue; }     // retry next pass
     if (!lv.found) { block(g, `${p.book_name} does not offer ${p.selection} right now (feed line was false or gone)`); continue; }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.5.1">
+<html lang="en" data-build="v10.5.2">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.5.1</title>
+  <title>CBB Deep Edge Engine — Build v10.5.2</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.5.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.5.2 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -278,7 +278,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.5.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.5.2 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -608,7 +608,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.5.1';
+      var BUILD_VERSION = 'v10.5.2';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -1639,7 +1639,7 @@
         } catch (e) { if (!silent) { showLedgerStatus('Grade error: ' + e.message); toast('Grading failed.', 'err'); } }
       }
 
-      function ghHeaders() { return { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + String(S.githubPat || '').trim(), 'Content-Type': 'application/json' }; }
+      function ghHeaders() { var h = { 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' }; if (String(S.githubPat || '').trim()) h.Authorization = 'Bearer ' + String(S.githubPat).trim(); return h; }   // repo is public: reads work without a token
       function mergePick(a, b) {
         if (!a) return b; if (!b) return a;
         var newer = String(a.updated_at) >= String(b.updated_at) ? a : b;
@@ -3143,7 +3143,11 @@
         try { localStorage.setItem('nu_ev_cache', JSON.stringify({ ev: state.nuEv, pin: state.nuPin, pass: state.nuPass, hb: state.nuHb })); } catch (e) {}
       }
       async function nuLoadEv() {
-        if (!S.evMode || !S.githubPat) return;
+        if (!S.evMode) return;
+        if (!S.githubPat) {                                                       // read-only (e.g. an alert opened in Safari): GitHub allows ~60 reads/hour without a token
+          if (Date.now() - (nuLoadEv.lastRO || 0) < 4 * 60e3 && state.nuEv) return;
+          nuLoadEv.lastRO = Date.now();
+        }
         if (nuLoading) return nuLoading;
         nuLoading = (async function () {
           var get = function (f) { return ghGetFile(f).then(function (x) { return x && x.content ? JSON.parse(x.content) : null; }).catch(function (e) { console.log('nu ' + f, e.message); return undefined; }); };
@@ -3156,7 +3160,7 @@
           if (res[3] !== undefined && res[3]) state.nuHb = res[3];
           nuCacheSave(); nuRenderSafe();                         // scanner numbers on screen now
           nuPullChecks();
-          if (!state.running) { try { await syncLedgerWithGitHub(true); } catch (e) { console.log('nu cbb sync', e.message); } }
+          if (!state.running && S.githubPat) { try { await syncLedgerWithGitHub(true); } catch (e) { console.log('nu cbb sync', e.message); } }
           nuRenderSafe();
         })();
         try { await nuLoading; } finally { nuLoading = null; }
