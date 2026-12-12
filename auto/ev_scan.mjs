@@ -327,6 +327,8 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
       // last Pinnacle price seen before the game = Pinnacle 'close' for every open pick on this game
       for (const [op, T] of openBy.get(sport + G.gid) || []) {
         const pf = P && pinFair(cfg, op.mk, P, op.side, op.line);
+        if (op.pin_posted !== !!P && !(op.pin_posted && !P)) { op.pin_posted = !!P; T.set(op.pick_id, op); }            // Pinnacle posted the game since (never flips back)
+        if (P && op.fair_src === 'consensus' && op.pin_ev == null && pf != null) { op.pin_ev = Number((pf * dec(op.price) - 1).toFixed(4)); T.set(op.pick_id, op); }
         if (pf != null && pf !== op.pin_close_fair) { op.pin_close_fair = Number(pf.toFixed(4)); op.pin_close_at = new Date().toISOString(); T.set(op.pick_id, op); if (new Date(G.start).getTime() - now < 20 * 60e3) urgent = true; }
       }
       for (const mk of cfg.three ? ['x', 't'] : ['m', 's', 't']) {
@@ -392,7 +394,7 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
             book, book_name: MINE[book], price: x.price, fair_p: Number(x.p.toFixed(4)), fair_odds: fairOdds, ev: Number(x.ev.toFixed(4)), books_n: x.n + 1,
             alt: Object.fromEntries(Object.entries(mine).filter(([b]) => b !== book).map(([b, y]) => [b, { price: y.price, line: y.line, ev: Number(y.ev.toFixed(4)) }])),
             snapshot: Object.fromEntries(ents.map(([b, e]) => [b, e])), fair_src: 'consensus',
-            pin_ev: P ? ((q) => q == null ? null : Number((q * dec(x.price) - 1).toFixed(4)))(pinFair(cfg, mk, P, side, x.line)) : null,
+            pin_ev: P ? ((q) => q == null ? null : Number((q * dec(x.price) - 1).toFixed(4)))(pinFair(cfg, mk, P, side, x.line)) : null, pin_posted: !!P,
             status: 'OPEN', pnl: 0, logged_at: ts, is_shadow: true, engine: 'ev-v1',
           });
           have.add(pick_id);
@@ -452,15 +454,19 @@ for (const [k, g] of groups) {
   const opts = [];
   if (c && c.ev >= EV_MIN && c.pin_ev >= EV_MIN) opts.push({ p: c, cons: c.ev, pin: c.pin_ev });
   if (q && q.cons_ev >= EV_MIN && q.ev >= EV_MIN) opts.push({ p: q, cons: q.cons_ev, pin: q.ev });
+  // SMALL bets (half unit, added Dec 12): Pinnacle hasn't posted this game yet, so only the other-books method can price it.
+  // The backtest tested exactly that method (+3.3% on college basketball at the open). Must be DraftKings/FanDuel so the line is checked live.
+  if (!opts.length && c && !q && c.pin_ev == null && c.pin_posted === false && c.ev >= EV_MIN && ['draftkings', 'fanduel'].includes(c.book))
+    opts.push({ p: c, cons: c.ev, pin: null, small: true });
   if (!opts.length) continue;
-  opts.sort((a, b) => Math.min(b.cons, b.pin) - Math.min(a.cons, a.pin));
-  const { p, cons, pin } = opts[0];
+  opts.sort((a, b) => Math.min(b.cons, b.pin ?? b.cons) - Math.min(a.cons, a.pin ?? a.cons));
+  const { p, cons, pin, small } = opts[0];
   if (otherSideTaken(p)) { block(g, 'the other side of this game was already signalled or placed (never bet both sides)'); continue; }
-  const pinP = p.pin_close_fair ?? (p === q ? q.fair_p : (pin + 1) / dec(p.price));
+  const pinP = p.pin_close_fair ?? (small ? p.fair_p : p === q ? q.fair_p : (pin + 1) / dec(p.price));
   if (pinP * dec(p.price) - 1 < 0.03) continue;                                   // Pinnacle has moved against it since
   const gap = lineGap(c, q, p);
   if (gap > MAX_GAP + 1e-9) { block(g, `line ${gap} pts from the other books' median (books split or bad feed line; bets this far off had no edge in the backtest)`); continue; }
-  cands.push({ k, g, p, cons, pin, pinP, gap });
+  cands.push({ k, g, p, cons, pin, pinP, gap, small: !!small });
 }
 // Live check at DraftKings / FanDuel (The Odds API): the exact line must be offered now, still 3%+ at the live price. Fanatics can't be checked.
 let linkCalls = 0;
@@ -496,7 +502,7 @@ if (ODDS_KEY && !DRY && cands.length && NOTIFY.alerts !== 'paused') try {
   }
 } catch (e) { console.log('live check error:', e.message); }
 const betList = [];
-for (const { k, g, p, cons, pin, pinP, gap } of cands) {
+for (const { k, g, p, cons, pin, pinP, gap, small } of cands) {
   let verified = null, price = p.price, lv = live.get(k);
   if (otherSideTaken(p)) { block(g, 'the other side of this game was signalled this pass (never bet both sides)'); continue; }
   if (p.book === 'draftkings' || p.book === 'fanduel') {
@@ -510,11 +516,11 @@ for (const { k, g, p, cons, pin, pinP, gap } of cands) {
   for (const kind of ['c', 'p']) if (g[kind]) {
     const x = g[kind][0];
     if (x.book !== p.book || Number(x.line) !== Number(p.line)) { Object.assign(x, { alerted_at: ts, bet_elsewhere: p.book }); g[kind][1].set(x.pick_id, x); continue; }
-    Object.assign(x, { alerted_at: ts, bet: true, both_agree: true, verified, line_gap: gap });
+    Object.assign(x, { alerted_at: ts, bet: true, both_agree: !small, bet_kind: small ? 'small' : 'full', stake_u: small ? 0.5 : 1, verified, line_gap: gap });
     if (lv && lv.link) { x.slip_link = lv.link; x.slip_price = lv.price; } else if (lv) x.event_link = lv.eventLink;
     g[kind][1].set(x.pick_id, x);
   }
-  betList.push({ ...p, cons_ev: cons, pin_ev: pin, price, verified, slip_link: lv && lv.link || null, both_agree: true });
+  betList.push({ ...p, cons_ev: cons, pin_ev: pin, price, verified, slip_link: lv && lv.link || null, both_agree: !small, bet_kind: small ? 'small' : 'full' });
   takeSide(p);
 }
 // Edge gone before you bet: one "skip it" text per bet, only if you haven't ticked "I placed this bet". The bet stays logged and graded at its signal price.
@@ -634,7 +640,7 @@ if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
       ? { Title: NOTIFY.title || 'Message', Priority: 'default', Click: click, Actions: `view, Open, ${click}` }
       : { Title: `Bet? ${p.selection} ${am(p.price)} @ ${p.book_name}`, Tags: 'moneybag', Priority: (both || p.both_agree) ? 'high' : 'default', Click: click,
           Actions: p.slip_link ? `view, Make bet (opens bet slip), ${p.slip_link}` : `view, Open ${p.book_name}, ${p.event_link || bookUrl(p.book, p.league)}` };
-    const text = discreet ? `Got one for ${timeOnly}. Tap to see it.` : body;
+    const text = discreet ? (p.bet_kind === 'small' ? `Got a small one for ${timeOnly}. Tap to see it.` : `Got one for ${timeOnly}. Tap to see it.`) : body;
     try {
       await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: text, headers });
       console.log('alert sent:', p.selection);

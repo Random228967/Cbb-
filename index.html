@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.4.1">
+<html lang="en" data-build="v10.5.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.4.1</title>
+  <title>CBB Deep Edge Engine — Build v10.5.0</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.4.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.5.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -278,7 +278,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.4.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.5.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -608,7 +608,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.4.1';
+      var BUILD_VERSION = 'v10.5.0';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2763,7 +2763,8 @@
             if (isBet) { var bc = c && c.bet ? c : null, bq = q && q.bet ? q : null; p = (bc && bc.slip_link) ? bc : (bq && bq.slip_link) ? bq : (bc || bq || p); }
             nuCheckInfo['ev|' + k] = { selection: p.selection, book: p.book, price: p.price, line: p.line, league: p.league, matchup: p.matchup, commence_time: p.commence_time, pick_id: p.pick_id };
             var found = [c && c.logged_at, q && q.logged_at].filter(Boolean).sort()[0] || null, betAt = (c && c.alerted_at) || (q && q.alerted_at) || null;
-            out.push({ src: 'ev', key: 'ev|' + k, tier: isBet ? 'Bet' : 'Test', why: why, cons: cons, pin: pin, found: found, betAt: betAt, started: started, status: p.status, moved: isBet && moved, edgeNow: pinNow, skipAt: (c && c.skip_alerted_at) || (q && q.skip_alerted_at) || null, gapWarn: gapWarn, verified: (c && c.verified) || (q && q.verified) || null, league: p.league, when: etTime(p.commence_time), start: p.commence_time, pick: p.selection, game: p.matchup,
+            var kind = (c && c.bet_kind) || (q && q.bet_kind) || 'full';
+            out.push({ src: 'ev', key: 'ev|' + k, tier: isBet ? 'Bet' : 'Test', small: isBet && kind === 'small', stakeU: isBet && kind === 'small' ? 0.5 : 1, why: why, cons: cons, pin: pin, found: found, betAt: betAt, started: started, status: p.status, moved: isBet && moved, edgeNow: pinNow, skipAt: (c && c.skip_alerted_at) || (q && q.skip_alerted_at) || null, gapWarn: gapWarn, verified: (c && c.verified) || (q && q.verified) || null, league: p.league, when: etTime(p.commence_time), start: p.commence_time, pick: p.selection, game: p.matchup,
               price: p.price, book: p.book, edge: Number(p.ev) * 100, fair: p.fair_p, link: p.slip_link || p.event_link || null,
               alts: Object.keys(p.alt || {}).map(function (b) { return { book: b, odds: p.alt[b].price, line: p.alt[b].line, ev: p.alt[b].ev, link: null }; }), baseLine: p.line, est: true });
           });
@@ -2801,7 +2802,7 @@
           var grp = {}, add = function (p) {
             if (!p || p.deleted || p.status === 'VOID' || !nuInTest(p)) return;
             var k = String(p.pick_id).replace(/^(evp?|pass)_/, ''), g = grp[k] = grp[k] || { bet: false, p: null };
-            if (p.bet) g.bet = true;
+            if (p.bet) { g.bet = true; if (p.bet_kind === 'small') g.small = true; }
             if (!g.p || (g.p.status === 'OPEN' && p.status !== 'OPEN') || (p.bet && !g.p.bet)) g.p = p;
           };
           (state.nuEv && state.nuEv.picks || []).forEach(add);
@@ -2818,14 +2819,16 @@
             });
             return { w: w, l: l, u: u, open: open, beat: cl ? 100 * beat / cl : null, txt: w + '–' + l + ' (' + fmtSigned(u, 'u', 1) + ')' };
           };
-          var bets = [], filt = [];
-          Object.keys(grp).forEach(function (k) { (grp[k].bet ? bets : filt).push(grp[k].p); });
-          var B = t(bets), F = t(filt), P = t(pass), A = t(bets.concat(filt));
+          var bets = [], small = [], filt = [];
+          Object.keys(grp).forEach(function (k) { (grp[k].bet ? (grp[k].small ? small : bets) : filt).push(grp[k].p); });
+          var B = t(bets), Sm = t(small), F = t(filt), P = t(pass), A = t(bets.concat(small, filt));
+          var smTxt = Sm.w + '–' + Sm.l + ' (' + fmtSigned(Sm.u * 0.5, 'u', 1) + ' at ½u)';
           $('nuRec').textContent = B.w + '–' + B.l;
           $('nuUnits').textContent = fmtSigned(B.u, '', 1); $('nuUnits').className = 'nu-v ' + (B.u > 0 ? 'nu-pos' : B.u < 0 ? 'nu-neg' : '');
           $('nuClv').textContent = B.beat == null ? '—' : Math.round(B.beat) + '%';
           var lr = nuLastRun('ev');
-          $('nuTestLine').innerHTML = '<b style="color:#E9EDF2">Real money: ' + bets.length + ' bet' + (bets.length === 1 ? '' : 's') + ' signalled</b>' + (B.open ? ' · ' + B.open + ' open' : '') + ' · since Dec 9' +
+          $('nuTestLine').innerHTML = '<b style="color:#E9EDF2">Full bets: ' + bets.length + ' signalled</b>' + (B.open ? ' · ' + B.open + ' open' : '') + ' · since Dec 9' +
+            '<br><span style="color:#FFD166">Small bets (½u, other books only): <b>' + smTxt + '</b>' + (Sm.open ? ' · ' + Sm.open + ' open' : '') + ' · since Dec 12</span>' +
             '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #232A35">Scanner test (every logged pick): <b style="color:#E9EDF2">' + A.txt + '</b> · ' + logged + ' / 300 logged' +
             '<br>Filtered out: ' + F.txt + ' · 2-5% passes: ' + P.txt + '</div>' +
             '<div style="margin-top:6px">' + (lr ? 'Last ran ' + esc(nuAgo(lr)) : 'Last ran: waiting for the first run') + ' · updates itself</div>';
@@ -2854,15 +2857,16 @@
           var live = !x.started, cls = !live || placedAt || missingAt ? ' done' : ' bet';
           var clock = function (t) { return esc(nuAgo(t).replace(/ \(.*\)$/, '')); };
           return '<article class="nu-card' + cls + '"><div class="nu-meta"><span>' + esc(x.league + (x.when ? ' · ' + x.when : '')) + '</span>' +
-            (live ? '<span class="nu-tag bet">BET · 1u</span>' : resTag(x)) + '</div>' +
+            (live ? (x.small ? '<span class="nu-tag" style="background:#3A3214;color:#FFD166">SMALL BET · ½u</span>' : '<span class="nu-tag bet">BET · 1u</span>') : resTag(x)) + '</div>' +
             '<div class="nu-pick">' + esc(x.pick) + '</div><div class="nu-game">' + esc(x.game) + '</div>' +
             (x.found ? '<div class="nu-sub" style="margin-top:4px">' + (x.betAt && x.betAt !== x.found ? 'Bet signal ' + esc(nuAgo(x.betAt)) + ' · first found ' + clock(x.found) : 'Found ' + esc(nuAgo(x.found))) +
               (x.verified ? ' · line confirmed live at ' + esc(nuBookName(x.book)) : '') + '</div>' : '') +
             (x.gapWarn ? '<div class="nu-sub" style="margin-top:4px;color:#FFB86B">' + esc(x.gapWarn) + '.</div>' : '') +
+            (x.small ? '<div class="nu-sub" style="margin-top:4px;color:#FFD166">Small bet (½ unit): Pinnacle hasn\'t posted this game, so only the other books priced it. Tracked separately.</div>' : '') +
             (live && x.moved && !placedAt ? '<div class="nu-sub" style="margin-top:4px;color:#FFB86B">' + (x.edgeNow < 0.01 ? '<b>Skip it.</b> The line moved and the edge is gone (now ' + (x.edgeNow * 100).toFixed(1) + '%). It stays logged and graded at the signal price.' : 'The line moved; edge is down to about ' + (x.edgeNow * 100).toFixed(1) + '%. Only bet if the price is still ' + fmtOdds(x.price) + ' or better.') + '</div>' : '') +
             (live && x.moved && placedAt ? '<div class="nu-sub" style="margin-top:4px">The line moved after you bet. That\'s normal: don\'t hedge or bet the other side.</div>' : '') +
             '<div class="nu-row"><div class="nu-price"><b>' + fmtOdds(x.price) + '</b> <span>' + esc(nuBookName(x.book)) + ' · ' + (x.est ? 'est. ' : '') + 'edge ' + Number(x.edge).toFixed(1) + '%</span></div>' +
-            (live ? '<button type="button" class="nu-go' + (placedAt || missingAt || x.moved ? ' soft' : '') + '" data-nu-open="' + list + ':' + i + '">' + (placedAt ? 'Bet more' : 'Make bet') + '</button>' : '') + '</div>' +
+            (live ? '<button type="button" class="nu-go' + (placedAt || missingAt || x.moved ? ' soft' : '') + '" data-nu-open="' + list + ':' + i + '">' + (placedAt ? 'Bet more' : 'Make bet') + (x.small ? ' <span style="background:#FFD166;color:#1A1300;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:700;margin-left:4px;vertical-align:1px">½u</span>' : '') + '</button>' : '') + '</div>' +
             (list === 'ev' ? '<label class="nu-placed"><input type="checkbox" data-nu-check="placed_at" data-nu-key="' + esc(x.key) + '"' + (placedAt ? ' checked' : '') + '> ' + (placedAt ? 'Placed ' + clock(placedAt) : 'I placed this bet') + '</label>' +
               '<label class="nu-placed" style="margin-top:6px"><input type="checkbox" data-nu-check="missing_at" data-nu-key="' + esc(x.key) + '"' + (missingAt ? ' checked' : '') + '> ' + (missingAt ? 'Line wasn\'t there · ' + clock(missingAt) : 'Line wasn\'t there') + '</label>' : '') + '</article>';
         };
@@ -3055,7 +3059,7 @@
       }
       function nuOpenSheet(i) {
         var x = typeof i === 'object' ? i : nuList[i]; if (!x) return; nuSheetIdx = typeof i === 'object' ? -1 : i;
-        var stake = nuUnit() * (x.tier === 'Bet' ? 1 : 0.5), bn = nuBookName(x.book);
+        var stake = nuUnit() * (x.stakeU || (x.tier === 'Bet' ? 1 : 0.5)), bn = nuBookName(x.book);
         var main = x.link
           ? '<a class="nu-big" href="' + esc(x.link) + '" target="_blank" rel="noopener noreferrer">Make bet on ' + esc(bn) + ' <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>'
           : '<a class="nu-big" href="' + esc(NU_HOME[x.book] || '#') + '" target="_blank" rel="noopener noreferrer">Open ' + esc(bn) + '</a>';
