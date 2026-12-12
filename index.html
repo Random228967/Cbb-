@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.5.0">
+<html lang="en" data-build="v10.5.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.5.0</title>
+  <title>CBB Deep Edge Engine — Build v10.5.1</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.5.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.5.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -278,7 +278,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.5.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.5.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -608,7 +608,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.5.0';
+      var BUILD_VERSION = 'v10.5.1';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -1859,7 +1859,7 @@
       }
       function ghUrl(path) { return 'https://api.github.com/repos/' + String(S.githubRepo).trim() + '/contents/' + path.split('/').map(encodeURIComponent).join('/'); }
       async function ghGetFile(path) {
-        var r = await fetch(ghUrl(path) + '?ref=' + encodeURIComponent(S.githubBranch || 'main'), { headers: ghHeaders(), cache: 'no-store' });
+        var r = await fetch(ghUrl(path) + '?ref=' + encodeURIComponent(S.githubBranch || 'main') + '&t=' + Date.now(), { headers: ghHeaders(), cache: 'no-store' });
         if (r.status === 404) return null;
         if (!r.ok) throw new Error('GitHub GET ' + path + ' HTTP ' + r.status);
         var j = await r.json();
@@ -2768,6 +2768,20 @@
               price: p.price, book: p.book, edge: Number(p.ev) * 100, fair: p.fair_p, link: p.slip_link || p.event_link || null,
               alts: Object.keys(p.alt || {}).map(function (b) { return { book: b, odds: p.alt[b].price, line: p.alt[b].line, ev: p.alt[b].ev, link: null }; }), baseLine: p.line, est: true });
           });
+          // A bet you were just texted about shows right away, even if GitHub hasn't served the updated file to this phone yet.
+          try {
+            var pend = JSON.parse(localStorage.getItem('nu_pending') || 'null');
+            if (pend && pend.d && Date.now() - pend.at < 30 * 60e3 && new Date(pend.d.t).getTime() > now) {
+              var have = out.some(function (x) { return x.key === 'ev|' + pend.d.k && x.tier === 'Bet'; });
+              if (!have) {
+                out = out.filter(function (x) { return x.key !== 'ev|' + pend.d.k; });
+                var d = pend.d, at = new Date(pend.at).toISOString();
+                out.push({ src: 'ev', key: 'ev|' + d.k, tier: 'Bet', small: !!d.sm, stakeU: d.sm ? 0.5 : 1, why: '', found: at, betAt: at, started: false, status: 'OPEN', moved: false, league: d.l || '',
+                  when: d.t ? etTime(d.t) : '', start: d.t, pick: d.s, game: d.g || '', price: Number(d.p), book: d.b || '', edge: Number(d.e) || 0, fair: Number(d.f), link: d.u || null,
+                  alts: (d.a || []).map(function (a) { return { book: a[0], odds: a[1], link: null }; }), est: true, pending: true });
+              }
+            }
+          } catch (e) {}
         }
         out.sort(function (a, b) { return new Date(a.start || 0) - new Date(b.start || 0); });
         return out;
@@ -2862,6 +2876,7 @@
             (x.found ? '<div class="nu-sub" style="margin-top:4px">' + (x.betAt && x.betAt !== x.found ? 'Bet signal ' + esc(nuAgo(x.betAt)) + ' · first found ' + clock(x.found) : 'Found ' + esc(nuAgo(x.found))) +
               (x.verified ? ' · line confirmed live at ' + esc(nuBookName(x.book)) : '') + '</div>' : '') +
             (x.gapWarn ? '<div class="nu-sub" style="margin-top:4px;color:#FFB86B">' + esc(x.gapWarn) + '.</div>' : '') +
+            (x.pending ? '<div class="nu-sub" style="margin-top:4px">From your alert · syncing the full details…</div>' : '') +
             (x.small ? '<div class="nu-sub" style="margin-top:4px;color:#FFD166">Small bet (½ unit): Pinnacle hasn\'t posted this game, so only the other books priced it. Tracked separately.</div>' : '') +
             (live && x.moved && !placedAt ? '<div class="nu-sub" style="margin-top:4px;color:#FFB86B">' + (x.edgeNow < 0.01 ? '<b>Skip it.</b> The line moved and the edge is gone (now ' + (x.edgeNow * 100).toFixed(1) + '%). It stays logged and graded at the signal price.' : 'The line moved; edge is down to about ' + (x.edgeNow * 100).toFixed(1) + '%. Only bet if the price is still ' + fmtOdds(x.price) + ' or better.') + '</div>' : '') +
             (live && x.moved && placedAt ? '<div class="nu-sub" style="margin-top:4px">The line moved after you bet. That\'s normal: don\'t hedge or bet the other side.</div>' : '') +
@@ -3103,6 +3118,8 @@
         document.querySelectorAll('.nu-view').forEach(function (v) { v.classList.toggle('on', v.id === 'nuVPicks'); });
         nuOpenSheet({ src: 'ev', tier: 'Bet', league: d.l || '', when: d.t ? etTime(d.t) : '', start: d.t, pick: d.s, game: d.g || '', price: Number(d.p), book: d.b || '',
           edge: Number(d.e) || 0, fair: Number(d.f), link: d.u || null, alts: (d.a || []).map(function (a) { return { book: a[0], odds: a[1], link: null }; }), est: true });
+        try { localStorage.setItem('nu_pending', JSON.stringify({ d: d, at: Date.now() })); } catch (e) {}
+        nuRenderSafe(); setTimeout(nuLoadEv, 5000); setTimeout(nuLoadEv, 20000); setTimeout(nuLoadEv, 60000);
         try { var seen = JSON.parse(localStorage.getItem('nu_seen') || '{}') || {}; if (seen.k && d.k) { seen.k['ev|' + d.k] = 1; localStorage.setItem('nu_seen', JSON.stringify(seen)); } } catch (e) {}
         return true;
       }

@@ -634,7 +634,7 @@ if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
       p.slip_link ? `Tap to open ${p.book_name} with this bet in your slip.` : `Tap to open ${p.book_name}.`,
       `Real edge is usually ~1/3 of the estimate. Check the price in the app first. Nothing is bet unless you place it.`,
     ].join('\n');
-    const appPick = { s: p.selection, g: p.matchup, l: p.league, t: p.commence_time, p: p.price, b: p.book, f: p.fair_p, e: Number((100 * p.ev).toFixed(1)),
+    const appPick = { s: p.selection, g: p.matchup, l: p.league, t: p.commence_time, p: p.price, b: p.book, f: p.fair_p, e: Number((100 * p.ev).toFixed(1)), sm: p.bet_kind === 'small' ? 1 : 0,
       u: p.slip_link || p.event_link || bookUrl(p.book, p.league), k: keyOf(p.pick_id), a: Object.entries(p.alt || {}).map(([b, y]) => [b, y.price]) };
     const appUrl = (NOTIFY.app_url || 'https://random228967.github.io/Cbb-/') + '#nupick=' + Buffer.from(JSON.stringify(appPick)).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     const click = NOTIFY.open === 'sportsbook' ? (p.slip_link || p.event_link || bookUrl(p.book, p.league)) : appUrl;
