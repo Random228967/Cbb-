@@ -433,9 +433,11 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
 const ODDS_KEY = env.ODDS_API_KEY || '';
 // Live checks are the only thing that turns a pick into a bet, so they get the Odds API budget: spread what's left evenly over the rest of the month.
 const CREDIT_FLOOR = 40;
+const linkLog0 = file.data.link_calls || {}, etDay0 = ymd(etNow());
 const lastLeft = Number(file.data.credits_left);
 const daysLeft = (() => { const d = etNow(); return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate() - d.getDate() + 1; })();
-const LINK_CAP = env.LINK_CAP ? Number(env.LINK_CAP) : Number.isFinite(lastLeft) ? Math.max(4, Math.min(25, Math.floor((lastLeft - CREDIT_FLOOR) / daysLeft))) : 12;
+// cap = what today already used + an even share of what's left (credits_left is read after today's earlier calls).
+const LINK_CAP = env.LINK_CAP ? Number(env.LINK_CAP) : (linkLog0[etDay0] || 0) + (Number.isFinite(lastLeft) ? Math.max(4, Math.min(25, Math.floor((lastLeft - CREDIT_FLOOR) / daysLeft))) : 12);
 let creditsLeft = Number.isFinite(lastLeft) ? lastLeft : null;
 const OA_SPORT = { EPL: 'soccer_epl', NCAAB: 'basketball_ncaab', NBA: 'basketball_nba', WNBA: 'basketball_wnba', NFL: 'americanfootball_nfl', NCAAF: 'americanfootball_ncaaf', NHL: 'icehockey_nhl', MLB: 'baseball_mlb' };
 const OA_MK = { m: 'h2h', s: 'spreads', t: 'totals', x: 'h2h' };
