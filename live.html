@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1116">
+<title>Live Game Leader</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=4">
+<style>
+  :root { --bg:#0E1116; --card:#171B22; --line:#232A35; --text:#E9EDF2; --sub:#AEB6C2; --green:#3DDC84; --amber:#FFB86B; --red:#FF8A8A; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif; padding: calc(env(safe-area-inset-top) + 14px) 16px 40px; }
+  header { display:flex; align-items:center; gap:10px; margin-bottom:4px; }
+  header img { width:30px; height:30px; border-radius:8px; }
+  h1 { font-size:22px; margin:0; letter-spacing:-.01em; }
+  .sub { color:var(--sub); font-size:13px; }
+  .card { background:var(--card); border-radius:16px; padding:14px; margin-top:12px; }
+  .tabs { display:flex; gap:6px; margin-top:14px; }
+  .tabs button { flex:1; background:var(--card); color:var(--sub); border:1px solid var(--line); border-radius:999px; padding:9px 0; font:600 14px inherit; }
+  .tabs button.on { background:var(--green); color:#06120B; border-color:var(--green); }
+  .verdict { font-weight:700; font-size:16px; }
+  .verdict.go { color:var(--green); } .verdict.pass { color:var(--amber); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { color:var(--sub); font-weight:500; text-align:right; padding:6px 4px; font-size:12px; }
+  th:first-child, td:first-child { text-align:left; }
+  td { padding:9px 4px; border-top:1px solid var(--line); text-align:right; vertical-align:middle; }
+  td.name b { display:block; font-weight:600; }
+  td.name span { color:var(--sub); font-size:12px; }
+  .pct { font-weight:700; }
+  input.price { width:64px; background:#0E1116; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px; font:14px inherit; text-align:right; }
+  .ev.pos { color:var(--green); font-weight:700; } .ev.neg { color:var(--red); }
+  .fine { color:var(--sub); font-size:12px; margin-top:12px; }
+  a { color:var(--green); }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  button.ref { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:999px; padding:8px 14px; font:14px inherit; }
+</style>
+</head>
+<body>
+<header><img src="icon.svg?v=4" alt=""><div><h1>Live Game Leader</h1><div class="sub" id="game">Loading…</div></div></header>
+<div class="card">
+  <div class="row"><div id="clock" class="sub">—</div><button class="ref" id="refresh">Refresh</button></div>
+  <div id="verdict" class="verdict" style="margin-top:8px">—</div>
+  <div id="why" class="sub" style="margin-top:4px"></div>
+</div>
+<div class="tabs"><button data-k="pts" class="on">Points</button><button data-k="reb">Rebounds</button><button data-k="ast">Assists</button></div>
+<div class="card" style="padding:6px 10px">
+  <table><thead><tr><th>Player</th><th>Now</th><th>Lead %</th><th>Fire at</th><th>DK price</th><th>Boosted</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<div class="fine">
+  <b>How to use it:</b> hold the 30% boost token. At halftime or after the 3rd quarter, if the screen says <b>2-man race</b>, look up DraftKings' Game Leader price. Fire only if it's at or better than <b>Fire at</b> (about +10% value with the boost). Otherwise pass. Type the DraftKings price in the box to see its exact value.<br><br>
+  Chances come from 20,000 simulations of the rest of the game: each player's Pinnacle pregame line, blended with how they're actually playing, scaled by minutes on court so far and foul trouble. Players with no pregame line use their pace tonight. Overtime is not modeled; ties split the payout. It's an estimate, not a sharp book's price, so treat it as about ±5%.<br><br>
+  Updates every 30 seconds from ESPN's live box score. <a href="./">Back to Deep Edge</a>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var BOOST = 0.30, CAT = 'pts', MEANS = {}, EVENT = null, STATE = null, PRICES = {};
+  var PRIOR_RATE = { pts: 0.45, reb: 0.17, ast: 0.10 }, SDC = { pts: 1.4, reb: 0.95, ast: 1.0 }, NAME = { pts: 'points', reb: 'rebounds', ast: 'assists' };
+  try { PRICES = JSON.parse(localStorage.getItem('live_prices') || '{}') || {}; } catch (e) {}
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var dec = function (o) { o = Number(o); return o > 0 ? 1 + o / 100 : 1 + 100 / -o; };
+  var amer = function (d) { return d >= 2 ? '+' + Math.round((d - 1) * 100) : '-' + Math.round(100 / (d - 1)); };
+  function gauss() { var u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  function mins(s) { if (s == null) return 0; s = String(s); if (s.indexOf(':') !== -1) { var p = s.split(':'); return Number(p[0]) + Number(p[1]) / 60; } return Number(s) || 0; }
+
+  async function load() {
+    try {
+      if (!Object.keys(MEANS).length) { var m = await (await fetch('live_means.json?v=' + Date.now(), { cache: 'no-store' })).json(); MEANS = m.players || {}; EVENT = m.espn_event; }
+      var sj = await (await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=' + EVENT, { cache: 'no-store' })).json();
+      var comp = sj.header && sj.header.competitions && sj.header.competitions[0], st = comp && comp.status;
+      var teams = (comp && comp.competitors || []).map(function (c) { return c.team.abbreviation + ' ' + (c.score || 0); });
+      $('game').textContent = teams.join(' · ') || 'Spurs vs Celtics';
+      var players = [];
+      (sj.boxscore && sj.boxscore.players || []).forEach(function (t) {
+        var s = t.statistics && t.statistics[0]; if (!s) return;
+        var L = (s.keys || s.labels || []).map(function (x) { return String(x).toLowerCase(); });
+        var ix = function (names) { for (var i = 0; i < L.length; i++) if (names.indexOf(L[i]) !== -1) return i; return -1; };
+        var iMin = ix(['min', 'minutes']), iPts = ix(['pts', 'points']), iReb = ix(['reb', 'rebounds']), iAst = ix(['ast', 'assists']), iPf = ix(['pf', 'fouls']);
+        (s.athletes || []).forEach(function (a) {
+          var v = a.stats || [];
+          players.push({ name: a.athlete.displayName, team: t.team.abbreviation, out: !!a.didNotPlay || (!v.length && STATE === 'post'),
+            min: iMin >= 0 ? mins(v[iMin]) : 0, pts: Number(v[iPts]) || 0, reb: Number(v[iReb]) || 0, ast: Number(v[iAst]) || 0, pf: Number(v[iPf]) || 0 });
+        });
+      });
+      var period = st ? st.period : 0, clock = st ? st.displayClock : '12:00', state = st && st.type ? st.type.state : 'pre';
+      STATE = state;
+      if (!players.length) Object.keys(MEANS).forEach(function (n) { players.push({ name: n, team: '', min: 0, pts: 0, reb: 0, ast: 0, pf: 0 }); });
+      var left = state === 'post' ? 0 : state === 'pre' ? 48 : Math.max(0, (4 - Math.min(period, 4)) * 12 + (period > 4 ? 0 : mins(clock)));
+      if (period > 4 && state === 'in') left = mins(clock);
+      $('clock').textContent = state === 'pre' ? 'Before tip-off (pregame view)' : state === 'post' ? 'Final' : (st.type.shortDetail || ('Q' + period + ' ' + clock)) + ' · ' + left.toFixed(1) + ' min left';
+      simulate(players, 48 - left, left, state);
+    } catch (e) { $('verdict').textContent = 'Could not load the live box score. Tap Refresh.'; $('why').textContent = e.message; }
+  }
+
+  var LAST = null;
+  function simulate(players, elapsed, left, state) {
+    var rows = players.filter(function (p) { return !p.out; }).map(function (p) {
+      var m = MEANS[p.name] && MEANS[p.name][CAT], cur = p[CAT];
+      var r0 = m ? m[0] / (0.70 * 48) : PRIOR_RATE[CAT] * (p.min > 0 || elapsed === 0 ? 1 : 0.2);
+      var rate = (r0 * 20 + cur) / (20 + p.min);                               // per court-minute, pregame blended with tonight
+      var share = Math.min(0.95, ((m ? 0.70 : 0.45) * 12 + p.min) / (12 + elapsed));
+      if (p.pf >= 5) share *= 0.6; else if (p.pf >= 4 && elapsed < 36) share *= 0.85;
+      var remMean = rate * share * left;
+      var sd = m ? m[1] * Math.sqrt(left / 48) : SDC[CAT] * Math.sqrt(remMean + 0.5);
+      return { name: p.name, team: p.team, cur: cur, remMean: remMean, sd: sd, wins: 0, hasLine: !!m };
+    });
+    if (state === 'post') rows.forEach(function (r) { r.sd = 0; r.remMean = 0; });
+    var N = 20000;
+    for (var s = 0; s < N; s++) {
+      var top = -1, who = [];
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i], f = r.cur + Math.max(0, Math.round(r.remMean + r.sd * gauss()));
+        if (f > top) { top = f; who = [i]; } else if (f === top) who.push(i);
+      }
+      for (var w = 0; w < who.length; w++) rows[who[w]].wins += 1 / who.length;
+    }
+    rows.forEach(function (r) { r.p = r.wins / N; });
+    rows.sort(function (a, b) { return b.p - a.p; });
+    LAST = rows; render();
+  }
+
+  function render() {
+    var rows = LAST; if (!rows) return;
+    var top2 = (rows[0] ? rows[0].p : 0) + (rows[1] ? rows[1].p : 0);
+    var race = top2 >= 0.85 && rows[1] && rows[1].p >= 0.10;
+    var v = $('verdict'), why = $('why');
+    if (STATE === 'pre') { v.className = 'verdict pass'; v.textContent = 'Pregame: hold the token'; why.textContent = 'Wait for halftime or the end of the 3rd quarter, then check here.'; }
+    else if (race) { v.className = 'verdict go'; v.textContent = '2-man race in ' + NAME[CAT] + ': ' + rows[0].name.split(' ').pop() + ' vs ' + rows[1].name.split(' ').pop(); why.textContent = 'Fire only if DraftKings\' price is at or better than "Fire at". Otherwise pass.'; }
+    else { v.className = 'verdict pass'; v.textContent = 'Pass for now: ' + (rows[0] && rows[0].p >= 0.85 ? rows[0].name.split(' ').pop() + ' is a heavy favorite (little value left)' : 'the field is still open'); why.textContent = 'Top two have ' + Math.round(top2 * 100) + '% combined. Check again next quarter.'; }
+    $('rows').innerHTML = rows.slice(0, 8).map(function (r) {
+      var key = CAT + '|' + r.name, pr = PRICES[key] || '';
+      var fireD = r.p > 0 ? 1 + ((1.10 / r.p) - 1) / (1 + BOOST) : 0;   // boosted EV of +10%
+      var ev = pr !== '' && isFinite(Number(pr)) && Math.abs(Number(pr)) >= 100 ? r.p * (1 + (1 + BOOST) * (dec(pr) - 1)) - 1 : null;
+      return '<tr><td class="name"><b>' + esc(r.name) + '</b><span>' + esc(r.team) + (r.hasLine ? '' : ' · no pregame line') + '</span></td>' +
+        '<td>' + r.cur + '</td><td class="pct">' + (r.p * 100).toFixed(r.p < 0.1 ? 1 : 0) + '%</td>' +
+        '<td>' + (r.p >= 0.02 && fireD > 1 ? amer(fireD) : '—') + '</td>' +
+        '<td><input class="price" inputmode="numbers-and-punctuation" placeholder="+150" data-k="' + esc(key) + '" value="' + esc(pr) + '"></td>' +
+        '<td class="ev ' + (ev == null ? '' : ev > 0 ? 'pos' : 'neg') + '">' + (ev == null ? '' : (ev > 0 ? '+' : '') + (ev * 100).toFixed(0) + '%') + '</td></tr>';
+    }).join('');
+  }
+
+  document.addEventListener('input', function (e) {
+    var k = e.target.getAttribute && e.target.getAttribute('data-k'); if (!k || !e.target.classList.contains('price')) return;
+    PRICES[k] = e.target.value.trim(); try { localStorage.setItem('live_prices', JSON.stringify(PRICES)); } catch (x) {}
+    var pos = e.target.selectionStart; render();
+    var again = document.querySelector('input.price[data-k="' + k.replace(/"/g, '\\"') + '"]'); if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (x) {} }
+  });
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () { document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); CAT = b.getAttribute('data-k'); load(); });
+  });
+  $('refresh').addEventListener('click', load);
+  load(); setInterval(function () { if (document.visibilityState === 'visible' && !document.activeElement.classList.contains('price')) load(); }, 30000);
+})();
+</script>
+</body>
+</html>
