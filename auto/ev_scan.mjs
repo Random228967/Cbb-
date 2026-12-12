@@ -30,6 +30,13 @@ const SPORTS = {
 };
 const PAGES = { s: '', m: 'money-line/full-game/', t: 'totals/full-game/' };
 const UA = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', accept: 'text/html' };
+// Prefer DraftKings/FanDuel over Fanatics when they have the same line within 1% of the edge: their bets come with a one-tap bet-slip link (Fanatics can't).
+const preferLinkable = (list) => {
+  const ok = list.sort((a, b) => b[1].ev - a[1].ev);
+  if (!ok.length || ok[0][0] !== 'fanatics') return ok[0];
+  const alt = ok.find(([b, x]) => b !== 'fanatics' && Number(x.line) === Number(ok[0][1].line) && x.ev >= ok[0][1].ev - 0.01);
+  return alt || ok[0];
+};
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const imp = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100));
 const dec = (o) => (o > 0 ? 1 + o / 100 : 1 + 100 / -o);
@@ -346,7 +353,7 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
               const pf = pinFair(cfg, mk, P, side, sd[2]); if (pf == null) continue;
               pm[b] = { p: pf, price: sd[1], line: sd[2], ev: pf * dec(sd[1]) - 1 };
             }
-            const bp = Object.entries(pm).filter(([, x]) => x.price >= PRICE_LO && x.price <= (mk === 'x' ? 300 : PRICE_HI)).sort((a, b) => b[1].ev - a[1].ev)[0];
+            const bp = preferLinkable(Object.entries(pm).filter(([, x]) => x.price >= PRICE_LO && x.price <= (mk === 'x' ? 300 : PRICE_HI)));
             if (bp && bp[1].ev >= EV_MIN && bp[1].ev <= 0.25) {
               const [book, x] = bp;
               const team = side === 'home' ? G.home : side === 'away' ? G.away : null;
@@ -366,7 +373,7 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
             const x = evFor(cfg, mk, ents, b, side, true);
             if (x) mine[b] = x;
           }
-          const best = Object.entries(mine).filter(([, x]) => x.price >= PRICE_LO && x.price <= (mk === 'x' ? 300 : PRICE_HI)).sort((a, b) => b[1].ev - a[1].ev)[0];
+          const best = preferLinkable(Object.entries(mine).filter(([, x]) => x.price >= PRICE_LO && x.price <= (mk === 'x' ? 300 : PRICE_HI)));
           if (best) near.push(`${cfg.label} ${mk} ${side} ${G.away}@${G.home} ${best[0]} ${best[1].price} line ${best[1].line} fair ${best[1].p.toFixed(3)} n${best[1].n} EV ${(100 * best[1].ev).toFixed(1)}%`);
           if (best && best[1].ev >= PASS_MIN && best[1].ev < EV_MIN) {
             const xid = `pass_${cfg.label}_${G.gid}_${mk}_${side}`;

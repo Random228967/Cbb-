@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.5.2">
+<html lang="en" data-build="v10.5.3">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.5.2</title>
+  <title>CBB Deep Edge Engine — Build v10.5.3</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.5.2 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.5.3 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -278,7 +278,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.5.2 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.5.3 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -608,7 +608,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.5.2';
+      var BUILD_VERSION = 'v10.5.3';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -3075,9 +3075,12 @@
       function nuOpenSheet(i) {
         var x = typeof i === 'object' ? i : nuList[i]; if (!x) return; nuSheetIdx = typeof i === 'object' ? -1 : i;
         var stake = nuUnit() * (x.stakeU || (x.tier === 'Bet' ? 1 : 0.5)), bn = nuBookName(x.book);
-        var main = x.link
+        // Only DraftKings/FanDuel links put the bet in the slip; Fanatics (and any home-page link) just opens the app.
+        var slip = !!x.link && x.book !== 'fanatics' && !/onelink\.me|sportsbook\.fanatics\.com\/?$/.test(x.link);
+        var teams = String(x.game || '').split(' @ '), pickTeam = /^(Over|Under) /.test(x.pick) ? (teams[1] || x.game) : String(x.pick).replace(/ ML$| to win$| [+-]\d+(\.\d+)?$/, '');
+        var main = slip
           ? '<a class="nu-big" href="' + esc(x.link) + '" target="_blank" rel="noopener noreferrer">Make bet on ' + esc(bn) + ' <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>'
-          : '<a class="nu-big" href="' + esc(NU_HOME[x.book] || '#') + '" target="_blank" rel="noopener noreferrer">Open ' + esc(bn) + '</a>';
+          : '<a class="nu-big" id="nuGoBook" data-copy="' + esc(pickTeam) + '" href="' + esc(x.link || NU_HOME[x.book] || '#') + '" target="_blank" rel="noopener noreferrer">Open ' + esc(bn) + ' · copies "' + esc(pickTeam) + '"</a>';
         var alts = (x.alts || []).filter(function (a) { return a && a.book !== x.book; }).map(function (a) {
           var diff = isNum(a.line) && isNum(x.baseLine) && Math.abs(a.line - x.baseLine) > 0.01;   // a different number is a different bet: say so
           var t = esc(nuBookName(a.book) + ' ' + fmtOdds(a.odds)) + (diff ? ' <small style="opacity:.75">at ' + esc((a.line > 0 ? '+' : '') + a.line) + '</small>' : '');
@@ -3087,13 +3090,18 @@
           '<div class="nu-meta"><span class="nu-tag ' + (x.tier === 'Bet' ? 'bet' : 'lean') + '">' + (x.tier === 'Bet' ? 'BET' : 'LEAN') + '</span><span>' + esc(x.league + (x.when ? ' · ' + x.when : '')) + '</span></div>' +
           '<div><div style="font-size:32px;font-weight:800;line-height:1.1">' + esc(x.pick) + '</div><div class="nu-game" style="font-size:15px;margin-top:4px">' + esc(x.game) + '</div></div>' +
           '<div class="nu-stats"><div class="nu-stat"><div class="nu-k">Price</div><div class="nu-v">' + fmtOdds(x.price) + '</div></div><div class="nu-stat"><div class="nu-k">Fair</div><div class="nu-v">' + nuAm(x.fair) + '</div></div><div class="nu-stat"><div class="nu-k">Stake</div><div class="nu-v">' + nuMoney(stake) + '</div></div></div>' +
-          '<div class="nu-sub" style="line-height:1.45">' + (x.link ? 'Opens ' + esc(bn) + ' with this bet in your slip.' : 'Opens ' + esc(bn) + '; find the game and tap this line.') + ' Check the price there before you place it' + (x.est ? '. Scanner edges run about 3x high.' : '.') + '</div>' +
+          '<div class="nu-sub" style="line-height:1.45">' + (slip ? 'Opens ' + esc(bn) + ' with this bet in your slip.' : 'Opens ' + esc(bn) + ' and copies <b>' + esc(pickTeam) + '</b>: paste it into the search in ' + esc(bn) + ', open the game and tap <b>' + esc(x.pick) + '</b>. ' + esc(bn) + ' has no free bet-slip links.') + ' Check the price there before you place it' + (x.est ? '. Scanner edges run about 3x high.' : '.') + '</div>' +
           main + (alts.length ? '<div class="nu-also"><span>Also:</span>' + alts.join('<span aria-hidden="true">·</span>') + '</div>' : '') +
           (x.src === 'cbb' ? '<button type="button" class="nu-ghost" id="nuPlaced">I placed it (log it)</button>' : '') +
           '<button type="button" class="nu-ghost" id="nuNotNow">Not now</button>' +
           '<div class="nu-fine">Nothing is ever bet for you. You place it in the sportsbook app.</div>';
         document.body.classList.add('nu-open');
         $('nuNotNow').addEventListener('click', nuCloseSheet);
+        if ($('nuGoBook')) $('nuGoBook').addEventListener('click', function () {
+          var t = this.getAttribute('data-copy');
+          try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t); } catch (e) {}
+          try { toast('Copied "' + t + '". Paste it into search.'); } catch (e) {}
+        });
         if ($('nuPlaced')) $('nuPlaced').addEventListener('click', function () { nuCloseSheet(); openBetModal(x.cand); });
       }
       function nuCloseSheet() { document.body.classList.remove('nu-open'); nuSheetIdx = -1; }
