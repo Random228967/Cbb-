@@ -443,8 +443,11 @@ const linkLog = file.data.link_calls || {};
 const etDay = ymd(etNow());
 const keyOf2 = (id) => id.replace(/^evp?_/, '');
 // ---------- BET picks: the ones worth real money (backtest Dec 10, 2026: 5%+ edge at early prices beat the close 61% of the time) ----------
-// Both methods must show EV_MIN+ (8-book consensus AND Pinnacle), Pinnacle's latest price must still show 3%+ (line hasn't moved away),
-// game 10+ min out, and no football (no historical data to test it). Each BET pick alerts once (alerted_at).
+// Three kinds, all checked live at DraftKings/FanDuel first (Fanatics only when both methods agree and its line can't have moved):
+//   full  - both methods 5%+ (8-book consensus AND Pinnacle), Pinnacle's latest price still 3%+ at the live price   (1u)
+//   pin   - Pinnacle-led: Pinnacle 5%+ at the live price, the other US books haven't moved yet (see PIN_LED_* below) (1u)
+//   small - Pinnacle hasn't posted the game; consensus 5%+, DraftKings/FanDuel only                                 (½u)
+// Game 10+ min out, no football (no historical data to test it). Each bet alerts once (alerted_at).
 const NO_BET = new Set(['NFL', 'NCAAF']);
 const groups = new Map();
 for (const [p, T, kind] of [...picks.map((x) => [x, touched, 'c']), ...fresh.map((x) => [x, touched, 'c']), ...ppicks.map((x) => [x, ptouched, 'p']), ...freshP.map((x) => [x, ptouched, 'p'])]) {
