@@ -1,14 +1,14 @@
 # Multi-sport +EV scanner (auto/ev_scan.mjs). Shadow picks + phone alerts; never places bets.
-# Runs 7:15 AM - midnight ET in long windows. Inside each: a pass every ~2 min, full sweep (both days + grading) every ~20 min. Each pass writes a heartbeat.
+# Runs 7:15 AM - 3 AM ET in long windows (midnight - 3 AM is a quiet overnight scan: picks logged, no alerts; bets are checked live at 7:15 AM). Inside each: a pass every ~2 min, full sweep (both days + grading) every ~20 min. Each pass writes a heartbeat.
 name: +EV scanner (shadow picks)
 on:
   schedule:
     # GitHub often starts scheduled runs late or skips them, so the scanner is self-healing:
     # a start is requested every 30 min. If a window is already running, the request waits in line
     # (one at most) and takes over the moment the current window ends, so there is never a gap.
-    # The ET gate below keeps it to 7:15 AM - 11:30 PM ET, year-round.
+    # The ET gate below keeps it to 7:15 AM - 3 AM ET, year-round.
     - cron: '15 11,12 * * *'      # 7:15 AM ET (EDT / EST)
-    - cron: '*/30 11-23,0-4 * * *'  # every 30 min through the day (UTC hours cover both EST and EDT)
+    - cron: '*/30 11-23,0-8 * * *'  # every 30 min through the day and overnight (UTC hours cover both EST and EDT)
   workflow_dispatch:
     inputs:
       dry: { description: 'Dry run, single pass (no write, no alerts): 1 or blank', required: false, default: '' }
@@ -37,12 +37,13 @@ jobs:
           EV_MIN: ${{ inputs.ev_min || '0.05' }}
         run: |
           if [ -n "$DRY_RUN" ]; then FULL=1 node auto/ev_scan.mjs; exit 0; fi
-          if [ "${{ github.event_name }}" = "schedule" ]; then   # ET clock gate: run only between 7:15 AM and 11:30 PM ET (GitHub often starts scheduled runs hours late)
+          if [ "${{ github.event_name }}" = "schedule" ]; then   # ET clock gate: run 7:15 AM - 2:30 AM ET starts (GitHub often starts scheduled runs late)
             NOW=$(( 10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M) ))
-            [ $NOW -ge 435 ] && [ $NOW -le 1410 ] || { echo "Outside 7:15 AM-11:30 PM ET ($(TZ=America/New_York date +%H:%M)); skipping."; exit 0; }
+            { [ $NOW -ge 435 ] || [ $NOW -le 150 ]; } || { echo "Outside scan hours ($(TZ=America/New_York date +%H:%M) ET); skipping."; exit 0; }
           fi
           END=$(( $(date +%s) + ${{ inputs.minutes || '340' }} * 60 ))
-          MID=$(( $(TZ=America/New_York date -d 'tomorrow 00:05' +%s) ))   # stop just after midnight ET
+          if [ $((10#$(TZ=America/New_York date +%H))) -lt 3 ]; then STOP='today 03:00'; else STOP='tomorrow 03:00'; fi
+          MID=$(( $(TZ=America/New_York date -d "$STOP" +%s) ))   # stop at 3 AM ET
           [ $MID -lt $END ] && END=$MID
           i=0
           while [ $(date +%s) -lt $END ]; do

@@ -421,6 +421,11 @@ for (const [p, T, kind] of [...picks.map((x) => [x, touched, 'c']), ...fresh.map
   if (p.status !== 'OPEN') continue;
   const k = keyOf2(p.pick_id), g = groups.get(k) || {}; g[kind] = [p, T]; groups.set(k, g);
 }
+// Quiet overnight (midnight - 7:15 AM ET): picks are still logged, but nothing becomes a bet, no live checks (no credits), no texts.
+// The 7:15 AM passes re-check every open pick live, so anything still good overnight alerts then.
+const etHM = new Date().toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }).split(':').map(Number);
+const QUIET = etHM[0] * 60 + etHM[1] < 7 * 60 + 15;
+if (QUIET) console.log('quiet hours: logging only, no bet signals or texts until 7:15 AM ET');
 // Candidate bets -> sanity checks -> live check at the book -> alert. Blocked candidates are marked once (bet_block) and never retried.
 const MAX_GAP = 2;   // backtest Dec 10: spreads/totals 1-2 pts off the other books' median = +6.1% ROI; >2 pts = -0.4% (mostly bad feed lines)
 const lineGap = (c, q, p) => {
@@ -446,7 +451,7 @@ for (const [ck, e] of Object.entries(placedChecks)) {
 }
 const otherSideTaken = (x) => { const t = taken.get(gameKey(x)); return !!t && [...t].some((sd) => sd !== x.side); };
 const cands = [];
-for (const [k, g] of groups) {
+for (const [k, g] of QUIET ? [] : groups) {
   const c = g.c?.[0], q = g.p?.[0], any = c || q;
   if (NO_BET.has(any.league) || new Date(any.commence_time).getTime() < now + 10 * 60e3) continue;
   if ((c && (c.alerted_at || c.bet_block)) || (q && (q.alerted_at || q.bet_block))) continue;
@@ -525,7 +530,7 @@ for (const { k, g, p, cons, pin, pinP, gap, small } of cands) {
 }
 // Edge gone before you bet: one "skip it" text per bet, only if you haven't ticked "I placed this bet". The bet stays logged and graded at its signal price.
 const skipList = [];
-for (const [k, g] of groups) {
+for (const [k, g] of QUIET ? [] : groups) {
   const recs = ['c', 'p'].map((kind) => g[kind]).filter((x) => x && x[0].bet);
   if (!recs.length || recs.some(([x]) => x.skip_alerted_at)) continue;
   const x = recs[0][0];
