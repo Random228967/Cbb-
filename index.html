@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.9.0">
+<html lang="en" data-build="v10.9.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.9.0</title>
+  <title>CBB Deep Edge Engine — Build v10.9.1</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.9.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.9.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -180,7 +180,7 @@
     .nu-card.done { border-color: #2A313C; }
     .nu-empty { text-align: center; color: #9AA4B2; padding: 36px 12px; font-size: 14px; line-height: 1.5; }
     .nu-card.nu-checked { opacity: .45; filter: grayscale(1); }      /* ticked "placed" or "line wasn't there": whole bet grayed out */
-    .nu-nav { position: fixed; left: 0; right: 0; bottom: 0; height: calc(68px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: #0E1116; border-top: 1px solid #1F252E; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); z-index: 20; }
+    .nu-nav { position: fixed; left: 0; right: 0; bottom: 0; height: calc(68px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: #0E1116; border-top: 1px solid #1F252E; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); z-index: 20; }
     .nu-nav button { background: none; border: 0; color: #9AA4B2; font: 500 12px inherit; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
     .nu-nav button.on { color: #3DDC84; font-weight: 700; }
     .nu-view { display: none; } .nu-view.on { display: block; }
@@ -245,9 +245,9 @@
     </section>
     <section class="nu-view" id="nuVFp">
       <div class="nu-sec" style="padding-top:4px"><h2>FantasyPros</h2></div>
-      <div class="nu-sub" style="padding:0 20px 10px;font-size:12px">Research only, kept apart from your bets: FantasyPros' NBA projections next to the books' prop lines, plus NBA and NFL news. Nothing here alerts or goes on the Picks tab.</div>
+      <div class="nu-sub" style="padding:0 20px 10px;font-size:12px">Research only, kept apart from your bets: FantasyPros projections next to the books' prop lines (NBA: the blended projection; NFL: the 10 most accurate analysts), plus NBA and NFL news. Nothing here alerts or goes on the Picks tab.</div>
       <div class="nu-card" style="margin:0 16px 12px"><div class="nu-meta"><span>Projection-gap test</span><span id="nuFpUpd"></span></div><div id="nuFpRec" class="nu-sub" style="margin-top:6px">Loading…</div></div>
-      <div class="nu-chips" id="nuFpTabs" style="padding:0 16px 8px"><button type="button" class="nu-chip on" data-fp="gaps">Prop gaps</button><button type="button" class="nu-chip" data-fp="news">News</button><button type="button" class="nu-chip" data-fp="inj">Injuries</button></div>
+      <div class="nu-chips" id="nuFpTabs" style="padding:0 16px 8px"><button type="button" class="nu-chip on" data-fp="gaps">NBA props</button><button type="button" class="nu-chip" data-fp="nfl">NFL props</button><button type="button" class="nu-chip" data-fp="news">News</button><button type="button" class="nu-chip" data-fp="inj">Injuries</button></div>
       <div id="nuFpBody" style="padding:0 16px"></div>
       <div style="height:90px"></div>
     </section>
@@ -288,7 +288,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.9.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.9.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -618,7 +618,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.9.0';
+      var BUILD_VERSION = 'v10.9.1';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2923,17 +2923,36 @@
       // ---- FantasyPros research tab (Dec 13): separate from the betting tabs ----
       var nuFpView = 'gaps';
       var FP_STAT = { points: 'Points', rebounds: 'Rebounds', assists: 'Assists', three_points_made: '3-pointers' };
+      var FP_NFL = { player_pass_yds: 'Pass yds', player_rush_yds: 'Rush yds', player_reception_yds: 'Rec yds', player_receptions: 'Receptions' };
+      function nuFpRecord(list) {
+        var w = 0, l = 0, u = 0, open = 0;
+        list.forEach(function (p) { if (p.status === 'WIN') { w++; u += Number(p.pnl) || 0; } else if (p.status === 'LOSS') { l++; u -= 1; } else if (p.status === 'OPEN') open++; });
+        return { w: w, l: l, u: u, open: open, txt: w + '–' + l + ' (' + fmtSigned(u, 'u', 1) + ')' };
+      }
       function nuRenderFp() {
         if (!$('nuFpBody')) return;
         var d = state.nuFp || null, L = ((state.nuFpLed && state.nuFpLed.picks) || []).filter(function (p) { return p.status !== 'VOID'; });
-        var w = 0, l = 0, u = 0, open = 0;
-        L.forEach(function (p) { if (p.status === 'WIN') { w++; u += Number(p.pnl) || 0; } else if (p.status === 'LOSS') { l++; u -= 1; } else if (p.status === 'OPEN') open++; });
-        $('nuFpRec').innerHTML = '<b style="color:#E9EDF2">' + w + '–' + l + ' (' + fmtSigned(u, 'u', 1) + ')</b> on the biggest gaps (FantasyPros 20%+ away from the line, 20+ projected minutes) · ' + open + ' open · ' + L.length + ' logged since Dec 13' +
-          '<br><span style="color:#FFB86B">Unproven.</span> FantasyPros projections are whole numbers and update in the morning, so late news (a starter out, a new role) often isn\'t in them. A big gap can mean the projection is stale, not that the line is wrong.';
+        var nba = nuFpRecord(L.filter(function (p) { return p.sport !== 'NFL'; }));
+        var nflT = nuFpRecord(L.filter(function (p) { return p.sport === 'NFL' && p.sel_top; })), nflA = nuFpRecord(L.filter(function (p) { return p.sport === 'NFL' && p.sel_all; }));
+        $('nuFpRec').innerHTML = 'NBA <b style="color:#E9EDF2">' + nba.txt + '</b> on gaps of 20%+ · ' + nba.open + ' open' +
+          '<br>NFL top-10 analysts <b style="color:#E9EDF2">' + nflT.txt + '</b> · all analysts <b style="color:#E9EDF2">' + nflA.txt + '</b> on gaps of 12%+ (15% for catches) · ' + L.filter(function (p) { return p.sport === 'NFL' && p.status === 'OPEN'; }).length + ' open' +
+          '<br><span style="color:#FFB86B">Unproven, both sports.</span> NBA projections are whole numbers set in the morning, so late news often isn\'t in them. NFL analyst accuracy is graded on fantasy rankings, not on beating betting lines.';
         $('nuFpUpd').textContent = d && d.generated_at ? 'Updated ' + nuAgo(d.generated_at).replace(/ \(.*\)$/, '') : '';
         if (!d) { $('nuFpBody').innerHTML = '<div class="nu-empty">Waiting for the first FantasyPros run.</div>'; return; }
         var html = '';
-        if (nuFpView === 'gaps') {
+        if (nuFpView === 'nfl') {
+          var nf = d.nfl, nrows = (d.nfl_rows || []).filter(function (r) { return r.gap > 0 || r.gap_all > 0; }).sort(function (a, b) { return Math.max(b.gap, b.gap_all) - Math.max(a.gap, a.gap_all); }).slice(0, 30);
+          html = (nf ? '<div class="nu-sub" style="font-size:12px;margin-bottom:10px">Week ' + nf.week + ' · the 10 most accurate analysts this season: ' + esc(nf.analysts.map(function (a) { return a.name; }).join(', ')) + '. Their projections only include the ones who publish stat projections.</div>' : '') +
+            (nrows.length ? nrows.map(function (r) {
+              var t = new Date(r.commence_time).toLocaleTimeString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' });
+              var agree = (r.gap > 0) === (r.gap_all > 0);
+              return '<article class="nu-card done" style="margin-bottom:10px"><div class="nu-meta"><span>NFL · ' + esc(t) + ' · ' + esc(r.team || '') + '</span><span class="nu-tag">TEST</span></div>' +
+                '<div class="nu-pick" style="font-size:19px">' + esc(r.player) + ' ' + esc(r.side) + ' ' + r.line + ' ' + esc(FP_NFL[r.mk] || r.mk) + '</div>' +
+                '<div class="nu-game">' + esc(r.game) + '</div>' +
+                '<div class="nu-sub" style="margin-top:6px">Top-10 analysts: <b>' + r.proj + '</b> (' + (r.gap >= 0 ? '' : '−') + Math.abs(r.gap * 100).toFixed(0) + '% ' + (r.gap >= 0 ? 'your way' : 'the other way') + ') · all analysts: ' + r.proj_all + (agree ? '' : ' <span style="color:#FFB86B">(disagree)</span>') + '</div>' +
+                '<div class="nu-sub" style="margin-top:4px">Books\' fair chance ' + (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%') + ' vs top-analyst-based ' + Math.round(r.p_model * 100) + '% · Best: ' + fmtOdds(r.best.price) + ' ' + esc(r.best.name) + (r.mine ? ' · your books: ' + fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : ' · not at your books') + '</div></article>';
+            }).join('') : '<div class="nu-empty">No NFL games in the next 6 hours with props posted yet. This fills in about 2–6 hours before kickoff.</div>');
+        } else if (nuFpView === 'gaps') {
           var rows = (d.rows || []).slice().sort(function (a, b) { return Math.abs(b.gap) - Math.abs(a.gap); }).filter(function (r) { return r.gap > 0; }).slice(0, 30);
           html = rows.length ? rows.map(function (r) {
             var t = new Date(r.commence_time).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
