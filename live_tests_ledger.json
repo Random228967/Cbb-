@@ -1,1 +1,6 @@
-{"schema":"live_tests_v1","note":"Free live tests (Dec 13, 2026). Never bets. nfl_wind: forecast wind unders; nhl_goalie: fade teams starting a backup goalie.","picks":[]}
+{
+ "schema": "live_tests_v1",
+ "note": "Free live tests (Dec 13, 2026). Never bets. nfl_wind: forecast wind unders; nhl_goalie: fade teams starting a backup goalie.",
+ "picks": [],
+ "updated_at": "2026-12-13T21:28:54.244Z"
+}
