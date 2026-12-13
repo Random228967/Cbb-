@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.6.1">
+<html lang="en" data-build="v10.7.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.6.1</title>
+  <title>CBB Deep Edge Engine — Build v10.7.0</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.6.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.7.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -278,7 +278,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.6.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.7.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -608,7 +608,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.6.1';
+      var BUILD_VERSION = 'v10.7.0';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2855,7 +2855,13 @@
           $('nuTestLine').innerHTML = '<b style="color:#E9EDF2">Full bets: ' + bets.length + ' signalled</b>' + (B.open ? ' · ' + B.open + ' open' : '') + ' · since Dec 9' + (pinLed.length ? '<br>Pinnacle-led (part of full bets, since Dec 12): ' + PL.txt + (PL.open ? ' · ' + PL.open + ' open' : '') : '') + (noLine ? '<br>Line wasn\'t there (within 10 min, not counted): ' + noLine : '') +
             '<br><span style="color:#FFD166">Small bets (½u, other books only): <b>' + smTxt + '</b>' + (Sm.open ? ' · ' + Sm.open + ' open' : '') + ' · since Dec 12</span>' +
             '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #232A35">Scanner test (every logged pick): <b style="color:#E9EDF2">' + A.txt + '</b> · ' + logged + ' / 300 logged' +
-            '<br>Filtered out: ' + F.txt + ' · 2-5% passes: ' + P.txt + '</div>' +
+            '<br>Filtered out: ' + F.txt + ' · 2-5% passes: ' + P.txt +
+            (function () {   // live tests since Dec 12 (never bets): halves/team totals and NBA props
+              var dv = (state.nuDeriv && state.nuDeriv.picks) || [], pr = (state.nuProps && state.nuProps.picks) || [];
+              var DA = t(dv.filter(function (x) { return x.agree; })), DL = t(dv), PR = t(pr), PM = t(pr.filter(function (x) { return x.mine; }));
+              return '<br>Halves &amp; team totals test: ' + DA.txt + ' agree-rule · ' + DL.txt + ' all · ' + dv.length + ' logged' +
+                '<br>NBA props test: ' + PM.txt + ' your books · ' + PR.txt + ' all · ' + pr.length + ' logged';
+            })() + '</div>' +
             '<div style="margin-top:6px">' + (lr ? 'Last ran ' + esc(nuAgo(lr)) : 'Last ran: waiting for the first run') + ' · updates itself</div>';
         })();
         logged = nuLoggedCount('cbb'); setRec(['nuCRec', 'nuCUnits', 'nuCClv', 'nuCLine'], nuTestCombined('cbb', true), 'all-time');
@@ -3205,7 +3211,9 @@
           var get = function (f) { return ghGetFile(f).then(function (x) { return x && x.content ? JSON.parse(x.content) : null; }).catch(function (e) { console.log('nu ' + f, e.message); return undefined; }); };
           var hb = fetch(ghUrl('status/ev_scan.json') + '?ref=odds-data', { headers: ghHeaders(), cache: 'no-store' })
             .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j && j.content ? JSON.parse(fromBase64Utf8(j.content)) : null; }).catch(function () { return undefined; });
-          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb]);
+          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json')]);
+          if (res[4]) state.nuDeriv = res[4];
+          if (res[5]) state.nuProps = res[5];
           if (res[0] !== undefined) state.nuEv = res[0] || { picks: [] };
           if (res[1] !== undefined) state.nuPin = res[1];
           if (res[2] !== undefined) state.nuPass = res[2];
