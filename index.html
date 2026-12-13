@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.8.0">
+<html lang="en" data-build="v10.8.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.8.0</title>
+  <title>CBB Deep Edge Engine — Build v10.8.1</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.8.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.8.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -278,7 +278,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.8.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.8.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -608,7 +608,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.8.0';
+      var BUILD_VERSION = 'v10.8.1';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -3173,10 +3173,23 @@
           '<div class="nu-sub" style="line-height:1.45">' + (slip ? 'Opens ' + esc(bn) + ' with this bet in your slip.' : 'Opens ' + esc(bn) + ' and copies <b>' + esc(pickTeam) + '</b>: paste it into the search in ' + esc(bn) + ', open the game and tap <b>' + esc(x.pick) + '</b>. ' + esc(bn) + ' has no free bet-slip links.') + ' Check the price there before you place it' + (x.est ? '. Scanner edges run about 3x high.' : '.') + '</div>' +
           main + (alts.length ? '<div class="nu-also"><span>Also:</span>' + alts.join('<span aria-hidden="true">·</span>') + '</div>' : '') +
           (x.src === 'cbb' ? '<button type="button" class="nu-ghost" id="nuPlaced">I placed it (log it)</button>' : '') +
+          (x.src === 'ev' && x.key ? (function () {   // same two boxes as on the card; ticking one saves it and closes this sheet
+            var ck = nuChecks()[x.key] || {};
+            return '<div style="display:grid;gap:8px;margin-top:2px">' +
+              '<label class="nu-placed"><input type="checkbox" data-nu-sheet-check="placed_at"' + (ck.placed_at ? ' checked' : '') + '> I placed this bet</label>' +
+              '<label class="nu-placed"><input type="checkbox" data-nu-sheet-check="missing_at"' + (ck.missing_at ? ' checked' : '') + '> Line wasn\'t there</label></div>';
+          })() : '') +
           '<button type="button" class="nu-ghost" id="nuNotNow">Not now</button>' +
           '<div class="nu-fine">Nothing is ever bet for you. You place it in the sportsbook app.</div>';
         document.body.classList.add('nu-open');
         $('nuNotNow').addEventListener('click', nuCloseSheet);
+        Array.prototype.forEach.call($('nuSheet').querySelectorAll('[data-nu-sheet-check]'), function (c) {
+          c.addEventListener('change', function () {
+            nuSetCheck(x.key, c.getAttribute('data-nu-sheet-check'), c.checked);
+            if (c.checked) toast(c.getAttribute('data-nu-sheet-check') === 'placed_at' ? 'Marked as placed.' : 'Marked: line wasn\'t there.');
+            setTimeout(function () { nuCloseSheet(); nuRenderSafe(); }, 250);   // back to the main screen
+          });
+        });
         if ($('nuGoBook')) $('nuGoBook').addEventListener('click', function () {
           var t = this.getAttribute('data-copy');
           try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t); } catch (e) {}
