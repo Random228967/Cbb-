@@ -1,7 +1,7 @@
 // One-off probe: what expert / accuracy data does the FantasyPros API expose?
 const FP = 'https://api.fantasypros.com/public/v2/json', FH = { 'x-api-key': process.env.FANTASYPROS_API_KEY, accept: 'application/json' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const show = (v, n = 1400) => JSON.stringify(v).slice(0, n);
+const show = (v, n = 1400) => String(JSON.stringify(v)).slice(0, n);
 function shape(j) {
   if (!j || typeof j !== 'object') return show(j, 300);
   const out = {};
@@ -36,6 +36,11 @@ const paths = [
 ];
 const got = {};
 for (const p of paths) got[p] = await get(p);
+for (const p of ['/nba/2026/rankings/experts', '/nfl/2026/rankings/experts?type=weekly']) {
+  const j = got[p]; if (!j || !Array.isArray(j.experts)) continue;
+  console.log(`\n--- all experts ${p} (accuracy_weekly_season=${show(j.accuracy_weekly_season, 200)})`);
+  for (const e of j.experts.slice(0, 60)) console.log(e.expert_id, '|', e.name, '|', e.source, '|', Object.keys(e).filter((k) => /acc|rank|grade|score/i.test(k)).map((k) => k + '=' + show(e[k], 120)).join(' '), '| default=', show(e.default, 80));
+}
 // If any expert list came back, try a projections call filtered to a couple of expert ids
 const ex = Object.values(got).flatMap((j) => (j && (j.experts || j.expert_list || j.data)) || []).filter((e) => e && (e.expert_id || e.id));
 console.log('\nexpert ids seen:', ex.length, show(ex.slice(0, 5), 1500));
