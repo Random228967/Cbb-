@@ -3,7 +3,8 @@
 //             books' line, writes fp_today.json (what the tab shows) and logs the biggest gaps to fp_ledger.json as a TEST.
 //             NFL (added Dec 13): FantasyPros only grades analysts on their weekly RANKINGS (the stat projections come from 5 separate
 //             sources and can't be filtered by analyst). So: where the 10 most accurate analysts rank a player well above / below
-//             where all analysts rank him, log his main yardage prop that way (QB pass yds, RB rush yds, WR/TE rec yds) as a TEST.
+//             where the REST of the analysts (those who updated this week) rank him, log his main yardage prop that way
+//             (QB pass yds, RB rush yds, WR/TE rec yds) as a TEST.
 // MODE=grade: grades fp_ledger.json from ESPN box scores.
 import fs from 'node:fs';
 const env = process.env, MODE = env.MODE || 'scan', FPK = env.FANTASYPROS_API_KEY, OAK = env.ODDS_API_KEY;
@@ -18,7 +19,7 @@ const LOG_EDGE = 0.10, LOG_GAP = 0.20, LOG_MIN = 20, LOG_PER_DAY = 15, DAY_CAP =
 const NFL_POS = { QB: 'player_pass_yds', RB: 'player_rush_yds', WR: 'player_reception_yds', TE: 'player_reception_yds' };
 const NFL_MKT = { player_pass_yds: ['passing', 'YDS', 'Pass yds'], player_rush_yds: ['rushing', 'YDS', 'Rush yds'], player_reception_yds: ['receiving', 'YDS', 'Rec yds'] };
 const NFL_DEPTH = { QB: 24, RB: 36, WR: 48, TE: 18 };   // only players the analysts rank inside this (starters / real roles)
-const NFL_TOP = 10, NFL_MOVE = 4, NFL_REL = 0.2, NFL_PER_DAY = 20, NFL_DAY_CAP = Number(env.FP_NFL_DAY_CAP || 80);
+const NFL_TOP = 10, NFL_MOVE = 3, NFL_REL = 0.15, NFL_PER_DAY = 20, NFL_DAY_CAP = Number(env.FP_NFL_DAY_CAP || 120);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const dec = (o) => (o > 0 ? 1 + o / 100 : 1 + 100 / -o), imp = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100));
 const median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
@@ -92,11 +93,13 @@ if (MODE === 'scan') {
     const acc = (e) => (e.accuracy_weekly && e.accuracy_weekly.ALL) || (e.accuracy_weekly_last_season && e.accuracy_weekly_last_season.ALL) || null;
     const top = ((ex && ex.experts) || []).filter(acc).sort((a, b) => acc(a) - acc(b)).slice(0, NFL_TOP);
     const week = ex && ex.week;
+    const fresh = (e) => Object.values(e.positions || {}).some((t) => Date.now() - Date.parse(String(t).replace(' ', 'T') + 'Z') < 6 * 86400e3);
+    const topIds = new Set(top.map((e) => e.expert_id)), rest = ((ex && ex.experts) || []).filter((e) => !topIds.has(e.expert_id) && fresh(e));
     if (top.length && week) {
       const ids = top.map((e) => e.expert_id).join(':');
       const R = new Map();   // player -> ranks
       for (const pos of Object.keys(NFL_POS)) {
-        await sleep(2000); const a = await fpGet(`/nfl/${yr}/consensus-rankings?position=${pos}&type=weekly&scoring=PPR&week=${week}`);
+        await sleep(2000); const a = await fpGet(`/nfl/${yr}/consensus-rankings?position=${pos}&type=weekly&scoring=PPR&week=${week}&filters=${rest.map((e) => e.expert_id).join(':')}`);
         await sleep(2000); const t = await fpGet(`/nfl/${yr}/consensus-rankings?position=${pos}&type=weekly&scoring=PPR&week=${week}&filters=${ids}`);
         const T = new Map(((t && t.players) || []).map((p) => [p.player_id, p]));
         for (const p of (a && a.players) || []) {
@@ -104,7 +107,7 @@ if (MODE === 'scan') {
           R.set(pn(p.player_name), { pos, team: p.player_team_id, rank_all: Number(p.rank_ecr), rank_top: Number(q.rank_ecr), n_all: a.total_experts, n_top: t.total_experts });
         }
       }
-      nflInfo = { week: Number(week), analysts: top.map((e) => ({ name: e.name, source: e.source, rank: acc(e) })), ranked: R.size };
+      nflInfo = { week: Number(week), rest: rest.length, analysts: top.map((e) => ({ name: e.name, source: e.source, rank: acc(e) })), ranked: R.size };
       for (const g of nflGames) {
         if (led.credits_nfl[day] + 3 > NFL_DAY_CAP || (left != null && left < FLOOR)) { console.log('fp: NFL props budget stop'); break; }
         const r = await fetch(`https://api.the-odds-api.com/v4/sports/americanfootball_nfl/events/${g.id}/odds?apiKey=${OAK}&bookmakers=${BOOKS}&markets=${Object.keys(NFL_MKT).join(',')}&oddsFormat=american`);
@@ -118,7 +121,7 @@ if (MODE === 'scan') {
             for (const o of m.outcomes || []) if (o.point != null) ((((by[o.description] ||= {})[o.point]) ||= {})[B.key] ||= {})[o.name] = o.price;
           }
           for (const [player, lines] of Object.entries(by)) {
-            const k = R.get(pn(player)); if (!k || NFL_POS[k.pos] !== mkey) continue;   // each player's main yardage prop only
+            const k = R.get(pn(player)); if (!k || NFL_POS[k.pos] !== mkey || !(k.n_all >= 5) || !(k.n_top >= 5)) continue;   // each player's main yardage prop only
             const move = k.rank_all - k.rank_top; if (!move) continue;
             const side = move > 0 ? 'Over' : 'Under';
             const [line, books] = Object.entries(lines).sort((a, b) => Object.keys(b[1]).length - Object.keys(a[1]).length)[0];
@@ -143,7 +146,7 @@ if (MODE === 'scan') {
     let n = led.picks.filter((p) => p.pick_id.startsWith(`fpn_${day}_`)).length;
     for (const r of nflRows) {
       if (n >= NFL_PER_DAY) break;
-      if (!r.in_depth || r.move < NFL_MOVE || r.rel < NFL_REL || r.n_books < 4) continue;
+      if (!r.in_depth || r.move < NFL_MOVE || r.rel < NFL_REL || r.n_books < 3) continue;
       const id = `fpn_${day}_${pn(r.player).replace(/ /g, '_')}_${r.mk}_${r.side}`;
       if (have.has(id)) continue; have.add(id);
       led.picks.push({ pick_id: id, ...r, logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0 }); n++;

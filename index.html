@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.9.2">
+<html lang="en" data-build="v10.9.3">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.9.2</title>
+  <title>CBB Deep Edge Engine — Build v10.9.3</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.9.2 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.9.3 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -288,7 +288,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.9.2 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.9.3 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -618,7 +618,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.9.2';
+      var BUILD_VERSION = 'v10.9.3';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2935,21 +2935,21 @@
         var nba = nuFpRecord(L.filter(function (p) { return p.sport !== 'NFL'; }));
         var nfl = nuFpRecord(L.filter(function (p) { return p.sport === 'NFL'; }));
         $('nuFpRec').innerHTML = 'NBA <b style="color:#E9EDF2">' + nba.txt + '</b> on gaps of 20%+ · ' + nba.open + ' open' +
-          '<br>NFL <b style="color:#E9EDF2">' + nfl.txt + '</b> following the top-10 analysts when they rank a player 4+ spots (and 20%+) away from everyone · ' + nfl.open + ' open' +
+          '<br>NFL <b style="color:#E9EDF2">' + nfl.txt + '</b> following the top-10 analysts when they rank a player 3+ spots (and 15%+) away from the other analysts · ' + nfl.open + ' open' +
           '<br><span style="color:#FFB86B">Unproven, both sports.</span> NBA projections are whole numbers set in the morning, so late news often isn\'t in them. NFL analyst accuracy is graded on fantasy rankings (points, TDs included), not on yardage props.';
         $('nuFpUpd').textContent = d && d.generated_at ? 'Updated ' + nuAgo(d.generated_at).replace(/ \(.*\)$/, '') : '';
         if (!d) { $('nuFpBody').innerHTML = '<div class="nu-empty">Waiting for the first FantasyPros run.</div>'; return; }
         var html = '';
         if (nuFpView === 'nfl') {
           var nf = d.nfl, nrows = (d.nfl_rows || []).slice().sort(function (a, b) { return (b.in_depth - a.in_depth) || (b.rel - a.rel); }).slice(0, 30);
-          html = (nf ? '<div class="nu-sub" style="font-size:12px;margin-bottom:10px">Week ' + nf.week + ' · the 10 most accurate analysts this season: ' + esc(nf.analysts.map(function (a) { return a.name; }).join(', ')) + '. Each card is one player they rank differently from all analysts, with his main yardage prop leaned their way.</div>' : '') +
+          html = (nf ? '<div class="nu-sub" style="font-size:12px;margin-bottom:10px">Week ' + nf.week + ' · the 10 most accurate analysts this season: ' + esc(nf.analysts.map(function (a) { return a.name; }).join(', ')) + '. Each card is one player they rank differently from the other ' + (nf.rest || '') + ' analysts who updated this week, with his main yardage prop leaned their way.</div>' : '') +
             (nrows.length ? nrows.map(function (r) {
               var t = new Date(r.commence_time).toLocaleTimeString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' });
-              var big = r.in_depth && r.move >= 4 && r.rel >= 0.2;
+              var big = r.in_depth && r.move >= 3 && r.rel >= 0.15 && r.n_books >= 3;
               return '<article class="nu-card done" style="margin-bottom:10px"><div class="nu-meta"><span>NFL · ' + esc(t) + ' · ' + esc(r.team || '') + '</span><span class="nu-tag">' + (big ? 'TEST · LOGGED' : 'TEST') + '</span></div>' +
                 '<div class="nu-pick" style="font-size:19px">' + esc(r.player) + ' ' + esc(r.side) + ' ' + r.line + ' ' + esc(FP_NFL[r.mk] || r.mk) + '</div>' +
                 '<div class="nu-game">' + esc(r.game) + '</div>' +
-                '<div class="nu-sub" style="margin-top:6px">Top-10 analysts rank him <b>' + esc(r.pos) + r.rank_top + '</b> · all ' + r.n_all + ' analysts: ' + esc(r.pos) + r.rank_all + ' (' + r.move + ' spot' + (r.move === 1 ? '' : 's') + ' ' + (r.side === 'Over' ? 'higher' : 'lower') + ')</div>' +
+                '<div class="nu-sub" style="margin-top:6px">Top-10 analysts rank him <b>' + esc(r.pos) + r.rank_top + '</b> · the other ' + r.n_all + ' analysts: ' + esc(r.pos) + r.rank_all + ' (' + r.move + ' spot' + (r.move === 1 ? '' : 's') + ' ' + (r.side === 'Over' ? 'higher' : 'lower') + ')</div>' +
                 '<div class="nu-sub" style="margin-top:4px">Books\' fair chance ' + (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%') + ' · Best: ' + fmtOdds(r.best.price) + ' ' + esc(r.best.name) + (r.mine ? ' · your books: ' + fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : ' · not at your books') + '</div></article>';
             }).join('') : '<div class="nu-empty">No NFL games in the next 6 hours with props posted yet. This fills in about 2–6 hours before kickoff.</div>');
         } else if (nuFpView === 'gaps') {
