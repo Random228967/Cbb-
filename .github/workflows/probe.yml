@@ -20,3 +20,4 @@ jobs:
         env:
           HIST: ${{ github.event.inputs.hist }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
