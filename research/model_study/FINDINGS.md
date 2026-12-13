@@ -17,3 +17,17 @@ Scripts: build.py (dataset), an1.py (buckets), an2.py (models, out-of-sample on 
 6. Edges found 12-48 h before tip faded to ~1.5% by Pinnacle's close; under 12 h they held at 3-5%.
 7. Bankroll: at a true 3% edge on -110, 300 bets -> 70% chance of profit, median +9u, typical worst drawdown 15u (95th pct 30u).
    It takes ~1,000 bets for results alone to prove an edge; closing-line value shows it in ~100-200.
+
+# Part 2: Odds API history (Pinnacle + 9 books), Dec 12 2026
+Data: 8,790 credits -> 208 college basketball snapshots (28 days Jan-Mar 2026 = train, 24 days Nov 18-Dec 11 2026 = holdout, 4 per day)
+and 84 NBA snapshots; joined to final scores (93% of games matched). One bet per game/market/side, first time it qualifies.
+Scripts: hb.py (dataset), hyp.py (8 pre-set hypotheses), grid.py (238 threshold configs on train -> holdout), best.py, robust.py.
+
+1. AGREE rule works: price beats Pinnacle no-vig by 2%+ AND the other US books' median by 1%+. 424 bets in 52 days:
+   train +15.1% ROI (286), holdout +22.7% (138); day-clustered 90% CI +7.9% to +26.5%. Spreads/totals 58.3% win (228 bets).
+   ROI rises smoothly with both thresholds (heatmap) - a real signal, not one lucky cell. All top-25 train configs were positive on holdout.
+2. Pinnacle-led (Pinnacle 5%+, other US books disagree): -5% on 182 train bets; switched off as bets.
+3. Most of these prices are at books you don't have: 3.1/day at DraftKings/FanDuel/Fanatics vs 8.2/day at all 7 (BetRivers, Caesars,
+   ESPN Bet, BetMGM). More accounts = more bets.
+4. NBA: almost no qualifying prices at 2 snapshots/day - the NBA market is too efficient for this.
+5. Expect live results below these numbers (winner's curse, lines pulled, limits): plan on roughly half the backtest ROI.
