@@ -59,3 +59,16 @@ FAIL: college early-season totals (closing line unbiased; openers move more earl
 West Coast NFL night (50%, n=56), NBA rest/travel (47.2% home B2B, weak), refs (-1.9%), high NBA totals, dynasty playoff dogs (-12.7%),
 NBA tanking (46.9%), popular NFL fades (48.5%), CFB favorites/home/national-TV overs/bowls, untelevised college games (no softer; AGREE worst there +4.4%),
 NBA early-season totals (direction flips by season), Kalshi (tracks Pinnacle; MD enforcement allowed by 4th Cir. Nov 17 2026).
+
+## Dec 13, 2026 (evening): Master Compendium of Advantage Sports Betting, methods tested (scripts research/strategy_tests/t_c*.py)
+- NFL wind update with 2019 included: wind >=10 mph unders 60.2% (n=483, z=4.5); 2018-22 61.9%, 2023-26 57.4%. Primetime unders 57.3% (n=484).
+- Line shopping: best of DK/FD/Fanatics = +1.48 pts edge vs DK alone (20,286 exact-line prices); +Caesars/BetRivers: +2% prices 7.6% vs 6.1% of the time.
+- Devig: Shin/additive better calibrated than proportional on 36k closing MLs (NCAAB favs >80%: prop 88.9% vs won 91.4%), but Shin on AGREE MLs drops 74 picks that returned +12% -> keep proportional.
+- Measured slopes: NCAAB spread 0.0377/pt, NBA 0.0368 (scanner 0.033/0.030); totals 0.0259/0.0251 (match). New slopes added 26 backtest picks at -20% -> no change; recheck later.
+- Benter blend (Pinnacle + consensus logits): holdout LL 0.6838 vs 0.6845; blend bets +11% vs AGREE +26.7% -> no change. Elo+market blend: Elo weight ~0 (NBA/NHL/NCAAB); NHL blend bets -20.7%.
+- Calibration: AGREE realized ROI by est. edge 2-4% +14.5%, 4-6% +20.3%, 6-10% +32.7%; CLV/edge 0.73.
+- Kelly: backtest daily exposure median 2.8u, max 14.3u (quarter-Kelly, halved edges). Built: ½u rounding, 10u/day cap.
+- Wong teasers: NFL dog legs +1.5/+2.5 -> +7.5/+8.5 won 77.8% (n=510; 73-84% every season 2018-26); 2-team dog teasers +11% at -120, +7% at -130. Fav legs 78% -> 63% (2018-22 vs 2023-26). Live test nfl_teaser added.
+- Half points: fav wins by exactly 3 in 9.1% (lines 2.5-3.5), 7 in 6.9% (6.5-7.5); buying on/off 3 or 7 worth it up to ~-128.
+- Steam fade (bridge too far): NCAAB 3+ pt moves 52.0% (n=2,065, -0.8%); others lose -> fail.
+- Not testable with stored data: halves pricing (live halves test logged 1 pick since Dec 12 at ~130 credits/day -> review its credit use), live overreaction, derivative lag, SGP correlation, Asian books. Not used on principle: beards/proxy accounts, decoy line moves, parlays to dodge limits, poison pills.
