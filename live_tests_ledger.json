@@ -1,6 +1,24 @@
 {
  "schema": "live_tests_v1",
  "note": "Free live tests (Dec 13, 2026). Never bets. nfl_wind: forecast wind unders; nhl_goalie: fade teams starting a backup goalie.",
- "picks": [],
- "updated_at": "2026-12-13T21:31:54.241Z"
+ "picks": [
+  {
+   "pick_id": "nfl_teaser_401873122",
+   "test": "nfl_teaser",
+   "sport": "NFL",
+   "event_id": "401873122",
+   "game": "Buffalo Bills @ Green Bay Packers",
+   "commence_time": "2026-12-14T01:20Z",
+   "side": "home",
+   "selection": "Green Bay Packers +8.5 (teaser leg from +2.5)",
+   "line": 2.5,
+   "teased": 8.5,
+   "price": null,
+   "book": "DraftKings",
+   "logged_at": "2026-12-13T21:41:28.167Z",
+   "status": "OPEN",
+   "pnl": 0
+  }
+ ],
+ "updated_at": "2026-12-13T21:41:28.770Z"
 }
