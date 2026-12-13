@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.10.1">
+<html lang="en" data-build="v10.11.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.10.1</title>
+  <title>CBB Deep Edge Engine — Build v10.11.0</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.10.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.11.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -288,7 +288,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.10.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.11.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -618,7 +618,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.10.1';
+      var BUILD_VERSION = 'v10.11.0';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -661,7 +661,6 @@
       };
       var BOOK_NAMES = { draftkings: 'DK', fanduel: 'FD', betmgm: 'MGM', williamhill_us: 'CZR', espnbet: 'ESPN', betrivers: 'BR', fanatics: 'FAN', bovada: 'BOV', betonlineag: 'BOL' };
 
-      var AUTO_RUN_B64 = 'Ly8gQ0JCIERlZXAgRWRnZSBhdXRvLXJ1bm5lciAoR2l0SHViIEFjdGlvbnMpLgovLyBSdW5zIHRoZSBleGFjdCBlbmdpbmUgaW5zaWRlIGluZGV4Lmh0bWwgd2l0aCBubyBicm93c2VyLCB0aGVuIG1lcmdlcyByZXN1bHRzIGludG8gbGVkZ2VyLmpzb24uCi8vIE1vZGVzOiBzY2FuIChwcmljZSBzbGF0ZSArIEdlbWluaSBuZXdzIGNoZWNrICsgbG9nIHNoYWRvdyBwaWNrcyksIHNuYXBzaG90IChjbG9zaW5nIGxpbmVzKSwgZ3JhZGUgKGZpbmFsIHNjb3JlcykuCmltcG9ydCBmcyBmcm9tICdub2RlOmZzJzsKCmNvbnN0IGVudiA9IHByb2Nlc3MuZW52Owpjb25zdCBTQ0hFRFVMRV9NT0RFUyA9IHsgJzE3IDEyICogKiAqJzogJ2dyYWRlJywgJzIzIDE1ICogKiAqJzogJ3NjYW4nLCAnMCAxMyAqICogKic6ICdncmFkZScsICczMCAxNiAqICogKic6ICdzY2FuJyB9Owpjb25zdCBNT0RFID0gZW52Lk1PREVfSU5QVVQgfHwgU0NIRURVTEVfTU9ERVNbZW52LlNDSEVEVUxFXSB8fCAoZW52LlNDSEVEVUxFID8gJ3NuYXBzaG90JyA6ICdzY2FuJyk7CmNvbnN0IFJFUE8gPSBlbnYuR0lUSFVCX1JFUE9TSVRPUlksIFRPS0VOID0gZW52LkdJVEhVQl9UT0tFTiwgQlJBTkNIID0gZW52LkdJVEhVQl9SRUZfTkFNRSB8fCAnbWFpbic7CmNvbnN0IFJFU0VSVkUgPSBOdW1iZXIoZW52LkNSRURJVF9SRVNFUlZFIHx8IDEwMCk7CmNvbnN0IEFQUCA9IGVudi5BUFBfUEFUSCB8fCAnaW5kZXguaHRtbCc7CmNvbnN0IGRvbmUgPSAobXNnKSA9PiB7IGNvbnNvbGUubG9nKG1zZyk7IHByb2Nlc3MuZXhpdCgwKTsgfTsKY29uc3QgZmFpbCA9IChtc2cpID0+IHsgY29uc29sZS5lcnJvcignRVJST1I6ICcgKyBtc2cpOyBwcm9jZXNzLmV4aXQoMSk7IH07ICAgLy8gcmVkIFggaW4gR2l0SHViIEFjdGlvbnMKaWYgKCFlbnYuT0REU19BUElfS0VZKSBmYWlsKCdPRERTX0FQSV9LRVkgc2VjcmV0IGlzIG1pc3Npbmcgb3IgZW1wdHk6IGFkZCBpdCB1bmRlciBTZXR0aW5ncyA+IFNlY3JldHMgYW5kIHZhcmlhYmxlcyA+IEFjdGlvbnMuJyk7CmlmICghZW52LkVYQV9BUElfS0VZKSBjb25zb2xlLmxvZygnTm90ZTogRVhBX0FQSV9LRVkgc2VjcmV0IGlzIGVtcHR5LCBzbyB0aGUgbmV3cyBjaGVjayB1c2VzIEdlbWluaSBzZWFyY2ggKGxlc3MgcmVsaWFibGUpLicpOwppZiAoIWVudi5HRU1JTklfQVBJX0tFWSkgY29uc29sZS5sb2coJ05vdGU6IEdFTUlOSV9BUElfS0VZIHNlY3JldCBpcyBlbXB0eSwgc28gc2NhbnMgcnVuIG1hdGgtb25seSAobm8gbmV3cyBjaGVjaykuJyk7CgovLyAtLS0tLS0tLS0tIG1pbmltYWwgYnJvd3NlciBzdGFuZC1pbnMgc28gdGhlIGFwcCdzIHNjcmlwdCBjYW4gcnVuIGluIE5vZGUgLS0tLS0tLS0tLQpjb25zdCBzdG9yZSA9IG5ldyBNYXAoKTsKZ2xvYmFsVGhpcy53aW5kb3cgPSBnbG9iYWxUaGlzOwpnbG9iYWxUaGlzLmxvY2FsU3RvcmFnZSA9IHsgZ2V0SXRlbTogKGspID0+IChzdG9yZS5oYXMoaykgPyBzdG9yZS5nZXQoaykgOiBudWxsKSwgc2V0SXRlbTogKGssIHYpID0+IHN0b3JlLnNldChrLCBTdHJpbmcodikpLCByZW1vdmVJdGVtOiAoaykgPT4gc3RvcmUuZGVsZXRlKGspIH07CmNvbnN0IHN0dWJFbCA9ICgpID0+ICh7IHRleHRDb250ZW50OiAnJywgaW5uZXJIVE1MOiAnJywgdmFsdWU6ICcnLCBkaXNhYmxlZDogZmFsc2UsIHR5cGU6ICcnLCBzdHlsZToge30sIGNsYXNzTGlzdDogeyBhZGQoKSB7fSwgcmVtb3ZlKCkge30sIHRvZ2dsZSgpIHt9LCBjb250YWluczogKCkgPT4gZmFsc2UgfSwKICBhZGRFdmVudExpc3RlbmVyKCkge30sIHNldEF0dHJpYnV0ZSgpIHt9LCBnZXRBdHRyaWJ1dGU6ICgpID0+IG51bGwsIGZvY3VzKCkge30sIGNsaWNrKCkge30gfSk7CmNvbnN0IGVscyA9IG5ldyBNYXAoKTsKZ2xvYmFsVGhpcy5kb2N1bWVudCA9IHsgZG9jdW1lbnRFbGVtZW50OiB7IG91dGVySFRNTDogJzxodG1sPjwvaHRtbD4nIH0sIGdldEVsZW1lbnRCeUlkOiAoaWQpID0+IHsgaWYgKCFlbHMuaGFzKGlkKSkgZWxzLnNldChpZCwgc3R1YkVsKCkpOyByZXR1cm4gZWxzLmdldChpZCk7IH0sCiAgcXVlcnlTZWxlY3RvckFsbDogKCkgPT4gW10sIGFkZEV2ZW50TGlzdGVuZXIoKSB7fSwgYWN0aXZlRWxlbWVudDogbnVsbCwgY3JlYXRlRWxlbWVudDogc3R1YkVsLCBib2R5OiB7IGFwcGVuZENoaWxkKCkge30sIHJlbW92ZUNoaWxkKCkge30gfSB9OwppZiAoIWdsb2JhbFRoaXMubmF2aWdhdG9yKSBPYmplY3QuZGVmaW5lUHJvcGVydHkoZ2xvYmFsVGhpcywgJ25hdmlnYXRvcicsIHsgdmFsdWU6IHt9LCBjb25maWd1cmFibGU6IHRydWUgfSk7CmNvbnN0IHJlYWxGZXRjaCA9IGdsb2JhbFRoaXMuZmV0Y2g7Cmdsb2JhbFRoaXMuZmV0Y2ggPSAodXJsLCBvcHRzID0ge30pID0+IHsgY29uc3QgeyBjYWNoZSwgLi4ucmVzdCB9ID0gb3B0czsgcmV0dXJuIHJlYWxGZXRjaCh1cmwsIHJlc3QpOyB9OwoKLy8gLS0tLS0tLS0tLSBHaXRIdWIgY29udGVudHMgQVBJIC0tLS0tLS0tLS0KY29uc3QgZ2hIZWFkZXJzID0geyBBdXRob3JpemF0aW9uOiBgQmVhcmVyICR7VE9LRU59YCwgQWNjZXB0OiAnYXBwbGljYXRpb24vdm5kLmdpdGh1Yitqc29uJywgJ0NvbnRlbnQtVHlwZSc6ICdhcHBsaWNhdGlvbi9qc29uJyB9Owpjb25zdCBnaFVybCA9IChwKSA9PiBgaHR0cHM6Ly9hcGkuZ2l0aHViLmNvbS9yZXBvcy8ke1JFUE99L2NvbnRlbnRzLyR7cH1gOwphc3luYyBmdW5jdGlvbiByZWFkTGVkZ2VyKCkgewogIGNvbnN0IHIgPSBhd2FpdCByZWFsRmV0Y2goYCR7Z2hVcmwoJ2xlZGdlci5qc29uJyl9P3JlZj0ke2VuY29kZVVSSUNvbXBvbmVudChCUkFOQ0gpfWAsIHsgaGVhZGVyczogZ2hIZWFkZXJzIH0pOwogIGlmIChyLnN0YXR1cyA9PT0gNDA0KSByZXR1cm4geyBzaGE6IG51bGwsIGRhdGE6IHsgcGlja3M6IFtdIH0gfTsKICBpZiAoIXIub2spIHRocm93IG5ldyBFcnJvcihgR2l0SHViIEdFVCBsZWRnZXIuanNvbiBIVFRQICR7ci5zdGF0dXN9YCk7CiAgY29uc3QgaiA9IGF3YWl0IHIuanNvbigpOwogIGxldCByYXcgPSBqLmNvbnRlbnQgPyBCdWZmZXIuZnJvbShqLmNvbnRlbnQsICdiYXNlNjQnKS50b1N0cmluZygndXRmOCcpIDogJyc7CiAgaWYgKCFyYXcgJiYgai5kb3dubG9hZF91cmwpIHJhdyA9IGF3YWl0IChhd2FpdCByZWFsRmV0Y2goai5kb3dubG9hZF91cmwsIHsgaGVhZGVyczogZ2hIZWFkZXJzIH0pKS50ZXh0KCk7CiAgY29uc3QgZGF0YSA9IHJhdyA/IEpTT04ucGFyc2UocmF3KSA6IHt9OwogIHJldHVybiB7IHNoYTogai5zaGEsIGRhdGE6IEFycmF5LmlzQXJyYXkoZGF0YSkgPyB7IHBpY2tzOiBkYXRhIH0gOiBkYXRhIH07Cn0KZnVuY3Rpb24gbWVyZ2VQaWNrKGEsIGIpIHsKICBpZiAoIWEpIHJldHVybiBiOyBpZiAoIWIpIHJldHVybiBhOwogIHZhciBuZXdlciA9IFN0cmluZyhhLnVwZGF0ZWRfYXQpID49IFN0cmluZyhiLnVwZGF0ZWRfYXQpID8gYSA6IGI7CiAgaWYgKG5ld2VyLmRlbGV0ZWQpIHJldHVybiBuZXdlcjsKICB2YXIgYVMgPSBhLnN0YXR1cyAhPT0gJ09QRU4nLCBiUyA9IGIuc3RhdHVzICE9PSAnT1BFTic7CiAgaWYgKGFTICE9PSBiUykgcmV0dXJuIGFTID8gYSA6IGI7CiAgaWYgKGFTIHx8ICFhLmlzX3NoYWRvdykgcmV0dXJuIG5ld2VyOwogIC8vIGJvdGggb3BlbiBzaGFkb3cgcGlja3M6IGtlZXAgdGhlIGZpcnN0IHByaWNlIHNlZW4sIHBsdXMgdGhlIGZyZXNoZXN0IGNsb3Npbmcgc25hcHNob3QgYW5kIGFueSBBSSByZXZpZXcKICB2YXIgZmlyc3QgPSBTdHJpbmcoYS5sb2dnZWRfYXQgfHwgYS51cGRhdGVkX2F0KSA8PSBTdHJpbmcoYi5sb2dnZWRfYXQgfHwgYi51cGRhdGVkX2F0KSA/IGEgOiBiLCBvdGhlciA9IGZpcnN0ID09PSBhID8gYiA6IGE7CiAgdmFyIG91dCA9IE9iamVjdC5hc3NpZ24oe30sIGZpcnN0KTsKICBpZiAob3RoZXIuY2xvc2VfdHMgJiYgU3RyaW5nKG90aGVyLmNsb3NlX3RzKSA+IFN0cmluZyhvdXQuY2xvc2VfdHMgfHwgJycpKSBbJ2Nsb3NlX2ZhaXInLCAnY2xvc2Vfc2hhcnAnLCAnY2xvc2VfZXYnLCAnY2x2X3BjdCcsICdjbG9zZV9vZGRzJywgJ2Nsb3NlX2xpbmUnLCAnY2xvc2VfdHMnXS5mb3JFYWNoKGZ1bmN0aW9uIChrKSB7IG91dFtrXSA9IG90aGVyW2tdOyB9KTsKICBpZiAob3RoZXIuYWlfcmV2aWV3ZWQgJiYgIW91dC5haV9yZXZpZXdlZCkgeyBvdXQuYWlfcmV2aWV3ZWQgPSB0cnVlOyBvdXQuYWlfZ3JvdW5kZWQgPSBvdGhlci5haV9ncm91bmRlZDsgb3V0LnRoZXNpcyA9IG90aGVyLnRoZXNpczsgfQogIG91dC51cGRhdGVkX2F0ID0gbmV3ZXIudXBkYXRlZF9hdDsKICByZXR1cm4gb3V0Owp9Ci8vIE9uZSByb3cgcGVyIGJldCAoZXZlbnQgKyBtYXJrZXQgKyBvdXRjb21lKS4gQSBzaGFkb3cgcm93IGFuZCBhIHJlYWwgcm93IGZvciB0aGUgc2FtZSBiZXQgY29sbGFwc2UgaW50byBvbmU7IHJlYWwgd2lucy4KZnVuY3Rpb24gYmV0S2V5KHApIHsgcmV0dXJuIFN0cmluZyhwLmV2ZW50X2lkIHx8ICcnKSArICd8JyArIFN0cmluZyhwLm1hcmtldCB8fCAnJykgKyAnfCcgKyBTdHJpbmcocC5vdXRjb21lX25hbWUgfHwgJycpLnRvTG93ZXJDYXNlKCkucmVwbGFjZSgvW15hLXowLTldL2csICcnKTsgfQpmdW5jdGlvbiBkZWR1cGVMZWRnZXIoYXJyKSB7CiAgdmFyIGJ5S2V5ID0ge30sIG91dCA9IFtdOwogIChhcnIgfHwgW10pLmZvckVhY2goZnVuY3Rpb24gKHApIHsKICAgIGlmICghcCB8fCAhcC5waWNrX2lkKSByZXR1cm47CiAgICB2YXIgayA9IGJldEtleShwKTsKICAgIGlmICghYnlLZXlba10pIHsgYnlLZXlba10gPSBwOyBvdXQucHVzaChwKTsgcmV0dXJuOyB9CiAgICB2YXIgY3VyID0gYnlLZXlba10sIGtlZXAgPSAhY3VyLmlzX3NoYWRvdyA/IGN1ciA6IHAsIG90aGVyID0ga2VlcCA9PT0gY3VyID8gcCA6IGN1cjsKICAgIGlmIChrZWVwLmNsb3NlX2ZhaXIgPT0gbnVsbCAmJiBvdGhlci5jbG9zZV9mYWlyICE9IG51bGwpIHsga2VlcC5jbG9zZV9mYWlyID0gb3RoZXIuY2xvc2VfZmFpcjsga2VlcC5jbG9zZV9ldiA9IG90aGVyLmNsb3NlX2V2OyBrZWVwLmNsdl9wY3QgPSBvdGhlci5jbHZfcGN0OyBrZWVwLmNsb3NlZF9hdCA9IG90aGVyLmNsb3NlZF9hdDsgfQogICAgaWYgKGtlZXAgIT09IGN1cikgb3V0W291dC5pbmRleE9mKGN1cildID0ga2VlcDsKICAgIGJ5S2V5W2tdID0ga2VlcDsKICB9KTsKICByZXR1cm4gb3V0Owp9CmZ1bmN0aW9uIG1lcmdlTGVkZ2Vycyhsb2NhbCwgcmVtb3RlKSB7CiAgdmFyIG1hcCA9IHt9OwogIChyZW1vdGUgfHwgW10pLmZvckVhY2goZnVuY3Rpb24gKHApIHsgaWYgKHAgJiYgcC5waWNrX2lkKSBtYXBbcC5waWNrX2lkXSA9IHA7IH0pOwogIChsb2NhbCB8fCBbXSkuZm9yRWFjaChmdW5jdGlvbiAocCkgeyBpZiAocCAmJiBwLnBpY2tfaWQpIG1hcFtwLnBpY2tfaWRdID0gbWVyZ2VQaWNrKHAsIG1hcFtwLnBpY2tfaWRdKTsgfSk7CiAgcmV0dXJuIGRlZHVwZUxlZGdlcihPYmplY3Qua2V5cyhtYXApLm1hcChmdW5jdGlvbiAoaykgeyByZXR1cm4gbWFwW2tdOyB9KSk7Cn0KCi8vIC0tLS0tLS0tLS0gcnVuIC0tLS0tLS0tLS0KY29uc3QgaHRtbCA9IGZzLnJlYWRGaWxlU3luYyhBUFAsICd1dGY4Jyk7CmNvbnN0IHNjcmlwdCA9IChodG1sLm1hdGNoKC88c2NyaXB0PihbXHNcU10qPyk8XC9zY3JpcHQ+LykgfHwgW10pWzFdOwppZiAoIXNjcmlwdCkgZmFpbChgQ291bGQgbm90IGZpbmQgdGhlIGFwcCBzY3JpcHQgaW4gJHtBUFB9LmApOwpuZXcgRnVuY3Rpb24oc2NyaXB0KSgpOwpjb25zdCBIID0gZ2xvYmFsVGhpcy5DQkJfSEVBRExFU1M7CmlmICghSCkgZmFpbChgJHtBUFB9IGlzIG9sZGVyIHRoYW4gdjguNC4wIGFuZCBoYXMgbm8gaGVhZGxlc3MgZW5naW5lLiBJbnN0YWxsIHY4LjQuMCBvciBsYXRlci5gKTsKCmNvbnN0IHNwb3J0cyA9IGF3YWl0IHJlYWxGZXRjaChgaHR0cHM6Ly9hcGkudGhlLW9kZHMtYXBpLmNvbS92NC9zcG9ydHMvP2FwaUtleT0ke2VuY29kZVVSSUNvbXBvbmVudChlbnYuT0REU19BUElfS0VZKX1gKTsgLy8gZnJlZSBjYWxsCmlmICghc3BvcnRzLm9rKSBmYWlsKGBPZGRzIEFQSSBrZXkgY2hlY2sgZmFpbGVkOiBIVFRQICR7c3BvcnRzLnN0YXR1c31gKTsKY29uc3QgcmVtYWluaW5nID0gTnVtYmVyKHNwb3J0cy5oZWFkZXJzLmdldCgneC1yZXF1ZXN0cy1yZW1haW5pbmcnKSk7CmNvbnN0IG5lZWQgPSBNT0RFID09PSAnc25hcHNob3QnID8gUkVTRVJWRSA6IE1hdGgucm91bmQoUkVTRVJWRSAvIDIpOwpjb25zb2xlLmxvZyhgRW5naW5lICR7SC52ZXJzaW9ufSB8IG1vZGUgJHtNT0RFfSB8IE9kZHMgQVBJIGNyZWRpdHMgbGVmdCAke3JlbWFpbmluZ30gKHRoaXMgbW9kZSBuZWVkcyA+ICR7bmVlZH0pYCk7Cgpjb25zdCBiZWZvcmUgPSBhd2FpdCByZWFkTGVkZ2VyKCk7CkguaW5pdCh7IHNldHRpbmdzOiBiZWZvcmUuZGF0YS5zZXR0aW5ncywgcmF0aW5nczogYmVmb3JlLmRhdGEucmF0aW5ncywgcGlja3M6IGJlZm9yZS5kYXRhLnBpY2tzIHx8IFtdLCBncm91bmQ6IGJlZm9yZS5kYXRhLmdyb3VuZF9zdGF0cywKICBrZXlzOiB7IG9kZHNBcGlLZXk6IGVudi5PRERTX0FQSV9LRVksIGdlbWluaUFwaUtleTogZW52LkdFTUlOSV9BUElfS0VZIHx8ICcnLCBleGFBcGlLZXk6IGVudi5FWEFfQVBJX0tFWSB8fCAnJyB9IH0pOwoKbGV0IHJhbiA9IGZhbHNlOwppZiAoTnVtYmVyLmlzRmluaXRlKHJlbWFpbmluZykgJiYgcmVtYWluaW5nIDw9IG5lZWQpIGNvbnNvbGUubG9nKGBTa2lwcGluZyAke01PREV9OiBrZWVwaW5nIGNyZWRpdHMgaW4gcmVzZXJ2ZSBmb3IgeW91ciBtYW51YWwgc2NhbnMuYCk7CmVsc2UgaWYgKE1PREUgPT09ICdzY2FuJykgeyBhd2FpdCBILnNjYW4oISFlbnYuR0VNSU5JX0FQSV9LRVkpOyByYW4gPSB0cnVlOyB9CmVsc2UgaWYgKE1PREUgPT09ICdzbmFwc2hvdCcpIHsgcmFuID0gKGF3YWl0IEguc25hcHNob3QoKSkgIT09IG51bGw7IH0KZWxzZSBpZiAoTU9ERSA9PT0gJ2dyYWRlJykgeyBhd2FpdCBILmdyYWRlKCk7IHJhbiA9IHRydWU7IH0KY29uc3QgbG9ncyA9IEgubG9ncygpOwpsb2dzLmZvckVhY2goKGwpID0+IGNvbnNvbGUubG9nKGwpKTsKCmNvbnN0IGF1dG8gPSB7IGxhc3RfbW9kZTogTU9ERSwgbGFzdF9ydW46IG5ldyBEYXRlKCkudG9JU09TdHJpbmcoKSwgcmFuLCBjcmVkaXRzX2xlZnRfYmVmb3JlOiByZW1haW5pbmcsIHZlcnNpb246IEgudmVyc2lvbiwgbG9nOiBsb2dzLnNsaWNlKE1PREUgPT09ICdzY2FuJyA/IC02MCA6IC0yNSkgfTsKY29uc3QgbGFzdFNjYW4gPSBNT0RFID09PSAnc2NhbicgJiYgcmFuICYmIEgubGFzdFNjYW4gPyBILmxhc3RTY2FuKCkgOiBudWxsOwpmb3IgKGxldCBhdHRlbXB0ID0gMDsgYXR0ZW1wdCA8IDQ7IGF0dGVtcHQrKykgewogIGNvbnN0IGN1ciA9IGF0dGVtcHQgPT09IDAgPyBiZWZvcmUgOiBhd2FpdCByZWFkTGVkZ2VyKCk7CiAgY29uc3QgcGlja3MgPSBtZXJnZUxlZGdlcnMoSC5waWNrcygpLCBjdXIuZGF0YS5waWNrcyB8fCBbXSk7CiAgY29uc3QgcGF5bG9hZCA9IE9iamVjdC5hc3NpZ24oe30sIGN1ci5kYXRhLCB7IHNjaGVtYTogJ2NiYl9sZWRnZXJfdjEnLCBzeW5jZWRfYXQ6IG5ldyBEYXRlKCkudG9JU09TdHJpbmcoKSwgcGlja3MsIGF1dG8sIGdyb3VuZF9zdGF0czogSC5ncm91bmQgPyBILmdyb3VuZCgpIDogY3VyLmRhdGEuZ3JvdW5kX3N0YXRzIH0pOwogIGlmIChsYXN0U2NhbikgcGF5bG9hZC5sYXN0X3NjYW4gPSBsYXN0U2NhbjsKICBjb25zdCBib2R5ID0geyBtZXNzYWdlOiBgQXV0byAke01PREV9OiAke3BpY2tzLmxlbmd0aH0gcm93c2AsIGJyYW5jaDogQlJBTkNILCBjb250ZW50OiBCdWZmZXIuZnJvbShKU09OLnN0cmluZ2lmeShwYXlsb2FkKSkudG9TdHJpbmcoJ2Jhc2U2NCcpIH07CiAgaWYgKGN1ci5zaGEpIGJvZHkuc2hhID0gY3VyLnNoYTsKICBjb25zdCByID0gYXdhaXQgcmVhbEZldGNoKGdoVXJsKCdsZWRnZXIuanNvbicpLCB7IG1ldGhvZDogJ1BVVCcsIGhlYWRlcnM6IGdoSGVhZGVycywgYm9keTogSlNPTi5zdHJpbmdpZnkoYm9keSkgfSk7CiAgaWYgKHIub2spIGRvbmUoYGxlZGdlci5qc29uIHVwZGF0ZWQgKCR7cGlja3MubGVuZ3RofSByb3dzKS5gKTsKICBpZiAoci5zdGF0dXMgIT09IDQwOSAmJiByLnN0YXR1cyAhPT0gNDIyKSB0aHJvdyBuZXcgRXJyb3IoYEdpdEh1YiBQVVQgbGVkZ2VyLmpzb24gSFRUUCAke3Iuc3RhdHVzfTogJHsoYXdhaXQgci50ZXh0KCkpLnNsaWNlKDAsIDIwMCl9YCk7CiAgY29uc29sZS5sb2coJ2xlZGdlci5qc29uIGNoYW5nZWQgZHVyaW5nIHRoZSBydW46IG1lcmdpbmcgYWdhaW4uLi4nKTsKfQp0aHJvdyBuZXcgRXJyb3IoJ0NvdWxkIG5vdCBzYXZlIGxlZGdlci5qc29uIGFmdGVyIDQgdHJpZXMuJyk7Cg==', AUTO_WF_B64 = 'IyBDQkIgRGVlcCBFZGdlIGF1dG8tcnVuLiBUaW1lcyBhcmUgVVMgRWFzdGVybiAoc3RhbmRhcmQgdGltZSk7IEdpdEh1YiBtYXkgc3RhcnQgcnVucyBhIGZldyBtaW51dGVzIGxhdGUuCm5hbWU6IENCQiBhdXRvLXJ1bgpvbjoKICBzY2hlZHVsZToKICAgICMgT2RkIG1pbnV0ZXMgb24gcHVycG9zZTogR2l0SHViIGRlbGF5cyBydW5zIG1vc3QgYXQgOjAwIGFuZCA6MzAuIFJ1bnMgY2FuIHN0aWxsIHN0YXJ0IHVwIHRvIH4xaCBsYXRlLgogICAgLSBjcm9uOiAnMTcgMTIgKiAqIConICAgICMgNzoxNyBBTSBFVCAgIGdyYWRlIGxhc3QgbmlnaHQncyBnYW1lcwogICAgLSBjcm9uOiAnMjMgMTUgKiAqIConICAgICMgMTA6MjMgQU0gRVQgIHNjYW4gdG9kYXkncyBzbGF0ZSAoKyBHZW1pbmkgbmV3cyBjaGVjaykKICAgIC0gY3JvbjogJzQ3IDE2ICogKiAwLDYnICAjIDExOjQ3IEFNIEVUICBjbG9zaW5nIGxpbmVzICh3ZWVrZW5kcykKICAgIC0gY3JvbjogJzQ3IDE4ICogKiAwLDYnICAjIDE6NDcgUE0gRVQgICBjbG9zaW5nIGxpbmVzICh3ZWVrZW5kcykKICAgIC0gY3JvbjogJzQ3IDIyICogKiAqJyAgICAjIDU6NDcgUE0gRVQgICBjbG9zaW5nIGxpbmVzICg3IFBNIHRpcHMpCiAgICAtIGNyb246ICc0NyAwICogKiAqJyAgICAgIyA3OjQ3IFBNIEVUICAgY2xvc2luZyBsaW5lcyAoOSBQTSB0aXBzKQogIHdvcmtmbG93X2Rpc3BhdGNoOgogICAgaW5wdXRzOgogICAgICBtb2RlOgogICAgICAgIGRlc2NyaXB0aW9uOiBXaGF0IHRvIHJ1bgogICAgICAgIHR5cGU6IGNob2ljZQogICAgICAgIG9wdGlvbnM6IFtzY2FuLCBzbmFwc2hvdCwgZ3JhZGVdCiAgICAgICAgZGVmYXVsdDogc2NhbgpwZXJtaXNzaW9uczoKICBjb250ZW50czogd3JpdGUKY29uY3VycmVuY3k6CiAgZ3JvdXA6IGNiYi1hdXRvCiAgY2FuY2VsLWluLXByb2dyZXNzOiBmYWxzZQpqb2JzOgogIHJ1bjoKICAgIHJ1bnMtb246IHVidW50dS1sYXRlc3QKICAgIHRpbWVvdXQtbWludXRlczogMTUKICAgIHN0ZXBzOgogICAgICAtIHVzZXM6IGFjdGlvbnMvY2hlY2tvdXRAdjUKICAgICAgLSB1c2VzOiBhY3Rpb25zL3NldHVwLW5vZGVAdjUKICAgICAgICB3aXRoOgogICAgICAgICAgbm9kZS12ZXJzaW9uOiAyMgogICAgICAtIG5hbWU6IFJ1biBlbmdpbmUKICAgICAgICBlbnY6CiAgICAgICAgICBPRERTX0FQSV9LRVk6ICR7eyBzZWNyZXRzLk9ERFNfQVBJX0tFWSB9fQogICAgICAgICAgR0VNSU5JX0FQSV9LRVk6ICR7eyBzZWNyZXRzLkdFTUlOSV9BUElfS0VZIH19CiAgICAgICAgICBFWEFfQVBJX0tFWTogJHt7IHNlY3JldHMuRVhBX0FQSV9LRVkgfX0KICAgICAgICAgIFRaOiBBbWVyaWNhL05ld19Zb3JrCiAgICAgICAgICBHSVRIVUJfVE9LRU46ICR7eyBzZWNyZXRzLkdJVEhVQl9UT0tFTiB9fQogICAgICAgICAgU0NIRURVTEU6ICR7eyBnaXRodWIuZXZlbnQuc2NoZWR1bGUgfX0KICAgICAgICAgIE1PREVfSU5QVVQ6ICR7eyBpbnB1dHMubW9kZSB9fQogICAgICAgICAgQ1JFRElUX1JFU0VSVkU6ICcxMDAnCiAgICAgICAgcnVuOiBub2RlIGF1dG8vcnVuLm1qcwo=';
       var KEYS_KEY = 'cbb_keys_v1';               // keys live apart from other settings so nothing else can overwrite them
       var KEY_FIELDS = ['oddsApiKey', 'geminiApiKey', 'githubPat', 'exaApiKey'];
       var SCOUT_MODEL_CHAIN = ['gemini-3.8-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
@@ -1673,24 +1672,25 @@
       }
       function shareableSettings() { var o = Object.assign({}, S); KEY_FIELDS.forEach(function (k) { delete o[k]; }); return o; }
       function ledgerSig(arr) { return (arr || []).map(function (p) { return p.pick_id + '|' + p.updated_at + '|' + p.status; }).sort().join('\n'); }
-      async function syncLedgerWithGitHub(silent) {
+      async function syncLedgerWithGitHub(silent, preText) {
         var repo = String(S.githubRepo || '').trim(), branch = String(S.githubBranch || 'main').trim();
         if (!S.githubPat || repo.indexOf('/') === -1) { if (!silent) { toast('Add GitHub repo and token in Settings.', 'warn'); switchMainTab('viewSettings'); } return false; }
         if (!silent) showLedgerStatus('Syncing ledger.json with ' + repo + '...');
         var url = 'https://api.github.com/repos/' + repo + '/contents/ledger.json';
         for (var attempt = 0; attempt < 3; attempt++) {
           try {
-            var sha = '', remote = {};
-            var g = await fetch(url + '?ref=' + encodeURIComponent(branch), { headers: ghHeaders(), cache: 'no-store' });
-            if (g.ok) {
-              var gj = await g.json(); sha = gj.sha || '';
-              var raw = gj.content ? fromBase64Utf8(gj.content) : '';
-              if (!raw && gj.download_url) raw = await (await fetch(gj.download_url, { headers: ghHeaders(), cache: 'no-store' })).text();   // > 1 MB
-              remote = raw ? JSON.parse(raw) : {}; if (Array.isArray(remote)) remote = { picks: remote };
-            } else if (g.status !== 404) throw new Error('GitHub GET HTTP ' + g.status);
+            var sha = '', remote = {}, raw = '';
+            if (attempt === 0 && preText) raw = preText;
+            else {
+              var rh = ghHeaders(); rh.Accept = 'application/vnd.github.raw+json'; delete rh['Content-Type'];
+              var g = await fetch(url + '?ref=' + encodeURIComponent(branch), { headers: rh, cache: 'no-store' });   // raw: one request, no base64, fine above 1 MB
+              if (g.ok) raw = await g.text(); else if (g.status !== 404) throw new Error('GitHub GET HTTP ' + g.status);
+            }
+            remote = raw ? JSON.parse(raw) : {}; if (Array.isArray(remote)) remote = { picks: remote };
             var remotePicks = (remote.picks || []).map(upgradeLegacy);
+            var beforeSig = ledgerSig(state.ledger);
             state.ledger = mergeLedgers(state.ledger, remotePicks);
-            saveLedger(); renderLedger(); renderLearn();
+            if (ledgerSig(state.ledger) !== beforeSig) { saveLedger(); renderLedger(); renderLearn(); }
             if (remote.auto) { state.meta.auto = remote.auto; saveMeta(); renderAutoStatus(); }
             // Show the newest scan from GitHub (auto-run or Full Scan) if it's from today and newer than this phone's.
             var ls = remote.last_scan;
@@ -1703,6 +1703,8 @@
             var changed = ledgerSig(state.ledger) !== ledgerSig(remotePicks) || JSON.stringify(settings) !== JSON.stringify(remote.settings || null) || JSON.stringify(ratings) !== JSON.stringify(remote.ratings || null);
             if (changed) {
               var body = Object.assign({}, remote, { schema: LEDGER_KEY, build: BUILD_VERSION, synced_at: new Date().toISOString(), picks: state.ledger, settings: settings, ratings: ratings });
+              var mh = await fetch(url + '?ref=' + encodeURIComponent(branch), { headers: ghHeaders(), cache: 'no-store' });   // metadata only (content is left out above 1 MB): the sha GitHub needs
+              if (mh.ok) sha = (await mh.json()).sha || ''; else if (mh.status !== 404) throw new Error('GitHub GET HTTP ' + mh.status);
               var payload = { message: 'Sync ledger (' + state.ledger.length + ' rows) ' + BUILD_VERSION, branch: branch, content: toBase64Utf8(JSON.stringify(body)) };
               if (sha) payload.sha = sha;
               var p = await fetch(url, { method: 'PUT', headers: ghHeaders(), body: JSON.stringify(payload) });
@@ -1735,24 +1737,9 @@
         await ghPutFile(path, content, message, cur && cur.sha); return 'written';
       }
       async function ensureIconInRepo() { /* v9.6: app icon ships as files in the repo (icon.svg, apple-touch-icon.png); nothing to upload */ }
-      async function setupAutoRun() {
+      async function setupAutoRun() {   // v10.11: the old CBB auto-run was retired on Dec 12; the scanner jobs run on their own
         var out = $('autoOut'); out.classList.remove('hidden');
-        if (!ghReady(out)) return;
-        try {
-          out.textContent = 'Writing auto/run.mjs...';
-          await ghPutRaw('auto/run.mjs', fromBase64Utf8(AUTO_RUN_B64), 'Auto-run engine ' + BUILD_VERSION);
-          out.textContent = 'Writing .github/workflows/cbb-auto.yml...';
-          try { await ghPutRaw('.github/workflows/cbb-auto.yml', fromBase64Utf8(AUTO_WF_B64), 'Auto-run schedule'); }
-          catch (e) {
-            out.innerHTML = 'auto/run.mjs is in your repo, but your token is not allowed to create workflow files.<br><br>Either give the token <strong>Workflows: Read and write</strong> and tap Set up again, or on github.com tap <strong>Add file &rarr; Create new file</strong>, name it <span class="mono">.github/workflows/cbb-auto.yml</span>, and paste the text copied to your clipboard.';
-            await copyClipboard(fromBase64Utf8(AUTO_WF_B64)); return;
-          }
-          await syncLedgerWithGitHub(true);   // shares your current settings with the runner
-          var secretsUrl = 'https://github.com/' + String(S.githubRepo).trim() + '/settings/secrets/actions/new';
-          out.innerHTML = '<strong>Almost done: add your two keys as GitHub secrets</strong> (one time):<br>1. Open <a href="' + esc(secretsUrl) + '" target="_blank" rel="noopener">' + esc(secretsUrl) + '</a><br>' +
-            '2. Name <span class="mono">ODDS_API_KEY</span>, paste your Odds API key, tap Add secret.<br>3. Again with name <span class="mono">GEMINI_API_KEY</span> and your Gemini key.<br><br>Then tap "Run a scan on GitHub now" to test it.';
-          $('autoPill').textContent = 'Set up'; $('autoPill').className = 'pill pill-cyan';
-        } catch (e) { out.textContent = 'Setup failed: ' + e.message; }
+        out.textContent = 'The old CBB auto-run was retired on Dec 12. The scanner, FantasyPros and test jobs already run on GitHub by themselves; nothing to set up.';
       }
       // ==================== FULL SCAN ON GITHUB ====================
       // Exa news search only works off-phone, and iPhones pause web apps in the background,
@@ -1868,6 +1855,20 @@
         return true;
       }
       function ghUrl(path) { return 'https://api.github.com/repos/' + String(S.githubRepo).trim() + '/contents/' + path.split('/').map(encodeURIComponent).join('/'); }
+      // Read-only fetch for data files: raw contents in one request (no base64, works above 1 MB), and 'no-cache' lets the phone
+      // revalidate with GitHub's ETag, so a file that hasn't changed comes back as a tiny 304 instead of a full download.
+      var ghRawMemo = {};
+      async function ghRaw(path, ref) {
+        ref = ref || S.githubBranch || 'main';
+        var h = ghHeaders(); h.Accept = 'application/vnd.github.raw+json'; delete h['Content-Type'];
+        var r = await fetch(ghUrl(path) + '?ref=' + encodeURIComponent(ref), { headers: h, cache: 'no-cache' });
+        if (r.status === 404) return { data: null, text: '', same: false };
+        if (!r.ok) throw new Error('GitHub GET ' + path + ' HTTP ' + r.status);
+        var text = await r.text(), key = path + '@' + ref, m = ghRawMemo[key];
+        if (m && m.text === text) return { data: m.data, text: text, same: true };
+        var data = text ? JSON.parse(text) : null; ghRawMemo[key] = { text: text, data: data };
+        return { data: data, text: text, same: false };
+      }
       async function ghGetFile(path) {
         var r = await fetch(ghUrl(path) + '?ref=' + encodeURIComponent(S.githubBranch || 'main') + '&t=' + Date.now(), { headers: ghHeaders(), cache: 'no-store' });
         if (r.status === 404) return null;
@@ -1907,7 +1908,6 @@
           out.textContent = '3/3 Publishing ' + info.version + '...';
           var res = await ghPutFile(path, info.html, (label === 'rollback' ? 'Roll back to ' : 'Install ') + 'CBB Deep Edge Engine ' + info.version, cur && cur.sha);
           var commit = String(res.commit && res.commit.sha || '').slice(0, 7);
-          try { var rm = info.html.match(/AUTO_RUN_B64 = '([A-Za-z0-9+\/=]+)'/); var hasRunner = await ghGetFile('auto/run.mjs'); if (rm && hasRunner && hasRunner.content !== fromBase64Utf8(rm[1])) { out.textContent = 'Updating the auto-runner...'; await ghPutFile('auto/run.mjs', fromBase64Utf8(rm[1]), 'Auto-run engine ' + info.version, hasRunner.sha); } } catch (e) {}
           try { localStorage.setItem('cbb_last_install', JSON.stringify({ version: info.version, from: BUILD_VERSION, commit: commit, at: new Date().toISOString() })); } catch (e) {}
           out.textContent = 'Done: ' + info.version + ' is on GitHub (commit ' + commit + '). GitHub Pages refreshes in about a minute; switching this screen now.';
           toast('Installed ' + info.version);
@@ -2489,7 +2489,7 @@
         document.querySelectorAll('.main-tab-btn').forEach(function (b) { b.addEventListener('click', function () { switchMainTab(b.getAttribute('data-main-tab')); }); });
         if ($('btnEvRefresh')) $('btnEvRefresh').addEventListener('click', function () { renderEv(true); });
         if ($('btnEvOff')) $('btnEvOff').addEventListener('click', function () { S.evMode = 0; saveSettings(); syncInputs(); switchMainTab('viewScanner'); toast('+EV tab off. Turn it back on in Settings.'); });
-        if (S.evMode && S.githubPat) setTimeout(function () { renderEv(true); }, 2500);
+        if (S.evMode && S.githubPat) setTimeout(function () { if (!nuOn()) renderEv(true); }, 2500);   // classic screen only; the new look loads these itself
         document.querySelectorAll('.sub-tab-btn').forEach(function (b) { b.addEventListener('click', function () { switchSubTab(b.getAttribute('data-sub-tab')); }); });
         $('btnDismissFatal').addEventListener('click', function () { $('fatalBanner').classList.add('hidden'); });
         $('btnDismissUpdate').addEventListener('click', function () { $('updateBanner').classList.add('hidden'); });
@@ -2725,8 +2725,8 @@
       }
       async function nuPullChecks() {
         try {
-          var f = await ghGetFile('bet_checks.json'); if (!f || !f.content) return;
-          var remote = JSON.parse(f.content).checks || {}, local = nuChecks(), changed = false;
+          var f = await ghRaw('bet_checks.json'); if (!f.data || f.same) return;
+          var remote = f.data.checks || {}, local = nuChecks(), changed = false;
           Object.keys(remote).forEach(function (k) { if (!local[k] || String(remote[k].updated_at || '') > String(local[k].updated_at || '')) { local[k] = remote[k]; changed = true; } });
           if (changed) { nuSaveChecks(local); nuRenderSafe(); }
         } catch (e) { console.log('nu checks pull', e.message); }
@@ -3314,9 +3314,10 @@
       }
       // Keep the phone on the newest build: compare with GitHub and offer a cache-busting reload.
       async function nuCheckVersion() {
+        if (Date.now() - (nuCheckVersion.at || 0) < 10 * 60e3) return; nuCheckVersion.at = Date.now();
         try {
           var repo = String(S.githubRepo || 'Random228967/Cbb-').trim(), br = S.githubBranch || 'main';
-          var r = await fetch('https://raw.githubusercontent.com/' + repo + '/' + br + '/index.html?t=' + Date.now(), { cache: 'no-store' });
+          var r = await fetch('https://raw.githubusercontent.com/' + repo + '/' + br + '/index.html', { cache: 'no-cache' });   // ETag revalidation: ~0 KB when unchanged
           if (!r.ok) return;
           var m = (await r.text()).match(/data-build="(v\d+\.\d+\.\d+)"/);
           if (m && cmpVer(m[1], BUILD_VERSION) > 0 && $('nuUpdBar')) { $('nuUpdBar').style.display = 'block'; $('nuUpdBar').setAttribute('data-v', m[1]); $('nuUpdBar').textContent = 'New version ' + m[1] + ' ready · tap to update'; }
@@ -3339,9 +3340,9 @@
         }
         if (nuLoading) return nuLoading;
         nuLoading = (async function () {
-          var get = function (f) { return ghGetFile(f).then(function (x) { return x && x.content ? JSON.parse(x.content) : null; }).catch(function (e) { console.log('nu ' + f, e.message); return undefined; }); };
-          var hb = fetch(ghUrl('status/ev_scan.json') + '?ref=odds-data', { headers: ghHeaders(), cache: 'no-store' })
-            .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j && j.content ? JSON.parse(fromBase64Utf8(j.content)) : null; }).catch(function () { return undefined; });
+          var fresh = 0;
+          var get = function (f, ref) { return ghRaw(f, ref).then(function (x) { if (!x.same) fresh++; return x.data; }).catch(function (e) { console.log('nu ' + f, e.message); return undefined; }); };
+          var hb = get('status/ev_scan.json', 'odds-data');
           var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json'), get('ev_testbooks_ledger.json'), get('fp_today.json'), get('fp_ledger.json'), get('live_tests_ledger.json')]);
           if (res[4]) state.nuDeriv = res[4];
           if (res[5]) state.nuProps = res[5];
@@ -3349,6 +3350,7 @@
           if (res[7]) state.nuFp = res[7];
           if (res[8]) state.nuFpLed = res[8];
           if (res[9]) state.nuLive = res[9];
+          if (!fresh && state.nuEv) { nuRenderSafe(); nuPullChecks(); return; }   // nothing changed on GitHub: no parsing or saving, just refresh the clock text
           try { nuRenderFp(); } catch (e) {}
           if (res[0] !== undefined) state.nuEv = res[0] || { picks: [] };
           if (res[1] !== undefined) state.nuPin = res[1];
@@ -3356,10 +3358,18 @@
           if (res[3] !== undefined && res[3]) state.nuHb = res[3];
           nuCacheSave(); nuRenderSafe();                         // scanner numbers on screen now
           nuPullChecks();
-          if (!state.running && S.githubPat) { try { await syncLedgerWithGitHub(true); } catch (e) { console.log('nu cbb sync', e.message); } }
-          nuRenderSafe();
+          if (!state.running && S.githubPat) { try { if (await nuLedgerSyncIfChanged()) nuRenderSafe(); } catch (e) { console.log('nu cbb sync', e.message); } }
         })();
         try { await nuLoading; } finally { nuLoading = null; }
+      }
+      // The old CBB ledger (1.3 MB) is only synced when GitHub's copy or this phone's copy actually changed.
+      function nuLocalSig() { return ledgerSig(state.ledger).length + ':' + (state.ledger || []).reduce(function (m, p) { return String(p.updated_at || '') > m ? String(p.updated_at) : m; }, '') + ':' + JSON.stringify(shareableSettings()).length; }
+      async function nuLedgerSyncIfChanged() {
+        var r = await ghRaw('ledger.json'), sig = nuLocalSig();
+        if (r.same && sig === nuLedgerSyncIfChanged.sig) return false;
+        var ok = await syncLedgerWithGitHub(true, r.text);
+        if (ok) nuLedgerSyncIfChanged.sig = nuLocalSig();
+        return true;
       }
       function nuAgo(iso) {
         var t = new Date(iso).getTime(); if (!isFinite(t)) return '';
