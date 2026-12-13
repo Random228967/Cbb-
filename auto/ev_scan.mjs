@@ -643,14 +643,20 @@ if (ODDS_KEY && !DRY && freshT.length && NOTIFY.alerts !== 'paused') try {
   console.log(`test books: ${freshT.length} new, ${freshT.filter((p) => p.counted).length} would have been bets`);
 } catch (e) { console.log('test books check error:', e.message); }
 // Sizing (approved Dec 13): flat 1u (½u small) until 300 real bets are graded, then quarter-Kelly on notify.json bankroll_u (default 100u),
-// from the live edge vs Pinnacle, rounded to ¼u, between ¼u and 2u. Quarter-Kelly cut the simulated drawdown from 23% to 10%.
+// from the live edge vs Pinnacle, rounded to ½u ($5 steps: natural-looking stakes, per the advantage-betting compendium's account-longevity advice),
+// between ½u and 2u, and at most 10u staked per ET day (then ½u). Quarter-Kelly cut the simulated drawdown from 23% to 10%.
 const KELLY_AFTER = Number(NOTIFY.kelly_after || 300), BANK_U = Number(NOTIFY.bankroll_u || 100), ML_CAP = Number(NOTIFY.college_ml_cap || 300);
+const DAY_CAP_U = Number(NOTIFY.day_cap_u || 10);
+const etDayOf = (t) => ymd(new Date(new Date(t).toLocaleString('en-US', { timeZone: 'America/New_York' })));
+let dayStaked = (() => { let u = 0; for (const x of [...picks, ...ppicks]) if (x.bet && x.alerted_at && etDayOf(x.alerted_at) === etDay && isFinite(x.stake_u)) u += Number(x.stake_u); return u / 2; })();   // c and p ledgers both hold each bet
 const gradedBets = (() => { const s = new Set(); for (const x of [...picks, ...ppicks]) if (x.bet && ['WIN', 'LOSS', 'PUSH'].includes(x.status)) s.add(`${x.commence_time}|${x.selection}`); return s.size; })();
 function stakeFor(kind, priceAm, pinP) {
   const flat = kind === 'small' ? 0.5 : 1;
   if (gradedBets < KELLY_AFTER || !(pinP > 0)) return { u: flat, sizing: 'flat' };
   const d = dec(priceAm), f = Math.max(0, (pinP * d - 1) / (d - 1));
-  const u = Math.min(2, Math.max(0.25, Math.round(0.25 * f * BANK_U * (kind === 'small' ? 0.5 : 1) * 4) / 4));
+  let u = Math.min(2, Math.max(0.5, Math.round(0.25 * f * BANK_U * (kind === 'small' ? 0.5 : 1) * 2) / 2));
+  if (dayStaked + u > DAY_CAP_U) u = 0.5;
+  dayStaked += u;
   return { u, sizing: 'kelly' };
 }
 const betList = [];

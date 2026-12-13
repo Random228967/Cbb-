@@ -1,6 +1,8 @@
 // Live tests approved Dec 13, 2026 (free data only, never bets, never alerts):
 //   nfl_wind  : Under at DraftKings when the Open-Meteo FORECAST at an outdoor kickoff is 10+ mph wind or 25+ mph gusts.
 //               Backtest (actual wind, 2018-26): unders 58.8%, n=422.
+//   nfl_teaser: Wong teaser underdog legs: closing-ish DraftKings spread +1.5 to +2.5, teased 6 points to +7.5/+8.5. Backtest (2018-26):
+//               legs won 73-84% every season (avg 77.8%, n=510); break-even is 73.85% per leg at -120. Logged as legs, graded at the teased line.
 //   nhl_goalie: confirmed starter (ESPN probables) has made < 35% of his team's starts (NHL API, 10+ team games) and the other
 //               team's starter 50%+: back the other team's moneyline at DraftKings. Backtest: +8.6% ROI, n=1,297 (with caveats).
 // MODE=scan logs new picks into live_tests_ledger.json; MODE=grade grades finished games from ESPN and records the DraftKings close.
@@ -25,6 +27,7 @@ async function dkOdds(sp, lg, id) {
   const pick = (side, k) => { const t = it[side] || {}; return am(t[k]?.moneyLine?.american ?? (k === 'current' ? t.moneyLine : null)); };
   const tot = (k) => { const t = it[k] || {}; return { total: am(t.total?.american ?? t.total?.alternateDisplayValue), over: am(t.over?.american), under: am(t.under?.american) }; };
   return { provider: it.provider?.name, ml_home: pick('homeTeamOdds', 'current'), ml_away: pick('awayTeamOdds', 'current'), cur: tot('current'), close: tot('close'),
+    spread_home: it.spread != null ? Number(it.spread) : null,
     ml_home_close: pick('homeTeamOdds', 'close'), ml_away_close: pick('awayTeamOdds', 'close'), total_now: it.overUnder != null ? Number(it.overUnder) : null, under_odds: am(it.underOdds) };
 }
 async function pinGames(sportId, name) {
@@ -79,6 +82,20 @@ async function scanWind() {
 }
 
 const NHL_ABBR = { NJ: 'NJD', TB: 'TBL', LA: 'LAK', SJ: 'SJS', UTAH: 'UTA' };
+async function scanTeasers() {
+  const now = Date.now(), sb = await J('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard'); let n = 0;
+  for (const ev of sb?.events || []) {
+    const c = ev.competitions?.[0] || {}, t = new Date(ev.date).getTime(), id = `nfl_teaser_${ev.id}`;
+    if (ev.status?.type?.state !== 'pre' || t < now + 10 * 60e3 || t > now + 8 * 3600e3 || have.has(id)) continue;
+    const dk = await dkOdds('football', 'nfl', ev.id); const hs = dk?.spread_home; if (hs == null) continue;
+    const dogSide = hs > 0 ? 'home' : 'away', L = Math.abs(hs); if (!(L >= 1.5 && L <= 2.5)) continue;
+    const team = (s) => (c.competitors || []).find((x) => x.homeAway === s)?.team?.displayName;
+    led.picks.push({ pick_id: id, test: 'nfl_teaser', sport: 'NFL', event_id: ev.id, game: `${team('away')} @ ${team('home')}`, commence_time: ev.date, side: dogSide,
+      selection: `${team(dogSide)} +${L + 6} (teaser leg from +${L})`, line: L, teased: L + 6, price: null, book: 'DraftKings', logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0 });
+    have.add(id); n++;
+  }
+  console.log(`nfl_teaser: ${n} underdog legs logged`);
+}
 async function scanGoalies() {
   const now = Date.now(), sb = { events: [] };
   for (const off of [-5 * 3600e3, 19 * 3600e3]) { const j = await J(`https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=${ymd(new Date(now + off))}`); for (const e of j?.events || []) if (!sb.events.some((x) => x.id === e.id)) sb.events.push(e); }
@@ -128,7 +145,10 @@ async function grade() {
     const sc = (side) => Number((comp.competitors || []).find((x) => x.homeAway === side)?.score);
     const H = sc('home'), A = sc('away'); p.score = `${A}-${H}`;
     const dk = await dkOdds(sp, lg, p.event_id);
-    if (p.test === 'nfl_wind') {
+    if (p.test === 'nfl_teaser') {
+      const dm = p.side === 'home' ? H - A : A - H; p.status = dm + p.teased > 0 ? 'WIN' : dm + p.teased < 0 ? 'LOSS' : 'PUSH';
+      p.pnl = 0; p.graded_at = new Date().toISOString(); g++; continue;   // legs: tracked as a win rate (needs 73.85%+ at -120)
+    } else if (p.test === 'nfl_wind') {
       const tot = H + A; p.result_total = tot; p.status = tot < p.line ? 'WIN' : tot > p.line ? 'LOSS' : 'PUSH';
       if (dk?.close?.total != null) { p.close_total = dk.close.total; p.clv_pts = Number((p.line - dk.close.total).toFixed(1)); }
     } else {
@@ -141,8 +161,8 @@ async function grade() {
   console.log(`graded ${g}`);
 }
 
-if (MODE === 'grade') await grade(); else { await scanWind(); await scanGoalies(); }
+if (MODE === 'grade') await grade(); else { await scanWind(); await scanTeasers(); await scanGoalies(); }
 led.updated_at = new Date().toISOString();
 fs.writeFileSync(FILE, JSON.stringify(led, null, 1));
 const rec = (t) => { const x = led.picks.filter((p) => p.test === t), w = x.filter((p) => p.status === 'WIN').length, l = x.filter((p) => p.status === 'LOSS').length; return `${t} ${w}-${l} (${x.reduce((s, p) => s + (p.pnl || 0), 0).toFixed(2)}u), ${x.filter((p) => p.status === 'OPEN').length} open`; };
-console.log(rec('nfl_wind'), '|', rec('nhl_goalie'));
+console.log(rec('nfl_wind'), '|', rec('nfl_teaser'), '|', rec('nhl_goalie'));
