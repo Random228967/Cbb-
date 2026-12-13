@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T03:35:18.232Z",
+ "updated_at": "2026-12-13T03:35:20.871Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -67,8 +67,8 @@
    "pick_id": "ev_NCAAB_392281_t_over"
   },
   "ev|NCAAB_390915_m_away": {
-   "placed_at": "2026-12-13T03:35:16.834Z",
-   "updated_at": "2026-12-13T03:35:16.834Z",
+   "placed_at": null,
+   "updated_at": "2026-12-13T03:35:19.473Z",
    "selection": "East Carolina Pirates ML",
    "book": "draftkings",
    "price": 229,
