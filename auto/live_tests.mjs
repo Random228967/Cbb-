@@ -1,0 +1,147 @@
+// Live tests approved Dec 13, 2026 (free data only, never bets, never alerts):
+//   nfl_wind  : Under at DraftKings when the Open-Meteo FORECAST at an outdoor kickoff is 10+ mph wind or 25+ mph gusts.
+//               Backtest (actual wind, 2018-26): unders 58.8%, n=422.
+//   nhl_goalie: confirmed starter (ESPN probables) has made < 35% of his team's starts (NHL API, 10+ team games) and the other
+//               team's starter 50%+: back the other team's moneyline at DraftKings. Backtest: +8.6% ROI, n=1,297 (with caveats).
+// MODE=scan logs new picks into live_tests_ledger.json; MODE=grade grades finished games from ESPN and records the DraftKings close.
+import fs from 'node:fs';
+const MODE = process.env.MODE || 'scan', FILE = 'live_tests_ledger.json';
+const UA = { 'user-agent': 'Mozilla/5.0 (Deep Edge research)', accept: 'application/json' };
+const PIN = 'https://guest.api.arcadia.pinnacle.com/0.1', PH = { ...UA, origin: 'https://www.pinnacle.com', referer: 'https://www.pinnacle.com/' };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function J(u, h = UA) { for (let i = 0; i < 3; i++) { try { const r = await fetch(u, { headers: h }); if (r.status === 404) return null; if (r.ok) return await r.json(); } catch (e) {} await sleep(1200 * (i + 1)); } return null; }
+const imp = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100)), dec = (o) => (o > 0 ? 1 + o / 100 : 1 + 100 / -o);
+const am = (x) => { if (x == null) return null; const s = String(x).trim().replace('+', '').toUpperCase(); if (s === 'EVEN' || s === 'EV') return 100; const v = Number(s); return Number.isFinite(v) ? v : null; };
+const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, '');
+const led = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : { schema: 'live_tests_v1', note: 'Free live tests (Dec 13, 2026). Never bets. nfl_wind: forecast wind unders; nhl_goalie: fade teams starting a backup goalie.', picks: [] };
+const have = new Set(led.picks.map((p) => p.pick_id));
+const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+
+// DraftKings line from ESPN's odds feed: current (pre-game) or close (graded)
+async function dkOdds(sp, lg, id) {
+  const o = await J(`https://sports.core.api.espn.com/v2/sports/${sp}/leagues/${lg}/events/${id}/competitions/${id}/odds?limit=50`);
+  const items = o?.items || []; const it = items.find((i) => i.provider?.name === 'DraftKings') || items.find((i) => i.provider?.name === 'ESPN BET') || items[0];
+  if (!it) return null;
+  const pick = (side, k) => { const t = it[side] || {}; return am(t[k]?.moneyLine?.american ?? (k === 'current' ? t.moneyLine : null)); };
+  const tot = (k) => { const t = it[k] || {}; return { total: am(t.total?.american ?? t.total?.alternateDisplayValue), over: am(t.over?.american), under: am(t.under?.american) }; };
+  return { provider: it.provider?.name, ml_home: pick('homeTeamOdds', 'current'), ml_away: pick('awayTeamOdds', 'current'), cur: tot('current'), close: tot('close'),
+    ml_home_close: pick('homeTeamOdds', 'close'), ml_away_close: pick('awayTeamOdds', 'close'), total_now: it.overUnder != null ? Number(it.overUnder) : null, under_odds: am(it.underOdds) };
+}
+async function pinGames(sportId, name) {
+  const lgs = await J(`${PIN}/sports/${sportId}/leagues?all=false`, PH); const lg = (lgs || []).find((x) => x.name === name); if (!lg) return [];
+  const [mus, mks] = await Promise.all([J(`${PIN}/leagues/${lg.id}/matchups`, PH), J(`${PIN}/leagues/${lg.id}/markets/straight`, PH)]);
+  const out = [];
+  for (const m of mus || []) {
+    if (m.type !== 'matchup' || m.parentId || m.isLive) continue;
+    const h = m.participants?.find((p) => p.alignment === 'home'), a = m.participants?.find((p) => p.alignment === 'away'); if (!h || !a) continue;
+    const g = { home: h.name, away: a.name, start: m.startTime };
+    for (const k of mks || []) {
+      if (k.matchupId !== m.id || k.period !== 0 || k.isAlternate) continue;
+      const pr = Object.fromEntries((k.prices || []).map((x) => [x.designation, x]));
+      if (k.type === 'moneyline' && pr.home && pr.away) g.m = [pr.home.price, pr.away.price];
+      if (k.type === 'total' && pr.over && pr.under) g.t = [pr.over.points, pr.over.price, pr.under.price];
+    }
+    out.push(g);
+  }
+  return out;
+}
+const pinFor = (pgs, home, away, t) => pgs.find((g) => Math.abs(new Date(g.start) - new Date(t)) < 6 * 3600e3 && norm(home).includes(norm(g.home).split(' ').pop()) && norm(away).includes(norm(g.away).split(' ').pop()));
+
+async function scanWind() {
+  const now = Date.now(), d0 = new Date(now - 5 * 3600e3);
+  const sb = await J(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${ymd(d0)}-${ymd(new Date(now + 3 * 86400e3))}`);
+  const pins = await pinGames(15, 'NFL'); const geo = new Map(); let n = 0, checked = 0;
+  for (const ev of sb?.events || []) {
+    const c = ev.competitions?.[0] || {}, t = new Date(ev.date).getTime(), id = `nfl_wind_${ev.id}`;
+    if (ev.status?.type?.state !== 'pre' || t < now + 10 * 60e3 || t > now + 8 * 3600e3 || have.has(id)) continue;
+    if (c.venue?.indoor !== false || !c.venue?.address?.city) continue;
+    checked++;
+    const city = c.venue.address.city, state = c.venue.address.state || '';
+    if (!geo.has(city)) { const g = await J(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=10&country_code=US`); geo.set(city, (g?.results || []).find((r) => !state || (r.admin1 || '').toLowerCase().startsWith(state.toLowerCase().slice(0, 4))) || (g?.results || [])[0] || null); }
+    const loc = geo.get(city); if (!loc) continue;
+    const f = await J(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&hourly=wind_speed_10m,wind_gusts_10m,temperature_2m&wind_speed_unit=mph&temperature_unit=fahrenheit&timezone=UTC&forecast_days=4`);
+    const h = f?.hourly; if (!h?.time) continue;
+    const k0 = h.time.findIndex((x) => x.slice(0, 13) === ev.date.slice(0, 13)); if (k0 < 0) continue;
+    const avg = (a) => { const v = [0, 1, 2].map((i) => a[k0 + i]).filter((x) => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
+    const wind = avg(h.wind_speed_10m), gust = avg(h.wind_gusts_10m), temp = avg(h.temperature_2m);
+    const team = (s) => (c.competitors || []).find((x) => x.homeAway === s)?.team?.displayName;
+    console.log(`  ${team('away')} @ ${team('home')} (${city}): forecast wind ${wind?.toFixed(1)} mph, gusts ${gust?.toFixed(1)}`);
+    if (!(wind >= 10 || gust >= 25)) continue;
+    const dk = await dkOdds('football', 'nfl', ev.id); const line = dk?.cur?.total ?? dk?.total_now; if (line == null) continue;
+    const P = pinFor(pins, team('home'), team('away'), ev.date);
+    const pinUnder = P?.t ? imp(P.t[2]) / (imp(P.t[1]) + imp(P.t[2])) : null;
+    led.picks.push({ pick_id: id, test: 'nfl_wind', sport: 'NFL', event_id: ev.id, game: `${team('away')} @ ${team('home')}`, commence_time: ev.date, selection: `Under ${line}`, side: 'under', line,
+      price: dk?.cur?.under ?? dk?.under_odds ?? -110, book: 'DraftKings', pin_total: P?.t?.[0] ?? null, pin_under_fair: pinUnder == null ? null : Number(pinUnder.toFixed(4)),
+      wind: Number(wind.toFixed(1)), gust: gust == null ? null : Number(gust.toFixed(1)), temp: temp == null ? null : Math.round(temp), venue: c.venue.fullName, logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0 });
+    have.add(id); n++;
+  }
+  console.log(`nfl_wind: ${checked} outdoor games checked, ${n} logged`);
+}
+
+const NHL_ABBR = { NJ: 'NJD', TB: 'TBL', LA: 'LAK', SJ: 'SJS', UTAH: 'UTA' };
+async function scanGoalies() {
+  const now = Date.now(), sb = await J(`https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=${ymd(new Date(now - 5 * 3600e3))}-${ymd(new Date(now + 86400e3))}`);
+  const pins = await pinGames(19, 'NHL'), stats = new Map(); let n = 0, confirmed = 0, games = 0;
+  const share = async (abbr, name) => {
+    const a = NHL_ABBR[abbr] || abbr;
+    if (!stats.has(a)) stats.set(a, await J(`https://api-web.nhle.com/v1/club-stats/${a}/now`));
+    const gl = stats.get(a)?.goalies || []; const tot = gl.reduce((s, g) => s + (g.gamesStarted || 0), 0);
+    const last = norm(name).split(' ').pop(), first = norm(name)[0];
+    const g = gl.find((x) => norm(x.lastName?.default) === last && norm(x.firstName?.default)[0] === first) || gl.find((x) => norm(x.lastName?.default) === last);
+    return { gs: g ? g.gamesStarted || 0 : 0, tot, share: tot >= 10 ? (g ? (g.gamesStarted || 0) / tot : 0) : null, found: !!g };
+  };
+  for (const ev of sb?.events || []) {
+    const c = ev.competitions?.[0] || {}, t = new Date(ev.date).getTime(), id = `nhl_goalie_${ev.id}`;
+    if (ev.status?.type?.state !== 'pre' || t < now + 5 * 60e3 || t > now + 10 * 3600e3 || have.has(id)) continue;
+    games++;
+    const side = {};
+    for (const s of ['home', 'away']) {
+      const x = (c.competitors || []).find((y) => y.homeAway === s) || {}, pb = (x.probables || []).find((p) => /goalie/i.test(p.name || ''));
+      side[s] = { abbr: x.team?.abbreviation, name: x.team?.displayName, goalie: pb?.athlete?.displayName || null, confirmed: pb?.status?.type === 'confirmed' };
+    }
+    if (!side.home.confirmed || !side.away.confirmed) continue;
+    confirmed++;
+    for (const s of ['home', 'away']) Object.assign(side[s], await share(side[s].abbr, side[s].goalie));
+    const backup = ['home', 'away'].find((s) => side[s].share != null && side[s].share < 0.35);
+    const other = backup === 'home' ? 'away' : 'home';
+    console.log(`  ${side.away.abbr} ${side.away.goalie} (${side.away.share == null ? '?' : Math.round(100 * side.away.share) + '%'}) @ ${side.home.abbr} ${side.home.goalie} (${side.home.share == null ? '?' : Math.round(100 * side.home.share) + '%'})`);
+    if (!backup || !(side[other].share >= 0.5)) continue;
+    const dk = await dkOdds('hockey', 'nhl', ev.id); const price = other === 'home' ? dk?.ml_home : dk?.ml_away; if (price == null) continue;
+    const P = pinFor(pins, side.home.name, side.away.name, ev.date);
+    const pinP = P?.m ? (() => { const ph = imp(P.m[0]) / (imp(P.m[0]) + imp(P.m[1])); return other === 'home' ? ph : 1 - ph; })() : null;
+    led.picks.push({ pick_id: id, test: 'nhl_goalie', sport: 'NHL', event_id: ev.id, game: `${side.away.name} @ ${side.home.name}`, commence_time: ev.date, selection: `${side[other].name} ML`, side: other,
+      price, book: 'DraftKings', pin_fair: pinP == null ? null : Number(pinP.toFixed(4)), pin_ev: pinP == null ? null : Number((pinP * dec(price) - 1).toFixed(4)),
+      backup_goalie: `${side[backup].goalie} (${side[backup].gs} of ${side[backup].tot} starts)`, other_goalie: `${side[other].goalie} (${side[other].gs} of ${side[other].tot} starts)`,
+      logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0 });
+    have.add(id); n++;
+  }
+  console.log(`nhl_goalie: ${games} upcoming games, ${confirmed} with both starters confirmed, ${n} logged`);
+}
+
+async function grade() {
+  let g = 0;
+  for (const p of led.picks.filter((x) => x.status === 'OPEN' && new Date(x.commence_time).getTime() < Date.now() - 3.5 * 3600e3)) {
+    const [sp, lg] = p.sport === 'NFL' ? ['football', 'nfl'] : ['hockey', 'nhl'];
+    const s = await J(`https://site.api.espn.com/apis/site/v2/sports/${sp}/${lg}/summary?event=${p.event_id}`);
+    const comp = s?.header?.competitions?.[0]; if (!comp?.status?.type?.completed) { if (Date.now() - new Date(p.commence_time) > 3 * 86400e3) { p.status = 'VOID'; p.note = 'no final score'; } continue; }
+    const sc = (side) => Number((comp.competitors || []).find((x) => x.homeAway === side)?.score);
+    const H = sc('home'), A = sc('away'); p.score = `${A}-${H}`;
+    const dk = await dkOdds(sp, lg, p.event_id);
+    if (p.test === 'nfl_wind') {
+      const tot = H + A; p.result_total = tot; p.status = tot < p.line ? 'WIN' : tot > p.line ? 'LOSS' : 'PUSH';
+      if (dk?.close?.total != null) { p.close_total = dk.close.total; p.clv_pts = Number((p.line - dk.close.total).toFixed(1)); }
+    } else {
+      const won = p.side === 'home' ? H > A : A > H; p.status = won ? 'WIN' : 'LOSS';
+      const ch = dk?.ml_home_close, ca = dk?.ml_away_close;
+      if (ch != null && ca != null) { const ph = imp(ch) / (imp(ch) + imp(ca)), pc = p.side === 'home' ? ph : 1 - ph; p.close_price = p.side === 'home' ? ch : ca; p.clv_ev = Number((pc * dec(p.price) - 1).toFixed(4)); }
+    }
+    p.pnl = p.status === 'WIN' ? Number((dec(p.price) - 1).toFixed(4)) : p.status === 'LOSS' ? -1 : 0; p.graded_at = new Date().toISOString(); g++;
+  }
+  console.log(`graded ${g}`);
+}
+
+if (MODE === 'grade') await grade(); else { await scanWind(); await scanGoalies(); }
+led.updated_at = new Date().toISOString();
+fs.writeFileSync(FILE, JSON.stringify(led, null, 1));
+const rec = (t) => { const x = led.picks.filter((p) => p.test === t), w = x.filter((p) => p.status === 'WIN').length, l = x.filter((p) => p.status === 'LOSS').length; return `${t} ${w}-${l} (${x.reduce((s, p) => s + (p.pnl || 0), 0).toFixed(2)}u), ${x.filter((p) => p.status === 'OPEN').length} open`; };
+console.log(rec('nfl_wind'), '|', rec('nhl_goalie'));

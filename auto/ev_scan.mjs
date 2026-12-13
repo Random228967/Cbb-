@@ -642,6 +642,17 @@ if (ODDS_KEY && !DRY && freshT.length && NOTIFY.alerts !== 'paused') try {
   }
   console.log(`test books: ${freshT.length} new, ${freshT.filter((p) => p.counted).length} would have been bets`);
 } catch (e) { console.log('test books check error:', e.message); }
+// Sizing (approved Dec 13): flat 1u (½u small) until 300 real bets are graded, then quarter-Kelly on notify.json bankroll_u (default 100u),
+// from the live edge vs Pinnacle, rounded to ¼u, between ¼u and 2u. Quarter-Kelly cut the simulated drawdown from 23% to 10%.
+const KELLY_AFTER = Number(NOTIFY.kelly_after || 300), BANK_U = Number(NOTIFY.bankroll_u || 100), ML_CAP = Number(NOTIFY.college_ml_cap || 300);
+const gradedBets = (() => { const s = new Set(); for (const x of [...picks, ...ppicks]) if (x.bet && ['WIN', 'LOSS', 'PUSH'].includes(x.status)) s.add(`${x.commence_time}|${x.selection}`); return s.size; })();
+function stakeFor(kind, priceAm, pinP) {
+  const flat = kind === 'small' ? 0.5 : 1;
+  if (gradedBets < KELLY_AFTER || !(pinP > 0)) return { u: flat, sizing: 'flat' };
+  const d = dec(priceAm), f = Math.max(0, (pinP * d - 1) / (d - 1));
+  const u = Math.min(2, Math.max(0.25, Math.round(0.25 * f * BANK_U * (kind === 'small' ? 0.5 : 1) * 4) / 4));
+  return { u, sizing: 'kelly' };
+}
 const betList = [];
 for (const { k, g, p, cons, pin, pinP, gap, kind } of cands) {
   const lv = live.get(k);
@@ -657,17 +668,19 @@ for (const { k, g, p, cons, pin, pinP, gap, kind } of cands) {
       : `${p.book_name} does not offer ${p.selection} right now (feed line was stale or gone)` + (lv.proxyLine != null && Number(lv.proxyLine) !== Number(p.line) ? `; your books are at ${lv.proxyLine}` : ''));
     blocks++; continue;
   }
+  // Longshot cap (approved Dec 13): college moneylines of +400 and longer lost 22-57% at the close over 20,000 games.
+  if (p.league === 'NCAAB' && p.mk === 'm' && Number(pick.price) > ML_CAP) { block(g, `college moneyline longer than +${ML_CAP} (longshot cap)`); blocks++; continue; }
   if (kind === 'pin' && pick.ev > PIN_LED_MAX) { block(g, `edge ${(100 * pick.ev).toFixed(1)}% vs Pinnacle is too big to trust (likely a bad line)`); blocks++; continue; }
-  const ts = new Date().toISOString(), stake = kind === 'small' ? 0.5 : 1, ids = [];
+  const ts = new Date().toISOString(), st = stakeFor(kind, pick.price, pinP), stake = st.u, ids = [];
   for (const r of ['c', 'p']) if (g[r]) {
     const x = g[r][0];
     if (Number(x.line) !== Number(p.line) && x.mk !== 'm' && x.mk !== 'x') { Object.assign(x, { alerted_at: ts, bet_elsewhere: pick.b }); g[r][1].set(x.pick_id, x); continue; }
     if (x.book !== pick.b) Object.assign(x, { logged_book: x.book, logged_price: x.price, book: pick.b, book_name: MINE[pick.b], price: pick.price });
-    Object.assign(x, { alerted_at: ts, bet: true, both_agree: kind === 'full', bet_kind: kind, stake_u: stake, verified, line_gap: gap, edge_at_alert: Number(pick.ev.toFixed(4)) });
+    Object.assign(x, { alerted_at: ts, bet: true, both_agree: kind === 'full', bet_kind: kind, stake_u: stake, sizing: st.sizing, verified, line_gap: gap, edge_at_alert: Number(pick.ev.toFixed(4)) });
     if (pick.link) { x.slip_link = pick.link; x.slip_price = pick.price; } else if (verified) x.slip_price = pick.price; else if (lv.eventLink) x.event_link = lv.eventLink;
     g[r][1].set(x.pick_id, x); ids.push(x.pick_id);
   }
-  betList.push({ ...p, book: pick.b, book_name: MINE[pick.b], price: pick.price, ev: pick.ev, cons_ev: cons, pin_ev: pin, verified, slip_link: pick.link, bet_kind: kind, both_agree: kind === 'full', ids, ts });
+  betList.push({ ...p, stake_u: stake, sizing: st.sizing, book: pick.b, book_name: MINE[pick.b], price: pick.price, ev: pick.ev, cons_ev: cons, pin_ev: pin, verified, slip_link: pick.link, bet_kind: kind, both_agree: kind === 'full', ids, ts });
   takeSide(p);
 }
 // Edge gone before you bet: one "skip it" text per bet, only if you haven't ticked "I placed this bet". The bet stays logged and graded at its signal price.
@@ -791,10 +804,11 @@ if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
       `${p.matchup} (${p.league}), ${start} ET`,
       `${p.book_name} ${am(p.price)} | fair ${am(fairOdds)} (${p.fair_src === 'pinnacle' ? 'Pinnacle' : '8-book consensus'})`,
       `Est. edge: Pinnacle ${pinEv == null ? 'n/a' : (100 * pinEv).toFixed(1) + '%'}, consensus ${consEv == null ? 'n/a' : (100 * consEv).toFixed(1) + '%'}${both ? ' (both agree)' : ''}`,
+      `Stake: ${p.stake_u}u (${p.sizing === 'kelly' ? 'quarter-Kelly' : 'flat until 300 graded bets'})`,
       p.slip_link ? `Tap to open ${p.book_name} with this bet in your slip.` : `Tap to open ${p.book_name}.`,
       `Real edge is usually ~1/3 of the estimate. Check the price in the app first. Nothing is bet unless you place it.`,
     ].join('\n');
-    const appPick = { s: p.selection, g: p.matchup, l: p.league, t: p.commence_time, p: p.price, b: p.book, f: p.fair_p, e: Number((100 * p.ev).toFixed(1)), sm: p.bet_kind === 'small' ? 1 : 0,
+    const appPick = { s: p.selection, g: p.matchup, l: p.league, t: p.commence_time, p: p.price, b: p.book, f: p.fair_p, e: Number((100 * p.ev).toFixed(1)), sm: p.bet_kind === 'small' ? 1 : 0, su: p.stake_u,
       u: p.slip_link || p.event_link || bookUrl(p.book, p.league), k: keyOf(p.pick_id), a: Object.entries(p.alt || {}).map(([b, y]) => [b, y.price]) };
     const appUrl = (NOTIFY.app_url || 'https://random228967.github.io/Cbb-/') + '#nupick=' + Buffer.from(JSON.stringify(appPick)).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     const click = NOTIFY.open === 'sportsbook' ? (p.slip_link || p.event_link || bookUrl(p.book, p.league)) : appUrl;

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.9.5">
+<html lang="en" data-build="v10.10.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.9.5</title>
+  <title>CBB Deep Edge Engine — Build v10.10.0</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.9.5 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.10.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -288,7 +288,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.9.5 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.10.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -618,7 +618,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.9.5';
+      var BUILD_VERSION = 'v10.10.0';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2780,7 +2780,7 @@
             nuCheckInfo['ev|' + k] = { selection: p.selection, book: p.book, price: p.price, line: p.line, league: p.league, matchup: p.matchup, commence_time: p.commence_time, pick_id: p.pick_id };
             var found = [c && c.logged_at, q && q.logged_at].filter(Boolean).sort()[0] || null, betAt = (c && c.alerted_at) || (q && q.alerted_at) || null;
             var kind = (c && c.bet_kind) || (q && q.bet_kind) || 'full';
-            out.push({ src: 'ev', key: 'ev|' + k, tier: isBet ? 'Bet' : 'Test', small: isBet && kind === 'small', pinLed: isBet && kind === 'pin', stakeU: isBet && kind === 'small' ? 0.5 : 1, why: why, cons: cons, pin: pin, found: found, betAt: betAt, started: started, status: p.status, moved: isBet && moved, edgeNow: pinNow, skipAt: (c && c.skip_alerted_at) || (q && q.skip_alerted_at) || null, gapWarn: gapWarn, verified: (c && c.verified) || (q && q.verified) || null, league: p.league, when: etTime(p.commence_time), start: p.commence_time, pick: p.selection, game: p.matchup,
+            out.push({ src: 'ev', key: 'ev|' + k, tier: isBet ? 'Bet' : 'Test', small: isBet && kind === 'small', pinLed: isBet && kind === 'pin', stakeU: (c && isNum(c.stake_u) && c.bet) ? Number(c.stake_u) : (q && isNum(q.stake_u) && q.bet) ? Number(q.stake_u) : isBet && kind === 'small' ? 0.5 : 1, clvPin: (c && isNum(c.pin_clv_ev)) ? Number(c.pin_clv_ev) : (q && isNum(q.pin_clv_ev)) ? Number(q.pin_clv_ev) : null, why: why, cons: cons, pin: pin, found: found, betAt: betAt, started: started, status: p.status, moved: isBet && moved, edgeNow: pinNow, skipAt: (c && c.skip_alerted_at) || (q && q.skip_alerted_at) || null, gapWarn: gapWarn, verified: (c && c.verified) || (q && q.verified) || null, league: p.league, when: etTime(p.commence_time), start: p.commence_time, pick: p.selection, game: p.matchup,
               price: isBet && isNum(p.slip_price) ? Number(p.slip_price) : p.price, book: p.book, edge: Number(isBet && isNum(p.edge_at_alert) ? p.edge_at_alert : p.ev) * 100, fair: p.fair_p, link: p.slip_link || p.event_link || null,
               alts: Object.keys(p.alt || {}).map(function (b) { return { book: b, odds: p.alt[b].price, line: p.alt[b].line, ev: p.alt[b].ev, link: null }; }), baseLine: p.line, est: true });
           });
@@ -2792,7 +2792,7 @@
               if (!have) {
                 out = out.filter(function (x) { return x.key !== 'ev|' + pend.d.k; });
                 var d = pend.d, at = new Date(pend.at).toISOString();
-                out.push({ src: 'ev', key: 'ev|' + d.k, tier: 'Bet', small: !!d.sm, stakeU: d.sm ? 0.5 : 1, why: '', found: at, betAt: at, started: false, status: 'OPEN', moved: false, league: d.l || '',
+                out.push({ src: 'ev', key: 'ev|' + d.k, tier: 'Bet', small: !!d.sm, stakeU: isNum(d.su) ? Number(d.su) : d.sm ? 0.5 : 1, why: '', found: at, betAt: at, started: false, status: 'OPEN', moved: false, league: d.l || '',
                   when: d.t ? etTime(d.t) : '', start: d.t, pick: d.s, game: d.g || '', price: Number(d.p), book: d.b || '', edge: Number(d.e) || 0, fair: Number(d.f), link: d.u || null,
                   alts: (d.a || []).map(function (a) { return { book: a[0], odds: a[1], link: null }; }), est: true, pending: true });
               }
@@ -2842,15 +2842,16 @@
           (state.nuPin && state.nuPin.picks || []).forEach(add);
           var pass = (state.nuPass && state.nuPass.picks || []).filter(function (p) { return !p.deleted && p.status !== 'VOID' && nuInTest(p); });
           var t = function (list) {
-            var w = 0, l = 0, u = 0, cl = 0, beat = 0, open = 0;
+            var w = 0, l = 0, u = 0, cl = 0, beat = 0, open = 0, pc = 0, ps = 0;
             list.forEach(function (p) {
               if (p.status === 'WIN') { w++; u += isNum(p.pnl) ? Number(p.pnl) : americanToDecimal(p.price) - 1; }
               else if (p.status === 'LOSS') { l++; u += isNum(p.pnl) ? Number(p.pnl) : -1; }
               else if (p.status === 'OPEN') open++;
               var c = isNum(p.pin_clv_ev) ? p.pin_clv_ev : isNum(p.clv_ev) ? p.clv_ev : null;
               if (c != null && p.status !== 'OPEN') { cl++; if (c > 0) beat++; }
+              if (isNum(p.pin_clv_ev)) { pc++; ps += Number(p.pin_clv_ev); }
             });
-            return { w: w, l: l, u: u, open: open, beat: cl ? 100 * beat / cl : null, txt: w + '–' + l + ' (' + fmtSigned(u, 'u', 1) + ')' };
+            return { w: w, l: l, u: u, open: open, beat: cl ? 100 * beat / cl : null, avgPin: pc ? 100 * ps / pc : null, nPin: pc, txt: w + '–' + l + ' (' + fmtSigned(u, 'u', 1) + ')' };
           };
           var bets = [], small = [], filt = [], noLine = 0, CK = nuChecks();
           Object.keys(grp).forEach(function (k) {
@@ -2862,9 +2863,10 @@
           var smTxt = Sm.w + '–' + Sm.l + ' (' + fmtSigned(Sm.u * 0.5, 'u', 1) + ' at ½u)';
           $('nuRec').textContent = B.w + '–' + B.l;
           $('nuUnits').textContent = fmtSigned(B.u, '', 1); $('nuUnits').className = 'nu-v ' + (B.u > 0 ? 'nu-pos' : B.u < 0 ? 'nu-neg' : '');
-          $('nuClv').textContent = B.beat == null ? '—' : Math.round(B.beat) + '%';
+          $('nuClv').textContent = B.beat == null ? '—' : Math.round(B.beat) + '%' + (B.avgPin != null ? ' · ' + fmtSigned(B.avgPin, '%', 1) : '');
           var lr = nuLastRun('ev');
-          $('nuTestLine').innerHTML = '<b style="color:#E9EDF2">Full bets: ' + bets.length + ' signalled</b>' + (B.open ? ' · ' + B.open + ' open' : '') + ' · since Dec 9' + (pinLed.length ? '<br>Pinnacle-led (part of full bets, since Dec 12): ' + PL.txt + (PL.open ? ' · ' + PL.open + ' open' : '') : '') + (noLine ? '<br>Line wasn\'t there (within 10 min, not counted): ' + noLine : '') +
+          $('nuTestLine').innerHTML = '<b style="color:#E9EDF2">Full bets: ' + bets.length + ' signalled</b>' + (B.avgPin != null ? ' · beat Pinnacle\'s close by ' + fmtSigned(B.avgPin, '%', 1) + ' on average (' + B.nPin + ')' : '') +
+            '<br>Sizing: ' + (function () { var g = bets.concat(small).filter(function (p) { return p.status === 'WIN' || p.status === 'LOSS' || p.status === 'PUSH'; }).length; return g >= 300 ? 'quarter-Kelly (300+ graded bets)' : 'flat 1u until 300 graded bets (' + g + '/300), then quarter-Kelly'; })() + ' · college moneylines capped at +300' + (B.open ? ' · ' + B.open + ' open' : '') + ' · since Dec 9' + (pinLed.length ? '<br>Pinnacle-led (part of full bets, since Dec 12): ' + PL.txt + (PL.open ? ' · ' + PL.open + ' open' : '') : '') + (noLine ? '<br>Line wasn\'t there (within 10 min, not counted): ' + noLine : '') +
             '<br><span style="color:#FFD166">Small bets (½u, other books only): <b>' + smTxt + '</b>' + (Sm.open ? ' · ' + Sm.open + ' open' : '') + ' · since Dec 12</span>' +
             '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #232A35">Scanner test (every logged pick): <b style="color:#E9EDF2">' + A.txt + '</b> · ' + logged + ' / 300 logged' +
             '<br>Filtered out: ' + F.txt + ' · 2-5% passes: ' + P.txt +
@@ -2872,7 +2874,12 @@
               var dv = (state.nuDeriv && state.nuDeriv.picks) || [], pr = (state.nuProps && state.nuProps.picks) || [];
               var DA = t(dv.filter(function (x) { return x.agree; })), DL = t(dv), PR = t(pr), PM = t(pr.filter(function (x) { return x.mine; }));
               return '<br>Halves &amp; team totals test: ' + DA.txt + ' agree-rule · ' + DL.txt + ' all · ' + dv.length + ' logged' +
-                '<br>NBA props test: ' + PM.txt + ' your books · ' + PR.txt + ' all · ' + pr.length + ' logged';
+                '<br>NBA props test: ' + PM.txt + ' your books · ' + PR.txt + ' all · ' + pr.length + ' logged' +
+                (function () {   // approved Dec 13: free live tests, never bets
+                  var lv = ((state.nuLive && state.nuLive.picks) || []).filter(function (x) { return x.status !== 'VOID'; });
+                  var W = lv.filter(function (x) { return x.test === 'nfl_wind'; }), G = lv.filter(function (x) { return x.test === 'nhl_goalie'; });
+                  return '<br>NFL wind unders test: ' + t(W).txt + ' · ' + W.length + ' logged' + '<br>NHL backup-goalie test: ' + t(G).txt + ' · ' + G.length + ' logged';
+                })();
             })() + '</div>' +
             '<div style="margin-top:6px">' + (lr ? 'Last ran ' + esc(nuAgo(lr)) : 'Last ran: waiting for the first run') + ' · updates itself</div>';
         })();
@@ -2884,6 +2891,7 @@
           return '<span class="nu-tag" style="background:#232A35;color:#AEB6C2">STARTED</span>';
         };
         var td = $('nuTestDetails'); if (td) nuTestOpen = td.open;
+        var stakeTxt = function (u) { u = Number(u) || 1; return u === 0.5 ? '½u' : (Math.round(u * 100) / 100) + 'u'; };
         var card = function (x, i, list) {
           if (x.tier === 'Test') return '<article class="nu-card" style="opacity:.6"><div class="nu-meta"><span>' + esc(x.league + (x.when ? ' · ' + x.when : '')) + '</span>' + (x.started ? resTag(x) : '<span class="nu-tag" style="background:#232A35;color:#AEB6C2">TEST ONLY</span>') + '</div>' +
             '<div class="nu-pick" style="font-size:17px">' + esc(x.pick) + '</div><div class="nu-game">' + esc(x.game) + '</div>' +
@@ -2892,11 +2900,12 @@
           var live = !x.started, cls = (!live || placedAt || missingAt ? ' done' : ' bet') + (placedAt || missingAt ? ' nu-checked' : '');
           var clock = function (t) { return esc(nuAgo(t).replace(/ \(.*\)$/, '')); };
           return '<article class="nu-card' + cls + '"><div class="nu-meta"><span>' + esc(x.league + (x.when ? ' · ' + x.when : '')) + '</span>' +
-            (live ? (x.small ? '<span class="nu-tag" style="background:#3A3214;color:#FFD166">SMALL BET · ½u</span>' : '<span class="nu-tag bet">BET · 1u</span>') : resTag(x)) + '</div>' +
+            (live ? (x.small ? '<span class="nu-tag" style="background:#3A3214;color:#FFD166">SMALL BET · ' + stakeTxt(x.stakeU) + '</span>' : '<span class="nu-tag bet">BET · ' + stakeTxt(x.stakeU) + '</span>') : resTag(x)) + '</div>' +
             '<div class="nu-pick">' + esc(x.pick) + '</div><div class="nu-game">' + esc(x.game) + '</div>' +
             (x.found ? '<div class="nu-sub" style="margin-top:4px">' + (x.betAt && x.betAt !== x.found ? 'Bet signal ' + esc(nuAgo(x.betAt)) + ' · first found ' + clock(x.found) : 'Found ' + esc(nuAgo(x.found))) +
               (x.verified ? ' · line confirmed live at ' + esc(nuBookName(x.book)) : '') + '</div>' : '') +
             (x.gapWarn ? '<div class="nu-sub" style="margin-top:4px;color:#FFB86B">' + esc(x.gapWarn) + '.</div>' : '') +
+            (!live && x.clvPin !== null && x.clvPin !== undefined ? '<div class="nu-sub" style="margin-top:4px">vs Pinnacle\'s closing price: <b class="' + (x.clvPin > 0 ? 'nu-pos' : 'nu-neg') + '">' + fmtSigned(x.clvPin * 100, '%', 1) + '</b> ' + (x.clvPin > 0 ? '(you beat the close)' : '(the close was better)') + '</div>' : '') +
             (x.pending ? '<div class="nu-sub" style="margin-top:4px">From your alert · syncing the full details…</div>' : '') +
             (x.small ? '<div class="nu-sub" style="margin-top:4px;color:#FFD166">Small bet (½ unit): Pinnacle hasn\'t posted this game, so only the other books priced it. Tracked separately.</div>' : '') +
             (x.pinLed ? '<div class="nu-sub" style="margin-top:4px">Pinnacle-led: Pinnacle moved and the other US books haven\'t caught up yet. Checked live at the book. Tracked separately.</div>' : '') +
@@ -3331,12 +3340,13 @@
           var get = function (f) { return ghGetFile(f).then(function (x) { return x && x.content ? JSON.parse(x.content) : null; }).catch(function (e) { console.log('nu ' + f, e.message); return undefined; }); };
           var hb = fetch(ghUrl('status/ev_scan.json') + '?ref=odds-data', { headers: ghHeaders(), cache: 'no-store' })
             .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j && j.content ? JSON.parse(fromBase64Utf8(j.content)) : null; }).catch(function () { return undefined; });
-          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json'), get('ev_testbooks_ledger.json'), get('fp_today.json'), get('fp_ledger.json')]);
+          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json'), get('ev_testbooks_ledger.json'), get('fp_today.json'), get('fp_ledger.json'), get('live_tests_ledger.json')]);
           if (res[4]) state.nuDeriv = res[4];
           if (res[5]) state.nuProps = res[5];
           if (res[6]) state.nuTB = res[6];
           if (res[7]) state.nuFp = res[7];
           if (res[8]) state.nuFpLed = res[8];
+          if (res[9]) state.nuLive = res[9];
           try { nuRenderFp(); } catch (e) {}
           if (res[0] !== undefined) state.nuEv = res[0] || { picks: [] };
           if (res[1] !== undefined) state.nuPin = res[1];

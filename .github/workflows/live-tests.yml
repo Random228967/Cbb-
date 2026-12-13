@@ -1,0 +1,37 @@
+# Free live tests approved Dec 13 (NFL forecast-wind unders, NHL backup goalies). Never bets or alerts; logs to live_tests_ledger.json.
+name: Live tests (wind, goalies)
+on:
+  schedule:
+    - cron: '30 15 * * *'   # 10:30 AM ET
+    - cron: '30 18 * * *'   # 1:30 PM ET
+    - cron: '30 21 * * *'   # 4:30 PM ET
+    - cron: '45 23 * * *'   # 6:45 PM ET (most NHL starters confirmed)
+    - cron: '30 1 * * *'    # 8:30 PM ET (late NHL games)
+    - cron: '15 9 * * *'    # 4:15 AM ET grade (before the 5 AM research run)
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'scan or grade', required: true, default: 'scan' }
+permissions:
+  contents: write
+concurrency: { group: live-tests, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Run
+        env:
+          MODE: ${{ inputs.mode || (github.event.schedule == '15 9 * * *' && 'grade' || 'scan') }}
+        run: node auto/live_tests.mjs
+      - name: Save
+        run: |
+          git config user.name "live-tests" && git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            cp live_tests_ledger.json /tmp/l.json
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/l.json live_tests_ledger.json
+            git add live_tests_ledger.json; (git commit -q -m "live tests" || exit 0)
+            git push -q origin HEAD:main && break; sleep $((RANDOM % 20 + 5))
+          done
