@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.7.0">
+<html lang="en" data-build="v10.8.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.7.0</title>
+  <title>CBB Deep Edge Engine — Build v10.8.0</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.7.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.8.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -229,13 +229,13 @@
     </section>
     <section class="nu-view" id="nuVCbb">
       <div class="nu-rec" aria-label="College basketball test record">
-        <div><div class="nu-k">CBB record</div><div class="nu-v" id="nuCRec">0–0</div></div>
+        <div><div class="nu-k">Test record</div><div class="nu-v" id="nuCRec">0–0</div></div>
         <div><div class="nu-k">Units</div><div class="nu-v" id="nuCUnits">+0.0</div></div>
         <div><div class="nu-k">Beat close</div><div class="nu-v" id="nuCClv">—</div></div>
-        <div class="nu-sub" id="nuCLine" style="grid-column:1/-1;font-size:12px">College basketball test</div>
+        <div class="nu-sub" id="nuCLine" style="grid-column:1/-1;font-size:12px">Caesars &amp; BetRivers test</div>
       </div>
-      <div class="nu-sec"><h2>College basketball</h2><button type="button" class="nu-btn" id="nuCScan" style="height:40px"><span id="nuCScanLbl">Scan now</span></button></div>
-      <div class="nu-sub" style="padding:0 20px 10px;font-size:12px">The old college basketball model, kept as a test. Its picks are logged and graded but are not bets; bets you should place only appear on the Picks tab.</div>
+      <div class="nu-sec"><h2>Caesars &amp; BetRivers</h2><button type="button" class="nu-btn" id="nuCScan" style="height:40px"><span id="nuCScanLbl">Scan now</span></button></div>
+      <div class="nu-sub" style="padding:0 20px 10px;font-size:12px">A test before you open these accounts: every price at Caesars or BetRivers that the AGREE rule would bet (2%+ better than Pinnacle, 1%+ better than the other US books, college basketball). Each is checked live at that book, then graded. Not bets, no alerts.</div>
       <div class="nu-list" id="nuCbbPicks"></div>
     </section>
     <section class="nu-view" id="nuVResults">
@@ -278,7 +278,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.7.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.8.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -608,7 +608,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.7.0';
+      var BUILD_VERSION = 'v10.8.0';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2864,15 +2864,7 @@
             })() + '</div>' +
             '<div style="margin-top:6px">' + (lr ? 'Last ran ' + esc(nuAgo(lr)) : 'Last ran: waiting for the first run') + ' · updates itself</div>';
         })();
-        logged = nuLoggedCount('cbb'); setRec(['nuCRec', 'nuCUnits', 'nuCClv', 'nuCLine'], nuTestCombined('cbb', true), 'all-time');
-        (function () {
-          var op = state.ledger.filter(function (x) { return !x.deleted && x.status !== 'VOID' && x.engine === 'opener-v1' && nuInTest(x); }).length;
-          var lr = nuLastRun('cbb');
-          $('nuCLine').innerHTML = '<b style="color:#E9EDF2">Full record since tracking began</b> · ' + nuTestCombined('cbb', true).n + ' graded' +
-            '<br>Opener test (current rules): <b style="color:#E9EDF2">' + op + ' / 300</b> logged since Dec 9' +
-            '<br>Filtered opener test: <b style="color:#E9EDF2">' + state.ledger.filter(function (x) { return !x.deleted && x.status !== 'VOID' && x.engine === 'opener-v1' && x.sel2 === true; }).length + ' / 100</b> logged' +
-            '<br>' + (lr ? 'Last ran ' + esc(nuAgo(lr)) : 'Last ran: waiting for the first run') + ' · updates itself';
-        })();
+        nuRenderBooksTest();
         var resTag = function (x) {
           if (x.status === 'WIN') return '<span class="nu-tag bet">WON</span>';
           if (x.status === 'LOSS') return '<span class="nu-tag" style="background:#3A1C1C;color:#FF8A8A">LOST</span>';
@@ -2912,19 +2904,57 @@
           : '<div class="nu-empty">No bets yet today.<br>You\'ll get a text-style alert the moment a bet qualifies. The scanner checks every couple of minutes, 7:15 AM to midnight ET; most bets show up in the morning.</div>') +
           (testList.length ? '<details id="nuTestDetails" style="margin-top:14px"' + (nuTestOpen ? ' open' : '') + '><summary class="nu-sub" style="cursor:pointer;padding:6px 0">Logged for the test only (' + testList.length + ') · don\'t bet these</summary><div style="display:grid;gap:10px;margin-top:8px">' +
             testList.map(function (x, i) { return card(x, i, 'test'); }).join('') + '</div></details>' : '');
-        nuCbbList = nuCollect('cbb');
-        // Old college basketball model: a test that logs itself. Never a bet button here; real bets only appear on the Picks tab.
-        var cbbCard = function (x) {
-          return '<article class="nu-card" style="opacity:.75"><div class="nu-meta"><span>' + esc(x.league + (x.when ? ' · ' + x.when : '')) + '</span>' +
-            '<span class="nu-tag" style="background:#232A35;color:#AEB6C2">MODEL · TEST ONLY</span></div>' +
-            '<div class="nu-pick" style="font-size:18px">' + esc(x.pick) + '</div><div class="nu-game">' + esc(x.game) + '</div>' +
-            '<div class="nu-sub" style="margin-top:6px">' + fmtOdds(x.price) + ' ' + esc(nuBookName(x.book)) + ' · model edge ' + Number(x.edge).toFixed(1) + '% (' + esc(x.tier) + ')' +
-            '<br>Logged and graded automatically. Don\'t bet: this model beats the closing line too rarely to trust yet.</div></article>';
-        };
-        $('nuCbbPicks').innerHTML = (nuCbbList.length ? nuCbbList.map(cbbCard).join('')
-          : '<div class="nu-empty">No college basketball picks right now.<br>Tap Scan, or wait for the twice-daily auto-run.</div>') + nuCbbHistory();
+        nuCbbList = [];
+        $('nuCbbPicks').innerHTML = nuBooksTestList();
         nuRenderResults(); nuRenderSettings(); nuAutoPop();
       }
+      // ---- Caesars & BetRivers test (Dec 12): AGREE-rule prices at books you don't have yet. Counted = the line was there when checked live. ----
+      function nuTBRec(list) {
+        var w = 0, l = 0, u = 0, c = 0, beat = 0, open = 0;
+        list.forEach(function (p) {
+          if (p.status === 'WIN') { w++; u += Number(p.pnl) || 0; } else if (p.status === 'LOSS') { l++; u -= 1; } else if (p.status === 'OPEN') open++;
+          var v = isNum(p.pin_clv_ev) ? p.pin_clv_ev : isNum(p.clv_ev) ? p.clv_ev : null; if (v !== null) { c++; if (Number(v) > 0) beat++; }
+        });
+        return { w: w, l: l, u: u, open: open, beat: c ? Math.round(beat / c * 100) : null, txt: w + '–' + l + ' (' + fmtSigned(u, 'u', 1) + ')' };
+      }
+      function nuRenderBooksTest() {
+        var all = ((state.nuTB && state.nuTB.picks) || []).filter(function (p) { return p.status !== 'VOID'; });
+        var counted = all.filter(function (p) { return p.counted === true; });
+        var R = nuTBRec(counted);
+        $('nuCRec').textContent = R.w + '–' + R.l;
+        $('nuCUnits').textContent = fmtSigned(R.u, '', 1); $('nuCUnits').className = 'nu-v ' + (R.u > 0 ? 'nu-pos' : R.u < 0 ? 'nu-neg' : '');
+        $('nuCClv').textContent = R.beat == null ? '—' : R.beat + '%';
+        var by = function (k) { return nuTBRec(counted.filter(function (p) { return p.book === k; })); };
+        var cz = by('caesars'), br = by('bet_rivers_co'), days = {};
+        counted.forEach(function (p) { days[String(p.logged_at || '').slice(0, 10)] = 1; });
+        var nd = Object.keys(days).length;
+        var lr = state.nuTB && state.nuTB.last_run;
+        $('nuCLine').innerHTML = '<b style="color:#E9EDF2">Would-be bets (line was there when checked): ' + counted.length + '</b>' + (R.open ? ' · ' + R.open + ' open' : '') + (nd ? ' · ' + (counted.length / nd).toFixed(1) + ' a day' : '') + ' · since Dec 13' +
+          '<br>Caesars: ' + cz.txt + ' · BetRivers: ' + br.txt +
+          '<br>Line not there when checked: ' + all.filter(function (p) { return p.verified === false; }).length + ' · not checkable: ' + all.filter(function (p) { return p.verified == null; }).length +
+          '<br>' + (lr ? 'Last ran ' + esc(nuAgo(lr)) : 'Last ran: waiting for the first run') + ' · updates itself';
+      }
+      function nuBooksTestList() {
+        var all = ((state.nuTB && state.nuTB.picks) || []).filter(function (p) { return p.status !== 'VOID'; });
+        if (!all.length) return '<div class="nu-empty">No Caesars or BetRivers prices yet.<br>The scanner logs them from 7:15 AM ET, the same hours you\'d bet.</div>';
+        all = all.slice().sort(function (a, b) { return new Date(b.commence_time) - new Date(a.commence_time); });
+        var dayKey = function (p) { return new Date(p.commence_time).toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric' }); };
+        var order = [], g = {};
+        all.forEach(function (p) { var k = dayKey(p); if (!g[k]) { g[k] = []; order.push(k); } g[k].push(p); });
+        return order.slice(0, nuHistDays).map(function (d) {
+          var r = nuTBRec(g[d].filter(function (p) { return p.counted === true; }));
+          return '<div style="margin-top:10px"><div class="nu-sub" style="display:flex;justify-content:space-between;color:#E9EDF2;font-weight:600"><span>' + esc(d) + '</span><span class="' + (r.u > 0 ? 'nu-pos' : r.u < 0 ? 'nu-neg' : '') + '">' + r.w + '–' + r.l + ' · ' + fmtSigned(r.u, 'u', 1) + '</span></div>' +
+            g[d].map(function (p) {
+              var st = p.status, col = st === 'WIN' ? '#3DDC97' : st === 'LOSS' ? '#FF6B6B' : '#AEB6C2';
+              var chk = p.verified === true ? (p.counted ? 'live ✓' : 'live, edge gone') : p.verified === false ? 'not there' : 'unchecked';
+              var price = isNum(p.live_price) ? p.live_price : p.price;
+              return '<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #232A35;font-size:13px' + (p.counted ? '' : ';opacity:.55') + '"><span style="min-width:0"><b>' + esc(p.selection) + '</b> ' + fmtOdds(price) + ' · ' + esc(p.book_name) +
+                '<br><small style="color:#8A93A0">' + esc(p.matchup || '') + ' · ' + chk + ' · edge ' + (100 * Number(isNum(p.live_pin_ev) ? p.live_pin_ev : p.pin_ev)).toFixed(1) + '%</small></span><span style="color:' + col + ';white-space:nowrap;font-weight:600">' +
+                (st === 'OPEN' ? 'Pending' : st === 'PUSH' ? 'Push' : (st === 'WIN' ? 'W ' : 'L ') + fmtSigned(Number(p.pnl) || (st === 'LOSS' ? -1 : 0), 'u', 2)) + '</span></div>';
+            }).join('') + '</div>';
+        }).join('') + (order.length > nuHistDays ? '<button type="button" class="nu-ghost" id="nuTBMore" style="margin-top:10px;width:100%">Show older days</button>' : '');
+      }
+      document.addEventListener('click', function (e) { if (e.target && e.target.id === 'nuTBMore') { nuHistDays += 14; $('nuCbbPicks').innerHTML = nuBooksTestList(); } });
       // Every past college basketball pick (old model, opener and line-shop tests), newest day first, with results.
       var nuHistOpen = false, nuHistDays = 7;
       function nuCbbHistory() {
@@ -3211,9 +3241,10 @@
           var get = function (f) { return ghGetFile(f).then(function (x) { return x && x.content ? JSON.parse(x.content) : null; }).catch(function (e) { console.log('nu ' + f, e.message); return undefined; }); };
           var hb = fetch(ghUrl('status/ev_scan.json') + '?ref=odds-data', { headers: ghHeaders(), cache: 'no-store' })
             .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j && j.content ? JSON.parse(fromBase64Utf8(j.content)) : null; }).catch(function () { return undefined; });
-          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json')]);
+          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json'), get('ev_testbooks_ledger.json')]);
           if (res[4]) state.nuDeriv = res[4];
           if (res[5]) state.nuProps = res[5];
+          if (res[6]) state.nuTB = res[6];
           if (res[0] !== undefined) state.nuEv = res[0] || { picks: [] };
           if (res[1] !== undefined) state.nuPin = res[1];
           if (res[2] !== undefined) state.nuPass = res[2];
@@ -3241,7 +3272,7 @@
       async function nuScanNow(kind) {
         if (nuScanBusy) return;
         if (!S.githubPat || String(S.githubRepo || '').indexOf('/') === -1) { toast('Add your GitHub token in Settings first.', 'warn'); return; }
-        var repo = String(S.githubRepo).trim(), wfs = kind === 'cbb' ? ['opener.yml', 'lineshop.yml'] : ['ev-scan-now.yml'];
+        var repo = String(S.githubRepo).trim(), wfs = ['ev-scan-now.yml'];
         var lbls = [$('nuRefLbl'), $('nuCScanLbl')], t0 = Date.now() - 5000, setL = function (t) { lbls.forEach(function (l) { if (l) l.textContent = t; }); };
         nuScanBusy = true; setL('Starting…');
         try {
