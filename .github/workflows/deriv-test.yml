@@ -1,5 +1,5 @@
 # TEST ONLY: first-half lines and team totals vs Pinnacle (no bets, no alerts). Logs and grades deriv_ledger.json.
-name: Halves and team totals test
+name: Halves, team totals and props test
 on:
   schedule:
     - cron: '20 15,17,19,21,23 * * *'   # ~10:20 AM to 6:20 PM ET, every 2 h (scan)
@@ -23,13 +23,13 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           MODE: ${{ inputs.mode || (github.event.schedule == '50 11 * * *' && 'grade' || 'scan') }}
-        run: node auto/deriv_scan.mjs
+        run: node auto/deriv_scan.mjs; node auto/props_test.mjs
       - name: Save
         run: |
           git config user.name "deriv-test" && git config user.email "actions@users.noreply.github.com"
           for i in 1 2 3 4 5; do
-            cp deriv_ledger.json /tmp/d.json
-            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/d.json deriv_ledger.json
-            git add deriv_ledger.json && (git commit -q -m "Halves/team totals test" || exit 0)
+            cp deriv_ledger.json /tmp/d.json; cp props_ledger.json /tmp/pr.json
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/d.json deriv_ledger.json && cp /tmp/pr.json props_ledger.json
+            git add deriv_ledger.json props_ledger.json && (git commit -q -m "Halves/team totals/props test" || exit 0)
             git push -q origin HEAD:main && break; sleep $((RANDOM % 20 + 5))
           done
