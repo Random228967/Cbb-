@@ -31,3 +31,12 @@ Scripts: hb.py (dataset), hyp.py (8 pre-set hypotheses), grid.py (238 threshold 
    ESPN Bet, BetMGM). More accounts = more bets.
 4. NBA: almost no qualifying prices at 2 snapshots/day - the NBA market is too efficient for this.
 5. Expect live results below these numbers (winner's curse, lines pulled, limits): plan on roughly half the backtest ROI.
+
+## Dec 13, 2026: Do FantasyPros' most accurate NFL analysts beat the consensus? (free data, no credits)
+Script: auto/study_nfl_analysts.mjs. Top-10 analysts chosen by 2025 weekly accuracy (no look-ahead), tested on 2026 weeks 1-13,
+QB/RB/WR/TE starters (1,637 player-weeks), PPR fantasy points.
+- Overall: no better than the full consensus (average rank miss 8.95 vs 8.95; correlation with actual 0.530 vs 0.528).
+- When they disagree with the consensus, the player's actual finish lands on their side 53.6% of the time (444-385, z ~2).
+- Disagreements of 3+ spots and 15%+ (the live NFL test's trigger): 30-16 = 65% (n=46, z ~2; small).
+- Read: a weak directional signal on fantasy finish, nothing on overall accuracy. It says nothing yet about beating yardage
+  prop lines (books know more than the consensus; a yardage prop needs 52.4%+ at -110). Keep the live NFL test logging; don't bet it.
