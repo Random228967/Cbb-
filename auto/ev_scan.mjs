@@ -13,7 +13,10 @@ const EV_MIN = Number(env.EV_MIN || 0.05), MIN_OTHERS = 4, PRICE_LO = -250, PRIC
 const FULL = env.FULL !== '0';   // fast passes (FULL=0): today only, no grading, save only when something new
 const NOTIFY = (() => { try { return JSON.parse(fs.readFileSync('auto/notify.json', 'utf8')) || {}; } catch (e) { return {}; } })();
 const NTFY = env.NTFY_TOPIC || NOTIFY.ntfy_topic || '';
-const DRY = !!env.DRY_RUN, FILE = 'ev_ledger.json', PFILE = 'ev_pin_ledger.json', XFILE = 'ev_pass_ledger.json';
+const DRY = !!env.DRY_RUN, FILE = 'ev_ledger.json', PFILE = 'ev_pin_ledger.json', XFILE = 'ev_pass_ledger.json', TFILE = 'ev_testbooks_ledger.json';
+// TEST books (Dec 12): books you don't have yet. Same AGREE rule, logged and graded only (never alerts), checked live like a real bet.
+const TEST_BOOKS = { caesars: { name: 'Caesars', oa: 'williamhill_us' }, bet_rivers_co: { name: 'BetRivers', oa: 'betrivers' } };
+const MAX_GAP_T = 2;
 // AGREE rule (Dec 12 history study, Odds API snapshots of Pinnacle + 9 books, 52 college basketball days, 424 bets): a price that beats
 // BOTH Pinnacle's no-vig line by 2%+ AND the other US books' median by 1%+ won +15% (Jan-Mar 2026) and +23% (Nov-Dec 2026) ROI;
 // spreads/totals won 58%. Pinnacle-only edges (other US books disagree) did not hold up (-5% on 182 bets). College basketball only:
@@ -279,11 +282,13 @@ async function writeFile(data, sha, msg, FILE = 'ev_ledger.json') {
 const file = await readFile();
 const pfile = await readFile(PFILE);
 const xfile = await readFile(XFILE);
-const picks = file.data.picks || [], ppicks = pfile.data.picks || [], xpicks = xfile.data.picks || [];
-const ptouched = new Map(), xtouched = new Map();
+const tfile = await readFile(TFILE);
+const picks = file.data.picks || [], ppicks = pfile.data.picks || [], xpicks = xfile.data.picks || [], tpicks = tfile.data.picks || [];
+const ptouched = new Map(), xtouched = new Map(), ttouched = new Map();
+const QUIET_LOG = ((d) => d.getHours() * 60 + d.getMinutes() < 7 * 60 + 15)(etNow());   // test bets only when you'd be betting (7:15 AM - midnight ET)
 const now = Date.now(), touched = new Map();
 let graded = 0;
-for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x, ptouched]), ...xpicks.map((x) => [x, xtouched])].filter(([x]) => x.status === 'OPEN')) {
+for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x, ptouched]), ...xpicks.map((x) => [x, xtouched]), ...tpicks.map((x) => [x, ttouched])].filter(([x]) => x.status === 'OPEN')) {
   if (!FULL || new Date(p.commence_time).getTime() > now - 2.5 * 3600e3) continue;
   const G = (await games(p.sport, p.sbr_day)).get(String(p.gid));   // ids as text on both sides (was number vs text: nothing ever matched)
   if (!G) { if (now - new Date(p.commence_time).getTime() > 4 * 86400e3) { p.status = 'VOID'; p.note = 'game not found'; T.set(p.pick_id, p); } continue; }
@@ -295,7 +300,7 @@ for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x
   else if (mk === 's') r = (p.side === 'home' ? m : -m) + Number(p.line);
   else r = p.side === 'over' ? tot - Number(p.line) : Number(p.line) - tot;
   p.status = r > 0 ? 'WIN' : r < 0 ? 'LOSS' : 'PUSH';
-  const gp = p.bet && Number.isFinite(Number(p.slip_price)) ? Number(p.slip_price) : p.price;   // bets: the price you were sent to
+  const gp = p.bet && Number.isFinite(Number(p.slip_price)) ? Number(p.slip_price) : p.engine === 'test-books' && Number.isFinite(Number(p.live_price)) ? Number(p.live_price) : p.price;   // bets: the price you were sent to
   p.pnl = p.status === 'WIN' ? dec(gp) - 1 : p.status === 'LOSS' ? -1 : 0;
   // closing consensus (all books' last pre-game prices) at the pick's own line -> CLV
   const ents = Object.entries(G.books).filter(([, B]) => B[mk]).map(([b, B]) => [b, B[mk]]);
@@ -323,7 +328,7 @@ const skipBowl = (sport, start, home, away) => {
   return !(CFP_SET.has(normTeam(home)) && CFP_SET.has(normTeam(away)));
 };
 let bowlVoids = 0;
-for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x, ptouched]), ...xpicks.map((x) => [x, xtouched])]) {
+for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x, ptouched]), ...xpicks.map((x) => [x, xtouched]), ...tpicks.map((x) => [x, ttouched])]) {
   if (p.status !== 'OPEN') continue;
   const [away, home] = String(p.matchup || '').split(' @ ');
   if (skipBowl(p.sport, p.commence_time, home, away)) { p.status = 'VOID'; p.note = 'non-playoff bowl game (excluded)'; T.set(p.pick_id, p); bowlVoids++; }
@@ -331,10 +336,10 @@ for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x
 if (bowlVoids) console.log(`voided ${bowlVoids} picks on non-playoff bowl games`);
 
 // ---------- 2) scan ----------
-const have = new Set([...picks, ...ppicks, ...xpicks].map((p) => p.pick_id));
+const have = new Set([...picks, ...ppicks, ...xpicks, ...tpicks].map((p) => p.pick_id));
 const before = new Set(have); let urgent = false;
-const openBy = new Map(); for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x, ptouched]), ...xpicks.map((x) => [x, xtouched])]) if (p.status === 'OPEN') (openBy.get(p.sport + p.gid) || openBy.set(p.sport + p.gid, []).get(p.sport + p.gid)).push([p, T]);
-const freshP = [], freshX = [];
+const openBy = new Map(); for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x, ptouched]), ...xpicks.map((x) => [x, xtouched]), ...tpicks.map((x) => [x, ttouched])]) if (p.status === 'OPEN') (openBy.get(p.sport + p.gid) || openBy.set(p.sport + p.gid, []).get(p.sport + p.gid)).push([p, T]);
+const freshP = [], freshX = [], freshT = [];
 const fresh = []; const scanned = {}; const near = []; const seenG = new Set();
 const today = ymd(etNow());
 const IN_SEASON = { 'ncaa-basketball': [11, 4], 'nba-basketball': [10, 6], 'wnba-basketball': [5, 10], 'nfl-football': [9, 2], 'college-football': [8, 1], 'nhl-hockey': [10, 6], 'mlb-baseball': [3, 11], 'english-premier-league': [8, 5] };
@@ -389,6 +394,21 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
                 status: 'OPEN', pnl: 0, logged_at: new Date().toISOString(), is_shadow: true, engine: 'ev-pin' });
               have.add(pid2);
             }
+          }
+          if (AGREE_LEAGUES.has(cfg.label) && P && !QUIET_LOG) for (const [tb, T] of Object.entries(TEST_BOOKS)) {
+            const tid = `tb_${tb}_${cfg.label}_${G.gid}_${mk}_${side}`; if (have.has(tid)) continue;
+            const x = evFor(cfg, mk, ents, tb, side, true); if (!x || x.price < PRICE_LO || x.price > PRICE_HI || x.ev < AGREE_CONS || x.ev > 0.25) continue;
+            const pq = pinFair(cfg, mk, P, side, x.line); const pe = pq == null ? null : pq * dec(x.price) - 1;
+            if (pe == null || pe < AGREE_PIN) continue;
+            const others = ents.filter(([b]) => b !== tb).map(([, e]) => e[0]);
+            const gap = (mk === 's' || mk === 't') && others.length ? Math.abs(ents.find(([b]) => b === tb)[1][0] - median(others)) : 0;
+            if (gap > MAX_GAP_T + 1e-9) continue;
+            const team = side === 'home' ? G.home : side === 'away' ? G.away : null;
+            const sel = mk === 'm' ? `${team} ML` : mk === 's' ? `${team} ${x.line > 0 ? '+' : ''}${x.line}` : `${side === 'over' ? 'Over' : 'Under'} ${x.line}`;
+            freshT.push({ pick_id: tid, sport, league: cfg.label, gid: G.gid, sbr_day: day, mk, side, commence_time: G.start, matchup: `${G.away} @ ${G.home}`, home: G.home, away: G.away, selection: sel, line: x.line,
+              book: tb, book_name: T.name, oa_key: T.oa, price: x.price, fair_p: Number(x.p.toFixed(4)), ev: Number(x.ev.toFixed(4)), pin_ev: Number(pe.toFixed(4)), line_gap: gap,
+              status: 'OPEN', pnl: 0, logged_at: new Date().toISOString(), is_shadow: true, engine: 'test-books' });
+            have.add(tid);
           }
           if (have.has(pick_id)) continue;
           const mine = {};
@@ -586,6 +606,40 @@ if (ODDS_KEY && !DRY && cands.length && NOTIFY.alerts !== 'paused') try {
     live.set(k, { byBook, proxyLine, eventLink });
   }
 } catch (e) { console.log('live check error:', e.message); }
+// Test books: check each new test pick was really on the board at that book, as a real bet would be (1 credit per sport+market, reused 8 min).
+if (ODDS_KEY && !DRY && freshT.length && NOTIFY.alerts !== 'paused') try {
+  const tc = new Map();
+  for (const p of freshT) {
+    if (!OA_SPORT[p.league]) continue;
+    const ck = 'T' + p.league + p.mk;
+    if (!tc.has(ck)) {
+      try { const j = JSON.parse(await fs.promises.readFile(`/tmp/oa_cache_${ck}.json`, 'utf8')); if (Date.now() - j.at < 8 * 60e3) tc.set(ck, j.data); } catch (e) {}
+    }
+    if (!tc.has(ck)) {
+      if ((linkLog[etDay] || 0) >= LINK_CAP || (creditsLeft != null && creditsLeft < CREDIT_FLOOR)) { console.log('test books: no live-check budget left'); break; }
+      const r = await fetch(`https://api.the-odds-api.com/v4/sports/${OA_SPORT[p.league]}/odds/?apiKey=${encodeURIComponent(ODDS_KEY)}&markets=${OA_MK[p.mk]}&bookmakers=williamhill_us,betrivers&oddsFormat=american`);
+      const left = Number(r.headers.get('x-requests-remaining')); linkLog[etDay] = (linkLog[etDay] || 0) + 1; linkCalls++; if (Number.isFinite(left)) creditsLeft = left;
+      tc.set(ck, r.ok ? await r.json() : null);
+      if (tc.get(ck)) try { await fs.promises.writeFile(`/tmp/oa_cache_${ck}.json`, JSON.stringify({ at: Date.now(), data: tc.get(ck) })); } catch (e) {}
+    }
+    const games = tc.get(ck); if (!games) continue;
+    const t = new Date(p.commence_time).getTime(), near = games.filter((x) => Math.abs(new Date(x.commence_time).getTime() - t) < 12 * 3600e3);
+    const og = near.find((x) => oaHit(x.home_team, p.home) && oaHit(x.away_team, p.away))
+      || ((l) => l.length === 1 ? l[0] : null)(near.filter((x) => Math.abs(new Date(x.commence_time).getTime() - t) <= 20 * 60e3 && (oaHit(x.home_team, p.home) || oaHit(x.away_team, p.away))));
+    if (!og) { p.verified = null; p.verify_note = 'game not in the odds feed'; continue; }
+    const team = p.side === 'home' ? og.home_team : og.away_team;
+    const mkt = (og.bookmakers || []).find((b) => b.key === p.oa_key)?.markets?.find((m) => m.key === OA_MK[p.mk]);
+    const out = mkt && (mkt.outcomes || []).find((o) => p.mk === 't' ? o.name.toLowerCase() === p.side && Number(o.point) === Number(p.line)
+      : p.mk === 's' ? o.name === team && Number(o.point) === Number(p.line) : o.name === team);
+    p.verified = !!out;
+    if (out) {
+      const pf = (p.pin_ev + 1) / dec(p.price);
+      p.live_price = out.price; p.live_pin_ev = Number((pf * dec(out.price) - 1).toFixed(4));
+      p.counted = p.live_pin_ev >= AGREE_PIN;   // would have been a real bet
+    } else { p.counted = false; p.verify_note = `${p.book_name} did not offer this line when checked`; }
+  }
+  console.log(`test books: ${freshT.length} new, ${freshT.filter((p) => p.counted).length} would have been bets`);
+} catch (e) { console.log('test books check error:', e.message); }
 const betList = [];
 for (const { k, g, p, cons, pin, pinP, gap, kind } of cands) {
   const lv = live.get(k);
@@ -700,6 +754,20 @@ if (freshX.length || bowlVoids || (FULL && xtouched.size) || urgent || !xfile.sh
     const r = await writeFile(out, cur.sha, `Passes: +${freshX.length}`, XFILE);
     if (r.ok) { console.log(`saved ${freshX.length} passes`); break; }
     if (r.status !== 409 && r.status !== 422) throw new Error(`PUT ${XFILE} HTTP ${r.status}`);
+    await sleep(1500);
+  }
+}
+
+if (freshT.length || (FULL && ttouched.size) || urgent || !tfile.sha) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const cur = attempt === 0 ? tfile : await readFile(TFILE);
+    const map = new Map((cur.data.picks || []).map((p) => [p.pick_id, p]));
+    for (const [id, p] of ttouched) map.set(id, p);
+    for (const p of freshT) if (!map.has(p.pick_id)) map.set(p.pick_id, p);
+    const out = { schema: 'cbb_ev_testbooks_v1', note: 'TEST: AGREE-rule prices at Caesars and BetRivers (books you do not have yet). Logged, checked live and graded; never alerted.', picks: [...map.values()], last_run: new Date().toISOString() };
+    const r = await writeFile(out, cur.sha, `Test books: +${freshT.length}`, TFILE);
+    if (r.ok) { console.log(`saved ${freshT.length} test-book picks`); break; }
+    if (r.status !== 409 && r.status !== 422) throw new Error(`PUT ${TFILE} HTTP ${r.status}`);
     await sleep(1500);
   }
 }
