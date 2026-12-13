@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T01:47:44.245Z",
+ "updated_at": "2026-12-13T03:35:18.232Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -65,6 +65,18 @@
    "matchup": "McNeese Cowboys @ Loyola Marymount Lions",
    "commence_time": "2026-12-14T00:00:00+00:00",
    "pick_id": "ev_NCAAB_392281_t_over"
+  },
+  "ev|NCAAB_390915_m_away": {
+   "placed_at": "2026-12-13T03:35:16.834Z",
+   "updated_at": "2026-12-13T03:35:16.834Z",
+   "selection": "East Carolina Pirates ML",
+   "book": "draftkings",
+   "price": 229,
+   "line": null,
+   "league": "NCAAB",
+   "matchup": "East Carolina Pirates @ Appalachian State Mountaineers",
+   "commence_time": "2026-12-13T18:00:00+00:00",
+   "pick_id": "evp_NCAAB_390915_m_away"
   }
  }
 }
