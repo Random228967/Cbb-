@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.6.0">
+<html lang="en" data-build="v10.6.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.6.0</title>
+  <title>CBB Deep Edge Engine — Build v10.6.1</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.6.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.6.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -278,7 +278,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.6.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.6.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -608,7 +608,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.6.0';
+      var BUILD_VERSION = 'v10.6.1';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2915,10 +2915,43 @@
             '<div class="nu-sub" style="margin-top:6px">' + fmtOdds(x.price) + ' ' + esc(nuBookName(x.book)) + ' · model edge ' + Number(x.edge).toFixed(1) + '% (' + esc(x.tier) + ')' +
             '<br>Logged and graded automatically. Don\'t bet: this model beats the closing line too rarely to trust yet.</div></article>';
         };
-        $('nuCbbPicks').innerHTML = nuCbbList.length ? nuCbbList.map(cbbCard).join('')
-          : '<div class="nu-empty">No college basketball picks right now.<br>Tap Scan, or wait for the twice-daily auto-run.</div>';
+        $('nuCbbPicks').innerHTML = (nuCbbList.length ? nuCbbList.map(cbbCard).join('')
+          : '<div class="nu-empty">No college basketball picks right now.<br>Tap Scan, or wait for the twice-daily auto-run.</div>') + nuCbbHistory();
         nuRenderResults(); nuRenderSettings(); nuAutoPop();
       }
+      // Every past college basketball pick (old model, opener and line-shop tests), newest day first, with results.
+      var nuHistOpen = false, nuHistDays = 7;
+      function nuCbbHistory() {
+        var dayStart = nuDayStart();
+        var rows = state.ledger.filter(function (p) {
+          if (p.deleted || p.status === 'VOID') return false;
+          var model = (p.tier === 'Bet' || p.tier === 'Lean') && p.src !== 'espn' && p.src !== 'sbr' && p.engine !== 'opener-v1' && p.engine !== 'shop-v1';
+          if (!(p.engine === 'shop-v1' || p.engine === 'opener-v1' || model)) return false;
+          var t = new Date(p.commence_time || p.date).getTime();
+          return isFinite(t) && t < dayStart;
+        });
+        if (!rows.length) return '';
+        var label = function (p) { return p.engine === 'opener-v1' ? 'Opener' : p.engine === 'shop-v1' ? 'Line shop' : 'Model'; };
+        var dayKey = function (p) { return new Date(p.commence_time || p.date).toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric' }); };
+        rows.sort(function (a, b) { return new Date(b.commence_time || b.date) - new Date(a.commence_time || a.date); });
+        var days = [], by = {};
+        rows.forEach(function (p) { var k = dayKey(p); if (!by[k]) { by[k] = []; days.push(k); } by[k].push(p); });
+        var pl = function (p) { var o = p.open_odds != null ? p.open_odds : p.price, un = p.tier === 'Lean' ? 0.5 : 1; return p.status === 'WIN' ? (americanToDecimal(o) - 1) * un : p.status === 'LOSS' ? -un : 0; };
+        var all = nuRecord(rows);
+        var html = days.slice(0, nuHistDays).map(function (d) {
+          var r = nuRecord(by[d]);
+          return '<div style="margin-top:10px"><div class="nu-sub" style="display:flex;justify-content:space-between;color:#E9EDF2;font-weight:600"><span>' + esc(d) + '</span><span class="' + (r.u > 0 ? 'nu-pos' : r.u < 0 ? 'nu-neg' : '') + '">' + r.w + '–' + r.l + ' · ' + fmtSigned(r.u, 'u', 1) + '</span></div>' +
+            by[d].map(function (p) {
+              var st = p.status, col = st === 'WIN' ? '#3DDC97' : st === 'LOSS' ? '#FF6B6B' : '#AEB6C2', o = p.open_odds != null ? p.open_odds : p.price;
+              return '<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #232A35;font-size:13px"><span style="min-width:0"><b>' + esc(p.selection || p.pick || '') + '</b> ' + fmtOdds(o) +
+                '<br><small style="color:#8A93A0">' + esc(p.matchup || '') + ' · ' + label(p) + '</small></span><span style="color:' + col + ';white-space:nowrap;font-weight:600">' + (st === 'OPEN' ? 'Pending' : st === 'PUSH' ? 'Push' : st === 'WIN' ? 'W ' + fmtSigned(pl(p), 'u', 2) : 'L ' + fmtSigned(pl(p), 'u', 2)) + '</span></div>';
+            }).join('') + '</div>';
+        }).join('');
+        return '<details id="nuCbbHist" style="margin-top:14px"' + (nuHistOpen ? ' open' : '') + '><summary class="nu-sub" style="cursor:pointer;padding:6px 0">Past picks (' + rows.length + ') · ' + all.w + '–' + all.l + ' · ' + fmtSigned(all.u, 'u', 1) + ' · tests only, not bets</summary>' + html +
+          (days.length > nuHistDays ? '<button type="button" class="nu-ghost" id="nuHistMore" style="margin-top:10px;width:100%">Show older days (' + (days.length - nuHistDays) + ' more)</button>' : '') + '</details>';
+      }
+      document.addEventListener('toggle', function (e) { if (e.target && e.target.id === 'nuCbbHist') nuHistOpen = e.target.open; }, true);
+      document.addEventListener('click', function (e) { if (e.target && e.target.id === 'nuHistMore') { nuHistDays += 14; nuHistOpen = true; var d = $('nuCbbHist'); if (d) d.outerHTML = nuCbbHistory(); } });
       function nuStratLine(name, rows, note) {
         var r = nuRecord(rows), n = r.w + r.l;
         return '<div class="nu-li" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><span>' + esc(name) + '</span><b class="' + (r.u > 0 ? 'nu-pos' : r.u < 0 ? 'nu-neg' : '') + '">' + fmtSigned(r.u, 'u', 1) + '</b></div>' +
