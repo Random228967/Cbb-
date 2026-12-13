@@ -14,6 +14,11 @@ const FULL = env.FULL !== '0';   // fast passes (FULL=0): today only, no grading
 const NOTIFY = (() => { try { return JSON.parse(fs.readFileSync('auto/notify.json', 'utf8')) || {}; } catch (e) { return {}; } })();
 const NTFY = env.NTFY_TOPIC || NOTIFY.ntfy_topic || '';
 const DRY = !!env.DRY_RUN, FILE = 'ev_ledger.json', PFILE = 'ev_pin_ledger.json', XFILE = 'ev_pass_ledger.json';
+// AGREE rule (Dec 12 history study, Odds API snapshots of Pinnacle + 9 books, 52 college basketball days, 424 bets): a price that beats
+// BOTH Pinnacle's no-vig line by 2%+ AND the other US books' median by 1%+ won +15% (Jan-Mar 2026) and +23% (Nov-Dec 2026) ROI;
+// spreads/totals won 58%. Pinnacle-only edges (other US books disagree) did not hold up (-5% on 182 bets). College basketball only:
+// the NBA had almost no such prices.
+const AGREE_PIN = 0.02, AGREE_CONS = 0.01, AGREE_LEAGUES = new Set(['NCAAB']);
 const PASS_MIN = Number(env.PASS_MIN || 0.02);   // reviewed-but-passed bets with est. edge in [PASS_MIN, EV_MIN) are logged and graded for comparison
 const MINE = { draftkings: 'DraftKings', fanduel: 'FanDuel', fanatics: 'Fanatics' };
 const BOOKNAME = { ...MINE, betmgm: 'BetMGM', bet365: 'bet365', bet_rivers_co: 'BetRivers', bet_rivers_ny: 'BetRivers', caesars: 'Caesars', hardrock: 'Hard Rock', espnbet: 'ESPN BET' };
@@ -393,7 +398,9 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
           }
           const best = preferLinkable(Object.entries(mine).filter(([, x]) => x.price >= PRICE_LO && x.price <= (mk === 'x' ? 300 : PRICE_HI)));
           if (best) near.push(`${cfg.label} ${mk} ${side} ${G.away}@${G.home} ${best[0]} ${best[1].price} line ${best[1].line} fair ${best[1].p.toFixed(3)} n${best[1].n} EV ${(100 * best[1].ev).toFixed(1)}%`);
-          if (best && best[1].ev >= PASS_MIN && best[1].ev < EV_MIN) {
+          const bestPin = best && P ? ((q) => q == null ? null : q * dec(best[1].price) - 1)(pinFair(cfg, mk, P, side, best[1].line)) : null;
+          const agree = !!best && AGREE_LEAGUES.has(cfg.label) && best[1].ev >= AGREE_CONS && bestPin != null && bestPin >= AGREE_PIN && best[1].ev < EV_MIN;
+          if (best && best[1].ev >= PASS_MIN && best[1].ev < EV_MIN && !agree) {
             const xid = `pass_${cfg.label}_${G.gid}_${mk}_${side}`;
             if (!have.has(xid)) {
               const [xb, xx] = best, team = side === 'home' ? G.home : side === 'away' ? G.away : null;
@@ -405,7 +412,7 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
               have.add(xid);
             }
           }
-          if (!best || best[1].ev < EV_MIN) continue;
+          if (!best || (best[1].ev < EV_MIN && !agree)) continue;
           const [book, x] = best;
           // sanity: a 'value' this large is usually a stale or wrong line, not a gift
           if (x.ev > 0.25) continue;
@@ -420,7 +427,7 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
             alt: Object.fromEntries(Object.entries(mine).filter(([b]) => b !== book).map(([b, y]) => [b, { price: y.price, line: y.line, ev: Number(y.ev.toFixed(4)) }])),
             snapshot: Object.fromEntries(ents.map(([b, e]) => [b, e])), fair_src: 'consensus',
             pin_ev: P ? ((q) => q == null ? null : Number((q * dec(x.price) - 1).toFixed(4)))(pinFair(cfg, mk, P, side, x.line)) : null, pin_posted: !!P,
-            status: 'OPEN', pnl: 0, logged_at: ts, is_shadow: true, engine: 'ev-v1',
+            status: 'OPEN', pnl: 0, logged_at: ts, is_shadow: true, engine: 'ev-v1', ...(agree ? { agree_rule: true } : {}),
           });
           have.add(pick_id);
         }
@@ -437,7 +444,7 @@ const linkLog0 = file.data.link_calls || {}, etDay0 = ymd(etNow());
 const lastLeft = Number(file.data.credits_left);
 const daysLeft = (() => { const d = etNow(); return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate() - d.getDate() + 1; })();
 // cap = what today already used + an even share of what's left (credits_left is read after today's earlier calls).
-const LINK_CAP = env.LINK_CAP ? Number(env.LINK_CAP) : (linkLog0[etDay0] || 0) + (Number.isFinite(lastLeft) ? Math.max(4, Math.min(25, Math.floor((lastLeft - CREDIT_FLOOR) / daysLeft))) : 12);
+const LINK_CAP = env.LINK_CAP ? Number(env.LINK_CAP) : (linkLog0[etDay0] || 0) + (Number.isFinite(lastLeft) ? Math.max(4, Math.min(150, Math.floor((lastLeft - CREDIT_FLOOR) / daysLeft / 3))) : 12);
 let creditsLeft = Number.isFinite(lastLeft) ? lastLeft : null;
 const OA_SPORT = { EPL: 'soccer_epl', NCAAB: 'basketball_ncaab', NBA: 'basketball_nba', WNBA: 'basketball_wnba', NFL: 'americanfootball_nfl', NCAAF: 'americanfootball_ncaaf', NHL: 'icehockey_nhl', MLB: 'baseball_mlb' };
 const OA_MK = { m: 'h2h', s: 'spreads', t: 'totals', x: 'h2h' };
@@ -490,7 +497,7 @@ const otherSideTaken = (x) => { const t = taken.get(gameKey(x)); return !!t && [
 // Pinnacle's number on 20 of 22 such picks within hours. Extra guards because only one method agrees: DraftKings/FanDuel only (checked live,
 // exact line), 5%+ against Pinnacle's latest price at the live price (15% max: bigger means bad data), Pinnacle's own line within 2 pts,
 // Pinnacle limit $500+ (lower limits are early, soft lines).
-const PIN_LED_MIN = 0.05, PIN_LED_MAX = 0.15, PIN_LED_GAP = 2, PIN_LED_LIMIT = 500;
+const PIN_LED_ON = false, PIN_LED_MIN = 0.05, PIN_LED_MAX = 0.15, PIN_LED_GAP = 2, PIN_LED_LIMIT = 500;
 const pinGap = (q) => {
   if (!q || !q.pin || (q.mk !== 's' && q.mk !== 't')) return 0;
   const e = q.pin[q.mk]; if (!e) return 99;
@@ -506,8 +513,10 @@ for (const [k, g] of QUIET ? [] : groups) {
   // FULL: both methods agree on the same record (book and line).
   const opts = [];
   if (c && c.ev >= EV_MIN && c.pin_ev >= EV_MIN) opts.push({ p: c, cons: c.ev, pin: c.pin_ev, kind: 'full' });
+  else if (c && AGREE_LEAGUES.has(c.league) && c.ev >= AGREE_CONS && c.pin_ev >= AGREE_PIN) opts.push({ p: c, cons: c.ev, pin: c.pin_ev, kind: 'full' });
   if (q && q.cons_ev >= EV_MIN && q.ev >= EV_MIN) opts.push({ p: q, cons: q.cons_ev, pin: q.ev, kind: 'full' });
-  if (!opts.length && q && q.ev >= EV_MIN && q.mk !== 'x' && Number(q.pin?.limit || 0) >= PIN_LED_LIMIT && pinGap(q) <= PIN_LED_GAP)
+  // Pinnacle-led bets switched OFF Dec 12 after the history test (-5% ROI on 182 bets when the other US books disagreed); still logged as a test.
+  if (PIN_LED_ON && !opts.length && q && q.ev >= EV_MIN && q.mk !== 'x' && Number(q.pin?.limit || 0) >= PIN_LED_LIMIT && pinGap(q) <= PIN_LED_GAP)
     opts.push({ p: q, cons: q.cons_ev, pin: q.ev, kind: 'pin' });
   // SMALL bets (half unit, added Dec 12): Pinnacle hasn't posted this game yet, so only the other-books method can price it.
   // The backtest tested exactly that method (+3.3% on college basketball at the open). Must be DraftKings/FanDuel so the line is checked live.
@@ -522,7 +531,7 @@ for (const [k, g] of QUIET ? [] : groups) {
   const { p, cons, pin, kind } = opts[0];
   if (otherSideTaken(p)) { block(g, 'the other side of this game was already signalled or placed (never bet both sides)'); blocks++; continue; }
   const pinP = p.pin_close_fair ?? (kind === 'small' ? p.fair_p : p === q ? q.fair_p : (pin + 1) / dec(p.price));
-  if (pinP * dec(p.price) - 1 < (kind === 'pin' ? PIN_LED_MIN : 0.03)) continue;            // Pinnacle has moved against it since
+  if (pinP * dec(p.price) - 1 < (kind === 'pin' ? PIN_LED_MIN : AGREE_LEAGUES.has(p.league) ? AGREE_PIN : 0.03)) continue;            // Pinnacle has moved against it since
   const gap = lineGap(c && c.snapshot ? c : q, q, p);
   if (gap > MAX_GAP + 1e-9) { block(g, `line ${gap} pts from the other books' median (books split or bad feed line; bets this far off had no edge in the backtest)`); blocks++; continue; }
   cands.push({ k, g, p, cons, pin, pinP, gap, kind });
@@ -582,7 +591,7 @@ for (const { k, g, p, cons, pin, pinP, gap, kind } of cands) {
   const lv = live.get(k);
   if (otherSideTaken(p)) { block(g, 'the other side of this game was signalled this pass (never bet both sides)'); blocks++; continue; }
   if (!lv || (lv.missing && !(p.book === 'fanatics' && kind === 'full'))) { console.log('  waiting for live check:', p.selection); continue; }   // retry next pass
-  const need = kind === 'pin' ? PIN_LED_MIN : 0.03;
+  const need = kind === 'pin' ? PIN_LED_MIN : AGREE_LEAGUES.has(p.league) ? AGREE_PIN : 0.03;
   const pool = Object.entries(lv.byBook).map(([b, x]) => ({ b, price: x.price, link: x.link, ev: pinP * dec(x.price) - 1 })).sort((a, b) => b.ev - a.ev);
   let pick = pool.find((x) => x.ev >= need) || null, verified = true;
   if (!pick && p.book === 'fanatics' && kind === 'full' && (p.mk === 'm' || lv.missing || (lv.proxyLine != null && Math.abs(lv.proxyLine - Number(p.line)) <= 1.5)))
