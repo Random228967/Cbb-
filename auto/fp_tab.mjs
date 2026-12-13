@@ -10,7 +10,7 @@ const MINE = ['draftkings', 'fanduel', 'fanatics'];
 const BNAME = { draftkings: 'DraftKings', fanduel: 'FanDuel', fanatics: 'Fanatics', betmgm: 'BetMGM', williamhill_us: 'Caesars', betrivers: 'BetRivers', espnbet: 'ESPN Bet' };
 // market -> [FantasyPros field, ESPN box label, variance factor (stat variance ~ k x mean)]
 const MK = { player_points: ['points', 'PTS', 2.2], player_rebounds: ['rebounds', 'REB', 1.3], player_assists: ['assists', 'AST', 1.4], player_threes: ['three_points_made', '3PT', 1.3] };
-const LOG_EDGE = 0.10, LOG_GAP = 0.10, DAY_CAP = Number(env.FP_DAY_CAP || 120), FLOOR = 3000;
+const LOG_EDGE = 0.10, LOG_GAP = 0.20, LOG_MIN = 20, LOG_PER_DAY = 15, DAY_CAP = Number(env.FP_DAY_CAP || 120), FLOOR = 3000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const dec = (o) => (o > 0 ? 1 + o / 100 : 1 + 100 / -o), imp = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100));
 const median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
@@ -75,11 +75,13 @@ if (MODE === 'scan') {
   rows.sort((a, b) => b.edge - a.edge);
   // log the strongest gaps as a test (once per player/stat/side/day)
   const have = new Set(led.picks.map((p) => p.pick_id));
-  for (const r of rows) {
-    if (r.edge < LOG_EDGE || r.gap < LOG_GAP) continue;
+  let today = led.picks.filter((p) => p.pick_id.startsWith(`fp_${day}_`)).length;
+  for (const r of [...rows].sort((a, b) => b.gap - a.gap)) {
+    if (today >= LOG_PER_DAY) break;
+    if (r.edge < LOG_EDGE || r.gap < LOG_GAP || r.minutes < LOG_MIN || r.n_books < 4) continue;
     const id = `fp_${day}_${pn(r.player).replace(/ /g, '_')}_${r.mk}_${r.side}`;
     if (have.has(id)) continue; have.add(id);
-    led.picks.push({ pick_id: id, ...r, logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0 });
+    led.picks.push({ pick_id: id, ...r, logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0 }); today++;
   }
   const injury = (n) => /injur|out |ruled out|questionable|doubtful|sidelined|day-to-day|will not play|won't play|status/i.test(n.title + ' ' + (n.desc || '')) || (n.categories || []).some((c) => /injur/i.test(c));
   const news = (src, sport) => ((src && src.items) || []).map((n) => ({ sport, created: n.created, team: n.team_id, title: n.title, desc: n.desc, impact: n.impact, injury: injury(n), link: n.link }));

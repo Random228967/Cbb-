@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.8.2">
+<html lang="en" data-build="v10.9.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.8.2</title>
+  <title>CBB Deep Edge Engine — Build v10.9.0</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.8.2 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.9.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -243,6 +243,14 @@
       <div class="nu-sec" style="padding-top:4px"><h2>Results</h2></div>
       <div id="nuResults"></div>
     </section>
+    <section class="nu-view" id="nuVFp">
+      <div class="nu-sec" style="padding-top:4px"><h2>FantasyPros</h2></div>
+      <div class="nu-sub" style="padding:0 20px 10px;font-size:12px">Research only, kept apart from your bets: FantasyPros' NBA projections next to the books' prop lines, plus NBA and NFL news. Nothing here alerts or goes on the Picks tab.</div>
+      <div class="nu-card" style="margin:0 16px 12px"><div class="nu-meta"><span>Projection-gap test</span><span id="nuFpUpd"></span></div><div id="nuFpRec" class="nu-sub" style="margin-top:6px">Loading…</div></div>
+      <div class="nu-chips" id="nuFpTabs" style="padding:0 16px 8px"><button type="button" class="nu-chip on" data-fp="gaps">Prop gaps</button><button type="button" class="nu-chip" data-fp="news">News</button><button type="button" class="nu-chip" data-fp="inj">Injuries</button></div>
+      <div id="nuFpBody" style="padding:0 16px"></div>
+      <div style="height:90px"></div>
+    </section>
     <section class="nu-view" id="nuVSettings">
       <div class="nu-sec" style="padding-top:4px"><h2>Settings</h2></div>
       <div class="nu-group"><h3>Betting</h3><div class="nu-box">
@@ -263,6 +271,7 @@
       <button type="button" class="on" data-nu="nuVPicks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>Picks</button>
       <button type="button" data-nu="nuVCbb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>CBB</button>
       <button type="button" data-nu="nuVResults"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Results</button>
+      <button type="button" data-nu="nuVFp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V4h11l5 5v11z"/><path d="M8 14l3-3 2 2 4-4"/></svg>FP</button>
       <button type="button" data-nu="nuVSettings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</button>
     </nav>
     <div class="nu-shade" id="nuShade"></div>
@@ -279,7 +288,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.8.2 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.9.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -609,7 +618,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.8.2';
+      var BUILD_VERSION = 'v10.9.0';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2911,6 +2920,44 @@
         $('nuCbbPicks').innerHTML = nuBooksTestList();
         nuRenderResults(); nuRenderSettings(); nuAutoPop();
       }
+      // ---- FantasyPros research tab (Dec 13): separate from the betting tabs ----
+      var nuFpView = 'gaps';
+      var FP_STAT = { points: 'Points', rebounds: 'Rebounds', assists: 'Assists', three_points_made: '3-pointers' };
+      function nuRenderFp() {
+        if (!$('nuFpBody')) return;
+        var d = state.nuFp || null, L = ((state.nuFpLed && state.nuFpLed.picks) || []).filter(function (p) { return p.status !== 'VOID'; });
+        var w = 0, l = 0, u = 0, open = 0;
+        L.forEach(function (p) { if (p.status === 'WIN') { w++; u += Number(p.pnl) || 0; } else if (p.status === 'LOSS') { l++; u -= 1; } else if (p.status === 'OPEN') open++; });
+        $('nuFpRec').innerHTML = '<b style="color:#E9EDF2">' + w + '–' + l + ' (' + fmtSigned(u, 'u', 1) + ')</b> on the biggest gaps (FantasyPros 20%+ away from the line, 20+ projected minutes) · ' + open + ' open · ' + L.length + ' logged since Dec 13' +
+          '<br><span style="color:#FFB86B">Unproven.</span> FantasyPros projections are whole numbers and update in the morning, so late news (a starter out, a new role) often isn\'t in them. A big gap can mean the projection is stale, not that the line is wrong.';
+        $('nuFpUpd').textContent = d && d.generated_at ? 'Updated ' + nuAgo(d.generated_at).replace(/ \(.*\)$/, '') : '';
+        if (!d) { $('nuFpBody').innerHTML = '<div class="nu-empty">Waiting for the first FantasyPros run.</div>'; return; }
+        var html = '';
+        if (nuFpView === 'gaps') {
+          var rows = (d.rows || []).slice().sort(function (a, b) { return Math.abs(b.gap) - Math.abs(a.gap); }).filter(function (r) { return r.gap > 0; }).slice(0, 30);
+          html = rows.length ? rows.map(function (r) {
+            var t = new Date(r.commence_time).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+            return '<article class="nu-card done" style="margin-bottom:10px"><div class="nu-meta"><span>NBA · ' + esc(t) + ' · ' + esc(r.team || '') + '</span><span class="nu-tag">TEST</span></div>' +
+              '<div class="nu-pick" style="font-size:19px">' + esc(r.player) + ' ' + esc(r.side) + ' ' + r.line + ' ' + esc(FP_STAT[r.stat] || r.stat) + '</div>' +
+              '<div class="nu-game">' + esc(r.game) + '</div>' +
+              '<div class="nu-sub" style="margin-top:6px">FantasyPros projects <b>' + r.proj + '</b> (' + (r.gap * 100).toFixed(0) + '% ' + (r.side === 'Over' ? 'above' : 'below') + ' the line) in ' + r.minutes + ' min · books\' fair chance ' + (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%') + ' vs FantasyPros-based ' + Math.round(r.p_model * 100) + '%</div>' +
+              '<div class="nu-sub" style="margin-top:4px">Best: ' + fmtOdds(r.best.price) + ' ' + esc(r.best.name) + (r.mine ? ' · your books: ' + fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : ' · not at your books') + '</div></article>';
+          }).join('') : '<div class="nu-empty">No NBA props within 10 hours of tip yet.</div>';
+        } else {
+          var items = (d.news || []).filter(function (n) { return nuFpView === 'news' || n.injury; });
+          html = items.length ? items.map(function (n) {
+            return '<div style="padding:10px 0;border-bottom:1px solid #232A35"><div class="nu-sub" style="font-size:12px">' + esc(n.sport + ' · ' + (n.team || '') + ' · ' + nuAgo(String(n.created).replace(' ', 'T') + 'Z').replace(/ \(.*\)$/, '')) + (n.injury ? ' · <span style="color:#FFB86B">injury</span>' : '') + '</div>' +
+              '<div style="font-weight:600;margin-top:2px">' + esc(n.title) + '</div>' + (n.impact ? '<div class="nu-sub" style="margin-top:4px">' + esc(n.impact) + '</div>' : '') + '</div>';
+          }).join('') : '<div class="nu-empty">No ' + (nuFpView === 'inj' ? 'injury ' : '') + 'news right now.</div>';
+        }
+        $('nuFpBody').innerHTML = html;
+      }
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('[data-fp]'); if (!b) return;
+        nuFpView = b.getAttribute('data-fp');
+        document.querySelectorAll('[data-fp]').forEach(function (o) { o.classList.toggle('on', o === b); });
+        nuRenderFp();
+      });
       // ---- Caesars & BetRivers test (Dec 12): AGREE-rule prices at books you don't have yet. Counted = the line was there when checked live. ----
       function nuTBRec(list) {
         var w = 0, l = 0, u = 0, c = 0, beat = 0, open = 0;
@@ -3257,10 +3304,13 @@
           var get = function (f) { return ghGetFile(f).then(function (x) { return x && x.content ? JSON.parse(x.content) : null; }).catch(function (e) { console.log('nu ' + f, e.message); return undefined; }); };
           var hb = fetch(ghUrl('status/ev_scan.json') + '?ref=odds-data', { headers: ghHeaders(), cache: 'no-store' })
             .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j && j.content ? JSON.parse(fromBase64Utf8(j.content)) : null; }).catch(function () { return undefined; });
-          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json'), get('ev_testbooks_ledger.json')]);
+          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json'), get('ev_testbooks_ledger.json'), get('fp_today.json'), get('fp_ledger.json')]);
           if (res[4]) state.nuDeriv = res[4];
           if (res[5]) state.nuProps = res[5];
           if (res[6]) state.nuTB = res[6];
+          if (res[7]) state.nuFp = res[7];
+          if (res[8]) state.nuFpLed = res[8];
+          try { nuRenderFp(); } catch (e) {}
           if (res[0] !== undefined) state.nuEv = res[0] || { picks: [] };
           if (res[1] !== undefined) state.nuPin = res[1];
           if (res[2] !== undefined) state.nuPass = res[2];
