@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.8.1">
+<html lang="en" data-build="v10.8.2">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.8.1</title>
+  <title>CBB Deep Edge Engine — Build v10.8.2</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.8.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.8.2 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -179,6 +179,7 @@
     .nu-placed input { width: 20px; height: 20px; accent-color: #3DDC84; margin: 0; }
     .nu-card.done { border-color: #2A313C; }
     .nu-empty { text-align: center; color: #9AA4B2; padding: 36px 12px; font-size: 14px; line-height: 1.5; }
+    .nu-card.nu-checked { opacity: .45; filter: grayscale(1); }      /* ticked "placed" or "line wasn't there": whole bet grayed out */
     .nu-nav { position: fixed; left: 0; right: 0; bottom: 0; height: calc(68px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: #0E1116; border-top: 1px solid #1F252E; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); z-index: 20; }
     .nu-nav button { background: none; border: 0; color: #9AA4B2; font: 500 12px inherit; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
     .nu-nav button.on { color: #3DDC84; font-weight: 700; }
@@ -278,7 +279,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.8.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.8.2 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -608,7 +609,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.8.1';
+      var BUILD_VERSION = 'v10.8.2';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2789,7 +2790,9 @@
             }
           } catch (e) {}
         }
-        out.sort(function (a, b) { return new Date(a.start || 0) - new Date(b.start || 0); });
+        // newest first: when the bet signal went out (bets) or when the pick was first found
+        var tOf = function (x) { var t = new Date(x.betAt || x.found || x.start || 0).getTime(); return isFinite(t) ? t : 0; };
+        out.sort(function (a, b) { return tOf(b) - tOf(a); });
         return out;
       }
       function nuRecord(rows) {
@@ -2877,7 +2880,7 @@
             '<div class="nu-pick" style="font-size:17px">' + esc(x.pick) + '</div><div class="nu-game">' + esc(x.game) + '</div>' +
             '<div class="nu-sub" style="margin-top:6px">' + fmtOdds(x.price) + ' ' + esc(nuBookName(x.book)) + ' · ' + esc(x.why) + '. Logged and graded, don\'t bet.' + (x.found ? '<br>Found ' + esc(nuAgo(x.found)) : '') + '</div></article>';
           var ck = nuChecks()[x.key] || {}, placedAt = ck.placed_at || null, missingAt = ck.missing_at || null;
-          var live = !x.started, cls = !live || placedAt || missingAt ? ' done' : ' bet';
+          var live = !x.started, cls = (!live || placedAt || missingAt ? ' done' : ' bet') + (placedAt || missingAt ? ' nu-checked' : '');
           var clock = function (t) { return esc(nuAgo(t).replace(/ \(.*\)$/, '')); };
           return '<article class="nu-card' + cls + '"><div class="nu-meta"><span>' + esc(x.league + (x.when ? ' · ' + x.when : '')) + '</span>' +
             (live ? (x.small ? '<span class="nu-tag" style="background:#3A3214;color:#FFD166">SMALL BET · ½u</span>' : '<span class="nu-tag bet">BET · 1u</span>') : resTag(x)) + '</div>' +
