@@ -5,5 +5,7 @@
  "title": "Message",
  "open": "app",
  "app_url": "https://random228967.github.io/Cbb-/",
- "alerts": "on"
+ "alerts": "on",
+ "late_until": "2026-12-13T06:00:00Z",
+ "late_note": "Dec 12 only: bets and alerts keep going until 1:00 AM ET Dec 13 (normally quiet from midnight). Ignored after that time."
 }

@@ -285,7 +285,8 @@ const xfile = await readFile(XFILE);
 const tfile = await readFile(TFILE);
 const picks = file.data.picks || [], ppicks = pfile.data.picks || [], xpicks = xfile.data.picks || [], tpicks = tfile.data.picks || [];
 const ptouched = new Map(), xtouched = new Map(), ttouched = new Map();
-const QUIET_LOG = ((d) => d.getHours() * 60 + d.getMinutes() < 7 * 60 + 15)(etNow());   // test bets only when you'd be betting (7:15 AM - midnight ET)
+const LATE = Date.now() < (Date.parse(NOTIFY.late_until || '') || 0);   // one-off: keep betting past midnight until this time (auto/notify.json)
+const QUIET_LOG = !LATE && ((d) => d.getHours() * 60 + d.getMinutes() < 7 * 60 + 15)(etNow());   // test bets only when you'd be betting (7:15 AM - midnight ET)
 const now = Date.now(), touched = new Map();
 let graded = 0;
 for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x, ptouched]), ...xpicks.map((x) => [x, xtouched]), ...tpicks.map((x) => [x, ttouched])].filter(([x]) => x.status === 'OPEN')) {
@@ -486,7 +487,7 @@ for (const [p, T, kind] of [...picks.map((x) => [x, touched, 'c']), ...fresh.map
 // Quiet overnight (midnight - 7:15 AM ET): picks are still logged, but nothing becomes a bet, no live checks (no credits), no texts.
 // The 7:15 AM passes re-check every open pick live, so anything still good overnight alerts then.
 const etHM = new Date().toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }).split(':').map(Number);
-const QUIET = etHM[0] * 60 + etHM[1] < 7 * 60 + 15;
+const QUIET = !LATE && etHM[0] * 60 + etHM[1] < 7 * 60 + 15;
 if (QUIET) console.log('quiet hours: logging only, no bet signals or texts until 7:15 AM ET');
 // Candidate bets -> sanity checks -> live check at the book -> alert. Blocked candidates are marked once (bet_block) and never retried.
 const MAX_GAP = 2;   // backtest Dec 10: spreads/totals 1-2 pts off the other books' median = +6.1% ROI; >2 pts = -0.4% (mostly bad feed lines)
