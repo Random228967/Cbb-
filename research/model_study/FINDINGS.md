@@ -1,0 +1,19 @@
+# Model study, Dec 12 2026
+
+Data: 26,548 historical bet candidates (SBR per-book opening lines + scores, NCAAB 2019-2026, NBA/NHL 2024-2026), every DraftKings/FanDuel/Fanatics
+price at the open with a positive edge vs the other books' no-vig median. Plus our own logged picks: 372 CBB-tab picks, 64 scanner picks.
+Scripts: build.py (dataset), an1.py (buckets), an2.py (models, out-of-sample on the 2025-26 and 2026-27 seasons), an3.py (calibration).
+
+1. The other-books edge is only about half real. Outcome ~ 0.54*consensus + 0.51*book's own price: truth sits halfway.
+   Share of the computed edge that showed up in results: moneylines 0.7-0.8 (well calibrated), totals ~0.45, spreads ~0.25.
+2. Spreads at the same line (only the price differs) carry almost no real edge (0.16 +/- 0.65). Spreads/totals 1-2 pts off the
+   other books carry most of it (0.67-0.72). >2 pts off: none (bad feed lines). -> small bets now need a 1-2 pt gap (or a moneyline).
+3. Out of sample (2025-27), no model beat a simple rule by a meaningful margin: logistic, gradient boosting on wins, gradient boosting
+   on CLV and blends all land within +/-2% ROI. Bigger computed edges beat the close more, but did not win more.
+4. Pinnacle is the signal. Scanner picks where Pinnacle led (US books not yet moved): 41 picks, 16-10 +4.6u, beat the US closing line 80%
+   (+4.5%). Consensus-only picks without Pinnacle: CLV -3.7%. Fanatics was the weakest book in every cut.
+5. CBB tab: opener test 254 graded, CLV -1.3%, beat close 36% (clearly no edge). Line-shop test: line 1.3 pts better than the close on
+   average, 75% of the time (promising, matches finding 2). Old model: too few picks.
+6. Edges found 12-48 h before tip faded to ~1.5% by Pinnacle's close; under 12 h they held at 3-5%.
+7. Bankroll: at a true 3% edge on -110, 300 bets -> 70% chance of profit, median +9u, typical worst drawdown 15u (95th pct 30u).
+   It takes ~1,000 bets for results alone to prove an edge; closing-line value shows it in ~100-200.

@@ -511,7 +511,11 @@ for (const [k, g] of QUIET ? [] : groups) {
     opts.push({ p: q, cons: q.cons_ev, pin: q.ev, kind: 'pin' });
   // SMALL bets (half unit, added Dec 12): Pinnacle hasn't posted this game yet, so only the other-books method can price it.
   // The backtest tested exactly that method (+3.3% on college basketball at the open). Must be DraftKings/FanDuel so the line is checked live.
-  if (!opts.length && c && !q && c.pin_ev == null && c.pin_posted === false && c.ev >= EV_MIN && ['draftkings', 'fanduel'].includes(c.book))
+  // Dec 12 model study (26k historical picks): without Pinnacle, the other-books edge is real on moneylines and on spreads/totals where this
+  // book's line is 1-2 pts off the others; on the same line (only the price differs) almost none of it held up. So small bets need that.
+  const smallGap = c ? lineGap(c, null, c) : 0;
+  if (!opts.length && c && !q && c.pin_ev == null && c.pin_posted === false && c.ev >= EV_MIN && ['draftkings', 'fanduel'].includes(c.book)
+      && (c.mk === 'm' || (smallGap >= 1 - 1e-9 && smallGap <= MAX_GAP + 1e-9)))
     opts.push({ p: c, cons: c.ev, pin: null, kind: 'small' });
   if (!opts.length) continue;
   opts.sort((a, b) => Math.min(b.cons, b.pin ?? b.cons) - Math.min(a.cons, a.pin ?? a.cons));
