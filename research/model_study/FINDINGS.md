@@ -40,3 +40,22 @@ QB/RB/WR/TE starters (1,637 player-weeks), PPR fantasy points.
 - Disagreements of 3+ spots and 15%+ (the live NFL test's trigger): 30-16 = 65% (n=46, z ~2; small).
 - Read: a weak directional signal on fantasy finish, nothing on overall accuracy. It says nothing yet about beating yardage
   prop lines (books know more than the consensus; a yardage prop needs 52.4%+ at -110). Keep the live NFL test logging; don't bet it.
+
+## Dec 13, 2026: 25 strategy tests from the "Alternative winning strategies" doc (free data)
+Data: ESPN open/close + scores (odds-data branch research/espn2: NBA 2021-26, NFL 2018-26 minus 2019, CFB 2018-25, NHL 2022-26,
+NCAAB broadcasts 2023-26), Open-Meteo kickoff weather, espn_open_close.csv.gz, hist_cands.pkl, live ledgers. Scripts: research/strategy_tests/.
+~30 tests -> expect 1-2 false passes at z~2.
+PASS / PROMISING
+- NFL wind >=10 mph unders 58.8% (n=422, z=3.6, +12% ROI at close); 2018-22 59.8%, 2023-26 57.4%. Totals cut ~1 pt, scoring falls ~3.7. Gusts 25+: 61.1% (n=208). Caveat: actual wind, not forecast.
+- NHL backup goalie (<35% of team starts): bet opponent ML +8.6% ROI (n=1,297; excl. pulled-goalie games), +9.9% incl. Caveat: ESPN close may predate goalie news; starter inferred post-game.
+- CLV: live bets +5.7% vs Pinnacle close (n=6, 83% positive); pin-led logged +5.7% (n=47, 85% positive!) vs history -5% ROI -> watch; pass ledger -0.35%.
+- Sizing: quarter-Kelly cuts median drawdown 23% -> 10% vs flat (sim, half edge).
+- Timing: AGREE picks found 9-12 ET +33.5% (n=193), 12-16 +8.6% (189), 16+ -15.2% (42); CLV positive at all times.
+- College ML longshots: +400..+1000 -22%, +1000+ -57% at close; AGREE never past +300 -> formal cap.
+- NBA Cup group games unders 54.6% (n=240) vs 48.6% control; final group night favs 5+ 15/21.
+- NBA altitude overs 54.8% (n=429, z=2.0); Utah 56.5% (borderline).
+- NFL primetime unders 55.4% (n=433), both halves ~55% (known).
+FAIL: college early-season totals (closing line unbiased; openers move more early), totals-shaded-up blind unders, college WDNC hedge (-1.4%),
+West Coast NFL night (50%, n=56), NBA rest/travel (47.2% home B2B, weak), refs (-1.9%), high NBA totals, dynasty playoff dogs (-12.7%),
+NBA tanking (46.9%), popular NFL fades (48.5%), CFB favorites/home/national-TV overs/bowls, untelevised college games (no softer; AGREE worst there +4.4%),
+NBA early-season totals (direction flips by season), Kalshi (tracks Pinnacle; MD enforcement allowed by 4th Cir. Nov 17 2026).
