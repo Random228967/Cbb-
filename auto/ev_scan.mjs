@@ -557,8 +557,9 @@ for (const [k, g] of QUIET ? [] : groups) {
   if (gap > MAX_GAP + 1e-9) { block(g, `line ${gap} pts from the other books' median (books split or bad feed line; bets this far off had no edge in the backtest)`); blocks++; continue; }
   cands.push({ k, g, p, cons, pin, pinP, gap, kind });
 }
-// Live check (The Odds API): DraftKings and FanDuel's lines right now. A bet goes to whichever of them offers the exact line at the best price;
-// a Fanatics pick moves there too when DraftKings/FanDuel have it (one-tap slip, checked). Fanatics itself isn't in the free feed.
+// Live check (The Odds API): DraftKings, FanDuel and Fanatics' lines right now (Fanatics is in the paid feed; still 1 credit per sport+market).
+// A bet goes to whichever of your books offers the exact line at the best price (DraftKings/FanDuel preferred within 1%: one-tap slip).
+// Dec 13: a pick is never sent unchecked any more (Radford/VT Under 144 at Fanatics was a stale feed line).
 let linkCalls = 0;
 const live = new Map();   // key -> { byBook: {draftkings|fanduel: {price, link}}, proxyLine, eventLink } ; absent = could not check this pass
 if (ODDS_KEY && !DRY && cands.length && NOTIFY.alerts !== 'paused') try {
@@ -574,7 +575,7 @@ if (ODDS_KEY && !DRY && cands.length && NOTIFY.alerts !== 'paused') try {
     if (!oaCache.has(ck)) {
       if ((linkLog[etDay] || 0) >= LINK_CAP) { console.log(`live-check cap reached for today (${LINK_CAP})`); break; }
       if (creditsLeft != null && creditsLeft < CREDIT_FLOOR) { console.log('odds api credits below floor, no live checks'); break; }
-      const u = `https://api.the-odds-api.com/v4/sports/${OA_SPORT[p.league]}/odds/?apiKey=${encodeURIComponent(ODDS_KEY)}&markets=${OA_MK[p.mk]}&bookmakers=draftkings,fanduel&oddsFormat=american&includeLinks=true&includeSids=true`;
+      const u = `https://api.the-odds-api.com/v4/sports/${OA_SPORT[p.league]}/odds/?apiKey=${encodeURIComponent(ODDS_KEY)}&markets=${OA_MK[p.mk]}&bookmakers=draftkings,fanduel,fanatics&oddsFormat=american&includeLinks=true&includeSids=true`;
       try {
         const r = await fetch(u); const left = Number(r.headers.get('x-requests-remaining'));
         linkLog[etDay] = (linkLog[etDay] || 0) + 1; linkCalls++;
@@ -600,7 +601,7 @@ if (ODDS_KEY && !DRY && cands.length && NOTIFY.alerts !== 'paused') try {
       for (const o of mkt.outcomes || []) if (p.mk === 't' ? o.name.toLowerCase() === p.side : o.name === team) pts.push(Number(o.point));
       const out = (mkt.outcomes || []).find((o) => p.mk === 't' ? o.name.toLowerCase() === p.side && Number(o.point) === Number(p.line)
         : p.mk === 's' ? o.name === team && Number(o.point) === Number(p.line) : o.name === team);
-      if (out && ['draftkings', 'fanduel'].includes(bk.key)) byBook[bk.key] = { price: out.price, link: out.link || null };
+      if (out && ['draftkings', 'fanduel', 'fanatics'].includes(bk.key)) byBook[bk.key] = { price: out.price, link: out.link || null };
       if (bk.key === p.book) eventLink = mkt.link || bk.link || null;
     }
     const proxyLine = pts.length ? pts.sort((a, b) => a - b)[Math.floor(pts.length / 2)] : null;
@@ -645,16 +646,15 @@ const betList = [];
 for (const { k, g, p, cons, pin, pinP, gap, kind } of cands) {
   const lv = live.get(k);
   if (otherSideTaken(p)) { block(g, 'the other side of this game was signalled this pass (never bet both sides)'); blocks++; continue; }
-  if (!lv || (lv.missing && !(p.book === 'fanatics' && kind === 'full'))) { console.log('  waiting for live check:', p.selection); continue; }   // retry next pass
+  if (!lv || lv.missing) { console.log('  waiting for live check:', p.selection); continue; }   // retry next pass
   const need = kind === 'pin' ? PIN_LED_MIN : AGREE_LEAGUES.has(p.league) ? AGREE_PIN : 0.03;
   const pool = Object.entries(lv.byBook).map(([b, x]) => ({ b, price: x.price, link: x.link, ev: pinP * dec(x.price) - 1 })).sort((a, b) => b.ev - a.ev);
-  let pick = pool.find((x) => x.ev >= need) || null, verified = true;
-  if (!pick && p.book === 'fanatics' && kind === 'full' && (p.mk === 'm' || lv.missing || (lv.proxyLine != null && Math.abs(lv.proxyLine - Number(p.line)) <= 1.5)))
-    { pick = { b: 'fanatics', price: p.price, link: null, ev: pinP * dec(p.price) - 1 }; verified = null; }     // both methods agree; Fanatics can't be checked exactly
+  let pick = pool.find((x) => x.ev >= need) || null; const verified = true;
+  if (pick && pick.b === 'fanatics') { const alt = pool.find((x) => x.b !== 'fanatics' && x.ev >= need && x.ev >= pick.ev - 0.01); if (alt) pick = alt; }   // one-tap slip
   if (!pick) {
     const own = lv.byBook[p.book];
-    block(g, p.book === 'fanatics' ? (lv.proxyLine != null && Math.abs(lv.proxyLine - Number(p.line)) > 1.5 ? `market moved: DraftKings/FanDuel are now at ${lv.proxyLine} (bet line ${p.line}), so Fanatics' line is almost surely gone` : `DraftKings/FanDuel don't offer ${p.selection} at a good price and Fanatics can't be checked`)
-      : own ? `${p.book_name} price is now ${own.price > 0 ? '+' : ''}${own.price}; edge gone` : `${p.book_name} does not offer ${p.selection} right now (feed line was false or gone)`);
+    block(g, own ? `${p.book_name} price is now ${own.price > 0 ? '+' : ''}${own.price}; edge gone`
+      : `${p.book_name} does not offer ${p.selection} right now (feed line was stale or gone)` + (lv.proxyLine != null && Number(lv.proxyLine) !== Number(p.line) ? `; your books are at ${lv.proxyLine}` : ''));
     blocks++; continue;
   }
   if (kind === 'pin' && pick.ev > PIN_LED_MAX) { block(g, `edge ${(100 * pick.ev).toFixed(1)}% vs Pinnacle is too big to trust (likely a bad line)`); blocks++; continue; }
@@ -684,7 +684,7 @@ for (const [k, g] of QUIET ? [] : groups) {
   for (const [r, T] of recs) { Object.assign(r, { skip_alerted_at: ts, edge_now: Number(edgeNow.toFixed(4)) }); T.set(r.pick_id, r); }
   skipList.push(x); console.log(`  edge gone: ${x.selection} (now ${(100 * edgeNow).toFixed(1)}%) -> skip text`);
 }
-if (betList.length) console.log('BET picks:', betList.map((p) => `${p.selection} @ ${p.book_name} ${p.price} [${p.bet_kind}]` + (p.verified ? ' (checked live)' : ' (Fanatics: not checkable)')).join('; '));
+if (betList.length) console.log('BET picks:', betList.map((p) => `${p.selection} @ ${p.book_name} ${p.price} [${p.bet_kind}]` + ' (checked live)').join('; '));
 for (const d of Object.keys(linkLog)) if (d < addDays(etDay, -14)) delete linkLog[d];
 
 try {
