@@ -48,8 +48,8 @@ async function pinGames(sportId, name) {
 const pinFor = (pgs, home, away, t) => pgs.find((g) => Math.abs(new Date(g.start) - new Date(t)) < 6 * 3600e3 && norm(home).includes(norm(g.home).split(' ').pop()) && norm(away).includes(norm(g.away).split(' ').pop()));
 
 async function scanWind() {
-  const now = Date.now(), d0 = new Date(now - 5 * 3600e3);
-  const sb = await J(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${ymd(d0)}-${ymd(new Date(now + 3 * 86400e3))}`);
+  const now = Date.now();
+  const sb = await J('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard');   // current week (date ranges return 400)
   const pins = await pinGames(15, 'NFL'); const geo = new Map(); let n = 0, checked = 0;
   for (const ev of sb?.events || []) {
     const c = ev.competitions?.[0] || {}, t = new Date(ev.date).getTime(), id = `nfl_wind_${ev.id}`;
@@ -80,7 +80,8 @@ async function scanWind() {
 
 const NHL_ABBR = { NJ: 'NJD', TB: 'TBL', LA: 'LAK', SJ: 'SJS', UTAH: 'UTA' };
 async function scanGoalies() {
-  const now = Date.now(), sb = await J(`https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=${ymd(new Date(now - 5 * 3600e3))}-${ymd(new Date(now + 86400e3))}`);
+  const now = Date.now(), sb = { events: [] };
+  for (const off of [-5 * 3600e3, 19 * 3600e3]) { const j = await J(`https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=${ymd(new Date(now + off))}`); for (const e of j?.events || []) if (!sb.events.some((x) => x.id === e.id)) sb.events.push(e); }
   const pins = await pinGames(19, 'NHL'), stats = new Map(); let n = 0, confirmed = 0, games = 0;
   const share = async (abbr, name) => {
     const a = NHL_ABBR[abbr] || abbr;
