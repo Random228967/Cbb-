@@ -10,7 +10,7 @@ const BOOKS = 'pinnacle,draftkings,fanduel,fanatics,betmgm,williamhill_us,betriv
 const MINE = ['draftkings', 'fanduel', 'fanatics'];
 const US = ['draftkings', 'fanduel', 'fanatics', 'betmgm', 'williamhill_us', 'betrivers', 'espnbet'];
 const MARKETS = 'spreads_h1,totals_h1,team_totals';
-const DAY_CAP = Number(env.DERIV_DAY_CAP || 260), FLOOR = Number(env.DERIV_FLOOR || 3000), NCAAB_MAX = Number(env.NCAAB_MAX || 10);
+const DAY_CAP = Number(env.DERIV_DAY_CAP || 90), FLOOR = Number(env.DERIV_FLOOR || 3000), NCAAB_MAX = Number(env.NCAAB_MAX || 10);
 const imp = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100)), dec = (o) => (o > 0 ? 1 + o / 100 : 1 + 100 / -o);
 const median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
 const etDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
@@ -20,9 +20,36 @@ const hit = (a, b) => { const x = norm(a), y = norm(b); return x.length >= 3 && 
 const led = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : { schema: 'deriv_test_v1', note: 'TEST ONLY: first-half and team-total prices vs Pinnacle. Never bets.', picks: [], credits: {} };
 const have = new Set(led.picks.map((p) => p.pick_id));
 
+// Dec 13 fix: the first version only compared prices at EXACTLY Pinnacle's line, but US books usually hang derivative lines 0.5-1 pt off
+// Pinnacle (e.g. team total 108.5 vs 107.5), so it logged 1 pick in a day while spending ~130 credits. Now: Pinnacle's no-vig price is
+// translated to the US book's line (up to 1.5 pts away) with a normal model, and each game is fetched at most twice a day
+// (first time it's in range, then again inside 90 min of tip), with a lower daily cap.
+const SD = { NBA: { spreads_h1: 8.0, totals_h1: 11.5, team_totals: 11.5 }, NCAAB: { spreads_h1: 7.5, totals_h1: 11.0, team_totals: 10.5 } };
+const MAX_DL = 1.5;
+const Phi = (x) => { const t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989423 * Math.exp(-x * x / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; };
+const PhiInv = (p) => { // Acklam
+  const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239], b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572],
+    c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783], d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416], pl = 0.02425;
+  if (p < pl) { const q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+  if (p > 1 - pl) { const q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+  const q = p - 0.5, r = q * q; return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+};
+// two-way markets per book: [{ team, sides: { name: { price, point } } }] (spreads_h1: one market, the two team sides; totals: Over/Under per line)
+function twoWay(B, mkey) {
+  const m = (B.markets || []).find((x) => x.key === mkey); if (!m) return [];
+  const g = {};
+  for (const o of m.outcomes || []) {
+    const team = mkey === 'team_totals' ? o.description || '' : '';
+    const key = mkey === 'spreads_h1' ? `|${Math.abs(o.point)}` : `${team}|${o.point}`;
+    ((g[key] ||= { team, sides: {} }).sides)[o.name] = { price: o.price, point: o.point };
+  }
+  return Object.values(g).filter((x) => Object.keys(x.sides).length === 2);
+}
 if (MODE === 'scan') {
   const day = etDay(); led.credits[day] = led.credits[day] || 0;
-  let left = null;
+  led.fetched = led.fetched || {}; for (const d of Object.keys(led.fetched)) if (d < day) delete led.fetched[d];
+  const F = (led.fetched[day] ||= {});
+  let left = null, calls = 0, compared = 0, logged = 0;
   for (const [sport, lg] of [['basketball_nba', 'NBA'], ['basketball_ncaab', 'NCAAB']]) {
     const ev = await (await fetch(`https://api.the-odds-api.com/v4/sports/${sport}/events?apiKey=${K}`)).json();   // free
     const now = Date.now();
@@ -30,48 +57,48 @@ if (MODE === 'scan') {
       .sort((a, b) => new Date(a.commence_time) - new Date(b.commence_time));
     if (lg === 'NCAAB') games = games.slice(0, NCAAB_MAX);
     for (const g of games) {
-      if (led.credits[day] + 3 > DAY_CAP) { console.log('deriv: daily cap reached'); break; }
+      const mins = (new Date(g.commence_time).getTime() - now) / 60e3, f = F[g.id] || [];
+      // at most twice a day per game: first look, and one more inside 90 minutes of tip
+      if (f.length >= 2 || (f.length === 1 && (mins > 90 || f[0] <= 90))) continue;
+      const cby = (led.credits_by ||= {}); for (const d of Object.keys(cby)) if (d < day) delete cby[d];
+      const cs = (cby[day] ||= { NBA: 0, NCAAB: 0 });
+      // half the daily budget per sport, so early college games can't use up the NBA's share
+      if (led.credits[day] + 3 > DAY_CAP || cs[lg] + 3 > DAY_CAP / 2) { console.log(`deriv: ${lg} daily cap reached`); break; }
       if (left != null && left < FLOOR) { console.log('deriv: credit floor reached'); break; }
       const r = await fetch(`https://api.the-odds-api.com/v4/sports/${sport}/events/${g.id}/odds?apiKey=${K}&bookmakers=${BOOKS}&markets=${MARKETS}&oddsFormat=american`);
-      left = Number(r.headers.get('x-requests-remaining')); led.credits[day] += Number(r.headers.get('x-requests-last') || 0);
+      left = Number(r.headers.get('x-requests-remaining')); const used = Number(r.headers.get('x-requests-last') || 0); led.credits[day] += used; led.credits_by[day][lg] += used; calls++;
+      F[g.id] = [...f, Math.round(mins)];
       if (!r.ok) { console.log('deriv: HTTP', r.status, g.home_team); continue; }
       const j = await r.json();
       const bks = Object.fromEntries((j.bookmakers || []).map((b) => [b.key, b]));
       if (!bks.pinnacle) continue;
       for (const mkey of MARKETS.split(',')) {
-        // group outcomes into two-way markets keyed by (team for team_totals) + line
-        const pairs = {};   // key -> book -> {a:{name,price,point}, b:{...}}
-        for (const [bk, B] of Object.entries(bks)) {
-          const m = (B.markets || []).find((x) => x.key === mkey); if (!m) continue;
-          for (const o of m.outcomes || []) {
-            const team = mkey === 'team_totals' ? o.description : '';
-            const pt = mkey === 'spreads_h1' ? Math.abs(o.point) : o.point;
-            const key = `${team}|${pt}`;
-            const side = mkey === 'spreads_h1' ? o.name : o.name;     // team name or Over/Under
-            ((pairs[key] ||= {})[bk] ||= {})[side] = { price: o.price, point: o.point };
-          }
-        }
-        for (const [key, byBook] of Object.entries(pairs)) {
-          const pin = byBook.pinnacle; if (!pin || Object.keys(pin).length !== 2) continue;
-          const sides = Object.keys(pin);
-          for (const side of sides) {
-            const other = sides.find((s) => s !== side);
-            if (mkey === 'spreads_h1' && pin[side].point + pin[other].point !== 0) continue;
-            const pFair = imp(pin[side].price) / (imp(pin[side].price) + imp(pin[other].price));
-            for (const bk of US) {
-              const x = byBook[bk]?.[side], y = byBook[bk]?.[other]; if (!x || !y || x.point !== pin[side].point) continue;
+        const sd = SD[lg][mkey], pinMk = twoWay(bks.pinnacle, mkey);
+        if (!pinMk.length) continue;
+        for (const bk of US) {
+          if (!bks[bk]) continue;
+          for (const M of twoWay(bks[bk], mkey)) {
+            const P = mkey === 'spreads_h1' ? pinMk[0] : pinMk.find((x) => !mkey.startsWith('team') || hit(x.team, M.team));
+            if (!P) continue;
+            const names = Object.keys(M.sides);
+            for (const side of names) {
+              const other = names.find((n) => n !== side), x = M.sides[side];
+              const ps = P.sides[side], po = P.sides[other]; if (!ps || !po) continue;
               if (x.price < -250 || x.price > 250) continue;
-              const pinEv = pFair * dec(x.price) - 1;
+              const dir = mkey === 'spreads_h1' ? 1 : side === 'Over' ? -1 : 1;
+              const dL = x.point - ps.point; if (Math.abs(dL) > MAX_DL) continue;
+              const pPin = imp(ps.price) / (imp(ps.price) + imp(po.price));
+              const pFair = Phi(PhiInv(pPin) + dir * dL / sd);
+              const pinEv = pFair * dec(x.price) - 1; compared++;
               if (pinEv < 0.02) continue;
-              const others = US.filter((b) => b !== bk && byBook[b]?.[side] && byBook[b]?.[other] && byBook[b][side].point === x.point)
-                .map((b) => imp(byBook[b][side].price) / (imp(byBook[b][side].price) + imp(byBook[b][other].price)));
+              const others = US.filter((b) => b !== bk && bks[b]).map((b) => twoWay(bks[b], mkey).find((y) => y.sides[side] && y.sides[other] && y.sides[side].point === x.point && (!mkey.startsWith('team') || hit(y.team, M.team))))
+                .filter(Boolean).map((y) => imp(y.sides[side].price) / (imp(y.sides[side].price) + imp(y.sides[other].price)));
               const cons = others.length >= 2 ? median(others) * dec(x.price) - 1 : null;
-              const [team] = key.split('|');
-              const id = `d_${lg}_${g.id}_${mkey}_${team}_${side}_${x.point}_${bk}`;
+              const id = `d_${lg}_${g.id}_${mkey}_${M.team}_${side}_${x.point}_${bk}`;
               if (have.has(id)) continue;
-              have.add(id);
-              led.picks.push({ pick_id: id, league: lg, event_id: g.id, commence_time: g.commence_time, home: g.home_team, away: g.away_team, mk: mkey, team: team || null, side, line: x.point,
-                book: bk, mine: MINE.includes(bk), price: x.price, pin_fair: Number(pFair.toFixed(4)), pin_ev: Number(pinEv.toFixed(4)), cons_ev: cons == null ? null : Number(cons.toFixed(4)), n_others: others.length,
+              have.add(id); logged++;
+              led.picks.push({ pick_id: id, league: lg, event_id: g.id, commence_time: g.commence_time, home: g.home_team, away: g.away_team, mk: mkey, team: M.team || null, side, line: x.point,
+                book: bk, mine: MINE.includes(bk), price: x.price, pin_line: ps.point, line_diff: dL, pin_fair: Number(pFair.toFixed(4)), pin_ev: Number(pinEv.toFixed(4)), cons_ev: cons == null ? null : Number(cons.toFixed(4)), n_others: others.length,
                 agree: cons != null && cons >= 0.01, logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0 });
             }
           }
@@ -79,7 +106,7 @@ if (MODE === 'scan') {
       }
     }
   }
-  console.log(`deriv scan: ${led.picks.filter((p) => p.status === 'OPEN').length} open, credits today ${led.credits[day]}, left ${left}`);
+  console.log(`deriv scan: ${calls} games fetched, ${compared} prices compared, ${logged} logged, ${led.picks.filter((p) => p.status === 'OPEN').length} open, credits today ${led.credits[day]}, left ${left}`);
 }
 
 if (MODE === 'grade') {
