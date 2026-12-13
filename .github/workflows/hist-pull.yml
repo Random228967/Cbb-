@@ -1,0 +1,34 @@
+# Research only: pull historical Odds API snapshots (Pinnacle + US books) and store them on the odds-data branch. Manual runs only.
+name: Odds API history pull
+on:
+  workflow_dispatch:
+    inputs:
+      sport: { description: 'basketball_ncaab or basketball_nba', required: true, default: 'basketball_ncaab' }
+      dates: { description: 'comma list of YYYY-MM-DD', required: true }
+      times: { description: 'comma list of ET hours, e.g. 10,13,16,18.5', required: true, default: '10,13,16,18.5,21' }
+      floor: { description: 'stop when credits left would fall below this', required: true, default: '10000' }
+permissions:
+  contents: write
+concurrency: { group: hist-pull, cancel-in-progress: false }
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+        with: { path: app }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Pull
+        env: { ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}', SPORT: '${{ inputs.sport }}', DATES: '${{ inputs.dates }}', TIMES: '${{ inputs.times }}', FLOOR: '${{ inputs.floor }}', OUT: '${{ github.workspace }}/out' }
+        run: mkdir -p out && node app/auto/hist_pull.mjs
+      - name: Commit to odds-data
+        run: |
+          for i in 1 2 3 4 5 6; do
+            rm -rf data && git clone -q --depth 1 --branch odds-data "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" data
+            mkdir -p data/oddsapi_hist && cp -r out/. data/oddsapi_hist/
+            cd data && git config user.name "odds-collector" && git config user.email "actions@users.noreply.github.com"
+            git add -A && (git commit -q -m "oddsapi history ${{ inputs.sport }}" || true)
+            git push -q origin HEAD:odds-data && break
+            cd ..; sleep $((RANDOM % 30 + 10))
+          done
