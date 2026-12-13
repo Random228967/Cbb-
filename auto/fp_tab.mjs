@@ -3,7 +3,8 @@
 //             books' line, writes fp_today.json (what the tab shows) and logs the biggest gaps to fp_ledger.json as a TEST.
 //             NFL (added Dec 13): FantasyPros only grades analysts on their weekly RANKINGS (the stat projections come from 5 separate
 //             sources and can't be filtered by analyst). So: where the 10 most accurate analysts rank a player well above / below
-//             where the REST of the analysts (those who updated this week) rank him, log his main yardage prop that way
+//             where the rest of FantasyPros' default weekly panel ranks him (both groups: rankings updated in the last 6 days),
+//             log his main yardage prop that way
 //             (QB pass yds, RB rush yds, WR/TE rec yds) as a TEST.
 // MODE=grade: grades fp_ledger.json from ESPN box scores.
 import fs from 'node:fs';
@@ -93,21 +94,25 @@ if (MODE === 'scan') {
     const acc = (e) => (e.accuracy_weekly && e.accuracy_weekly.ALL) || (e.accuracy_weekly_last_season && e.accuracy_weekly_last_season.ALL) || null;
     const top = ((ex && ex.experts) || []).filter(acc).sort((a, b) => acc(a) - acc(b)).slice(0, NFL_TOP);
     const week = ex && ex.week;
-    const fresh = (e) => Object.values(e.positions || {}).some((t) => Date.now() - Date.parse(String(t).replace(' ', 'T') + 'Z') < 6 * 86400e3);
-    const topIds = new Set(top.map((e) => e.expert_id)), rest = ((ex && ex.experts) || []).filter((e) => !topIds.has(e.expert_id) && fresh(e));
+    const fresh = (e, pos) => { const t = (e.positions || {})[pos]; return !!t && Date.now() - Date.parse(String(t).replace(' ', 'T') + 'Z') < 6 * 86400e3; };
+    const topIds = new Set(top.map((e) => e.expert_id));
+    let restN = 0;
     if (top.length && week) {
-      const ids = top.map((e) => e.expert_id).join(':');
       const R = new Map();   // player -> ranks
       for (const pos of Object.keys(NFL_POS)) {
-        await sleep(2000); const a = await fpGet(`/nfl/${yr}/consensus-rankings?position=${pos}&type=weekly&scoring=PPR&week=${week}&filters=${rest.map((e) => e.expert_id).join(':')}`);
-        await sleep(2000); const t = await fpGet(`/nfl/${yr}/consensus-rankings?position=${pos}&type=weekly&scoring=PPR&week=${week}&filters=${ids}`);
+        const tp = top.filter((e) => fresh(e, pos)), rs = ((ex && ex.experts) || []).filter((e) => !topIds.has(e.expert_id) && e.default && e.default[pos] && fresh(e, pos));
+        console.log(`NFL ${pos}: ${tp.length} top analysts updated, ${rs.length} others on the default panel`);
+        if (tp.length < 5 || rs.length < 5) continue;
+        restN = Math.max(restN, rs.length);
+        await sleep(2000); const a = await fpGet(`/nfl/${yr}/consensus-rankings?position=${pos}&type=weekly&scoring=PPR&week=${week}&filters=${rs.map((e) => e.expert_id).join(':')}`);
+        await sleep(2000); const t = await fpGet(`/nfl/${yr}/consensus-rankings?position=${pos}&type=weekly&scoring=PPR&week=${week}&filters=${tp.map((e) => e.expert_id).join(':')}`);
         const T = new Map(((t && t.players) || []).map((p) => [p.player_id, p]));
         for (const p of (a && a.players) || []) {
           const q = T.get(p.player_id); if (!q) continue;
           R.set(pn(p.player_name), { pos, team: p.player_team_id, rank_all: Number(p.rank_ecr), rank_top: Number(q.rank_ecr), n_all: a.total_experts, n_top: t.total_experts });
         }
       }
-      nflInfo = { week: Number(week), rest: rest.length, analysts: top.map((e) => ({ name: e.name, source: e.source, rank: acc(e) })), ranked: R.size };
+      nflInfo = { week: Number(week), rest: restN, analysts: top.map((e) => ({ name: e.name, source: e.source, rank: acc(e) })), ranked: R.size };
       for (const g of nflGames) {
         if (led.credits_nfl[day] + 3 > NFL_DAY_CAP || (left != null && left < FLOOR)) { console.log('fp: NFL props budget stop'); break; }
         const r = await fetch(`https://api.the-odds-api.com/v4/sports/americanfootball_nfl/events/${g.id}/odds?apiKey=${OAK}&bookmakers=${BOOKS}&markets=${Object.keys(NFL_MKT).join(',')}&oddsFormat=american`);
