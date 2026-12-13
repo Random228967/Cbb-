@@ -1,0 +1,37 @@
+# FantasyPros research tab: projections vs NBA prop lines + NBA/NFL news. Separate from the betting tabs; never alerts or bets.
+name: FantasyPros research tab
+on:
+  schedule:
+    - cron: '40 15 * * *'   # ~10:40 AM ET
+    - cron: '40 19 * * *'   # ~2:40 PM ET
+    - cron: '40 22 * * *'   # ~5:40 PM ET (before the 7 PM tips)
+    - cron: '10 12 * * *'   # ~7:10 AM ET grade
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'scan or grade', required: true, default: 'scan' }
+permissions:
+  contents: write
+concurrency: { group: fp-tab, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Run
+        env:
+          FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          MODE: ${{ inputs.mode || (github.event.schedule == '10 12 * * *' && 'grade' || 'scan') }}
+        run: node auto/fp_tab.mjs
+      - name: Save
+        run: |
+          git config user.name "fp-tab" && git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            cp fp_ledger.json /tmp/l.json; [ -f fp_today.json ] && cp fp_today.json /tmp/t.json
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/l.json fp_ledger.json && ([ -f /tmp/t.json ] && cp /tmp/t.json fp_today.json || true)
+            git add fp_ledger.json fp_today.json 2>/dev/null; (git commit -q -m "FantasyPros tab" || exit 0)
+            git push -q origin HEAD:main && break; sleep $((RANDOM % 20 + 5))
+          done
