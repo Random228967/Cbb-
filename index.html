@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.11.0">
+<html lang="en" data-build="v10.11.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.11.0</title>
+  <title>CBB Deep Edge Engine — Build v10.11.1</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.11.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.11.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -288,7 +288,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.11.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.11.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -618,7 +618,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.11.0';
+      var BUILD_VERSION = 'v10.11.1';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -1861,10 +1861,15 @@
       async function ghRaw(path, ref) {
         ref = ref || S.githubBranch || 'main';
         var h = ghHeaders(); h.Accept = 'application/vnd.github.raw+json'; delete h['Content-Type'];
-        var r = await fetch(ghUrl(path) + '?ref=' + encodeURIComponent(ref), { headers: h, cache: 'no-cache' });
-        if (r.status === 404) return { data: null, text: '', same: false };
-        if (!r.ok) throw new Error('GitHub GET ' + path + ' HTTP ' + r.status);
-        var text = await r.text(), key = path + '@' + ref, m = ghRawMemo[key];
+        var r = null, text;
+        try { r = await fetch(ghUrl(path) + '?ref=' + encodeURIComponent(ref), { headers: h, cache: 'no-cache' }); } catch (e) { r = null; }
+        if (r && r.status === 404) return { data: null, text: '', same: false };
+        if (r && r.ok) text = await r.text();
+        else {                                                    // fallback: the older base64 read, so the app never stops updating
+          var j = await (await fetch(ghUrl(path) + '?ref=' + encodeURIComponent(ref) + '&t=' + Date.now(), { headers: ghHeaders(), cache: 'no-store' })).json();
+          text = j && j.content ? fromBase64Utf8(j.content) : (j && j.download_url ? await (await fetch(j.download_url, { cache: 'no-store' })).text() : '');
+        }
+        var key = path + '@' + ref, m = ghRawMemo[key];
         if (m && m.text === text) return { data: m.data, text: text, same: true };
         var data = text ? JSON.parse(text) : null; ghRawMemo[key] = { text: text, data: data };
         return { data: data, text: text, same: false };
