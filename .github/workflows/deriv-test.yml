@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '20 15,17,19,21,23 * * *'   # ~10:20 AM to 6:20 PM ET, every 2 h (scan)
     - cron: '20 1 * * *'                # ~8:20 PM ET (scan, late games)
-    - cron: '50 11 * * *'               # ~6:50 AM ET (grade)
+    - cron: '50 8 * * *'                # ~3:50 AM ET (grade, before the 5 AM research run)
   workflow_dispatch:
     inputs:
       mode: { description: 'scan or grade', required: true, default: 'scan' }
@@ -22,7 +22,7 @@ jobs:
       - name: Run
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          MODE: ${{ inputs.mode || (github.event.schedule == '50 11 * * *' && 'grade' || 'scan') }}
+          MODE: ${{ inputs.mode || (github.event.schedule == '50 8 * * *' && 'grade' || 'scan') }}
         run: node auto/deriv_scan.mjs; node auto/props_test.mjs
       - name: Save
         run: |

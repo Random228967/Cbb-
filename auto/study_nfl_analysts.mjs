@@ -12,12 +12,14 @@ const ids = top.map((e) => e.expert_id).join(':');
 // actual points: discover the shape once
 const probe = await get('/nfl/2026/player-points?week=1&position=WR&scoring=PPR');
 console.log('player-points keys:', probe && Object.keys(probe).join(','), '| sample:', JSON.stringify(probe && (probe.players || probe.data || [])[0]).slice(0, 500));
-const ptsOf = (j) => { const m = new Map(); for (const p of (j && (j.players || j.data)) || []) { const id = p.player_id ?? p.fpid ?? p.id; const v = Number(p.points ?? p.fantasy_points ?? p.stats?.points ?? p.pts); if (id != null && Number.isFinite(v)) m.set(String(id), v); } return m; };
+const PTS = {};   // pos -> season player-points (has a per-week map)
+for (const pos of ['QB', 'RB', 'WR', 'TE']) PTS[pos] = await get(`/nfl/2026/player-points?position=${pos}&scoring=PPR`);
+const ptsOf = (pos, w) => { const m = new Map(); for (const p of (PTS[pos] && PTS[pos].players) || []) { const v = Number(p.weeks && p.weeks[w]); if (Number.isFinite(v)) m.set(String(p.player_id), v); } return m; };
 const rows = [];
 for (let w = 1; w <= 13; w++) for (const pos of ['QB', 'RB', 'WR', 'TE']) {
   const A = await get(`/nfl/2026/consensus-rankings?position=${pos}&type=weekly&scoring=PPR&week=${w}`);
   const T = await get(`/nfl/2026/consensus-rankings?position=${pos}&type=weekly&scoring=PPR&week=${w}&filters=${ids}`);
-  const P = ptsOf(await get(`/nfl/2026/player-points?week=${w}&position=${pos}&scoring=PPR`));
+  const P = ptsOf(pos, w);
   if (!A || !T || !P.size) { console.log('skip', w, pos, !!A, !!T, P.size); continue; }
   const tm = new Map(T.players.map((p) => [String(p.player_id), Number(p.rank_ecr)]));
   const depth = { QB: 24, RB: 36, WR: 48, TE: 18 }[pos];

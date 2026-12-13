@@ -5,7 +5,7 @@ on:
     - cron: '40 15 * * *'   # ~10:40 AM ET
     - cron: '40 19 * * *'   # ~2:40 PM ET
     - cron: '40 22 * * *'   # ~5:40 PM ET (before the 7 PM tips)
-    - cron: '10 12 * * *'   # ~7:10 AM ET grade
+    - cron: '5 9 * * *'     # ~4:05 AM ET grade (before the 5 AM research run)
   workflow_dispatch:
     inputs:
       mode: { description: 'scan or grade', required: true, default: 'scan' }
@@ -24,7 +24,7 @@ jobs:
         env:
           FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          MODE: ${{ inputs.mode || (github.event.schedule == '10 12 * * *' && 'grade' || 'scan') }}
+          MODE: ${{ inputs.mode || (github.event.schedule == '5 9 * * *' && 'grade' || 'scan') }}
         run: node auto/fp_tab.mjs
       - name: Save
         run: |
