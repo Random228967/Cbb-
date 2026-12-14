@@ -18,8 +18,9 @@ const models = want ? [want.endsWith(':free') ? want : want + ':free'] : args.in
 for (const model of models) {
   let r, t;
   for (let i = 0; i < 2; i++) {
-  r = await fetch('https://openrouter.ai/api/v1/chat/completions', { method: 'POST', headers: { authorization: `Bearer ${K}`, 'content-type': 'application/json', 'x-title': 'Deep Edge research' }, body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }] }) });
-  t = await r.text(); if (r.status !== 429) break; await new Promise((z) => setTimeout(z, 15000)); }
+  try { r = await fetch('https://openrouter.ai/api/v1/chat/completions', { signal: AbortSignal.timeout(150000), method: 'POST', headers: { authorization: `Bearer ${K}`, 'content-type': 'application/json', 'x-title': 'Deep Edge research' }, body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }] }) });
+  t = await r.text(); } catch (e) { console.log(`AI ${model}: no reply in 150 s (${e.name}); skipping`); r = null; break; } if (r.status !== 429) break; await new Promise((z) => setTimeout(z, 15000)); }
+  if (!r) continue;
   if (!r.ok) { console.log(`AI ${model}: HTTP ${r.status} ${t.slice(0, 200)}${r.status === 429 ? ' (free limit; skip for today)' : ''}`); continue; }
   let j = {}; try { j = JSON.parse(t); } catch (e) { console.log('AI bad reply', t.slice(0, 200)); continue; }
   console.log(`AI_OUT_START model=${model}\n${j.choices?.[0]?.message?.content || ''}\nAI_OUT_END`);
