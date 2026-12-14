@@ -25,6 +25,11 @@ Sources are public; every claim here is a lead until our own data confirms it. "
 and already contains everything a score model knows. Pinnacle-only edges die because Pinnacle moves to the US books; AGREE works
 because both anchors agree. (research/ownline/pin_dissect.py)
 
+**Our data (Pinnacle archive, Dec 10-14, games whose last line was seen < 1 h before start):** Pinnacle opens NCAAB spreads at a
+$500 max stake (~16 h before tip) and closes at ~$3,000; mean open->close move 0.74 pts, 40% move 1+ pt (n=130). NBA $3,000 -> $20,000,
+mean move 0.96 pts (n=27). NHL $1,875 -> $7,500, puck line almost never moves. NFL $20,000 -> $100,000. The NCAAB open is a low-
+confidence draft by Pinnacle's own limit signal.
+
 ## US retail books (DraftKings, FanDuel, Fanatics, Caesars, BetRivers...)
 - Mostly copy the sharp consensus via data feeds and trading teams, add margin, shade for local liability and promotions (AI research
   summary with Circa/Unabated/Don Best sources; uncertain on specifics of each book's feed contract).

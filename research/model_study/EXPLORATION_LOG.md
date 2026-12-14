@@ -270,3 +270,7 @@ Derived-market hypotheses (written BEFORE the 1H data was analysed; build = 2023
   DK/FD/Fanatics, -125 or better). Pass = win rate > 52.4% and ROI > 0 in BOTH splits. Variants: thresholds 1.5 and 2.5.
 - D2 NCAAB 1H spreads: fair 1H spread = k*S + m (fit on build). Bet when the US closing 1H spread differs from fair by >= 1 pt. Same pass rule.
 - D3 NBA versions of D1/D2 (1H = Q1+Q2), same splits and rules. Total variants today for D: 2 + 2 + 4 = 8.
+- A1 alt-line kill-check (written before the data; 10 research credits): at DraftKings and FanDuel, alternate spreads are priced with
+  MORE hold the further they are from the main line: buying 3+ pts (fair win prob >= ~65%) costs >= 2% more EV than the main line,
+  measured against Pinnacle's no-vig main line + a normal margin model (sd 11 NCAAB / 12 NBA). If FALSE (alts as fair as the main
+  line), "convert an AGREE bet into a safer alt leg" (Muse/Gemini idea; higher win rate at similar EV) gets a paper test.
