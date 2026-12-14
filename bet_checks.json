@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T18:00:26.053Z",
+ "updated_at": "2026-12-14T21:24:23.503Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -119,6 +119,18 @@
      "price": -114
     }
    }
+  },
+  "ev|NCAAB_390650_t_over": {
+   "placed_at": "2026-12-14T21:24:22.009Z",
+   "updated_at": "2026-12-14T21:24:22.009Z",
+   "selection": "Over 151.5",
+   "book": "draftkings",
+   "price": -110,
+   "line": 151.5,
+   "league": "NCAAB",
+   "matchup": "Charleston Cougars @ Belmont Bruins",
+   "commence_time": "2026-12-15T00:30:00+00:00",
+   "pick_id": "ev_NCAAB_390650_t_over"
   }
  }
 }
