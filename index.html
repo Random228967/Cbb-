@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.11.1">
+<html lang="en" data-build="v10.11.2">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.11.1</title>
+  <title>CBB Deep Edge Engine — Build v10.11.2</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.11.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.11.2 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -288,7 +288,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.11.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.11.2 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -618,7 +618,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.11.1';
+      var BUILD_VERSION = 'v10.11.2';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2959,6 +2959,9 @@
         var nba = nuFpRecord(L.filter(function (p) { return p.sport !== 'NFL'; }));
         var nfl = nuFpRecord(L.filter(function (p) { return p.sport === 'NFL'; }));
         $('nuFpRec').innerHTML = 'NBA <b style="color:#E9EDF2">' + nba.txt + '</b> on gaps of 20%+ · ' + nba.open + ' open' +
+          '<br><span style="color:#8B95A3">NBA by line size:</span> 3.5+ lines ' + nuFpRecord(L.filter(function (p) { return p.line_size === 'big'; })).txt + ' · 0.5–2.5 lines ' + nuFpRecord(L.filter(function (p) { return p.line_size === 'small'; })).txt +
+          '<br><span style="color:#8B95A3">NBA by projection vs line:</span> under 50% ' + nuFpRecord(L.filter(function (p) { return p.gap_pct != null && p.gap_pct < 0.5; })).txt + ' · 50%+ ' + nuFpRecord(L.filter(function (p) { return p.gap_pct >= 0.5; })).txt +
+          ' · big lines 25%+ ' + nuFpRecord(L.filter(function (p) { return p.line_size === 'big' && p.gap_pct >= 0.25; })).txt +
           '<br>NFL <b style="color:#E9EDF2">' + nfl.txt + '</b> following the top-10 analysts when they rank a player 3+ spots (and 15%+) away from the other analysts · ' + nfl.open + ' open' +
           '<br><span style="color:#FFB86B">Unproven, both sports.</span> NBA projections are whole numbers set in the morning, so late news often isn\'t in them. NFL analyst accuracy is graded on fantasy rankings (points, TDs included), not on yardage props.';
         $('nuFpUpd').textContent = d && d.generated_at ? 'Updated ' + nuAgo(d.generated_at).replace(/ \(.*\)$/, '') : '';

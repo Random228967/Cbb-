@@ -230,4 +230,11 @@ if (MODE === 'grade') {
   console.log(`fp grade: ${graded} graded of ${open.length} due`);
 }
 led.last_run = new Date().toISOString();
+// Dec 13: tag every NBA projection pick with how far the projection sits from the line (%) and the line size, so the
+// test can answer whether bigger gaps win more often, separately for small lines (0.5-2.5, mostly threes) and big ones (3.5+).
+for (const p of led.picks) {
+  if (!p.pick_id.startsWith('fp_') || p.proj == null || !p.line) continue;
+  const g = (p.proj - p.line) / p.line; p.gap_pct = Number((p.side === 'Over' ? g : -g).toFixed(3));
+  p.line_size = p.line >= 3 ? 'big' : 'small';
+}
 fs.writeFileSync('fp_ledger.json', JSON.stringify(led));
