@@ -146,3 +146,11 @@ At ~40 looks, expect ~2 false "passes" at z~2. Nothing below is accepted on z al
   outlier). Today's live paper scan: 0 of 96. -> The SBR "FanDuel/Fanatics opener" edge is essentially a timing artifact: at any fixed
   moment these books sit ~6% (the vig) below Pinnacle. VERDICT: X1 FAILED its kill-check. Paper test kept only as a 2-credit/day tripwire for
   posting-moment openers; retire it on Dec 28 if it has logged < 5 picks.
+- nhl_goalie backtest by season (rerun for the live test): ROI +15.2% (n=335), +17.0% (327), +3.6% (371), +8.3% (329), -6.4% (79, this season).
+  Away-backup fades won 56.8% (n=845). The live test (now able to log via DailyFaceoff) is the real check of the close-line caveat.
+- X21 (06:08 ET) NCAAB neutral-site games: hypothesis = the ESPN-designated "home" team's ATS at the close is off 50% in the SAME direction
+  in train (2023-24, 2024-25) and holdout (2025-26, 2026-27) by >= 2.5 pts of win rate (books mis-applying home court).
+  X21 result: designated-home ATS 52.0% (n=1470) train vs 47.6% (n=1010) holdout -> FAIL (flips). Post-hoc only: neutral-site designated-home
+  DOGS 52.2% / 52.6% (n=485/352), below the 52.4% needed at -110; not actionable.
+- X22 (06:10 ET) NCAAB second conference meeting (rematch in the same season): Under at close > 52.4% in both splits (teams know each other's sets).
+  X22 result: rematch unders 49.8% (n=2,822) / 51.6% (n=1,406) -> FAIL. College totals at the close look efficient across every split tried.
