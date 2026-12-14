@@ -1,0 +1,9 @@
+{
+ "schema": "soccer_test_v1",
+ "note": "PAPER TEST ONLY (Dec 14 2026): EPL 3-way prices at DK/FD/Fanatics vs Pinnacle no-vig and the other US books. Never bets, never alerts.",
+ "picks": [],
+ "credits": {
+  "2026-12-14": 1
+ },
+ "last_run": "2026-12-14T10:14:40.960Z"
+}
