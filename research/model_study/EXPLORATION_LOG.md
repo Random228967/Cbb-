@@ -208,3 +208,54 @@ Running tally before today's second run: ~47 looks (X1-X24 families incl. varian
 AI critiques: Gemini (gemini-pro-latest) and Muse Ember 1.1 (OpenRouter free): 3-h grid confounds latency with feed caching; holdout n tiny;
 define moves as sustained and follows as closing >= 50% of the move -> adopted in latency_map.py before any tick data was analysed.
 Running tally: ~47 + 7 (Y1 5 books + Y2 2 + Y3 2 + Y4 2, counted as families) ~= 54 looks, 0 new bettable edges today.
+
+## 2026-12-14 (third session, user-requested free exploration: OUR OWN LINES)
+Own line = research/ownline/ratings.py: walk-forward score-only NCAAB ratings (offense/defense points ridge, HCA, 90-day decay,
+fading prior from last season). Tuned ONLY on 2023-24 (+ prior carry on Nov-Dec 2024): half_life 90, lam 0.1, carry 0.95, lam0 20/14 d.
+Accuracy (MAE vs final margin, lined games): Jan 9.25 vs DK/ESPN close 8.66; Feb 8.93 vs 8.77; Mar 8.84 vs 8.69; Nov 10.60 vs 9.38;
+Dec 10.28 vs 8.88. Totals ~0.5 worse than close. As expected, it does not beat the close; the tests below ask whether it ADDS to Pinnacle.
+Hypotheses written BEFORE computing:
+- O1 Pinnacle move direction: when our spread differs from Pinnacle's FIRST Odds API snapshot by >= 3 pts, Pinnacle's last pre-tip
+  snapshot moves toward our number in > 55% of the games where it moved (train Jan-Apr 2026 / holdout Nov-Dec 2026). Same test on the
+  DK/ESPN BET open->close (ESPN data): screen 2024-25, holdout 2025-26 + 2026-27. 2 variants.
+- O2 Win-rate filter for AGREE: among AGREE candidates (hist_cands, NCAAB spreads + totals, first sighting per bet), the ones our
+  model also likes (model's P(bet wins at the bet's line) >= 0.5, normal sd 11 spread / 17 total) win >= 5 pts more often than the
+  ones it dislikes, in BOTH train and holdout, with CLV not lower. 1 variant (+ moneylines descriptive).
+- O3 Benchmark (expected FAIL): our model vs the DK/ESPN BET close, |diff| >= 4 pts -> ATS > 52.4% on screen and holdout.
+O1 result: Pinnacle first->last moved toward our number 50.6% (train, n=176) / 56.8% (holdout, n=176) -> FAIL (not both > 55%):
+Pinnacle's open already contains what a score model knows. DK/ESPN BET open->close moved toward ours 61.4% (screen, n=1,026) /
+63.5% (holdout, n=1,290), +1.1 pts -> PASS (build season 49%: cold start, no prior). The US opener is the weak line, not Pinnacle's.
+O3 result: 48.8% / 49.6% ATS vs the close -> FAIL as expected (the close is efficient against a score model).
+New hypotheses (written after O1, before computing):
+- O4 Bet our side at the DK/ESPN BET OPEN when |own - open| >= 3 pts: ATS (graded vs the open line) > 52.4% in screen AND holdout,
+  and the close moved toward us (CLV) on average. (The retired market-ratings "opener" job did this with MARKET ratings and was ~flat
+  live; score ratings are different information.) Variants: 3 and 4 pts.
+- O5 "Model in place of Pinnacle": SBR per-book OPENING lines (2023-24..2026-27): a DK/FD/Fanatics opening spread that beats the other
+  books' opening median by >= 1 pt AND our model favours that side by >= 2 pts vs the bet line -> ATS > 52.4% in screen and holdout.
+  (This is the AGREE idea for games Pinnacle hasn't posted.) 1 variant.
+O4 result: our side at the DK/ESPN BET open, |own-open| >= 3: ATS 51.1% (screen, n=1,516) / 50.7% (holdout, n=1,730); >= 4: 52.0% / 52.1%
+-> FAIL (< 52.4%) even though the close moved ~1 pt our way (CLV +0.75..+1.15 pts). Post-hoc only (NOT pre-registered): in those same
+games our side went 48.4% / 47.3% against the CLOSE, i.e. the fade at the close won 51.6% / 52.7% -> possible overreaction after the
+move; needs fresh data (Dec 2026 onward) before anyone looks at it again.
+O2 result: AGREE spreads+totals where our model agrees vs disagrees: train 63.9% (n=72) vs 57.4% (n=47); holdout 60.0% (n=40) vs
+67.6% (n=34) -> FAIL (direction flips). Our score model adds nothing on top of Pinnacle + US consensus. MLs descriptive: no pattern.
+O5 result (SBR per-book OPENERS, graded at the opening line + price): US-outlier opener (>= 1 pt better than the other books' opening
+median) + our model favours the side by >= 2 pts: build 57.1% ATS +8.0% ROI (n=615), screen 57.1% +7.1% (n=420), holdout 56.7% +6.8%
+(n=1,106). Outlier openers WITHOUT the model filter: 54.5-56.8%; model disagrees: 53.3-54.9%. Model >= 4 pts: 59.5% +12.1%.
+-> PASSES on paper and the model filter adds ~3 pts of win rate in every split. BIG CAVEAT: SBR openers are not simultaneous (the same
+flaw that killed the EPL idea), and rows are per book (same game counted up to 3x). Needs the same-moment kill-check below.
+- K5 kill-check (written before computing): same idea on SAME-MOMENT Odds API snapshots (NCAAB, Jan-Apr 2026 train / Nov-Dec 2026
+  holdout): DK/FD/Fanatics spread >= 1 pt better than the median of the OTHER US books (BetMGM, Caesars, BetRivers, ESPN BET + the other
+  two) at the same snapshot, first sighting per game-side (best of my books), our model >= 2 pts on that side. Pass = ATS > 52.4% and
+  CLV vs Pinnacle's last snapshot > 0 in BOTH splits. Also report without the model filter and with Pinnacle agreeing (AGREE overlap).
+K5 result: on same-moment snapshots our model does NOT help: model >= 2 pts 50.3% ATS (train, n=175) / 55.4% (holdout, n=193) vs
+model < 0 56.6% / 58.1%. -> O5 KILLED: the SBR-opener result was a timing artifact (our model agrees with where lines later went, and
+SBR's "outlier" openers were often just earlier than the others). Same-moment US outliers overall: 53.1% / 56.6% ATS, CLV +0.76 pts
+(75% positive); with Pinnacle on the same side 52.9% / 58.3%, CLV +0.83 (86% positive) -> that is the existing AGREE logic, nothing new.
+- P1 Pinnacle dissection (descriptive, written before computing): regress Pinnacle's first->last snapshot spread move on
+  (US-median - Pinnacle) and (our model - Pinnacle) at the first snapshot. Question: whom does Pinnacle follow? Train / holdout.
+P1 result (Pinnacle dissection, NCAAB spreads, first -> last Odds API snapshot): Pinnacle's move = 0.46 (train, n=1,677) / 0.55
+(holdout, n=783) x (US median - Pinnacle) + ~0 x (our model - Pinnacle). In college basketball Pinnacle's early line is NOT the
+leader on its own: it closes about half of any gap with the US consensus (gap-closing share: Pinnacle 47-60%, US books 31-41%), and a
+score model adds nothing Pinnacle doesn't already have. This is the mechanism behind AGREE (both anchors agree -> the price is
+really off) and behind the failure of Pinnacle-only edges (Pinnacle moves to the US books).
