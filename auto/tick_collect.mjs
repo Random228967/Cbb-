@@ -1,0 +1,103 @@
+// TEST-ONLY data collector (Dec 14 2026). Never bets, never alerts, uses no Odds API credits.
+// Purpose: a proprietary book-by-book price TIMELINE so we can map latency (how many minutes each book takes to follow a Pinnacle move,
+// by league x market x hour) and how long a +EV price stays up. Our scanner only keeps Pinnacle open/close; this keeps every change.
+// Sources (both free, same ones the scanner reads): SportsbookReview odds boards (8 US books' current lines) + Pinnacle's public guest API
+// (lines + max stake). Writes only changes ("ticks"), plus a full keyframe on the first pass of each chunk.
+// Output: JSON lines to OUT (default /tmp/ticks.jsonl); the workflow gzips and commits them to the odds-data branch under ticks/.
+//   {"m":"sbr"|"pin", g, lg, home, away, start}                         game metadata (once per chunk)
+//   {"t":unix_s, "s":"sbr"|"pin", g, b, k, v, lim?}                       price change. k: s=[home line,hp,ap] m=[hp,ap] t=[total,op,up]
+// Env: MINUTES (chunk length, default 60), PASS_SEC (default 300), OUT.
+import fs from 'node:fs';
+const env = process.env;
+const MINUTES = Number(env.MINUTES || 60), PASS_SEC = Number(env.PASS_SEC || 300), OUT = env.OUT || '/tmp/ticks.jsonl';
+const UA = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', accept: 'text/html' };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const okP = (p) => Number.isFinite(p) && Math.abs(p) >= 100 && Math.abs(p) <= 5000;
+const SPORTS = { 'ncaa-basketball': 'NCAAB', 'nba-basketball': 'NBA', 'nhl-hockey': 'NHL', 'nfl-football': 'NFL' };
+const PAGES = { s: '', m: 'money-line/full-game/', t: 'totals/full-game/' };
+const PIN = 'https://guest.api.arcadia.pinnacle.com/0.1';
+const PIN_HDR = { 'user-agent': UA['user-agent'], accept: 'application/json', origin: 'https://www.pinnacle.com', referer: 'https://www.pinnacle.com/' };
+const PIN_LEAGUE = { 'ncaa-basketball': [4, 'NCAA'], 'nba-basketball': [4, 'NBA'], 'nfl-football': [15, 'NFL'], 'nhl-hockey': [19, 'NHL'] };
+const etDay = (d = new Date()) => new Date(d.toLocaleString('en-US', { timeZone: 'America/New_York' })).toISOString().slice(0, 10);
+
+const out = fs.createWriteStream(OUT, { flags: 'a' });
+const emit = (o) => out.write(JSON.stringify(o) + '\n');
+const last = new Map(), seen = new Set();
+let nTicks = 0;
+function tick(s, g, b, k, v, lim) {
+  const key = `${s}|${g}|${b}|${k}`, val = JSON.stringify([v, lim ?? null]);
+  if (last.get(key) === val) return;
+  last.set(key, val); nTicks++;
+  const o = { t: Math.round(Date.now() / 1000), s, g, b, k, v }; if (lim != null) o.lim = lim; emit(o);
+}
+function meta(m, g, lg, home, away, start) { const k = m + g; if (seen.has(k)) return; seen.add(k); emit({ m, g, lg, home, away, start }); }
+
+async function sbr(sport) {
+  const lg = SPORTS[sport], now = Date.now();
+  for (const kind of ['s', 'm', 't']) {
+    let rows = null;
+    for (let a = 0; a < 2 && rows == null; a++) {
+      try {
+        const r = await fetch(`https://www.sportsbookreview.com/betting-odds/${sport}/${PAGES[kind]}?date=${etDay()}`, { headers: UA });
+        if (r.status === 404) rows = [];
+        else if (r.ok) {
+          const m = (await r.text()).match(/<script id="__NEXT_DATA__" type="application\/json">(.*?)<\/script>/s);
+          rows = m ? (JSON.parse(m[1]).props?.pageProps?.oddsTables || []).flatMap((t) => t?.oddsTableModel?.gameRows || []) : [];
+        }
+      } catch (e) { /* retry */ }
+      if (rows == null) await sleep(3000);
+    }
+    await sleep(1500);
+    for (const g of rows || []) {
+      const v = g.gameView || {}; if (!v.gameId || !v.startDate || new Date(v.startDate).getTime() <= now) continue;   // pre-game only
+      const gid = String(v.gameId);
+      meta('sbr', gid, lg, v.homeTeam?.fullName || v.homeTeam?.name, v.awayTeam?.fullName || v.awayTeam?.name, v.startDate);
+      for (const o of g.oddsViews || []) {
+        const c = o?.currentLine; if (!o?.sportsbook || !c) continue;
+        const b = o.sportsbook;
+        if (kind === 's' && Number.isFinite(c.homeSpread) && okP(c.homeOdds) && okP(c.awayOdds)) tick('sbr', gid, b, 's', [c.homeSpread, c.homeOdds, c.awayOdds]);
+        if (kind === 'm' && okP(c.homeOdds) && okP(c.awayOdds)) tick('sbr', gid, b, 'm', [c.homeOdds, c.awayOdds]);
+        if (kind === 't' && Number.isFinite(c.total) && okP(c.overOdds) && okP(c.underOdds)) tick('sbr', gid, b, 't', [c.total, c.overOdds, c.underOdds]);
+      }
+    }
+  }
+}
+async function pinJson(u) { try { const r = await fetch(u, { headers: PIN_HDR }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
+const pinLeagues = {};
+async function pin(sport) {
+  const L = PIN_LEAGUE[sport], lgName = SPORTS[sport];
+  if (!pinLeagues[L[0]]) pinLeagues[L[0]] = (await pinJson(`${PIN}/sports/${L[0]}/leagues?all=false`)) || [];
+  const lg = pinLeagues[L[0]].find((x) => x.name === L[1]); if (!lg) return;
+  const [mus, mks] = await Promise.all([pinJson(`${PIN}/leagues/${lg.id}/matchups`), pinJson(`${PIN}/leagues/${lg.id}/markets/straight`)]);
+  if (!mus || !mks) return;
+  const ok = new Set(), now = Date.now();
+  for (const m of mus) {
+    if (m.type !== 'matchup' || m.parentId || m.isLive || new Date(m.startTime).getTime() <= now) continue;
+    const h = (m.participants || []).find((x) => x.alignment === 'home'), a = (m.participants || []).find((x) => x.alignment === 'away');
+    if (!h || !a || /\(.*(games|sets|corners)\)/i.test(h.name + a.name)) continue;
+    ok.add(m.id); meta('pin', String(m.id), lgName, h.name, a.name, m.startTime);
+  }
+  for (const k of mks) {
+    if (!ok.has(k.matchupId) || k.period !== 0 || k.isAlternate || k.status !== 'open') continue;
+    const pr = Object.fromEntries((k.prices || []).map((x) => [x.designation, x]));
+    const lim = (k.limits || []).find((x) => x.type === 'maxRiskStake')?.amount, g = String(k.matchupId);
+    if (k.type === 'moneyline' && pr.home && pr.away && !pr.draw) tick('pin', g, 'pinnacle', 'm', [pr.home.price, pr.away.price], lim);
+    if (k.type === 'spread' && pr.home && pr.away && Number.isFinite(pr.home.points)) tick('pin', g, 'pinnacle', 's', [pr.home.points, pr.home.price, pr.away.price], lim);
+    if (k.type === 'total' && pr.over && pr.under && Number.isFinite(pr.over.points)) tick('pin', g, 'pinnacle', 't', [pr.over.points, pr.over.price, pr.under.price], lim);
+  }
+}
+const end = Date.now() + MINUTES * 60e3;
+let pass = 0;
+while (Date.now() < end) {
+  const t0 = Date.now();
+  for (const sp of Object.keys(SPORTS)) {
+    try { await pin(sp); } catch (e) { console.log('pin', sp, e.message); }   // Pinnacle first: it is the reference we time the books against
+    try { await sbr(sp); } catch (e) { console.log('sbr', sp, e.message); }
+  }
+  pass++; console.log(`pass ${pass} done in ${Math.round((Date.now() - t0) / 1000)} s, ticks so far ${nTicks}`);
+  const wait = PASS_SEC * 1000 - (Date.now() - t0);
+  if (Date.now() + wait >= end) break;
+  if (wait > 0) await sleep(wait);
+}
+out.end();
+console.log(`chunk done: ${pass} passes, ${nTicks} ticks -> ${OUT}`);

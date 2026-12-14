@@ -1,0 +1,47 @@
+# TEST-ONLY collector (Dec 14 2026): book-by-book price timeline (SBR boards + Pinnacle guest API) for the latency map.
+# Never bets, never alerts, no Odds API credits. Writes gzipped tick files to the odds-data branch under ticks/YYYY/MM/DD/.
+# Runs 9:00 AM - 11:45 PM ET in long windows (same self-healing pattern as the scanner, its own concurrency group).
+name: Tick collector (latency map, test-only)
+on:
+  schedule:
+    - cron: '7,37 13-23,0-4 * * *'
+  workflow_dispatch:
+    inputs:
+      minutes: { description: 'Window length (minutes)', required: false, default: '330' }
+      chunk: { description: 'Minutes per committed chunk', required: false, default: '60' }
+permissions:
+  contents: write
+concurrency:
+  group: tick-collect
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: odds-data, path: od, fetch-depth: 1 }
+      - uses: actions/checkout@v5
+        with: { path: app, fetch-depth: 1 }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Collect in chunks, commit each chunk
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            NOW=$(( 10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M) ))
+            { [ $NOW -ge 540 ] && [ $NOW -lt 1420 ]; } || { echo "Outside collect hours; skipping."; exit 0; }
+          fi
+          END=$(( $(date +%s) + ${{ inputs.minutes || '330' }} * 60 ))
+          MID=$(( $(TZ=America/New_York date -d 'today 23:45' +%s) )); [ $MID -lt $END ] && END=$MID
+          cd od; git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          while [ $(( $(date +%s) + 120 )) -lt $END ]; do
+            LEFT=$(( (END - $(date +%s)) / 60 )); M=${{ inputs.chunk || '60' }}; [ $LEFT -lt $M ] && M=$LEFT
+            OUT=/tmp/ticks_$(date -u +%H%M).jsonl
+            MINUTES=$M OUT=$OUT node ../app/auto/tick_collect.mjs || echo "chunk failed, continuing"
+            [ -s $OUT ] || { sleep 60; continue; }
+            D=ticks/$(TZ=America/New_York date +%Y/%m/%d); mkdir -p $D
+            gzip -c $OUT > $D/$(basename $OUT).gz; rm -f $OUT
+            git add ticks
+            git commit -q -m "ticks: $(ls $D | wc -l) chunks today" || true
+            for i in 1 2 3 4 5; do git pull -q --rebase origin odds-data && git push -q origin HEAD:odds-data && break; sleep $((i*7)); done
+          done

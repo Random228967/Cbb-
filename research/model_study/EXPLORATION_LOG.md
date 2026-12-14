@@ -183,3 +183,17 @@ fix (nhl_goalie starter source), 1 cheap tripwire. Pass rate is what an efficien
   the close is not an anchor anywhere; Pinnacle is the necessary leg (consistent with Finding 4 of Dec 12).
 - 10u/day cap check (backtest AGREE, ML cap +300): at DK/FD/Fanatics the cap bound on 1 of 39 days (4 bets lost); with BetRivers added it
   would bind on 7 of 49 days (17 bets, ~6% of volume). Only matters if BetRivers is opened; then revisit the cap.
+
+## 2026-12-14 (second run, 10:50 ET) — latency / execution focus
+Running tally before today's second run: ~47 looks (X1-X24 families incl. variants). Hypotheses below written BEFORE computing.
+- Y1 Book latency / edge persistence (Odds API historical snapshots, NBA+NCAAB, 10 AM/1 PM/4 PM/6:30 PM ET or 2-snapshot days):
+  for every same-line price at DK, FD, Fanatics, Caesars (williamhill_us), BetRivers that is >= 2% over Pinnacle's no-vig at snapshot k
+  (k not the last pre-tip snapshot), measure (a) PERSISTENCE = share still >= 2% over Pinnacle at k+1 at the same book/line,
+  (b) CLV = that price vs Pinnacle's last pre-tip snapshot no-vig. Hypothesis: Caesars and BetRivers persist longer than DK/FD
+  (slower to follow Pinnacle) and their +2% prices still have CLV > 0. Train = Jan-Apr 2026, holdout = Nov-Dec 2026.
+  Variants: 5 books (primary, pooled markets), 5x3 book-market cells descriptive only.
+- Y2 Moved-vs-static split of Y1: a +2% price where Pinnacle moved >= 1.5% toward that side since the previous snapshot while the
+  book's own price did not move (< 0.5%) ("stale book after a Pinnacle move" = latency) vs a static disagreement (Pinnacle did not move).
+  Hypothesis: the moved/stale group has higher CLV and ROI > 0 in BOTH train and holdout. 2 variants.
+- Y3 Pinnacle limit as an anchor-quality signal (ev_pin_ledger / ev_pass_ledger picks with pin limit logged): CLV vs Pinnacle close
+  is higher when Pinnacle's limit at log time is >= the league median than below it. Early read only (n ~60), 1 variant per ledger.
