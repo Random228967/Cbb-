@@ -38,10 +38,16 @@ for f in ['ev_pin_ledger','ev_pass_ledger','ev_testbooks_ledger','deriv_ledger',
     P=load(f)['picks']; stuck(summ(P,f),f)
 fp=load('fp_ledger')['picks']
 for sp in ['nba','nfl']:
-    for ls in ['big','small']:
-        summ([p for p in fp if (p.get('sport') or '').lower()==sp and p.get('line_size')==ls],f'  fp {sp} {ls}')
+    for ls in ['big','small','untagged']:
+        summ([p for p in fp if (p.get('sport') or 'nba').lower()==sp and (p.get('line_size') or 'untagged')==ls],f'  fp {sp} {ls}')
 lt=load('live_tests_ledger')['picks']
 for t in sorted(set(p.get('test') for p in lt)): stuck(summ([p for p in lt if p.get('test')==t],'live '+str(t)),'live')
+import os
+if os.path.exists('soccer_ledger.json'):
+    sl=load('soccer_ledger')['picks']; summ(sl,'soccer (EPL tripwire)'); summ([p for p in sl if p.get('agree')],'  soccer agree')
+for t in ['nfl_wind']:
+    W=[p for p in lt if p.get('test')==t]
+    for p in W: print('  wind bet',p.get('game'),p.get('selection'),p.get('price'),p.get('status'),'forecast',p.get('wind'),'gust',p.get('gust'))
 d=load('ev_ledger'); print('credits_left',d.get('credits_left'),'last_run',d.get('last_run'))
 for f in ['deriv_ledger','props_ledger','fp_ledger']:
     x=load(f); print(f,'credits',x.get('credits'),x.get('credits_nfl',''))
