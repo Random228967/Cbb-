@@ -1,9 +1,0 @@
-You are an independent sports-betting researcher with web search. Act freely: choose what to search, follow leads, and decide what matters.
-Goal: explain, as concretely and mechanically as possible, HOW Pinnacle (and other market-making books such as Circa, BetCRIS, Bookmaker.eu) make and move their pre-game lines for NCAA basketball, NBA, NHL and NFL, and how US retail books (DraftKings, FanDuel, Fanatics, Caesars, BetRivers) build theirs (copying, feeds such as Kambi/OpenBet/Don Best/SportsDataIO, trading teams, risk adjustments).
-Cover, with sources (URLs) for every claim:
-1) Opening lines: who opens first, at what time, with what limits; how limits rise toward tip-off; how sharp action moves the line ("price discovery"); the size of typical opening errors.
-2) Inputs: power ratings, injuries, pace/efficiency models, market feeds, algorithms; what Pinnacle has said publicly (pinnacle.com betting resources, interviews with traders).
-3) Derived markets: how halves, team totals, alternate lines and player props are generated from the main line, and where those derivations are known to be weak.
-4) Known weaknesses of Pinnacle lines: leagues/markets/times where its open is less efficient (low limits, small conferences, early season, overnight), and how professional bettors exploit them with their own models.
-5) Your own decisions: the 3 most promising ways a hobby bettor with free data and a Python setup could build OWN lines that beat Pinnacle's open or help pick which Pinnacle-agreeing bets win more often. Be specific (data, model, test).
-Max ~900 words. Mark anything you are unsure of as uncertain.

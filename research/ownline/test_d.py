@@ -16,12 +16,15 @@ def full_close(sport):
     out = {}
     for f in files:
         for l in gzip.open(f, 'rt'):
-            g = json.loads(l); s, t = [], []
+            g = json.loads(l); s, t, so, to = [], [], [], []
             for b, v in g['books'].items():
-                sc, tc = v.get('sc') or {}, v.get('tc') or {}
+                sc, tc, o1, o2 = v.get('sc') or {}, v.get('tc') or {}, v.get('so') or {}, v.get('to') or {}
                 if sc.get('hs') is not None: s.append(sc['hs'])
                 if tc.get('t') is not None: t.append(tc['t'])
-            if len(s) >= 3 and len(t) >= 3: out[g['gid']] = (float(np.median(s)), float(np.median(t)))
+                if o1.get('hs') is not None: so.append(o1['hs'])
+                if o2.get('t') is not None: to.append(o2['t'])
+            if len(s) >= 3 and len(t) >= 3:
+                out[g['gid']] = (float(np.median(s)), float(np.median(t)), float(np.median(so)) if len(so) >= 3 else np.nan, float(np.median(to)) if len(to) >= 3 else np.nan)
     return out
 def run(sport, build, screen, hold, n_periods_half):
     FC = full_close(sport)
@@ -36,11 +39,11 @@ def run(sport, build, screen, hold, n_periods_half):
         m = [e for e in cand if hit(e['home'], g['home']) and hit(e['away'], g['away'])]
         if len(m) != 1 or len(m[0]['hl']) < n_periods_half or len(m[0]['al']) < n_periods_half: continue
         e = m[0]; h1h = sum(e['hl'][:n_periods_half]); h1a = sum(e['al'][:n_periods_half])
-        S, T = FC[g['gid']]
+        S, T, So, To = FC[g['gid']]
         for b in MINE:
             v = g['books'].get(b) or {}
-            rows.append(dict(gid=g['gid'], day=g['day'], season=season_of(g['day']), book=b, S=S, T=T, h1m=h1h - h1a, h1t=h1h + h1a,
-                             s1=v.get('s1c'), t1=v.get('t1c')))
+            rows.append(dict(gid=g['gid'], day=g['day'], season=season_of(g['day']), book=b, S=S, T=T, So=So, To=To, h1m=h1h - h1a, h1t=h1h + h1a,
+                             s1=v.get('s1c'), t1=v.get('t1c'), s1o=v.get('s1o'), t1o=v.get('t1o')))
     D = pd.DataFrame(rows)
     D['split'] = D.season.map(lambda s: 'build' if s in build else 'screen' if s in screen else 'holdout' if s in hold else 'x')
     G = D.drop_duplicates('gid'); B = G[G.split == 'build']
@@ -50,8 +53,24 @@ def run(sport, build, screen, hold, n_periods_half):
     print(f'\n{sport}: build games {len(B)} | 1H total = {a:.4f}*T {b:+.3f}*|S| {c:+.2f}  | 1H home spread = {k:.3f}*S {mm:+.2f}')
     print('   share check: mean 1H/total by |S| bucket (build):', B.assign(sh=B.h1t / (B.h1m * 0 + B['T'])).groupby(pd.cut(B.S.abs(), [0, 3, 7, 12, 20, 60])).sh.mean().round(4).to_dict())
     D['fair_t'] = a * D['T'] + b * D.S.abs() + c; D['fair_s'] = k * D.S + mm
+    D['fair_to'] = a * D['To'] + b * D.So.abs() + c; D['fair_so'] = k * D.So + mm
     out = []
     for r in D.itertuples():
+        if sport == 'ncaa-basketball':          # D4: at the OPEN
+            if r.t1o and r.t1o[0] is not None and r.t1o[1] and r.t1o[2] and not np.isnan(r.fair_to):
+                L, op, up = r.t1o; d = r.fair_to - L
+                if abs(d) >= 1.5:
+                    pr = op if d > 0 else up
+                    if pr is not None and pr >= -125:
+                        res = np.sign((r.h1t - L) * (1 if d > 0 else -1))
+                        out.append(dict(test='D4 1H total OPEN th1.5', split=r.split, gid=r.gid, book=r.book, res=res, pnl=(dec(pr) - 1) if res > 0 else (-1.0 if res < 0 else 0.0)))
+            if r.s1o and r.s1o[0] is not None and r.s1o[1] and r.s1o[2] and not np.isnan(r.fair_so):
+                L, hp, ap = r.s1o; d = L - r.fair_so
+                if abs(d) >= 1.0:
+                    pr = hp if d > 0 else ap
+                    if pr is not None and pr >= -125:
+                        res = np.sign((r.h1m + L) * (1 if d > 0 else -1))
+                        out.append(dict(test='D4 1H spread OPEN th1.0', split=r.split, gid=r.gid, book=r.book, res=res, pnl=(dec(pr) - 1) if res > 0 else (-1.0 if res < 0 else 0.0)))
         if r.t1 and r.t1[0] is not None and r.t1[1] and r.t1[2]:
             L, op, up = r.t1; d = r.fair_t - L
             for th in (1.5, 2.5):

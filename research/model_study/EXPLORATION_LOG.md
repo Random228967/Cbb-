@@ -287,3 +287,21 @@ same 5 games): DK/FD bought 1-3 pts NBA -3.7% vs main -4.7% (n=19 vs 18); NCAAB 
 DECISION: PAPER TEST "alt-line carry-over" (auto/alt_test.mjs, alt-test.yml, alt_ledger.json; <= 6 credits/day; never alerts):
 on each AGREE pick (spread/total, NCAAB/NBA) log the book's alt ladder + Pinnacle's own ladder; pre-registered kill rule = Muse's
 (after 20 picks). Verified offline with a mocked Odds API response built from today's real ladder (scan + grade correct).
+- D4 (added before any 1H data was analysed): D1/D2 at the OPENING 1H line, with the fair 1H line derived from the full-game consensus
+  OPEN (same fitted coefficients from build-season closes). Same pass rule. 2 variants (total 1.5, spread 1.0). NCAAB only.
+  Note for NBA (D3): SBR full-game NBA lines only exist from Oct 2024, so NBA build = 2024-25, screen = 2025-26, holdout = 2026-27.
+D results (scripts research/ownline/test_d.py + checks):
+- DATA ARTIFACT FOUND FIRST: SBR's historical 1H "current" line is an IN-GAME line for older seasons (correlation with the actual
+  1H total 0.86-0.91 in 2023-24/2024-25, 0.58 in 2025-26, 0.33-0.44 in 2026-27 = pregame). So D1-D3 at the close are only valid on
+  2026-27; SBR 1H OPENING lines look pregame in every season (corr ~0.39). Never use SBR historical 1H "current" lines as closes.
+- Fit (build 2023-24, actual 1H vs full-game consensus close): NCAAB 1H total = 0.496*T + 0.116*|S| - 4.3 (the 1H share RISES with
+  |spread|: 46.7% in close games -> 48.2% in blowouts; Muse expected the opposite); 1H spread = 0.594*S + 0.3.
+- Books already price this: 2026-27 DK 1H total = 0.495*T + 0.040*|S| - 3.8 vs actual 0.513*T + 0.044*|S| - 7.1; DK 1H spread
+  0.557*S vs actual 0.552*S. No flat-split laziness in college hoops.
+- D1 NCAAB 1H totals (2026-27 valid closes): 48.1% (th1.5, 345 games) / 51.9% (th2.5, 108) -> FAIL. D2 NCAAB 1H spreads: 51.6%
+  (279 games) -> FAIL. D4 at the OPEN: spreads 54.8% build / 51.1% screen / 52.1% holdout; totals 54.1% / 49.7% / 53.0% -> FAIL.
+- D3 NBA 1H totals 2026-27: 55.1% (331 games) but it is seasonal drift, not skill: all 2026-27 NBA 1H unders won 54% and our
+  "over" bets went 51.2% -> FAIL / no evidence. (NBA screen season unusable: in-game lines.)
+Day tally (this session): O1-O5, K5, P1, A1, D1-D4 = ~25 looks; 0 new bettable edges; 1 paper test (alt carry-over).
+Scoreboard of idea KINDS so far: situational angles 0 for ~50; own score model 0 for 5; derived-market pricing 0 for 4 (books
+consistent); timing/latency: real but already captured by AGREE; structural "both anchors agree" (AGREE) remains the only winner.
