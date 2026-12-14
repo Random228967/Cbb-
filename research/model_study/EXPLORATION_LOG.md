@@ -177,3 +177,7 @@ fix (nhl_goalie starter source), 1 cheap tripwire. Pass rate is what an efficien
   stale feed prices. This is a second, independent reason the AGREE rule works and pin-led doesn't.
 - Gap-block audit: every "line 3 pts from the other books' median" block was a team at +1.5 where the market had -1.5 (split
   pick'em lines or a side-swapped feed). Blocked AGREE candidates went 3-6. The block is doing its job; keep it.
+- X24 NBA/NHL/NCAAB moneylines at the CLOSE without Pinnacle (SBR per-book closes): DK/FD/Fanatics ML that beats the other books' closing
+  no-vig median by 3%+ -> ROI > 0 in each season. (EPL version failed badly, X11; this checks whether US-only consensus works anywhere.)
+  X24 result: NBA -25.2% (n=24) / +11.1% (45); NHL -12.6% (16) / -60.9% (9); NCAAB -5.2% (220) / +8.5% (153) -> FAIL. US-only consensus at
+  the close is not an anchor anywhere; Pinnacle is the necessary leg (consistent with Finding 4 of Dec 12).
