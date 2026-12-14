@@ -274,3 +274,8 @@ Derived-market hypotheses (written BEFORE the 1H data was analysed; build = 2023
   MORE hold the further they are from the main line: buying 3+ pts (fair win prob >= ~65%) costs >= 2% more EV than the main line,
   measured against Pinnacle's no-vig main line + a normal margin model (sd 11 NCAAB / 12 NBA). If FALSE (alts as fair as the main
   line), "convert an AGREE bet into a safer alt leg" (Muse/Gemini idea; higher win rate at similar EV) gets a paper test.
+A1 result (5 games, 10 credits, DK + FD, 680 alt prices; EV vs Pinnacle no-vig main line with EMPIRICAL margin distributions from
+18,883 NCAAB / 6,973 NBA games with similar closing spreads): main line EV -4.6% (NCAAB) / -4.7% (NBA); buying 1-3 pts -4.6% / -3.5%;
+buying 4-6 pts -5.1% / -3.0%; buying 7+ -3.0% / -2.9%; SELLING points is far worse (-9% to -22%). (A normal model said the same,
+more strongly.) -> Hypothesis FALSE: at DK/FD, bought points cost about the same hold as the main line. So an AGREE edge may carry
+into a safer alt leg (higher win rate, similar EV%) -> candidate paper test, pending AI critiques. Caveat: 5 games, one moment.
