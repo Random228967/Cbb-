@@ -45,6 +45,7 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
 6. nhl_goalie live test: added DailyFaceoff confirmed starters Dec 14 (ESPN confirmed both starters in 1 of 3 games). Check it now logs
    picks (expect ~1/day) and starter_src values; grade vs DK close and Pinnacle.
 7. Caesars/BetRivers (queue e): lean BetRivers (backtest +13.9% n=110 vs +4.6% n=101; live 5-3 vs 2-5); not significant. Re-read at 30 live each.
+   If BetRivers is opened, the 10u/day cap would bind ~1 day in 7 (backtest) -> revisit the cap then.
 8. Queue still open: (c) slope recheck once ~100 AGREE bets; (d) FP news timing (needs prospective timestamps: FP news `created` vs our
    Pinnacle archive open->close; nothing historical to test) and NBA projection staleness; (g) higher min edge inside AGREE once
    >= 30 AGREE bets per bucket.

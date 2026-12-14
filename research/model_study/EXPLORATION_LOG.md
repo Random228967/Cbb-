@@ -181,3 +181,5 @@ fix (nhl_goalie starter source), 1 cheap tripwire. Pass rate is what an efficien
   no-vig median by 3%+ -> ROI > 0 in each season. (EPL version failed badly, X11; this checks whether US-only consensus works anywhere.)
   X24 result: NBA -25.2% (n=24) / +11.1% (45); NHL -12.6% (16) / -60.9% (9); NCAAB -5.2% (220) / +8.5% (153) -> FAIL. US-only consensus at
   the close is not an anchor anywhere; Pinnacle is the necessary leg (consistent with Finding 4 of Dec 12).
+- 10u/day cap check (backtest AGREE, ML cap +300): at DK/FD/Fanatics the cap bound on 1 of 39 days (4 bets lost); with BetRivers added it
+  would bind on 7 of 49 days (17 bets, ~6% of volume). Only matters if BetRivers is opened; then revisit the cap.
