@@ -1,0 +1,15 @@
+You are a skeptical quantitative sports-betting reviewer. Attack the findings and the plan below. Be concrete and brief (max ~350 words). Say which conclusions are NOT supported, what confound or data artifact could produce each result, and the single most useful next measurement. Do not be polite.
+
+CONTEXT: US bettor (Maryland; DraftKings, FanDuel, Fanatics; Caesars/BetRivers under test). Live rule ("AGREE"): bet an NCAA basketball price that beats BOTH Pinnacle's no-vig price by 2%+ AND the other US books' median by 1%+. Live verification showed prices that beat ONLY Pinnacle (US books disagree) were mostly stale feed prices not really offered (2 of 12 real), while AGREE prices were usually real (8 of 12).
+
+DATA: The Odds API historical snapshots, ~94 days (Jan-Apr 2026 = train, Nov-Dec 2026 = holdout), mostly NCAA basketball, 2-4 snapshots/day ~3 h apart (10 AM, 1 PM, 4 PM, 6:30 PM ET). Close proxy = Pinnacle's last pre-tip snapshot. Line within 1 pt of Pinnacle's, slope-converted.
+
+Y1 (pre-registered): prices >= 2% over Pinnacle no-vig at snapshot k. PERSISTENCE = still >= 2% at the same book/line 3 h later. Hypothesis: Caesars/BetRivers persist longer than DK/FD. Result (train | holdout): FanDuel persist 46% (n=241) | 32% (19), CLV vs Pinnacle close +1.8% | +1.3%, 64%/79% positive, mostly moneylines. BetRivers 17% (42) | 39% (28), CLV +1.3% | +3.3%. Caesars 30% (114) | 9% (11), CLV +0.7% | -2.6%. DraftKings 12% (33) | 14% (7), CLV -2.3% | +2.2%. Fanatics 10% (10) | 0% (4). BetMGM 5% (42), CLV -3.1%. My read: hypothesis fails; FanDuel (moneylines) is the slowest follower; DK/Fanatics +2% prices vanish within 3 h ~85-100% of the time; +2% prices keep only about half their edge at the close.
+
+Y2 (pre-registered): split Y1 into "Pinnacle moved >= 1.5% toward the side since the previous snapshot and the book did not" vs "static disagreement". CLV train +0.2% vs +0.1%, holdout +2.9% vs +2.8% (n=95/96 train, 8/9 holdout). My read: fails, no difference.
+
+Y3 (early read): Pinnacle-only ledger, CLV vs Pinnacle close by Pinnacle's max stake at log time: NCAAB limit >= $1,500 +6.4% (n=25) vs < $1,500 +5.3% (n=21); NBA >= $5,000 +8.8% (8) vs below -4.8% (4). Inconclusive.
+
+PLAN (new proprietary data): a free collector polling SportsbookReview's board (8 US books' current lines) and Pinnacle's public API every 5 minutes, 9 AM-11:45 PM ET, NCAAB/NBA/NHL/NFL, storing only changes, to build a latency map: for each Pinnacle move, minutes until each book follows, by book x market x hour, and how long a +EV price stays up. Caveat: SBR itself may lag the books.
+
+QUESTIONS: 1) What is wrong with Y1/Y2 conclusions? 2) How should the latency map define "a Pinnacle move" and "the book followed" so noise and SBR feed lag don't fake latency? 3) Given these results, where is edge most likely for this bettor that we have not tested?
