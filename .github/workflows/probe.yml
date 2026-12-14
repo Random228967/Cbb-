@@ -8,6 +8,9 @@ on:
       script:
         description: script in auto/
         default: probe_sources.mjs
+      args:
+        description: arguments for the script (e.g. gemini.mjs prompt file + 'search')
+        default: ''
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -21,3 +24,5 @@ jobs:
           HIST: ${{ github.event.inputs.hist }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ARGS: ${{ github.event.inputs.args }}
