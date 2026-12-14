@@ -9,7 +9,7 @@
 // Env: MINUTES (chunk length, default 60), PASS_SEC (default 300), OUT.
 import fs from 'node:fs';
 const env = process.env;
-const MINUTES = Number(env.MINUTES || 60), PASS_SEC = Number(env.PASS_SEC || 300), OUT = env.OUT || '/tmp/ticks.jsonl';
+const MINUTES = Number(env.MINUTES || 60), PASS_SEC = Number(env.PASS_SEC || 180), OUT = env.OUT || '/tmp/ticks.jsonl';
 const UA = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', accept: 'text/html' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const okP = (p) => Number.isFinite(p) && Math.abs(p) >= 100 && Math.abs(p) <= 5000;
@@ -66,7 +66,7 @@ async function pinJson(u) { try { const r = await fetch(u, { headers: PIN_HDR })
 const pinLeagues = {};
 async function pin(sport) {
   const L = PIN_LEAGUE[sport], lgName = SPORTS[sport];
-  if (!pinLeagues[L[0]]) pinLeagues[L[0]] = (await pinJson(`${PIN}/sports/${L[0]}/leagues?all=false`)) || [];
+  if (!pinLeagues[L[0]]) { const j = await pinJson(`${PIN}/sports/${L[0]}/leagues?all=false`); if (!j) { console.log('pinnacle league list failed (outage?)'); return; } pinLeagues[L[0]] = j; }
   const lg = pinLeagues[L[0]].find((x) => x.name === L[1]); if (!lg) return;
   const [mus, mks] = await Promise.all([pinJson(`${PIN}/leagues/${lg.id}/matchups`), pinJson(`${PIN}/leagues/${lg.id}/markets/straight`)]);
   if (!mus || !mks) return;

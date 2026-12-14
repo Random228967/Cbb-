@@ -112,7 +112,8 @@ const pinLeagues = {};
 // returns [{home, away, start, m:[hp,ap], s:[homeLine,hp,ap], t:[total,op,up], lim:{m,s,t}}]
 async function pinGames(sport) {
   const L = PIN_LEAGUE[sport]; if (!L) return [];
-  if (!pinLeagues[L[0]]) pinLeagues[L[0]] = (await pinJson(`${PIN}/sports/${L[0]}/leagues?all=false`)) || [];
+  // Dec 14 fix (status only): a failed league list (e.g. Pinnacle's 503 "maintenance") used to leave the feed reported as 'ok' with 0 games.
+  if (!pinLeagues[L[0]]) { const j = await pinJson(`${PIN}/sports/${L[0]}/leagues?all=false`); if (!j) pinStats.ok = false; pinLeagues[L[0]] = j || []; }
   const lg = pinLeagues[L[0]].find((x) => x.name === L[1]); if (!lg) return [];
   const [mus, mks] = await Promise.all([pinJson(`${PIN}/leagues/${lg.id}/matchups`), pinJson(`${PIN}/leagues/${lg.id}/markets/straight`)]);
   if (!mus || !mks) { pinStats.ok = false; return []; }

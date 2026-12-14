@@ -5,12 +5,12 @@
 #   Pinnacle move   = spreads/totals: Pinnacle's main line changes by >= 0.5 pt; moneyline: no-vig home prob changes by >= 2.0 pts.
 #                     Consecutive moves of the same game/market within 10 min are merged (one event, direction of the net move).
 #   Book followed   = the book's first change after the event in the SAME direction (line moves the same way; ML no-vig prob
-#                     moves >= 1.0 pt the same way). Latency = minutes from Pinnacle's tick to the book's tick (5-min poll resolution).
+#                     moves >= 1.0 pt the same way). Latency = minutes from Pinnacle's tick to the book's tick (3-min poll resolution; 5 min in the first test run).
 #   Book led        = the book already moved the same way in the 30 min BEFORE Pinnacle's tick (Pinnacle following the book).
 #   Censored        = book never followed before tip-off (counted in 'never').
 # Added after AI critiques (Gemini Pro + Muse, Dec 14, before any data): events must be SUSTAINED (Pinnacle does not give back > 50%
 #   of the move within 10 min) and a second follow definition 'half' = the book closes >= 50% of Pinnacle's move (same units), sustained
-#   to its next tick >= 5 min later. Poll resolution is 5 min, so latencies < 5 min read as 'within the first poll'.
+#   to its next tick >= 5 min later. Poll resolution is 3 min, so latencies < 3 min read as 'within the first poll'.
 import sys, glob, gzip, json, re, collections
 import pandas as pd, numpy as np
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/od'
