@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T14:54:45.801Z",
+ "updated_at": "2026-12-14T18:00:26.053Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -90,6 +90,35 @@
    "matchup": "Radford Highlanders @ Virginia Tech Hokies",
    "commence_time": "2026-12-13T18:00:00+00:00",
    "pick_id": "ev_NCAAB_388404_t_under"
+  },
+  "fp|c4840ea749393e514e5c22fa27b3ee75|Bobby Portis|Over|6.5|player_points": {
+   "placed_at": "2026-12-14T18:00:24.420Z",
+   "updated_at": "2026-12-14T18:00:24.420Z",
+   "row": {
+    "event_id": "c4840ea749393e514e5c22fa27b3ee75",
+    "game": "Miami Heat @ Chicago Bulls",
+    "commence_time": "2026-12-15T01:10:00Z",
+    "player": "Bobby Portis",
+    "team": "MIA",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 6.5,
+    "side": "Over",
+    "proj": 12,
+    "edge": 0.584,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -114,
+     "edge": 0.584
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -114
+    }
+   }
   }
  }
 }
