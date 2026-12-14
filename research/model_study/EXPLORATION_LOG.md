@@ -162,3 +162,8 @@ Day total: 23 hypotheses/variants families tested (X1-X23), 0 new bettable edges
 fix (nhl_goalie starter source), 1 cheap tripwire. Pass rate is what an efficient market predicts; keep logging failures so they are never rerun.
 - Pin-led ledger, second close (06:18 ET): CLV vs US-consensus close +4.8% (80% positive, n=51) alongside +5.1% vs Pinnacle close: the US
   books moved to Pinnacle's side, so the live pin-led edge looks real. Will propose ½u real bets at 100 graded if it holds (after AI critiques).
+- Verified the nhl_goalie change offline (mocked ESPN/DFO/NHL/DK fetches): an ESPN "expected" backup + DFO "Confirmed" both sides -> 1 pick
+  logged with starter_src dailyfaceoff/dailyfaceoff; wind/teaser paths untouched. Also spot-checked all 14 pin-led grades from Dec 13 (1-12
+  despite +6.4% CLV): every grade is correct; bad night, not a bug.
+- Wong teaser dog legs (+1.5/+2.5 teased 6), current 2026 season from ESPN closes: 79.5% (n=39); every season 2018-26 72-81%. Still holding;
+  break-even 73.85%/leg at -120. (nfl_teaser live test has 1 leg; ~3 qualifying legs a week is normal.)
