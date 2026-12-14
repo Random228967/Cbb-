@@ -1,0 +1,31 @@
+# TEST-ONLY research collector: historical first-half lines (SBR) + first-half scores (ESPN) -> odds-data research/h1/. Manual only. No credits.
+name: First-half history collector
+on:
+  workflow_dispatch:
+    inputs:
+      start: { description: 'Start date YYYYMMDD', required: true, default: '20251020' }
+      end: { description: 'End date YYYYMMDD', required: true, default: '20260415' }
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+        with: { path: app }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Collect
+        env: { START: '${{ inputs.start }}', END: '${{ inputs.end }}', OUT: '${{ github.workspace }}/out' }
+        run: mkdir -p out && node app/auto/h1_history.mjs
+      - name: Commit to odds-data
+        run: |
+          for i in 1 2 3 4 5 6; do
+            rm -rf data && git clone -q --depth 1 --branch odds-data "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" data
+            mkdir -p data/research/h1 && cp -r out/h1/. data/research/h1/
+            cd data && git config user.name "odds-collector" && git config user.email "actions@users.noreply.github.com"
+            git add -A && (git commit -q -m "h1 history ${{ inputs.start }}-${{ inputs.end }}" || true)
+            git push -q origin HEAD:odds-data && break
+            cd ..; sleep $((RANDOM % 20 + 5))
+          done
