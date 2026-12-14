@@ -259,3 +259,14 @@ P1 result (Pinnacle dissection, NCAAB spreads, first -> last Odds API snapshot):
 leader on its own: it closes about half of any gap with the US consensus (gap-closing share: Pinnacle 47-60%, US books 31-41%), and a
 score model adds nothing Pinnacle doesn't already have. This is the mechanism behind AGREE (both anchors agree -> the price is
 really off) and behind the failure of Pinnacle-only edges (Pinnacle moves to the US books).
+- AI panel (free rein, Dec 14): Gemini Pro (search), Gemini Flash (search), Nemotron Ultra, Muse Ember all pointed the same way:
+  don't out-model Pinnacle's main line; price DERIVED markets (1H spread/total, team totals, alt lines) from the full-game line, and
+  measure book lag. Gemini Flash: "biggest mistake = believing Pinnacle's line is a math problem you can duplicate" (our O1/O2/K5/P1
+  agree). Muse: 1H share of the total falls as |spread| grows; books use a flat split. Nemotron: predict Pinnacle's close from the
+  3-min timeline. Muse + Gemini Pro: log real fills. Built: auto/h1_history.mjs (SBR 1H lines all books + ESPN half scores, free).
+Derived-market hypotheses (written BEFORE the 1H data was analysed; build = 2023-24, screen = 2024-25, holdout = 2025-26 + 2026-27):
+- D1 NCAAB 1H totals: fit on BUILD only: actual 1H points = a*T + b*|S| + c (T, S = full-game consensus CLOSE from SBR). Expect b < 0.
+  On screen and holdout, bet the 1H total at the US book's CLOSING 1H line when our fair 1H total differs by >= 1.5 pts (best of
+  DK/FD/Fanatics, -125 or better). Pass = win rate > 52.4% and ROI > 0 in BOTH splits. Variants: thresholds 1.5 and 2.5.
+- D2 NCAAB 1H spreads: fair 1H spread = k*S + m (fit on build). Bet when the US closing 1H spread differs from fair by >= 1 pt. Same pass rule.
+- D3 NBA versions of D1/D2 (1H = Q1+Q2), same splits and rules. Total variants today for D: 2 + 2 + 4 = 8.

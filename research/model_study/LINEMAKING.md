@@ -1,0 +1,43 @@
+# How lines are made — testable mechanics (started Dec 14 2026)
+
+Sources are public; every claim here is a lead until our own data confirms it. "Our data" lines say what we measured.
+
+## Pinnacle (market maker)
+- Automation first, bettors second. Pinnacle's trading director: "the core of the market has to be from the machines"; punters
+  "play a big role in the high-level markets, like the NFL, the NBA..." where models "might not pick it up as fast"; low-tier
+  markets are model-only because there are too many games to cover by hand. [SBC News, 2021](https://sbcnews.co.uk/gambling-tv/2021/11/08/marco-blume-punters-play-a-role-in-high-level-markets-but-coding-predominates/)
+- Bettors are paid "consultants": sharp bets reveal information, models update. Early in a season one bet can move a line ~3%;
+  late in the season the same bet moves it 0-0.1%. Bayesian methods dominate. A new market starts with a model, sharp action
+  exposes wrong assumptions, repeat. [DataCamp podcast, Marco Blume](https://www.datacamp.com/podcast/data-science-gambling-and-bookmaking)
+- Limits rise toward the start (EPL example: £2,000 at open, £5,000 the day before, £20,000 on game day, £50,000 an hour before).
+  Low limit/high vig = low confidence; the close is "the best estimate we have".
+  [limits and vig guide](https://pod-mu.vercel.app/guides/market-limits-and-vigs-what-are-they-and-why-are-they-important)
+- Openers are a "jumping off point"; bettors, not oddsmakers, ultimately set the number; books move to split or drive away sharp
+  action and ignore large recreational bets. Other books open near the existing market to avoid being arbitraged.
+  [Circa: How lines are set](https://www.circalasvegas.com/?p=565)
+- Line moves overreact (negative autocorrelation of changes) in MLB data at four books; forecasts do not reliably improve toward
+  the start. [Management Science, "Inefficient Forecasts at the Sportsbook"](https://pubsonline.informs.org/doi/fpi/10.1287/mnsc.2022.00456)
+- CLV is a weak profit guide unless it exceeds the margin; in NBA moneylines only the top CLV decile made real money.
+  [Karl Whelan, "The Truth about Closing Line Value"](https://www.karlwhelan.com/?p=2595)
+
+**Our data (Dec 14, NCAAB spreads, Odds API first -> last snapshot, n=2,460):** Pinnacle's move = ~0.5 x (US median - Pinnacle)
++ ~0 x (our score model - Pinnacle). In college basketball Pinnacle's early number closes about half of any gap with the US books,
+and already contains everything a score model knows. Pinnacle-only edges die because Pinnacle moves to the US books; AGREE works
+because both anchors agree. (research/ownline/pin_dissect.py)
+
+## US retail books (DraftKings, FanDuel, Fanatics, Caesars, BetRivers...)
+- Mostly copy the sharp consensus via data feeds and trading teams, add margin, shade for local liability and promotions (AI research
+  summary with Circa/Unabated/Don Best sources; uncertain on specifics of each book's feed contract).
+- **Our data:** the DK/ESPN BET opener moves toward our score model 61-64% of the time when they differ by 3+ pts (screen + holdout),
+  ~1.1 pts on average, but betting the opener on that still lost to the vig (O4). The close is efficient vs a score model (O3).
+
+## Derived markets (halves, team totals, alt lines, props)
+- Generated from the main line (e.g. 1H total ~ a fixed share of the full total, props from team totals x usage). Weak spots named
+  by several AIs: non-linear game scripts (late fouling, garbage time), pace asymmetry, injury news, alt-line pricing.
+- Hypothesis to test (Muse Ember): the 1H share of the total FALLS as |spread| grows (2nd-half fouling/blowouts inflate full totals),
+  while books apply a near-flat split. Needs 1H lines + 1H scores -> collector auto/h1_history.mjs (Dec 14).
+
+## Open questions
+- Does Pinnacle's limit tier (logged by the tick collector) mark when its line becomes trustworthy, and do US books lag more after a
+  limit-tier change? (Gemini)
+- Can the 3-min timeline predict Pinnacle's close (it moves ~half toward the US median)? (Nemotron)
