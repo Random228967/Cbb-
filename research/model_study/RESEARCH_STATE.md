@@ -8,7 +8,8 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
 
 ## Quick start each run
 - `python3 research/model_study/daily_status.py` (repo root) = record, ROI ±90% CI, CLV vs Pinnacle close, stuck picks, credits, for every ledger.
-  Note: ledger `pnl` is per 1u staked; the script multiplies by stake_u.
+  Note: ledger `pnl` is per 1u staked; the script multiplies by stake_u. Shadow-ledger CLV includes prices never verified at the book
+  (Dec 14: pin-led 10 of 12 checked were not offered) -> trust CLV only on alerted/verified picks.
 - Data: `git worktree add -f /tmp/od origin/odds-data` (espn2, sbr2, oddsapi_hist, pinnacle archive). Hist dataset: `python3 research/model_study/hb.py`
   -> /tmp/model/hist_cands.pkl (~3 min; needs the worktree). research/strategy_tests/load.py reads /tmp/od.
 - Probe workflow: commit auto/<script>, dispatch probe.yml (inputs script, args), read logs via `gh api .../runs/<id>/logs` (zip). Delete after.

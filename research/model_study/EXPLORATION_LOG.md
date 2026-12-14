@@ -172,3 +172,6 @@ fix (nhl_goalie starter source), 1 cheap tripwire. Pass rate is what an efficien
   (+6 more blocked for a 3-pt line gap). So most pin-led prices are stale/phantom feed lines, and their +5% CLV is mostly unexecutable.
   -> The "propose ½u pin-led bets at 100 graded" plan is CANCELLED. If ever revisited, judge ONLY verified picks (needs the scanner to
   live-check pin-led candidates, a scanner change the user must approve).
+  Contrast: AGREE candidates the scanner live-checked: 8 alerted (price really there), 4 not offered, 10 blocked for a 3-pt line gap. So AGREE
+  prices are usually real (8 of 12 non-gap) while pin-led ones mostly are not (2 of 12): the "other US books must agree" leg filters out
+  stale feed prices. This is a second, independent reason the AGREE rule works and pin-led doesn't.
