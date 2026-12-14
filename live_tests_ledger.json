@@ -16,9 +16,11 @@
    "price": null,
    "book": "DraftKings",
    "logged_at": "2026-12-13T21:41:28.167Z",
-   "status": "OPEN",
-   "pnl": 0
+   "status": "WIN",
+   "pnl": 0,
+   "score": "40-37",
+   "graded_at": "2026-12-14T10:58:46.685Z"
   }
  ],
- "updated_at": "2026-12-14T03:05:03.793Z"
+ "updated_at": "2026-12-14T10:58:46.686Z"
 }
