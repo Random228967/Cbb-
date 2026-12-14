@@ -160,3 +160,5 @@ At ~40 looks, expect ~2 false "passes" at z~2. Nothing below is accepted on z al
   but not bettable at -110).
 Day total: 23 hypotheses/variants families tested (X1-X23), 0 new bettable edges; 1 strong robustness result (wind on forecasts), 1 tool
 fix (nhl_goalie starter source), 1 cheap tripwire. Pass rate is what an efficient market predicts; keep logging failures so they are never rerun.
+- Pin-led ledger, second close (06:18 ET): CLV vs US-consensus close +4.8% (80% positive, n=51) alongside +5.1% vs Pinnacle close: the US
+  books moved to Pinnacle's side, so the live pin-led edge looks real. Will propose ½u real bets at 100 graded if it holds (after AI critiques).

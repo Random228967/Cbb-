@@ -37,7 +37,9 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
    bets, propose tightening to -115 or better / 12+ mph. Data: research/data/nfl_wind_forecasts_2022_26.jsonl, script t_wind_fc.py.
 3. Halves/team totals test (rewritten Dec 13): 1 graded. First read at ~50 graded.
 4. FantasyPros NBA big vs small line: 5-0 vs 3-6 (n=14). Re-read at 50 and 100. NFL 0-2.
-5. Pin-led ledger: CLV strong live, history negative (history's snapshot CLV unreliable < 3 h out). Judge at 100 graded on true-close CLV.
+5. Pin-led ledger: strongest live CLV group: +5.1% vs Pinnacle close AND +4.8% vs US-consensus close (80% positive, n=51), i.e. US books
+   followed Pinnacle; ROI -4% on 58 graded is noise vs that. History disagreed (hist CLV unreliable < 3 h; only 4 holdout pin-led bets).
+   PLAN: at 100 graded, if CLV vs both closes is still >= +3%, propose pin-led picks as ½u real bets (user's yes needed). Get 2 AI critiques first.
 6. nhl_goalie live test: added DailyFaceoff confirmed starters Dec 14 (ESPN confirmed both starters in 1 of 3 games). Check it now logs
    picks (expect ~1/day) and starter_src values; grade vs DK close and Pinnacle.
 7. Caesars/BetRivers (queue e): lean BetRivers (backtest +13.9% n=110 vs +4.6% n=101; live 5-3 vs 2-5); not significant. Re-read at 30 live each.
