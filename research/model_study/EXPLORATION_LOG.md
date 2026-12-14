@@ -128,3 +128,15 @@ At ~40 looks, expect ~2 false "passes" at z~2. Nothing below is accepted on z al
   P2 skip AGREE MLs +150..+300: both call it overfit and +EV-discarding. Gemini's check run: those MLs (snapshots > 3 h before tip) had CLV
   +4.1% vs Pinnacle (80% positive, n=121) vs +1.6% (62%) for the rest -> they are the BEST bets by CLV. -> REJECTED. Winning more often this
   way would cost real edge; the user's preference applies only when EV is similar, and here it isn't.
+- Live CLV by book (all scanner ledgers): no book stands out as stale-trap; Fanatics AGREE-tagged CLV +4.1% (n=16), FD +1.3% (15), DK +3.3% (5).
+- Queue c note: hist AGREE (>3 h out) by line translation: spreads 1.5-2 pts est +4.4% -> CLV +2.4% (n=59); totals 1.5-2 pts est +3.6% ->
+  CLV +0.4% (52% pos, n=77). Translated TOTALS keep little edge on CLV (but CLV here uses the same translation, so partly circular).
+  Watch live totals with line_gap >= 1.5 when n allows; candidate for a tighter totals gap cap.
+- X19 (05:55 ET) NHL back-to-backs -> overs: (a) either team on the 2nd night of a back-to-back, (b) both -> Over at the close wins > 52.4%.
+  Train 2022-23..2024-25, holdout 2025-26 + 2026-27.
+  X19 result: either B2B overs 47.3% (n=693) / 49.5% (n=455); both B2B 47.5% / 40.4%; final minus closing total ~0 -> FAIL (market prices it).
+- X20 (05:58 ET) NFL second meeting of the same two teams in a season (divisional rematch): (a) Under at close > 52.4%, (b) the team that
+  LOST the first meeting covers > 52.4%. Train 2018-22, holdout 2023-26.
+  X20 result: rematch unders 47.1% (n=227) / 44.3% (n=158) -> FAIL; first-game loser covers 50.2% / 52.2% -> FAIL.
+  Post-hoc only (NOT pre-registered, do not act): the mirror, rematch OVERS, was 52.9% / 55.7%. Lead for fresh data only: re-check on
+  the remaining 2026 season + 2027 before anything else (expect noise).
