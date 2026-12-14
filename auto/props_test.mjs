@@ -8,7 +8,7 @@ const FILE = 'props_ledger.json';
 const BOOKS = 'draftkings,fanduel,fanatics,betmgm,williamhill_us,betrivers,espnbet,novig,prophetx,betonlineag';
 const MINE = ['draftkings', 'fanduel', 'fanatics'], US = ['draftkings', 'fanduel', 'fanatics', 'betmgm', 'williamhill_us', 'betrivers', 'espnbet'];
 const MK = { player_points: 'PTS', player_rebounds: 'REB', player_assists: 'AST', player_threes: '3PT' };
-const DAY_CAP = Number(env.PROPS_DAY_CAP || 90), FLOOR = Number(env.PROPS_FLOOR || 3000), EDGE = 0.04;
+const DAY_CAP = Number(env.PROPS_DAY_CAP || 30), FLOOR = Number(env.PROPS_FLOOR || 3000), EDGE = 0.04;
 const imp = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100)), dec = (o) => (o > 0 ? 1 + o / 100 : 1 + 100 / -o);
 const median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
 const pn = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z ]/g, '').replace(/\b(jr|sr|ii|iii|iv)\b/g, '').replace(/\s+/g, ' ').trim();

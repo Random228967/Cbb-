@@ -10,7 +10,7 @@ const BOOKS = 'pinnacle,draftkings,fanduel,fanatics,betmgm,williamhill_us,betriv
 const MINE = ['draftkings', 'fanduel', 'fanatics'];
 const US = ['draftkings', 'fanduel', 'fanatics', 'betmgm', 'williamhill_us', 'betrivers', 'espnbet'];
 const MARKETS = 'spreads_h1,totals_h1,team_totals';
-const DAY_CAP = Number(env.DERIV_DAY_CAP || 90), FLOOR = Number(env.DERIV_FLOOR || 3000), NCAAB_MAX = Number(env.NCAAB_MAX || 10);
+const DAY_CAP = Number(env.DERIV_DAY_CAP || 40), FLOOR = Number(env.DERIV_FLOOR || 3000), NCAAB_MAX = Number(env.NCAAB_MAX || 10);
 const imp = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100)), dec = (o) => (o > 0 ? 1 + o / 100 : 1 + 100 / -o);
 const median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
 const etDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
