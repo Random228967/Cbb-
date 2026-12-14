@@ -4,7 +4,7 @@ Read this FIRST every run, then FINDINGS.md and EXPLORATION_LOG.md. Rewrite it a
 where this one stopped. Keep it under ~150 lines: current threads, not history (history goes in FINDINGS.md / EXPLORATION_LOG.md).
 
 ## Last updated
-2026-12-14 (first daily exploration run, 04:55-06:25 ET; 31 credits used: 30 research + 1 paper scan)
+2026-12-14, second run 10:50-12:20 ET (0 credits; today's research total 30 of 40). First run 04:55-06:25 ET.
 
 ## Quick start each run
 - `python3 research/model_study/daily_status.py` (repo root) = record, ROI ±90% CI, CLV vs Pinnacle close, stuck picks, credits, for every ledger.
@@ -32,9 +32,18 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
 - Availability sample: up to 8 new shadow picks per run (pin-led first) are checked at the book; fields avail (true = line offered at the logged
   price or better), avail_price, avail_at, avail_note. Reuses the 8-min live-check cache for free, else at most SAMPLE_CAP=6 credits/day
   (counter link_calls['s'+day] in ev_ledger.json). daily_status.py prints the results. Use these to judge pin-led and shadow CLV honestly,
-  and to start the book latency map.
+  and to start the book latency map. (The 12:28 UTC Dec 14 window started before this commit, so samples begin with the next window.)
 
 ## Open threads (pick up here)
+0. PINNACLE OUTAGE (Dec 14): guest API answers 503 "maintenance" since ~12:10 UTC; archive last update 12:08 UTC. Next run: check
+   `git log origin/odds-data -- pinnacle` / the pin ledger's `pinnacle` field (now reports ok:false on failure, fixed Dec 14). While down:
+   AGREE can't fire; only ½u "small" consensus bets can alert. PROPOSED to user (needs his yes): suppress "small" alerts while the feed fails.
+   If Pinnacle stays down > 1 day, look for another sharp reference (e.g. betonlineag/lowvig via Odds API live checks) — propose, don't build into bets.
+1a. TICK COLLECTOR (new Dec 14, test-only, 0 credits): auto/tick_collect.mjs + tick-collect.yml -> odds-data ticks/YYYY/MM/DD/*.jsonl.gz
+   (8 US books via SBR + Pinnacle lines/limits, every 3 min, 9 AM-11:45 PM ET, NCAAB/NBA/NHL/NFL). Check it ran each day (git log
+   origin/odds-data -- ticks). On ~Dec 21 run `python3 research/model_study/latency_map.py /tmp/od` for the first latency map
+   (book x market x hour; median minutes to follow, share led by the book). Caveat: SBR lag is inside every latency; calibrate against
+   the scanner's availability sample (avail_at) where both exist. Then: how long do AGREE-size gaps stay open per book.
 1. EPL soccer paper test / tripwire (new Dec 14): auto/soccer_test.mjs + .github/workflows/soccer-test.yml -> soccer_ledger.json. Scans 10:40 AM and
    7:40 PM ET (1 credit each, cap 3/day), grades 4:40 AM ET (ESPN scores + Pinnacle close from our odds-data archive -> pin_clv_ev).
    Logs DK/FD/Fanatics prices >= 2% over Pinnacle no-vig (tag agree = also >= 1% over other US books). First scan: 21 events, 0 logged.
@@ -53,6 +62,7 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
    picks (expect ~1/day) and starter_src values; grade vs DK close and Pinnacle.
 7. Caesars/BetRivers (queue e): lean BetRivers (backtest +13.9% n=110 vs +4.6% n=101; live 5-3 vs 2-5); not significant. Re-read at 30 live each.
    If BetRivers is opened, the 10u/day cap would bind ~1 day in 7 (backtest) -> revisit the cap then.
+7b. Y3 Pinnacle limit as anchor quality: re-read when ~50 AGREE/ev picks carry pin_limit (logging added Dec 14).
 8. Queue still open: (c) slope recheck once ~100 AGREE bets; (d) FP news timing (needs prospective timestamps: FP news `created` vs our
    Pinnacle archive open->close; nothing historical to test) and NBA projection staleness; (g) higher min edge inside AGREE once
    >= 30 AGREE bets per bucket.
@@ -65,6 +75,8 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
   even better can't be tested from 4-snapshot history. Scanner hours are the user's call.
 - Wind alerts ~24 h early (bet before totals drop 1.65 pts): day-ahead forecasts as accurate, but 2024-26 at-close rates sit near break-even;
   both AIs said wait. Revisit once ~10 live wind bets have CLV.
+- Execution: AGREE prices last only 22-28% of the time 3 h later (Y4) -> if alert-to-bet delays ever show up, that is real money.
+  Expected value at current stakes ~$5-6/week; volume/stake, not edge, is the bottleneck.
 - REJECTED Dec 14: skipping AGREE MLs +150..+300 to win more often (those MLs have the best CLV, +4.1%, 80% positive).
 
 ## Ruled out (cumulative; skip unless new evidence; details in EXPLORATION_LOG.md)
@@ -75,9 +87,11 @@ EPL price buckets, EPL outliers at the close, NCAAB long-layoff unders, NHL puck
 CFB static-line home dogs, NHL split-opening-total unders, AGREE by Pinnacle's last move, AGREE by slate size, dropping +150 MLs,
 NHL back-to-back overs, NFL rematch unders/first-game losers, NCAAB neutral-site home ATS, NCAAB rematch unders, NBA national-TV unders,
 US-only consensus at the close (any league), EPL FanDuel/Fanatics openers (failed same-moment kill-check).
+Dec 14 (2nd run): book-speed ranking from 3-h snapshots (Y1, unstable), "stale book after Pinnacle move" vs static (Y2, same CLV),
+AGREE "lasting vs gone" CLV split (Y4b).
 
 ## Tools
-- Gemini: auto/gemini.mjs via probe (default gemini-3.8-flash; 1 call used Dec 14). Good critic (caught opener-timing leakage).
+- Gemini: auto/gemini.mjs via probe (default gemini-3.8-flash). Pro model id = gemini-pro-latest (gemini-3.8-pro does not exist; args=list shows ids). Good critic (caught opener-timing leakage).
 - Other AIs: auto/ai_models.mjs via probe, OpenRouter free (`all` = up to 4 labs). Dec 14: nemotron-3-ultra and meta/muse-ember answered
   (muse flagged a duplicate-row issue worth checking: real in the raw file, no effect on bets); gemma-4 rate-limited; recursive/flint hung
   once -> added a 150 s per-model timeout. A full `all` run takes 5-8 min.

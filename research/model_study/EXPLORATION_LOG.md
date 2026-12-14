@@ -200,3 +200,11 @@ Running tally before today's second run: ~47 looks (X1-X24 families incl. varian
 - Y4 AGREE time-sensitivity (same data as Y1; AGREE = >= 2% over Pinnacle AND >= 1% over other US median, NCAAB only):
   hypothesis (a) fewer than half of AGREE prices are still AGREE 3 h later (act fast); (b) the ones that disappear had HIGHER CLV
   than the ones that stayed (books fix real edges; edges that linger are Pinnacle noise). Train/holdout as Y1. 1 variant.
+### Results (2026-12-14, second run) — scripts research/strategy_tests/t_latency.py, t_agree_persist.py
+- Y1 FAIL (book order unstable; FanDuel persists most, 46%/32%; Caesars 30%->9%, BetRivers 17%->39%). Descriptive only.
+- Y2 FAIL (moved vs static CLV equal in both splits).
+- Y3 INCONCLUSIVE (direction right, n=58). Re-read with AGREE pin_limit.
+- Y4 (a) PASS: 22-28% of AGREE prices last 3 h. (b) FAIL: lasting vs gone CLV flips between splits.
+AI critiques: Gemini (gemini-pro-latest) and Muse Ember 1.1 (OpenRouter free): 3-h grid confounds latency with feed caching; holdout n tiny;
+define moves as sustained and follows as closing >= 50% of the move -> adopted in latency_map.py before any tick data was analysed.
+Running tally: ~47 + 7 (Y1 5 books + Y2 2 + Y3 2 + Y4 2, counted as families) ~= 54 looks, 0 new bettable edges today.

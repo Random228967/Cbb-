@@ -97,3 +97,31 @@ paper tests before their caps were lowered (FP 328, halves 133, props 80); with 
 - Pin-led ledger: CLV +5% vs both Pinnacle and US closes (n=51) looked like the strongest group, but of the pin-led picks the scanner live-
   checked only 2 were really at the book (10 'does not offer'): mostly phantom feed prices. Not a bet candidate (Gemini flagged it).
 - Tooling: auto/ai_models.mjs now times out a hung free model after 150 s (one hung model used the whole 15-min job today).
+
+## Dec 14, 2026 (second run, 10:50 ET-12:20 ET): latency, persistence, Pinnacle outage
+Credits: 0 this run (Pinnacle check, collector and AI calls are free). Today's research total stays 30 of 40.
+- PROTECT: Pinnacle's public guest API has answered 503 "maintenance" since ~12:10 UTC (7:10 AM ET); our Pinnacle archive has no update after
+  12:08 UTC. While it is down the AGREE rule cannot fire (it needs Pinnacle), and every game looks "not posted by Pinnacle", so the ½u
+  "small" consensus-only rule (DK/FD, moneyline or 1-2 pt line gap) is the only bet type that can alert. No alert has gone out since Dec 13.
+  Fixed a status bug: the scanner reported the Pinnacle feed as "ok" with 0 games when the league list failed; it now reports FAILED
+  (status only; bet logic unchanged; takes effect at the next scanner window). Proposal for the user: suppress "small" alerts while the
+  Pinnacle feed is failing (their backtest assumed Pinnacle simply hadn't posted the game, not an outage).
+- Y1 edge persistence by book (Odds API snapshots, ~3 h apart): share of +2%-over-Pinnacle prices still there 3 h later: FanDuel 46%/32%
+  (train/holdout, mostly moneylines), BetRivers 17%/39%, Caesars 30%/9%, DraftKings 12%/14%, Fanatics 10%/0%, BetMGM 5%. Hypothesis
+  (Caesars/BetRivers slowest) FAILED; book order is unstable between seasons. Both AI critics: persistence on a 3-h grid partly measures
+  feed caching / ghost prices, not book speed; treat as descriptive.
+- Y2 "stale book after a Pinnacle move" vs static disagreement: CLV identical (+0.2/+0.1% train, +2.9/+2.8% holdout) -> FAILED.
+- Y3 pin-led CLV by Pinnacle limit: NCAAB >= $1,500 +6.4% (n=25) vs below +5.3% (21); NBA >= $5,000 +8.8% (8) vs -4.8% (4). Direction as
+  expected, n too small; re-read on the ev ledger's new pin_limit field (AGREE picks) at ~50.
+- Y4 AGREE prices are short-lived: only 22-28% are still AGREE 3 h later (DK/Fanatics 0 of 6). Gone vs lasting CLV: train +3.7% vs +3.0%,
+  holdout +2.6% vs +3.3% -> no difference (part b FAILED). Practical: an AGREE alert is worth acting on within minutes, not hours.
+- NEW proprietary dataset: test-only tick collector (auto/tick_collect.mjs, .github/workflows/tick-collect.yml) records every price change
+  of 8 US books (SBR board) + Pinnacle (lines + max stake) every 3 min, 9 AM-11:45 PM ET, NCAAB/NBA/NHL/NFL -> odds-data ticks/. Test run:
+  ~650 ticks per keyframe, ~25-55 changes per 5 min, 20 s per pass, 0 credits. research/model_study/latency_map.py turns it into the
+  latency map (definitions fixed before data; sustained-move and half-follow variants added from the AI critiques). First read after ~7 days.
+- AI panel (Gemini pro-latest, Muse Ember; Gemma rate-limited, Flint timed out): both said Y1/Y2 can't separate book speed from feed
+  staleness on a 3-h grid and n is too small; both named live fill rate as the most useful next measurement (the scanner's availability
+  sample, approved today, starts at its next window; note it checks via the Odds API, so the user's own bet slips remain the ground truth).
+  Gemini: edge is likelier in derivatives/props where US books originate lines (our halves/props paper tests cover this).
+- Execution reality check (AGREE, current stakes): ~2 alerts/day x 1u ($10) x ~+4% (CLV-based) ~= $5-6/week expected. Edge is real but
+  volume/stake is the bottleneck; account limits are unlikely to bite at $10 units.
