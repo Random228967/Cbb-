@@ -4,7 +4,8 @@ Read this FIRST every run, then FINDINGS.md and EXPLORATION_LOG.md. Rewrite it a
 where this one stopped. Keep it under ~150 lines: current threads, not history (history goes in FINDINGS.md / EXPLORATION_LOG.md).
 
 ## Last updated
-2026-12-14, second run 10:50-12:20 ET (0 credits; today's research total 30 of 40). First run 04:55-06:25 ET.
+2026-12-14, third session 12:50-2:20 PM ET (user-requested free exploration, prompt in EXPLORE_PROMPT.md; 10 credits -> today's
+research total 40 of 40). Earlier: 04:55-06:25 ET and 10:50-12:20 ET. Read LINEMAKING.md too (how lines are made + our measurements).
 
 ## Quick start each run
 - `python3 research/model_study/daily_status.py` (repo root) = record, ROI ±90% CI, CLV vs Pinnacle close, stuck picks, credits, for every ledger.
@@ -35,15 +36,20 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
   and to start the book latency map. (Verified Dec 14 16:13 UTC: a 'scan now' pass on the new code ran cleanly, no errors; 'pinnacle: feed FAILED' shows the status fix. No 'availability sample' line yet because there were 0 new shadow picks (Pinnacle down). Scheduled windows run the commit they were triggered on, so the 12:28 window and the queued 14:31 one use pre-logging code; next run: confirm an 'availability sample:' line in an ev-scan log and avail fields in ev ledgers.)
 
 ## Open threads (pick up here)
-0. PINNACLE OUTAGE (Dec 14): guest API answers 503 "maintenance" since ~12:10 UTC; archive last update 12:08 UTC. Next run: check
-   `git log origin/odds-data -- pinnacle` / the pin ledger's `pinnacle` field (now reports ok:false on failure, fixed Dec 14). While down:
-   AGREE can't fire; only ½u "small" consensus bets can alert. PROPOSED to user (needs his yes): suppress "small" alerts while the feed fails.
-   If Pinnacle stays down > 1 day, look for another sharp reference (e.g. betonlineag/lowvig via Odds API live checks) — propose, don't build into bets.
+0. PINNACLE OUTAGE Dec 14 ~7:10 AM-12:25 PM ET (503 "maintenance"); back by 12:25 PM ET. The pin ledger's `pinnacle` field now reports
+   ok:false on failure. Still-open proposal (needs the user's yes): suppress ½u "small" alerts while the Pinnacle feed fails.
+0b. ALT-LINE PAPER TEST (new Dec 14, 3rd session): auto/alt_test.mjs + alt-test.yml -> alt_ledger.json (<= 6 credits/day). On each AGREE
+   spread/total pick (NCAAB/NBA) logs the book's bought alt ladder + Pinnacle's own ladder (pin_ev = model-free edge at the same line).
+   daily_status.py prints medians + rung records. KILL RULE (pre-registered): after 20 picks, median +1.5..+4.5 rung edge < 1% while main
+   edge >= 2% -> dead. If alive at 20 picks: report EV cost vs win-rate gain to the user (his "win more often" lever). Check its first runs
+   logged rows (schedule may start late; dispatch with mode=scan to test).
 1a. TICK COLLECTOR (new Dec 14, test-only, 0 credits): auto/tick_collect.mjs + tick-collect.yml -> odds-data ticks/YYYY/MM/DD/*.jsonl.gz
    (8 US books via SBR + Pinnacle lines/limits, every 3 min, 9 AM-11:45 PM ET, NCAAB/NBA/NHL/NFL). Check it ran each day (git log
    origin/odds-data -- ticks). On ~Dec 21 run `python3 research/model_study/latency_map.py /tmp/od` for the first latency map
    (book x market x hour; median minutes to follow, share led by the book). Caveat: SBR lag is inside every latency; calibrate against
    the scanner's availability sample (avail_at) where both exist. Then: how long do AGREE-size gaps stay open per book.
+   Since Dec 14 3rd session it also records pregame 1H spreads/totals (NCAAB/NBA) as k=s1/t1. Red-team asks for the map: who moves FIRST
+   at Pinnacle's true open (limit $500 tier) vs the first US opener; do US books lag more right after Pinnacle raises a limit tier?
 1. EPL soccer paper test / tripwire (new Dec 14): auto/soccer_test.mjs + .github/workflows/soccer-test.yml -> soccer_ledger.json. Scans 10:40 AM and
    7:40 PM ET (1 credit each, cap 3/day), grades 4:40 AM ET (ESPN scores + Pinnacle close from our odds-data archive -> pin_clv_ev).
    Logs DK/FD/Fanatics prices >= 2% over Pinnacle no-vig (tag agree = also >= 1% over other US books). First scan: 21 events, 0 logged.
@@ -67,6 +73,15 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
    Pinnacle archive open->close; nothing historical to test) and NBA projection staleness; (g) higher min edge inside AGREE once
    >= 30 AGREE bets per bucket.
 
+## Own-line program (Dec 14, 3rd session) — status
+- Score-only ratings (research/ownline/ratings.py) add NOTHING on top of Pinnacle + US consensus (O1-O5, K5). Don't rebuild unless with
+  information the market lacks (minutes/injury news timing) and test as a residual vs Pinnacle no-vig.
+- Pinnacle dissection (pin_dissect.py): in NCAAB Pinnacle's 10 AM line closes ~half of any gap with the US median and moves toward it
+  68-74% of the time. Next: confirm with tick data (true opens, minute timing).
+- Derived 1H markets: books price them consistently (D1-D4 fail). Data: odds-data research/h1/ (SBR 1H open lines are pregame; SBR
+  historical 1H "current" lines are IN-GAME for 2023-24..2025-26 - never use them as closes). Collector: h1-history.yml (manual).
+- Unexplored derived markets: team totals and player props vs our own pricing (props_test/deriv paper tests already log US vs Pinnacle).
+
 ## Ideas parked
 - NFL backtest of the college AGREE rule (~1,500-2,000 credits; user said not now).
 - Wind-under teaser legs (+6): 76-79% per leg, no win-rate gain; could be a tag in nfl_teaser later.
@@ -89,6 +104,8 @@ NHL back-to-back overs, NFL rematch unders/first-game losers, NCAAB neutral-site
 US-only consensus at the close (any league), EPL FanDuel/Fanatics openers (failed same-moment kill-check).
 Dec 14 (2nd run): book-speed ranking from 3-h snapshots (Y1, unstable), "stale book after Pinnacle move" vs static (Y2, same CLV),
 AGREE "lasting vs gone" CLV split (Y4b).
+Dec 14 (3rd): own score-model lines vs Pinnacle/DK/close and as an AGREE filter (O1-O3), opener + model (O4), US-outlier opener + model
+(O5, killed by same-moment K5), derived NCAAB/NBA 1H spreads and totals from the full-game line (D1-D4).
 
 ## Tools
 - Gemini: auto/gemini.mjs via probe (default gemini-3.8-flash). Pro model id = gemini-pro-latest (gemini-3.8-pro does not exist; args=list shows ids). Good critic (caught opener-timing leakage).
@@ -97,3 +114,7 @@ AGREE "lasting vs gone" CLV split (Y4b).
   once -> added a 150 s per-model timeout. A full `all` run takes 5-8 min.
 - Open-Meteo historical-forecast + previous-runs APIs work from the probe runner (chunk per city-season; 45 s timeouts).
 - ESPN soccer scoreboard: one call per date (`dates=YYYYMMDD&limit=50`); ranges return HTTP 400.
+- ESPN basketball scoreboard gives half/quarter linescores: site.api.espn.com/apis/site/v2/sports/basketball/<mens-college-basketball|nba>/
+  scoreboard?dates=YYYYMMDD&limit=500(&groups=50 for D1). SBR serves 1st-half boards: /betting-odds/<sport>/<pointspread|totals|money-line>/1st-half/?date=.
+- Odds API event odds: alternate_spreads/alternate_totals cost 1 credit per market per event (Pinnacle offers a short alt ladder too).
+- WebSearch/WebFetch work directly in the session (no probe needed) for reading public pages.

@@ -125,3 +125,33 @@ Credits: 0 this run (Pinnacle check, collector and AI calls are free). Today's r
   Gemini: edge is likelier in derivatives/props where US books originate lines (our halves/props paper tests cover this).
 - Execution reality check (AGREE, current stakes): ~2 alerts/day x 1u ($10) x ~+4% (CLV-based) ~= $5-6/week expected. Edge is real but
   volume/stake is the bottleneck; account limits are unlikely to bite at $10 units.
+
+## Dec 14, 2026 (third session, user-requested free exploration): our own lines + how Pinnacle makes its lines
+Prompt saved at research/model_study/EXPLORE_PROMPT.md. Credits: 10 (alt-line kill-check); today's research total 40 of 40.
+Everything else free (ESPN, SBR, Pinnacle archive, Odds API history already on disk). Details: EXPLORATION_LOG.md; sources: LINEMAKING.md.
+- HOW PINNACLE MAKES LINES (public sources + our data): models first, sharp bettors as paid "consultants", limits that rise toward the
+  start. Our archive: NCAAB opens at a $500 max stake and closes ~$3,000 (NBA $3k -> $20k, NFL $20k -> $100k). In college basketball
+  Pinnacle's 10 AM line is NOT the lone leader: it later closes ~50-56% of any gap with the US-book median, and when it moves it moves
+  toward the US books 68-74% of the time; a score model adds ~0. This is the mechanism behind AGREE (both anchors agree -> price is
+  really off) and behind the failure of Pinnacle-only edges (Pinnacle moves to the US books).
+- OUR OWN LINES (walk-forward score-only NCAAB ratings, research/ownline/ratings.py): accuracy close to the market by Feb-Mar (MAE 8.84-
+  8.93 vs close 8.69-8.77), poor in Nov-Dec. Tests: Pinnacle does not move toward it (FAIL); DK openers do (61-64%, +1.1 pts) but betting
+  them hit only 51-52% (FAIL); as a filter on AGREE bets it flips between seasons (FAIL); "US outlier opener + model" hit 57% ATS +7% in
+  all three seasons on SBR openers but FAILED the same-moment kill-check (50.3% / 55.4%) -> timing artifact. A score model adds nothing on
+  top of Pinnacle + the US consensus. (AI red team agreed: "kill it".)
+- DERIVED MARKETS (new free dataset: 1H lines from SBR + 1H scores from ESPN, 2023-27, odds-data research/h1/): books already price 1H
+  spreads/totals consistently with the full-game line, including the |spread| effect; our derived lines found nothing (D1-D4 FAIL;
+  an NBA 2026-27 "pass" was just early-season 1H unders hitting 54%). Data trap logged: SBR's historical 1H "current" lines are in-game.
+- ALT LINES (kill-check, 10 credits, 5 games): bought points at DK/FD cost about the same hold as the main line (NBA a bit less;
+  NCAAB maybe ~1.5% more, tiny n); selling points is far worse. -> NEW PAPER TEST "alt carry-over" (alt_ledger.json, <= 6 credits/day,
+  never alerts): on each AGREE spread/total pick, log the book's bought alt ladder + Pinnacle's own ladder; pre-registered kill rule
+  (Muse): after 20 picks, if the median +1.5..+4.5 rung edge < 1% while the main edge >= 2%, it's dead. If it survives, it is the user's
+  "win more often" lever: same bet, bought points, win rate ~60% -> ~70-80%, at a measured EV cost.
+- NEW DATA: tick collector now also records pregame 1H lines (NCAAB/NBA); h1-history collector built (manual).
+- OTHER AIs (free rein): Gemini Pro + Flash (with web search), Nemotron Ultra, Muse Ember. All four independently said: don't out-model
+  Pinnacle's main line; go to derived markets and book lag; log real fills. Gemini Flash's "biggest mistake: treating Pinnacle's line as a
+  math problem you can duplicate" matched our data. Red team caught: first snapshot != true open, possible third-market leader, alt test
+  sample too small (-> Pinnacle-own-ladder check + price-based kill rule adopted). Gemma rate-limited; Flint timed out (both again).
+- META (scoreboard of idea kinds): situational angles ~0/50; own score model 0/5; derived-market pricing 0/4; structural "two anchors
+  agree" (AGREE) 1/1 and still the only live winner; timing/latency real but mostly already inside AGREE. Shift effort to execution
+  (fills, speed, alt legs) and the minute-level timeline, not more models of the main line.
