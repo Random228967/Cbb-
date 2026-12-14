@@ -75,8 +75,8 @@ NBA early-season totals (direction flips by season), Kalshi (tracks Pinnacle; MD
 
 ## Dec 14, 2026: first exploration run (details: EXPLORATION_LOG.md; scripts research/strategy_tests/t_epl*.py, t_layoff.py, t_nhl_pl.py, t_wind_fc.py)
 Credits: this run spent 31 (30 research: EPL historical snapshots; 1 soccer paper-test check scan). Yesterday (Dec 13 ET) the account used ~573 credits (11,193 -> 10,620), ~541 of them
-paper tests before their caps were lowered (FP 328, halves 133, props 80); with today's caps expect ~200-250/day. The month started at ~11,195
-credits (not 20,000), so with the 3,000 floor the real budget to ~Jan 13 is ~250/day, not 330.
+paper tests before their caps were lowered (FP 328, halves 133, props 80); with today's caps expect ~200-250/day. Quota check (free endpoint): plan 20,000, used 9,411 this cycle
+(~8,800 went to the Dec 12-13 history pull right after the reset), 10,589 left -> with the 3,000 floor the real budget to ~Jan 13 is ~260/day, not 330.
 - NFL wind rule re-tested on archived FORECASTS (what the live rule uses), 2022-26: forecast >= 10 mph or gusts >= 25 -> unders 63.0% (n=216)
   vs actual wind 61.8% (n=251). Day-ahead forecast (24 h) as good as same-day. But 2024-26 only ~54-55% (2024: 45%) -> near break-even at
   -125 (55.6%). Watch live CLV; consider asking for -115 or better (user's call).

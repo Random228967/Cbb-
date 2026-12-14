@@ -17,8 +17,9 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
 - Real bets (excl. "line wasn't there"): 3-3, +0.15u (stake-weighted), CLV vs Pinnacle close +3.5% (n=6). Both "missing" bets were Fanatics
   picks sent before the Dec 13 Fanatics live-check fix; none since.
 - NFL wind real ½u bets: none yet (MNF Dec 14 is the next chance). nfl_teaser: 1 leg open. nhl_goalie: none logged yet.
-- Credits: 10,620 left (Dec 14 04:35Z). Dec 13 ET used ~573, mostly paper tests before caps; month began at ~11,195 (reset ~03:00Z Dec 13),
-  so to ~Jan 13 with the 3,000 floor the real budget is ~250/day. Check day by day: if total > 250/day, lower paper-test caps (never the scanner).
+- Credits: 10,620 left (Dec 14 04:35Z). Quota (free /v4/sports headers, Dec 14): plan 20,000, used 9,411
+  (~8,800 = the Dec 12-13 history pull right after the reset), 10,589 left -> ~260/day to ~Jan 13 above the 3,000 floor. Dec 13 ET used ~573
+  (paper tests before caps). Today's research: 30 (EPL snapshots) + 1 (soccer scan). Check day by day: if total > 260/day, lower paper-test caps (never the scanner).
 
 ## Ledger snapshot (Dec 14 morning)
 - ev (AGREE-tagged) 4-3 CLV +5.5%; ev shadow 15-19 CLV +2.4%; pin-led 29-29 (-4%) CLV +5.6% (84% pos, n=56); pass 33-32 CLV -0.6%
