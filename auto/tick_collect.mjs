@@ -5,7 +5,7 @@
 // (lines + max stake). Writes only changes ("ticks"), plus a full keyframe on the first pass of each chunk.
 // Output: JSON lines to OUT (default /tmp/ticks.jsonl); the workflow gzips and commits them to the odds-data branch under ticks/.
 //   {"m":"sbr"|"pin", g, lg, home, away, start}                         game metadata (once per chunk)
-//   {"t":unix_s, "s":"sbr"|"pin", g, b, k, v, lim?}                       price change. k: s=[home line,hp,ap] m=[hp,ap] t=[total,op,up]
+//   {"t":unix_s, "s":"sbr"|"pin", g, b, k, v, lim?}                       price change. k: s=[home line,hp,ap] m=[hp,ap] t=[total,op,up]; s1/t1 = 1st-half spread/total (NCAAB, NBA)
 // Env: MINUTES (chunk length, default 60), PASS_SEC (default 300), OUT.
 import fs from 'node:fs';
 const env = process.env;
@@ -14,7 +14,9 @@ const UA = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKi
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const okP = (p) => Number.isFinite(p) && Math.abs(p) >= 100 && Math.abs(p) <= 5000;
 const SPORTS = { 'ncaa-basketball': 'NCAAB', 'nba-basketball': 'NBA', 'nhl-hockey': 'NHL', 'nfl-football': 'NFL' };
-const PAGES = { s: '', m: 'money-line/full-game/', t: 'totals/full-game/' };
+const PAGES = { s: '', m: 'money-line/full-game/', t: 'totals/full-game/', s1: 'pointspread/1st-half/', t1: 'totals/1st-half/' };
+// 1st-half boards (added Dec 14): SBR's HISTORICAL 1H 'current' lines turned out to be in-game lines, so a pregame 1H timeline only exists if we record it.
+const H1 = new Set(['ncaa-basketball', 'nba-basketball']);
 const PIN = 'https://guest.api.arcadia.pinnacle.com/0.1';
 const PIN_HDR = { 'user-agent': UA['user-agent'], accept: 'application/json', origin: 'https://www.pinnacle.com', referer: 'https://www.pinnacle.com/' };
 const PIN_LEAGUE = { 'ncaa-basketball': [4, 'NCAA'], 'nba-basketball': [4, 'NBA'], 'nfl-football': [15, 'NFL'], 'nhl-hockey': [19, 'NHL'] };
@@ -34,7 +36,7 @@ function meta(m, g, lg, home, away, start) { const k = m + g; if (seen.has(k)) r
 
 async function sbr(sport) {
   const lg = SPORTS[sport], now = Date.now();
-  for (const kind of ['s', 'm', 't']) {
+  for (const kind of ['s', 'm', 't', ...(H1.has(sport) ? ['s1', 't1'] : [])]) {
     let rows = null;
     for (let a = 0; a < 2 && rows == null; a++) {
       try {
@@ -58,6 +60,8 @@ async function sbr(sport) {
         if (kind === 's' && Number.isFinite(c.homeSpread) && okP(c.homeOdds) && okP(c.awayOdds)) tick('sbr', gid, b, 's', [c.homeSpread, c.homeOdds, c.awayOdds]);
         if (kind === 'm' && okP(c.homeOdds) && okP(c.awayOdds)) tick('sbr', gid, b, 'm', [c.homeOdds, c.awayOdds]);
         if (kind === 't' && Number.isFinite(c.total) && okP(c.overOdds) && okP(c.underOdds)) tick('sbr', gid, b, 't', [c.total, c.overOdds, c.underOdds]);
+        if (kind === 's1' && Number.isFinite(c.homeSpread) && okP(c.homeOdds) && okP(c.awayOdds)) tick('sbr', gid, b, 's1', [c.homeSpread, c.homeOdds, c.awayOdds]);
+        if (kind === 't1' && Number.isFinite(c.total) && okP(c.overOdds) && okP(c.underOdds)) tick('sbr', gid, b, 't1', [c.total, c.overOdds, c.underOdds]);
       }
     }
   }
