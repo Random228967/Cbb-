@@ -15,9 +15,26 @@ async function J(u, h = UA) { for (let i = 0; i < 3; i++) { try { const r = awai
 const imp = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100)), dec = (o) => (o > 0 ? 1 + o / 100 : 1 + 100 / -o);
 const am = (x) => { if (x == null) return null; const s = String(x).trim().replace('+', '').toUpperCase(); if (s === 'EVEN' || s === 'EV') return 100; const v = Number(s); return Number.isFinite(v) ? v : null; };
 const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, '');
-const led = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : { schema: 'live_tests_v1', note: 'Free live tests (Dec 13, 2026). Never bets. nfl_wind: forecast wind unders; nhl_goalie: fade teams starting a backup goalie.', picks: [] };
+const led = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : { schema: 'live_tests_v1', note: 'Free live tests (Dec 13, 2026). nfl_wind real bets (1/2u) from Dec 13; others never bet. nfl_wind: forecast wind unders; nhl_goalie: fade teams starting a backup goalie.', picks: [] };
 const have = new Set(led.picks.map((p) => p.pick_id));
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+
+// Phone alert for a real wind bet (same discreet style and app card as the scanner's alerts). You place it, or not.
+const NOTIFY = (() => { try { return JSON.parse(fs.readFileSync('auto/notify.json', 'utf8')) || {}; } catch (e) { return {}; } })();
+const NTFY = process.env.NTFY_TOPIC || NOTIFY.ntfy_topic || '';
+async function windAlert(p) {
+  const etMin = (() => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })); return d.getHours() * 60 + d.getMinutes(); })();
+  if (!NTFY || NOTIFY.alerts === 'paused' || etMin < 418 || etMin >= 1425) return;            // alerts 6:58 AM - 11:45 PM ET only
+  const amS = (o) => (o > 0 ? '+' : '') + o, url = 'https://sportsbook.draftkings.com/leagues/football/nfl';
+  const appPick = { s: p.selection, g: p.game, l: 'NFL', t: p.commence_time, p: p.price, b: 'draftkings', su: 0.5, u: url, k: p.pick_id, a: [], f: p.pin_under_fair ?? 0.6, e: Number((100 * ((p.pin_under_fair ?? 0.6) * dec(p.price) - 1)).toFixed(1)) };
+  const appUrl = (NOTIFY.app_url || 'https://random228967.github.io/Cbb-/') + '#nupick=' + Buffer.from(JSON.stringify(appPick)).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const time = new Date(p.commence_time).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+  const discreet = NOTIFY.style !== 'detailed';
+  const body = discreet ? `Got a small one for ${time}. Tap to see it.`
+    : `${p.game} (NFL), ${time} ET\nDraftKings ${p.selection} ${amS(p.price)}\nForecast wind ${p.wind} mph (gusts ${p.gust}) at kickoff. Wind unders: 60% over 483 games.\nStake: 0.5u. Nothing is bet unless you place it.`;
+  const headers = discreet ? { Title: NOTIFY.title || 'Message', Priority: 'default', Click: appUrl } : { Title: `Bet? ${p.selection} ${amS(p.price)} @ DraftKings`, Priority: 'high', Click: appUrl };
+  try { await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body, headers }); p.alerted_at = new Date().toISOString(); console.log('wind alert sent:', p.game, p.selection); } catch (e) { console.log('alert failed', e.message); }
+}
 
 // DraftKings line from ESPN's odds feed: current (pre-game) or close (graded)
 async function dkOdds(sp, lg, id) {
@@ -77,6 +94,9 @@ async function scanWind() {
       price: dk?.cur?.under ?? dk?.under_odds ?? -110, book: 'DraftKings', pin_total: P?.t?.[0] ?? null, pin_under_fair: pinUnder == null ? null : Number(pinUnder.toFixed(4)),
       wind: Number(wind.toFixed(1)), gust: gust == null ? null : Number(gust.toFixed(1)), temp: temp == null ? null : Math.round(temp), venue: c.venue.fullName, logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0 });
     have.add(id); n++;
+    // Dec 13: approved as a REAL bet at 1/2 unit, but only on the rule the backtest proved (sustained wind 10+ mph; gust-only stays a test)
+    const pk = led.picks[led.picks.length - 1];
+    if (wind >= 10 && pk.price >= -125) { pk.bet = true; pk.stake_u = 0.5; await windAlert(pk); }
   }
   console.log(`nfl_wind: ${checked} outdoor games checked, ${n} logged`);
 }

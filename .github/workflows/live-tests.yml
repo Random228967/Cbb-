@@ -25,6 +25,7 @@ jobs:
       - name: Run
         env:
           MODE: ${{ inputs.mode || (github.event.schedule == '15 9 * * *' && 'grade' || 'scan') }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: node auto/live_tests.mjs
       - name: Save
         run: |
