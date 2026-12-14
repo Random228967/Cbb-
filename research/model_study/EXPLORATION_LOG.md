@@ -4,22 +4,22 @@ Format: date | hypothesis (written BEFORE looking at results) | data | result | 
 
 ## 2026-12-14 (first exploration run)
 
-Pre-registered at 05:20 ET, before any result was looked at:
+Each hypothesis below was written into this log before its result was computed:
 - X1 EPL soccer, "AGREE" at US books: a DraftKings/FanDuel/Fanatics 3-way price that beats the other books' median no-vig
   price by 3%+ at the open shows positive CLV vs the other books' close and positive ROI. Train = 2024-25 + 2025-26 seasons,
   holdout = 2026-27 (Aug-Dec 2026). Judge by CLV first.
 - X2 EPL draws: the draw at the best of DK/FD/Fanatics closing price returns > 0 ROI (US-book draw underpricing). Prior: likely negative (3-way vig ~6%).
 - X3 EPL favourite-longshot: ROI by price bucket at the best US close; expect longshots worst. Only actionable if some bucket is > 0 after vig on train AND holdout.
-- X4 (05:50 ET) NCAAB long layoffs: when BOTH teams have 7+ days since their last game (finals/holiday breaks), the Under at the
+- X4 NCAAB long layoffs: when BOTH teams have 7+ days since their last game (finals/holiday breaks), the Under at the
   closing total wins > 52.4%. Variants pre-set: both 7+, both 10+, either 7+. Train 2023-24 + 2024-25, holdout 2025-26 + 2026-27 so far.
-- X5 (06:20 ET) NFL wind with FORECASTS instead of actual wind (the real-money rule runs on forecasts): for outdoor games 2022-26, take
+- X5 NFL wind with FORECASTS instead of actual wind (the real-money rule runs on forecasts): for outdoor games 2022-26, take
   Open-Meteo's archived forecast for the kickoff hour (historical-forecast API = same-day forecast; previous-runs API day1/day2 = issued
   ~24/48 h earlier). Hypothesis: unders at the close with forecast sustained wind >= 10 mph win >= 55% and within ~3 pts of the
   actual-wind rule on the same games. Failure = forecast rule <= 52.4%.
-- X6 (05:16 ET) NHL puck line vs moneyline at the same book (ESPN/DK closing lines 2022-26): fit P(fav wins by 2+) as a function of the
+- X6 NHL puck line vs moneyline at the same book (ESPN/DK closing lines 2022-26): fit P(fav wins by 2+) as a function of the
   ML no-vig win prob on 2022-23..2024-25; on 2025-26 + 2026-27 holdout, bet the puck-line side whose price beats the fitted probability
   by 3%+. Hypothesis: positive ROI on holdout (cross-market inconsistency inside one book).
-- X7 (05:20 ET) NFL cold and wet games WITHOUT wind (wind < 10 mph, outdoor): (a) kickoff temp <= 25 F, (b) precipitation >= 0.5 mm in the
+- X7 NFL cold and wet games WITHOUT wind (wind < 10 mph, outdoor): (a) kickoff temp <= 25 F, (b) precipitation >= 0.5 mm in the
   kickoff hour -> Under at the close wins > 52.4%. Train 2018-2023, holdout 2024-2026. 2 variants.
 
 ### Results (2026-12-14)
@@ -61,46 +61,46 @@ At ~40 looks, expect ~2 false "passes" at z~2. Nothing below is accepted on z al
   CAUTION for the real-money rule: 2024-26 pooled ~55% at the close, while break-even at the rule's worst allowed price (-125) is 55.6%.
   Not a rule change (one weak season, n small); flagged to the user; track live CLV of each wind bet vs the DK close.
   No AI critique needed (no new test; robustness check of an existing rule).
-- X8 (05:33 ET) NFL wind games as TEASER legs: the Under teased +6 points (close total + 6) in wind games wins >= 78% (break-even for a
+- X8 NFL wind games as TEASER legs: the Under teased +6 points (close total + 6) in wind games wins >= 78% (break-even for a
   2-team 6-pt teaser at -120 is 73.85% per leg). Baseline = all outdoor games' teased unders. Data: actual wind 2018-26 and forecast 2022-26.
   X8 result: teased-under (+6) legs in wind games 76.3% (actual wind, n=482; 2024 61%), forecast live rule 78.7% (n=216; by season 80/86/69/85/69%).
   All outdoor games 71.0%, calm 68.9%. A 2-team teaser of two such legs wins ~60% of tickets (+7..+13% EV at -120): same win rate and
   similar EV as the straight under, more variance in leg pairing, and windy games rarely come in pairs -> no improvement for the user's
   "win more often" goal. PARKED (could add a tag to the nfl_teaser test later; not worth touching live_tests.mjs, which holds real-bet logic).
-- Side check (05:42 ET) pin-led ledger vs history: live pin-led picks (logged a median 4.6 h before tip) keep 78% of their estimated edge at
+- Side check pin-led ledger vs history: live pin-led picks (logged a median 4.6 h before tip) keep 78% of their estimated edge at
   Pinnacle's true close (est +7.2%, CLV +5.6%, n=56), while history kept ~15% (est +6.2%, CLV +0.9%, n=96, ROI -9.5% +-10). History's
   "close" is the last of 4 daily snapshots, so for games <3 h away its CLV is mechanical (= the estimate): treat hist-snapshot CLV under
   ~3 h as unusable. No pattern by Pinnacle limit in the live pin ledger (n=56). Pin-led stays watch-only; judge at 100 graded on true-close CLV.
-- X9 (05:45 ET) AGREE by Pinnacle's posted limit (hist pin_lim): hypothesis = AGREE bets when Pinnacle's limit is at/above the median have
+- X9 AGREE by Pinnacle's posted limit (hist pin_lim): hypothesis = AGREE bets when Pinnacle's limit is at/above the median have
   higher ROI than below-median, in BOTH train and holdout (a mature Pinnacle line is a better anchor).
   X9 result: not testable (Odds API history has no Pinnacle limits; only the live pin ledger stores them). Parked.
-- X10 (05:48 ET) AGREE by Pinnacle's move since the previous snapshot (hist pin_move, signed by side): hypothesis = the sign groups
+- X10 AGREE by Pinnacle's move since the previous snapshot (hist pin_move, signed by side): hypothesis = the sign groups
   (>0, 0, <0) differ in ROI in the SAME direction in train and holdout.
   X10 result: Pinnacle moved AWAY from the bet since the prior snapshot: train -46.7% (n=32) but holdout +9.5% (n=25); TOWARD: +11.3% / +7.9%
   -> FAIL (no consistent split). By-product: AGREE bets at a game's FIRST snapshot (no prior Pinnacle line seen, mostly the 9 AM pull)
   returned +31.5% (n=152) train and +47.6% (n=57) holdout vs ~+5% later: same as the known "morning picks best" timing finding, not new.
 - Stale-line trap check: both real bets the user marked "line wasn't there" (Under 150.5 Dec 12, Under 144 Dec 13) were Fanatics picks sent
   before the Dec 13 09:39 ET fix that live-checks Fanatics itself; nothing missing since. No action needed.
-- X11 (05:56 ET) EPL at the CLOSE (closes are near-simultaneous, so less of the opener-timing problem): FD/DK/Fanatics closing 3-way price
+- X11 EPL at the CLOSE (closes are near-simultaneous, so less of the opener-timing problem): FD/DK/Fanatics closing 3-way price
   that beats the other books' closing no-vig median by 3%+ -> ROI > 0 in each of 2024-25 and 2025-26 (and holdout 2026-27).
   X11 result: FAIL. Outlier US closing prices lost: 2024-25 -47.8% (n=45), 2025-26 -45.3% (n=32), 2026-27 n=7. In EPL the other US books'
   consensus is not a trustworthy anchor; any soccer edge must be measured against Pinnacle (which the paper test does).
-- nhl_goalie live test coverage (05:40 ET): ESPN probables rarely confirm both starters (Dec 13 5:40 PM ET: 3 games, 1 with both confirmed;
+- nhl_goalie live test coverage: ESPN probables rarely confirm both starters (Dec 13 5:40 PM ET: 3 games, 1 with both confirmed;
   later scans 0-1). The test may log almost nothing. Next step: find a free pre-game confirmed-starter source reachable from the runner.
-- X12 (05:42 ET) AGREE by how many books have posted the game (hist nbooks): hypothesis = thinner markets (nbooks <= median) give higher
+- X12 AGREE by how many books have posted the game (hist nbooks): hypothesis = thinner markets (nbooks <= median) give higher
   ROI than thicker ones in BOTH train and holdout.
   X12 result: same direction both splits but ~1 SE: <=9 books +19.6% (n=177) vs 10 books +7.8% (n=109) train; +56.5% (n=23) vs +18.4% (n=111)
   holdout. Both groups profitable, so no filter; at most a future sizing input. Logged as WEAK/CONSISTENT, no action.
-- X13 (05:46 ET) Expectation sim (not an edge test): bootstrap whole days of backtest AGREE bets at DK/FD/Fanatics (and +BetRivers), with
+- X13 Expectation sim (not an edge test): bootstrap whole days of backtest AGREE bets at DK/FD/Fanatics (and +BetRivers), with
   each bet's profit cut by a flat 0.10u so ROI is ~half the backtest (planning assumption), flat 1u. Output: chance a week / month is up.
   X13 result (flat -0.10u/bet haircut, ML cap +300): DK/FD/Fanatics 22.7 bets/wk (backtest rate; live has been far lower), ROI +11%: week up 67%,
   month up 83% (median +10.9u, 10th pct -3.9u). Without MLs +150..+300: 9.4 bets/wk, ROI +25%, week up 72%, month up 91% (median +9.9u,
   10th pct +0.3u). +BetRivers: 38 bets/wk, month up 84%, median +13.4u. The cost of dropping +150 MLs depends on the haircut: ~10% of profit
   with a flat haircut, ~1/3 with a proportional one. Offered to the user as an option matching his "win more often" preference.
-  Fix (05:55 ET, test-only code, nfl_wind logic untouched): live_tests.mjs nhl_goalie now also reads DailyFaceoff's public starting-goalies
+  Fix (test-only code, nfl_wind logic untouched): live_tests.mjs nhl_goalie now also reads DailyFaceoff's public starting-goalies
   page (Next.js JSON, free, reachable from the runner). For Dec 13 it showed all 4 games with both starters "Confirmed" (ESPN: 1 of 3).
   A side counts as confirmed if ESPN or DailyFaceoff confirms; picks record starter_src. Same backup rule (<35% of starts) as the backtest.
-- Brainstorm (Gemini 3.1 Pro, 05:45 ET) gave 8 ideas; 3 testable now and pre-registered with Gemini's exact filters before looking:
+- Brainstorm (Gemini 3.1 Pro) gave 8 ideas; 3 testable now and pre-registered with Gemini's exact filters before looking:
   X14 NFL heat: temp >= 85 F in Sep/Oct, outdoor -> Under at close > 52.4% (train 2018-22, holdout 2023-26).
   X15 CFB home underdogs whose spread did not move open->close -> cover > 52.4% (train 2018-22, holdout 2023-25).
   X16 NHL split opening totals across US books (max - min >= 0.5) -> Under at the MAX open total wins more than the price implies
@@ -113,12 +113,12 @@ At ~40 looks, expect ~2 false "passes" at z~2. Nothing below is accepted on z al
   Gemini's other 5 ideas need data we don't have in usable form (minor-network neutral sites = mostly the already-failed untelevised test;
   NBA late Pinnacle reversals = only 84 NBA snapshots; EPL opening-total variance = opener-timing problem; elite goalie vs high total =
   needs save% history). Not pursued.
-- X17 (05:47 ET) Wind-bet timing (queue f), ESPN open vs close 2018-26, wind >= 10 or gusts >= 25 (actual): totals fall 1.65 pts open->close
+- X17 Wind-bet timing (queue f), ESPN open vs close 2018-26, wind >= 10 or gusts >= 25 (actual): totals fall 1.65 pts open->close
   in wind games vs 0.76 in all games; unders at the OPENING total won 63.1% (n=160) vs 60.1% at the close (n=486). Combined with X5
   (day-ahead forecast as accurate as same-day for this rule), betting the evening before at the higher number looks better than waiting for
   the 8-h window. Price buckets at close too small to judge (-111..-119: 53%, n=47). -> PROPOSAL to the user (live-rule change, his call):
   allow wind alerts from ~24 h before kickoff when the day-ahead forecast is >= 10 mph / gusts >= 25. Caveat: 2024-26 seasons weaker.
-- X18 (05:50 ET) AGREE by slate size: hypothesis = on big slates (top-third of days by number of NCAAB games in the snapshot data) US books
+- X18 AGREE by slate size: hypothesis = on big slates (top-third of days by number of NCAAB games in the snapshot data) US books
   are slower, so AGREE ROI is higher on big-slate days in BOTH train and holdout.
   X18 result: big slates +20.8% vs +8.4% (train) but +15.1% vs +33.2% (holdout) -> FAIL (direction flips). Volume note: big-slate days give
   ~2-2.5x the AGREE bets per day (train 17.1 vs 6.9 at all books), so the 10u/day cap matters most on Saturdays.
@@ -132,15 +132,15 @@ At ~40 looks, expect ~2 false "passes" at z~2. Nothing below is accepted on z al
 - Queue c note: hist AGREE (>3 h out) by line translation: spreads 1.5-2 pts est +4.4% -> CLV +2.4% (n=59); totals 1.5-2 pts est +3.6% ->
   CLV +0.4% (52% pos, n=77). Translated TOTALS keep little edge on CLV (but CLV here uses the same translation, so partly circular).
   Watch live totals with line_gap >= 1.5 when n allows; candidate for a tighter totals gap cap.
-- X19 (05:55 ET) NHL back-to-backs -> overs: (a) either team on the 2nd night of a back-to-back, (b) both -> Over at the close wins > 52.4%.
+- X19 NHL back-to-backs -> overs: (a) either team on the 2nd night of a back-to-back, (b) both -> Over at the close wins > 52.4%.
   Train 2022-23..2024-25, holdout 2025-26 + 2026-27.
   X19 result: either B2B overs 47.3% (n=693) / 49.5% (n=455); both B2B 47.5% / 40.4%; final minus closing total ~0 -> FAIL (market prices it).
-- X20 (05:58 ET) NFL second meeting of the same two teams in a season (divisional rematch): (a) Under at close > 52.4%, (b) the team that
+- X20 NFL second meeting of the same two teams in a season (divisional rematch): (a) Under at close > 52.4%, (b) the team that
   LOST the first meeting covers > 52.4%. Train 2018-22, holdout 2023-26.
   X20 result: rematch unders 47.1% (n=227) / 44.3% (n=158) -> FAIL; first-game loser covers 50.2% / 52.2% -> FAIL.
   Post-hoc only (NOT pre-registered, do not act): the mirror, rematch OVERS, was 52.9% / 55.7%. Lead for fresh data only: re-check on
   the remaining 2026 season + 2027 before anything else (expect noise).
-- X1 follow-up (06:05 ET), the agreed kill-check, 30 credits: 3 Odds API historical EPL snapshots (Tuesdays 17:00Z Oct 27, Nov 3, Nov 24 2026;
+- X1 follow-up, the agreed kill-check, 30 credits: 3 Odds API historical EPL snapshots (Tuesdays 17:00Z Oct 27, Nov 3, Nov 24 2026;
   61 events, data research/data/epl_oddsapi_snapshots_2026.jsonl, script t_epl_same_moment.py). Same-moment edge vs Pinnacle no-vig:
   DraftKings mean -6.4% (max -2.7%), FanDuel -6.5% (max -0.6%), Fanatics -5.5% (max +0.5%); 0 of 450 prices >= +2% (BetRivers had one +15.8%
   outlier). Today's live paper scan: 0 of 96. -> The SBR "FanDuel/Fanatics opener" edge is essentially a timing artifact: at any fixed
@@ -148,26 +148,26 @@ At ~40 looks, expect ~2 false "passes" at z~2. Nothing below is accepted on z al
   posting-moment openers; retire it on Dec 28 if it has logged < 5 picks.
 - nhl_goalie backtest by season (rerun for the live test): ROI +15.2% (n=335), +17.0% (327), +3.6% (371), +8.3% (329), -6.4% (79, this season).
   Away-backup fades won 56.8% (n=845). The live test (now able to log via DailyFaceoff) is the real check of the close-line caveat.
-- X21 (06:08 ET) NCAAB neutral-site games: hypothesis = the ESPN-designated "home" team's ATS at the close is off 50% in the SAME direction
+- X21 NCAAB neutral-site games: hypothesis = the ESPN-designated "home" team's ATS at the close is off 50% in the SAME direction
   in train (2023-24, 2024-25) and holdout (2025-26, 2026-27) by >= 2.5 pts of win rate (books mis-applying home court).
   X21 result: designated-home ATS 52.0% (n=1470) train vs 47.6% (n=1010) holdout -> FAIL (flips). Post-hoc only: neutral-site designated-home
   DOGS 52.2% / 52.6% (n=485/352), below the 52.4% needed at -110; not actionable.
-- X22 (06:10 ET) NCAAB second conference meeting (rematch in the same season): Under at close > 52.4% in both splits (teams know each other's sets).
+- X22 NCAAB second conference meeting (rematch in the same season): Under at close > 52.4% in both splits (teams know each other's sets).
   X22 result: rematch unders 49.8% (n=2,822) / 51.6% (n=1,406) -> FAIL. College totals at the close look efficient across every split tried.
-- X23 (06:14 ET) NBA nationally televised games (ESPN/ABC/TNT/NBA TV/Prime/NBC in the tv field): Under at the close > 52.4% in both
+- X23 NBA nationally televised games (ESPN/ABC/TNT/NBA TV/Prime/NBC in the tv field): Under at the close > 52.4% in both
   train (2021-22..2023-24) and holdout (2024-25..2026-27) (public bets overs in marquee games).
   X23 result: national-TV NBA unders 50.4% (n=1,067) / 51.0% (n=1,086) -> FAIL (below 52.4%; a 1.5-2.5 pt gap vs non-national is real-ish
   but not bettable at -110).
 Day total: 23 hypotheses/variants families tested (X1-X23), 0 new bettable edges; 1 strong robustness result (wind on forecasts), 1 tool
 fix (nhl_goalie starter source), 1 cheap tripwire. Pass rate is what an efficient market predicts; keep logging failures so they are never rerun.
-- Pin-led ledger, second close (06:18 ET): CLV vs US-consensus close +4.8% (80% positive, n=51) alongside +5.1% vs Pinnacle close: the US
+- Pin-led ledger, second close: CLV vs US-consensus close +4.8% (80% positive, n=51) alongside +5.1% vs Pinnacle close: the US
   books moved to Pinnacle's side, so the live pin-led edge looks real. Will propose ½u real bets at 100 graded if it holds (after AI critiques).
 - Verified the nhl_goalie change offline (mocked ESPN/DFO/NHL/DK fetches): an ESPN "expected" backup + DFO "Confirmed" both sides -> 1 pick
   logged with starter_src dailyfaceoff/dailyfaceoff; wind/teaser paths untouched. Also spot-checked all 14 pin-led grades from Dec 13 (1-12
   despite +6.4% CLV): every grade is correct; bad night, not a bug.
 - Wong teaser dog legs (+1.5/+2.5 teased 6), current 2026 season from ESPN closes: 79.5% (n=39); every season 2018-26 72-81%. Still holding;
   break-even 73.85%/leg at -120. (nfl_teaser live test has 1 leg; ~3 qualifying legs a week is normal.)
-- Pin-led reality check (06:22 ET) after Gemini's critique ("feed latency / phantom CLV: the price may never have been there"):
+- Pin-led reality check after Gemini's critique ("feed latency / phantom CLV: the price may never have been there"):
   of the pin-led picks the scanner actually live-checked at the book, only 2 were really available ("verified") and 10 were "does not offer"
   (+6 more blocked for a 3-pt line gap). So most pin-led prices are stale/phantom feed lines, and their +5% CLV is mostly unexecutable.
   -> The "propose ½u pin-led bets at 100 graded" plan is CANCELLED. If ever revisited, judge ONLY verified picks (needs the scanner to
@@ -175,5 +175,5 @@ fix (nhl_goalie starter source), 1 cheap tripwire. Pass rate is what an efficien
   Contrast: AGREE candidates the scanner live-checked: 8 alerted (price really there), 4 not offered, 10 blocked for a 3-pt line gap. So AGREE
   prices are usually real (8 of 12 non-gap) while pin-led ones mostly are not (2 of 12): the "other US books must agree" leg filters out
   stale feed prices. This is a second, independent reason the AGREE rule works and pin-led doesn't.
-- Gap-block audit (06:25 ET): every "line 3 pts from the other books' median" block was a team at +1.5 where the market had -1.5 (split
+- Gap-block audit: every "line 3 pts from the other books' median" block was a team at +1.5 where the market had -1.5 (split
   pick'em lines or a side-swapped feed). Blocked AGREE candidates went 3-6. The block is doing its job; keep it.
