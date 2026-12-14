@@ -154,3 +154,9 @@ At ~40 looks, expect ~2 false "passes" at z~2. Nothing below is accepted on z al
   DOGS 52.2% / 52.6% (n=485/352), below the 52.4% needed at -110; not actionable.
 - X22 (06:10 ET) NCAAB second conference meeting (rematch in the same season): Under at close > 52.4% in both splits (teams know each other's sets).
   X22 result: rematch unders 49.8% (n=2,822) / 51.6% (n=1,406) -> FAIL. College totals at the close look efficient across every split tried.
+- X23 (06:14 ET) NBA nationally televised games (ESPN/ABC/TNT/NBA TV/Prime/NBC in the tv field): Under at the close > 52.4% in both
+  train (2021-22..2023-24) and holdout (2024-25..2026-27) (public bets overs in marquee games).
+  X23 result: national-TV NBA unders 50.4% (n=1,067) / 51.0% (n=1,086) -> FAIL (below 52.4%; a 1.5-2.5 pt gap vs non-national is real-ish
+  but not bettable at -110).
+Day total: 23 hypotheses/variants families tested (X1-X23), 0 new bettable edges; 1 strong robustness result (wind on forecasts), 1 tool
+fix (nhl_goalie starter source), 1 cheap tripwire. Pass rate is what an efficient market predicts; keep logging failures so they are never rerun.
