@@ -21,4 +21,4 @@ Read this FIRST every run, then FINDINGS.md and EXPLORATION_LOG.md. Rewrite it a
 
 ## Tools
 - Gemini: auto/gemini.mjs via probe (free tier, ~20 calls/run).
-- Other AIs: auto/ai_models.mjs via probe, OpenRouter free models; needs secret OPENROUTER_API_KEY (not set as of Dec 13). GitHub Models was tried Dec 13: unavailable.
+- Other AIs: auto/ai_models.mjs via probe, OpenRouter free models. Key added and tested Dec 13: nvidia/nemotron-3-ultra-550b (strongest free) and recursive/flint answered; google/gemma-4 free was rate-limited and meta/muse-ember was down that night (free models come and go; retry another day). GitHub Models: unavailable.
