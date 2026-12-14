@@ -1,7 +1,242 @@
 {
  "schema": "alt_test_v1",
  "note": "PAPER TEST ONLY: bought alt lines on AGREE picks. Never bets.",
- "rows": [],
- "credits": {},
- "last_run": "2026-12-14T19:30:09.718Z"
+ "rows": [
+  {
+   "pick_id": "ev_NCAAB_390650_t_over",
+   "league": "NCAAB",
+   "mk": "t",
+   "side": "over",
+   "book": "draftkings",
+   "home": "Belmont Bruins",
+   "away": "Charleston Cougars",
+   "commence_time": "2026-12-15T00:30:00+00:00",
+   "pick_line": 151.5,
+   "pick_price": -110,
+   "logged_at": "2026-12-14T20:11:46.198Z",
+   "alerted_at": "2026-12-14T20:12:38.349Z",
+   "fetched_at": "2026-12-14T20:56:35.265Z",
+   "pin_main": [
+    {
+     "name": "Over",
+     "price": -104,
+     "point": 152
+    },
+    {
+     "name": "Under",
+     "price": -116,
+     "point": 152
+    }
+   ],
+   "pin_ladder": [
+    [
+     "Over",
+     152,
+     -104
+    ],
+    [
+     "Under",
+     152,
+     -116
+    ],
+    [
+     "Over",
+     152,
+     -104
+    ],
+    [
+     "Over",
+     150,
+     -128
+    ],
+    [
+     "Over",
+     150.5,
+     -122
+    ],
+    [
+     "Over",
+     151,
+     -117
+    ],
+    [
+     "Over",
+     151.5,
+     -111
+    ],
+    [
+     "Over",
+     152.5,
+     100
+    ],
+    [
+     "Over",
+     153,
+     106
+    ],
+    [
+     "Over",
+     153.5,
+     111
+    ],
+    [
+     "Over",
+     154,
+     118
+    ],
+    [
+     "Under",
+     152,
+     -116
+    ],
+    [
+     "Under",
+     150,
+     103
+    ],
+    [
+     "Under",
+     150.5,
+     -101
+    ],
+    [
+     "Under",
+     151,
+     -106
+    ],
+    [
+     "Under",
+     151.5,
+     -111
+    ],
+    [
+     "Under",
+     152.5,
+     -123
+    ],
+    [
+     "Under",
+     153,
+     -131
+    ],
+    [
+     "Under",
+     153.5,
+     -138
+    ],
+    [
+     "Under",
+     154,
+     -147
+    ]
+   ],
+   "fair_mu": 151.45,
+   "ladder": [
+    {
+     "L": 151.5,
+     "price": -110,
+     "bought": 0,
+     "fair_p": 0.4987,
+     "ev": -0.0479,
+     "pin_p": 0.5,
+     "pin_ev": -0.0455
+    },
+    {
+     "L": 150.5,
+     "price": -130,
+     "bought": 1,
+     "fair_p": 0.5222,
+     "ev": -0.0761,
+     "pin_p": 0.5224,
+     "pin_ev": -0.0758
+    },
+    {
+     "L": 149.5,
+     "price": -140,
+     "bought": 2,
+     "fair_p": 0.5456,
+     "ev": -0.0648,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 148.5,
+     "price": -154,
+     "bought": 3,
+     "fair_p": 0.5688,
+     "ev": -0.0619,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 147.5,
+     "price": -166,
+     "bought": 4,
+     "fair_p": 0.5918,
+     "ev": -0.0517,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 146.5,
+     "price": -188,
+     "bought": 5,
+     "fair_p": 0.6144,
+     "ev": -0.0587,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 145.5,
+     "price": -210,
+     "bought": 6,
+     "fair_p": 0.6367,
+     "ev": -0.0601,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 144.5,
+     "price": -230,
+     "bought": 7,
+     "fair_p": 0.6586,
+     "ev": -0.0551,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 143.5,
+     "price": -250,
+     "bought": 8,
+     "fair_p": 0.6799,
+     "ev": -0.0482,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 142.5,
+     "price": -280,
+     "bought": 9,
+     "fair_p": 0.7006,
+     "ev": -0.0491,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 141.5,
+     "price": -315,
+     "bought": 10,
+     "fair_p": 0.7207,
+     "ev": -0.0505,
+     "pin_p": null,
+     "pin_ev": null
+    }
+   ],
+   "status": "OPEN"
+  }
+ ],
+ "credits": {
+  "2026-12-14": 2
+ },
+ "last_run": "2026-12-14T20:56:35.266Z"
 }
