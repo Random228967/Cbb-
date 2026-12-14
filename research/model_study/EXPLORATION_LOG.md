@@ -85,3 +85,18 @@ At ~40 looks, expect ~2 false "passes" at z~2. Nothing below is accepted on z al
   that beats the other books' closing no-vig median by 3%+ -> ROI > 0 in each of 2024-25 and 2025-26 (and holdout 2026-27).
   X11 result: FAIL. Outlier US closing prices lost: 2024-25 -47.8% (n=45), 2025-26 -45.3% (n=32), 2026-27 n=7. In EPL the other US books'
   consensus is not a trustworthy anchor; any soccer edge must be measured against Pinnacle (which the paper test does).
+- nhl_goalie live test coverage (05:40 ET): ESPN probables rarely confirm both starters (Dec 13 5:40 PM ET: 3 games, 1 with both confirmed;
+  later scans 0-1). The test may log almost nothing. Next step: find a free pre-game confirmed-starter source reachable from the runner.
+- X12 (05:42 ET) AGREE by how many books have posted the game (hist nbooks): hypothesis = thinner markets (nbooks <= median) give higher
+  ROI than thicker ones in BOTH train and holdout.
+  X12 result: same direction both splits but ~1 SE: <=9 books +19.6% (n=177) vs 10 books +7.8% (n=109) train; +56.5% (n=23) vs +18.4% (n=111)
+  holdout. Both groups profitable, so no filter; at most a future sizing input. Logged as WEAK/CONSISTENT, no action.
+- X13 (05:46 ET) Expectation sim (not an edge test): bootstrap whole days of backtest AGREE bets at DK/FD/Fanatics (and +BetRivers), with
+  each bet's profit cut by a flat 0.10u so ROI is ~half the backtest (planning assumption), flat 1u. Output: chance a week / month is up.
+  X13 result (flat -0.10u/bet haircut, ML cap +300): DK/FD/Fanatics 22.7 bets/wk (backtest rate; live has been far lower), ROI +11%: week up 67%,
+  month up 83% (median +10.9u, 10th pct -3.9u). Without MLs +150..+300: 9.4 bets/wk, ROI +25%, week up 72%, month up 91% (median +9.9u,
+  10th pct +0.3u). +BetRivers: 38 bets/wk, month up 84%, median +13.4u. The cost of dropping +150 MLs depends on the haircut: ~10% of profit
+  with a flat haircut, ~1/3 with a proportional one. Offered to the user as an option matching his "win more often" preference.
+  Fix (05:55 ET, test-only code, nfl_wind logic untouched): live_tests.mjs nhl_goalie now also reads DailyFaceoff's public starting-goalies
+  page (Next.js JSON, free, reachable from the runner). For Dec 13 it showed all 4 games with both starters "Confirmed" (ESPN: 1 of 3).
+  A side counts as confirmed if ESPN or DailyFaceoff confirms; picks record starter_src. Same backup rule (<35% of starts) as the backtest.

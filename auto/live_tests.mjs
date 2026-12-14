@@ -120,6 +120,18 @@ async function scanGoalies() {
   const now = Date.now(), sb = { events: [] };
   for (const off of [-5 * 3600e3, 19 * 3600e3]) { const j = await J(`https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=${ymd(new Date(now + off))}`); for (const e of j?.events || []) if (!sb.events.some((x) => x.id === e.id)) sb.events.push(e); }
   const pins = await pinGames(19, 'NHL'), stats = new Map(); let n = 0, confirmed = 0, games = 0;
+  // Dec 14: ESPN rarely marks both starters confirmed, so the test logged nothing. Second free source: DailyFaceoff's public starting-goalies
+  // page (its "Confirmed" news status). A side counts as confirmed if EITHER source confirms it; the source is recorded on the pick.
+  const dfo = [];
+  for (const off of [0, 24 * 3600e3]) {
+    try {
+      const d = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(now + off));
+      const r = await fetch(`https://www.dailyfaceoff.com/starting-goalies/${d}`, { headers: { 'user-agent': UA['user-agent'], accept: 'text/html' }, signal: AbortSignal.timeout(20000) });
+      const m = r.ok ? (await r.text()).match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/) : null;
+      if (m) for (const g of JSON.parse(m[1])?.props?.pageProps?.data || []) dfo.push(g);
+    } catch (e) { console.log('dailyfaceoff unavailable:', e.message); }
+  }
+  const dfoSide = (s, teamName) => { for (const g of dfo) { if (norm(g[`${s}TeamName`]) === norm(teamName)) return { goalie: g[`${s}GoalieName`] || null, status: g[`${s}NewsStrengthName`] || null }; } return null; };
   const share = async (abbr, name) => {
     const a = NHL_ABBR[abbr] || abbr;
     if (!stats.has(a)) stats.set(a, await J(`https://api-web.nhle.com/v1/club-stats/${a}/now`));
@@ -135,7 +147,9 @@ async function scanGoalies() {
     const side = {};
     for (const s of ['home', 'away']) {
       const x = (c.competitors || []).find((y) => y.homeAway === s) || {}, pb = (x.probables || []).find((p) => /goalie/i.test(p.name || ''));
-      side[s] = { abbr: x.team?.abbreviation, name: x.team?.displayName, goalie: pb?.athlete?.displayName || null, confirmed: pb?.status?.type === 'confirmed' };
+      side[s] = { abbr: x.team?.abbreviation, name: x.team?.displayName, goalie: pb?.athlete?.displayName || null, confirmed: pb?.status?.type === 'confirmed', src: 'espn' };
+      const df = dfoSide(s, x.team?.displayName);
+      if (!side[s].confirmed && df && /confirmed/i.test(df.status || '') && df.goalie) Object.assign(side[s], { goalie: df.goalie, confirmed: true, src: 'dailyfaceoff' });
     }
     if (!side.home.confirmed || !side.away.confirmed) continue;
     confirmed++;
@@ -149,11 +163,11 @@ async function scanGoalies() {
     const pinP = P?.m ? (() => { const ph = imp(P.m[0]) / (imp(P.m[0]) + imp(P.m[1])); return other === 'home' ? ph : 1 - ph; })() : null;
     led.picks.push({ pick_id: id, test: 'nhl_goalie', sport: 'NHL', event_id: ev.id, game: `${side.away.name} @ ${side.home.name}`, commence_time: ev.date, selection: `${side[other].name} ML`, side: other,
       price, book: 'DraftKings', pin_fair: pinP == null ? null : Number(pinP.toFixed(4)), pin_ev: pinP == null ? null : Number((pinP * dec(price) - 1).toFixed(4)),
-      backup_goalie: `${side[backup].goalie} (${side[backup].gs} of ${side[backup].tot} starts)`, other_goalie: `${side[other].goalie} (${side[other].gs} of ${side[other].tot} starts)`,
+      starter_src: `${side.away.src}/${side.home.src}`, backup_goalie: `${side[backup].goalie} (${side[backup].gs} of ${side[backup].tot} starts)`, other_goalie: `${side[other].goalie} (${side[other].gs} of ${side[other].tot} starts)`,
       logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0 });
     have.add(id); n++;
   }
-  console.log(`nhl_goalie: ${games} upcoming games, ${confirmed} with both starters confirmed, ${n} logged`);
+  console.log(`nhl_goalie: ${games} upcoming games, ${confirmed} with both starters confirmed (ESPN or DailyFaceoff: ${dfo.length} DFO games read), ${n} logged`);
 }
 
 async function grade() {
