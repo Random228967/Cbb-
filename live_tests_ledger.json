@@ -20,7 +20,27 @@
    "pnl": 0,
    "score": "40-37",
    "graded_at": "2026-12-14T10:58:46.685Z"
+  },
+  {
+   "pick_id": "nhl_goalie_401892930",
+   "test": "nhl_goalie",
+   "sport": "NHL",
+   "event_id": "401892930",
+   "game": "Vancouver Canucks @ San Jose Sharks",
+   "commence_time": "2026-12-15T03:00Z",
+   "selection": "San Jose Sharks ML",
+   "side": "home",
+   "price": -218,
+   "book": "DraftKings",
+   "pin_fair": 0.6596,
+   "pin_ev": -0.0379,
+   "starter_src": "espn/espn",
+   "backup_goalie": "Kevin Lankinen (11 of 35 starts)",
+   "other_goalie": "Yaroslav Askarov (23 of 36 starts)",
+   "logged_at": "2026-12-14T19:50:52.057Z",
+   "status": "OPEN",
+   "pnl": 0
   }
  ],
- "updated_at": "2026-12-14T17:00:34.710Z"
+ "updated_at": "2026-12-14T19:50:52.057Z"
 }
