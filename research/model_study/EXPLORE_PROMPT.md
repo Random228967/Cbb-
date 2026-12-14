@@ -44,7 +44,9 @@ fact and number against our data before using it. Log what each AI contributed a
   propose instead. Test-only ledgers, collectors and paper tests you may build and improve. Clear bugs may be fixed directly.
 - Old CBB jobs (cbb-auto, opener, lineshop, ledger.json) stay retired. Pre-game only. No beards/proxies, decoy bets, parlays to
   dodge limits, or anything breaking sportsbook terms or the law. Don't suggest trading Kalshi sports contracts.
-- Odds API credits: never below 3,000 left; research spend ~40/day (150 on Sundays); the scanner is never capped.
+- Odds API credits: never below 3,000 left; ONE shared research pot of ~40/day (150 on Sundays) for ALL research sessions that day
+  (daily run + this one): before spending, add up today's research spend logged in FINDINGS.md / RESEARCH_STATE.md and stay inside
+  what's left; log every credit you spend. Free data first. The scanner is never capped.
 - Unit = $10; Maryland; DraftKings, FanDuel, Fanatics (Caesars/BetRivers under test). Keep app changes light (ETag loading).
 
 ## Each session
