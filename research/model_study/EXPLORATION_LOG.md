@@ -175,3 +175,5 @@ fix (nhl_goalie starter source), 1 cheap tripwire. Pass rate is what an efficien
   Contrast: AGREE candidates the scanner live-checked: 8 alerted (price really there), 4 not offered, 10 blocked for a 3-pt line gap. So AGREE
   prices are usually real (8 of 12 non-gap) while pin-led ones mostly are not (2 of 12): the "other US books must agree" leg filters out
   stale feed prices. This is a second, independent reason the AGREE rule works and pin-led doesn't.
+- Gap-block audit (06:25 ET): every "line 3 pts from the other books' median" block was a team at +1.5 where the market had -1.5 (split
+  pick'em lines or a side-swapped feed). Blocked AGREE candidates went 3-6. The block is doing its job; keep it.
