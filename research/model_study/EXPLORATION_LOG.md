@@ -122,3 +122,9 @@ At ~40 looks, expect ~2 false "passes" at z~2. Nothing below is accepted on z al
   are slower, so AGREE ROI is higher on big-slate days in BOTH train and holdout.
   X18 result: big slates +20.8% vs +8.4% (train) but +15.1% vs +33.2% (holdout) -> FAIL (direction flips). Volume note: big-slate days give
   ~2-2.5x the AGREE bets per day (train 17.1 vs 6.9 at all books), so the 10u/day cap matters most on Saturdays.
+- AI critiques of the two proposals (06:00 ET; Gemini-3.8-flash + Nemotron-3-ultra):
+  P1 wind alerts 24 h early: both note the day-ahead rate (54.2% at the CLOSE total) is under the -125 break-even and early lines may have low
+  limits. Fair, though the early bet gets the higher (pre-drop) total. -> DOWNGRADED to parked: not proposed until live wind bets show CLV.
+  P2 skip AGREE MLs +150..+300: both call it overfit and +EV-discarding. Gemini's check run: those MLs (snapshots > 3 h before tip) had CLV
+  +4.1% vs Pinnacle (80% positive, n=121) vs +1.6% (62%) for the rest -> they are the BEST bets by CLV. -> REJECTED. Winning more often this
+  way would cost real edge; the user's preference applies only when EV is similar, and here it isn't.

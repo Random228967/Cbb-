@@ -1,8 +1,0 @@
-Skeptical reviewer: find flaws, leakage and confounders in two proposed betting-rule changes. Max 250 words. Say which proposal is weaker and the one check that would expose it.
-
-Current real-money rule: NFL Under at DraftKings (-125 or better) when the weather FORECAST for an outdoor kickoff shows sustained wind >= 10 mph or gusts >= 25 mph; alerts only within 8 hours of kickoff.
-Evidence: (a) 2018-26 actual (reanalysis) wind >= 10 mph: unders 60% at the closing total (n=486). (b) Archived forecasts 2022-26 (Open-Meteo historical forecasts): same-day forecast rule 63% (n=216); by season 69, 75, 45, 63, 56%. For 2024-26 games where a forecast issued ~24 h earlier exists: day-ahead forecast >= 10 mph 54.2% (n=153), same-day 53.6% (n=112), 48-h-ahead 56.1% (n=173). (c) ESPN open vs close: in wind games the total falls 1.65 points from open to close vs 0.76 in all games; unders at the OPENING total won 63% (n=160).
-PROPOSAL 1: allow the wind alert from ~24 h before kickoff using the day-ahead forecast, to bet before the total drops.
-
-PROPOSAL 2 (college basketball rule that bets prices beating Pinnacle no-vig by 2%+ and other US books by 1%+): skip moneylines priced +150 to +300.
-Backtest at the user's 3 books (50 days): all bets win 50%, ROI +21% (n=163); without those moneylines win 67%, ROI +35% (n=67); the dropped group returned about +12% (train +4%, holdout n=7 +106%). Simulated with a planning haircut, months profitable 83% -> 91% with ~10-33% less profit. The bettor says he prefers winning more often even at some cost.

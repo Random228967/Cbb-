@@ -86,6 +86,11 @@ credits (not 20,000), so with the 3,000 floor the real budget to ~Jan 13 is ~250
 - Ruled out: NBA altitude overs (season-to-season noise; closed), EPL draws, EPL price buckets, NCAAB long-layoff unders, NHL puck line vs ML,
   NFL cold/wet calm-wind unders, AGREE split by Pinnacle's last move.
 - Caesars vs BetRivers: BetRivers better in backtest (+13.9% n=110 vs +4.6% n=101) and live test (5-3 vs 2-5); not significant. Lean BetRivers.
-- Win-more-often option: dropping AGREE moneylines +150..+300 at DK/FD/Fanatics -> win 67% vs 50% but ~1/3 less profit (backtest, 50 days).
+- Win-more-often check: dropping AGREE moneylines +150..+300 would lift win rate 50% -> 67% but those MLs carry the BEST CLV (+4.1%, 80%
+  positive, n=121) -> rejected; it would throw away real edge.
+- Wind timing: totals fall 1.65 pts open->close in wind games (0.76 otherwise); unders at the open 63% (n=160). Earlier alerts look better on
+  paper but 2024-26 is near break-even; parked until live wind bets show CLV.
+- More ruled out (Gemini Pro brainstorm, pre-registered): NFL heat unders, CFB static-line home dogs, NHL split-opening-total unders, AGREE by slate size.
+- nhl_goalie paper test now also uses DailyFaceoff confirmed starters (ESPN confirmed both starters too rarely to log anything).
 - Pin-led ledger: live CLV keeps 78% of the estimated edge (n=56) vs ~15% in history; history's snapshot "close" is unreliable < 3 h out.
 - Tooling: auto/ai_models.mjs now times out a hung free model after 150 s (one hung model used the whole 15-min job today).

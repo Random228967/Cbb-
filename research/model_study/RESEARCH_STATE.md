@@ -31,14 +31,16 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
    Logs DK/FD/Fanatics prices >= 2% over Pinnacle no-vig (tag agree = also >= 1% over other US books). First scan: 21 events, 0 logged.
    Next: check it logs/grades; judge on CLV vs Pinnacle close by book (expect FD/Fanatics positive, DK not) after ~50 picks. If nothing
    ever logs in 2 weeks, widen to 1.5% or add earlier scans (openers ~6-8 days out); if CLV <= 0 after 50, retire it.
-2. NFL wind real bets: archived-forecast backtest passes overall (63%, n=216) but 2024-26 ~54-55% at close vs 55.6% break-even at -125.
+2. NFL wind real bets (and queue f): archived-forecast backtest passes overall (63%, n=216) but 2024-26 ~54-55% at close vs 55.6% break-even at -125.
    For every live wind bet record DK price, DK close, Pinnacle close and actual wind (CLV is the early judge). If live CLV <= 0 after ~15
    bets, propose tightening to -115 or better / 12+ mph. Data: research/data/nfl_wind_forecasts_2022_26.jsonl, script t_wind_fc.py.
 3. Halves/team totals test (rewritten Dec 13): 1 graded. First read at ~50 graded.
 4. FantasyPros NBA big vs small line: 5-0 vs 3-6 (n=14). Re-read at 50 and 100. NFL 0-2.
 5. Pin-led ledger: CLV strong live, history negative (history's snapshot CLV unreliable < 3 h out). Judge at 100 graded on true-close CLV.
-6. Caesars/BetRivers (queue e): lean BetRivers (backtest +13.9% n=110 vs +4.6% n=101; live 5-3 vs 2-5); not significant. Re-read at 30 live each.
-7. Queue still open: (c) slope recheck once ~100 AGREE bets; (d) FP news timing (needs prospective timestamps: FP news `created` vs our
+6. nhl_goalie live test: added DailyFaceoff confirmed starters Dec 14 (ESPN confirmed both starters in 1 of 3 games). Check it now logs
+   picks (expect ~1/day) and starter_src values; grade vs DK close and Pinnacle.
+7. Caesars/BetRivers (queue e): lean BetRivers (backtest +13.9% n=110 vs +4.6% n=101; live 5-3 vs 2-5); not significant. Re-read at 30 live each.
+8. Queue still open: (c) slope recheck once ~100 AGREE bets; (d) FP news timing (needs prospective timestamps: FP news `created` vs our
    Pinnacle archive open->close; nothing historical to test) and NBA projection staleness; (g) higher min edge inside AGREE once
    >= 30 AGREE bets per bucket.
 
@@ -48,13 +50,16 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
 - AGREE by Pinnacle limit: only testable live; the ev ledger does not store Pinnacle's limit (pin ledger does). Propose logging it.
 - Earlier morning scan: AGREE bets at a game's first snapshot (9 AM) are by far the best (+31%/+48% train/holdout); whether 6-7 AM is
   even better can't be tested from 4-snapshot history. Scanner hours are the user's call.
-- Win-more-often option for the user: skip AGREE MLs +150..+300 (win 50% -> 67%, ~1/3 less profit). Offered Dec 14; his call.
+- Wind alerts ~24 h early (bet before totals drop 1.65 pts): day-ahead forecasts as accurate, but 2024-26 at-close rates sit near break-even;
+  both AIs said wait. Revisit once ~10 live wind bets have CLV.
+- REJECTED Dec 14: skipping AGREE MLs +150..+300 to win more often (those MLs have the best CLV, +4.1%, 80% positive).
 
-## Ruled out (cumulative; skip unless new evidence)
+## Ruled out (cumulative; skip unless new evidence; details in EXPLORATION_LOG.md)
 Early-season totals, totals-shaded-up, college WDNC, West Coast NFL night, NBA refs, high NBA totals, NBA rest/travel, dynasty playoff dogs,
 NBA tanking, popular NFL fades, CFB favs/home/TV overs/bowls, untelevised college games, Kalshi, WNBA, conf-tourney tired legs, tennis buzz,
 Shin devig, Benter blend, Elo blend, steam fades, NFL favorite teaser legs, profit-boost parlays. Dec 14: NBA altitude overs, EPL draws,
-EPL price buckets, EPL outliers at the close, NCAAB long-layoff unders, NHL puck line vs ML, NFL cold/wet calm unders, AGREE by Pinnacle's last move.
+EPL price buckets, EPL outliers at the close, NCAAB long-layoff unders, NHL puck line vs ML, NFL cold/wet calm unders, NFL heat unders,
+CFB static-line home dogs, NHL split-opening-total unders, AGREE by Pinnacle's last move, AGREE by slate size, dropping +150 MLs.
 
 ## Tools
 - Gemini: auto/gemini.mjs via probe (default gemini-3.8-flash; 1 call used Dec 14). Good critic (caught opener-timing leakage).
