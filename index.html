@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.12.0">
+<html lang="en" data-build="v10.13.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.12.0</title>
+  <title>CBB Deep Edge Engine — Build v10.13.0</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.12.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.13.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -288,7 +288,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.12.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.13.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -618,7 +618,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.12.0';
+      var BUILD_VERSION = 'v10.13.0';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2955,33 +2955,61 @@
       }
       // Dec 14: graded/finished props leave the main list and show below in Results with won/lost.
       function nuFpKey(x) { return [x.event_id, x.player, x.side, x.line, x.mk].join('|'); }
+      // Dec 14: "I made this bet" on FantasyPros cards -> bet_checks.json key 'fp|<event|player|side|line|mk>' with the card's details,
+      // so auto/fp_tab.mjs can add it to fp_ledger.json (user_placed) and grade it. Your record shows at the top of Results.
+      var nuFpRows = {};
+      function nuFpBetBox(r) {
+        var k = nuFpKey(r), ck = nuChecks()['fp|' + k] || {}; nuFpRows[k] = r;
+        return '<label class="nu-placed" style="margin-top:8px"><input type="checkbox" data-fp-bet="' + esc(k) + '"' + (ck.placed_at ? ' checked' : '') + '> ' + (ck.placed_at ? 'You made this bet' : 'I made this bet') + '</label>';
+      }
+      document.addEventListener('change', function (e) {
+        var t = e.target; if (!t || !t.getAttribute || !t.hasAttribute('data-fp-bet')) return;
+        var k = t.getAttribute('data-fp-bet'), r = nuFpRows[k];
+        if (r) nuCheckInfo['fp|' + k] = { row: { event_id: r.event_id, game: r.game, commence_time: r.commence_time, player: r.player, team: r.team, sport: r.sport || (r.pos ? 'NFL' : 'NBA'), mk: r.mk, stat: r.stat, line: r.line, side: r.side, proj: r.proj, edge: r.edge, mine: r.mine || null, best: r.best || null } };
+        nuSetCheck('fp|' + k, 'placed_at', t.checked); nuRenderFp();
+      });
+      function nuFpUserPlaced(p) { var ck = nuChecks()['fp|' + nuFpKey(p)]; return ck ? !!ck.placed_at : !!p.user_placed; }
       function nuFpGone(r, graded) { return graded[nuFpKey(r)] || Date.now() - new Date(r.commence_time).getTime() > 3.5 * 3600e3; }
       function nuFpResults(L, sport) {
         var R = L.filter(function (p) { return (sport === 'NFL' ? p.sport === 'NFL' : p.sport !== 'NFL') && p.status !== 'OPEN'; })
           .sort(function (a, b) { return new Date(b.commence_time) - new Date(a.commence_time); });
         var pend = L.filter(function (p) { return (sport === 'NFL' ? p.sport === 'NFL' : p.sport !== 'NFL') && p.status === 'OPEN' && new Date(p.commence_time) < new Date(); });
-        var rec = nuFpRecord(R), lbl = sport === 'NFL' ? FP_NFL : FP_STAT;
+        var seen = {}, mineAll = L.filter(function (p) { if (!((sport === 'NFL' ? p.sport === 'NFL' : p.sport !== 'NFL') && nuFpUserPlaced(p)) || seen[nuFpKey(p)]) return false; seen[nuFpKey(p)] = 1; return true; });
+        var ck = nuChecks();
+        Object.keys(ck).forEach(function (k) {                       // ticked but not in the ledger yet (added at the next FantasyPros run)
+          var c = ck[k]; if (k.indexOf('fp|') !== 0 || !c.placed_at || !c.row || seen[k.slice(3)]) return;
+          if ((sport === 'NFL') !== (c.row.sport === 'NFL')) return;
+          mineAll.push(Object.assign({}, c.row, { status: 'OPEN', user_placed: true }));
+        });
+        var myRec = nuFpRecord(mineAll.filter(function (p) { return p.status !== 'OPEN'; }));
+        R = R.filter(function (p) { return !p.user_only || nuFpUserPlaced(p); });
+        pend = pend.filter(function (p) { return !p.user_only || nuFpUserPlaced(p); });
+        mineAll.forEach(function (p) { if (p.status === 'OPEN' && !pend.some(function (q) { return nuFpKey(q) === nuFpKey(p); })) pend.push(p); });
+        var rec = nuFpRecord(R.filter(function (p) { return !p.user_only; })), lbl = sport === 'NFL' ? FP_NFL : FP_STAT;
         var tag = function (p) { return p.status === 'WIN' ? '<span class="nu-tag bet">WON</span>' : p.status === 'LOSS' ? '<span class="nu-tag" style="background:#3A1C1C;color:#FF8A8A">LOST</span>' : p.status === 'OPEN' ? '<span class="nu-tag" style="background:#232A35;color:#8B95A3">PENDING</span>' : '<span class="nu-tag" style="background:#232A35;color:#E9EDF2">' + esc(p.status) + '</span>'; };
         var row = function (p) {
           var d = new Date(p.commence_time).toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' });
           return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #232A35"><div style="min-width:0">' +
-            '<div style="font-weight:600">' + esc(p.player) + ' ' + esc(p.side) + ' ' + p.line + ' ' + esc(lbl[p.mk] || lbl[p.stat] || p.stat || p.mk) + '</div>' +
+            '<div style="font-weight:600">' + esc(p.player) + ' ' + esc(p.side) + ' ' + p.line + ' ' + esc(lbl[p.mk] || lbl[p.stat] || p.stat || p.mk) + (nuFpUserPlaced(p) ? ' <span style="color:#3DDC84;font-size:12px">· YOUR BET</span>' : '') + '</div>' +
             '<div class="nu-sub" style="font-size:12px">' + esc(d) + ' · ' + esc(p.game || '') + (p.result_stat != null ? ' · finished with <b>' + p.result_stat + '</b>' : '') +
             (p.status === 'WIN' || p.status === 'LOSS' ? ' · ' + fmtSigned(Number(p.pnl) || 0, 'u', 2) : '') + (p.edge != null && sport !== 'NFL' ? ' · edge ' + Math.round(p.edge * 100) + '%' : '') + '</div></div>' + tag(p) + '</div>';
         };
-        return '<div style="margin-top:18px"><div style="font-weight:700;font-size:15px;margin-bottom:2px">Results · ' + rec.txt + '</div>' +
+        return '<div style="margin-top:18px"><div style="font-weight:700;font-size:15px;margin-bottom:2px">Your bets · ' + myRec.txt + (mineAll.length - myRec.w - myRec.l ? ' · ' + (mineAll.filter(function (p) { return p.status === 'OPEN'; }).length) + ' open' : '') + '</div>' +
+          '<div class="nu-sub" style="font-size:12px;margin-bottom:10px">Props you ticked "I made this bet" (1u each, at your book\'s price)</div>' +
+          '<div style="font-weight:700;font-size:15px;margin-bottom:2px">Test results · ' + rec.txt + '</div>' +
           '<div class="nu-sub" style="font-size:12px;margin-bottom:6px">Logged test picks, graded after the game (paper, 1u each)' + (pend.length ? ' · ' + pend.length + ' waiting to be graded' : '') + '</div>' +
           (pend.length + R.length ? pend.map(row).join('') + R.slice(0, 40).map(row).join('') : '<div class="nu-empty">No graded picks yet.</div>') + '</div>';
       }
       function nuRenderFp() {
         if (!$('nuFpBody')) return;
         var d = state.nuFp || null, L = ((state.nuFpLed && state.nuFpLed.picks) || []).filter(function (p) { return p.status !== 'VOID'; });
-        var nba = nuFpRecord(L.filter(function (p) { return p.sport !== 'NFL'; }));
-        var nfl = nuFpRecord(L.filter(function (p) { return p.sport === 'NFL'; }));
+        var LT = L.filter(function (p) { return !p.user_only; });
+        var nba = nuFpRecord(LT.filter(function (p) { return p.sport !== 'NFL'; }));
+        var nfl = nuFpRecord(LT.filter(function (p) { return p.sport === 'NFL'; }));
         $('nuFpRec').innerHTML = 'NBA <b style="color:#E9EDF2">' + nba.txt + '</b> on gaps of 20%+ · ' + nba.open + ' open' +
-          '<br><span style="color:#8B95A3">NBA by line size:</span> 3.5+ lines ' + nuFpRecord(L.filter(function (p) { return p.line_size === 'big'; })).txt + ' · 0.5–2.5 lines ' + nuFpRecord(L.filter(function (p) { return p.line_size === 'small'; })).txt +
-          '<br><span style="color:#8B95A3">NBA by projection vs line:</span> under 50% ' + nuFpRecord(L.filter(function (p) { return p.gap_pct != null && p.gap_pct < 0.5; })).txt + ' · 50%+ ' + nuFpRecord(L.filter(function (p) { return p.gap_pct >= 0.5; })).txt +
-          ' · big lines 25%+ ' + nuFpRecord(L.filter(function (p) { return p.line_size === 'big' && p.gap_pct >= 0.25; })).txt +
+          '<br><span style="color:#8B95A3">NBA by line size:</span> 3.5+ lines ' + nuFpRecord(LT.filter(function (p) { return p.line_size === 'big'; })).txt + ' · 0.5–2.5 lines ' + nuFpRecord(LT.filter(function (p) { return p.line_size === 'small'; })).txt +
+          '<br><span style="color:#8B95A3">NBA by projection vs line:</span> under 50% ' + nuFpRecord(LT.filter(function (p) { return p.gap_pct != null && p.gap_pct < 0.5; })).txt + ' · 50%+ ' + nuFpRecord(LT.filter(function (p) { return p.gap_pct >= 0.5; })).txt +
+          ' · big lines 25%+ ' + nuFpRecord(LT.filter(function (p) { return p.line_size === 'big' && p.gap_pct >= 0.25; })).txt +
           '<br>NFL <b style="color:#E9EDF2">' + nfl.txt + '</b> following the top-10 analysts when they rank a player 3+ spots (and 15%+) away from the other analysts · ' + nfl.open + ' open' +
           '<br><span style="color:#FFB86B">Unproven, both sports.</span> NBA projections are whole numbers set in the morning, so late news often isn\'t in them. NFL analyst accuracy is graded on fantasy rankings (points, TDs included), not on yardage props.';
         $('nuFpUpd').textContent = d && d.generated_at ? 'Updated ' + nuAgo(d.generated_at).replace(/ \(.*\)$/, '') : '';
@@ -2998,7 +3026,7 @@
                 '<div class="nu-pick" style="font-size:19px">' + esc(r.player) + ' ' + esc(r.side) + ' ' + r.line + ' ' + esc(FP_NFL[r.mk] || r.mk) + '</div>' +
                 '<div class="nu-game">' + esc(r.game) + (big ? ' · <b>logged test</b>' : '') + '</div>' +
                 '<div class="nu-sub" style="margin-top:6px">Top-10 analysts rank him <b>' + esc(r.pos) + r.rank_top + '</b> · the rest of the panel (' + r.n_all + '): ' + esc(r.pos) + r.rank_all + ' (' + r.move + ' spot' + (r.move === 1 ? '' : 's') + ' ' + (r.side === 'Over' ? 'higher' : 'lower') + ')</div>' +
-                '<div class="nu-sub" style="margin-top:4px">Books\' fair chance ' + (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%') + ' · Best: ' + fmtOdds(r.best.price) + ' ' + esc(r.best.name) + (r.mine ? ' · your books: ' + fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : ' · not at your books') + '</div></article>';
+                '<div class="nu-sub" style="margin-top:4px">Books\' fair chance ' + (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%') + ' · Best: ' + fmtOdds(r.best.price) + ' ' + esc(r.best.name) + (r.mine ? ' · your books: ' + fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : ' · not at your books') + '</div>' + nuFpBetBox(r) + '</article>';
             }).join('') : '<div class="nu-empty">No NFL games in the next 6 hours with props posted yet. This fills in about 2–6 hours before kickoff.</div>') + nuFpResults(L, 'NFL');
         } else if (nuFpView === 'gaps') {
           var rows = (d.rows || []).slice().filter(function (r) { return r.gap > 0 && !nuFpGone(r, graded); }).sort(function (a, b) { return (b.mine ? b.mine.edge : b.edge) - (a.mine ? a.mine.edge : a.edge); }).slice(0, 30);
@@ -3008,7 +3036,7 @@
               '<div class="nu-pick" style="font-size:19px">' + esc(r.player) + ' ' + esc(r.side) + ' ' + r.line + ' ' + esc(FP_STAT[r.stat] || r.stat) + '</div>' +
               '<div class="nu-game">' + esc(r.game) + '</div>' +
               '<div class="nu-sub" style="margin-top:6px">FantasyPros projects <b>' + r.proj + '</b> (' + (r.gap * 100).toFixed(0) + '% ' + (r.side === 'Over' ? 'above' : 'below') + ' the line) in ' + r.minutes + ' min · books\' fair chance ' + (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%') + ' vs FantasyPros-based ' + Math.round(r.p_model * 100) + '%</div>' +
-              '<div class="nu-sub" style="margin-top:4px">Best: ' + fmtOdds(r.best.price) + ' ' + esc(r.best.name) + (r.mine ? ' · your books: ' + fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : ' · not at your books') + '</div></article>';
+              '<div class="nu-sub" style="margin-top:4px">Best: ' + fmtOdds(r.best.price) + ' ' + esc(r.best.name) + (r.mine ? ' · your books: ' + fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : ' · not at your books') + '</div>' + nuFpBetBox(r) + '</article>';
           }).join('') : '<div class="nu-empty">No NBA props within 10 hours of tip yet.</div>';
           html += nuFpResults(L, 'NBA');
         } else {

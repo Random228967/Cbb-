@@ -175,6 +175,23 @@ if (MODE === 'scan') {
   console.log(`fp scan: ${P.size} projections, ${rows.length} prop comparisons, NFL ${nflGames.length} games / ${nflRows.length} ranked players with props (week ${nflInfo && nflInfo.week}, ranked ${nflInfo && nflInfo.ranked}), ${led.picks.filter((p) => p.status === 'OPEN').length} open test picks, credits today ${led.credits[day]}+${led.credits_nfl[day]}, left ${left}`);
 }
 
+// Dec 14: props the user ticked "I made this bet" in the app (bet_checks.json, key 'fp|event|player|side|line|mk', with the card's row).
+// A matching test pick gets user_placed; otherwise the row is added as user_only so it's graded too (kept out of the test records).
+{
+  const checks = read('bet_checks.json', { checks: {} }).checks || {};
+  const key = (x) => [x.event_id, x.player, x.side, x.line, x.mk].join('|');
+  for (const [k, c] of Object.entries(checks)) {
+    if (!k.startsWith('fp|') || !c.row) continue;
+    let p = led.picks.find((x) => key(x) === k.slice(3));
+    if (!p && c.placed_at) {
+      const r = c.row;
+      p = { ...r, pick_id: `fpu_${String(r.commence_time).slice(0, 10)}_${String(r.player).toLowerCase().replace(/[^a-z]+/g, '_')}_${r.mk}_${r.side}_${r.line}`, user_only: true, logged_at: c.placed_at, status: 'OPEN', pnl: 0 };
+      if (!p.best && p.mine) p.best = p.mine;
+      led.picks.push(p);
+    }
+    if (p) { p.user_placed = !!c.placed_at; p.user_placed_at = c.placed_at || null; }
+  }
+}
 if (MODE === 'grade') {
   const open = led.picks.filter((p) => p.status === 'OPEN' && new Date(p.commence_time).getTime() < Date.now() - 3.5 * 3600e3);
   const isNfl = (p) => p.sport === 'NFL';
