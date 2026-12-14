@@ -407,7 +407,7 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
             const team = side === 'home' ? G.home : side === 'away' ? G.away : null;
             const sel = mk === 'm' ? `${team} ML` : mk === 's' ? `${team} ${x.line > 0 ? '+' : ''}${x.line}` : `${side === 'over' ? 'Over' : 'Under'} ${x.line}`;
             freshT.push({ pick_id: tid, sport, league: cfg.label, gid: G.gid, sbr_day: day, mk, side, commence_time: G.start, matchup: `${G.away} @ ${G.home}`, home: G.home, away: G.away, selection: sel, line: x.line,
-              book: tb, book_name: T.name, oa_key: T.oa, price: x.price, fair_p: Number(x.p.toFixed(4)), ev: Number(x.ev.toFixed(4)), pin_ev: Number(pe.toFixed(4)), line_gap: gap,
+              book: tb, book_name: T.name, oa_key: T.oa, price: x.price, fair_p: Number(x.p.toFixed(4)), ev: Number(x.ev.toFixed(4)), pin_ev: Number(pe.toFixed(4)), line_gap: gap, pin_limit: P?.lim?.[mk] ?? null,
               status: 'OPEN', pnl: 0, logged_at: new Date().toISOString(), is_shadow: true, engine: 'test-books' });
             have.add(tid);
           }
@@ -428,7 +428,7 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
               const sel = mk === 'x' ? (side === 'draw' ? 'Draw' : `${team} to win`) : mk === 'm' ? `${team} ML` : mk === 's' ? `${team} ${xx.line > 0 ? '+' : ''}${xx.line}` : `${side === 'over' ? 'Over' : 'Under'} ${xx.line}`;
               const pq = P ? pinFair(cfg, mk, P, side, xx.line) : null;
               freshX.push({ pick_id: xid, sport, league: cfg.label, gid: G.gid, sbr_day: day, mk, side, commence_time: G.start, matchup: `${G.away} @ ${G.home}`, selection: sel, line: xx.line,
-                book: xb, book_name: MINE[xb], price: xx.price, fair_p: Number(xx.p.toFixed(4)), ev: Number(xx.ev.toFixed(4)), pin_ev: pq == null ? null : Number((pq * dec(xx.price) - 1).toFixed(4)),
+                book: xb, book_name: MINE[xb], price: xx.price, fair_p: Number(xx.p.toFixed(4)), ev: Number(xx.ev.toFixed(4)), pin_ev: pq == null ? null : Number((pq * dec(xx.price) - 1).toFixed(4)), pin_limit: P?.lim?.[mk] ?? null,
                 status: 'OPEN', pnl: 0, logged_at: new Date().toISOString(), is_shadow: true, engine: 'ev-pass' });
               have.add(xid);
             }
@@ -447,7 +447,7 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
             book, book_name: MINE[book], price: x.price, fair_p: Number(x.p.toFixed(4)), fair_odds: fairOdds, ev: Number(x.ev.toFixed(4)), books_n: x.n + 1,
             alt: Object.fromEntries(Object.entries(mine).filter(([b]) => b !== book).map(([b, y]) => [b, { price: y.price, line: y.line, ev: Number(y.ev.toFixed(4)) }])),
             snapshot: Object.fromEntries(ents.map(([b, e]) => [b, e])), fair_src: 'consensus',
-            pin_ev: P ? ((q) => q == null ? null : Number((q * dec(x.price) - 1).toFixed(4)))(pinFair(cfg, mk, P, side, x.line)) : null, pin_posted: !!P,
+            pin_ev: P ? ((q) => q == null ? null : Number((q * dec(x.price) - 1).toFixed(4)))(pinFair(cfg, mk, P, side, x.line)) : null, pin_posted: !!P, pin_limit: P?.lim?.[mk] ?? null,
             status: 'OPEN', pnl: 0, logged_at: ts, is_shadow: true, engine: 'ev-v1', ...(agree ? { agree_rule: true } : {}),
           });
           have.add(pick_id);
@@ -642,6 +642,38 @@ if (ODDS_KEY && !DRY && freshT.length && NOTIFY.alerts !== 'paused') try {
   }
   console.log(`test books: ${freshT.length} new, ${freshT.filter((p) => p.counted).length} would have been bets`);
 } catch (e) { console.log('test books check error:', e.message); }
+// Availability sample (approved by the user Dec 14; logging only, never changes alerts): was a logged SHADOW price really on the board?
+// Reuses the 8-min live-check cache for free; otherwise at most SAMPLE_CAP extra calls (1 credit each) per ET day. Fields: avail, avail_price, avail_at.
+const SAMPLE_CAP = Number(env.SAMPLE_CAP || 6), SAMPLE_PER_RUN = Number(env.SAMPLE_PER_RUN || 8);
+if (ODDS_KEY && !DRY && (fresh.length || freshP.length)) try {
+  const sk = 's' + etDay; let checked = 0;
+  for (const p of [...freshP, ...fresh]) {
+    if (checked >= SAMPLE_PER_RUN) break;
+    if (!OA_SPORT[p.league] || !['draftkings', 'fanduel', 'fanatics'].includes(p.book) || p.mk === 'x') continue;
+    const ck = p.league + p.mk; let games = null;
+    try { const j = JSON.parse(await fs.promises.readFile(`/tmp/oa_cache_${ck}.json`, 'utf8')); if (Date.now() - j.at < 8 * 60e3) games = j.data; } catch (e) {}
+    if (!games) {
+      if ((linkLog[sk] || 0) >= SAMPLE_CAP || (creditsLeft != null && creditsLeft < 3000)) continue;
+      const r = await fetch(`https://api.the-odds-api.com/v4/sports/${OA_SPORT[p.league]}/odds/?apiKey=${encodeURIComponent(ODDS_KEY)}&markets=${OA_MK[p.mk]}&bookmakers=draftkings,fanduel,fanatics&oddsFormat=american&includeLinks=true&includeSids=true`);
+      const left = Number(r.headers.get('x-requests-remaining')); linkLog[sk] = (linkLog[sk] || 0) + 1; linkCalls++; if (Number.isFinite(left)) creditsLeft = left;
+      games = r.ok ? await r.json() : null;
+      if (games) try { await fs.promises.writeFile(`/tmp/oa_cache_${ck}.json`, JSON.stringify({ at: Date.now(), data: games })); } catch (e) {}
+    }
+    if (!games) continue;
+    checked++;
+    const H = p.home || p.matchup.split(' @ ')[1], A = p.away || p.matchup.split(' @ ')[0], t = new Date(p.commence_time).getTime();
+    const near = games.filter((x) => Math.abs(new Date(x.commence_time).getTime() - t) < 12 * 3600e3);
+    const og = near.find((x) => oaHit(x.home_team, H) && oaHit(x.away_team, A));
+    p.avail_at = new Date().toISOString();
+    if (!og) { p.avail = null; p.avail_note = 'game not in the odds feed'; continue; }
+    const team = p.side === 'home' ? og.home_team : og.away_team;
+    const mkt = (og.bookmakers || []).find((b) => b.key === p.book)?.markets?.find((m) => m.key === OA_MK[p.mk]);
+    const out = mkt && (mkt.outcomes || []).find((o) => p.mk === 't' ? o.name.toLowerCase() === p.side && Number(o.point) === Number(p.line)
+      : p.mk === 's' ? o.name === team && Number(o.point) === Number(p.line) : o.name === team);
+    p.avail = !!out && out.price >= p.price; if (out) p.avail_price = out.price; else p.avail_note = 'line not offered when checked';
+  }
+  if (checked) console.log(`availability sample: ${checked} shadow picks checked, ${[...freshP, ...fresh].filter((p) => p.avail).length} really available; extra calls today ${linkLog[sk] || 0}/${SAMPLE_CAP}`);
+} catch (e) { console.log('availability sample error (scan unaffected):', e.message); }
 // Sizing (approved Dec 13): flat 1u (½u small) until 300 real bets are graded, then quarter-Kelly on notify.json bankroll_u (default 100u),
 // from the live edge vs Pinnacle, rounded to ½u ($5 steps: natural-looking stakes, per the advantage-betting compendium's account-longevity advice),
 // between ½u and 2u, and at most 10u staked per ET day (then ½u). Quarter-Kelly cut the simulated drawdown from 23% to 10%.

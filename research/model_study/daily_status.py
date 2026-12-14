@@ -51,3 +51,10 @@ for t in ['nfl_wind']:
 d=load('ev_ledger'); print('credits_left',d.get('credits_left'),'last_run',d.get('last_run'))
 for f in ['deriv_ledger','props_ledger','fp_ledger']:
     x=load(f); print(f,'credits',x.get('credits'),x.get('credits_nfl',''))
+# Availability sample (scanner field avail, added Dec 14 with the user's approval) and Pinnacle limit buckets
+for f in ['ev_ledger','ev_pin_ledger']:
+    P=load(f)['picks']; a=[p for p in P if 'avail' in p]
+    if a: print(f'{f} availability sample: {sum(1 for p in a if p["avail"])}/{len(a)} really available; CLV on available ones:',
+                [round(p['pin_clv_ev'],3) for p in a if p['avail'] and isinstance(p.get('pin_clv_ev'),(int,float))][:20])
+    L=[p for p in P if isinstance(p.get('pin_limit') or (p.get('pin') or {}).get('limit'),(int,float))]
+    if L: print(f'{f} picks with Pinnacle limit logged: {len(L)}')

@@ -27,6 +27,13 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
   (sanity: low estimated edge -> ~0 CLV); testbooks BetRivers 5-3 CLV +2.3%, Caesars 2-5 CLV +1.2%; halves 1-0; props 3-1 (5 open);
   FantasyPros NBA big-line 5-0, small-line 3-6, NFL 0-2.
 
+## Scanner logging added Dec 14 (user approved; logging only, alerts unchanged)
+- Every ev / pass / test-books pick now stores pin_limit (Pinnacle's max stake for that market when logged; pin-led picks already had pin.limit).
+- Availability sample: up to 8 new shadow picks per run (pin-led first) are checked at the book; fields avail (true = line offered at the logged
+  price or better), avail_price, avail_at, avail_note. Reuses the 8-min live-check cache for free, else at most SAMPLE_CAP=6 credits/day
+  (counter link_calls['s'+day] in ev_ledger.json). daily_status.py prints the results. Use these to judge pin-led and shadow CLV honestly,
+  and to start the book latency map.
+
 ## Open threads (pick up here)
 1. EPL soccer paper test / tripwire (new Dec 14): auto/soccer_test.mjs + .github/workflows/soccer-test.yml -> soccer_ledger.json. Scans 10:40 AM and
    7:40 PM ET (1 credit each, cap 3/day), grades 4:40 AM ET (ESPN scores + Pinnacle close from our odds-data archive -> pin_clv_ev).
