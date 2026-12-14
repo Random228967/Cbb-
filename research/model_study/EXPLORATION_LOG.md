@@ -100,3 +100,25 @@ At ~40 looks, expect ~2 false "passes" at z~2. Nothing below is accepted on z al
   Fix (05:55 ET, test-only code, nfl_wind logic untouched): live_tests.mjs nhl_goalie now also reads DailyFaceoff's public starting-goalies
   page (Next.js JSON, free, reachable from the runner). For Dec 13 it showed all 4 games with both starters "Confirmed" (ESPN: 1 of 3).
   A side counts as confirmed if ESPN or DailyFaceoff confirms; picks record starter_src. Same backup rule (<35% of starts) as the backtest.
+- Brainstorm (Gemini 3.1 Pro, 05:45 ET) gave 8 ideas; 3 testable now and pre-registered with Gemini's exact filters before looking:
+  X14 NFL heat: temp >= 85 F in Sep/Oct, outdoor -> Under at close > 52.4% (train 2018-22, holdout 2023-26).
+  X15 CFB home underdogs whose spread did not move open->close -> cover > 52.4% (train 2018-22, holdout 2023-25).
+  X16 NHL split opening totals across US books (max - min >= 0.5) -> Under at the MAX open total wins more than the price implies
+      (sbr2 per-book opens, 2024-25 train, 2025-26 + 2026-27 holdout).
+  X14 result: heat unders 57.9% train (n=38), 46.7% holdout (n=30) -> FAIL.
+  X15 result: ESPN CFB open lines exist only 2023-25; static-line home dogs 44.9% (n=156) vs all home dogs 51.1% -> FAIL (if anything the reverse).
+  X16 result: best-price Under at the highest opening total: 2024-25 +6.0% (n=706, ±3.4), 2025-26 +0.3% (n=742), 2026-27 -0.6% (n=227);
+  at DK/FD/Fanatics +3.3% / +2.7% / -7.4% -> FAIL on holdout. Data note: SBR NHL opens contain a few absurd prices (one uncapped run
+  showed +19% ROI at a 56% vs 55.6% win rate); cap prices to -250..+200 in any future SBR work.
+  Gemini's other 5 ideas need data we don't have in usable form (minor-network neutral sites = mostly the already-failed untelevised test;
+  NBA late Pinnacle reversals = only 84 NBA snapshots; EPL opening-total variance = opener-timing problem; elite goalie vs high total =
+  needs save% history). Not pursued.
+- X17 (05:47 ET) Wind-bet timing (queue f), ESPN open vs close 2018-26, wind >= 10 or gusts >= 25 (actual): totals fall 1.65 pts open->close
+  in wind games vs 0.76 in all games; unders at the OPENING total won 63.1% (n=160) vs 60.1% at the close (n=486). Combined with X5
+  (day-ahead forecast as accurate as same-day for this rule), betting the evening before at the higher number looks better than waiting for
+  the 8-h window. Price buckets at close too small to judge (-111..-119: 53%, n=47). -> PROPOSAL to the user (live-rule change, his call):
+  allow wind alerts from ~24 h before kickoff when the day-ahead forecast is >= 10 mph / gusts >= 25. Caveat: 2024-26 seasons weaker.
+- X18 (05:50 ET) AGREE by slate size: hypothesis = on big slates (top-third of days by number of NCAAB games in the snapshot data) US books
+  are slower, so AGREE ROI is higher on big-slate days in BOTH train and holdout.
+  X18 result: big slates +20.8% vs +8.4% (train) but +15.1% vs +33.2% (holdout) -> FAIL (direction flips). Volume note: big-slate days give
+  ~2-2.5x the AGREE bets per day (train 17.1 vs 6.9 at all books), so the 10u/day cap matters most on Saturdays.
