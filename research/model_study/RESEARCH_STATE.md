@@ -32,7 +32,7 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
 - Availability sample: up to 8 new shadow picks per run (pin-led first) are checked at the book; fields avail (true = line offered at the logged
   price or better), avail_price, avail_at, avail_note. Reuses the 8-min live-check cache for free, else at most SAMPLE_CAP=6 credits/day
   (counter link_calls['s'+day] in ev_ledger.json). daily_status.py prints the results. Use these to judge pin-led and shadow CLV honestly,
-  and to start the book latency map. (The 12:28 UTC Dec 14 window started before this commit, so samples begin with the next window.)
+  and to start the book latency map. (Verified Dec 14 16:13 UTC: a 'scan now' pass on the new code ran cleanly, no errors; 'pinnacle: feed FAILED' shows the status fix. No 'availability sample' line yet because there were 0 new shadow picks (Pinnacle down). Scheduled windows run the commit they were triggered on, so the 12:28 window and the queued 14:31 one use pre-logging code; next run: confirm an 'availability sample:' line in an ev-scan log and avail fields in ev ledgers.)
 
 ## Open threads (pick up here)
 0. PINNACLE OUTAGE (Dec 14): guest API answers 503 "maintenance" since ~12:10 UTC; archive last update 12:08 UTC. Next run: check
