@@ -10,12 +10,16 @@ const list = ((await (await fetch('https://openrouter.ai/api/v1/models')).json()
 if (args[0] === 'list' || !args.length) { console.log('AI free models:', list.map((m) => m.id).join(', ')); process.exit(0); }
 const prompt = args[0] === 'test' ? 'Reply with the single word OK.' : fs.readFileSync(`auto/${args[0]}`, 'utf8');
 const want = (args.find((a) => a.startsWith('model=')) || '').slice(6);
-const labs = ['deepseek', 'qwen', 'meta-llama', 'mistralai', 'openai', 'google', 'nvidia', 'moonshotai', 'z-ai'];
-const byLab = labs.map((l) => list.filter((m) => m.id.startsWith(l + '/')).sort((a, b) => (b.context_length || 0) - (a.context_length || 0))[0]?.id).filter(Boolean);
+// strongest free models first, one per lab (free lineup changes often; anything else ':free' is the fallback)
+const PREF = [/nemotron-3-ultra/, /gemma-4-31b/, /^meta\//, /deepseek/, /qwen/, /mistral/, /nemotron-3.5-super/, /gemma-4/];
+const byLab = []; for (const re of PREF) { const m = list.find((x) => re.test(x.id) && !byLab.some((y) => y.split('/')[0] === x.id.split('/')[0])); if (m) byLab.push(m.id); }
+for (const m of list) if (!byLab.includes(m.id) && !byLab.some((y) => y.split('/')[0] === m.id.split('/')[0])) byLab.push(m.id);
 const models = want ? [want.endsWith(':free') ? want : want + ':free'] : args.includes('all') ? byLab.slice(0, 4) : byLab.slice(0, 1);
 for (const model of models) {
-  const r = await fetch('https://openrouter.ai/api/v1/chat/completions', { method: 'POST', headers: { authorization: `Bearer ${K}`, 'content-type': 'application/json', 'x-title': 'Deep Edge research' }, body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }] }) });
-  const t = await r.text();
+  let r, t;
+  for (let i = 0; i < 2; i++) {
+  r = await fetch('https://openrouter.ai/api/v1/chat/completions', { method: 'POST', headers: { authorization: `Bearer ${K}`, 'content-type': 'application/json', 'x-title': 'Deep Edge research' }, body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }] }) });
+  t = await r.text(); if (r.status !== 429) break; await new Promise((z) => setTimeout(z, 15000)); }
   if (!r.ok) { console.log(`AI ${model}: HTTP ${r.status} ${t.slice(0, 200)}${r.status === 429 ? ' (free limit; skip for today)' : ''}`); continue; }
   let j = {}; try { j = JSON.parse(t); } catch (e) { console.log('AI bad reply', t.slice(0, 200)); continue; }
   console.log(`AI_OUT_START model=${model}\n${j.choices?.[0]?.message?.content || ''}\nAI_OUT_END`);
