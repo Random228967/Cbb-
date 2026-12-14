@@ -4,7 +4,7 @@ Read this FIRST every run, then FINDINGS.md and EXPLORATION_LOG.md. Rewrite it a
 where this one stopped. Keep it under ~150 lines: current threads, not history (history goes in FINDINGS.md / EXPLORATION_LOG.md).
 
 ## Last updated
-2026-12-14 (first daily exploration run, 04:55-06:30 ET)
+2026-12-14 (first daily exploration run, 04:55-06:25 ET; 31 credits used: 30 research + 1 paper scan)
 
 ## Quick start each run
 - `python3 research/model_study/daily_status.py` (repo root) = record, ROI ±90% CI, CLV vs Pinnacle close, stuck picks, credits, for every ledger.
@@ -23,7 +23,7 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
   (paper tests before caps). Today's research: 30 (EPL snapshots) + 1 (soccer scan). Check day by day: if total > 260/day, lower paper-test caps (never the scanner).
 
 ## Ledger snapshot (Dec 14 morning)
-- ev (AGREE-tagged) 4-3 CLV +5.5%; ev shadow 15-19 CLV +2.4%; pin-led 29-29 (-4%) CLV +5.6% (84% pos, n=56); pass 33-32 CLV -0.6%
+- ev (AGREE-tagged) 4-3 CLV +5.5%; ev shadow 15-19 CLV +2.4%; pin-led 29-29 (-4%) CLV +5.6% (mostly unexecutable, see 5); pass 33-32 CLV -0.6%
   (sanity: low estimated edge -> ~0 CLV); testbooks BetRivers 5-3 CLV +2.3%, Caesars 2-5 CLV +1.2%; halves 1-0; props 3-1 (5 open);
   FantasyPros NBA big-line 5-0, small-line 3-6, NFL 0-2.
 
@@ -64,7 +64,9 @@ Early-season totals, totals-shaded-up, college WDNC, West Coast NFL night, NBA r
 NBA tanking, popular NFL fades, CFB favs/home/TV overs/bowls, untelevised college games, Kalshi, WNBA, conf-tourney tired legs, tennis buzz,
 Shin devig, Benter blend, Elo blend, steam fades, NFL favorite teaser legs, profit-boost parlays. Dec 14: NBA altitude overs, EPL draws,
 EPL price buckets, EPL outliers at the close, NCAAB long-layoff unders, NHL puck line vs ML, NFL cold/wet calm unders, NFL heat unders,
-CFB static-line home dogs, NHL split-opening-total unders, AGREE by Pinnacle's last move, AGREE by slate size, dropping +150 MLs.
+CFB static-line home dogs, NHL split-opening-total unders, AGREE by Pinnacle's last move, AGREE by slate size, dropping +150 MLs,
+NHL back-to-back overs, NFL rematch unders/first-game losers, NCAAB neutral-site home ATS, NCAAB rematch unders, NBA national-TV unders,
+US-only consensus at the close (any league), EPL FanDuel/Fanatics openers (failed same-moment kill-check).
 
 ## Tools
 - Gemini: auto/gemini.mjs via probe (default gemini-3.8-flash; 1 call used Dec 14). Good critic (caught opener-timing leakage).
