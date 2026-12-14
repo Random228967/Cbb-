@@ -1,24 +1,65 @@
 # Research state (handoff between daily runs)
 
-Read this FIRST every run, then FINDINGS.md and EXPLORATION_LOG.md. Rewrite it at the END of every run so the next run picks up exactly where this one stopped. Keep it under ~150 lines: current threads, not history (history goes in FINDINGS.md / EXPLORATION_LOG.md).
+Read this FIRST every run, then FINDINGS.md and EXPLORATION_LOG.md. Rewrite it at the END of every run so the next run picks up exactly
+where this one stopped. Keep it under ~150 lines: current threads, not history (history goes in FINDINGS.md / EXPLORATION_LOG.md).
 
 ## Last updated
-2026-12-13 (set up by the chat session, before the first exploration run)
+2026-12-14 (first daily exploration run, 04:55-06:30 ET)
 
-## Live and real-money
-- AGREE rule (NCAAB) real bets: 3-2, +0.6u since Dec 11. Judge at ~100 graded.
-- NFL wind Unders: real ½u bets from Dec 13 (none yet).
+## Quick start each run
+- `python3 research/model_study/daily_status.py` (repo root) = record, ROI ±90% CI, CLV vs Pinnacle close, stuck picks, credits, for every ledger.
+  Note: ledger `pnl` is per 1u staked; the script multiplies by stake_u.
+- Data: `git worktree add -f /tmp/od origin/odds-data` (espn2, sbr2, oddsapi_hist, pinnacle archive). Hist dataset: `python3 research/model_study/hb.py`
+  -> /tmp/model/hist_cands.pkl (~3 min; needs the worktree). research/strategy_tests/load.py reads /tmp/od.
+- Probe workflow: commit auto/<script>, dispatch probe.yml (inputs script, args), read logs via `gh api .../runs/<id>/logs` (zip). Delete after.
+
+## Live and real-money (Dec 14 morning)
+- Real bets (excl. "line wasn't there"): 3-3, +0.15u (stake-weighted), CLV vs Pinnacle close +3.5% (n=6). Both "missing" bets were Fanatics
+  picks sent before the Dec 13 Fanatics live-check fix; none since.
+- NFL wind real ½u bets: none yet (MNF Dec 14 is the next chance). nfl_teaser: 1 leg open. nhl_goalie: none logged yet.
+- Credits: 10,620 left (Dec 14 04:35Z). Dec 13 ET used ~573, mostly paper tests before caps; month began at ~11,195 (reset ~03:00Z Dec 13),
+  so to ~Jan 13 with the 3,000 floor the real budget is ~250/day. Check day by day: if total > 250/day, lower paper-test caps (never the scanner).
+
+## Ledger snapshot (Dec 14 morning)
+- ev (AGREE-tagged) 4-3 CLV +5.5%; ev shadow 15-19 CLV +2.4%; pin-led 29-29 (-4%) CLV +5.6% (84% pos, n=56); pass 33-32 CLV -0.6%
+  (sanity: low estimated edge -> ~0 CLV); testbooks BetRivers 5-3 CLV +2.3%, Caesars 2-5 CLV +1.2%; halves 1-0; props 3-1 (5 open);
+  FantasyPros NBA big-line 5-0, small-line 3-6, NFL 0-2.
 
 ## Open threads (pick up here)
-1. Halves/team-totals test rewritten Dec 13 (nearby-line translation, 40 credits/day): confirm it logs picks; first read after ~50 graded.
-2. FantasyPros NBA: big-line (3.5+) 5-1 vs small-line 3-5 after 14; tags gap_pct/line_size live. Re-read at 50 and 100.
-3. Props-vs-Pinnacle: 3-1 after 4.
-4. Live tests: nfl_teaser 1 leg logged; nhl_goalie none yet (both starters must be confirmed).
-5. Queue from the daily prompt: (a) NBA altitude overs live test, (d) FP news timing, (e) Caesars/BetRivers, (f) wind timing, (g) AGREE min-edge buckets.
+1. EPL soccer PAPER TEST (new Dec 14): auto/soccer_test.mjs + .github/workflows/soccer-test.yml -> soccer_ledger.json. Scans 10:40 AM and
+   7:40 PM ET (1 credit each, cap 3/day), grades 4:40 AM ET (ESPN scores + Pinnacle close from our odds-data archive -> pin_clv_ev).
+   Logs DK/FD/Fanatics prices >= 2% over Pinnacle no-vig (tag agree = also >= 1% over other US books). First scan: 21 events, 0 logged.
+   Next: check it logs/grades; judge on CLV vs Pinnacle close by book (expect FD/Fanatics positive, DK not) after ~50 picks. If nothing
+   ever logs in 2 weeks, widen to 1.5% or add earlier scans (openers ~6-8 days out); if CLV <= 0 after 50, retire it.
+2. NFL wind real bets: archived-forecast backtest passes overall (63%, n=216) but 2024-26 ~54-55% at close vs 55.6% break-even at -125.
+   For every live wind bet record DK price, DK close, Pinnacle close and actual wind (CLV is the early judge). If live CLV <= 0 after ~15
+   bets, propose tightening to -115 or better / 12+ mph. Data: research/data/nfl_wind_forecasts_2022_26.jsonl, script t_wind_fc.py.
+3. Halves/team totals test (rewritten Dec 13): 1 graded. First read at ~50 graded.
+4. FantasyPros NBA big vs small line: 5-0 vs 3-6 (n=14). Re-read at 50 and 100. NFL 0-2.
+5. Pin-led ledger: CLV strong live, history negative (history's snapshot CLV unreliable < 3 h out). Judge at 100 graded on true-close CLV.
+6. Caesars/BetRivers (queue e): lean BetRivers (backtest +13.9% n=110 vs +4.6% n=101; live 5-3 vs 2-5); not significant. Re-read at 30 live each.
+7. Queue still open: (c) slope recheck once ~100 AGREE bets; (d) FP news timing (needs prospective timestamps: FP news `created` vs our
+   Pinnacle archive open->close; nothing historical to test) and NBA projection staleness; (g) higher min edge inside AGREE once
+   >= 30 AGREE bets per bucket.
 
-## Ideas parked (need more data or the user's call)
-- NFL backtest of the college AGREE rule (~1,500-2,000 credits; the user said not now).
+## Ideas parked
+- NFL backtest of the college AGREE rule (~1,500-2,000 credits; user said not now).
+- Wind-under teaser legs (+6): 76-79% per leg, no win-rate gain; could be a tag in nfl_teaser later.
+- AGREE by Pinnacle limit: only testable live; the ev ledger does not store Pinnacle's limit (pin ledger does). Propose logging it.
+- Earlier morning scan: AGREE bets at a game's first snapshot (9 AM) are by far the best (+31%/+48% train/holdout); whether 6-7 AM is
+  even better can't be tested from 4-snapshot history. Scanner hours are the user's call.
+- Win-more-often option for the user: skip AGREE MLs +150..+300 (win 50% -> 67%, ~1/3 less profit). Offered Dec 14; his call.
+
+## Ruled out (cumulative; skip unless new evidence)
+Early-season totals, totals-shaded-up, college WDNC, West Coast NFL night, NBA refs, high NBA totals, NBA rest/travel, dynasty playoff dogs,
+NBA tanking, popular NFL fades, CFB favs/home/TV overs/bowls, untelevised college games, Kalshi, WNBA, conf-tourney tired legs, tennis buzz,
+Shin devig, Benter blend, Elo blend, steam fades, NFL favorite teaser legs, profit-boost parlays. Dec 14: NBA altitude overs, EPL draws,
+EPL price buckets, EPL outliers at the close, NCAAB long-layoff unders, NHL puck line vs ML, NFL cold/wet calm unders, AGREE by Pinnacle's last move.
 
 ## Tools
-- Gemini: auto/gemini.mjs via probe (free tier, ~20 calls/run).
-- Other AIs: auto/ai_models.mjs via probe, OpenRouter free models. Key added and tested Dec 13: nvidia/nemotron-3-ultra-550b (strongest free) and recursive/flint answered; google/gemma-4 free was rate-limited and meta/muse-ember was down that night (free models come and go; retry another day). GitHub Models: unavailable.
+- Gemini: auto/gemini.mjs via probe (default gemini-3.8-flash; 1 call used Dec 14). Good critic (caught opener-timing leakage).
+- Other AIs: auto/ai_models.mjs via probe, OpenRouter free (`all` = up to 4 labs). Dec 14: nemotron-3-ultra and meta/muse-ember answered
+  (muse flagged a duplicate-row issue worth checking: real in the raw file, no effect on bets); gemma-4 rate-limited; recursive/flint hung
+  once -> added a 150 s per-model timeout. A full `all` run takes 5-8 min.
+- Open-Meteo historical-forecast + previous-runs APIs work from the probe runner (chunk per city-season; 45 s timeouts).
+- ESPN soccer scoreboard: one call per date (`dates=YYYYMMDD&limit=50`); ranges return HTTP 400.

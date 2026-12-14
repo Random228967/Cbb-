@@ -33,7 +33,7 @@ for f in glob.glob(f'{ROOT}/sbr/*.gz') + glob.glob(f'{ROOT}/sbr2/ncaa-basketball
     for l in gzip.open(f, 'rt'):
         g = json.loads(l)
         if g.get('status') == 'Final': addscore(lg, g['start'], g['home'], g['away'], g['hs'], g['as'], g.get('books'))
-for l in open('/tmp/scores_dec.jsonl'):
+for l in (open('/tmp/scores_dec.jsonl') if __import__('os').path.exists('/tmp/scores_dec.jsonl') else []):
     g = json.loads(l); addscore('basketball_nba' if 'nba' in g['lg'] else 'basketball_ncaab', g['start'], g['home'], g['away'], g['hs'], g['as'])
 sdf = {lg: pd.DataFrame(v, columns=['start', 'home', 'away', 'hs', 'as', 'bk']).drop_duplicates(['start', 'home', 'away']) for lg, v in scores.items()}
 def find_score(lg, start, home, away):

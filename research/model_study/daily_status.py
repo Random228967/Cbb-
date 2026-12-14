@@ -1,0 +1,47 @@
+"""Daily grading status for all ledgers: record, ROI with 90% CI, CLV vs Pinnacle close. Run from repo root."""
+import json, math, collections, datetime as dt
+def load(f): return json.load(open(f+'.json'))
+def summ(P, label):
+    g=[p for p in P if p.get('status') in ('WIN','LOSS','PUSH')]
+    w=sum(p['status']=='WIN' for p in g); l=sum(p['status']=='LOSS' for p in g)
+    st=[p.get('stake_u') or 1 for p in g]; pnl=[(p.get('pnl') or 0)*(p.get('stake_u') or 1) for p in g]  # ledger pnl is per 1u staked
+    roi=sum(pnl)/sum(st) if g else 0
+    r=[pn/s for pn,s in zip(pnl,st)]
+    sd=(sum((x-roi)**2 for x in r)/max(1,len(r)-1))**.5 if len(r)>1 else 0
+    se=sd/math.sqrt(len(r)) if r else 0
+    clv=[p['pin_clv_ev'] for p in P if isinstance(p.get('pin_clv_ev'),(int,float))]
+    clvs=f"CLV {sum(clv)/len(clv)*100:+.1f}% (n={len(clv)}, {sum(c>0 for c in clv)/len(clv)*100:.0f}% pos)" if clv else "CLV n/a"
+    op=[p for p in P if p.get('status')=='OPEN']
+    print(f"{label:34s} {w}-{l}  pnl {sum(pnl):+.2f}u ROI {roi*100:+.1f}% ±{1.645*se*100:.0f} | {clvs} | open {len(op)}")
+    return op
+now=dt.datetime.now(dt.timezone.utc)
+def stuck(op,label):
+    for p in op:
+        ct=p.get('commence_time')
+        if ct:
+            t=dt.datetime.fromisoformat(ct.replace('Z','+00:00'))
+            if (now-t).total_seconds()>2*86400: print('  STUCK OPEN >2d:',label,p.get('pick_id'),ct)
+ev=load('ev_ledger')['picks']; bc=load('bet_checks')['checks']
+real=[p for p in ev if p.get('bet')]
+def chk(p):
+    k='ev|'+p['pick_id'].replace('ev_','',1); return bc.get(k,{})
+placed=[p for p in real if chk(p).get('placed_at')]
+missing=[p for p in real if chk(p).get('missing_at')]
+countable=[p for p in real if not chk(p).get('missing_at')]
+stuck(summ(countable,'REAL bets (excl. missing)'),'ev')
+summ(placed,'  ticked placed')
+print('  real bets flagged missing:',len(missing))
+summ([p for p in ev if not p.get('bet')],'ev shadow/non-bet')
+summ([p for p in ev if p.get('agree_rule') or p.get('both_agree')],'ev AGREE-tagged')
+for lg in sorted(set(p['league'] for p in ev)): summ([p for p in ev if p['league']==lg],'  ev '+lg)
+for f in ['ev_pin_ledger','ev_pass_ledger','ev_testbooks_ledger','deriv_ledger','props_ledger','fp_ledger']:
+    P=load(f)['picks']; stuck(summ(P,f),f)
+fp=load('fp_ledger')['picks']
+for sp in ['nba','nfl']:
+    for ls in ['big','small']:
+        summ([p for p in fp if (p.get('sport') or '').lower()==sp and p.get('line_size')==ls],f'  fp {sp} {ls}')
+lt=load('live_tests_ledger')['picks']
+for t in sorted(set(p.get('test') for p in lt)): stuck(summ([p for p in lt if p.get('test')==t],'live '+str(t)),'live')
+d=load('ev_ledger'); print('credits_left',d.get('credits_left'),'last_run',d.get('last_run'))
+for f in ['deriv_ledger','props_ledger','fp_ledger']:
+    x=load(f); print(f,'credits',x.get('credits'),x.get('credits_nfl',''))
