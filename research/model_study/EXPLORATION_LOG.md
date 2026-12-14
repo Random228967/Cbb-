@@ -197,3 +197,6 @@ Running tally before today's second run: ~47 looks (X1-X24 families incl. varian
   Hypothesis: the moved/stale group has higher CLV and ROI > 0 in BOTH train and holdout. 2 variants.
 - Y3 Pinnacle limit as an anchor-quality signal (ev_pin_ledger / ev_pass_ledger picks with pin limit logged): CLV vs Pinnacle close
   is higher when Pinnacle's limit at log time is >= the league median than below it. Early read only (n ~60), 1 variant per ledger.
+- Y4 AGREE time-sensitivity (same data as Y1; AGREE = >= 2% over Pinnacle AND >= 1% over other US median, NCAAB only):
+  hypothesis (a) fewer than half of AGREE prices are still AGREE 3 h later (act fast); (b) the ones that disappear had HIGHER CLV
+  than the ones that stayed (books fix real edges; edges that linger are Pinnacle noise). Train/holdout as Y1. 1 variant.
