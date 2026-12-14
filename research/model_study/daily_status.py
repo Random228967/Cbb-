@@ -58,3 +58,16 @@ for f in ['ev_ledger','ev_pin_ledger']:
                 [round(p['pin_clv_ev'],3) for p in a if p['avail'] and isinstance(p.get('pin_clv_ev'),(int,float))][:20])
     L=[p for p in P if isinstance(p.get('pin_limit') or (p.get('pin') or {}).get('limit'),(int,float))]
     if L: print(f'{f} picks with Pinnacle limit logged: {len(L)}')
+# Alt-line paper test (Dec 14): bought alt rungs on AGREE picks. Kill rule: after 20 picks, median +1.5..+4.5 rung edge < 1% while main >= 2%.
+if os.path.exists('alt_ledger.json'):
+    A=load('alt_ledger'); R=A.get('rows',[])
+    def rung_edge(r,lo,hi):
+        v=[(x.get('pin_ev') if x.get('pin_ev') is not None else x.get('ev')) for x in r['ladder'] if lo<=x['bought']<=hi]
+        v=[x for x in v if isinstance(x,(int,float))]; return sorted(v)[len(v)//2] if v else None
+    me=[rung_edge(r,0,0.4) for r in R]; be=[rung_edge(r,1.5,4.5) for r in R]
+    me=[x for x in me if x is not None]; be=[x for x in be if x is not None]
+    med=lambda v: sorted(v)[len(v)//2] if v else None
+    print(f"alt paper test: {len(R)} picks ({sum(r['status']=='GRADED' for r in R)} graded) | median main edge {med(me)} | median +1.5..+4.5 edge {med(be)} | credits {A.get('credits')}")
+    for b in (0,2,4,6):
+        g=[x for r in R if r['status']=='GRADED' for x in r['ladder'] if abs(x['bought']-b)<1.01 and x.get('res') in ('WIN','LOSS')]
+        if g: print(f"   bought ~{b}: {sum(x['res']=='WIN' for x in g)}-{sum(x['res']=='LOSS' for x in g)} pnl {sum(x['pnl'] for x in g):+.2f}u")

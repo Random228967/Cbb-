@@ -1,0 +1,35 @@
+# PAPER TEST ONLY (Dec 14 2026): bought alt lines on AGREE picks (auto/alt_test.mjs). No bets, no alerts. <= 6 Odds API credits/day.
+name: Alt-line paper test
+on:
+  schedule:
+    - cron: '10,40 15-23,0-3 * * *'   # every 30 min, ~10 AM - 11 PM ET (scan picks logged in the last 90 min)
+    - cron: '35 9 * * *'              # ~4:35 AM ET grade (after the scanner graded the night's games)
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'scan or grade', required: true, default: 'scan' }
+permissions:
+  contents: write
+concurrency: { group: alt-test, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Run
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          MODE: ${{ inputs.mode || (github.event.schedule == '35 9 * * *' && 'grade' || 'scan') }}
+        run: node auto/alt_test.mjs
+      - name: Save
+        run: |
+          [ -f alt_ledger.json ] || exit 0
+          git config user.name "alt-test" && git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            cp alt_ledger.json /tmp/a.json
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/a.json alt_ledger.json
+            git add alt_ledger.json && (git commit -q -m "Alt-line paper test" || exit 0)
+            git push -q origin HEAD:main && break; sleep $((RANDOM % 20 + 5))
+          done

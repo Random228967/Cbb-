@@ -279,3 +279,11 @@ A1 result (5 games, 10 credits, DK + FD, 680 alt prices; EV vs Pinnacle no-vig m
 buying 4-6 pts -5.1% / -3.0%; buying 7+ -3.0% / -2.9%; SELLING points is far worse (-9% to -22%). (A normal model said the same,
 more strongly.) -> Hypothesis FALSE: at DK/FD, bought points cost about the same hold as the main line. So an AGREE edge may carry
 into a safer alt leg (higher win rate, similar EV%) -> candidate paper test, pending AI critiques. Caveat: 5 games, one moment.
+A1 critiques: Gemini Pro ("5 games is useless; alt hold usually large; check with a push chart, halt API spending"), Nemotron
+("calibrate against Pinnacle's OWN alt ladder first"), Muse ("price-test, don't outcome-test: log the alt ladder at alert time;
+kill if median bought-rung edge < 1% while the main edge >= 2%"). Follow-up, model-free (Pinnacle's own alt no-vig at the same line,
+same 5 games): DK/FD bought 1-3 pts NBA -3.7% vs main -4.7% (n=19 vs 18); NCAAB -6.3% vs -4.6% (n=3 vs 8). Pinnacle's own alt hold
+~3.3% NBA / 4.4% NCAAB, flat with distance. -> NBA alts look no worse than the main line; NCAAB maybe ~1.5% worse (tiny n).
+DECISION: PAPER TEST "alt-line carry-over" (auto/alt_test.mjs, alt-test.yml, alt_ledger.json; <= 6 credits/day; never alerts):
+on each AGREE pick (spread/total, NCAAB/NBA) log the book's alt ladder + Pinnacle's own ladder; pre-registered kill rule = Muse's
+(after 20 picks). Verified offline with a mocked Odds API response built from today's real ladder (scan + grade correct).
