@@ -1,0 +1,36 @@
+# PAPER TEST added Dec 14, 2026 by the research run (never bets, never alerts): EPL 3-way prices at DK/FD/Fanatics vs Pinnacle.
+# Budget: 1 Odds API credit per scan, cap 3/day (SOCCER_DAY_CAP), stops at the 3,000-credit floor. Grading is free (ESPN + our Pinnacle archive).
+name: Soccer paper test (EPL)
+on:
+  schedule:
+    - cron: '40 15 * * *'   # 10:40 AM ET scan
+    - cron: '40 0 * * *'    # 7:40 PM ET scan
+    - cron: '40 9 * * *'    # 4:40 AM ET grade
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'scan or grade', required: true, default: 'scan' }
+permissions:
+  contents: write
+concurrency: { group: soccer-test, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Run
+        env:
+          MODE: ${{ inputs.mode || (github.event.schedule == '40 9 * * *' && 'grade' || 'scan') }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: node auto/soccer_test.mjs
+      - name: Save
+        run: |
+          git config user.name "soccer-test" && git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            cp soccer_ledger.json /tmp/s.json
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/s.json soccer_ledger.json
+            git add soccer_ledger.json; (git commit -q -m "soccer test" || exit 0)
+            git push -q origin HEAD:main && break; sleep $((RANDOM % 20 + 5))
+          done
