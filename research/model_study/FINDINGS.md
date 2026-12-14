@@ -74,15 +74,17 @@ NBA early-season totals (direction flips by season), Kalshi (tracks Pinnacle; MD
 - Not testable with stored data: halves pricing (live halves test logged 1 pick since Dec 12 at ~130 credits/day -> review its credit use), live overreaction, derivative lag, SGP correlation, Asian books. Not used on principle: beards/proxy accounts, decoy line moves, parlays to dodge limits, poison pills.
 
 ## Dec 14, 2026: first exploration run (details: EXPLORATION_LOG.md; scripts research/strategy_tests/t_epl*.py, t_layoff.py, t_nhl_pl.py, t_wind_fc.py)
-Credits: this run spent 1 (soccer paper-test check scan). Yesterday (Dec 13 ET) the account used ~573 credits (11,193 -> 10,620), ~541 of them
+Credits: this run spent 31 (30 research: EPL historical snapshots; 1 soccer paper-test check scan). Yesterday (Dec 13 ET) the account used ~573 credits (11,193 -> 10,620), ~541 of them
 paper tests before their caps were lowered (FP 328, halves 133, props 80); with today's caps expect ~200-250/day. The month started at ~11,195
 credits (not 20,000), so with the 3,000 floor the real budget to ~Jan 13 is ~250/day, not 330.
 - NFL wind rule re-tested on archived FORECASTS (what the live rule uses), 2022-26: forecast >= 10 mph or gusts >= 25 -> unders 63.0% (n=216)
   vs actual wind 61.8% (n=251). Day-ahead forecast (24 h) as good as same-day. But 2024-26 only ~54-55% (2024: 45%) -> near break-even at
   -125 (55.6%). Watch live CLV; consider asking for -115 or better (user's call).
 - NFL wind teaser legs (Under +6): 76-79% per leg, no win-rate gain over the straight under. Parked.
-- EPL soccer: FanDuel/Fanatics opening prices that beat other books' opens by 3%+ beat the later market by +6..+11% (DK negative), but SBR
-  openers aren't simultaneous (AI critique). Same idea at the CLOSE lost -46% (n=77). -> paper test soccer_test.mjs vs Pinnacle, 1 credit/scan.
+- EPL soccer: FanDuel/Fanatics opening prices that beat other books' opens by 3%+ beat the later market by +6..+11% in SBR data, but SBR
+  openers aren't simultaneous (AI critique). Kill-check with 3 same-moment Odds API snapshots (30 credits): 0 of 450 DK/FD/Fanatics prices
+  beat Pinnacle by 2%+ (means -5.5..-6.5%). Same idea at the close lost -46% (n=77). -> FAILED; the soccer paper test stays only as a
+  2-credit/day tripwire until Dec 28.
 - Ruled out: NBA altitude overs (season-to-season noise; closed), EPL draws, EPL price buckets, NCAAB long-layoff unders, NHL puck line vs ML,
   NFL cold/wet calm-wind unders, AGREE split by Pinnacle's last move.
 - Caesars vs BetRivers: BetRivers better in backtest (+13.9% n=110 vs +4.6% n=101) and live test (5-3 vs 2-5); not significant. Lean BetRivers.

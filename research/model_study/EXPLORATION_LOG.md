@@ -140,3 +140,9 @@ At ~40 looks, expect ~2 false "passes" at z~2. Nothing below is accepted on z al
   X20 result: rematch unders 47.1% (n=227) / 44.3% (n=158) -> FAIL; first-game loser covers 50.2% / 52.2% -> FAIL.
   Post-hoc only (NOT pre-registered, do not act): the mirror, rematch OVERS, was 52.9% / 55.7%. Lead for fresh data only: re-check on
   the remaining 2026 season + 2027 before anything else (expect noise).
+- X1 follow-up (06:05 ET), the agreed kill-check, 30 credits: 3 Odds API historical EPL snapshots (Tuesdays 17:00Z Oct 27, Nov 3, Nov 24 2026;
+  61 events, data research/data/epl_oddsapi_snapshots_2026.jsonl, script t_epl_same_moment.py). Same-moment edge vs Pinnacle no-vig:
+  DraftKings mean -6.4% (max -2.7%), FanDuel -6.5% (max -0.6%), Fanatics -5.5% (max +0.5%); 0 of 450 prices >= +2% (BetRivers had one +15.8%
+  outlier). Today's live paper scan: 0 of 96. -> The SBR "FanDuel/Fanatics opener" edge is essentially a timing artifact: at any fixed
+  moment these books sit ~6% (the vig) below Pinnacle. VERDICT: X1 FAILED its kill-check. Paper test kept only as a 2-credit/day tripwire for
+  posting-moment openers; retire it on Dec 28 if it has logged < 5 picks.

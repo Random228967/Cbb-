@@ -26,11 +26,12 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
   FantasyPros NBA big-line 5-0, small-line 3-6, NFL 0-2.
 
 ## Open threads (pick up here)
-1. EPL soccer PAPER TEST (new Dec 14): auto/soccer_test.mjs + .github/workflows/soccer-test.yml -> soccer_ledger.json. Scans 10:40 AM and
+1. EPL soccer paper test / tripwire (new Dec 14): auto/soccer_test.mjs + .github/workflows/soccer-test.yml -> soccer_ledger.json. Scans 10:40 AM and
    7:40 PM ET (1 credit each, cap 3/day), grades 4:40 AM ET (ESPN scores + Pinnacle close from our odds-data archive -> pin_clv_ev).
    Logs DK/FD/Fanatics prices >= 2% over Pinnacle no-vig (tag agree = also >= 1% over other US books). First scan: 21 events, 0 logged.
-   Next: check it logs/grades; judge on CLV vs Pinnacle close by book (expect FD/Fanatics positive, DK not) after ~50 picks. If nothing
-   ever logs in 2 weeks, widen to 1.5% or add earlier scans (openers ~6-8 days out); if CLV <= 0 after 50, retire it.
+   The idea FAILED its kill-check the same day (same-moment snapshots: 0 of 450 prices >= 2% over Pinnacle), so this is only a cheap
+   tripwire for posting-moment openers. Retire it (delete workflow + script, keep ledger) on Dec 28 if < 5 picks logged. Grader verified
+   offline with a mocked fetch (WIN/pnl/pin_clv_ev correct).
 2. NFL wind real bets (and queue f): archived-forecast backtest passes overall (63%, n=216) but 2024-26 ~54-55% at close vs 55.6% break-even at -125.
    For every live wind bet record DK price, DK close, Pinnacle close and actual wind (CLV is the early judge). If live CLV <= 0 after ~15
    bets, propose tightening to -115 or better / 12+ mph. Data: research/data/nfl_wind_forecasts_2022_26.jsonl, script t_wind_fc.py.
