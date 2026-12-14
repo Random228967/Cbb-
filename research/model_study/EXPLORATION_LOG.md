@@ -167,3 +167,8 @@ fix (nhl_goalie starter source), 1 cheap tripwire. Pass rate is what an efficien
   despite +6.4% CLV): every grade is correct; bad night, not a bug.
 - Wong teaser dog legs (+1.5/+2.5 teased 6), current 2026 season from ESPN closes: 79.5% (n=39); every season 2018-26 72-81%. Still holding;
   break-even 73.85%/leg at -120. (nfl_teaser live test has 1 leg; ~3 qualifying legs a week is normal.)
+- Pin-led reality check (06:22 ET) after Gemini's critique ("feed latency / phantom CLV: the price may never have been there"):
+  of the pin-led picks the scanner actually live-checked at the book, only 2 were really available ("verified") and 10 were "does not offer"
+  (+6 more blocked for a 3-pt line gap). So most pin-led prices are stale/phantom feed lines, and their +5% CLV is mostly unexecutable.
+  -> The "propose ½u pin-led bets at 100 graded" plan is CANCELLED. If ever revisited, judge ONLY verified picks (needs the scanner to
+  live-check pin-led candidates, a scanner change the user must approve).

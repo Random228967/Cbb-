@@ -94,5 +94,6 @@ paper tests before their caps were lowered (FP 328, halves 133, props 80); with 
   paper but 2024-26 is near break-even; parked until live wind bets show CLV.
 - More ruled out (Gemini Pro brainstorm, pre-registered): NFL heat unders, CFB static-line home dogs, NHL split-opening-total unders, AGREE by slate size.
 - nhl_goalie paper test now also uses DailyFaceoff confirmed starters (ESPN confirmed both starters too rarely to log anything).
-- Pin-led ledger: live CLV keeps 78% of the estimated edge (n=56) vs ~15% in history; history's snapshot "close" is unreliable < 3 h out.
+- Pin-led ledger: CLV +5% vs both Pinnacle and US closes (n=51) looked like the strongest group, but of the pin-led picks the scanner live-
+  checked only 2 were really at the book (10 'does not offer'): mostly phantom feed prices. Not a bet candidate (Gemini flagged it).
 - Tooling: auto/ai_models.mjs now times out a hung free model after 150 s (one hung model used the whole 15-min job today).
