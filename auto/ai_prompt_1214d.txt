@@ -1,0 +1,8 @@
+Skeptical reviewer, max 250 words: is this a real betting edge or an artifact? Name the most likely artifact and one check to expose it.
+A scanner logs "Pinnacle-led" picks: a DraftKings/FanDuel/Fanatics price that beats Pinnacle's no-vig price by 5%+ while the other US books'
+median disagrees (would not call it +EV). Logged a median 4.6 h before tip (mostly college basketball, some NBA), Dec 10-14 2026.
+Live results: 61 picks (~15/day on full slates), 29-29 graded, ROI -4% (90% CI +-21%). Closing-line value of the logged price:
+vs Pinnacle's true closing no-vig +5.1% (n=51), vs the US-consensus closing no-vig +4.8% (80% positive). Pinnacle kept 78% of the logged edge.
+History (Odds API snapshots 4x/day, Jan-Mar 2026): same rule n=96, ROI -9.5% (+-10), CLV vs the last snapshot before tip +0.9%; but that
+"close" is a 4x/day snapshot, and for games within 3 h of the snapshot the CLV is mechanical. Proposal under consideration: at 100 graded,
+if CLV vs both closes stays >= +3%, bet these at 1/2 unit.
