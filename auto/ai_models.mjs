@@ -6,7 +6,11 @@ const T = process.env.GITHUB_TOKEN;
 if (!T) { console.log('AI: no GITHUB_TOKEN'); process.exit(0); }
 const args = (process.env.ARGS || process.argv.slice(2).join(' ')).trim().split(/\s+/).filter(Boolean);
 const H = { authorization: `Bearer ${T}`, accept: 'application/vnd.github+json', 'content-type': 'application/json', 'x-github-api-version': '2022-11-28' };
-const cat = await (await fetch('https://models.github.ai/catalog/models', { headers: H })).json().catch(() => []);
+const cr = await fetch('https://models.github.ai/catalog/models', { headers: H });
+const ctext = await cr.text(); let cat = []; try { cat = JSON.parse(ctext); } catch (e) {}
+if (!Array.isArray(cat) || !cat.length) console.log('AI catalog HTTP', cr.status, ctext.slice(0, 300));
+const FALLBACK = ['openai/gpt-4.1', 'deepseek/deepseek-r1', 'meta/llama-4-maverick-17b-128e-instruct-fp8', 'mistral-ai/mistral-medium-2505', 'xai/grok-3', 'microsoft/phi-4'];
+if (!Array.isArray(cat) || !cat.length) cat = FALLBACK.map((id) => ({ id }));
 const chat = (Array.isArray(cat) ? cat : []).filter((m) => (m.supported_output_modalities || ['text']).includes('text') && !/embed/i.test(m.id));
 if (args[0] === 'list' || !args.length) { console.log('AI models:', chat.map((m) => m.id).join(', ') || JSON.stringify(cat).slice(0, 400)); process.exit(0); }
 const prompt = args[0] === 'test' ? 'Reply with the single word OK.' : fs.readFileSync(`auto/${args[0]}`, 'utf8');
