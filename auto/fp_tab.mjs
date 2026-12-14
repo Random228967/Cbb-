@@ -47,11 +47,17 @@ if (MODE === 'scan') {
   if (OAK) {
     const ev = await (await fetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events?apiKey=${OAK}`)).json();
     const games = (Array.isArray(ev) ? ev : []).filter((g) => { const t = new Date(g.commence_time).getTime(); return t > Date.now() + 15 * 60e3 && t < Date.now() + 10 * 3600e3; });
+    // Dec 14: with the small daily credit cap, fetch each game's props once a day (so later games still get a turn) and keep
+    // earlier rows for games already fetched; before this, a run that hit the cap wrote an empty list and the tab went blank.
+    led.fp_fetched = led.fp_fetched || {}; for (const d of Object.keys(led.fp_fetched)) if (d < day) delete led.fp_fetched[d];
+    const done = (led.fp_fetched[day] ||= []);
     for (const g of games) {
+      if (done.includes(g.id)) continue;
       if (led.credits[day] + 4 > DAY_CAP || (left != null && left < FLOOR)) { console.log('fp: props budget stop'); break; }
       const r = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events/${g.id}/odds?apiKey=${OAK}&bookmakers=${BOOKS}&markets=${Object.keys(MK).join(',')}&oddsFormat=american`);
       left = Number(r.headers.get('x-requests-remaining')); led.credits[day] += Number(r.headers.get('x-requests-last') || 0);
       if (!r.ok) continue;
+      done.push(g.id);
       const j = await r.json();
       for (const [mkey, [field, , k]] of Object.entries(MK)) {
         const by = {};   // player -> line -> book -> {Over, Under}
@@ -81,6 +87,10 @@ if (MODE === 'scan') {
         }
       }
     }
+  }
+  {   // carry over rows for games fetched earlier today that haven't started
+    const fresh = new Set(rows.map((r) => r.event_id));
+    for (const r of read('fp_today.json', {}).rows || []) if (!fresh.has(r.event_id) && new Date(r.commence_time).getTime() > Date.now()) rows.push(r);
   }
   rows.sort((a, b) => b.edge - a.edge);
   // ---- NFL: most accurate analysts vs the props (games in the next 6 hours) ----
