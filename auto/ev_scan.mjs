@@ -168,6 +168,10 @@ function matchPin(G, pgs) {
   if (one.length === 1) { const P = one[0]; return exactHit(P.home, G.an) || exactHit(P.away, G.hn) ? swapP(P) : P; }
   return null;
 }
+// Dec 15 2026 (user-approved): basketball games can't end tied, so the part of a spread move inside (-0.5, +0.5) is worth ~0.
+// Translating a spread across zero with the full slope overstated edges (Pinnacle -1.5 vs +0.5 = ~2.6% real, not 6.6%).
+// effD = the line difference with that zero band removed (spreads only; totals unchanged). Evidence: research/strategy_tests/t_zero_calib.py.
+const effD = (from, to) => { const d = to - from, lo = Math.min(from, to), hi = Math.max(from, to); const ov = Math.max(0, Math.min(hi, 0.5) - Math.max(lo, -0.5)); return Math.sign(d) * (Math.abs(d) - ov); };
 // Pinnacle no-vig probability of side at a given line (basketball translates up to 3 pts; others exact line)
 function pinFair(cfg, mk, P, side, line) {
   const e = P && P[mk]; if (!e) return null;
@@ -177,7 +181,7 @@ function pinFair(cfg, mk, P, side, line) {
   const pA = imp(e[1]) / (imp(e[1]) + imp(e[2]));
   const L = mk === 's' ? (side === 'home' ? line : -line) : line;      // home line / total
   const d = L - e[0]; if (Math.abs(d) > maxDiff + 1e-9) return null;
-  const pa = mk === 's' ? pA + slope * d : pA - slope * d;
+  const pa = mk === 's' ? pA + slope * effD(e[0], L) : pA - slope * d;
   return side === 'home' || side === 'over' ? pa : 1 - pa;
 }
 
@@ -231,7 +235,7 @@ function fairA(cfg, mk, ents, L, skip) {
     const [slope, maxDiff] = cfg[mk];
     const d = L - e[0]; if (Math.abs(d) > maxDiff + 1e-9) continue;
     const p = imp(e[1]) / (imp(e[1]) + imp(e[2]));
-    v.push(mk === 's' ? p + slope * d : p - slope * d);
+    v.push(mk === 's' ? p + slope * effD(e[0], L) : p - slope * d);
   }
   return v.length >= (skip ? MIN_OTHERS : 3) ? { p: median(v), n: v.length } : null;
 }
