@@ -54,16 +54,19 @@ if (MODE === 'scan') {
     for (const g of games) {
       if (done.includes(g.id)) continue;
       if (led.credits[day] + 4 > DAY_CAP || (left != null && left < FLOOR)) { console.log('fp: props budget stop'); break; }
-      const r = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events/${g.id}/odds?apiKey=${OAK}&bookmakers=${BOOKS}&markets=${Object.keys(MK).join(',')}&oddsFormat=american`);
+      const r = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events/${g.id}/odds?apiKey=${OAK}&bookmakers=${BOOKS}&markets=${Object.keys(MK).join(',')}&oddsFormat=american&includeLinks=true&includeSids=true`);   // links: no extra credits (Dec 15, for the app's Make bet button)
       left = Number(r.headers.get('x-requests-remaining')); led.credits[day] += Number(r.headers.get('x-requests-last') || 0);
       if (!r.ok) continue;
       done.push(g.id);
       const j = await r.json();
       for (const [mkey, [field, , k]] of Object.entries(MK)) {
-        const by = {};   // player -> line -> book -> {Over, Under}
+        const by = {}, lk = {};   // player -> line -> book -> {Over, Under}; lk = bet-slip link per player|line|book|side (outcome, else market, else book)
         for (const B of j.bookmakers || []) {
           const m = (B.markets || []).find((x) => x.key === mkey); if (!m) continue;
-          for (const o of m.outcomes || []) if (o.point != null) ((((by[o.description] ||= {})[o.point]) ||= {})[B.key] ||= {})[o.name] = o.price;
+          for (const o of m.outcomes || []) if (o.point != null) {
+            ((((by[o.description] ||= {})[o.point]) ||= {})[B.key] ||= {})[o.name] = o.price;
+            lk[`${o.description}|${o.point}|${B.key}|${o.name}`] = o.link || m.link || B.link || null;
+          }
         }
         for (const [player, lines] of Object.entries(by)) {
           const fp = P.get(pn(player)); if (!fp) continue;
@@ -81,7 +84,8 @@ if (MODE === 'scan') {
             const gap = (mu - L) / Math.max(L, 0.5) * (side === 'Over' ? 1 : -1);
             rows.push({ sport: 'NBA', game: `${g.away_team} @ ${g.home_team}`, commence_time: g.commence_time, event_id: g.id, player, team: fp.team_id, mk: mkey, stat: field, line: L, side, proj: Number(mu.toFixed(1)), minutes: Number(mins.toFixed(1)),
               gap: Number(gap.toFixed(3)), p_model: Number(p.toFixed(3)), p_market: mkt == null ? null : Number((side === 'Over' ? mkt : 1 - mkt).toFixed(3)),
-              best: { book: bk, name: BNAME[bk], price: x[side] }, mine: mine ? { book: mine[0], name: BNAME[mine[0]], price: mine[1][side], edge: Number((p * dec(mine[1][side]) - 1).toFixed(3)) } : null,
+              best: { book: bk, name: BNAME[bk], price: x[side], link: lk[`${player}|${line}|${bk}|${side}`] || null },
+              mine: mine ? { book: mine[0], name: BNAME[mine[0]], price: mine[1][side], edge: Number((p * dec(mine[1][side]) - 1).toFixed(3)), link: lk[`${player}|${line}|${mine[0]}|${side}`] || null } : null,
               edge: Number(edge.toFixed(3)), n_books: Object.keys(books).length });
           }
         }

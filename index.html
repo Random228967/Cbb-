@@ -2969,6 +2969,21 @@
         if (r) nuCheckInfo['fp|' + k] = { row: { event_id: r.event_id, game: r.game, commence_time: r.commence_time, player: r.player, team: r.team, sport: r.sport || (r.pos ? 'NFL' : 'NBA'), mk: r.mk, stat: r.stat, line: r.line, side: r.side, proj: r.proj, edge: r.edge, mine: r.mine || null, best: r.best || null } };
         nuSetCheck('fp|' + k, 'placed_at', t.checked); nuRenderFp();
       });
+      // Dec 15 (user request): "Make bet" button on BIG-line NBA prop cards (line 3+, same cut as the 'big' test group). Opens your book's
+      // bet slip when the odds feed gives a link; otherwise opens the book and copies the player's name to paste into search.
+      function nuFpMakeBet(r) {
+        if (!(Number(r.line) >= 3) || !r.mine) return '';
+        var m = r.mine, slip = !!m.link && m.book !== 'fanatics' && !/onelink\.me|sportsbook\.fanatics\.com\/?$/.test(m.link);
+        var href = slip ? m.link : (NU_HOME[m.book] || m.link || '#');
+        return '<a class="nu-big" style="margin-top:10px;height:48px;font-size:16px" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer"' + (slip ? '' : ' data-fp-copy="' + esc(r.player) + '"') + '>' +
+          (slip ? 'Make bet on ' + esc(m.name) + ' ' + fmtOdds(m.price) : 'Make bet: open ' + esc(m.name) + ' · copies "' + esc(r.player) + '"') + '</a>';
+      }
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('[data-fp-copy]'); if (!a) return;
+        var t = a.getAttribute('data-fp-copy');
+        try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t); } catch (er) {}
+        try { toast('Copied "' + t + '". Paste it into search.'); } catch (er) {}
+      });
       function nuFpUserPlaced(p) { var ck = nuChecks()['fp|' + nuFpKey(p)]; return ck ? !!ck.placed_at : !!p.user_placed; }
       function nuFpGone(r, graded) { return graded[nuFpKey(r)] || Date.now() - new Date(r.commence_time).getTime() > 3.5 * 3600e3; }
       function nuFpResults(L, sport) {
@@ -3037,7 +3052,7 @@
               '<div class="nu-pick" style="font-size:19px">' + esc(r.player) + ' ' + esc(r.side) + ' ' + r.line + ' ' + esc(FP_STAT[r.stat] || r.stat) + '</div>' +
               '<div class="nu-game">' + esc(r.game) + '</div>' +
               '<div class="nu-sub" style="margin-top:6px">FantasyPros projects <b>' + r.proj + '</b> (' + (r.gap * 100).toFixed(0) + '% ' + (r.side === 'Over' ? 'above' : 'below') + ' the line) in ' + r.minutes + ' min · books\' fair chance ' + (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%') + ' vs FantasyPros-based ' + Math.round(r.p_model * 100) + '%</div>' +
-              '<div class="nu-sub" style="margin-top:4px">Best: ' + fmtOdds(r.best.price) + ' ' + esc(r.best.name) + (r.mine ? ' · your books: ' + fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : ' · not at your books') + '</div>' + nuFpBetBox(r) + '</article>';
+              '<div class="nu-sub" style="margin-top:4px">Best: ' + fmtOdds(r.best.price) + ' ' + esc(r.best.name) + (r.mine ? ' · your books: ' + fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : ' · not at your books') + '</div>' + nuFpMakeBet(r) + nuFpBetBox(r) + '</article>';
           }).join('') : '<div class="nu-empty">No NBA props within 10 hours of tip yet.</div>';
           html += nuFpResults(L, 'NBA');
         } else {
