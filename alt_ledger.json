@@ -233,10 +233,234 @@
     }
    ],
    "status": "OPEN"
+  },
+  {
+   "pick_id": "ev_NCAAB_385247_s_away",
+   "league": "NCAAB",
+   "mk": "s",
+   "side": "away",
+   "book": "fanduel",
+   "home": "Duke Blue Devils",
+   "away": "Campbell Fighting Camels",
+   "commence_time": "2026-12-16T00:00:00+00:00",
+   "pick_line": 34.5,
+   "pick_price": -102,
+   "logged_at": "2026-12-15T02:21:08.917Z",
+   "alerted_at": "2026-12-15T02:21:43.443Z",
+   "fetched_at": "2026-12-15T03:44:20.575Z",
+   "pin_main": [
+    {
+     "name": "Campbell Fighting Camels",
+     "price": -116,
+     "point": 33
+    },
+    {
+     "name": "Duke Blue Devils",
+     "price": -102,
+     "point": -33
+    }
+   ],
+   "pin_ladder": [
+    [
+     "Campbell Fighting Camels",
+     33,
+     -116
+    ],
+    [
+     "Duke Blue Devils",
+     -33,
+     -102
+    ],
+    [
+     "Campbell Fighting Camels",
+     33,
+     -116
+    ],
+    [
+     "Campbell Fighting Camels",
+     32,
+     102
+    ],
+    [
+     "Campbell Fighting Camels",
+     32.5,
+     -107
+    ],
+    [
+     "Campbell Fighting Camels",
+     33.5,
+     -129
+    ],
+    [
+     "Campbell Fighting Camels",
+     34,
+     -141
+    ],
+    [
+     "Duke Blue Devils",
+     -33,
+     -102
+    ],
+    [
+     "Duke Blue Devils",
+     -32,
+     -124
+    ],
+    [
+     "Duke Blue Devils",
+     -32.5,
+     -113
+    ],
+    [
+     "Duke Blue Devils",
+     -33.5,
+     107
+    ],
+    [
+     "Duke Blue Devils",
+     -34,
+     116
+    ]
+   ],
+   "fair_mu": -32.58,
+   "ladder": [],
+   "status": "OPEN"
+  },
+  {
+   "pick_id": "ev_NCAAB_393641_t_under",
+   "league": "NCAAB",
+   "mk": "t",
+   "side": "under",
+   "book": "fanduel",
+   "home": "New Mexico State Aggies",
+   "away": "Pacific Tigers",
+   "commence_time": "2026-12-16T01:30:00+00:00",
+   "pick_line": 136.5,
+   "pick_price": -110,
+   "logged_at": "2026-12-15T02:21:08.921Z",
+   "alerted_at": "2026-12-15T02:21:43.443Z",
+   "fetched_at": "2026-12-15T03:44:20.618Z",
+   "pin_main": [
+    {
+     "name": "Over",
+     "price": -116,
+     "point": 135
+    },
+    {
+     "name": "Under",
+     "price": -106,
+     "point": 135
+    }
+   ],
+   "pin_ladder": [
+    [
+     "Over",
+     135,
+     -116
+    ],
+    [
+     "Under",
+     135,
+     -106
+    ],
+    [
+     "Over",
+     135,
+     -116
+    ],
+    [
+     "Over",
+     133,
+     -146
+    ],
+    [
+     "Over",
+     133.5,
+     -138
+    ],
+    [
+     "Over",
+     134,
+     -132
+    ],
+    [
+     "Over",
+     134.5,
+     -124
+    ],
+    [
+     "Over",
+     135.5,
+     -111
+    ],
+    [
+     "Over",
+     136,
+     -105
+    ],
+    [
+     "Over",
+     136.5,
+     101
+    ],
+    [
+     "Over",
+     137,
+     106
+    ],
+    [
+     "Under",
+     135,
+     -106
+    ],
+    [
+     "Under",
+     133,
+     116
+    ],
+    [
+     "Under",
+     133.5,
+     110
+    ],
+    [
+     "Under",
+     134,
+     105
+    ],
+    [
+     "Under",
+     134.5,
+     -101
+    ],
+    [
+     "Under",
+     135.5,
+     -113
+    ],
+    [
+     "Under",
+     136,
+     -120
+    ],
+    [
+     "Under",
+     136.5,
+     -127
+    ],
+    [
+     "Under",
+     137,
+     -134
+    ]
+   ],
+   "fair_mu": 135.46,
+   "ladder": [],
+   "status": "OPEN"
   }
  ],
  "credits": {
-  "2026-12-14": 2
+  "2026-12-14": 6
  },
- "last_run": "2026-12-15T01:42:39.733Z"
+ "last_run": "2026-12-15T03:44:20.618Z"
 }
