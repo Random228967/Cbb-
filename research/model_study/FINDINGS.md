@@ -176,3 +176,5 @@ Credits: research 5 (alt-market kill-check). Dec 14 total (04:35Z -> Dec 15 04:2
 - Real-bet placement delays: median ~14 min after the alert (0.4 to 72 min). The 72-min one (Charleston/Belmont over) was placed after
   Pinnacle had moved against it; it still closed +EV. Executed-price CLV is the right judge (Gemini and Muse both asked for it).
 - Ruled out / untestable: multi-book AGREE (too rare: 4% of bets), favorite spread -> moneyline carry-over (too few favorite AGREE spreads).
+- Dec 15 ~7 AM ET: the user approved the zero-band fix; live in auto/ev_scan.mjs (effD in pinFair and the consensus fairA). A scan-now
+  pass on the new code ran cleanly. Scheduled windows from 6:58 AM ET onward use it.

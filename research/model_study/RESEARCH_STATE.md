@@ -29,9 +29,9 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
   avail_at, avail_note; <= 6 credits/day). Confirmed working Dec 15 (daily_status prints it).
 
 ## PENDING PROPOSALS (need the user's yes)
-- P1 (new Dec 15, from Z6): zero-crossing "trim" in the scanner's spread translation (pinFair() + consensus, NCAAB/NBA): don't credit
-  the part of a line move inside (-0.5, +0.5). One-line change; drops ~16% of AGREE bets (the phantom ones). Evidence: FINDINGS Dec 15.
-  If approved: also re-grade CLV of logged zero-crossing picks with the trim, and rerun the AGREE backtest (hyp.py/grid.py) with it.
+- P1 APPROVED + LIVE Dec 15 ~12:07 UTC (commit d40e930): auto/ev_scan.mjs effD() removes the (-0.5,+0.5) band when translating
+  NCAAB/NBA spreads (pinFair + fairA). Verified: scan-now pass clean. Follow-ups: re-grade CLV of logged zero-crossing picks with the
+  trim; rerun the AGREE backtest (hyp.py/grid.py, hb.py translation) with it; expect ~16% fewer AGREE spread alerts.
 - P2 (Dec 14): suppress ½u "small" consensus-only alerts while the Pinnacle feed is failing.
 
 ## Open threads (pick up here)
