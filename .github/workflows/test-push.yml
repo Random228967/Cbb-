@@ -1,0 +1,21 @@
+# Manual test of the phone alert channel (ntfy). Sends one discreet test push. Never places bets.
+name: Test push
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Send test push
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          TOPIC="${NTFY_TOPIC:-$(jq -r .ntfy_topic auto/notify.json)}"
+          echo "topic set: $([ -n "$TOPIC" ] && echo yes || echo no)"
+          CODE=$(curl -s -o /dev/null -w "%{http_code}" -H "Title: Message" -H "Click: https://random228967.github.io/Cbb-/" -d "Test. Tap to open Deep Edge." "https://ntfy.sh/$TOPIC")
+          echo "ntfy response: $CODE"
+          test "$CODE" = "200"
