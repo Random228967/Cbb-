@@ -1,19 +1,23 @@
 # PAPER TEST ONLY (Dec 14 2026): bought alt lines on AGREE picks (auto/alt_test.mjs). No bets, no alerts. <= 6 Odds API credits/day.
+# Dec 15: GitHub started the 30-min schedule only every ~1.5-2 h, so ladders were fetched 45-80 min after the alert (edge already gone).
+# Now it runs in long windows (same self-healing pattern as the scanner): every 3 min it re-reads ev_ledger.json from main and
+# fetches the ladder for any new AGREE pick. The free /events call is the only call when there is no new pick (0 credits).
 name: Alt-line paper test
 on:
   schedule:
-    - cron: '10,40 15-23,0-3 * * *'   # every 30 min, ~10 AM - 11 PM ET (scan picks logged in the last 90 min)
+    - cron: '12,42 14-23,0-3 * * *'   # long windows ~10 AM - 11:45 PM ET
     - cron: '35 9 * * *'              # ~4:35 AM ET grade (after the scanner graded the night's games)
   workflow_dispatch:
     inputs:
       mode: { description: 'scan or grade', required: true, default: 'scan' }
+      minutes: { description: 'Window length for scan (minutes)', required: false, default: '330' }
 permissions:
   contents: write
 concurrency: { group: alt-test, cancel-in-progress: false }
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -22,14 +26,28 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           MODE: ${{ inputs.mode || (github.event.schedule == '35 9 * * *' && 'grade' || 'scan') }}
-        run: node auto/alt_test.mjs
-      - name: Save
         run: |
-          [ -f alt_ledger.json ] || exit 0
           git config user.name "alt-test" && git config user.email "actions@users.noreply.github.com"
-          for i in 1 2 3 4 5; do
+          save() {
+            [ -f alt_ledger.json ] || return 0
             cp alt_ledger.json /tmp/a.json
-            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/a.json alt_ledger.json
-            git add alt_ledger.json && (git commit -q -m "Alt-line paper test" || exit 0)
-            git push -q origin HEAD:main && break; sleep $((RANDOM % 20 + 5))
+            for i in 1 2 3 4 5; do
+              git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/a.json alt_ledger.json
+              git add alt_ledger.json && (git commit -q -m "Alt-line paper test" || return 0)
+              git push -q origin HEAD:main && return 0; sleep $((RANDOM % 20 + 5))
+            done
+          }
+          if [ "$MODE" = "grade" ]; then node auto/alt_test.mjs; save; exit 0; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            NOW=$(( 10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M) ))
+            { [ $NOW -ge 600 ] && [ $NOW -lt 1420 ]; } || { echo "Outside hours; skipping."; exit 0; }
+          fi
+          END=$(( $(date +%s) + ${{ inputs.minutes || '330' }} * 60 ))
+          MID=$(( $(TZ=America/New_York date -d 'today 23:45' +%s) )); [ $MID -lt $END ] && END=$MID
+          while [ $(date +%s) -lt $END ]; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node auto/alt_test.mjs | grep -v "0 candidate picks" || true
+            # commit only when a row was added (the scan rewrites last_run every pass)
+            if node -e "const a=require('./alt_ledger.json'),b=JSON.parse(require('child_process').execSync('git show HEAD:alt_ledger.json'));process.exit(a.rows.length!==b.rows.length||JSON.stringify(a.credits)!==JSON.stringify(b.credits)?0:1)"; then save; fi
+            sleep 180
           done

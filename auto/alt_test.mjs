@@ -13,6 +13,9 @@ const env = process.env, K = env.ODDS_API_KEY, MODE = env.MODE || 'scan';
 const FILE = 'alt_ledger.json', DAY_CAP = Number(env.ALT_DAY_CAP || 6), FLOOR = Number(env.ALT_FLOOR || 3000);
 const OA = { NCAAB: 'basketball_ncaab', NBA: 'basketball_nba' };
 const BOOK = { draftkings: 'draftkings', fanduel: 'fanduel', fanatics: 'fanatics' };
+// Dec 15 kill-check (markets endpoint, 4 NCAAB games): the Odds API exposes NO alternate_spreads/totals for FanDuel or Fanatics in NCAAB
+// (DK and Pinnacle yes; NBA all three). Those picks would cost 2 credits for an empty ladder, so skip them.
+const NO_ALTS = { NCAAB: new Set(['fanduel', 'fanatics']) };
 const SD = { NCAAB: { s: 11.0, t: 17.0 }, NBA: { s: 12.0, t: 18.0 } };
 const imp = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100)), dec = (o) => (o > 0 ? 1 + o / 100 : 1 + 100 / -o);
 const Phi = (x) => { const t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989423 * Math.exp(-x * x / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; };
@@ -28,7 +31,7 @@ let changed = false;
 if (MODE === 'scan') {
   const day = etDay(); let used = led.credits[day] || 0, left = null;
   const now = Date.now();
-  const cands = ev.filter((p) => (p.agree_rule || p.both_agree || p.alerted_at) && ['s', 't'].includes(p.mk) && OA[p.league] && BOOK[p.book] && p.status === 'OPEN'
+  const cands = ev.filter((p) => (p.agree_rule || p.both_agree || p.alerted_at) && ['s', 't'].includes(p.mk) && OA[p.league] && BOOK[p.book] && !NO_ALTS[p.league]?.has(p.book) && p.status === 'OPEN'
     && !have.has(p.pick_id) && new Date(p.commence_time).getTime() > now + 10 * 60e3 && now - new Date(p.alerted_at || p.logged_at).getTime() < 90 * 60e3);
   console.log(`alt test: ${cands.length} candidate picks, credits today ${used}/${DAY_CAP}`);
   const evCache = {};
@@ -78,6 +81,7 @@ if (MODE === 'scan') {
       .filter((x) => x.bought >= -0.01 && x.bought <= 10.01).sort((a, b) => a.bought - b.bought);
     led.rows.push({ pick_id: p.pick_id, league: p.league, mk: p.mk, side: p.side, book: p.book, home: p.home, away: p.away, commence_time: p.commence_time,
       pick_line: Number(p.line), pick_price: Number(p.price), logged_at: p.logged_at, alerted_at: p.alerted_at || null, fetched_at: new Date().toISOString(),
+      lag_min: Math.round((Date.now() - new Date(p.alerted_at || p.logged_at).getTime()) / 6e4),
       pin_main: pin || null, pin_ladder: pinAll.map((x) => [x.name, x.point, x.price]), fair_mu: fairMu && Number(fairMu.toFixed(2)), ladder, status: 'OPEN' });
     console.log(`logged ${p.pick_id}: ${ladder.length} rungs`);
   }

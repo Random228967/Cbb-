@@ -305,3 +305,17 @@ D results (scripts research/ownline/test_d.py + checks):
 Day tally (this session): O1-O5, K5, P1, A1, D1-D4 = ~25 looks; 0 new bettable edges; 1 paper test (alt carry-over).
 Scoreboard of idea KINDS so far: situational angles 0 for ~50; own score model 0 for 5; derived-market pricing 0 for 4 (books
 consistent); timing/latency: real but already captured by AGREE; structural "both anchors agree" (AGREE) remains the only winner.
+
+## 2026-12-15 (daily run, 04:55 ET) — execution timing + multi-book AGREE
+Running tally before today: ~79 looks (X, Y, O, K, P, A, D families). Hypotheses below written BEFORE computing.
+- Z1 GAP LIFETIME (tick data, Dec 14-15, test-only collector, 0 credits): an AGREE-size gap (US book price >= 2% over Pinnacle no-vig at
+  the same moment AND >= 1% over the other US books' median; NCAAB/NBA/NHL spreads, totals, MLs; lines translated as in hb.py) at
+  DK/FD/Fanatics lasts a MEDIAN of < 15 minutes (3-min grid), i.e. about as long as the user's median alert-to-bet delay (~13-16 min on
+  the 6 real bets that have a placed time). Descriptive (1.5 days of ticks); no betting decision from it; first proper read ~Dec 28.
+  Also: the cost of the delay on real bets = Pinnacle-based EV at alert vs at the placed time (where ticks cover it).
+- Z3 MULTI-BOOK AGREE (hist_cands, Odds API snapshots; train Jan-Mar 2026, holdout Nov-Dec 2026): when 2+ target books qualify for AGREE
+  on the same game/market/side in the same snapshot, the edge is less real (Pinnacle tends to move toward the US books, Dec 14 finding)
+  -> CLV vs Pinnacle close and ROI are LOWER than when exactly 1 book qualifies. Pass = lower CLV in both train and holdout AND the
+  1-book group's ROI higher in both. One variant. If it holds: informative only (a filter would cut volume; needs his yes anyway).
+- Z4 KILL-CHECK (5 credits): the alt paper test logged 0 rungs on both FanDuel picks. Hypothesis: the Odds API exposes no
+  alternate_spreads/alternate_totals for FanDuel NCAAB (so the test can only use DK/Fanatics there), not a parsing bug.
