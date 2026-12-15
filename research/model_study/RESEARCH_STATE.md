@@ -28,6 +28,10 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
 - ev / pass / test-books picks store pin_limit; up to 8 new shadow picks per run get an availability check (avail, avail_price,
   avail_at, avail_note; <= 6 credits/day). Confirmed working Dec 15 (daily_status prints it).
 
+## Standing permission (user, Dec 15)
+- "Just fix it on your own going forward": clear bugs, INCLUDING pricing-math bugs in the live scanner, are fixed directly (back with
+  data, verify with ev-scan-now, log + report). New strategies/thresholds/markets/stakes/hours still need his yes.
+
 ## PENDING PROPOSALS (need the user's yes)
 - P1 APPROVED + LIVE Dec 15 ~12:07 UTC (commit d40e930): auto/ev_scan.mjs effD() removes the (-0.5,+0.5) band when translating
   NCAAB/NBA spreads (pinFair + fairA). Verified: scan-now pass clean. Follow-ups: re-grade CLV of logged zero-crossing picks with the
@@ -56,7 +60,9 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
    For every live wind bet record DK price, DK close, Pinnacle close and actual wind (CLV is the early judge). If live CLV <= 0 after ~15
    bets, propose tightening to -115 or better / 12+ mph. Data: research/data/nfl_wind_forecasts_2022_26.jsonl, script t_wind_fc.py.
 3. Halves/team totals test (rewritten Dec 13): 1 graded. First read at ~50 graded.
-4. FantasyPros NBA big vs small line: 5-0 vs 3-6 (n=14). Re-read at 50 and 100. NFL 0-2.
+4. FantasyPros NBA (checked Dec 15: working; scans 10:40 AM / 2:40 PM / 5:40 PM ET, GitHub often starts them 1-1.5 h late; 35-credit
+   daily cap usually spent by the first scan, later scans reuse it; 1 Haliburton Dec 13 + 1 Sengun Dec 14 row ungraded = no box-score line,
+   auto-VOID after 48 h -> confirm next run). Big vs small line: 5-0 vs 3-6 (n=14). Re-read at 50 and 100. NFL 0-2.
 5. Pin-led ledger: CLV looks strong (+5% vs Pinnacle and US closes, n=51) BUT of pin-led picks the scanner live-checked, only 2 were
    really at the book and 10 were 'does not offer' -> mostly phantom/stale feed prices. Proposal plan CANCELLED Dec 14. Only revisit with
    CLV on live-verified picks (would need a scanner change = user approval).
