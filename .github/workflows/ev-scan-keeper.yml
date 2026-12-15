@@ -1,0 +1,29 @@
+# Keeps one scanner window running and exactly one queued behind it (no gaps, no cancelled runs).
+name: Scanner keeper
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: cbb-ev-keeper
+  cancel-in-progress: false
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Queue a scan window if none is waiting
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          NOW=$(( 10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M) ))
+          if ! { [ $NOW -ge 418 ] && [ $NOW -lt 1425 ]; }; then echo "Outside scan hours ($(TZ=America/New_York date +%H:%M) ET); nothing to queue."; exit 0; fi
+          RUNS=$(gh api "repos/${{ github.repository }}/actions/workflows/ev-scan.yml/runs?per_page=30" --jq '[.workflow_runs[] | .status] | map(select(. == "queued" or . == "pending" or . == "waiting" or . == "requested")) | length')
+          ACTIVE=$(gh api "repos/${{ github.repository }}/actions/workflows/ev-scan.yml/runs?per_page=30" --jq '[.workflow_runs[] | select(.status == "in_progress")] | length')
+          echo "running=$ACTIVE waiting=$RUNS"
+          if [ "$RUNS" -ge 1 ]; then echo "A window is already waiting; nothing to do."; exit 0; fi
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/ev-scan.yml/dispatches" -f ref=main -f 'inputs[gated]=1'
+          echo "queued a scan window"
