@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T02:34:45.995Z",
+ "updated_at": "2026-12-15T17:15:25.799Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -155,6 +155,37 @@
    "matchup": "Pacific Tigers @ New Mexico State Aggies",
    "commence_time": "2026-12-16T01:30:00+00:00",
    "pick_id": "ev_NCAAB_393641_t_under"
+  },
+  "fp|e57194a2289b9f9bbc6466242a468a0b|Devin Vassell|Over|12.5|player_points": {
+   "placed_at": "2026-12-15T17:15:24.409Z",
+   "updated_at": "2026-12-15T17:15:24.409Z",
+   "row": {
+    "event_id": "e57194a2289b9f9bbc6466242a468a0b",
+    "game": "San Antonio Spurs @ Cleveland Cavaliers",
+    "commence_time": "2026-12-16T01:11:00Z",
+    "player": "Devin Vassell",
+    "team": "SAS",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 12.5,
+    "side": "Over",
+    "proj": 15,
+    "edge": 0.277,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -108,
+     "edge": 0.266,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634040858&selectionId=38295529"
+    },
+    "best": {
+     "book": "betrivers",
+     "name": "BetRivers",
+     "price": -106,
+     "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754386?coupon={pickType}|4458168793|{wagerAmount}"
+    }
+   }
   }
  }
 }
