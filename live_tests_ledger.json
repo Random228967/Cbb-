@@ -38,9 +38,13 @@
    "backup_goalie": "Kevin Lankinen (11 of 35 starts)",
    "other_goalie": "Yaroslav Askarov (23 of 36 starts)",
    "logged_at": "2026-12-14T19:50:52.057Z",
-   "status": "OPEN",
-   "pnl": 0
+   "status": "WIN",
+   "pnl": 0.4587,
+   "score": "2-5",
+   "close_price": -218,
+   "clv_ev": -0.0409,
+   "graded_at": "2026-12-15T10:52:08.732Z"
   }
  ],
- "updated_at": "2026-12-15T03:05:13.561Z"
+ "updated_at": "2026-12-15T10:52:08.732Z"
 }
