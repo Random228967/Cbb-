@@ -44,7 +44,27 @@
    "close_price": -218,
    "clv_ev": -0.0409,
    "graded_at": "2026-12-15T10:52:08.732Z"
+  },
+  {
+   "pick_id": "nhl_goalie_401892933",
+   "test": "nhl_goalie",
+   "sport": "NHL",
+   "event_id": "401892933",
+   "game": "Los Angeles Kings @ Detroit Red Wings",
+   "commence_time": "2026-12-16T00:30Z",
+   "selection": "Los Angeles Kings ML",
+   "side": "away",
+   "price": -108,
+   "book": "DraftKings",
+   "pin_fair": 0.5,
+   "pin_ev": -0.037,
+   "starter_src": "espn/espn",
+   "backup_goalie": "Michal Postava (1 of 32 starts)",
+   "other_goalie": "Darcy Kuemper (19 of 30 starts)",
+   "logged_at": "2026-12-15T19:53:18.846Z",
+   "status": "OPEN",
+   "pnl": 0
   }
  ],
- "updated_at": "2026-12-15T16:57:25.650Z"
+ "updated_at": "2026-12-15T19:53:20.249Z"
 }
