@@ -12,6 +12,7 @@ on:
       gated: { description: 'Only run 6:58 AM - 11:45 PM ET (set by the keeper)', required: false, default: '' }
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: cbb-ev
   cancel-in-progress: false
@@ -32,12 +33,14 @@ jobs:
           DEBUG: ${{ inputs.dry }}
           EV_MIN: ${{ inputs.ev_min || '0.05' }}
           GATED: ${{ inputs.gated }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -n "$DRY_RUN" ]; then FULL=1 node auto/ev_scan.mjs; exit 0; fi
           if [ -n "$GATED" ]; then   # ET clock gate: starts only 6:58 AM - 11:45 PM ET (GitHub often starts scheduled runs late)
             NOW=$(( 10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M) ))
             { [ $NOW -ge 418 ] && [ $NOW -lt 1425 ]; } || { echo "Outside scan hours ($(TZ=America/New_York date +%H:%M) ET); skipping."; exit 0; }
           fi
+          bash auto/queue_next.sh || true   # line up the next window behind this one
           END=$(( $(date +%s) + ${{ inputs.minutes || '340' }} * 60 ))
           MID=$(( $(TZ=America/New_York date -d 'today 23:45' +%s) ))   # stop at 11:45 PM ET
           [ $MID -lt $END ] && END=$MID
