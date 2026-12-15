@@ -68,6 +68,10 @@ if os.path.exists('alt_ledger.json'):
     me=[x for x in me if x is not None]; be=[x for x in be if x is not None]
     med=lambda v: sorted(v)[len(v)//2] if v else None
     print(f"alt paper test: {len(R)} picks ({sum(r['status']=='GRADED' for r in R)} graded) | median main edge {med(me)} | median +1.5..+4.5 edge {med(be)} | credits {A.get('credits')}")
+    # Dec 15: the kill rule counts only rows fetched promptly (lag_min <= 10) whose main rung still had >= 2% edge at fetch
+    V=[r for r in R if isinstance(r.get('lag_min'),(int,float)) and r['lag_min']<=10 and (rung_edge(r,0,0.4) or -1)>=0.02]
+    vb=[x for x in (rung_edge(r,1.5,4.5) for r in V) if x is not None]
+    print(f"  kill-rule rows (lag <= 10 min, main edge >= 2%): {len(V)} of 20 needed | median +1.5..+4.5 edge {med(vb)}")
     for b in (0,2,4,6):
         g=[x for r in R if r['status']=='GRADED' for x in r['ladder'] if abs(x['bought']-b)<1.01 and x.get('res') in ('WIN','LOSS')]
         if g: print(f"   bought ~{b}: {sum(x['res']=='WIN' for x in g)}-{sum(x['res']=='LOSS' for x in g)} pnl {sum(x['pnl'] for x in g):+.2f}u")

@@ -155,3 +155,24 @@ Everything else free (ESPN, SBR, Pinnacle archive, Odds API history already on d
 - META (scoreboard of idea kinds): situational angles ~0/50; own score model 0/5; derived-market pricing 0/4; structural "two anchors
   agree" (AGREE) 1/1 and still the only live winner; timing/latency real but mostly already inside AGREE. Shift effort to execution
   (fills, speed, alt legs) and the minute-level timeline, not more models of the main line.
+
+## Dec 15, 2026 (daily run, 04:55-06:15 ET): a line-translation bug, alt test repaired, injury timeline started
+Credits: research 5 (alt-market kill-check). Dec 14 total (04:35Z -> Dec 15 04:24Z): 180 (10,620 -> 10,440), under the 260/day target.
+- PROTECT: scanner, live tests, collector all ran; no stuck picks; heartbeat fresh; Pinnacle feed back to normal. Real bets 4-3 +1.06u,
+  CLV +3.2% (n=7). "Cancelled" scanner runs are queued duplicates replaced by newer ones (by design), not failures.
+- BUG FOUND (needs the user's yes to fix, live bet logic): our spread translation between different lines uses a constant slope
+  (3.3%/pt NCAAB, 3.0% NBA). Basketball has no ties, so across zero that is wrong: Pinnacle -1.5 vs a book's +0.5 on the same team is
+  worth ~2.6% cover probability, not 6.6%; -0.5 vs +0.5 is worth 0%, not 3.3%. Out of sample (2024-27) the error falls from 3.3 to 1.1
+  probability points with a one-line "trim" (no credit inside -0.5..+0.5). 64% of backtest AGREE spreads were such zero-crossing
+  translations; corrected, 66 of 68 lose their edge (realized 37-29, +6.8% ROI, SE 12% = noise around ~0). Two live AGREE alerts of
+  this kind (Charleston +1, NC State +1 at Fanatics) were blocked by other checks, so no money lost. CLV on such picks is inflated too.
+  PROPOSAL: apply the trim in the scanner (NCAAB/NBA spreads). Effect: ~16% fewer AGREE bets, the ones with no real edge.
+- ALT-LINE PAPER TEST REPAIRED: the Odds API has no alternate lines for FanDuel/Fanatics NCAAB (only DraftKings) -> those picks are
+  skipped (saves credits); GitHub ran the 30-min job only every 1.5-2 h, so ladders were fetched 45-80 min after the alert -> now polls
+  every 3 min in long windows; each row records lag_min. First 3 rows are not usable for the kill rule (edge already gone).
+- NEW PROPRIETARY DATA: the tick collector now logs ESPN injury-report changes (NBA 94, NHL 91, NFL 800 players listed) with our own
+  timestamps, for the news -> line-move timing study, and records tomorrow's odds board after 5 PM ET (evening alerts are often for
+  next-day games). gap_life.py measures how long AGREE-size gaps stay open: first 1.5 days, 5 gaps, median 3 min (n too small).
+- Real-bet placement delays: median ~14 min after the alert (0.4 to 72 min). The 72-min one (Charleston/Belmont over) was placed after
+  Pinnacle had moved against it; it still closed +EV. Executed-price CLV is the right judge (Gemini and Muse both asked for it).
+- Ruled out / untestable: multi-book AGREE (too rare: 4% of bets), favorite spread -> moneyline carry-over (too few favorite AGREE spreads).

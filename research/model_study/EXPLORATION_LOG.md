@@ -319,3 +319,37 @@ Running tally before today: ~79 looks (X, Y, O, K, P, A, D families). Hypotheses
   1-book group's ROI higher in both. One variant. If it holds: informative only (a filter would cut volume; needs his yes anyway).
 - Z4 KILL-CHECK (5 credits): the alt paper test logged 0 rungs on both FanDuel picks. Hypothesis: the Odds API exposes no
   alternate_spreads/alternate_totals for FanDuel NCAAB (so the test can only use DK/Fanatics there), not a parsing bug.
+- Z5 SPREAD -> MONEYLINE CARRY-OVER (hist_cands; written before computing): when an AGREE bet is a FAVORITE spread (NCAAB, -1 to -9.5),
+  the same book's moneyline on the same team in the same snapshot also has EV >= +1% vs Pinnacle's no-vig ML in >= 50% of cases (US books
+  derive the ML from the spread, so the mispricing should carry). If true, the favorite ML is a higher-win-rate version of the same bet
+  ("win more often" lever) -> compare win rate, ROI and CLV of the ML vs the spread on the same games, train and holdout. 1 variant.
+- Z6 ZERO-CROSSING TRANSLATION (found while doing Z5; hypothesis written before the empirical check): basketball games cannot end
+  tied, so translating a spread across 0 with a constant slope (0.033/pt NCAAB, 0.030 NBA; used by hb.py AND the live scanner's
+  pinFair/consensus) overstates the cover-probability change. Pass = empirical gain for -1.5 -> +0.5 < 4% (slope says 6.6%).
+### Results (2026-12-15) — scripts research/strategy_tests/t_multibook.py, t_spread_ml.py, t_zero_cross.py, t_zero_calib.py, research/model_study/gap_life.py
+- Z4 (5 credits): CONFIRMED. Odds API event markets for 4 NCAAB games: FanDuel and Fanatics list only h2h/spreads/totals (no alternates);
+  DraftKings and Pinnacle list alternates; NBA all three. Alt test now skips FD/Fanatics NCAAB picks and polls every 3 min.
+- Z3 multi-book AGREE: too rare to test. Only 16 of 423 AGREE bets had 2+ books qualifying at once. Train: CLV +0.8% (n=15) vs +3.2%
+  (n=272), direction as predicted but n=15; holdout n=1. ROI went the other way. -> NO EVIDENCE; irrelevant in practice (4% of bets).
+- Z5 spread -> ML carry-over: UNTESTABLE. AGREE favorite spreads (-1..-9.5) are only 9 of 106 AGREE spreads; the ML qualified in 1.
+  Reason found: 64% of AGREE spreads sit at +0.5/0/+1 vs a Pinnacle line of -1/-1.5 -> led to Z6.
+- Z6 PASS (it is a bug, not an edge): 48,557 NCAAB games (closing |S| <= 2.5, n=9,810): -1.5 -> +0.5 gains 2.6% (slope 6.6%);
+  -1 -> +1 2.7% (6.6%); -0.5 -> +0.5 0.0% (3.3%); away from zero the slope is fine (-2.5 -> -0.5: 6.5% vs 6.6%). NBA: 3.2% vs 6.0%.
+  Out-of-sample calibration (fit 2019-23, test 2024-27, translations touching zero): mean abs error slope 3.3 pts of probability,
+  "trim" (no credit inside (-0.5, +0.5)) 1.1, empirical pmf 0.9 -> trim fixes ~3/4 of the error with one line of code.
+  Backtest impact: 68 of 106 AGREE spreads crossed zero; with trim 66 fall below 2% (mean corrected EV -1.4%). Their realized results
+  37-29 ROI +6.8% (SE ~12%; train -1.1% n=50, holdout +31% n=16) = consistent with ~0 edge. Recorded CLV on such picks is inflated by
+  the same translation. Live examples Dec 13-14: Charleston +1 (Fanatics, agree, pin_ev 8.9%) and NC State +1 (Fanatics, agree,
+  pin_ev 5.8%) vs books at -1.5; both were blocked by other checks (2.5-pt line gap / not offered), so no money lost yet.
+  -> PROPOSAL to the user (live-rule change): apply the trim in pinFair() and the consensus translation for NCAAB/NBA spreads.
+- Z1 gap lifetime (tool built, 0 credits): 1.5 days of ticks -> 5 distinct AGREE-size gaps at DK/FD/Fanatics (after merging SBR
+  flicker); median life 3 min, 4 of 5 closed within 15 min, 2 closed by the book moving, 2 by book + Pinnacle; mean CLV of the first
+  price +5% (but see Z6: translation may inflate). Hypothesis "median < 15 min" consistent but n=5 -> NOT ESTABLISHED; re-read ~Dec 28.
+  Charleston/Belmont example: DK Over 151.5 alerted 20:12 UTC with Pinnacle 153; Pinnacle moved to 152 at 20:18 (6 min later); bet
+  placed 21:24 (72 min); ended +EV at Pinnacle's close anyway.
+- Placement delays (bet_checks.json, 6 real bets with a placed time): 0.4, 12, 13, 16, 30, 72 min after the alert (median ~14 min).
+- AI critiques: Gemini Pro (trim right; use a discrete pmf; claimed alt vig 6-10% = contradicted by our A1 data; "13-min delay is
+  fatal" = check executed CLV, which is +3.2% n=7 so far); Muse Ember (pushes at integer lines need a push-aware pmf; realized ROI
+  can't validate either way; ran its suggested out-of-sample calibration -> trim/empirical win clearly; log executable price at the
+  user's attempt). Gemma rate-limited; Flint timed out.
+Day tally: Z1, Z3, Z4, Z5, Z6 (+3 translation variants) ~= 8 looks. Running total ~87. New bettable edges: 0. Bugs found: 1 (Z6).
