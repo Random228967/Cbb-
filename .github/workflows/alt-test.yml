@@ -45,7 +45,7 @@ jobs:
           END=$(( $(date +%s) + ${{ inputs.minutes || '330' }} * 60 ))
           MID=$(( $(TZ=America/New_York date -d 'today 23:45' +%s) )); [ $MID -lt $END ] && END=$MID
           while [ $(date +%s) -lt $END ]; do
-            git fetch -q origin main && git reset -q --hard origin/main
+            { git fetch -q origin main && git reset -q --hard origin/main; } || true
             node auto/alt_test.mjs | grep -v "0 candidate picks" || true
             # commit only when a row was added (the scan rewrites last_run every pass)
             if node -e "const a=require('./alt_ledger.json'),b=JSON.parse(require('child_process').execSync('git show HEAD:alt_ledger.json'));process.exit(a.rows.length!==b.rows.length||JSON.stringify(a.credits)!==JSON.stringify(b.credits)?0:1)"; then save; fi
