@@ -2954,6 +2954,7 @@
         return { w: w, l: l, u: u, open: open, txt: w + '–' + l + ' (' + fmtSigned(u, 'u', 1) + ')' };
       }
       // Dec 14: graded/finished props leave the main list and show below in Results with won/lost.
+      function nuFpWhen(iso) { try { return new Date(iso).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET'; } catch (e) { return ''; } }
       function nuFpKey(x) { return [x.event_id, x.player, x.side, x.line, x.mk].join('|'); }
       // Dec 14: "I made this bet" on FantasyPros cards -> bet_checks.json key 'fp|<event|player|side|line|mk>' with the card's details,
       // so auto/fp_tab.mjs can add it to fp_ledger.json (user_placed) and grade it. Your record shows at the top of Results.
@@ -3020,7 +3021,7 @@
           var nf = d.nfl, nrows = (d.nfl_rows || []).filter(function (r) { return !nuFpGone(r, graded); }).sort(function (a, b) { return (b.in_depth - a.in_depth) || (b.rel - a.rel); }).slice(0, 30);
           html = (nf ? '<div class="nu-sub" style="font-size:12px;margin-bottom:10px">Week ' + nf.week + ' · the 10 most accurate analysts this season: ' + esc(nf.analysts.map(function (a) { return a.name; }).join(', ')) + '. Each card is one player they rank differently from the rest of FantasyPros\' default weekly panel (' + (nf.rest || '?') + ' analysts), with his main yardage prop leaned their way.</div>' : '') +
             (nrows.length ? nrows.map(function (r) {
-              var t = new Date(r.commence_time).toLocaleTimeString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' });
+              var t = nuFpWhen(r.commence_time);
               var big = r.in_depth && r.move >= 3 && r.rel >= 0.15 && r.n_books >= 3;
               return '<article class="nu-card done" style="margin-bottom:10px"><div class="nu-meta"><span>NFL · ' + esc(t) + ' · ' + esc(r.team || '') + '</span>' + nuFpStrTag(r) + '</div>' +
                 '<div class="nu-pick" style="font-size:19px">' + esc(r.player) + ' ' + esc(r.side) + ' ' + r.line + ' ' + esc(FP_NFL[r.mk] || r.mk) + '</div>' +
@@ -3031,7 +3032,7 @@
         } else if (nuFpView === 'gaps') {
           var rows = (d.rows || []).slice().filter(function (r) { return r.gap > 0 && !nuFpGone(r, graded); }).sort(function (a, b) { return (b.mine ? b.mine.edge : b.edge) - (a.mine ? a.mine.edge : a.edge); }).slice(0, 30);
           html = rows.length ? rows.map(function (r) {
-            var t = new Date(r.commence_time).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+            var t = nuFpWhen(r.commence_time);
             return '<article class="nu-card done" style="margin-bottom:10px"><div class="nu-meta"><span>NBA · ' + esc(t) + ' · ' + esc(r.team || '') + '</span>' + nuFpEdgeTag(r.mine ? r.mine.edge : r.edge) + '</div>' +
               '<div class="nu-pick" style="font-size:19px">' + esc(r.player) + ' ' + esc(r.side) + ' ' + r.line + ' ' + esc(FP_STAT[r.stat] || r.stat) + '</div>' +
               '<div class="nu-game">' + esc(r.game) + '</div>' +
