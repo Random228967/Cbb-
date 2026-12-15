@@ -139,7 +139,9 @@
      "fair_p": 0.4987,
      "ev": -0.0479,
      "pin_p": 0.5,
-     "pin_ev": -0.0455
+     "pin_ev": -0.0455,
+     "res": "WIN",
+     "pnl": 0.9091
     },
     {
      "L": 150.5,
@@ -148,7 +150,9 @@
      "fair_p": 0.5222,
      "ev": -0.0761,
      "pin_p": 0.5224,
-     "pin_ev": -0.0758
+     "pin_ev": -0.0758,
+     "res": "WIN",
+     "pnl": 0.7692
     },
     {
      "L": 149.5,
@@ -157,7 +161,9 @@
      "fair_p": 0.5456,
      "ev": -0.0648,
      "pin_p": null,
-     "pin_ev": null
+     "pin_ev": null,
+     "res": "WIN",
+     "pnl": 0.7143
     },
     {
      "L": 148.5,
@@ -166,7 +172,9 @@
      "fair_p": 0.5688,
      "ev": -0.0619,
      "pin_p": null,
-     "pin_ev": null
+     "pin_ev": null,
+     "res": "WIN",
+     "pnl": 0.6494
     },
     {
      "L": 147.5,
@@ -175,7 +183,9 @@
      "fair_p": 0.5918,
      "ev": -0.0517,
      "pin_p": null,
-     "pin_ev": null
+     "pin_ev": null,
+     "res": "WIN",
+     "pnl": 0.6024
     },
     {
      "L": 146.5,
@@ -184,7 +194,9 @@
      "fair_p": 0.6144,
      "ev": -0.0587,
      "pin_p": null,
-     "pin_ev": null
+     "pin_ev": null,
+     "res": "WIN",
+     "pnl": 0.5319
     },
     {
      "L": 145.5,
@@ -193,7 +205,9 @@
      "fair_p": 0.6367,
      "ev": -0.0601,
      "pin_p": null,
-     "pin_ev": null
+     "pin_ev": null,
+     "res": "WIN",
+     "pnl": 0.4762
     },
     {
      "L": 144.5,
@@ -202,7 +216,9 @@
      "fair_p": 0.6586,
      "ev": -0.0551,
      "pin_p": null,
-     "pin_ev": null
+     "pin_ev": null,
+     "res": "WIN",
+     "pnl": 0.4348
     },
     {
      "L": 143.5,
@@ -211,7 +227,9 @@
      "fair_p": 0.6799,
      "ev": -0.0482,
      "pin_p": null,
-     "pin_ev": null
+     "pin_ev": null,
+     "res": "WIN",
+     "pnl": 0.4
     },
     {
      "L": 142.5,
@@ -220,7 +238,9 @@
      "fair_p": 0.7006,
      "ev": -0.0491,
      "pin_p": null,
-     "pin_ev": null
+     "pin_ev": null,
+     "res": "WIN",
+     "pnl": 0.3571
     },
     {
      "L": 141.5,
@@ -229,10 +249,14 @@
      "fair_p": 0.7207,
      "ev": -0.0505,
      "pin_p": null,
-     "pin_ev": null
+     "pin_ev": null,
+     "res": "WIN",
+     "pnl": 0.3175
     }
    ],
-   "status": "OPEN"
+   "status": "GRADED",
+   "score": "Charleston Cougars 74 @ Belmont Bruins 81",
+   "graded_at": "2026-12-15T11:10:00.068Z"
   },
   {
    "pick_id": "ev_NCAAB_385247_s_away",
@@ -462,5 +486,5 @@
  "credits": {
   "2026-12-14": 6
  },
- "last_run": "2026-12-15T03:44:20.618Z"
+ "last_run": "2026-12-15T11:10:00.068Z"
 }
