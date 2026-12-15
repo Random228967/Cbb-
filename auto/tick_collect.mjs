@@ -6,6 +6,7 @@
 // Output: JSON lines to OUT (default /tmp/ticks.jsonl); the workflow gzips and commits them to the odds-data branch under ticks/.
 //   {"m":"sbr"|"pin", g, lg, home, away, start}                         game metadata (once per chunk)
 //   {"t":unix_s, "s":"sbr"|"pin", g, b, k, v, lim?}                       price change. k: s=[home line,hp,ap] m=[hp,ap] t=[total,op,up]; s1/t1 = 1st-half spread/total (NCAAB, NBA)
+//   {"t":unix_s, "s":"inj", g:team, b:player, k:league, v:[status, date, comment]}   ESPN injury report change (Dec 15; every 3rd pass)
 // Env: MINUTES (chunk length, default 60), PASS_SEC (default 300), OUT.
 import fs from 'node:fs';
 const env = process.env;
@@ -36,11 +37,14 @@ function meta(m, g, lg, home, away, start) { const k = m + g; if (seen.has(k)) r
 
 async function sbr(sport) {
   const lg = SPORTS[sport], now = Date.now();
-  for (const kind of ['s', 'm', 't', ...(H1.has(sport) ? ['s1', 't1'] : [])]) {
+  // Dec 15: after 5 PM ET also record TOMORROW's board (evening AGREE alerts are often for next-day games; those had no SBR timeline)
+  const etH = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }).format(new Date()));
+  const days = [etDay(), ...(etH >= 17 ? [etDay(new Date(Date.now() + 24 * 3600e3))] : [])];
+  for (const day of days) for (const kind of ['s', 'm', 't', ...(H1.has(sport) ? ['s1', 't1'] : [])]) {
     let rows = null;
     for (let a = 0; a < 2 && rows == null; a++) {
       try {
-        const r = await fetch(`https://www.sportsbookreview.com/betting-odds/${sport}/${PAGES[kind]}?date=${etDay()}`, { headers: UA });
+        const r = await fetch(`https://www.sportsbookreview.com/betting-odds/${sport}/${PAGES[kind]}?date=${day}`, { headers: UA });
         if (r.status === 404) rows = [];
         else if (r.ok) {
           const m = (await r.text()).match(/<script id="__NEXT_DATA__" type="application\/json">(.*?)<\/script>/s);
@@ -90,6 +94,23 @@ async function pin(sport) {
     if (k.type === 'total' && pr.over && pr.under && Number.isFinite(pr.over.points)) tick('pin', g, 'pinnacle', 't', [pr.over.points, pr.over.price, pr.under.price], lim);
   }
 }
+// Dec 15: ESPN injury report timeline (free). Each status change gets OUR timestamp, so later we can measure how many minutes after
+// an injury/status change Pinnacle and each US book move (news-timing thread). Tick: {s:'inj', g:team, b:player, k:league, v:[status, date, comment]}
+const INJ = { NBA: 'basketball/nba', NHL: 'hockey/nhl', NFL: 'football/nfl' };
+async function injuries() {
+  for (const [lg, path] of Object.entries(INJ)) {
+    try {
+      const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${path}/injuries`, { headers: { 'user-agent': UA['user-agent'] } });
+      if (!r.ok) { console.log('injuries', lg, 'HTTP', r.status); continue; }
+      const j = await r.json(); let n = 0;
+      for (const team of j.injuries || []) for (const x of team.injuries || []) {
+        const who = x.athlete?.displayName; if (!who) continue; n++;
+        tick('inj', team.displayName || team.id || '?', who, lg, [x.status || x.type?.description || '?', x.date || null, String(x.shortComment || '').slice(0, 160)]);
+      }
+      if (pass === 0) console.log('injuries', lg, n, 'players listed');
+    } catch (e) { console.log('injuries', lg, e.message); }
+  }
+}
 const end = Date.now() + MINUTES * 60e3;
 let pass = 0;
 while (Date.now() < end) {
@@ -98,6 +119,7 @@ while (Date.now() < end) {
     try { await pin(sp); } catch (e) { console.log('pin', sp, e.message); }   // Pinnacle first: it is the reference we time the books against
     try { await sbr(sp); } catch (e) { console.log('sbr', sp, e.message); }
   }
+  if (pass % 3 === 0) await injuries();
   pass++; console.log(`pass ${pass} done in ${Math.round((Date.now() - t0) / 1000)} s, ticks so far ${nTicks}`);
   const wait = PASS_SEC * 1000 - (Date.now() - t0);
   if (Date.now() + wait >= end) break;
