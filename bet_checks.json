@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T17:16:42.331Z",
+ "updated_at": "2026-12-15T17:17:03.504Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -215,6 +215,37 @@
      "name": "DraftKings",
      "price": -121,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA397871054%232405880333_13L42648Q1738743730Q20"
+    }
+   }
+  },
+  "fp|e57194a2289b9f9bbc6466242a468a0b|Evan Mobley|Over|7.5|player_rebounds": {
+   "placed_at": "2026-12-15T17:17:02.095Z",
+   "updated_at": "2026-12-15T17:17:02.095Z",
+   "row": {
+    "event_id": "e57194a2289b9f9bbc6466242a468a0b",
+    "game": "San Antonio Spurs @ Cleveland Cavaliers",
+    "commence_time": "2026-12-16T01:11:00Z",
+    "player": "Evan Mobley",
+    "team": "CLE",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 7.5,
+    "side": "Over",
+    "proj": 9,
+    "edge": 0.157,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -136,
+     "edge": 0.142,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634048550&selectionId=41407628"
+    },
+    "best": {
+     "book": "betrivers",
+     "name": "BetRivers",
+     "price": -132,
+     "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754386?coupon={pickType}|4457554100|{wagerAmount}"
     }
    }
   }
