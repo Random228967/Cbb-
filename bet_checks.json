@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T21:04:50.213Z",
+ "updated_at": "2026-12-15T21:07:14.186Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -277,6 +277,37 @@
      "name": "Caesars",
      "price": 100,
      "link": "https://sportsbook.caesars.com/?selectionIds=2e68ebb7-0fe8-3b7e-a623-86af5b90689d&dl=betslip"
+    }
+   }
+  },
+  "fp|bade1318616ed803656414ff90a37fb5|Scoot Henderson|Under|15.5|player_points": {
+   "placed_at": "2026-12-15T21:07:12.709Z",
+   "updated_at": "2026-12-15T21:07:12.709Z",
+   "row": {
+    "event_id": "bade1318616ed803656414ff90a37fb5",
+    "game": "Denver Nuggets @ Portland Trail Blazers",
+    "commence_time": "2026-12-16T04:10:00Z",
+    "player": "Scoot Henderson",
+    "team": "POR",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 15.5,
+    "side": "Under",
+    "proj": 12,
+    "edge": 0.444,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -110,
+     "edge": 0.412,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA397881239%232406538240_13L42648Q11172504274Q20"
+    },
+    "best": {
+     "book": "williamhill_us",
+     "name": "Caesars",
+     "price": -105,
+     "link": "https://sportsbook.caesars.com/?selectionIds=6f1f2ef0-b855-364b-bd00-75d386560512&dl=betslip"
     }
    }
   }
