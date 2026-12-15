@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T17:15:25.799Z",
+ "updated_at": "2026-12-15T17:16:42.331Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -184,6 +184,37 @@
      "name": "BetRivers",
      "price": -106,
      "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754386?coupon={pickType}|4458168793|{wagerAmount}"
+    }
+   }
+  },
+  "fp|e57194a2289b9f9bbc6466242a468a0b|Dylan Harper|Over|4.5|player_assists": {
+   "placed_at": "2026-12-15T17:16:40.960Z",
+   "updated_at": "2026-12-15T17:16:40.960Z",
+   "row": {
+    "event_id": "e57194a2289b9f9bbc6466242a468a0b",
+    "game": "San Antonio Spurs @ Cleveland Cavaliers",
+    "commence_time": "2026-12-16T01:11:00Z",
+    "player": "Dylan Harper",
+    "team": "SAS",
+    "sport": "NBA",
+    "mk": "player_assists",
+    "stat": "assists",
+    "line": 4.5,
+    "side": "Over",
+    "proj": 6,
+    "edge": 0.259,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -121,
+     "edge": 0.259,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA397871054%232405880333_13L42648Q1738743730Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -121,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA397871054%232405880333_13L42648Q1738743730Q20"
     }
    }
   }
