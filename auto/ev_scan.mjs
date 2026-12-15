@@ -736,6 +736,57 @@ for (const [k, g] of QUIET ? [] : groups) {
   for (const [r, T] of recs) { Object.assign(r, { skip_alerted_at: ts, edge_now: Number(edgeNow.toFixed(4)) }); T.set(r.pick_id, r); }
   skipList.push(x); console.log(`  edge gone: ${x.selection} (now ${(100 * edgeNow).toFixed(1)}%) -> skip text`);
 }
+// Alerts go out right after the decisions and before any ledger saves or Kalshi lookups, so a slow or cancelled run can't leave a bet marked alerted with no text sent.
+// ---------- phone alerts (ntfy). Opens the book's app on that league; YOU place (or skip) the bet. ----------
+const LEAGUE_URL = {
+  draftkings: { EPL: 'leagues/soccer/england---premier-league', NCAAB: 'leagues/basketball/ncaab', NBA: 'leagues/basketball/nba', WNBA: 'leagues/basketball/wnba', NFL: 'leagues/football/nfl', NCAAF: 'leagues/football/ncaaf', NHL: 'leagues/hockey/nhl', MLB: 'leagues/baseball/mlb' },
+  fanduel: { EPL: 'navigation/epl', NCAAB: 'navigation/ncaab', NBA: 'navigation/nba', WNBA: 'navigation/wnba', NFL: 'navigation/nfl', NCAAF: 'navigation/ncaaf', NHL: 'navigation/nhl', MLB: 'navigation/mlb' },
+};
+const bookUrl = (b, lg) => b === 'draftkings' ? `https://sportsbook.draftkings.com/${LEAGUE_URL.draftkings[lg] || ''}` : b === 'fanduel' ? `https://sportsbook.fanduel.com/${LEAGUE_URL.fanduel[lg] || ''}` : 'https://fanatics.onelink.me/5kut/katbw37x';
+const am = (o) => (o > 0 ? '+' : '') + o;
+if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
+  const keyOf = (id) => id.replace(/^evp?_/, '');
+  for (const p of betList.filter((b) => !b.dup)) {           // BET picks only, once each
+    const both = true;
+    const pinEv = p.pin_ev, consEv = p.cons_ev;
+    const fairOdds = p.fair_p >= 0.5 ? -Math.round(100 * p.fair_p / (1 - p.fair_p)) : Math.round(100 * (1 - p.fair_p) / p.fair_p);
+    const start = new Date(p.commence_time).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' });
+    const body = [
+      `${p.matchup} (${p.league}), ${start} ET`,
+      `${p.book_name} ${am(p.price)} | fair ${am(fairOdds)} (${p.fair_src === 'pinnacle' ? 'Pinnacle' : '8-book consensus'})`,
+      `Est. edge: Pinnacle ${pinEv == null ? 'n/a' : (100 * pinEv).toFixed(1) + '%'}, consensus ${consEv == null ? 'n/a' : (100 * consEv).toFixed(1) + '%'}${both ? ' (both agree)' : ''}`,
+      `Stake: ${p.stake_u}u (${p.sizing === 'kelly' ? 'quarter-Kelly' : 'flat until 300 graded bets'})`,
+      p.slip_link ? `Tap to open ${p.book_name} with this bet in your slip.` : `Tap to open ${p.book_name}.`,
+      `Real edge is usually ~1/3 of the estimate. Check the price in the app first. Nothing is bet unless you place it.`,
+    ].join('\n');
+    const appPick = { s: p.selection, g: p.matchup, l: p.league, t: p.commence_time, p: p.price, b: p.book, f: p.fair_p, e: Number((100 * p.ev).toFixed(1)), sm: p.bet_kind === 'small' ? 1 : 0, su: p.stake_u,
+      u: p.slip_link || p.event_link || bookUrl(p.book, p.league), k: keyOf(p.pick_id), a: Object.entries(p.alt || {}).map(([b, y]) => [b, y.price]) };
+    const appUrl = (NOTIFY.app_url || 'https://random228967.github.io/Cbb-/') + '#nupick=' + Buffer.from(JSON.stringify(appPick)).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const click = NOTIFY.open === 'sportsbook' ? (p.slip_link || p.event_link || bookUrl(p.book, p.league)) : appUrl;
+    // Discreet (default): reads like a short text, no teams, books, odds, money words or emoji.
+    const timeOnly = new Date(p.commence_time).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+    const discreet = NOTIFY.style !== 'detailed';
+    const headers = discreet
+      ? { Title: NOTIFY.title || 'Message', Priority: 'default', Click: click, Actions: `view, Open, ${click}` }
+      : { Title: `Bet? ${p.selection} ${am(p.price)} @ ${p.book_name}`, Tags: 'moneybag', Priority: (both || p.both_agree) ? 'high' : 'default', Click: click,
+          Actions: p.slip_link ? `view, Make bet (opens bet slip), ${p.slip_link}` : `view, Open ${p.book_name}, ${p.event_link || bookUrl(p.book, p.league)}` };
+    const text = discreet ? (p.bet_kind === 'small' ? `Got a small one for ${timeOnly}. Tap to see it.` : `Got one for ${timeOnly}. Tap to see it.`) : body;
+    try {
+      await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: text, headers });
+      console.log('alert sent:', p.selection);
+    } catch (e) { console.log('alert failed', e.message); }
+  }
+}
+
+if (NTFY && !DRY && NOTIFY.alerts !== 'paused') for (const x of skipList) {
+  const timeOnly = new Date(x.commence_time).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+  const click = NOTIFY.app_url || 'https://random228967.github.io/Cbb-/';
+  try {
+    await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Skip the ${timeOnly}. Tap to see it.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'default', Click: click } });
+    console.log('skip text sent:', x.selection);
+  } catch (e) { console.log('skip text failed', e.message); }
+}
+
 if (betList.length) console.log('BET picks:', betList.map((p) => `${p.selection} @ ${p.book_name} ${p.price} [${p.bet_kind}]` + ' (checked live)').join('; '));
 for (const d of Object.keys(linkLog)) if (d < addDays(etDay, -14)) delete linkLog[d];
 
@@ -825,55 +876,6 @@ if (freshT.length || (FULL && ttouched.size) || urgent || !tfile.sha) {
   }
 }
 
-// ---------- phone alerts (ntfy). Opens the book's app on that league; YOU place (or skip) the bet. ----------
-const LEAGUE_URL = {
-  draftkings: { EPL: 'leagues/soccer/england---premier-league', NCAAB: 'leagues/basketball/ncaab', NBA: 'leagues/basketball/nba', WNBA: 'leagues/basketball/wnba', NFL: 'leagues/football/nfl', NCAAF: 'leagues/football/ncaaf', NHL: 'leagues/hockey/nhl', MLB: 'leagues/baseball/mlb' },
-  fanduel: { EPL: 'navigation/epl', NCAAB: 'navigation/ncaab', NBA: 'navigation/nba', WNBA: 'navigation/wnba', NFL: 'navigation/nfl', NCAAF: 'navigation/ncaaf', NHL: 'navigation/nhl', MLB: 'navigation/mlb' },
-};
-const bookUrl = (b, lg) => b === 'draftkings' ? `https://sportsbook.draftkings.com/${LEAGUE_URL.draftkings[lg] || ''}` : b === 'fanduel' ? `https://sportsbook.fanduel.com/${LEAGUE_URL.fanduel[lg] || ''}` : 'https://fanatics.onelink.me/5kut/katbw37x';
-const am = (o) => (o > 0 ? '+' : '') + o;
-if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
-  const keyOf = (id) => id.replace(/^evp?_/, '');
-  for (const p of betList.filter((b) => !b.dup)) {           // BET picks only, once each
-    const both = true;
-    const pinEv = p.pin_ev, consEv = p.cons_ev;
-    const fairOdds = p.fair_p >= 0.5 ? -Math.round(100 * p.fair_p / (1 - p.fair_p)) : Math.round(100 * (1 - p.fair_p) / p.fair_p);
-    const start = new Date(p.commence_time).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' });
-    const body = [
-      `${p.matchup} (${p.league}), ${start} ET`,
-      `${p.book_name} ${am(p.price)} | fair ${am(fairOdds)} (${p.fair_src === 'pinnacle' ? 'Pinnacle' : '8-book consensus'})`,
-      `Est. edge: Pinnacle ${pinEv == null ? 'n/a' : (100 * pinEv).toFixed(1) + '%'}, consensus ${consEv == null ? 'n/a' : (100 * consEv).toFixed(1) + '%'}${both ? ' (both agree)' : ''}`,
-      `Stake: ${p.stake_u}u (${p.sizing === 'kelly' ? 'quarter-Kelly' : 'flat until 300 graded bets'})`,
-      p.slip_link ? `Tap to open ${p.book_name} with this bet in your slip.` : `Tap to open ${p.book_name}.`,
-      `Real edge is usually ~1/3 of the estimate. Check the price in the app first. Nothing is bet unless you place it.`,
-    ].join('\n');
-    const appPick = { s: p.selection, g: p.matchup, l: p.league, t: p.commence_time, p: p.price, b: p.book, f: p.fair_p, e: Number((100 * p.ev).toFixed(1)), sm: p.bet_kind === 'small' ? 1 : 0, su: p.stake_u,
-      u: p.slip_link || p.event_link || bookUrl(p.book, p.league), k: keyOf(p.pick_id), a: Object.entries(p.alt || {}).map(([b, y]) => [b, y.price]) };
-    const appUrl = (NOTIFY.app_url || 'https://random228967.github.io/Cbb-/') + '#nupick=' + Buffer.from(JSON.stringify(appPick)).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    const click = NOTIFY.open === 'sportsbook' ? (p.slip_link || p.event_link || bookUrl(p.book, p.league)) : appUrl;
-    // Discreet (default): reads like a short text, no teams, books, odds, money words or emoji.
-    const timeOnly = new Date(p.commence_time).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
-    const discreet = NOTIFY.style !== 'detailed';
-    const headers = discreet
-      ? { Title: NOTIFY.title || 'Message', Priority: 'default', Click: click, Actions: `view, Open, ${click}` }
-      : { Title: `Bet? ${p.selection} ${am(p.price)} @ ${p.book_name}`, Tags: 'moneybag', Priority: (both || p.both_agree) ? 'high' : 'default', Click: click,
-          Actions: p.slip_link ? `view, Make bet (opens bet slip), ${p.slip_link}` : `view, Open ${p.book_name}, ${p.event_link || bookUrl(p.book, p.league)}` };
-    const text = discreet ? (p.bet_kind === 'small' ? `Got a small one for ${timeOnly}. Tap to see it.` : `Got one for ${timeOnly}. Tap to see it.`) : body;
-    try {
-      await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: text, headers });
-      console.log('alert sent:', p.selection);
-    } catch (e) { console.log('alert failed', e.message); }
-  }
-}
-
-if (NTFY && !DRY && NOTIFY.alerts !== 'paused') for (const x of skipList) {
-  const timeOnly = new Date(x.commence_time).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
-  const click = NOTIFY.app_url || 'https://random228967.github.io/Cbb-/';
-  try {
-    await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Skip the ${timeOnly}. Tap to see it.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'default', Click: click } });
-    console.log('skip text sent:', x.selection);
-  } catch (e) { console.log('skip text failed', e.message); }
-}
 
 // ---------- Pinnacle line archive (odds-data branch): opening = first seen, closing = last seen before start ----------
 // Pinnacle publishes no history, so this builds our own. One file per game date (ET): pinnacle/YYYY/MM/DD.json
