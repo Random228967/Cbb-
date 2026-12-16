@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T16:32:35.188Z",
+ "updated_at": "2026-12-16T16:34:02.933Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -339,6 +339,37 @@
      "name": "DraftKings",
      "price": -101,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398140182%232407150936_13L42648Q1-148850323Q20"
+    }
+   }
+  },
+  "fp|2b68e7dbac365b07cf0f50bb3b6ae033|Daniel Gafford|Under|8.5|player_rebounds": {
+   "placed_at": "2026-12-16T16:34:01.531Z",
+   "updated_at": "2026-12-16T16:34:01.531Z",
+   "row": {
+    "event_id": "2b68e7dbac365b07cf0f50bb3b6ae033",
+    "game": "Dallas Mavericks @ Brooklyn Nets",
+    "commence_time": "2026-12-17T00:40:00Z",
+    "player": "Daniel Gafford",
+    "team": "DAL",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 8.5,
+    "side": "Under",
+    "proj": 5,
+    "edge": 0.593,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -138,
+     "edge": 0.563,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634406034&selectionId=27543228"
+    },
+    "best": {
+     "book": "betrivers",
+     "name": "BetRivers",
+     "price": -132,
+     "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754513?coupon={pickType}|4458959088|{wagerAmount}"
     }
    }
   }
