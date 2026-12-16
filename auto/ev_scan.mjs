@@ -104,9 +104,10 @@ async function games(sport, day) {
 }
 // ---------- Action Network fallback (free, same shape as SBR games) ----------
 const AN_LEAGUE = { 'ncaa-basketball': 'ncaab', 'nba-basketball': 'nba', 'wnba-basketball': 'wnba', 'nhl-hockey': 'nhl', 'nfl-football': 'nfl', 'college-football': 'ncaaf', 'mlb-baseball': 'mlb' };
-// Maryland ids first, New Jersey ids as backups (DraftKings has no Maryland id on the feed)
-const AN_BOOK = { 68: 'draftkings', 1997: 'draftkings', 1968: 'fanduel', 69: 'fanduel', 2401: 'fanatics', 2988: 'fanatics', 1368: 'betmgm', 75: 'betmgm', 1969: 'caesars', 123: 'caesars', 1964: 'bet_rivers_co', 71: 'bet_rivers_co', 79: 'bet365' };
-const AN_PREF = [68, 1968, 69, 2401, 2988, 1368, 75, 1969, 123, 1964, 71, 79];
+// Maryland ids first, New Jersey ids as backups (DraftKings has no Maryland id on the feed). Fanatics is left out on purpose: the Dec 16 live audit
+// showed its prices on this feed were wrong or stale (e.g. Raptors ML -125 vs -170 live; most totals off by 2+ points). DK and FD matched live 4/4.
+const AN_BOOK = { 68: 'draftkings', 1997: 'draftkings', 1968: 'fanduel', 69: 'fanduel', 1368: 'betmgm', 75: 'betmgm', 1969: 'caesars', 123: 'caesars', 1964: 'bet_rivers_co', 71: 'bet_rivers_co', 79: 'bet365' };
+const AN_PREF = [68, 1968, 69, 1368, 75, 1969, 123, 1964, 71, 79];
 const anCache = new Map();
 async function anGames(sport, day) {
   const key = sport + day; if (anCache.has(key)) return anCache.get(key);
@@ -331,6 +332,8 @@ const ptouched = new Map(), xtouched = new Map(), ttouched = new Map();
 const LATE = Date.now() < (Date.parse(NOTIFY.late_until || '') || 0);   // one-off: keep betting past midnight until this time (auto/notify.json)
 const QUIET_LOG = !LATE && ((d) => d.getHours() * 60 + d.getMinutes() < 7 * 60 + 15)(etNow());   // test bets only when you'd be betting (7:15 AM - midnight ET)
 const now = Date.now(), touched = new Map();
+// Dec 16: Fanatics prices from the free feed were wrong (audit vs live). Un-started, un-bet Fanatics picks logged before the fix are voided so they don't pollute the record.
+for (const [arr, T] of [[picks, touched], [ppicks, ptouched], [xpicks, xtouched]]) for (const p of arr) if (p.status === 'OPEN' && p.book === 'fanatics' && !p.bet && Date.parse(p.logged_at) < Date.parse('2026-12-16T21:45:00Z') && Date.parse(p.commence_time) > now) { p.status = 'VOID'; p.note = 'Fanatics feed price unverified (Dec 16 audit)'; T.set(p.pick_id, p); }
 let graded = 0;
 for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x, ptouched]), ...xpicks.map((x) => [x, xtouched]), ...tpicks.map((x) => [x, ttouched])].filter(([x]) => x.status === 'OPEN')) {
   if (!FULL || new Date(p.commence_time).getTime() > now - 2.5 * 3600e3) continue;
