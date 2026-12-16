@@ -44,6 +44,9 @@ if (MODE === 'scan') {
   for (const p of (proj && proj.player) || []) P.set(pn(p.name), p);
   // NBA props, games in the next 10 hours
   const rows = []; let left = null; const fetchedNow = new Set(), refreshedNow = new Set();
+  const isBBrow = (r) => r.line >= 3 && r.mine && r.edge >= LOG_EDGE && r.gap >= LOG_GAP && r.minutes >= LOG_MIN && r.n_books >= 4;
+  const prior = read('fp_today.json', {}).rows || [], refreshedKeep = new Map();
+  for (const r of prior) if (!r.early && isBBrow(r)) { const e = refreshedKeep.get(r.event_id) || { mks: new Set(), old: [] }; e.mks.add(r.mk); refreshedKeep.set(r.event_id, e); }
   if (OAK) {
     const ev = await (await fetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events?apiKey=${OAK}`)).json();
     const games = (Array.isArray(ev) ? ev : []).filter((g) => { const t = new Date(g.commence_time).getTime(); return t > Date.now() + 15 * 60e3 && t < Date.now() + (EARLY ? 18 : 10) * 3600e3; });
@@ -59,9 +62,6 @@ if (MODE === 'scan') {
     // lines that moved are updated and a prop that is no longer a bet loses its Bet button / PLAY NOW flag.
     const REF_CAP = Number(env.FP_REFRESH_CAP || 24); led.credits_ref = led.credits_ref || {}; led.credits_ref[day] = led.credits_ref[day] || 0; led.fp_refreshed = led.fp_refreshed || {};
     for (const d of Object.keys(led.credits_ref)) if (d < day) delete led.credits_ref[d];
-    const isBBrow = (r) => r.line >= 3 && r.mine && r.edge >= LOG_EDGE && r.gap >= LOG_GAP && r.minutes >= LOG_MIN && r.n_books >= 4;
-    const prior = read('fp_today.json', {}).rows || [], refreshedKeep = new Map();   // event_id -> {mks:Set, old:[rows]}
-    for (const r of prior) if (!r.early && isBBrow(r)) { const e = refreshedKeep.get(r.event_id) || { mks: new Set(), old: [] }; e.mks.add(r.mk); refreshedKeep.set(r.event_id, e); }
     for (const g of games) {
       const isRef = !EARLY && done.includes(g.id) && refreshedKeep.has(g.id) && Date.now() - (led.fp_refreshed[g.id] || 0) > 20 * 60e3;
       if ((done.includes(g.id) && !isRef) || (EARLY && earlyDone.includes(g.id))) continue;
