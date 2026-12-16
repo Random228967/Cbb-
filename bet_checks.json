@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T16:38:48.962Z",
+ "updated_at": "2026-12-16T16:39:05.027Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -494,6 +494,37 @@
      "name": "ESPN Bet",
      "price": -125,
      "link": "https://sportsbook.thescore.bet/?market_selection_id[0]=47ac47c1-d5c4-4701-ad28-2d589c63cee9&odds_numerator[0]=2&odds_denominator[0]=1"
+    }
+   }
+  },
+  "fp|f1c980f857dd11d640f972dc5a5f09e3|Desmond Bane|Over|3.5|player_assists": {
+   "placed_at": "2026-12-16T16:39:03.628Z",
+   "updated_at": "2026-12-16T16:39:03.628Z",
+   "row": {
+    "event_id": "f1c980f857dd11d640f972dc5a5f09e3",
+    "game": "Cleveland Cavaliers @ Orlando Magic",
+    "commence_time": "2026-12-17T00:10:00Z",
+    "player": "Desmond Bane",
+    "team": "ORL",
+    "sport": "NBA",
+    "mk": "player_assists",
+    "stat": "assists",
+    "line": 3.5,
+    "side": "Over",
+    "proj": 5,
+    "edge": 0.307,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -127,
+     "edge": 0.264,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398140866%232407147606_13L42648Q1-1851975937Q20"
+    },
+    "best": {
+     "book": "betrivers",
+     "name": "BetRivers",
+     "price": -118,
+     "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754515?coupon={pickType}|4459214559|{wagerAmount}"
     }
    }
   }
