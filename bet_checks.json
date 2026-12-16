@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T21:20:26.669Z",
+ "updated_at": "2026-12-16T21:20:48.026Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -568,6 +568,37 @@
      "name": "Caesars",
      "price": 105,
      "link": "https://sportsbook.caesars.com/?selectionIds=6dcf3654-3d49-35af-9cc4-00630b96c9ee&dl=betslip"
+    }
+   }
+  },
+  "fp|f1c980f857dd11d640f972dc5a5f09e3|Tristan da Silva|Under|14.5|player_points": {
+   "placed_at": "2026-12-16T21:20:44.453Z",
+   "updated_at": "2026-12-16T21:20:44.453Z",
+   "row": {
+    "event_id": "f1c980f857dd11d640f972dc5a5f09e3",
+    "game": "Cleveland Cavaliers @ Orlando Magic",
+    "commence_time": "2026-12-17T00:10:00Z",
+    "player": "Tristan da Silva",
+    "team": "ORL",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 14.5,
+    "side": "Under",
+    "proj": 9,
+    "edge": 0.616,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -121,
+     "edge": 0.61,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398140182%232407145451_13L42648Q1-23932598Q20"
+    },
+    "best": {
+     "book": "betrivers",
+     "name": "BetRivers",
+     "price": -120,
+     "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754515?coupon={pickType}|4459185308|{wagerAmount}"
     }
    }
   }
