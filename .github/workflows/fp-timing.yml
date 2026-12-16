@@ -1,0 +1,38 @@
+# Paper test: which time of day is best for taking NBA props? Snapshots 2 games at 4 times, grades from box scores. Never bets or alerts.
+name: FP timing test
+on:
+  schedule:
+    - cron: '30 14 * * *'   # ~9:30 AM ET
+    - cron: '0 17 * * *'    # ~12:00 PM ET
+    - cron: '0 20 * * *'    # ~3:00 PM ET
+    - cron: '0 23 * * *'    # ~6:00 PM ET
+    - cron: '25 9 * * *'    # ~4:25 AM ET grade
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'snap or grade', required: true, default: 'snap' }
+permissions:
+  contents: write
+concurrency: { group: fp-timing, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Run
+        env:
+          FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          MODE: ${{ inputs.mode || (github.event.schedule == '25 9 * * *' && 'grade' || 'snap') }}
+        run: node auto/fp_timing.mjs
+      - name: Save
+        run: |
+          git config user.name "fp-timing" && git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            cp fp_timing.json /tmp/t.json
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/t.json fp_timing.json
+            git add fp_timing.json; (git commit -q -m "FP timing test" || exit 0)
+            git push -q origin HEAD:main && break; sleep $((RANDOM % 20 + 5))
+          done
