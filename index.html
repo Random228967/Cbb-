@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.14.0">
+<html lang="en" data-build="v10.14.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.14.0</title>
+  <title>CBB Deep Edge Engine — Build v10.14.1</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.14.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.14.1 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -290,7 +290,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.14.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.14.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -620,7 +620,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.14.0';
+      var BUILD_VERSION = 'v10.14.1';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -3072,7 +3072,7 @@
           html = rows.length ? rows.map(function (r) {
             var t = nuFpWhen(r.commence_time);
             var placedNow = !!(nuChecks()['fp|' + nuFpKey(r)] || {}).placed_at;
-            return '<article class="nu-card done" style="margin-bottom:10px;' + (placedNow ? 'opacity:0.4;' : r.play_now ? 'background:#3A3410;border-color:#FFD166;' : '') + '"><div class="nu-meta"><span>NBA · ' + esc(t) + ' · ' + esc(r.team || '') + (r.play_now ? ' · <b style="color:#FFD166">PLAY NOW · live ' + esc((r.checked_live || '').replace('11:35 AM ET: ', '')) + '</b>' : nuFpIsBB(r) ? ' · <b style="color:#3DDC84">BET BUTTON</b>' : '') + '</span>' + nuFpEdgeTag(r.mine ? r.mine.edge : r.edge) + '</div>' +
+            return '<article class="nu-card done" style="margin-bottom:10px;' + (placedNow ? 'opacity:0.4;' : r.play_now ? 'background:#3A3410;border-color:#FFD166;' : '') + '"><div class="nu-meta"><span>NBA · ' + esc(t) + ' · ' + esc(r.team || '') + (r.play_now ? ' · <b style="color:#FFD166">PLAY NOW · ' + esc(r.stake || '') + ' · live ' + esc((r.checked_live || '').replace('11:35 AM ET: ', '')) + '</b>' : nuFpIsBB(r) ? ' · <b style="color:#3DDC84">BET BUTTON</b>' : '') + '</span>' + nuFpEdgeTag(r.mine ? r.mine.edge : r.edge) + '</div>' +
               '<div class="nu-pick" style="font-size:19px">' + esc(r.player) + ' ' + esc(r.side) + ' ' + r.line + ' ' + esc(FP_STAT[r.stat] || r.stat) + '</div>' +
               '<div class="nu-game">' + esc(r.game) + '</div>' +
               '<div class="nu-sub" style="margin-top:6px">FantasyPros projects <b>' + r.proj + '</b> (' + (r.gap * 100).toFixed(0) + '% ' + (r.side === 'Over' ? 'above' : 'below') + ' the line) in ' + r.minutes + ' min · books\' fair chance ' + (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%') + ' vs FantasyPros-based ' + Math.round(r.p_model * 100) + '%</div>' +
