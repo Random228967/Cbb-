@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T16:38:18.983Z",
+ "updated_at": "2026-12-16T16:38:36.712Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -432,6 +432,37 @@
      "name": "DraftKings",
      "price": -109,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398039841%232406633556_13L42648Q1-624800362Q20"
+    }
+   }
+  },
+  "fp|f1c980f857dd11d640f972dc5a5f09e3|Kevin Porter Jr.|Over|3.5|player_assists": {
+   "placed_at": "2026-12-16T16:38:35.306Z",
+   "updated_at": "2026-12-16T16:38:35.306Z",
+   "row": {
+    "event_id": "f1c980f857dd11d640f972dc5a5f09e3",
+    "game": "Cleveland Cavaliers @ Orlando Magic",
+    "commence_time": "2026-12-17T00:10:00Z",
+    "player": "Kevin Porter Jr.",
+    "team": "ORL",
+    "sport": "NBA",
+    "mk": "player_assists",
+    "stat": "assists",
+    "line": 3.5,
+    "side": "Over",
+    "proj": 5,
+    "edge": 0.381,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -110,
+     "edge": 0.35,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634497997&selectionId=27444937"
+    },
+    "best": {
+     "book": "betrivers",
+     "name": "BetRivers",
+     "price": -105,
+     "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754515?coupon={pickType}|4459393387|{wagerAmount}"
     }
    }
   }
