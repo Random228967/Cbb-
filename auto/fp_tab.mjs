@@ -15,7 +15,7 @@ const MINE = ['draftkings', 'fanduel', 'fanatics'];
 const BNAME = { draftkings: 'DraftKings', fanduel: 'FanDuel', fanatics: 'Fanatics', betmgm: 'BetMGM', williamhill_us: 'Caesars', betrivers: 'BetRivers', espnbet: 'ESPN Bet' };
 // market -> [FantasyPros field, ESPN box label, variance factor (stat variance ~ k x mean)]
 const MK = { player_points: ['points', 'PTS', 2.2], player_rebounds: ['rebounds', 'REB', 1.3], player_assists: ['assists', 'AST', 1.4], player_threes: ['three_points_made', '3PT', 1.3] };
-const LOG_EDGE = 0.10, LOG_GAP = 0.20, LOG_MIN = 20, LOG_PER_DAY = 15, DAY_CAP = Number(env.FP_DAY_CAP || 65), FLOOR = 3000;
+const LOG_EDGE = 0.10, LOG_GAP = 0.20, LOG_MIN = 20, LOG_PER_DAY = 15, DAY_CAP = Number(env.FP_DAY_CAP || 35), FLOOR = 3000;
 // NFL: position -> prop market; market -> [ESPN box group, ESPN label]
 const NFL_POS = { QB: 'player_pass_yds', RB: 'player_rush_yds', WR: 'player_reception_yds', TE: 'player_reception_yds' };
 const NFL_MKT = { player_pass_yds: ['passing', 'YDS', 'Pass yds'], player_rush_yds: ['rushing', 'YDS', 'Rush yds'], player_reception_yds: ['receiving', 'YDS', 'Rec yds'] };

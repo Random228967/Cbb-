@@ -2,8 +2,7 @@
 name: FantasyPros research tab
 on:
   schedule:
-    - cron: '50 11 * * *'   # ~6:50 AM ET early preview of tonight's slate (18h ahead; not logged)
-    - cron: '40 15 * * *'   # ~10:40 AM ET
+    - cron: '30 16 * * *'   # ~11:30 AM ET first scan
     - cron: '40 19 * * *'   # ~2:40 PM ET
     - cron: '40 22 * * *'   # ~5:40 PM ET (before the 7 PM tips)
     - cron: '5 9 * * *'     # ~4:05 AM ET grade (before the 5 AM research run)
@@ -25,7 +24,6 @@ jobs:
         env:
           FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          EARLY: ${{ github.event.schedule == '50 11 * * *' && '1' || '' }}
           MODE: ${{ inputs.mode || (github.event.schedule == '5 9 * * *' && 'grade' || 'scan') }}
         run: node auto/fp_tab.mjs
       - name: Save
