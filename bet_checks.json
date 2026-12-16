@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T21:20:48.026Z",
+ "updated_at": "2026-12-16T21:21:13.602Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -599,6 +599,37 @@
      "name": "BetRivers",
      "price": -120,
      "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754515?coupon={pickType}|4459185308|{wagerAmount}"
+    }
+   }
+  },
+  "fp|7cf4e4adc40a4d2ac7eeaae1ef52e091|Coby White|Under|20.5|player_points": {
+   "placed_at": "2026-12-16T21:21:12.242Z",
+   "updated_at": "2026-12-16T21:21:12.242Z",
+   "row": {
+    "event_id": "7cf4e4adc40a4d2ac7eeaae1ef52e091",
+    "game": "Los Angeles Clippers @ Charlotte Hornets",
+    "commence_time": "2026-12-17T00:10:00Z",
+    "player": "Coby White",
+    "team": "CHA",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 20.5,
+    "side": "Under",
+    "proj": 15,
+    "edge": 0.534,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -115,
+     "edge": 0.521,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634372082&selectionId=26636213"
+    },
+    "best": {
+     "book": "williamhill_us",
+     "name": "Caesars",
+     "price": -113,
+     "link": "https://sportsbook.caesars.com/?selectionIds=8a3d6335-10e7-3e57-939f-ba3544db478c&dl=betslip"
     }
    }
   }
