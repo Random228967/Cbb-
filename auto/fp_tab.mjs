@@ -44,7 +44,8 @@ if (MODE === 'scan') {
   for (const p of (proj && proj.player) || []) P.set(pn(p.name), p);
   // NBA props, games in the next 10 hours
   const rows = []; let left = null; const fetchedNow = new Set(), refreshedNow = new Set();
-  const isBBrow = (r) => r.line >= 3 && r.mine && r.edge >= LOG_EDGE && r.gap >= LOG_GAP && r.minutes >= LOG_MIN && r.n_books >= 4;
+  const BB_EDGE = Number(env.FP_BB_EDGE || 0.40);   // Dec 16: Bet-button cut raised to 40% edge at your own book (history: 8-2, +4.6u at 40%+ vs 12-6, +3.7u at 10%+)
+const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap >= LOG_GAP && r.minutes >= LOG_MIN && r.n_books >= 4;
   const prior = read('fp_today.json', {}).rows || [], refreshedKeep = new Map();
   for (const r of prior) if (!r.early && isBBrow(r)) { const e = refreshedKeep.get(r.event_id) || { mks: new Set(), old: [] }; e.mks.add(r.mk); refreshedKeep.set(r.event_id, e); }
   if (OAK) {
@@ -216,7 +217,7 @@ if (MODE === 'scan') {
     const bad = /out\b|ruled out|doubtful|questionable|game-time|will not play|won't play|sidelined|limited|minutes restriction|rest/i, good = /off (the )?injury report|cleared|will play|available|probable|return/i;
     const inj = [...(nbaNews && nbaNews.items || [])].filter((n) => Date.now() - new Date(String(n.created).replace(' ', 'T') + 'Z') < 36 * 3600e3);
     const flagged = (player) => { const last = pn(player).split(' ').slice(-1)[0]; return inj.some((n) => pn(n.title + ' ' + (n.desc || '')).includes(last) && bad.test(n.title + ' ' + (n.desc || '')) && !good.test(n.title)); };
-    const cand = rows.filter((r) => fetchedNow.has(r.event_id) && !r.early && r.line >= 3 && r.mine && r.edge >= LOG_EDGE && r.gap >= LOG_GAP && r.minutes >= LOG_MIN && r.n_books >= 4 && !flagged(r.player) && !sent.includes(`${r.player}|${r.mk}|${r.side}`) && new Date(r.commence_time) - Date.now() > 20 * 60e3).sort((a, b) => b.gap - a.gap);
+    const cand = rows.filter((r) => fetchedNow.has(r.event_id) && !r.early && r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap >= LOG_GAP && r.minutes >= LOG_MIN && r.n_books >= 4 && !flagged(r.player) && !sent.includes(`${r.player}|${r.mk}|${r.side}`) && new Date(r.commence_time) - Date.now() > 20 * 60e3).sort((a, b) => b.gap - a.gap);
     const take = []; const perGame = {};
     for (const r of cand) { if (take.length >= 4) break; if ((perGame[r.event_id] || 0) >= 2) continue; perGame[r.event_id] = (perGame[r.event_id] || 0) + 1; take.push(r); }
     const hm = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
