@@ -8,14 +8,14 @@
 //             (QB pass yds, RB rush yds, WR/TE rec yds) as a TEST.
 // MODE=grade: grades fp_ledger.json from ESPN box scores.
 import fs from 'node:fs';
-const env = process.env, MODE = env.MODE || 'scan', FPK = env.FANTASYPROS_API_KEY, OAK = env.ODDS_API_KEY;
+const env = process.env, EARLY = env.EARLY === '1', MODE = env.MODE || 'scan', FPK = env.FANTASYPROS_API_KEY, OAK = env.ODDS_API_KEY;
 const FP = 'https://api.fantasypros.com/public/v2/json', FH = { 'x-api-key': FPK, accept: 'application/json' };
 const BOOKS = 'draftkings,fanduel,fanatics,betmgm,williamhill_us,betrivers,espnbet';
 const MINE = ['draftkings', 'fanduel', 'fanatics'];
 const BNAME = { draftkings: 'DraftKings', fanduel: 'FanDuel', fanatics: 'Fanatics', betmgm: 'BetMGM', williamhill_us: 'Caesars', betrivers: 'BetRivers', espnbet: 'ESPN Bet' };
 // market -> [FantasyPros field, ESPN box label, variance factor (stat variance ~ k x mean)]
 const MK = { player_points: ['points', 'PTS', 2.2], player_rebounds: ['rebounds', 'REB', 1.3], player_assists: ['assists', 'AST', 1.4], player_threes: ['three_points_made', '3PT', 1.3] };
-const LOG_EDGE = 0.10, LOG_GAP = 0.20, LOG_MIN = 20, LOG_PER_DAY = 15, DAY_CAP = Number(env.FP_DAY_CAP || 35), FLOOR = 3000;
+const LOG_EDGE = 0.10, LOG_GAP = 0.20, LOG_MIN = 20, LOG_PER_DAY = 15, DAY_CAP = Number(env.FP_DAY_CAP || 65), FLOOR = 3000;
 // NFL: position -> prop market; market -> [ESPN box group, ESPN label]
 const NFL_POS = { QB: 'player_pass_yds', RB: 'player_rush_yds', WR: 'player_reception_yds', TE: 'player_reception_yds' };
 const NFL_MKT = { player_pass_yds: ['passing', 'YDS', 'Pass yds'], player_rush_yds: ['rushing', 'YDS', 'Rush yds'], player_reception_yds: ['receiving', 'YDS', 'Rec yds'] };
@@ -46,18 +46,22 @@ if (MODE === 'scan') {
   const rows = []; let left = null;
   if (OAK) {
     const ev = await (await fetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events?apiKey=${OAK}`)).json();
-    const games = (Array.isArray(ev) ? ev : []).filter((g) => { const t = new Date(g.commence_time).getTime(); return t > Date.now() + 15 * 60e3 && t < Date.now() + 10 * 3600e3; });
+    const games = (Array.isArray(ev) ? ev : []).filter((g) => { const t = new Date(g.commence_time).getTime(); return t > Date.now() + 15 * 60e3 && t < Date.now() + (EARLY ? 18 : 10) * 3600e3; });
     // Dec 14: with the small daily credit cap, fetch each game's props once a day (so later games still get a turn) and keep
     // earlier rows for games already fetched; before this, a run that hit the cap wrote an empty list and the tab went blank.
     led.fp_fetched = led.fp_fetched || {}; for (const d of Object.keys(led.fp_fetched)) if (d < day) delete led.fp_fetched[d];
     const done = (led.fp_fetched[day] ||= []);
+    // Dec 16: a 6:50 AM EARLY preview scan looks 18h ahead so tonight's slate shows up in the morning. Its rows are tagged early and are
+    // never logged as test picks (stale lines); the regular scans re-fetch each game once within 10h of tip, which replaces them.
+    const early = (led.fp_early ||= {}); for (const d of Object.keys(early)) if (d < day) delete early[d];
+    const earlyDone = (early[day] ||= []);
     for (const g of games) {
-      if (done.includes(g.id)) continue;
+      if (done.includes(g.id) || (EARLY && earlyDone.includes(g.id))) continue;
       if (led.credits[day] + 4 > DAY_CAP || (left != null && left < FLOOR)) { console.log('fp: props budget stop'); break; }
       const r = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events/${g.id}/odds?apiKey=${OAK}&bookmakers=${BOOKS}&markets=${Object.keys(MK).join(',')}&oddsFormat=american&includeLinks=true&includeSids=true`);   // links: no extra credits (Dec 15, for the app's Make bet button)
       left = Number(r.headers.get('x-requests-remaining')); led.credits[day] += Number(r.headers.get('x-requests-last') || 0);
       if (!r.ok) continue;
-      done.push(g.id);
+      if (EARLY) earlyDone.push(g.id); else done.push(g.id);
       const j = await r.json();
       for (const [mkey, [field, , k]] of Object.entries(MK)) {
         const by = {}, lk = {};   // player -> line -> book -> {Over, Under}; lk = bet-slip link per player|line|book|side (outcome, else market, else book)
@@ -86,7 +90,7 @@ if (MODE === 'scan') {
               gap: Number(gap.toFixed(3)), p_model: Number(p.toFixed(3)), p_market: mkt == null ? null : Number((side === 'Over' ? mkt : 1 - mkt).toFixed(3)),
               best: { book: bk, name: BNAME[bk], price: x[side], link: lk[`${player}|${line}|${bk}|${side}`] || null },
               mine: mine ? { book: mine[0], name: BNAME[mine[0]], price: mine[1][side], edge: Number((p * dec(mine[1][side]) - 1).toFixed(3)), link: lk[`${player}|${line}|${mine[0]}|${side}`] || null } : null,
-              edge: Number(edge.toFixed(3)), n_books: Object.keys(books).length });
+              edge: Number(edge.toFixed(3)), n_books: Object.keys(books).length, ...(EARLY ? { early: true } : {}) });
           }
         }
       }
@@ -176,6 +180,7 @@ if (MODE === 'scan') {
   let today = led.picks.filter((p) => p.pick_id.startsWith(`fp_${day}_`)).length;
   for (const r of [...rows].sort((a, b) => b.gap - a.gap)) {
     if (today >= LOG_PER_DAY) break;
+    if (r.early) continue;   // preview-scan rows are not logged
     if (r.edge < LOG_EDGE || r.gap < LOG_GAP || r.minutes < LOG_MIN || r.n_books < 4) continue;
     const id = `fp_${day}_${pn(r.player).replace(/ /g, '_')}_${r.mk}_${r.side}`;
     if (have.has(id)) continue; have.add(id);
