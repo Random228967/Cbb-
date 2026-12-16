@@ -24,6 +24,7 @@ jobs:
         env:
           FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           MODE: ${{ inputs.mode || (github.event.schedule == '5 9 * * *' && 'grade' || 'scan') }}
         run: node auto/fp_tab.mjs
       - name: Save
