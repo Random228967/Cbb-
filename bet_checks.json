@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T16:34:37.033Z",
+ "updated_at": "2026-12-16T16:38:18.983Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -401,6 +401,37 @@
      "name": "FanDuel",
      "price": 114,
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634458024&selectionId=12628728"
+    }
+   }
+  },
+  "fp|049474ab261099ef149b8dd94d7668fa|Bilal Coulibaly|Over|5.5|player_points": {
+   "placed_at": "2026-12-16T16:38:17.589Z",
+   "updated_at": "2026-12-16T16:38:17.589Z",
+   "row": {
+    "event_id": "049474ab261099ef149b8dd94d7668fa",
+    "game": "Washington Wizards @ Boston Celtics",
+    "commence_time": "2026-12-17T00:10:00Z",
+    "player": "Bilal Coulibaly",
+    "team": "WAS",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 5.5,
+    "side": "Over",
+    "proj": 8,
+    "edge": 0.374,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -109,
+     "edge": 0.374,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398039841%232406633556_13L42648Q1-624800362Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -109,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398039841%232406633556_13L42648Q1-624800362Q20"
     }
    }
   }
