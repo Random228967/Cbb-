@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T22:57:15.419Z",
+ "updated_at": "2026-12-16T22:57:40.518Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -809,6 +809,37 @@
      "name": "BetRivers",
      "price": -112,
      "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754511?coupon={pickType}|4459234389|{wagerAmount}"
+    }
+   }
+  },
+  "fp|e746cc4d682ab4de0e5f5f8d43e995c2|Jusuf Nurkic|Over|7.5|player_points": {
+   "placed_at": "2026-12-16T22:57:39.070Z",
+   "updated_at": "2026-12-16T22:57:39.070Z",
+   "row": {
+    "event_id": "e746cc4d682ab4de0e5f5f8d43e995c2",
+    "game": "Utah Jazz @ Chicago Bulls",
+    "commence_time": "2026-12-17T01:10:00Z",
+    "player": "Jusuf Nurkic",
+    "team": "UTH",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 7.5,
+    "side": "Over",
+    "proj": 10,
+    "edge": 0.444,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 108,
+     "edge": 0.444,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634458022&selectionId=12628729"
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 108,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634458022&selectionId=12628729"
     }
    }
   }
