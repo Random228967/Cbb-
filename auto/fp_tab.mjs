@@ -43,7 +43,7 @@ if (MODE === 'scan') {
   const P = new Map();
   for (const p of (proj && proj.player) || []) P.set(pn(p.name), p);
   // NBA props, games in the next 10 hours
-  const rows = []; let left = null; const fetchedNow = new Set();
+  const rows = []; let left = null; const fetchedNow = new Set(), refreshedNow = new Set();
   if (OAK) {
     const ev = await (await fetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events?apiKey=${OAK}`)).json();
     const games = (Array.isArray(ev) ? ev : []).filter((g) => { const t = new Date(g.commence_time).getTime(); return t > Date.now() + 15 * 60e3 && t < Date.now() + (EARLY ? 18 : 10) * 3600e3; });
@@ -55,15 +55,26 @@ if (MODE === 'scan') {
     // never logged as test picks (stale lines); the regular scans re-fetch each game once within 10h of tip, which replaces them.
     const early = (led.fp_early ||= {}); for (const d of Object.keys(early)) if (d < day) delete early[d];
     const earlyDone = (early[day] ||= []);
+    // Dec 16: carried-over bet-button rows were priced once and never re-checked. Re-price them (only their markets, own credit cap) every scan so
+    // lines that moved are updated and a prop that is no longer a bet loses its Bet button / PLAY NOW flag.
+    const REF_CAP = Number(env.FP_REFRESH_CAP || 24); led.credits_ref = led.credits_ref || {}; led.credits_ref[day] = led.credits_ref[day] || 0; led.fp_refreshed = led.fp_refreshed || {};
+    for (const d of Object.keys(led.credits_ref)) if (d < day) delete led.credits_ref[d];
+    const isBBrow = (r) => r.line >= 3 && r.mine && r.edge >= LOG_EDGE && r.gap >= LOG_GAP && r.minutes >= LOG_MIN && r.n_books >= 4;
+    const prior = read('fp_today.json', {}).rows || [], refreshedKeep = new Map();   // event_id -> {mks:Set, old:[rows]}
+    for (const r of prior) if (!r.early && isBBrow(r)) { const e = refreshedKeep.get(r.event_id) || { mks: new Set(), old: [] }; e.mks.add(r.mk); refreshedKeep.set(r.event_id, e); }
     for (const g of games) {
-      if (done.includes(g.id) || (EARLY && earlyDone.includes(g.id))) continue;
-      if (led.credits[day] + 4 > DAY_CAP || (left != null && left < FLOOR)) { console.log('fp: props budget stop'); break; }
-      const r = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events/${g.id}/odds?apiKey=${OAK}&bookmakers=${BOOKS}&markets=${Object.keys(MK).join(',')}&oddsFormat=american&includeLinks=true&includeSids=true`);   // links: no extra credits (Dec 15, for the app's Make bet button)
-      left = Number(r.headers.get('x-requests-remaining')); led.credits[day] += Number(r.headers.get('x-requests-last') || 0);
+      const isRef = !EARLY && done.includes(g.id) && refreshedKeep.has(g.id) && Date.now() - (led.fp_refreshed[g.id] || 0) > 20 * 60e3;
+      if ((done.includes(g.id) && !isRef) || (EARLY && earlyDone.includes(g.id))) continue;
+      if (isRef) { if (led.credits_ref[day] + 3 > REF_CAP || (left != null && left < FLOOR)) { console.log('fp: refresh budget stop'); continue; } }
+      else if (led.credits[day] + 4 > DAY_CAP || (left != null && left < FLOOR)) { console.log('fp: props budget stop'); break; }
+      const mkWanted = isRef ? [...refreshedKeep.get(g.id).mks] : Object.keys(MK);
+      const r = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events/${g.id}/odds?apiKey=${OAK}&bookmakers=${BOOKS}&markets=${mkWanted.join(',')}&oddsFormat=american&includeLinks=true&includeSids=true`);   // links: no extra credits (Dec 15, for the app's Make bet button)
+      left = Number(r.headers.get('x-requests-remaining')); (isRef ? led.credits_ref : led.credits)[day] += Number(r.headers.get('x-requests-last') || 0);
       if (!r.ok) continue;
-      if (EARLY) earlyDone.push(g.id); else { done.push(g.id); fetchedNow.add(g.id); }
+      if (EARLY) earlyDone.push(g.id); else if (isRef) { led.fp_refreshed[g.id] = Date.now(); refreshedNow.add(g.id); } else { done.push(g.id); fetchedNow.add(g.id); led.fp_refreshed[g.id] = Date.now(); }
       const j = await r.json();
       for (const [mkey, [field, , k]] of Object.entries(MK)) {
+        if (isRef && !mkWanted.includes(mkey)) continue;
         const by = {}, lk = {};   // player -> line -> book -> {Over, Under}; lk = bet-slip link per player|line|book|side (outcome, else market, else book)
         for (const B of j.bookmakers || []) {
           const m = (B.markets || []).find((x) => x.key === mkey); if (!m) continue;
@@ -90,15 +101,22 @@ if (MODE === 'scan') {
               gap: Number(gap.toFixed(3)), p_model: Number(p.toFixed(3)), p_market: mkt == null ? null : Number((side === 'Over' ? mkt : 1 - mkt).toFixed(3)),
               best: { book: bk, name: BNAME[bk], price: x[side], link: lk[`${player}|${line}|${bk}|${side}`] || null },
               mine: mine ? { book: mine[0], name: BNAME[mine[0]], price: mine[1][side], edge: Number((p * dec(mine[1][side]) - 1).toFixed(3)), link: lk[`${player}|${line}|${mine[0]}|${side}`] || null } : null,
-              edge: Number(edge.toFixed(3)), n_books: Object.keys(books).length, ...(EARLY ? { early: true } : {}) });
+              edge: Number(edge.toFixed(3)), n_books: Object.keys(books).length, priced_at: new Date().toISOString(), ...(EARLY ? { early: true } : {}) });
           }
         }
       }
     }
   }
   {   // carry over rows for games fetched earlier today that haven't started
-    const fresh = new Set(rows.map((r) => r.event_id));
-    for (const r of read('fp_today.json', {}).rows || []) if (!fresh.has(r.event_id) && new Date(r.commence_time).getTime() > Date.now()) rows.push(r);
+    const fresh = new Set(rows.map((r) => r.event_id)), reMk = new Map();
+    for (const e of refreshedNow) reMk.set(e, refreshedKeep.get(e).mks);
+    const was = new Map(prior.filter((r) => r.play_now).map((r) => [`${r.player}|${r.mk}|${r.side}|${r.line}`, r]));
+    for (const r of rows) { const o = was.get(`${r.player}|${r.mk}|${r.side}|${r.line}`); if (o && refreshedNow.has(r.event_id) && isBBrow(r)) { r.play_now = true; r.stake = o.stake; r.checked_live = `${new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' })} ET: ${BNAME[r.mine.book]} ${r.mine.price > 0 ? '+' : ''}${r.mine.price}`; } }
+    for (const r of prior) {
+      if (new Date(r.commence_time).getTime() <= Date.now()) continue;
+      if (!fresh.has(r.event_id)) { rows.push(r); continue; }
+      if (reMk.has(r.event_id) && !reMk.get(r.event_id).has(r.mk)) rows.push(r);   // markets not re-priced this run stay as they were
+    }
   }
   rows.sort((a, b) => b.edge - a.edge);
   // ---- NFL: most accurate analysts vs the props (games in the next 6 hours) ----
