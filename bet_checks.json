@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T22:57:40.518Z",
+ "updated_at": "2026-12-16T23:07:27.490Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -842,6 +842,18 @@
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634458022&selectionId=12628729"
     }
    }
+  },
+  "ev|NCAAB_an298288_t_under": {
+   "placed_at": "2026-12-16T23:07:25.967Z",
+   "updated_at": "2026-12-16T23:07:25.967Z",
+   "selection": "Under 161.5",
+   "book": "draftkings",
+   "price": -114,
+   "line": 161.5,
+   "league": "NCAAB",
+   "matchup": "Alcorn State Braves @ Miami (FL) Hurricanes",
+   "commence_time": "2026-12-17T00:00:00.000Z",
+   "pick_id": "ev_NCAAB_an298288_t_under"
   }
  }
 }
