@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T21:49:55.677Z",
+ "updated_at": "2026-12-16T22:56:48.606Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -747,6 +747,37 @@
      "name": "DraftKings",
      "price": -113,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398064327%232406813573_13L42648Q1-1408532810Q20"
+    }
+   }
+  },
+  "fp|2d35573021ca035b35bd0414818bedd9|Jalen Duren|Over|7.5|player_rebounds": {
+   "placed_at": "2026-12-16T22:56:47.153Z",
+   "updated_at": "2026-12-16T22:56:47.153Z",
+   "row": {
+    "event_id": "2d35573021ca035b35bd0414818bedd9",
+    "game": "Phoenix Suns @ Detroit Pistons",
+    "commence_time": "2026-12-17T00:10:00Z",
+    "player": "Jalen Duren",
+    "team": "DET",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 7.5,
+    "side": "Over",
+    "proj": 10,
+    "edge": 0.478,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -103,
+     "edge": 0.456,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398066358%232407056392_13L42648Q1-25326551Q20"
+    },
+    "best": {
+     "book": "betmgm",
+     "name": "BetMGM",
+     "price": 100,
+     "link": "https://sports.{state}.betmgm.com/en/sports?options=6:52801-5064375-8572741&type=Single"
     }
    }
   }
