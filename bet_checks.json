@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T21:21:13.602Z",
+ "updated_at": "2026-12-16T21:31:54.248Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -632,6 +632,18 @@
      "link": "https://sportsbook.caesars.com/?selectionIds=8a3d6335-10e7-3e57-939f-ba3544db478c&dl=betslip"
     }
    }
+  },
+  "ev|NCAAB_an298290_t_over": {
+   "missing_at": "2026-12-16T21:31:52.851Z",
+   "updated_at": "2026-12-16T21:31:52.851Z",
+   "selection": "Over 176.5",
+   "book": "fanduel",
+   "price": -110,
+   "line": 176.5,
+   "league": "NCAAB",
+   "matchup": "Alabama Crimson Tide @ South Florida Bulls",
+   "commence_time": "2026-12-17T00:00:00.000Z",
+   "pick_id": "ev_NCAAB_an298290_t_over"
   }
  }
 }
