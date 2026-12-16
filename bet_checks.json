@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T21:49:37.586Z",
+ "updated_at": "2026-12-16T21:49:55.677Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -716,6 +716,37 @@
      "name": "FanDuel",
      "price": -106,
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634424794&selectionId=38090839"
+    }
+   }
+  },
+  "fp|7e166451c3b8a399a026860b1dd00ab6|Kel'el Ware|Under|9.5|player_rebounds": {
+   "placed_at": "2026-12-16T21:49:54.311Z",
+   "updated_at": "2026-12-16T21:49:54.311Z",
+   "row": {
+    "event_id": "7e166451c3b8a399a026860b1dd00ab6",
+    "game": "Milwaukee Bucks @ Houston Rockets",
+    "commence_time": "2026-12-17T01:40:00Z",
+    "player": "Kel'el Ware",
+    "team": "MIL",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 9.5,
+    "side": "Under",
+    "proj": 7,
+    "edge": 0.476,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -113,
+     "edge": 0.476,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398064327%232406813573_13L42648Q1-1408532810Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -113,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398064327%232406813573_13L42648Q1-1408532810Q20"
     }
    }
   }
