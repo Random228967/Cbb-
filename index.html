@@ -3068,11 +3068,11 @@
             }).join('') : '<div class="nu-empty">No NFL games in the next 6 hours with props posted yet. This fills in about 2–6 hours before kickoff.</div>') + nuFpResults(L, 'NFL');
         } else if (nuFpView === 'gaps') {
           var rows = (d.rows || []).slice().filter(function (r) { return r.gap > 0 && !nuFpGone(r, graded); })
-            .sort(function (a, b) { return (nuFpIsBB(b) - nuFpIsBB(a)) || ((b.mine ? b.mine.edge : b.edge) - (a.mine ? a.mine.edge : a.edge)); }).slice(0, 30);
+            .sort(function (a, b) { return ((b.play_now ? 1 : 0) - (a.play_now ? 1 : 0)) || (nuFpIsBB(b) - nuFpIsBB(a)) || ((b.mine ? b.mine.edge : b.edge) - (a.mine ? a.mine.edge : a.edge)); }).slice(0, 30);
           html = rows.length ? rows.map(function (r) {
             var t = nuFpWhen(r.commence_time);
             var placedNow = !!(nuChecks()['fp|' + nuFpKey(r)] || {}).placed_at;
-            return '<article class="nu-card done" style="margin-bottom:10px;' + (placedNow ? 'opacity:0.4;' : '') + '"><div class="nu-meta"><span>NBA · ' + esc(t) + ' · ' + esc(r.team || '') + (nuFpIsBB(r) ? ' · <b style="color:#3DDC84">BET BUTTON</b>' : '') + '</span>' + nuFpEdgeTag(r.mine ? r.mine.edge : r.edge) + '</div>' +
+            return '<article class="nu-card done" style="margin-bottom:10px;' + (placedNow ? 'opacity:0.4;' : r.play_now ? 'background:#3A3410;border-color:#FFD166;' : '') + '"><div class="nu-meta"><span>NBA · ' + esc(t) + ' · ' + esc(r.team || '') + (r.play_now ? ' · <b style="color:#FFD166">PLAY NOW · live ' + esc((r.checked_live || '').replace('11:35 AM ET: ', '')) + '</b>' : nuFpIsBB(r) ? ' · <b style="color:#3DDC84">BET BUTTON</b>' : '') + '</span>' + nuFpEdgeTag(r.mine ? r.mine.edge : r.edge) + '</div>' +
               '<div class="nu-pick" style="font-size:19px">' + esc(r.player) + ' ' + esc(r.side) + ' ' + r.line + ' ' + esc(FP_STAT[r.stat] || r.stat) + '</div>' +
               '<div class="nu-game">' + esc(r.game) + '</div>' +
               '<div class="nu-sub" style="margin-top:6px">FantasyPros projects <b>' + r.proj + '</b> (' + (r.gap * 100).toFixed(0) + '% ' + (r.side === 'Over' ? 'above' : 'below') + ' the line) in ' + r.minutes + ' min · books\' fair chance ' + (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%') + ' vs FantasyPros-based ' + Math.round(r.p_model * 100) + '%</div>' +
