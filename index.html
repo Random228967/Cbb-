@@ -154,6 +154,8 @@
     #nu * { box-sizing: border-box; }
     .nu-hd { padding: calc(16px + env(safe-area-inset-top)) 20px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .nu-brand { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+    small { font-size: 16.33px; }   /* browser default <small> (13.33px) +3 points */
+    button { font-size: 16.33px; }   /* browser default button text (13.33px) +3 points; class rules still win */
     .nu-sub { font-size: 16px; color: #9AA4B2; }
     .nu-btn { height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #2A313C; background: #171B22; color: #E9EDF2; font: 600 14px inherit; font-family: inherit; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
     .nu-btn:disabled { opacity: .6; }
