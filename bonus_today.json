@@ -1,0 +1,128 @@
+{
+ "day": "2026-12-16",
+ "generated_at": "2026-12-16T22:15:00Z",
+ "note": "Picks for your DraftKings boosts today. Lines are DraftKings prices pulled ~5 PM ET; check each price and the minimum odds on the slip before you place anything. You place every bet yourself.",
+ "tokens": [
+  {
+   "id": "props30",
+   "order": 1,
+   "title": "NBA Player Props 30% Profit Boost",
+   "status": "Reward claimed",
+   "rule": "Any NBA player prop single, parlay or SGP, total odds -200 or longer, max $25",
+   "type": "Single",
+   "game": "Cleveland Cavaliers @ Orlando Magic \u00b7 7:10 PM ET",
+   "legs": [
+    {
+     "text": "Evan Mobley Over 14.5 points",
+     "price": "-107"
+    }
+   ],
+   "stake": "$25",
+   "est_odds": "-107 (boosted payout about +121)",
+   "win": "About 55-60%",
+   "best_for": "Highest win rate of the four",
+   "why": "FantasyPros projects Mobley well above the line and the other books price this near -107 too. A 30% boost on a single turns a near coin flip into a positive bet at the best win rate on today's list.",
+   "steps": [
+    "Select the 30% profit boost in the bet slip BEFORE you place it",
+    "Check the line is still 14.5 points and the price -107 or better; skip if it moved past 15.5"
+   ]
+  },
+  {
+   "id": "was50",
+   "order": 2,
+   "title": "WAS Wizards @ BOS Celtics 50% SGP Boost",
+   "status": "Opt in first (button not yet claimed)",
+   "rule": "3+ leg Wizards @ Celtics SGP, total odds +300 or longer, max $25",
+   "type": "3-leg same-game parlay",
+   "game": "Washington Wizards @ Boston Celtics \u00b7 7:10 PM ET",
+   "legs": [
+    {
+     "text": "Boston Celtics moneyline",
+     "price": "-543"
+    },
+    {
+     "text": "Mitchell Robinson Over 7.5 rebounds",
+     "price": "-103"
+    },
+    {
+     "text": "Kyshawn George Under 3.5 assists",
+     "price": "+124"
+    }
+   ],
+   "stake": "$10",
+   "est_odds": "About +350 to +420 on the slip (must show +300 or longer)",
+   "win": "About 17-25%",
+   "best_for": "Lower win rate, big boost",
+   "why": "A heavy favorite leg keeps the win chance as high as the +300 minimum allows, and the two props are the ones FantasyPros and the books both like. The 50% boost on profit does most of the work.",
+   "steps": [
+    "Tap Opt in on the promo first, then pick the boost token in the slip",
+    "If the slip shows under +300 the boost will not apply: swap the moneyline for Celtics -11.5 (-111)"
+   ]
+  },
+  {
+   "id": "sgpx50",
+   "order": 3,
+   "title": "NBA 50% SGP(x) Boost",
+   "status": "Reward claimed",
+   "rule": "3+ leg NBA SGP/SGPx, total odds +100 or longer, max $50",
+   "type": "3-leg same-game parlay",
+   "game": "Phoenix Suns @ Detroit Pistons \u00b7 7:10 PM ET",
+   "legs": [
+    {
+     "text": "Jalen Duren Over 7.5 rebounds",
+     "price": "-104"
+    },
+    {
+     "text": "Miles Bridges Over 6.5 rebounds",
+     "price": "-106"
+    },
+    {
+     "text": "Oso Ighodaro Over 4.5 rebounds",
+     "price": "+101"
+    }
+   ],
+   "stake": "$10",
+   "est_odds": "About +500 to +650 on the slip",
+   "win": "About 15-20%",
+   "best_for": "Lower win rate, big boost",
+   "why": "All three overs sit where the books' median prices are near 50% but FantasyPros projects clearly higher. Rebounds overs move together with pace and missed shots, so DraftKings will shorten the combined price. The token allows up to $50 but I would keep it at $10 for the win rate.",
+   "steps": [
+    "Select the 50% SGP(x) boost token before placing",
+    "Check minutes news for the three players near tip-off"
+   ]
+  },
+  {
+   "id": "nhl30",
+   "order": 4,
+   "title": "NHL 30% SGP(X) Boost",
+   "status": "Opt in first (button not yet claimed)",
+   "rule": "3+ leg NHL SGP/SGPx, each leg -250 or longer, total +100 or longer, max $30",
+   "type": "3-leg same-game parlay",
+   "game": "Vancouver Canucks @ Anaheim Ducks \u00b7 9:10 PM ET",
+   "legs": [
+    {
+     "text": "Cutter Gauthier Under 1.5 points",
+     "price": "-165"
+    },
+    {
+     "text": "Leo Carlsson Under 2.5 shots on goal",
+     "price": "-160"
+    },
+    {
+     "text": "Jackson LaCombe Under 1.5 shots on goal",
+     "price": "-145"
+    }
+   ],
+   "stake": "$10",
+   "est_odds": "About +280 to +340 on the slip",
+   "win": "About 20%",
+   "best_for": "Thin edge, small stake",
+   "why": "NHL props are priced tightly, so none of these has an edge by itself. These three are the least overpriced high-probability legs on tonight's board, and the 30% boost brings the combined bet to roughly break-even or a little better. Treat it as optional.",
+   "steps": [
+    "Opt in, then pick the boost token in the slip",
+    "Check starting lineups about an hour before the 9:10 PM puck drop (a scratched player voids his leg)"
+   ]
+  }
+ ],
+ "footer": "Win chances blend the other books' no-vig price with FantasyPros projections (NBA) or the books alone (NHL). They are estimates. DraftKings prices same-game parlays with a correlation cut, so the slip will pay less than the sum of the legs."
+}
