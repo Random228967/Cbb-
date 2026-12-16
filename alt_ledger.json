@@ -674,11 +674,244 @@
     }
    ],
    "status": "OPEN"
+  },
+  {
+   "pick_id": "ev_NCAAB_an298275_t_over",
+   "league": "NCAAB",
+   "mk": "t",
+   "side": "over",
+   "book": "draftkings",
+   "home": "St. Bonaventure Bonnies",
+   "away": "Albany Great Danes",
+   "commence_time": "2026-12-17T00:00:00.000Z",
+   "pick_line": 143.5,
+   "pick_price": -110,
+   "logged_at": "2026-12-16T21:55:28.608Z",
+   "alerted_at": null,
+   "fetched_at": "2026-12-16T21:57:10.656Z",
+   "lag_min": 2,
+   "pin_main": [
+    {
+     "name": "Over",
+     "price": -110,
+     "point": 146
+    },
+    {
+     "name": "Under",
+     "price": -110,
+     "point": 146
+    }
+   ],
+   "pin_ladder": [
+    [
+     "Over",
+     146,
+     -110
+    ],
+    [
+     "Under",
+     146,
+     -110
+    ],
+    [
+     "Over",
+     146,
+     -110
+    ],
+    [
+     "Over",
+     144,
+     -138
+    ],
+    [
+     "Over",
+     144.5,
+     -130
+    ],
+    [
+     "Over",
+     145,
+     -124
+    ],
+    [
+     "Over",
+     145.5,
+     -117
+    ],
+    [
+     "Over",
+     146.5,
+     -105
+    ],
+    [
+     "Over",
+     147,
+     100
+    ],
+    [
+     "Over",
+     147.5,
+     105
+    ],
+    [
+     "Over",
+     148,
+     110
+    ],
+    [
+     "Under",
+     146,
+     -110
+    ],
+    [
+     "Under",
+     144,
+     111
+    ],
+    [
+     "Under",
+     144.5,
+     105
+    ],
+    [
+     "Under",
+     145,
+     100
+    ],
+    [
+     "Under",
+     145.5,
+     -105
+    ],
+    [
+     "Under",
+     146.5,
+     -117
+    ],
+    [
+     "Under",
+     147,
+     -123
+    ],
+    [
+     "Under",
+     147.5,
+     -129
+    ],
+    [
+     "Under",
+     148,
+     -136
+    ]
+   ],
+   "fair_mu": 146,
+   "ladder": [
+    {
+     "L": 143.5,
+     "price": -140,
+     "bought": 0,
+     "fair_p": 0.5585,
+     "ev": -0.0426,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 142.5,
+     "price": -160,
+     "bought": 1,
+     "fair_p": 0.5816,
+     "ev": -0.055,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 141.5,
+     "price": -180,
+     "bought": 2,
+     "fair_p": 0.6044,
+     "ev": -0.0599,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 140.5,
+     "price": -200,
+     "bought": 3,
+     "fair_p": 0.6269,
+     "ev": -0.0597,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 139.5,
+     "price": -220,
+     "bought": 4,
+     "fair_p": 0.6489,
+     "ev": -0.0561,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 138.5,
+     "price": -245,
+     "bought": 5,
+     "fair_p": 0.6705,
+     "ev": -0.0559,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 137.5,
+     "price": -270,
+     "bought": 6,
+     "fair_p": 0.6915,
+     "ev": -0.0524,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 136.5,
+     "price": -315,
+     "bought": 7,
+     "fair_p": 0.7119,
+     "ev": -0.0622,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 135.5,
+     "price": -345,
+     "bought": 8,
+     "fair_p": 0.7316,
+     "ev": -0.0563,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 134.5,
+     "price": -395,
+     "bought": 9,
+     "fair_p": 0.7506,
+     "ev": -0.0593,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 133.5,
+     "price": -445,
+     "bought": 10,
+     "fair_p": 0.7689,
+     "ev": -0.0583,
+     "pin_p": null,
+     "pin_ev": null
+    }
+   ],
+   "status": "OPEN"
   }
  ],
  "credits": {
   "2026-12-14": 6,
-  "2026-12-16": 2
+  "2026-12-16": 4
  },
- "last_run": "2026-12-16T18:32:34.941Z"
+ "last_run": "2026-12-16T21:57:10.657Z"
 }
