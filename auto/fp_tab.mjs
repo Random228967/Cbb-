@@ -218,6 +218,8 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     const inj = [...(nbaNews && nbaNews.items || [])].filter((n) => Date.now() - new Date(String(n.created).replace(' ', 'T') + 'Z') < 36 * 3600e3);
     const flagged = (player) => { const last = pn(player).split(' ').slice(-1)[0]; return inj.some((n) => pn(n.title + ' ' + (n.desc || '')).includes(last) && bad.test(n.title + ' ' + (n.desc || '')) && !good.test(n.title)); };
     const cand = rows.filter((r) => fetchedNow.has(r.event_id) && !r.early && r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap >= LOG_GAP && r.minutes >= LOG_MIN && r.n_books >= 4 && !flagged(r.player) && !sent.includes(`${r.player}|${r.mk}|${r.side}`) && new Date(r.commence_time) - Date.now() > 20 * 60e3).sort((a, b) => b.gap - a.gap);
+    const placedSide = {}; for (const [k, c] of Object.entries(read('bet_checks.json', {}).checks || {})) if (k.startsWith('fp|') && c.placed_at) { const q = k.slice(3).split('|'); placedSide[`${q[0]}|${q[1]}|${q[4]}`] = q[2]; }   // never suggest the other side of a bet you already made
+    for (let i = cand.length - 1; i >= 0; i--) { const ps = placedSide[`${cand[i].event_id}|${cand[i].player}|${cand[i].mk}`]; if (ps && ps !== cand[i].side) cand.splice(i, 1); }
     const take = []; const perGame = {};
     for (const r of cand) { if (take.length >= 4) break; if ((perGame[r.event_id] || 0) >= 2) continue; perGame[r.event_id] = (perGame[r.event_id] || 0) + 1; take.push(r); }
     const hm = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
