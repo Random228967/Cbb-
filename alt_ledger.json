@@ -481,10 +481,204 @@
    "fair_mu": 135.46,
    "ladder": [],
    "status": "OPEN"
+  },
+  {
+   "pick_id": "ev_NCAAB_an298270_t_under",
+   "league": "NCAAB",
+   "mk": "t",
+   "side": "under",
+   "book": "draftkings",
+   "home": "Oklahoma State Cowboys",
+   "away": "Oral Roberts Golden Eagles",
+   "commence_time": "2026-12-17T01:00:00.000Z",
+   "pick_line": 157.5,
+   "pick_price": -114,
+   "logged_at": "2026-12-16T18:31:45.473Z",
+   "alerted_at": "2026-12-16T18:31:59.459Z",
+   "fetched_at": "2026-12-16T18:32:34.941Z",
+   "lag_min": 1,
+   "pin_main": [
+    {
+     "name": "Over",
+     "price": -115,
+     "point": 155
+    },
+    {
+     "name": "Under",
+     "price": -105,
+     "point": 155
+    }
+   ],
+   "pin_ladder": [
+    [
+     "Over",
+     155,
+     -115
+    ],
+    [
+     "Under",
+     155,
+     -105
+    ],
+    [
+     "Over",
+     155,
+     -115
+    ],
+    [
+     "Over",
+     154,
+     -131
+    ],
+    [
+     "Over",
+     154.5,
+     -123
+    ],
+    [
+     "Over",
+     155.5,
+     -110
+    ],
+    [
+     "Over",
+     156,
+     -104
+    ],
+    [
+     "Under",
+     155,
+     -105
+    ],
+    [
+     "Under",
+     154,
+     106
+    ],
+    [
+     "Under",
+     154.5,
+     100
+    ],
+    [
+     "Under",
+     155.5,
+     -112
+    ],
+    [
+     "Under",
+     156,
+     -118
+    ]
+   ],
+   "fair_mu": 155.46,
+   "ladder": [
+    {
+     "L": 157.5,
+     "price": -114,
+     "bought": 0,
+     "fair_p": 0.5477,
+     "ev": 0.0282,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 158.5,
+     "price": -130,
+     "bought": 1,
+     "fair_p": 0.5709,
+     "ev": 0.0101,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 159.5,
+     "price": -140,
+     "bought": 2,
+     "fair_p": 0.5939,
+     "ev": 0.0181,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 160.5,
+     "price": -160,
+     "bought": 3,
+     "fair_p": 0.6165,
+     "ev": 0.0019,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 161.5,
+     "price": -175,
+     "bought": 4,
+     "fair_p": 0.6388,
+     "ev": 0.0038,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 162.5,
+     "price": -188,
+     "bought": 5,
+     "fair_p": 0.6606,
+     "ev": 0.0119,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 163.5,
+     "price": -210,
+     "bought": 6,
+     "fair_p": 0.6818,
+     "ev": 0.0065,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 164.5,
+     "price": -238,
+     "bought": 7,
+     "fair_p": 0.7025,
+     "ev": -0.0023,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 165.5,
+     "price": -260,
+     "bought": 8,
+     "fair_p": 0.7226,
+     "ev": 0.0005,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 166.5,
+     "price": -280,
+     "bought": 9,
+     "fair_p": 0.7419,
+     "ev": 0.0069,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 167.5,
+     "price": -330,
+     "bought": 10,
+     "fair_p": 0.7606,
+     "ev": -0.009,
+     "pin_p": null,
+     "pin_ev": null
+    }
+   ],
+   "status": "OPEN"
   }
  ],
  "credits": {
-  "2026-12-14": 6
+  "2026-12-14": 6,
+  "2026-12-16": 2
  },
- "last_run": "2026-12-15T11:10:00.068Z"
+ "last_run": "2026-12-16T18:32:34.941Z"
 }
