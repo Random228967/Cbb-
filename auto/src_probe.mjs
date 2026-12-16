@@ -1,5 +1,3 @@
 const H = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', accept: 'application/json' };
-for (const u of ['https://api.actionnetwork.com/web/v1/books', 'https://api.actionnetwork.com/web/v2/books']) { try { const r = await fetch(u, { headers: H }); const t = await r.text(); console.log('SRC', u, r.status, t.slice(0, 1500)); } catch (e) { console.log('SRC err', e.message); } }
-const r = await fetch('https://api.actionnetwork.com/web/v2/scoreboard/ncaab?period=game&bookIds=15,30,76,75,123,69,68,972,71,247,79,2988,1006,2894&date=20261216', { headers: H }); const j = await r.json();
-const g = j.games.find((x) => Object.keys(x.markets || {}).length > 5);
-for (const bk of Object.keys(g.markets)) { const e = g.markets[bk].event || {}; const f = (k) => (e[k] || []).map((o) => `${o.side}${o.team_id}:${o.value ?? ''}@${o.odds}`).join(' '); console.log('SRC book', bk, '| S', f('spread'), '| M', f('moneyline'), '| T', f('total')); }
+const j = await (await fetch('https://api.actionnetwork.com/web/v1/books', { headers: H })).json();
+for (const b of j.books) if ([15,30,68,69,71,75,79,123,972,1006,2988,76,247,2894].includes(b.id) || /pinnacle|draft|fanduel|fanatics|caesars|betmgm|rivers|bet365|hard/i.test(b.display_name)) console.log('SRC', b.id, b.display_name, b.source_name, 'parent', b.book_parent_id, b.parent_name, 'legal', b.meta?.is_legal, 'states', (b.meta?.states || []).length);
