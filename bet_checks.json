@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T21:49:21.175Z",
+ "updated_at": "2026-12-16T21:49:37.586Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -685,6 +685,37 @@
      "name": "DraftKings",
      "price": 126,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398076348%232406817195_13L42648Q11299195355Q20"
+    }
+   }
+  },
+  "fp|70168519507adc9713c8efb4db3d0947|Saddiq Bey|Over|8.5|player_points": {
+   "placed_at": "2026-12-16T21:49:36.175Z",
+   "updated_at": "2026-12-16T21:49:36.175Z",
+   "row": {
+    "event_id": "70168519507adc9713c8efb4db3d0947",
+    "game": "New York Knicks @ New Orleans Pelicans",
+    "commence_time": "2026-12-17T01:10:00Z",
+    "player": "Saddiq Bey",
+    "team": "NOR",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 8.5,
+    "side": "Over",
+    "proj": 14,
+    "edge": 0.599,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -106,
+     "edge": 0.599,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634424794&selectionId=38090839"
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -106,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634424794&selectionId=38090839"
     }
    }
   }
