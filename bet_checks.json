@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T18:32:59.645Z",
+ "updated_at": "2026-12-16T21:20:26.669Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -539,6 +539,37 @@
    "matchup": "Oral Roberts Golden Eagles @ Oklahoma State Cowboys",
    "commence_time": "2026-12-17T01:00:00.000Z",
    "pick_id": "ev_NCAAB_an298270_t_under"
+  },
+  "fp|2b68e7dbac365b07cf0f50bb3b6ae033|Daniel Gafford|Under|7.5|player_rebounds": {
+   "placed_at": "2026-12-16T21:20:25.297Z",
+   "updated_at": "2026-12-16T21:20:25.297Z",
+   "row": {
+    "event_id": "2b68e7dbac365b07cf0f50bb3b6ae033",
+    "game": "Dallas Mavericks @ Brooklyn Nets",
+    "commence_time": "2026-12-17T00:40:00Z",
+    "player": "Daniel Gafford",
+    "team": "DAL",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 7.5,
+    "side": "Under",
+    "proj": 5,
+    "edge": 0.694,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 100,
+     "edge": 0.653,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398058285%232407114713_13L42648Q1-877137389Q20"
+    },
+    "best": {
+     "book": "williamhill_us",
+     "name": "Caesars",
+     "price": 105,
+     "link": "https://sportsbook.caesars.com/?selectionIds=6dcf3654-3d49-35af-9cc4-00630b96c9ee&dl=betslip"
+    }
+   }
   }
  }
 }
