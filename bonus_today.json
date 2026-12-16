@@ -1,7 +1,7 @@
 {
  "day": "2026-12-16",
- "generated_at": "2026-12-16T22:15:00Z",
- "note": "Picks for your DraftKings boosts today. Lines are DraftKings prices pulled ~5 PM ET; check each price and the minimum odds on the slip before you place anything. You place every bet yourself.",
+ "generated_at": "2026-12-16T22:40:00Z",
+ "note": "Picks for your DraftKings boosts today. Prices are DraftKings lines from about 5 PM ET. Tap a leg to open it at DraftKings and add it to your slip, then pick the boost token. Check each price and the minimum odds on the slip before you place anything. You place every bet yourself.",
  "tokens": [
   {
    "id": "props30",
@@ -14,7 +14,8 @@
    "legs": [
     {
      "text": "Evan Mobley Over 14.5 points",
-     "price": "-107"
+     "price": "-107",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398140592%232407149018_13L42648Q1-1855597963Q20"
     }
    ],
    "stake": "$25",
@@ -38,25 +39,28 @@
    "legs": [
     {
      "text": "Boston Celtics moneyline",
-     "price": "-543"
+     "price": "-543",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0ML87684872_1"
     },
     {
      "text": "Mitchell Robinson Over 7.5 rebounds",
-     "price": "-103"
+     "price": "-105",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398040197%232407110650_13L42648Q1-25326551Q20"
     },
     {
      "text": "Kyshawn George Under 3.5 assists",
-     "price": "+124"
+     "price": "+112",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398039465%232406630623_13L42648Q11701984101Q20"
     }
    ],
    "stake": "$10",
-   "est_odds": "About +350 to +420 on the slip (must show +300 or longer)",
+   "est_odds": "About +330 to +390 on the slip (must show +300 or longer)",
    "win": "About 17-25%",
    "best_for": "Lower win rate, big boost",
    "why": "A heavy favorite leg keeps the win chance as high as the +300 minimum allows, and the two props are the ones FantasyPros and the books both like. The 50% boost on profit does most of the work.",
    "steps": [
     "Tap Opt in on the promo first, then pick the boost token in the slip",
-    "If the slip shows under +300 the boost will not apply: swap the moneyline for Celtics -11.5 (-111)"
+    "If the slip shows under +300 the boost will not apply: swap the moneyline for Celtics -11.5 (-111) or add Tatum Over 6.5 assists"
    ]
   },
   {
@@ -66,29 +70,32 @@
    "status": "Reward claimed",
    "rule": "3+ leg NBA SGP/SGPx, total odds +100 or longer, max $50",
    "type": "3-leg same-game parlay",
-   "game": "Phoenix Suns @ Detroit Pistons \u00b7 7:10 PM ET",
+   "game": "Milwaukee Bucks @ Houston Rockets \u00b7 8:40 PM ET",
    "legs": [
     {
-     "text": "Jalen Duren Over 7.5 rebounds",
-     "price": "-104"
+     "text": "Houston Rockets moneyline",
+     "price": "-920",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0ML87684883_1"
     },
     {
-     "text": "Miles Bridges Over 6.5 rebounds",
-     "price": "-106"
+     "text": "Kel'el Ware Under 9.5 rebounds",
+     "price": "-113",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398064327%232406813573_13L42648Q1-1408532810Q20"
     },
     {
-     "text": "Oso Ighodaro Over 4.5 rebounds",
-     "price": "+101"
+     "text": "Ousmane Dieng Under 3.5 rebounds",
+     "price": "-128",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398064119%232406768893_13L42648Q1647990913Q20"
     }
    ],
-   "stake": "$10",
-   "est_odds": "About +500 to +650 on the slip",
-   "win": "About 15-20%",
-   "best_for": "Lower win rate, big boost",
-   "why": "All three overs sit where the books' median prices are near 50% but FantasyPros projects clearly higher. Rebounds overs move together with pace and missed shots, so DraftKings will shorten the combined price. The token allows up to $50 but I would keep it at $10 for the win rate.",
+   "stake": "$35 (token allows up to $50)",
+   "est_odds": "About +200 to +270 on the slip (needs +100 or longer)",
+   "win": "About 30-40%",
+   "best_for": "Higher win rate than the first version",
+   "why": "Rebuilt around the biggest favorite on the board. Houston is -920, so the moneyline leg almost always hits and keeps the win chance as high as a 3-leg parlay can get. In a blowout the Bucks' big man and a bench player tend to play fewer minutes, and FantasyPros projects both well under their lines. That correlation is why DraftKings will shorten the combined price. Even at this win rate I would not go above $50; $35 is my pick, and $50 is defensible if your bankroll can take a 65% chance of losing it.",
    "steps": [
     "Select the 50% SGP(x) boost token before placing",
-    "Check minutes news for the three players near tip-off"
+    "Check Milwaukee and Houston injury news near tip: a Ware or Dieng scratch voids his leg and shortens the odds, a Houston starter resting changes the blowout case"
    ]
   },
   {
@@ -102,15 +109,18 @@
    "legs": [
     {
      "text": "Cutter Gauthier Under 1.5 points",
-     "price": "-165"
+     "price": "-165",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA397997251%232406425660_15L42133Q1-1229418735Q20"
     },
     {
      "text": "Leo Carlsson Under 2.5 shots on goal",
-     "price": "-160"
+     "price": "-160",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA397997265%232407196393_15L42133Q11542364575Q20"
     },
     {
      "text": "Jackson LaCombe Under 1.5 shots on goal",
-     "price": "-145"
+     "price": "-145",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA397997572%232407051778_15L42133Q11425790173Q20"
     }
    ],
    "stake": "$10",

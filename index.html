@@ -3524,7 +3524,7 @@
         var d = state.nuBonus; if (!d || !$('nuBonusBody')) return;
         $('nuBonusDay').textContent = d.day || ''; $('nuBonusNote').textContent = d.note || '';
         $('nuBonusBody').innerHTML = (d.tokens || []).map(function (t) {
-          var legs = (t.legs || []).map(function (l) { return '<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #232A35"><span style="font-size:17px">' + esc(l.text) + '</span><b style="font-size:17px;white-space:nowrap">' + esc(l.price) + '</b></div>'; }).join('');
+          var legs = (t.legs || []).map(function (l) { return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #232A35"><span style="font-size:17px">' + esc(l.text) + '</span><span style="display:flex;align-items:center;gap:10px"><b style="font-size:17px;white-space:nowrap">' + esc(l.price) + '</b>' + (l.link ? '<a class="nu-big" style="height:40px;min-width:92px;font-size:15px;margin:0;padding:0 12px" href="' + esc(l.link) + '" target="_blank" rel="noopener noreferrer">Make bet</a>' : '') + '</span></div>'; }).join('');
           var steps = (t.steps || []).map(function (x) { return '<li style="margin:4px 0">' + esc(x) + '</li>'; }).join('');
           return '<article class="nu-card" style="margin-bottom:12px"><div class="nu-meta"><span>' + esc(t.order) + ' · ' + esc(t.type) + ' · ' + esc(t.status) + '</span><span style="color:#3DDC84">Stake ' + esc(t.stake) + '</span></div>' +
             '<div class="nu-pick" style="font-size:20px">' + esc(t.title) + '</div><div class="nu-game">' + esc(t.game) + '</div>' +
