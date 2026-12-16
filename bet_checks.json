@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T16:39:05.027Z",
+ "updated_at": "2026-12-16T18:32:59.645Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -527,6 +527,18 @@
      "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754515?coupon={pickType}|4459214559|{wagerAmount}"
     }
    }
+  },
+  "ev|NCAAB_an298270_t_under": {
+   "placed_at": "2026-12-16T18:32:58.002Z",
+   "updated_at": "2026-12-16T18:32:58.002Z",
+   "selection": "Under 157.5",
+   "book": "draftkings",
+   "price": -114,
+   "line": 157.5,
+   "league": "NCAAB",
+   "matchup": "Oral Roberts Golden Eagles @ Oklahoma State Cowboys",
+   "commence_time": "2026-12-17T01:00:00.000Z",
+   "pick_id": "ev_NCAAB_an298270_t_under"
   }
  }
 }
