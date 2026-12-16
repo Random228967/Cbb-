@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.13.0">
+<html lang="en" data-build="v10.14.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,9 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.13.0</title>
+  <title>CBB Deep Edge Engine — Build v10.14.0</title>
   <style>
-    /* CBB DEEP EDGE ENGINE v10.13.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
+    /* CBB DEEP EDGE ENGINE v10.14.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
     :root {
       --bg:#080d16; --bg-deep:#04070d; --card:#101726; --border:#1e293b; --border-soft:#334155;
@@ -288,7 +288,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.13.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.14.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -618,7 +618,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.13.0';
+      var BUILD_VERSION = 'v10.14.0';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -2789,6 +2789,19 @@
               price: isBet && isNum(p.slip_price) ? Number(p.slip_price) : p.price, book: p.book, edge: Number(isBet && isNum(p.edge_at_alert) ? p.edge_at_alert : p.ev) * 100, fair: p.fair_p, link: p.slip_link || p.event_link || null,
               alts: Object.keys(p.alt || {}).map(function (b) { return { book: b, odds: p.alt[b].price, line: p.alt[b].line, ev: p.alt[b].ev, link: null }; }), baseLine: p.line, est: true });
           });
+          // Real bets from the free live tests (NFL wind unders, NHL backup-goalie fades): shown as Bet cards like the scanner's bets.
+          try {
+            ((state.nuLive && state.nuLive.picks) || []).forEach(function (lp) {
+              if (!lp.bet || lp.status === 'VOID' || !lp.commence_time) return;
+              var fairP = isNum(lp.pin_fair) ? Number(lp.pin_fair) : isNum(lp.pin_under_fair) ? Number(lp.pin_under_fair) : null;
+              var ev = fairP != null && isNum(lp.price) ? (fairP * (lp.price > 0 ? 1 + lp.price / 100 : 1 + 100 / -lp.price) - 1) * 100 : 0;
+              var k = 'ev|' + lp.pick_id, started = new Date(lp.commence_time).getTime() <= now;
+              out = out.filter(function (x) { return x.key !== k; });
+              out.push({ src: 'ev', key: k, tier: 'Bet', small: true, stakeU: isNum(lp.stake_u) ? Number(lp.stake_u) : 0.5, why: '', found: lp.logged_at, betAt: lp.alerted_at || lp.logged_at, started: started, status: lp.status || 'OPEN', moved: false,
+                league: lp.sport || '', when: etTime(lp.commence_time), start: lp.commence_time, pick: lp.selection, game: lp.game || '', price: Number(lp.price), book: 'draftkings', edge: Number(ev.toFixed(1)), fair: fairP == null ? null : fairP,
+                link: lp.sport === 'NHL' ? 'https://sportsbook.draftkings.com/leagues/hockey/nhl' : 'https://sportsbook.draftkings.com/leagues/football/nfl', alts: [], est: true, note: lp.test === 'nhl_goalie' ? 'Backup goalie: ' + (lp.backup_goalie || '') : 'Forecast wind ' + (lp.wind || '') + ' mph' });
+            });
+          } catch (e) {}
           // A bet you were just texted about shows right away, even if GitHub hasn't served the updated file to this phone yet.
           try {
             var pend = JSON.parse(localStorage.getItem('nu_pending') || 'null');
@@ -2914,7 +2927,7 @@
             (x.gapWarn ? '<div class="nu-sub" style="margin-top:4px;color:#FFB86B">' + esc(x.gapWarn) + '.</div>' : '') +
             (!live && x.clvPin !== null && x.clvPin !== undefined ? '<div class="nu-sub" style="margin-top:4px">vs Pinnacle\'s closing price: <b class="' + (x.clvPin > 0 ? 'nu-pos' : 'nu-neg') + '">' + fmtSigned(x.clvPin * 100, '%', 1) + '</b> ' + (x.clvPin > 0 ? '(you beat the close)' : '(the close was better)') + '</div>' : '') +
             (x.pending ? '<div class="nu-sub" style="margin-top:4px">From your alert · syncing the full details…</div>' : '') +
-            (x.small ? '<div class="nu-sub" style="margin-top:4px;color:#FFD166">Small bet (½ unit): Pinnacle hasn\'t posted this game, so only the other books priced it. Tracked separately.</div>' : '') +
+            (x.small ? '<div class="nu-sub" style="margin-top:4px;color:#FFD166">' + (x.note ? 'Small bet (½ unit): ' + esc(x.note) + '. A tracked rule, not a scanner edge.' : 'Small bet (½ unit): Pinnacle hasn\'t posted this game, so only the other books priced it. Tracked separately.') + '</div>' : '') +
             (x.pinLed ? '<div class="nu-sub" style="margin-top:4px">Pinnacle-led: Pinnacle moved and the other US books haven\'t caught up yet. Checked live at the book. Tracked separately.</div>' : '') +
             (live && x.moved && !placedAt ? '<div class="nu-sub" style="margin-top:4px;color:#FFB86B">' + (x.edgeNow < 0.01 ? '<b>Skip it.</b> The line moved and the edge is gone (now ' + (x.edgeNow * 100).toFixed(1) + '%). It stays logged and graded at the signal price.' : 'The line moved; edge is down to about ' + (x.edgeNow * 100).toFixed(1) + '%. Only bet if the price is still ' + fmtOdds(x.price) + ' or better.') + '</div>' : '') +
             (live && x.moved && placedAt ? '<div class="nu-sub" style="margin-top:4px">The line moved after you bet. That\'s normal: don\'t hedge or bet the other side.</div>' : '') +

@@ -25,12 +25,13 @@ const NTFY = process.env.NTFY_TOPIC || NOTIFY.ntfy_topic || '';
 async function windAlert(p) {
   const etMin = (() => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })); return d.getHours() * 60 + d.getMinutes(); })();
   if (!NTFY || NOTIFY.alerts === 'paused' || etMin < 418 || etMin >= 1425) return;            // alerts 6:58 AM - 11:45 PM ET only
-  const amS = (o) => (o > 0 ? '+' : '') + o, url = 'https://sportsbook.draftkings.com/leagues/football/nfl';
-  const appPick = { s: p.selection, g: p.game, l: 'NFL', t: p.commence_time, p: p.price, b: 'draftkings', su: 0.5, u: url, k: p.pick_id, a: [], f: p.pin_under_fair ?? 0.6, e: Number((100 * ((p.pin_under_fair ?? 0.6) * dec(p.price) - 1)).toFixed(1)) };
+  const amS = (o) => (o > 0 ? '+' : '') + o, LG = p.sport || 'NFL', url = LG === 'NHL' ? 'https://sportsbook.draftkings.com/leagues/hockey/nhl' : 'https://sportsbook.draftkings.com/leagues/football/nfl';
+  const appPick = { s: p.selection, g: p.game, l: LG, t: p.commence_time, p: p.price, b: 'draftkings', su: 0.5, u: url, k: p.pick_id, a: [], f: LG === 'NHL' ? (p.pin_fair ?? 0.55) : (p.pin_under_fair ?? 0.6), e: Number((100 * ((LG === 'NHL' ? (p.pin_fair ?? 0.55) : (p.pin_under_fair ?? 0.6)) * dec(p.price) - 1)).toFixed(1)) };
   const appUrl = (NOTIFY.app_url || 'https://random228967.github.io/Cbb-/') + '#nupick=' + Buffer.from(JSON.stringify(appPick)).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const time = new Date(p.commence_time).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
   const discreet = NOTIFY.style !== 'detailed';
   const body = discreet ? `Got a small one for ${time}. Tap to see it.`
+    : LG === 'NHL' ? `${p.game} (NHL), ${time} ET\nDraftKings ${p.selection} ${amS(p.price)}\nBacked-up goalie: ${p.backup_goalie}. Facing: ${p.other_goalie}.\nStake: 0.5u. Nothing is bet unless you place it.`
     : `${p.game} (NFL), ${time} ET\nDraftKings ${p.selection} ${amS(p.price)}\nForecast wind ${p.wind} mph (gusts ${p.gust}) at kickoff. Wind unders: 60% over 483 games.\nStake: 0.5u. Nothing is bet unless you place it.`;
   const headers = discreet ? { Title: NOTIFY.title || 'Message', Priority: 'default', Click: appUrl } : { Title: `Bet? ${p.selection} ${amS(p.price)} @ DraftKings`, Priority: 'high', Click: appUrl };
   try { await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body, headers }); p.alerted_at = new Date().toISOString(); console.log('wind alert sent:', p.game, p.selection); } catch (e) { console.log('alert failed', e.message); }
@@ -166,6 +167,10 @@ async function scanGoalies() {
       starter_src: `${side.away.src}/${side.home.src}`, backup_goalie: `${side[backup].goalie} (${side[backup].gs} of ${side[backup].tot} starts)`, other_goalie: `${side[other].goalie} (${side[other].gs} of ${side[other].tot} starts)`,
       logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0 });
     have.add(id); n++;
+    // Dec 15: promoted to a REAL 1/2u bet at the user's request. Guard: DraftKings must not be more than 2% worse than Pinnacle's fair price
+    // (the market already prices many backup starts; Dec 14's SJ -218 was -3.8% vs Pinnacle). Cheaper prices stay logged as tests only.
+    const pk = led.picks[led.picks.length - 1];
+    if (pk.pin_ev != null && pk.pin_ev >= -0.02 && price >= -250 && price <= 200) { pk.bet = true; pk.stake_u = 0.5; await windAlert(pk); }
   }
   console.log(`nhl_goalie: ${games} upcoming games, ${confirmed} with both starters confirmed (ESPN or DailyFaceoff: ${dfo.length} DFO games read), ${n} logged`);
 }
