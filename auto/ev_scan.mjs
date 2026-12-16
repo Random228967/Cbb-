@@ -99,6 +99,44 @@ async function games(sport, day) {
       out.set(String(v.gameId), G);
     }
   }
+  if (!out.size && !SPORTS[sport]?.three) for (const [id, G] of await anGames(sport, day)) out.set(id, G);   // Dec 16: SportsbookReview went empty for basketball/hockey -> Action Network fallback
+  return out;
+}
+// ---------- Action Network fallback (free, same shape as SBR games) ----------
+const AN_LEAGUE = { 'ncaa-basketball': 'ncaab', 'nba-basketball': 'nba', 'wnba-basketball': 'wnba', 'nhl-hockey': 'nhl', 'nfl-football': 'nfl', 'college-football': 'ncaaf', 'mlb-baseball': 'mlb' };
+// Maryland ids first, New Jersey ids as backups (DraftKings has no Maryland id on the feed)
+const AN_BOOK = { 68: 'draftkings', 1997: 'draftkings', 1968: 'fanduel', 69: 'fanduel', 2401: 'fanatics', 2988: 'fanatics', 1368: 'betmgm', 75: 'betmgm', 1969: 'caesars', 123: 'caesars', 1964: 'bet_rivers_co', 71: 'bet_rivers_co', 79: 'bet365' };
+const AN_PREF = [68, 1968, 69, 2401, 2988, 1368, 75, 1969, 123, 1964, 71, 79];
+const anCache = new Map();
+async function anGames(sport, day) {
+  const key = sport + day; if (anCache.has(key)) return anCache.get(key);
+  const out = new Map(), lg = AN_LEAGUE[sport]; anCache.set(key, out); if (!lg) return out;
+  let j = null;
+  for (let a = 0; a < 3 && !j; a++) {
+    try { const r = await fetch(`https://api.actionnetwork.com/web/v2/scoreboard/${lg}?period=game&bookIds=${AN_PREF.join(',')}&date=${day}`, { headers: { ...UA, accept: 'application/json' } }); if (r.ok) j = await r.json(); } catch (e) { /* retry */ }
+    if (!j) await sleep(2000 * (a + 1));
+  }
+  for (const g of j?.games || []) {
+    const hm = (g.teams || []).find((t) => t.id === g.home_team_id), aw = (g.teams || []).find((t) => t.id === g.away_team_id); if (!hm || !aw) continue;
+    const st = String(g.real_status || g.status || ''), bx = g.boxscore || {};
+    const G = { gid: 'an' + g.id, start: g.start_time, status: /complete|final|closed/i.test(st) ? 'Final' : st, home: hm.full_name, away: aw.full_name,
+      hs: Number(bx.total_home_points ?? hm.score ?? hm.final_score), as: Number(bx.total_away_points ?? aw.score ?? aw.final_score), books: {},
+      hn: [hm.full_name, hm.display_name, hm.location, hm.abbr].filter(Boolean), an: [aw.full_name, aw.display_name, aw.location, aw.abbr].filter(Boolean) };
+    G.final = /final/i.test(G.status);
+    const byBook = {};   // our book name -> [AN id priority]
+    for (const [bid, m] of Object.entries(g.markets || {})) { const nm = AN_BOOK[bid]; if (!nm || !m.event) continue; const rank = AN_PREF.indexOf(Number(bid)); if (!byBook[nm] || rank < byBook[nm][0]) byBook[nm] = [rank, m.event]; }
+    for (const [nm, [, e]] of Object.entries(byBook)) {
+      const B = G.books[nm] ||= {}, ok = (o) => o && okP(o.odds) && o.line_status !== 'suspended';
+      const sh = (e.spread || []).find((o) => o.side === 'home' && ok(o)), sa = (e.spread || []).find((o) => o.side === 'away' && ok(o));
+      if (sh && sa && Number.isFinite(sh.value)) B.s = [sh.value, sh.odds, sa.odds];
+      const mh = (e.moneyline || []).find((o) => o.side === 'home' && ok(o)), ma = (e.moneyline || []).find((o) => o.side === 'away' && ok(o));
+      if (mh && ma) B.m = [mh.odds, ma.odds];
+      const to = (e.total || []).find((o) => o.side === 'over' && ok(o)), tu = (e.total || []).find((o) => o.side === 'under' && ok(o));
+      if (to && tu && Number.isFinite(to.value) && to.value === tu.value) B.t = [to.value, to.odds, tu.odds];
+    }
+    out.set(G.gid, G);
+  }
+  console.log(`action network fallback ${sport} ${day}: ${out.size} games`);
   return out;
 }
 // ---------- Pinnacle (public guest feed of pinnacle.com; unofficial) ----------
