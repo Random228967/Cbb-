@@ -3036,7 +3036,11 @@
         var LT = L.filter(function (p) { return !p.user_only; });
         var nba = nuFpRecord(LT.filter(function (p) { return p.sport !== 'NFL'; }));
         var nfl = nuFpRecord(LT.filter(function (p) { return p.sport === 'NFL'; }));
-        $('nuFpRec').innerHTML = 'NBA <b style="color:#E9EDF2">' + nba.txt + '</b> on gaps of 20%+ · ' + nba.open + ' open' +
+        // Headline = the props that get the green bet button (same cut as nuFpMakeBet), not every logged test pick
+        var BB = LT.filter(function (p) { return Number(p.line) >= 3 && p.mine && p.edge >= 0.10 && p.gap >= 0.20 && p.minutes >= 20 && p.n_books >= 4; });
+        var bb = nuFpRecord(BB);
+        $('nuFpRec').innerHTML = '<b style="color:#E9EDF2">Bet-button props: ' + bb.txt + '</b> · ' + bb.open + ' open · ' + BB.length + ' picks' +
+          '<br><span style="color:#8B95A3">All logged NBA tests:</span> ' + nba.txt + ' · ' + nba.open + ' open' +
           '<br><span style="color:#8B95A3">NBA by line size:</span> 3.5+ lines ' + nuFpRecord(LT.filter(function (p) { return p.line_size === 'big'; })).txt + ' · 0.5–2.5 lines ' + nuFpRecord(LT.filter(function (p) { return p.line_size === 'small'; })).txt +
           '<br><span style="color:#8B95A3">NBA by projection vs line:</span> under 50% ' + nuFpRecord(LT.filter(function (p) { return p.gap_pct != null && p.gap_pct < 0.5; })).txt + ' · 50%+ ' + nuFpRecord(LT.filter(function (p) { return p.gap_pct >= 0.5; })).txt +
           ' · big lines 25%+ ' + nuFpRecord(LT.filter(function (p) { return p.line_size === 'big' && p.gap_pct >= 0.25; })).txt +
