@@ -62,9 +62,13 @@
    "backup_goalie": "Michal Postava (1 of 32 starts)",
    "other_goalie": "Darcy Kuemper (19 of 30 starts)",
    "logged_at": "2026-12-15T19:53:18.846Z",
-   "status": "OPEN",
-   "pnl": 0
+   "status": "LOSS",
+   "pnl": -1,
+   "score": "0-3",
+   "close_price": -108,
+   "clv_ev": -0.0454,
+   "graded_at": "2026-12-16T09:56:49.052Z"
   }
  ],
- "updated_at": "2026-12-16T02:15:04.243Z"
+ "updated_at": "2026-12-16T09:56:49.053Z"
 }
