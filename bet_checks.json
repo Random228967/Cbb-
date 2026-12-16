@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T22:56:48.606Z",
+ "updated_at": "2026-12-16T22:57:15.419Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -778,6 +778,37 @@
      "name": "BetMGM",
      "price": 100,
      "link": "https://sports.{state}.betmgm.com/en/sports?options=6:52801-5064375-8572741&type=Single"
+    }
+   }
+  },
+  "fp|8f086ea69c49c3442192198a95bc79e8|Scottie Barnes|Under|26.5|player_points": {
+   "placed_at": "2026-12-16T22:57:14.052Z",
+   "updated_at": "2026-12-16T22:57:14.052Z",
+   "row": {
+    "event_id": "8f086ea69c49c3442192198a95bc79e8",
+    "game": "San Antonio Spurs @ Toronto Raptors",
+    "commence_time": "2026-12-17T00:40:00Z",
+    "player": "Scottie Barnes",
+    "team": "TOR",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 26.5,
+    "side": "Under",
+    "proj": 21,
+    "edge": 0.455,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -113,
+     "edge": 0.449,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634444526&selectionId=40221568"
+    },
+    "best": {
+     "book": "betrivers",
+     "name": "BetRivers",
+     "price": -112,
+     "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754511?coupon={pickType}|4459234389|{wagerAmount}"
     }
    }
   }
