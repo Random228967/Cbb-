@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T21:31:55.782Z",
+ "updated_at": "2026-12-16T21:32:10.631Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -644,6 +644,18 @@
    "matchup": "Alabama Crimson Tide @ South Florida Bulls",
    "commence_time": "2026-12-17T00:00:00.000Z",
    "pick_id": "ev_NCAAB_an298290_t_over"
+  },
+  "ev|NCAAB_an298266_s_home": {
+   "missing_at": "2026-12-16T21:32:09.215Z",
+   "updated_at": "2026-12-16T21:32:09.215Z",
+   "selection": "Penn State Nittany Lions -9.5",
+   "book": "fanatics",
+   "price": 105,
+   "line": -9.5,
+   "league": "NCAAB",
+   "matchup": "Tennessee-Martin Skyhawks @ Penn State Nittany Lions",
+   "commence_time": "2026-12-16T23:30:00.000Z",
+   "pick_id": "ev_NCAAB_an298266_s_home"
   }
  }
 }
