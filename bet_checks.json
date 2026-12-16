@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T16:34:17.454Z",
+ "updated_at": "2026-12-16T16:34:37.033Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -343,8 +343,8 @@
    }
   },
   "fp|2b68e7dbac365b07cf0f50bb3b6ae033|Daniel Gafford|Under|8.5|player_rebounds": {
-   "placed_at": "2026-12-16T16:34:01.531Z",
-   "updated_at": "2026-12-16T16:34:01.531Z",
+   "placed_at": "2026-12-16T16:34:35.553Z",
+   "updated_at": "2026-12-16T16:34:35.553Z",
    "row": {
     "event_id": "2b68e7dbac365b07cf0f50bb3b6ae033",
     "game": "Dallas Mavericks @ Brooklyn Nets",
