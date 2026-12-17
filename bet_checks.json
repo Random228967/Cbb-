@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T13:19:03.034Z",
+ "updated_at": "2026-12-17T13:45:11.215Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -976,6 +976,37 @@
      "name": "FanDuel",
      "price": 112,
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634787756&selectionId=75811222"
+    }
+   }
+  },
+  "fp|1dd29cca19d34e7c3ce46c2f17be593f|DeMar DeRozan|Over|11.5|player_points": {
+   "placed_at": "2026-12-17T13:45:09.568Z",
+   "updated_at": "2026-12-17T13:45:09.568Z",
+   "row": {
+    "event_id": "1dd29cca19d34e7c3ce46c2f17be593f",
+    "game": "Atlanta Hawks @ Denver Nuggets",
+    "commence_time": "2026-12-18T02:10:00Z",
+    "player": "DeMar DeRozan",
+    "team": "DEN",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 11.5,
+    "side": "Over",
+    "proj": 15,
+    "edge": 0.305,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -121,
+     "edge": 0.305,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398318396%232408250673_13L42648Q1-1856570546Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -121,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398318396%232408250673_13L42648Q1-1856570546Q20"
     }
    }
   }
