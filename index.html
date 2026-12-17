@@ -3064,13 +3064,19 @@
         // Headline = the props that get the green bet button (same cut as nuFpMakeBet), not every logged test pick
         var BB = LT.filter(function (p) { return Number(p.line) >= 3 && p.mine && p.mine.edge >= 0.40 && p.gap >= 0.20 && p.minutes >= 20 && p.n_books >= 4; });
         var bb = nuFpRecord(BB);
-        $('nuFpRec').innerHTML = '<b style="color:#E9EDF2">Bet-button props: ' + bb.txt + '</b> · ' + bb.open + ' open · ' + BB.length + ' picks' +
+        // Dec 16: the headline is only the props you ticked "I made this bet" on; the paper-test records sit in a collapsed section underneath
+        var mseen = {}, MINE = L.filter(function (p) { if (!nuFpUserPlaced(p) || mseen[nuFpKey(p)]) return false; mseen[nuFpKey(p)] = 1; return true; }), mk = nuChecks();
+        Object.keys(mk).forEach(function (k) { var c = mk[k]; if (k.indexOf('fp|') === 0 && c.placed_at && c.row && !mseen[k.slice(3)]) { mseen[k.slice(3)] = 1; MINE.push(Object.assign({}, c.row, { status: 'OPEN' })); } });
+        var myr = nuFpRecord(MINE), myu = MINE.reduce(function (t, p) { return t + (p.status === 'WIN' || p.status === 'LOSS' ? Number(p.pnl) || 0 : 0); }, 0);
+        $('nuFpRec').innerHTML = '<div style="font-size:22px;font-weight:700;color:#E9EDF2">Your bets: ' + myr.txt + (myr.w + myr.l ? ' · ' + fmtSigned(myu, 'u', 2) : '') + '</div><div class="nu-sub" style="margin-top:2px">' + myr.open + ' open · 1u each at your book\'s price · props you ticked "I made this bet"</div>' +
+          '<details style="margin-top:10px"><summary style="cursor:pointer;color:#8B95A3">Paper test records (not your bets)</summary><div style="margin-top:6px">' +
+          '<b style="color:#E9EDF2">Bet-button props: ' + bb.txt + '</b> · ' + bb.open + ' open · ' + BB.length + ' picks' +
           '<br><span style="color:#8B95A3">All logged NBA tests:</span> ' + nba.txt + ' · ' + nba.open + ' open' +
           '<br><span style="color:#8B95A3">NBA by line size:</span> 3.5+ lines ' + nuFpRecord(LT.filter(function (p) { return p.line_size === 'big'; })).txt + ' · 0.5–2.5 lines ' + nuFpRecord(LT.filter(function (p) { return p.line_size === 'small'; })).txt +
           '<br><span style="color:#8B95A3">NBA by projection vs line:</span> under 50% ' + nuFpRecord(LT.filter(function (p) { return p.gap_pct != null && p.gap_pct < 0.5; })).txt + ' · 50%+ ' + nuFpRecord(LT.filter(function (p) { return p.gap_pct >= 0.5; })).txt +
           ' · big lines 25%+ ' + nuFpRecord(LT.filter(function (p) { return p.line_size === 'big' && p.gap_pct >= 0.25; })).txt +
           '<br>NFL <b style="color:#E9EDF2">' + nfl.txt + '</b> following the top-10 analysts when they rank a player 3+ spots (and 15%+) away from the other analysts · ' + nfl.open + ' open' +
-          '<br><span style="color:#FFB86B">Unproven, both sports.</span> NBA projections are whole numbers set in the morning, so late news often isn\'t in them. NFL analyst accuracy is graded on fantasy rankings (points, TDs included), not on yardage props.';
+          '<br><span style="color:#FFB86B">Unproven, both sports.</span> NBA projections are whole numbers set in the morning, so late news often isn\'t in them. NFL analyst accuracy is graded on fantasy rankings (points, TDs included), not on yardage props.</div></details>';
         $('nuFpUpd').textContent = d && d.generated_at ? 'Updated ' + nuAgo(d.generated_at).replace(/ \(.*\)$/, '') : '';
         if (!d) { $('nuFpBody').innerHTML = '<div class="nu-empty">Waiting for the first FantasyPros run.</div>'; return; }
         var html = '', graded = {};
