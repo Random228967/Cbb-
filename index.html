@@ -3583,7 +3583,7 @@
       function nuRenderBonus() {
         var d = state.nuBonus; if (!d || !$('nuBonusBody')) return;
         var todayET = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
-        if (d.day && d.day !== todayET) { $('nuBonusDay').textContent = ''; $('nuBonusNote').textContent = ''; $('nuBonusBody').innerHTML = '<div class="nu-sub" style="padding:12px">No boost picks for today yet. Yesterday\'s are hidden. Send me a boost screenshot and I will add picks.</div>'; return; }
+        if (d.day && (todayET < d.day || todayET > (d.until || d.day))) { $('nuBonusDay').textContent = ''; $('nuBonusNote').textContent = ''; $('nuBonusBody').innerHTML = '<div class="nu-sub" style="padding:12px">No boost picks for today yet. Yesterday\'s are hidden. Send me a boost screenshot and I will add picks.</div>'; return; }
         $('nuBonusDay').textContent = d.day || ''; $('nuBonusNote').textContent = d.note || '';
         $('nuBonusBody').innerHTML = (d.tokens || []).map(function (t) {
           var legs = (t.legs || []).map(function (l) { return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #232A35"><span style="font-size:17px">' + esc(l.text) + '</span><span style="display:flex;align-items:center;gap:10px"><b style="font-size:17px;white-space:nowrap">' + esc(l.price) + '</b>' + (l.link ? '<a class="nu-big" style="height:40px;min-width:92px;font-size:15px;margin:0;padding:0 12px" href="' + esc(l.link) + '" target="_blank" rel="noopener noreferrer">Make bet</a>' : '') + '</span></div>'; }).join('');

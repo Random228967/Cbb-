@@ -1,0 +1,35 @@
+# DraftKings CFP Round 1 Profit Boost Pack: finds the best 50% single/2-leg and 30% 3+ leg parlay, updates the Bonuses tab, alerts by ntfy. Never bets.
+name: CFP boost picks
+on:
+  schedule:
+    - cron: '20 15 18,19 12 *'   # ~10:20 AM ET on Dec 18 and Dec 19 (only looks at games that have not started)
+  workflow_dispatch:
+    inputs:
+      dry: { description: '1 = print only, no file change, no alert', required: false, default: '1' }
+permissions:
+  contents: write
+concurrency: { group: cfp-boost, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Run
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry || '' }}
+        run: node auto/cfp_boost.mjs
+      - name: Save
+        run: |
+          git config user.name "cfp-boost" && git config user.email "actions@users.noreply.github.com"
+          [ -f bonus_today.json ] || exit 0
+          for i in 1 2 3 4 5; do
+            cp bonus_today.json /tmp/b.json
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/b.json bonus_today.json
+            git add bonus_today.json; (git commit -q -m "CFP boost picks" || exit 0)
+            git push -q origin HEAD:main && break; sleep $((RANDOM % 20 + 5))
+          done
