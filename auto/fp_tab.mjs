@@ -129,11 +129,11 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
       r.rec_at = (o && o.rec_at) || (o && isBtn(o) && o.priced_at) || r.priced_at || new Date().toISOString();
     }
   }
-  // ---- NFL: most accurate analysts vs the props (games in the next 6 hours) ----
+  // ---- NFL: most accurate analysts vs the props (games in the next 9 hours) ----
   const nflRows = []; let nflInfo = null;
   led.credits_nfl = led.credits_nfl || {}; led.credits_nfl[day] = led.credits_nfl[day] || 0;
   const nflEv = OAK ? await (await fetch(`https://api.the-odds-api.com/v4/sports/americanfootball_nfl/events?apiKey=${OAK}`)).json().catch(() => []) : [];
-  const nflGames = (Array.isArray(nflEv) ? nflEv : []).filter((g) => { const t = new Date(g.commence_time).getTime(); return t > Date.now() + 15 * 60e3 && t < Date.now() + 6 * 3600e3; });
+  const nflGames = (Array.isArray(nflEv) ? nflEv : []).filter((g) => { const t = new Date(g.commence_time).getTime(); return t > Date.now() + 15 * 60e3 && t < Date.now() + 9 * 3600e3; });
   if (nflGames.length) {
     const yr = new Date().getFullYear() - (new Date().getMonth() >= 6 ? 0 : 1);
     await sleep(2000); const ex = await fpGet(`/nfl/${yr}/rankings/experts?type=weekly`);
