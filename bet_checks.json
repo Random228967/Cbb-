@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T13:17:32.822Z",
+ "updated_at": "2026-12-17T13:18:04.347Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -914,6 +914,37 @@
      "name": "BetRivers",
      "price": -114,
      "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754469?coupon={pickType}|4460466840|{wagerAmount}"
+    }
+   }
+  },
+  "fp|bbac99a30df5c40cf51a325fe9bc2847|Anfernee Simons|Over|7.5|player_points": {
+   "placed_at": "2026-12-17T13:18:02.997Z",
+   "updated_at": "2026-12-17T13:18:02.997Z",
+   "row": {
+    "event_id": "bbac99a30df5c40cf51a325fe9bc2847",
+    "game": "Dallas Mavericks @ Philadelphia 76ers",
+    "commence_time": "2026-12-18T00:10:00Z",
+    "player": "Anfernee Simons",
+    "team": "PHI",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 7.5,
+    "side": "Over",
+    "proj": 12,
+    "edge": 0.576,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -102,
+     "edge": 0.576,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398316841%232408311316_13L42648Q1511222344Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -102,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398316841%232408311316_13L42648Q1511222344Q20"
     }
    }
   }
