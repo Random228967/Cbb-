@@ -44,7 +44,7 @@ if (MODE === 'scan') {
   for (const p of (proj && proj.player) || []) P.set(pn(p.name), p);
   // NBA props, games in the next 10 hours
   const rows = []; let left = null; const fetchedNow = new Set(), refreshedNow = new Set();
-  const BB_EDGE = Number(env.FP_BB_EDGE || 0.40);   // Dec 16: Bet-button cut raised to 40% edge at your own book (history: 8-2, +4.6u at 40%+ vs 12-6, +3.7u at 10%+)
+  const BB_EDGE = Number(env.FP_BB_EDGE || 0.35);   // Dec 16: Bet-button cut raised to 40% edge at your own book (history: 8-2, +4.6u at 40%+ vs 12-6, +3.7u at 10%+)
 const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap >= LOG_GAP && r.minutes >= LOG_MIN && r.n_books >= 4;
   const prior = read('fp_today.json', {}).rows || [], refreshedKeep = new Map();
   for (const r of prior) if (!r.early && isBBrow(r)) { const e = refreshedKeep.get(r.event_id) || { mks: new Set(), old: [] }; e.mks.add(r.mk); refreshedKeep.set(r.event_id, e); }

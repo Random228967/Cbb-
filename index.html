@@ -3092,7 +3092,7 @@
         var nba = nuFpRecord(LT.filter(function (p) { return p.sport !== 'NFL'; }));
         var nfl = nuFpRecord(LT.filter(function (p) { return p.sport === 'NFL'; }));
         // Headline = the props that get the green bet button (same cut as nuFpMakeBet), not every logged test pick
-        var BB = LT.filter(function (p) { return Number(p.line) >= 3 && p.mine && p.mine.edge >= 0.40 && p.gap >= 0.20 && p.minutes >= 20 && p.n_books >= 4; });
+        var BB = LT.filter(function (p) { return Number(p.line) >= 3 && p.mine && p.mine.edge >= 0.35 && p.gap >= 0.20 && p.minutes >= 20 && p.n_books >= 4; });
         var bb = nuFpRecord(BB);
         // Dec 16: the headline is only the props you ticked "I made this bet" on; the paper-test records sit in a collapsed section underneath
         var mseen = {}, MINE = L.filter(function (p) { if (!nuFpUserPlaced(p) || mseen[nuFpKey(p)]) return false; mseen[nuFpKey(p)] = 1; return true; }), mk = nuChecks();
