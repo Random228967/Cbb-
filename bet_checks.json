@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T00:20:05.500Z",
+ "updated_at": "2026-12-17T13:17:32.822Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -883,6 +883,37 @@
      "name": "FanDuel",
      "price": 110,
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634355452&selectionId=23559725"
+    }
+   }
+  },
+  "fp|1dd29cca19d34e7c3ce46c2f17be593f|Aaron Wiggins|Under|16.5|player_points": {
+   "placed_at": "2026-12-17T13:17:31.316Z",
+   "updated_at": "2026-12-17T13:17:31.316Z",
+   "row": {
+    "event_id": "1dd29cca19d34e7c3ce46c2f17be593f",
+    "game": "Atlanta Hawks @ Denver Nuggets",
+    "commence_time": "2026-12-18T02:10:00Z",
+    "player": "Aaron Wiggins",
+    "team": "ATL",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 16.5,
+    "side": "Under",
+    "proj": 10,
+    "edge": 0.702,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -120,
+     "edge": 0.662,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634793927&selectionId=42130900"
+    },
+    "best": {
+     "book": "betrivers",
+     "name": "BetRivers",
+     "price": -114,
+     "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754469?coupon={pickType}|4460466840|{wagerAmount}"
     }
    }
   }
