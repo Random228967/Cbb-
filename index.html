@@ -3025,9 +3025,9 @@
           txt = (worse ? 'WORSE NOW' : 'BETTER NOW') + ' (line ' + p.line + ' → ' + r.line + ')'; st = worse ? 'background:#1F3A2A;color:#3DDC84' : 'background:#3A2F14;color:#FFC857';
         } else if (r.mine.book !== p.mine.book) { txt = 'NOW ' + esc(r.mine.name) + ' ' + fm(r.mine.price); }
         else {
-          var d = nuFpAmProb(p.mine.price) - nuFpAmProb(r.mine.price);          // positive = the price you took was better
+          var d = nuFpAmProb(p.mine.price) - nuFpAmProb(r.mine.price);          // positive = the price you took cost more (worse) than now
           if (Math.abs(d) < 0.005) { txt = 'SAME PRICE (' + fm(r.mine.price) + ')'; }
-          else if (d > 0) { txt = 'WORSE NOW · ' + fm(p.mine.price) + ' → ' + fm(r.mine.price); st = 'background:#1F3A2A;color:#3DDC84'; }
+          else if (d < 0) { txt = 'WORSE NOW · ' + fm(p.mine.price) + ' → ' + fm(r.mine.price); st = 'background:#1F3A2A;color:#3DDC84'; }
           else { txt = 'BETTER NOW · ' + fm(p.mine.price) + ' → ' + fm(r.mine.price); st = 'background:#3A2F14;color:#FFC857'; }
         }
         return ' · <span class="nu-tag" style="' + st + '">' + txt + '</span>';
