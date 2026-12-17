@@ -46,7 +46,7 @@ for (const g of games) {
 console.log('candidates', cands.length, 'credits left', left);
 const uniq = new Map(); for (const c of cands) { const k = c.gid + c.text; if (!uniq.has(k)) uniq.set(k, c); }
 const pool = [...uniq.values()];
-const M50 = (p, D) => p * (1 + 0.5 * (D - 1)) - 1, M30 = (p, D) => p * (1 + 0.3 * (D - 1)) - 1;
+const M50 = (p, D) => p * (1 + 1.5 * (D - 1)) - 1, M30 = (p, D) => p * (1 + 1.3 * (D - 1)) - 1;
 // ---- token 1: 50% boost, single or 2-leg across games, odds -200 or longer, win chance >= 50% ----
 const t1 = [];
 for (const c of pool) if (c.dec >= 1.5 && c.p >= 0.5 && c.edge >= -0.025) t1.push({ legs: [c], p: c.p, D: c.dec, un: c.edge });
