@@ -3039,11 +3039,15 @@
         out.sort(function (a, b) { return new Date(a.commence_time) - new Date(b.commence_time); });
         if (!out.length) return '';
         var rec = nuFpRecord(out.filter(function (p) { return p.status !== 'OPEN'; })), u = out.reduce(function (t, p) { return t + (p.status === 'WIN' || p.status === 'LOSS' ? Number(p.pnl) || 0 : 0); }, 0);
-        return '<div class="nu-card" style="margin-bottom:12px"><div class="nu-meta"><span>Your bets today</span><span>' + rec.txt + (rec.w + rec.l ? ' · ' + fmtSigned(u, 'u', 2) : '') + '</span></div>' + out.map(function (p) {
+        var rowOf = function (p) {
           var started = new Date(p.commence_time).getTime() < Date.now(), st = p.status;
           var tag = st === 'WIN' ? '<span class="nu-tag bet">WON</span>' : st === 'LOSS' ? '<span class="nu-tag" style="background:#3A1C1C;color:#FF8A8A">LOST</span>' : st === 'PUSH' ? '<span class="nu-tag" style="background:#232A35;color:#E9EDF2">PUSH</span>' : '<span class="nu-tag" style="background:#232A35;color:#8B95A3">' + (started ? 'IN PLAY / PENDING' : 'NOT STARTED') + '</span>';
           return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #232A35"><div style="min-width:0"><div style="font-weight:600">' + esc(p.player) + ' ' + esc(p.side) + ' ' + p.line + ' ' + esc(FP_STAT[p.mk] || p.stat || p.mk) + '</div><div class="nu-sub" style="font-size:15px">' + esc(p.game || '') + (p.result_stat != null ? ' · finished with <b>' + p.result_stat + '</b>' : '') + (st === 'WIN' || st === 'LOSS' ? ' · ' + fmtSigned(Number(p.pnl) || 0, 'u', 2) : '') + (st === 'OPEN' ? nuFpNow(p) : '') + '</div></div>' + tag + '</div>';
-        }).join('') + '</div>';
+        };
+        // Dec 17: finished bets sit in a collapsed list so today's props aren't pushed off the screen
+        var openB = out.filter(function (p) { return p.status === 'OPEN'; }), doneB = out.filter(function (p) { return p.status !== 'OPEN'; });
+        return '<div class="nu-card" style="margin-bottom:12px"><div class="nu-meta"><span>Your bets</span><span>' + rec.txt + (rec.w + rec.l ? ' · ' + fmtSigned(u, 'u', 2) : '') + '</span></div>' + openB.map(rowOf).join('') +
+          (doneB.length ? '<details style="margin-top:6px"><summary style="cursor:pointer;color:#8B95A3">Finished (' + doneB.length + ')</summary>' + doneB.map(rowOf).join('') + '</details>' : '') + '</div>';
       }
       function nuFpResults(L, sport) {
         var R = L.filter(function (p) { return (sport === 'NFL' ? p.sport === 'NFL' : p.sport !== 'NFL') && p.status !== 'OPEN'; })
