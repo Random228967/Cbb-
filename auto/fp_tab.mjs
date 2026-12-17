@@ -232,7 +232,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     const take = []; const perGame = {};
     for (const r of cand) { if (take.length >= 4) break; if ((perGame[r.event_id] || 0) >= 2) continue; perGame[r.event_id] = (perGame[r.event_id] || 0) + 1; take.push(r); }
     const hm = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
-    take.forEach((r, i) => { r.play_now = true; r.stake = i === 3 ? '$5' : '$10'; r.checked_live = `${hm} ET: ${BNAME[r.mine.book]} ${r.mine.price > 0 ? '+' : ''}${r.mine.price}`; sent.push(`${r.player}|${r.mk}|${r.side}`); });
+    take.forEach((r, i) => { r.play_now = true; r.stake = i === 3 ? '$10' : '$20'; r.checked_live = `${hm} ET: ${BNAME[r.mine.book]} ${r.mine.price > 0 ? '+' : ''}${r.mine.price}`; sent.push(`${r.player}|${r.mk}|${r.side}`); });
     if (take.length && NTFY && NOTIFY.alerts !== 'paused' && etMin >= 418 && etMin < 1425)
       await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Props checked against injury news. ${take.length} ready. Tap to see.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'default', Click: NOTIFY.app_url || 'https://random228967.github.io/Cbb-/' } });
     console.log(`fp play-now: ${take.length} flagged from ${cand.length} candidates (${fetchedNow.size} games fetched this run)`);
@@ -258,6 +258,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
       led.picks.push(p);
     }
     if (p) { p.user_placed = !!c.placed_at; p.user_placed_at = c.placed_at || null; }
+    if (p && c.placed_at && c.row.mine && c.row.mine.price != null) { p.mine = { ...(p.mine || {}), ...c.row.mine }; if (c.stake_usd) p.stake_usd = c.stake_usd; }   // Dec 17: your real book + price (and $ stake) are what get graded
   }
 }
 if (MODE === 'grade') {

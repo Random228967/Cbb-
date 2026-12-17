@@ -683,7 +683,7 @@
         bankroll: 100, dailyBudget: 10, maxBetPct: 3, kellyFraction: 0.25, betFloor: 3.0, leanFloor: 1.5,
         betBook: 'draftkings', slateWindow: 'today_est', chalkGuard: -20,
         mktWeightSharp: 95, mktWeightSoft: 90, dogGuard: 20, adjCap: 3.0, hca: 3.0, sigmaSpread: 11, sigmaTotal: 15,
-        aiTopN: 12, sniperTopN: 6, autoClose: 1, cloudScan: 1, aiBudgetSec: 240, evMode: 1, pickBooks: 'mine', uiMode: 'new', unitSize: 10, autoPop: 0, myBooks: ['draftkings', 'fanduel', 'fanatics']
+        aiTopN: 12, sniperTopN: 6, autoClose: 1, cloudScan: 1, aiBudgetSec: 240, evMode: 1, pickBooks: 'mine', uiMode: 'new', unitSize: 20, autoPop: 0, myBooks: ['draftkings', 'fanduel', 'fanatics']
       };
 
       var state = {
@@ -1009,6 +1009,7 @@
         loadKeys();
         // v8.8.0: backtest on 32,000 games showed model weight above ~10% hurt accuracy, so raise market weight once.
         if (!S.mig870) { S.mktWeightSharp = Math.max(Number(S.mktWeightSharp) || 0, 95); S.mktWeightSoft = Math.max(Number(S.mktWeightSoft) || 0, 90); S.mig870 = 1; }
+        if (!S.mig1217unit) { if (Number(S.unitSize) === 10) S.unitSize = 20; S.mig1217unit = 1; try { saveSettings(); } catch (e) {} }   // Dec 17: 1 unit is now $20 (a different size you set yourself is left alone)
         if (S.betBook === 'bovada') S.betBook = 'draftkings';   // v8.12: Bovada replaced by Fanatics in the odds feed
         delete S.claudeApiKey; delete S.scoutModel; delete S.sniperModel; delete S.searchesPerCall;
         for (var k in DEFAULT_SETTINGS) if (S[k] === undefined || S[k] === null) S[k] = DEFAULT_SETTINGS[k];
@@ -2694,7 +2695,7 @@
       var nuList = [], nuSheetIdx = -1;
       function nuOn() { return S.uiMode !== 'classic' && !document.body.classList.contains('classic-from-nu'); }
       function nuApply() { document.body.classList.toggle('nu-on', nuOn()); if (nuOn()) nuRender(); }
-      function nuUnit() { var u = Number(S.unitSize); return u > 0 ? u : 10; }
+      function nuUnit() { var u = Number(S.unitSize); return u > 0 ? u : 20; }
       function nuAm(p) { p = Number(p); if (!(p > 0 && p < 1)) return '—'; return Math.abs(p - 0.5) < 0.0025 ? '+100' : p > 0.5 ? String(-Math.round(100 * p / (1 - p))) : '+' + Math.round(100 * (1 - p) / p); }
       function nuMoney(x) { return '$' + (Math.round(x * 100) / 100).toFixed(x % 1 ? 2 : 0); }
       function nuBookName(k) { return NU_BOOKS[k] || BOOK_NAMES[k] || k; }
@@ -3038,17 +3039,20 @@
         }
         return ' · <span class="nu-tag" style="' + st + '">' + txt + '</span>';
       }
+      // Dec 17: 1 unit = $20. Your own stake (from the tick) wins if it was saved.
+      function nuFpStake(p) { var c = nuChecks()['fp|' + nuFpKey(p)] || {}; return Number(c.stake_usd || p.stake_usd || nuUnit()); }
       function nuFpMine(L) {
         var seen = {}, out = [], ck = nuChecks(), cut = Date.now() - 20 * 3600e3;
         L.forEach(function (p) { if (p.sport === 'NFL' || !nuFpUserPlaced(p) || seen[nuFpKey(p)] || new Date(p.commence_time).getTime() < cut) return; seen[nuFpKey(p)] = 1; out.push(p); });
         Object.keys(ck).forEach(function (k) { var c = ck[k]; if (k.indexOf('fp|') !== 0 || !c.placed_at || !c.row || seen[k.slice(3)] || c.row.sport === 'NFL' || new Date(c.row.commence_time).getTime() < cut) return; seen[k.slice(3)] = 1; out.push(Object.assign({}, c.row, { status: 'OPEN' })); });
+        out = out.map(function (p) { var c = ck['fp|' + nuFpKey(p)]; return (c && c.placed_at && c.row && c.row.mine && c.row.mine.price != null) ? Object.assign({}, p, { mine: Object.assign({}, p.mine || {}, c.row.mine) }) : p; });   // your real book + price from the tick
         out.sort(function (a, b) { return new Date(a.commence_time) - new Date(b.commence_time); });
         if (!out.length) return { open: '', done: '' };
         var rec = nuFpRecord(out.filter(function (p) { return p.status !== 'OPEN'; })), u = out.reduce(function (t, p) { return t + (p.status === 'WIN' || p.status === 'LOSS' ? Number(p.pnl) || 0 : 0); }, 0);
         var rowOf = function (p) {
           var started = new Date(p.commence_time).getTime() < Date.now(), st = p.status;
           var tag = st === 'WIN' ? '<span class="nu-tag bet">WON</span>' : st === 'LOSS' ? '<span class="nu-tag" style="background:#3A1C1C;color:#FF8A8A">LOST</span>' : st === 'PUSH' ? '<span class="nu-tag" style="background:#232A35;color:#E9EDF2">PUSH</span>' : '<span class="nu-tag" style="background:#232A35;color:#8B95A3">' + (started ? 'IN PLAY / PENDING' : 'NOT STARTED') + '</span>';
-          return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #232A35"><div style="min-width:0"><div style="font-weight:600">' + esc(p.player) + ' ' + esc(p.side) + ' ' + p.line + ' ' + esc(FP_STAT[p.mk] || p.stat || p.mk) + '</div><div class="nu-sub" style="font-size:15px">' + esc(p.game || '') + (p.result_stat != null ? ' · finished with <b>' + p.result_stat + '</b>' : '') + (st === 'WIN' || st === 'LOSS' ? ' · ' + fmtSigned(Number(p.pnl) || 0, 'u', 2) : '') + (st === 'OPEN' ? nuFpNow(p) : '') + '</div></div>' + tag + '</div>';
+          return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #232A35"><div style="min-width:0"><div style="font-weight:600">' + esc(p.player) + ' ' + esc(p.side) + ' ' + p.line + ' ' + esc(FP_STAT[p.mk] || p.stat || p.mk) + '</div><div class="nu-sub" style="font-size:15px">' + esc(p.game || '') + (p.result_stat != null ? ' · finished with <b>' + p.result_stat + '</b>' : '') + (st === 'WIN' || st === 'LOSS' ? ' · ' + fmtSigned(Number(p.pnl) || 0, 'u', 2) : '') + (p.mine && p.mine.price != null ? ' · ' + esc(p.mine.name || '') + ' ' + fmtOdds(p.mine.price) + ' · $' + (nuFpStake(p)) + ' to win $' + (nuFpStake(p) * (p.mine.price > 0 ? p.mine.price / 100 : 100 / -p.mine.price)).toFixed(2) : '') + (st === 'OPEN' ? nuFpNow(p) : '') + '</div></div>' + tag + '</div>';
         };
         // Dec 17: finished bets sit in a collapsed list so today's props aren't pushed off the screen
         var openB = out.filter(function (p) { return p.status === 'OPEN'; }), doneB = out.filter(function (p) { return p.status !== 'OPEN'; });

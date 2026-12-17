@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T16:05:01.311Z",
+ "updated_at": "2026-12-17T16:08:35.000Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -888,7 +888,7 @@
   },
   "fp|1dd29cca19d34e7c3ce46c2f17be593f|Aaron Wiggins|Under|16.5|player_points": {
    "placed_at": "2026-12-17T13:17:31.316Z",
-   "updated_at": "2026-12-17T13:17:31.316Z",
+   "updated_at": "2026-12-17T16:08:35.000Z",
    "row": {
     "event_id": "1dd29cca19d34e7c3ce46c2f17be593f",
     "game": "Atlanta Hawks @ Denver Nuggets",
@@ -915,11 +915,12 @@
      "price": -114,
      "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754469?coupon={pickType}|4460466840|{wagerAmount}"
     }
-   }
+   },
+   "stake_usd": 20
   },
   "fp|bbac99a30df5c40cf51a325fe9bc2847|Anfernee Simons|Over|7.5|player_points": {
    "placed_at": "2026-12-17T13:18:02.997Z",
-   "updated_at": "2026-12-17T13:18:02.997Z",
+   "updated_at": "2026-12-17T16:08:35.000Z",
    "row": {
     "event_id": "bbac99a30df5c40cf51a325fe9bc2847",
     "game": "Dallas Mavericks @ Philadelphia 76ers",
@@ -946,11 +947,12 @@
      "price": -102,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398316841%232408311316_13L42648Q1511222344Q20"
     }
-   }
+   },
+   "stake_usd": 20
   },
   "fp|bbac99a30df5c40cf51a325fe9bc2847|Cooper Flagg|Under|7.5|player_assists": {
    "placed_at": "2026-12-17T13:19:01.542Z",
-   "updated_at": "2026-12-17T13:19:01.542Z",
+   "updated_at": "2026-12-17T16:08:35.000Z",
    "row": {
     "event_id": "bbac99a30df5c40cf51a325fe9bc2847",
     "game": "Dallas Mavericks @ Philadelphia 76ers",
@@ -967,7 +969,7 @@
     "mine": {
      "book": "fanduel",
      "name": "FanDuel",
-     "price": 112,
+     "price": 104,
      "edge": 0.462,
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634787756&selectionId=75811222"
     },
@@ -977,11 +979,12 @@
      "price": 112,
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634787756&selectionId=75811222"
     }
-   }
+   },
+   "stake_usd": 20
   },
   "fp|1dd29cca19d34e7c3ce46c2f17be593f|DeMar DeRozan|Over|11.5|player_points": {
    "placed_at": "2026-12-17T13:45:09.568Z",
-   "updated_at": "2026-12-17T13:45:09.568Z",
+   "updated_at": "2026-12-17T16:08:35.000Z",
    "row": {
     "event_id": "1dd29cca19d34e7c3ce46c2f17be593f",
     "game": "Atlanta Hawks @ Denver Nuggets",
@@ -1008,11 +1011,12 @@
      "price": -121,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398318396%232408250673_13L42648Q1-1856570546Q20"
     }
-   }
+   },
+   "stake_usd": 20
   },
   "fp|e70266663a38061d0040939fdb73dfbf|Pascal Siakam|Over|5.5|player_rebounds": {
    "placed_at": "2026-12-17T15:59:44.355Z",
-   "updated_at": "2026-12-17T15:59:44.355Z",
+   "updated_at": "2026-12-17T16:08:35.000Z",
    "row": {
     "event_id": "e70266663a38061d0040939fdb73dfbf",
     "game": "Portland Trail Blazers @ Indiana Pacers",
@@ -1039,11 +1043,12 @@
      "price": 109,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398316420%232407944734_13L42648Q1210220610Q20"
     }
-   }
+   },
+   "stake_usd": 20
   },
   "fp|1dd29cca19d34e7c3ce46c2f17be593f|Kingston Flemings|Under|7.5|player_assists": {
    "placed_at": "2026-12-17T16:00:56.639Z",
-   "updated_at": "2026-12-17T16:00:56.639Z",
+   "updated_at": "2026-12-17T16:08:35.000Z",
    "row": {
     "event_id": "1dd29cca19d34e7c3ce46c2f17be593f",
     "game": "Atlanta Hawks @ Denver Nuggets",
@@ -1070,11 +1075,12 @@
      "price": -140,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398318138%232408365336_13L42648Q11443594486Q20"
     }
-   }
+   },
+   "stake_usd": 20
   },
   "fp|bbac99a30df5c40cf51a325fe9bc2847|Jaylen Brown|Over|16.5|player_points": {
-   "placed_at": "2026-12-17T16:04:58.847Z",
-   "updated_at": "2026-12-17T16:04:58.847Z",
+   "placed_at": null,
+   "updated_at": "2026-12-17T16:08:35.000Z",
    "row": {
     "event_id": "bbac99a30df5c40cf51a325fe9bc2847",
     "game": "Dallas Mavericks @ Philadelphia 76ers",
@@ -1098,8 +1104,8 @@
    }
   },
   "fp|bbac99a30df5c40cf51a325fe9bc2847|Cooper Flagg|Under|1.5|player_threes": {
-   "placed_at": "2026-12-17T16:04:59.932Z",
-   "updated_at": "2026-12-17T16:04:59.932Z",
+   "placed_at": null,
+   "updated_at": "2026-12-17T16:08:35.000Z",
    "row": {
     "event_id": "bbac99a30df5c40cf51a325fe9bc2847",
     "game": "Dallas Mavericks @ Philadelphia 76ers",
@@ -1127,6 +1133,28 @@
      "link": "https://sports.{state}.betmgm.com/en/sports?options=6:52882-5087616-8620117&type=Single"
     }
    }
+  },
+  "fp|bbac99a30df5c40cf51a325fe9bc2847|Jaylen Brown|Over|15.5|player_points": {
+   "placed_at": "2026-12-17T16:04:58.847Z",
+   "updated_at": "2026-12-17T16:08:35.000Z",
+   "row": {
+    "event_id": "bbac99a30df5c40cf51a325fe9bc2847",
+    "game": "Dallas Mavericks @ Philadelphia 76ers",
+    "commence_time": "2026-12-18T00:10:00Z",
+    "player": "Jaylen Brown",
+    "team": "PHI",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 15.5,
+    "side": "Over",
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -136
+    }
+   },
+   "stake_usd": 20
   }
  }
 }
