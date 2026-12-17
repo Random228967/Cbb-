@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T23:07:27.490Z",
+ "updated_at": "2026-12-17T00:20:04.054Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -854,6 +854,37 @@
    "matchup": "Alcorn State Braves @ Miami (FL) Hurricanes",
    "commence_time": "2026-12-17T00:00:00.000Z",
    "pick_id": "ev_NCAAB_an298288_t_under"
+  },
+  "fp|2d35573021ca035b35bd0414818bedd9|Miles Bridges|Over|6.5|player_rebounds": {
+   "placed_at": "2026-12-17T00:20:02.419Z",
+   "updated_at": "2026-12-17T00:20:02.419Z",
+   "row": {
+    "event_id": "2d35573021ca035b35bd0414818bedd9",
+    "game": "Phoenix Suns @ Detroit Pistons",
+    "commence_time": "2026-12-17T00:10:00Z",
+    "player": "Miles Bridges",
+    "team": "PHO",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 6.5,
+    "side": "Over",
+    "proj": 8,
+    "edge": 0.404,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 110,
+     "edge": 0.404,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634355452&selectionId=23559725"
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 110,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634355452&selectionId=23559725"
+    }
+   }
   }
  }
 }
