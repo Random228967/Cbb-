@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T22:22:41.314Z",
+ "updated_at": "2026-12-17T23:02:58.420Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1204,6 +1204,18 @@
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634791855&selectionId=12260611"
     }
    }
+  },
+  "ev|NCAAB_an298304_t_under": {
+   "placed_at": "2026-12-17T23:02:57.004Z",
+   "updated_at": "2026-12-17T23:02:57.004Z",
+   "selection": "Under 143.5",
+   "book": "fanduel",
+   "price": -105,
+   "line": 143.5,
+   "league": "NCAAB",
+   "matchup": "Nicholls State Colonels @ Houston Christian Huskies",
+   "commence_time": "2026-12-18T01:30:00.000Z",
+   "pick_id": "ev_NCAAB_an298304_t_under"
   }
  }
 }
