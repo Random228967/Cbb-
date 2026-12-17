@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T16:08:35.000Z",
+ "updated_at": "2026-12-17T19:29:44.577Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1079,8 +1079,8 @@
    "stake_usd": 20
   },
   "fp|bbac99a30df5c40cf51a325fe9bc2847|Jaylen Brown|Over|16.5|player_points": {
-   "placed_at": null,
-   "updated_at": "2026-12-17T16:08:35.000Z",
+   "placed_at": "2026-12-17T19:29:43.151Z",
+   "updated_at": "2026-12-17T19:29:43.151Z",
    "row": {
     "event_id": "bbac99a30df5c40cf51a325fe9bc2847",
     "game": "Dallas Mavericks @ Philadelphia 76ers",
@@ -1093,13 +1093,19 @@
     "line": 16.5,
     "side": "Over",
     "proj": 22,
-    "edge": 0.503,
-    "mine": null,
+    "edge": 0.489,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -108,
+     "edge": 0.468,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398317386%232408311056_13L42648Q12120712626Q20"
+    },
     "best": {
-     "book": "williamhill_us",
-     "name": "Caesars",
-     "price": -103,
-     "link": "https://sportsbook.caesars.com/?selectionIds=191b0800-1684-35bc-8a1f-0fc6003d62ba&dl=betslip"
+     "book": "espnbet",
+     "name": "ESPN Bet",
+     "price": -105,
+     "link": "https://sportsbook.thescore.bet/?market_selection_id[0]=bb0b1c4a-1b5d-45ce-af1d-a9b433ac9254&odds_numerator[0]=2&odds_denominator[0]=1"
     }
    }
   },
