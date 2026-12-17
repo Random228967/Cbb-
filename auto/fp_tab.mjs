@@ -120,6 +120,15 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     }
   }
   rows.sort((a, b) => b.edge - a.edge);
+  {   // Dec 17: stamp when a prop first became a bet-button prop (the app shows "Recommended 10:46 AM ET"); kept while it stays one
+    const isBtn = (r) => r.line >= 3 && r.mine && r.edge >= LOG_EDGE && r.gap >= LOG_GAP && r.minutes >= LOG_MIN && r.n_books >= 4;
+    const pk = new Map(prior.map((r) => [`${r.event_id}|${r.player}|${r.mk}|${r.side}|${r.line}`, r]));
+    for (const r of rows) {
+      if (!isBtn(r)) { delete r.rec_at; continue; }
+      const o = pk.get(`${r.event_id}|${r.player}|${r.mk}|${r.side}|${r.line}`);
+      r.rec_at = (o && o.rec_at) || (o && isBtn(o) && o.priced_at) || r.priced_at || new Date().toISOString();
+    }
+  }
   // ---- NFL: most accurate analysts vs the props (games in the next 6 hours) ----
   const nflRows = []; let nflInfo = null;
   led.credits_nfl = led.credits_nfl || {}; led.credits_nfl[day] = led.credits_nfl[day] || 0;
