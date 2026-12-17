@@ -14,6 +14,7 @@ on:
     inputs:
       mode: { description: 'scan or grade', required: true, default: 'scan' }
       cap: { description: 'one-off props credit cap for today (blank = 35)', required: false, default: '' }
+      early: { description: '1 = morning preview, looks 18h ahead (rows are not logged as test picks)', required: false, default: '' }
 permissions:
   contents: write
 concurrency: { group: fp-tab, cancel-in-progress: false }
@@ -31,6 +32,7 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           FP_DAY_CAP: ${{ inputs.cap }}
+          EARLY: ${{ inputs.early }}
           MODE: ${{ inputs.mode || (contains(fromJSON('["5 9 * * *","50 3 * * *","30 5 * * *","30 7 * * *"]'), github.event.schedule) && 'grade' || 'scan') }}
         run: node auto/fp_tab.mjs
       - name: Save

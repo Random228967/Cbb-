@@ -3012,6 +3012,26 @@
       function nuFpUserPlaced(p) { var ck = nuChecks()['fp|' + nuFpKey(p)]; return ck ? !!ck.placed_at : !!p.user_placed; }
       function nuFpGone(r, graded) { return graded[nuFpKey(r)] || Date.now() - new Date(r.commence_time).getTime() > 3.5 * 3600e3; }
       // Dec 16: "Your bets today" at the top of the NBA props view: every prop you ticked, with WON / LOST / PUSH once graded (live grading after each game ends)
+      // Dec 17: compare the price you took with the price on the latest scan (only before tip-off). BETTER NOW = waiting would have paid more; WORSE NOW = you beat the market.
+      function nuFpAmProb(o) { o = Number(o); return o < 0 ? -o / (-o + 100) : 100 / (o + 100); }
+      function nuFpNow(p) {
+        if (!p.mine || p.mine.price == null || new Date(p.commence_time).getTime() < Date.now()) return '';
+        var rows = ((state.nuFp && state.nuFp.rows) || []).filter(function (r) { return r.event_id === p.event_id && r.player === p.player && r.mk === p.mk && r.side === p.side && r.mine; });
+        var st = 'background:#232A35;color:#8B95A3', txt, fm = function (o) { return (o > 0 ? '+' : '') + o; };
+        var r = rows.filter(function (x) { return x.line === p.line; })[0] || rows[0];
+        if (!r) { txt = 'NOT LISTED NOW'; }
+        else if (r.line !== p.line) {
+          var worse = p.side === 'Over' ? r.line > p.line : r.line < p.line;
+          txt = (worse ? 'WORSE NOW' : 'BETTER NOW') + ' (line ' + p.line + ' → ' + r.line + ')'; st = worse ? 'background:#1F3A2A;color:#3DDC84' : 'background:#3A2F14;color:#FFC857';
+        } else if (r.mine.book !== p.mine.book) { txt = 'NOW ' + esc(r.mine.name) + ' ' + fm(r.mine.price); }
+        else {
+          var d = nuFpAmProb(p.mine.price) - nuFpAmProb(r.mine.price);          // positive = the price you took was better
+          if (Math.abs(d) < 0.005) { txt = 'SAME PRICE (' + fm(r.mine.price) + ')'; }
+          else if (d > 0) { txt = 'WORSE NOW · ' + fm(p.mine.price) + ' → ' + fm(r.mine.price); st = 'background:#1F3A2A;color:#3DDC84'; }
+          else { txt = 'BETTER NOW · ' + fm(p.mine.price) + ' → ' + fm(r.mine.price); st = 'background:#3A2F14;color:#FFC857'; }
+        }
+        return ' · <span class="nu-tag" style="' + st + '">' + txt + '</span>';
+      }
       function nuFpMine(L) {
         var seen = {}, out = [], ck = nuChecks(), cut = Date.now() - 20 * 3600e3;
         L.forEach(function (p) { if (p.sport === 'NFL' || !nuFpUserPlaced(p) || seen[nuFpKey(p)] || new Date(p.commence_time).getTime() < cut) return; seen[nuFpKey(p)] = 1; out.push(p); });
@@ -3022,7 +3042,7 @@
         return '<div class="nu-card" style="margin-bottom:12px"><div class="nu-meta"><span>Your bets today</span><span>' + rec.txt + (rec.w + rec.l ? ' · ' + fmtSigned(u, 'u', 2) : '') + '</span></div>' + out.map(function (p) {
           var started = new Date(p.commence_time).getTime() < Date.now(), st = p.status;
           var tag = st === 'WIN' ? '<span class="nu-tag bet">WON</span>' : st === 'LOSS' ? '<span class="nu-tag" style="background:#3A1C1C;color:#FF8A8A">LOST</span>' : st === 'PUSH' ? '<span class="nu-tag" style="background:#232A35;color:#E9EDF2">PUSH</span>' : '<span class="nu-tag" style="background:#232A35;color:#8B95A3">' + (started ? 'IN PLAY / PENDING' : 'NOT STARTED') + '</span>';
-          return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #232A35"><div style="min-width:0"><div style="font-weight:600">' + esc(p.player) + ' ' + esc(p.side) + ' ' + p.line + ' ' + esc(FP_STAT[p.mk] || p.stat || p.mk) + '</div><div class="nu-sub" style="font-size:15px">' + esc(p.game || '') + (p.result_stat != null ? ' · finished with <b>' + p.result_stat + '</b>' : '') + (st === 'WIN' || st === 'LOSS' ? ' · ' + fmtSigned(Number(p.pnl) || 0, 'u', 2) : '') + '</div></div>' + tag + '</div>';
+          return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #232A35"><div style="min-width:0"><div style="font-weight:600">' + esc(p.player) + ' ' + esc(p.side) + ' ' + p.line + ' ' + esc(FP_STAT[p.mk] || p.stat || p.mk) + '</div><div class="nu-sub" style="font-size:15px">' + esc(p.game || '') + (p.result_stat != null ? ' · finished with <b>' + p.result_stat + '</b>' : '') + (st === 'WIN' || st === 'LOSS' ? ' · ' + fmtSigned(Number(p.pnl) || 0, 'u', 2) : '') + (st === 'OPEN' ? nuFpNow(p) : '') + '</div></div>' + tag + '</div>';
         }).join('') + '</div>';
       }
       function nuFpResults(L, sport) {
