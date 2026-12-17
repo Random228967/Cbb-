@@ -2994,7 +2994,7 @@
       // Dec 15 (user request): "Make bet" button on BIG-line NBA prop cards that meet the logged-test-pick bar (the 'big' test group). Opens your book's
       // bet slip when the odds feed gives a link; otherwise opens the book and copies the player's name to paste into search.
       // Same cut as the green bet button (nuFpMakeBet): 1 if the prop gets the button, else 0
-      function nuFpIsBB(r) { return (Number(r.line) >= 3 && r.mine && r.mine.edge >= 0.40 && r.gap >= 0.20 && r.minutes >= 20 && r.n_books >= 4) ? 1 : 0; }
+      function nuFpIsBB(r) { return (Number(r.line) >= 3 && r.mine && r.mine.edge >= 0.35 && r.gap >= 0.20 && r.minutes >= 20 && r.n_books >= 4) ? 1 : 0; }
       function nuFpRecAt(iso) {
         if (!iso) return '—';
         var d = new Date(iso); if (isNaN(d)) return '—';
@@ -3002,8 +3002,8 @@
         return (same ? '' : d.toLocaleDateString('en-US', Object.assign({ month: 'short', day: 'numeric' }, tz)) + ' ') + d.toLocaleTimeString('en-US', Object.assign({ hour: 'numeric', minute: '2-digit' }, tz)) + ' ET';
       }
       function nuFpMakeBet(r) {
-        // same cut as the logged 'big' test picks (auto/fp_tab.mjs): line 3+, edge 10%+, projection 20%+ past the line, 20+ min, 4+ books
-        if (!(Number(r.line) >= 3) || !r.mine || !(r.edge >= 0.10) || !(r.gap >= 0.20) || !(r.minutes >= 20) || !(r.n_books >= 4)) return '';
+        // Dec 17: line 3+, 35%+ edge at your own book (graded history: 35%+ 8-5, under 30% 2-4), projection 20%+ past the line, 20+ min, 4+ books
+        if (!(Number(r.line) >= 3) || !r.mine || !(r.mine.edge >= 0.35) || !(r.gap >= 0.20) || !(r.minutes >= 20) || !(r.n_books >= 4)) return '';
         var m = r.mine, slip = !!m.link && m.book !== 'fanatics' && !/onelink\.me|sportsbook\.fanatics\.com\/?$/.test(m.link);
         var href = slip ? m.link : (NU_HOME[m.book] || m.link || '#');
         return '<a class="nu-big" style="margin-top:10px;height:48px;font-size:16px" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer"' + (slip ? '' : ' data-fp-copy="' + esc(r.player) + '"') + '>' +
