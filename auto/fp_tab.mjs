@@ -252,7 +252,8 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
   }
 }
 if (MODE === 'grade') {
-  const open = led.picks.filter((p) => p.status === 'OPEN' && new Date(p.commence_time).getTime() < Date.now() - 3.5 * 3600e3);
+  // Dec 16: NBA picks are graded as soon as ESPN marks the game final (it was 3.5 h after tip); NFL keeps 3.5 h
+  const open = led.picks.filter((p) => p.status === 'OPEN' && new Date(p.commence_time).getTime() < Date.now() - (p.sport === 'NFL' ? 3.5 : 2.25) * 3600e3);
   const isNfl = (p) => p.sport === 'NFL';
   const days = [...new Set(open.filter((p) => !isNfl(p)).map((p) => etDay(new Date(p.commence_time)).replace(/-/g, '')))];
   const nflDays = [...new Set(open.filter(isNfl).map((p) => etDay(new Date(p.commence_time)).replace(/-/g, '')))];
