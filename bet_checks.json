@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T16:00:58.009Z",
+ "updated_at": "2026-12-17T16:05:01.311Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1069,6 +1069,62 @@
      "name": "DraftKings",
      "price": -140,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398318138%232408365336_13L42648Q11443594486Q20"
+    }
+   }
+  },
+  "fp|bbac99a30df5c40cf51a325fe9bc2847|Jaylen Brown|Over|16.5|player_points": {
+   "placed_at": "2026-12-17T16:04:58.847Z",
+   "updated_at": "2026-12-17T16:04:58.847Z",
+   "row": {
+    "event_id": "bbac99a30df5c40cf51a325fe9bc2847",
+    "game": "Dallas Mavericks @ Philadelphia 76ers",
+    "commence_time": "2026-12-18T00:10:00Z",
+    "player": "Jaylen Brown",
+    "team": "PHI",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 16.5,
+    "side": "Over",
+    "proj": 22,
+    "edge": 0.503,
+    "mine": null,
+    "best": {
+     "book": "williamhill_us",
+     "name": "Caesars",
+     "price": -103,
+     "link": "https://sportsbook.caesars.com/?selectionIds=191b0800-1684-35bc-8a1f-0fc6003d62ba&dl=betslip"
+    }
+   }
+  },
+  "fp|bbac99a30df5c40cf51a325fe9bc2847|Cooper Flagg|Under|1.5|player_threes": {
+   "placed_at": "2026-12-17T16:04:59.932Z",
+   "updated_at": "2026-12-17T16:04:59.932Z",
+   "row": {
+    "event_id": "bbac99a30df5c40cf51a325fe9bc2847",
+    "game": "Dallas Mavericks @ Philadelphia 76ers",
+    "commence_time": "2026-12-18T00:10:00Z",
+    "player": "Cooper Flagg",
+    "team": "DAL",
+    "sport": "NBA",
+    "mk": "player_threes",
+    "stat": "three_points_made",
+    "line": 1.5,
+    "side": "Under",
+    "proj": 1,
+    "edge": 0.47,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 119,
+     "edge": 0.463,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398317231%232407949715_13L42648Q1-1691304831Q20"
+    },
+    "best": {
+     "book": "betmgm",
+     "name": "BetMGM",
+     "price": 120,
+     "link": "https://sports.{state}.betmgm.com/en/sports?options=6:52882-5087616-8620117&type=Single"
     }
    }
   }
