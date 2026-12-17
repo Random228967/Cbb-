@@ -3016,7 +3016,10 @@
         try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t); } catch (er) {}
         try { toast('Copied "' + t + '". Paste it into search.'); } catch (er) {}
       });
-      function nuFpUserPlaced(p) { var ck = nuChecks()['fp|' + nuFpKey(p)]; return ck ? !!ck.placed_at : !!p.user_placed; }
+      function nuFpUserPlaced(p) { var m = nuChecks(), ck = m['fp|' + nuFpKey(p)]; if (ck) return !!ck.placed_at || !!p.user_placed;
+        // Line moved since you bet: same event, player, side and stat still counts as placed (no double bet)
+        var base = [p.event_id, p.player, p.side, p.mk].join('|');
+        return !!p.user_placed || Object.keys(m).some(function (k) { var c = m[k]; return k.indexOf('fp|') === 0 && c && c.placed_at && k.slice(3).split('|').slice(0, 2).concat(k.slice(3).split('|').slice(2, 3), k.slice(3).split('|').slice(4, 5)).join('|') === base; }); }
       function nuFpGone(r, graded) { return graded[nuFpKey(r)] || Date.now() - new Date(r.commence_time).getTime() > 3.5 * 3600e3; }
       // Dec 16: "Your bets today" at the top of the NBA props view: every prop you ticked, with WON / LOST / PUSH once graded (live grading after each game ends)
       // Dec 17: compare the price you took with the price on the latest scan (only before tip-off). BETTER NOW = waiting would have paid more; WORSE NOW = you beat the market.
@@ -3133,7 +3136,7 @@
             .sort(function (a, b) { return (b.mine ? b.mine.edge : b.edge) - (a.mine ? a.mine.edge : a.edge); }).slice(0, 40);
           var MN = nuFpMine(L), cardOf = function (r) {
             var t = nuFpWhen(r.commence_time);
-            var placedNow = !!(nuChecks()['fp|' + nuFpKey(r)] || {}).placed_at;
+            var placedNow = nuFpUserPlaced(r);
             return '<article class="nu-card done" style="margin-bottom:10px;' + (placedNow ? 'opacity:0.4;' : r.play_now ? 'background:#3A3410;border-color:#FFD166;' : '') + '"><div class="nu-meta"><span>NBA · ' + esc(t) + ' · ' + esc(r.team || '') + (r.play_now ? ' · <b style="color:#FFD166">PLAY NOW · ' + esc(r.stake || '') + ' · live ' + esc((r.checked_live || '').replace(/^[^:]*:\d\d [AP]M ET: /, '')) + '</b>' : nuFpIsBB(r) ? ' · <b style="color:#3DDC84">BET BUTTON</b>' + (r.priced_at ? ' · priced ' + new Date(r.priced_at).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) : '') : '') + '</span>' + nuFpEdgeTag(r.mine ? r.mine.edge : r.edge) + '</div>' +
               '<div class="nu-pick" style="font-size:19px">' + esc(r.player) + ' ' + esc(r.side) + ' ' + r.line + ' ' + esc(FP_STAT[r.stat] || r.stat) + '</div>' +
               '<div class="nu-game">' + esc(r.game) + '</div>' +
@@ -3142,7 +3145,7 @@
           };
           // Dec 17 order: 1) bets to make  2) bets you made (collapsed)  3) found but not recommended  4) logged test picks (collapsed)
           var recR = rows.filter(function (r) { return !!nuFpMakeBet(r); }), restR = rows.filter(function (r) { return !nuFpMakeBet(r); });   // top = every prop that has a Make bet button, biggest model edge first
-          var nDone = recR.filter(function (r) { return (nuChecks()['fp|' + nuFpKey(r)] || {}).placed_at; }).length;
+          var nDone = recR.filter(function (r) { return nuFpUserPlaced(r); }).length;
           html = '<div style="font-weight:700;font-size:15px;margin-bottom:8px">Bets to make · ' + (recR.length - nDone) + (nDone ? ' <span style="color:#8B95A3;font-weight:400">(+ ' + nDone + ' you already bet, grayed out)</span>' : '') + '</div>' + (recR.length ? recR.map(cardOf).join('') : '<div class="nu-empty" style="margin-bottom:10px">No props meet the bet cut right now.</div>');
           html += (MN.open || MN.done ? '<details style="margin:12px 0"><summary style="cursor:pointer;color:#8B95A3;font-weight:600">Bets you made</summary>' + MN.open + (MN.done ? '<div style="margin-top:8px">' + MN.done + '</div>' : '') + '</details>' : '');
           html += '<div style="font-weight:700;font-size:15px;margin:14px 0 8px">Found, not recommended · ' + restR.length + '</div><div class="nu-sub" style="font-size:15px;margin-bottom:8px">FantasyPros disagrees with the line, but the edge is too small or the line too short to bet.</div>' + (restR.length ? restR.map(cardOf).join('') : '<div class="nu-empty">None.</div>');
