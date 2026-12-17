@@ -3037,7 +3037,7 @@
         L.forEach(function (p) { if (p.sport === 'NFL' || !nuFpUserPlaced(p) || seen[nuFpKey(p)] || new Date(p.commence_time).getTime() < cut) return; seen[nuFpKey(p)] = 1; out.push(p); });
         Object.keys(ck).forEach(function (k) { var c = ck[k]; if (k.indexOf('fp|') !== 0 || !c.placed_at || !c.row || seen[k.slice(3)] || c.row.sport === 'NFL' || new Date(c.row.commence_time).getTime() < cut) return; seen[k.slice(3)] = 1; out.push(Object.assign({}, c.row, { status: 'OPEN' })); });
         out.sort(function (a, b) { return new Date(a.commence_time) - new Date(b.commence_time); });
-        if (!out.length) return '';
+        if (!out.length) return { open: '', done: '' };
         var rec = nuFpRecord(out.filter(function (p) { return p.status !== 'OPEN'; })), u = out.reduce(function (t, p) { return t + (p.status === 'WIN' || p.status === 'LOSS' ? Number(p.pnl) || 0 : 0); }, 0);
         var rowOf = function (p) {
           var started = new Date(p.commence_time).getTime() < Date.now(), st = p.status;
@@ -3046,8 +3046,8 @@
         };
         // Dec 17: finished bets sit in a collapsed list so today's props aren't pushed off the screen
         var openB = out.filter(function (p) { return p.status === 'OPEN'; }), doneB = out.filter(function (p) { return p.status !== 'OPEN'; });
-        return '<div class="nu-card" style="margin-bottom:12px"><div class="nu-meta"><span>Your bets</span><span>' + rec.txt + (rec.w + rec.l ? ' · ' + fmtSigned(u, 'u', 2) : '') + '</span></div>' + openB.map(rowOf).join('') +
-          (doneB.length ? '<details style="margin-top:6px"><summary style="cursor:pointer;color:#8B95A3">Finished (' + doneB.length + ')</summary>' + doneB.map(rowOf).join('') + '</details>' : '') + '</div>';
+        return { open: openB.length ? '<div class="nu-card" style="margin-bottom:12px"><div class="nu-meta"><span>Bets you made · waiting</span><span>' + openB.length + ' open</span></div>' + openB.map(rowOf).join('') + '</div>' : '',
+          done: doneB.length ? '<div class="nu-meta" style="margin-top:6px"><span>Your finished bets today</span><span>' + rec.txt + (rec.w + rec.l ? ' · ' + fmtSigned(u, 'u', 2) : '') + '</span></div>' + doneB.map(rowOf).join('') : '' };
       }
       function nuFpResults(L, sport) {
         var R = L.filter(function (p) { return (sport === 'NFL' ? p.sport === 'NFL' : p.sport !== 'NFL') && p.status !== 'OPEN'; })
@@ -3116,12 +3116,12 @@
                 '<div class="nu-game">' + esc(r.game) + (big ? ' · <b>logged test</b>' : '') + '</div>' +
                 '<div class="nu-sub" style="margin-top:6px">Top-10 analysts rank him <b>' + esc(r.pos) + r.rank_top + '</b> · the rest of the panel (' + r.n_all + '): ' + esc(r.pos) + r.rank_all + ' (' + r.move + ' spot' + (r.move === 1 ? '' : 's') + ' ' + (r.side === 'Over' ? 'higher' : 'lower') + ')</div>' +
                 '<div class="nu-sub" style="margin-top:4px">Books\' fair chance ' + (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%') + ' · Best: ' + fmtOdds(r.best.price) + ' ' + esc(r.best.name) + (r.mine ? ' · your books: ' + fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : ' · not at your books') + '</div>' + nuFpBetBox(r) + '</article>';
-            }).join('') : '<div class="nu-empty">No NFL games in the next 6 hours with props posted yet. This fills in about 2–6 hours before kickoff.</div>') + nuFpResults(L, 'NFL');
+            }).join('') : '<div class="nu-empty">No NFL games in the next 6 hours with props posted yet. This fills in about 2–6 hours before kickoff.</div>') + '<details style="margin-top:12px"><summary style="cursor:pointer;color:#8B95A3;font-weight:600">Finished bets and logged picks</summary>' + nuFpResults(L, 'NFL') + '</details>';
         } else if (nuFpView === 'gaps') {
           var fpPlaced = {}; Object.keys(nuChecks()).forEach(function (k) { var c = nuChecks()[k]; if (k.indexOf('fp|') !== 0 || !c.placed_at) return; var q = k.slice(3).split('|'); fpPlaced[q[0] + '|' + q[1] + '|' + q[4]] = q[2]; });   // Dec 16: event|player|market -> side you already bet
-          var rows = (d.rows || []).slice().filter(function (r) { var ps = fpPlaced[r.event_id + '|' + r.player + '|' + r.mk]; return r.gap > 0 && !nuFpGone(r, graded) && !(ps && ps !== r.side); })
+          var rows = (d.rows || []).slice().filter(function (r) { var ps = fpPlaced[r.event_id + '|' + r.player + '|' + r.mk]; return r.gap > 0 && !nuFpGone(r, graded) && !ps && !(nuChecks()['fp|' + nuFpKey(r)] || {}).placed_at; })
             .sort(function (a, b) { return ((b.play_now ? 1 : 0) - (a.play_now ? 1 : 0)) || (nuFpIsBB(b) - nuFpIsBB(a)) || ((b.mine ? b.mine.edge : b.edge) - (a.mine ? a.mine.edge : a.edge)); }).slice(0, 30);
-          html = nuFpMine(L) + (rows.length ? rows.map(function (r) {
+          var MN = nuFpMine(L); html = (rows.length ? rows.map(function (r) {
             var t = nuFpWhen(r.commence_time);
             var placedNow = !!(nuChecks()['fp|' + nuFpKey(r)] || {}).placed_at;
             return '<article class="nu-card done" style="margin-bottom:10px;' + (placedNow ? 'opacity:0.4;' : r.play_now ? 'background:#3A3410;border-color:#FFD166;' : '') + '"><div class="nu-meta"><span>NBA · ' + esc(t) + ' · ' + esc(r.team || '') + (r.play_now ? ' · <b style="color:#FFD166">PLAY NOW · ' + esc(r.stake || '') + ' · live ' + esc((r.checked_live || '').replace(/^[^:]*:\d\d [AP]M ET: /, '')) + '</b>' : nuFpIsBB(r) ? ' · <b style="color:#3DDC84">BET BUTTON</b>' + (r.priced_at ? ' · priced ' + new Date(r.priced_at).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) : '') : '') + '</span>' + nuFpEdgeTag(r.mine ? r.mine.edge : r.edge) + '</div>' +
@@ -3129,8 +3129,9 @@
               '<div class="nu-game">' + esc(r.game) + '</div>' +
               '<div class="nu-sub" style="margin-top:6px">FantasyPros projects <b>' + r.proj + '</b> (' + (r.gap * 100).toFixed(0) + '% ' + (r.side === 'Over' ? 'above' : 'below') + ' the line) in ' + r.minutes + ' min · books\' fair chance ' + (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%') + ' vs FantasyPros-based ' + Math.round(r.p_model * 100) + '%</div>' +
               '<div class="nu-sub" style="margin-top:4px">Best: ' + fmtOdds(r.best.price) + ' ' + esc(r.best.name) + (r.mine ? ' · your books: ' + fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : ' · not at your books') + '</div>' + nuFpMakeBet(r) + nuFpBetBox(r) + '</article>';
-          }).join('') : '<div class="nu-empty">No NBA props within 10 hours of tip yet.</div>');
-          html += nuFpResults(L, 'NBA');
+          }).join('') : '<div class="nu-empty">No NBA props to bet right now.</div>');
+          // Dec 17 order: bets to make, then bets you made and are waiting on, then finished bets + logged test picks (collapsed)
+          html += MN.open + '<details style="margin-top:12px"><summary style="cursor:pointer;color:#8B95A3;font-weight:600">Finished bets and logged picks</summary>' + MN.done + nuFpResults(L, 'NBA') + '</details>';
         } else {
           var items = (d.news || []).filter(function (n) { return nuFpView === 'news' || n.injury; });
           html = items.length ? items.map(function (n) {
