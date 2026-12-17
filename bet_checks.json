@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T13:45:11.215Z",
+ "updated_at": "2026-12-17T15:59:45.854Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1007,6 +1007,37 @@
      "name": "DraftKings",
      "price": -121,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398318396%232408250673_13L42648Q1-1856570546Q20"
+    }
+   }
+  },
+  "fp|e70266663a38061d0040939fdb73dfbf|Pascal Siakam|Over|5.5|player_rebounds": {
+   "placed_at": "2026-12-17T15:59:44.355Z",
+   "updated_at": "2026-12-17T15:59:44.355Z",
+   "row": {
+    "event_id": "e70266663a38061d0040939fdb73dfbf",
+    "game": "Portland Trail Blazers @ Indiana Pacers",
+    "commence_time": "2026-12-18T00:10:00Z",
+    "player": "Pascal Siakam",
+    "team": "IND",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 5.5,
+    "side": "Over",
+    "proj": 7,
+    "edge": 0.423,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 109,
+     "edge": 0.423,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398316420%232407944734_13L42648Q1210220610Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 109,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398316420%232407944734_13L42648Q1210220610Q20"
     }
    }
   }
