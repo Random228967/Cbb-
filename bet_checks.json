@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T15:59:45.854Z",
+ "updated_at": "2026-12-17T16:00:58.009Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1038,6 +1038,37 @@
      "name": "DraftKings",
      "price": 109,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398316420%232407944734_13L42648Q1210220610Q20"
+    }
+   }
+  },
+  "fp|1dd29cca19d34e7c3ce46c2f17be593f|Kingston Flemings|Under|7.5|player_assists": {
+   "placed_at": "2026-12-17T16:00:56.639Z",
+   "updated_at": "2026-12-17T16:00:56.639Z",
+   "row": {
+    "event_id": "1dd29cca19d34e7c3ce46c2f17be593f",
+    "game": "Atlanta Hawks @ Denver Nuggets",
+    "commence_time": "2026-12-18T02:10:00Z",
+    "player": "Kingston Flemings",
+    "team": "ATL",
+    "sport": "NBA",
+    "mk": "player_assists",
+    "stat": "assists",
+    "line": 7.5,
+    "side": "Under",
+    "proj": 5,
+    "edge": 0.403,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -140,
+     "edge": 0.403,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398318138%232408365336_13L42648Q11443594486Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -140,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398318138%232408365336_13L42648Q11443594486Q20"
     }
    }
   }
