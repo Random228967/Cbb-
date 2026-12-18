@@ -60,7 +60,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
   if (OAK && PROJ_OK && !NFL_ONLY) {
     const evR = await safeFetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events?apiKey=${OAK}`);   // free
     const ev = evR.j; if (evR.rem != null) left = evR.rem;   // Dec 18 fix: seed the credit floor check before the first paid call
-    const games = (Array.isArray(ev) ? ev : []).filter((g) => { const t = new Date(g.commence_time).getTime(); return t > Date.now() + 15 * 60e3 && t < Date.now() + (EARLY ? 18 : 14) * 3600e3; });
+    const games = (Array.isArray(ev) ? ev : []).filter((g) => { const t = new Date(g.commence_time).getTime(); return t > Date.now() + 15 * 60e3 && t < Date.now() + (EARLY ? 18 : Number(env.FP_NBA_HOURS || 14)) * 3600e3; });   // Dec 18: morning run passes 17
     // Dec 14: with the small daily credit cap, fetch each game's props once a day (so later games still get a turn) and keep
     // earlier rows for games already fetched; before this, a run that hit the cap wrote an empty list and the tab went blank.
     led.fp_fetched = led.fp_fetched || {}; for (const d of Object.keys(led.fp_fetched)) if (d < day) delete led.fp_fetched[d];

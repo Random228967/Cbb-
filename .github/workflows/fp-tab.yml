@@ -2,8 +2,8 @@
 name: FantasyPros research tab
 on:
   schedule:
-    - cron: '30 16 * * *'   # ~11:30 AM ET first scan
-    - cron: '50 11 * * *'   # ~6:50 AM EST / 7:50 EDT: NFL-only morning scan of the whole day's games (user, Dec 18: NFL props by ~7 AM). Days with no NFL game cost 0 credits.
+    - cron: '30 16 * * *'   # ~11:30 AM ET scan (re-prices; picks up games whose props posted after the morning run)
+    - cron: '50 11 * * *'   # ~6:50 AM EST / 7:50 EDT: FIRST scan of the day, NBA + NFL, whole day's games (user, Dec 18: props by ~7 AM). Same daily credit caps; later scans re-price.
     - cron: '40 19 * * *'   # ~2:40 PM ET
     - cron: '20 21 * * *'   # ~4:20 PM ET re-price
     - cron: '40 22 * * *'   # ~5:40 PM ET (before the 7 PM tips)
@@ -34,8 +34,8 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           FP_DAY_CAP: ${{ inputs.cap }}
           EARLY: ${{ inputs.early }}
-          FP_NFL_ONLY: ${{ github.event.schedule == '50 11 * * *' && '1' || '' }}   # morning run = NFL only (keeps the NBA props budget for 11:30)
-          FP_NFL_HOURS: ${{ github.event.schedule == '50 11 * * *' && '16' || '' }}   # morning run looks 16 h ahead (through the night game); others 9 h
+          FP_NFL_HOURS: ${{ github.event.schedule == '50 11 * * *' && '16' || '' }}   # morning run looks 16 h ahead (through the night games); others 9 h
+          FP_NBA_HOURS: ${{ github.event.schedule == '50 11 * * *' && '17' || '' }}   # morning run: every NBA game today (late West-coast tips ~10:30 PM ET)
           MODE: ${{ inputs.mode || (contains(fromJSON('["7 8 * * *","50 3 * * *","30 5 * * *","30 7 * * *"]'), github.event.schedule) && 'grade' || 'scan') }}
         run: node auto/fp_tab.mjs
       - name: Save
