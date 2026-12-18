@@ -86,8 +86,12 @@
    "backup_goalie": "Dennis Hildeby (8 of 33 starts)",
    "other_goalie": "Dustin Wolf (18 of 35 starts)",
    "logged_at": "2026-12-17T19:12:42.014Z",
-   "status": "OPEN",
-   "pnl": 0
+   "status": "LOSS",
+   "pnl": -1,
+   "score": "3-4",
+   "close_price": 205,
+   "clv_ev": -0.0719,
+   "graded_at": "2026-12-18T09:52:37.182Z"
   },
   {
    "pick_id": "nhl_goalie_401892950",
@@ -106,8 +110,12 @@
    "backup_goalie": "Michal Postava (2 of 33 starts)",
    "other_goalie": "Logan Thompson (24 of 31 starts)",
    "logged_at": "2026-12-17T19:12:42.592Z",
-   "status": "OPEN",
-   "pnl": 0
+   "status": "LOSS",
+   "pnl": -1,
+   "score": "4-1",
+   "close_price": -175,
+   "clv_ev": -0.0831,
+   "graded_at": "2026-12-18T09:52:37.245Z"
   },
   {
    "pick_id": "nhl_goalie_401892952",
@@ -126,9 +134,13 @@
    "backup_goalie": "Casey DeSmith (7 of 32 starts)",
    "other_goalie": "Devon Levi (21 of 36 starts)",
    "logged_at": "2026-12-17T19:12:42.906Z",
-   "status": "OPEN",
-   "pnl": 0
+   "status": "WIN",
+   "pnl": 0.8696,
+   "score": "1-5",
+   "close_price": -105,
+   "clv_ev": -0.0855,
+   "graded_at": "2026-12-18T09:52:37.303Z"
   }
  ],
- "updated_at": "2026-12-18T02:07:14.536Z"
+ "updated_at": "2026-12-18T09:52:37.303Z"
 }
