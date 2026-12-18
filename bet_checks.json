@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T14:56:02.586Z",
+ "updated_at": "2026-12-18T14:56:10.595Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1306,6 +1306,39 @@
    },
    "stake_u": 1,
    "stake_usd": 20
+  },
+  "fp|29e4766ce10a58ce47c86c23243d6916|Nic Claxton|Over|6.5|player_points": {
+   "placed_at": null,
+   "updated_at": "2026-12-18T14:56:10.528Z",
+   "row": {
+    "event_id": "29e4766ce10a58ce47c86c23243d6916",
+    "game": "Chicago Bulls @ San Antonio Spurs",
+    "commence_time": "2026-12-19T01:10:00Z",
+    "player": "Nic Claxton",
+    "team": "CHI",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 6.5,
+    "side": "Over",
+    "proj": 10,
+    "edge": 0.487,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -113,
+     "edge": 0.435,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398549618%232409014983_13L42648Q1-1554373190Q20"
+    },
+    "best": {
+     "book": "betrivers",
+     "name": "BetRivers",
+     "price": -105,
+     "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754391?coupon={pickType}|4461434154|{wagerAmount}"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 10
   }
  }
 }
