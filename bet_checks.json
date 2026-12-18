@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T15:30:10.389Z",
+ "updated_at": "2026-12-18T15:30:28.568Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1401,6 +1401,39 @@
      "name": "DraftKings",
      "price": -126,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398529200%232409099108_13L42648Q1-1659398539Q20"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 20
+  },
+  "fp|ce2e98943ea5c6540da03670737b9fd1|Alex Sarr|Over|9.5|player_points": {
+   "placed_at": "2026-12-18T15:30:27.162Z",
+   "updated_at": "2026-12-18T15:30:27.162Z",
+   "row": {
+    "event_id": "ce2e98943ea5c6540da03670737b9fd1",
+    "game": "New York Knicks @ Washington Wizards",
+    "commence_time": "2026-12-19T00:10:00Z",
+    "player": "Alex Sarr",
+    "team": "WAS",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 9.5,
+    "side": "Over",
+    "proj": 12,
+    "edge": 0.367,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 102,
+     "edge": 0.367,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635074339&selectionId=92784087"
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 102,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635074339&selectionId=92784087"
     }
    },
    "stake_u": 1,
