@@ -897,10 +897,11 @@ if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
     const timeOnly = new Date(p.commence_time).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
     const discreet = NOTIFY.style !== 'detailed';
     const headers = discreet
-      ? { Title: NOTIFY.title || 'Message', Priority: 'default', Click: click, Actions: `view, Open, ${click}` }
+      ? { Title: NOTIFY.title || 'Message', Priority: 'high', Click: click, Actions: `view, Open, ${click}` }   // Dec 18: 'high' = time-sensitive on iPhone (not held by Focus / Scheduled Summary); text stays discreet
       : { Title: `Bet? ${p.selection} ${am(p.price)} @ ${p.book_name}`, Tags: 'moneybag', Priority: (both || p.both_agree) ? 'high' : 'default', Click: click,
           Actions: p.slip_link ? `view, Make bet (opens bet slip), ${p.slip_link}` : `view, Open ${p.book_name}, ${p.event_link || bookUrl(p.book, p.league)}` };
-    const text = discreet ? (p.bet_kind === 'small' || Number(p.stake_u) === 0.5 ? `Got a ½ bet for ${timeOnly}. Tap to see it.` : `Got one for ${timeOnly}. Tap to see it.`) : body;   // Dec 18: say '½ bet' (user request)
+    const sentAt = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });   // Dec 18: shows if the phone got it late
+    const text = discreet ? (p.bet_kind === 'small' || Number(p.stake_u) === 0.5 ? `Got a ½ bet for ${timeOnly} (sent ${sentAt}). Tap to see it.` : `Got one for ${timeOnly} (sent ${sentAt}). Tap to see it.`) : body;   // Dec 18: say '½ bet' (user request)
     try {
       await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: text, headers });
       console.log('alert sent:', p.selection);
@@ -912,7 +913,7 @@ if (NTFY && !DRY && NOTIFY.alerts !== 'paused') for (const x of skipList) {
   const timeOnly = new Date(x.commence_time).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
   const click = NOTIFY.app_url || 'https://random228967.github.io/Cbb-/';
   try {
-    await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Skip the ${timeOnly}. Tap to see it.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'default', Click: click } });
+    await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Skip the ${timeOnly}. Tap to see it.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'high', Click: click } });
     console.log('skip text sent:', x.selection);
   } catch (e) { console.log('skip text failed', e.message); }
 }
