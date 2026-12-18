@@ -353,3 +353,13 @@ Running tally before today: ~79 looks (X, Y, O, K, P, A, D families). Hypotheses
   can't validate either way; ran its suggested out-of-sample calibration -> trim/empirical win clearly; log executable price at the
   user's attempt). Gemma rate-limited; Flint timed out.
 Day tally: Z1, Z3, Z4, Z5, Z6 (+3 translation variants) ~= 8 looks. Running total ~87. New bettable edges: 0. Bugs found: 1 (Z6).
+
+## 2026-12-18 (deep session, user-requested after the Dec 16-18 pause)
+Running tally before today: ~87 looks. Hypotheses written BEFORE computing.
+- Z7 WHO MOVED FIRST (Pinnacle ticks Dec 14 16:00Z - Dec 18, 0 credits): at each logged pick (ev AGREE, ev shadow, pin-led; pass = control),
+  pin_static = minutes since Pinnacle last changed that game/market (line or price) before logged_at. Hypothesis: when Pinnacle has been
+  STATIC >= 60 min, the gap was made by the US book moving (an informed US book leading, which Pinnacle then follows: Dec 14 finding that
+  in NCAAB Pinnacle moves toward the US books 68-74% of the time) -> CLV vs Pinnacle's true close (archive, zero-band translation) is
+  LOWER than when Pinnacle moved within the last 30 min (book stale). Pass = CLV(recent) - CLV(static) >= 2 pts in ev AGREE+shadow
+  combined, same sign in pin-led. Variants: static cut 60 and 120 min (2). Motivation: of the 5 DK/FD AGREE alerts Dec 16-17, Pinnacle
+  had been flat 1.5-5 h before 3 of them and then moved TO the book's line within minutes (Oral Roberts U157.5, Alcorn U161.5, Idaho St U147.5).

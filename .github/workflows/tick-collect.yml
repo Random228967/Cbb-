@@ -1,10 +1,10 @@
 # TEST-ONLY collector (Dec 14 2026): book-by-book price timeline (SBR boards + Pinnacle guest API) for the latency map.
 # Never bets, never alerts, no Odds API credits. Writes gzipped tick files to the odds-data branch under ticks/YYYY/MM/DD/.
-# Runs 9:00 AM - 11:45 PM ET in long windows (same self-healing pattern as the scanner, its own concurrency group).
+# Runs 6:45 AM - 11:45 PM ET (was 9 AM until Dec 18) in long windows (same self-healing pattern as the scanner, its own concurrency group).
 name: Tick collector (latency map, test-only)
 on:
   schedule:
-    - cron: '7,37 13-23,0-4 * * *'
+    - cron: '7,37 11-23,0-4 * * *'   # Dec 18: from 6:45 AM ET (the scanner logs its best AGREE picks 7-9 AM)
   workflow_dispatch:
     inputs:
       minutes: { description: 'Window length (minutes)', required: false, default: '330' }
@@ -29,7 +29,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
             NOW=$(( 10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M) ))
-            { [ $NOW -ge 540 ] && [ $NOW -lt 1420 ]; } || { echo "Outside collect hours; skipping."; exit 0; }
+            { [ $NOW -ge 405 ] && [ $NOW -lt 1420 ]; } || { echo "Outside collect hours; skipping."; exit 0; }
           fi
           END=$(( $(date +%s) + ${{ inputs.minutes || '330' }} * 60 ))
           MID=$(( $(TZ=America/New_York date -d 'today 23:45' +%s) )); [ $MID -lt $END ] && END=$MID
