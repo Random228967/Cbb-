@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T23:15:02.463Z",
+ "updated_at": "2026-12-18T23:18:24.721Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1891,6 +1891,18 @@
    },
    "stake_u": 1,
    "stake_usd": 25
+  },
+  "ev|NCAAB_an302524_t_over": {
+   "missing_at": "2026-12-18T23:18:23.365Z",
+   "updated_at": "2026-12-18T23:18:23.365Z",
+   "selection": "Over 132.5",
+   "book": "fanduel",
+   "price": -115,
+   "line": 132.5,
+   "league": "NCAAB",
+   "matchup": "Le Moyne Dolphins @ St. Peter's Peacocks",
+   "commence_time": "2026-12-19T00:00:00.000Z",
+   "pick_id": "ev_NCAAB_an302524_t_over"
   }
  }
 }
