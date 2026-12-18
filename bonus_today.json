@@ -1,6 +1,45 @@
 {
- "day": "2026-12-17",
- "note": "No open boost picks right now. Next up: the CFP Round 1 Profit Boost Pack (50% single/parlay at -200 or longer, 30% 3+ leg parlay at +300 or longer, max $50 each, valid 12/18 to 12/19). I will add picks here only if the edge is strong.",
- "footer": "",
- "tokens": []
+ "day": "2026-12-18",
+ "until": "2026-12-18",
+ "note": "Pick for today's DraftKings NBA 30% Parlay Boost. Prices are DraftKings lines from about 1 PM ET, so check each price and the minimum odds on the slip before you place anything. You place every bet yourself.",
+ "footer": "Skipped today: NHL Chicago-Ottawa SGP (already started, you bet pre-game only) and the 50% CBB SGP(x) boost (see why in chat).",
+ "tokens": [
+  {
+   "id": "GNRPWQ",
+   "order": 1,
+   "title": "NBA 30% Parlay Boost",
+   "status": "Opt in first, then pick the token on the slip",
+   "rule": "3+ leg NBA parlay, SGP or SGPx, total odds +300 or longer, max $50, expires after the last NBA game tonight",
+   "type": "3-leg cross-game parlay",
+   "game": "Rockets @ Grizzlies, Jazz @ Celtics, Lakers @ Timberwolves (7:10 to 8:10 PM ET)",
+   "legs": [
+    {
+     "text": "Rockets @ Grizzlies Over 221.5 total points",
+     "price": "-108",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87712532O22150_1"
+    },
+    {
+     "text": "Boston Celtics to win (vs Jazz)",
+     "price": "-610",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0ML87712526_1"
+    },
+    {
+     "text": "Austin Reaves Under 5.5 assists (Lakers @ Wolves)",
+     "price": "-112",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398533995%232409217150_13L42648Q1-557215984Q20"
+    }
+   ],
+   "stake": "$15 (max $50)",
+   "est_odds": "About +324 before boost, about +420 with the 30% boost",
+   "win": "About 22%",
+   "best_for": "Highest win rate within a few points of the best EV",
+   "why": "Three legs from three different games, so they do not affect each other. Each is priced about 2 to 3% worse than the other books, so the boost is what makes it positive (about +13% EV). The Celtics leg is a heavy favorite that lifts the win rate. Total odds only just clear +300, so skip it if the slip shows less.",
+   "steps": [
+    "Tap Opt In on the NBA 30% Parlay Boost in DraftKings",
+    "Tap each leg to add it to the slip",
+    "Pick the 30% boost on the slip and confirm total odds show +300 or longer",
+    "Check inactives about 6:30 PM ET: Celtics stars, Reaves, and the Rockets and Grizzlies rotations"
+   ]
+  }
+ ]
 }
