@@ -61,21 +61,21 @@
      "link": "https://sportsbook.draftkings.com/?outcomes=0OU87583155O4350_1"
     },
     {
-     "text": "Charlie Becker anytime touchdown",
-     "price": "-110",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0QA396161146%232397844408_13L87637Q1-1459046746Q20"
+     "text": "Bear Bachmeier anytime touchdown",
+     "price": "-115",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA396161146%232397844240_13L87637Q11358529540Q20"
     }
    ],
    "stake": "$5 (minimum)",
    "est_odds": "About +450 to +550 on the slip (DraftKings trims same-game payouts)",
    "win": "About 13%",
    "best_for": "Cheapest way to qualify: you are playing for the subscription, not the payout",
-   "why": "Three near-even-money legs, so the price is as low a cost as I found at DraftKings. DraftKings has no receiving-yards prop for this game, so the third leg is an anytime touchdown. Expected cost is about $0.50 to $1 on the $5. Only Indiana-BYU starts before the 8 PM cutoff, so this has to be a same-game parlay.",
+   "why": "Three near-even-money legs at DraftKings, the cheapest set I found. Bear Bachmeier is BYU's starting quarterback and a dual-threat runner, so he is very likely to play and to score, which makes a void unlikely. Expected cost is about $0.50 to $1 on the $5. Only Indiana-BYU starts before the 8 PM cutoff, so this has to be a same-game parlay.",
    "steps": [
     "Opt in to the token on DraftKings",
     "Tap each Make bet button to add the leg, and confirm all three are on the slip (it may add one at a time)",
     "Apply the token on the slip and confirm total odds show +300 or longer. If not, switch the total to Over 44.5 (+100)",
-    "Check Becker's availability first; if he is out, swap that leg",
+    "Check Bachmeier's status on the availability report before placing",
     "Place it before 8:00 PM ET with cash funds (min $5)"
    ]
   }
