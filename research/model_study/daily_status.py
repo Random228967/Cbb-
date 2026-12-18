@@ -90,5 +90,14 @@ try:
             k = 'verified (alerted)' if p.get('alerted_at') else ('not offered / blocked' if p.get('bet_block') else 'other')
             _out.setdefault(k, []).append(f * _C.dec(_C.gprice(p)) - 1)
         for k, v in _out.items(): print(f"AGREE true-close CLV, {k:22s}: n={len(v):3d} mean {sum(v)/len(v):+.3f} beat close {sum(x > 0 for x in v)/len(v):.0%}")
+        # 25-alert rule (user-approved Dec 18): verified DraftKings/FanDuel AGREE alerts, graded or open, with a true close
+        _r = []
+        for p in _ev:
+            if p.get('agree_rule') and p.get('alerted_at') and p.get('book') in ('draftkings', 'fanduel'):
+                g, sw = _C.find(p); f = _C.fair_close(p, g, sw) if g else None
+                if f is not None: _r.append(f * _C.dec(_C.gprice(p)) - 1)
+        if _r:
+            m = sum(_r) / len(_r)
+            print(f"25-ALERT RULE: {len(_r)}/25 verified DK/FD AGREE alerts, true-close CLV {m:+.3f}" + ("  -> RULE TRIGGERED: set auto/notify.json agree_alerts='paused' and tell the user" if len(_r) >= 25 and m < 0 else ""))
 except Exception as e:
     print('true-close CLV check skipped:', e)

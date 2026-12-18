@@ -194,3 +194,12 @@ Credits: research 0 (all free data). Odds API: 10,435 (Dec 15 10Z) -> 9,649 (Dec
   measured on our own tick data from Dec 18 on.
 - Tests: Caesars/BetRivers 18-35 (-28.5% ROI) but true-close CLV +1.5% -> mostly bad luck so far. FantasyPros big-line props 17-14
   (the early 5-0 regressed).
+- AUDIT (user request, Dec 18): re-graded every graded pick in every ledger from its stored score/stat (audit_ledgers.py): no wrong
+  WIN/LOSS and no wrong pnl (2 test-book rows are graded at the live-checked price by design). FantasyPros user bets 18-13 +3.41u match
+  the app checkmarks (32). Found and FIXED a scanner bug: Action Network was only used when SportsbookReview was completely empty, but SBR
+  returns partial boards (today 1 of 35 college games) and lists finished games for past dates -> (a) the scanner skipped most games
+  today, (b) 23 picks from Action Network games (2 of them your real bets) were never graded and would have been voided after 4 days.
+  Now whichever source lists more games wins and each pick is graded from its own source; a scan-now pass graded all 23 and scanned 121
+  college games. The running scanner window (old code) was cancelled so the fixed one took over at once.
+- clv_recheck.py now measures CLV at the price each pick is graded at (bet slip / live-checked price).
+- 25-alert pause rule APPROVED; built as notify.json "agree_alerts" switch (AGREE alerts only) + a counter line in daily_status (6/25, -6.2%).

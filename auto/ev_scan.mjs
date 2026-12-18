@@ -591,7 +591,8 @@ for (const [k, g] of QUIET ? [] : groups) {
   // FULL: both methods agree on the same record (book and line).
   const opts = [];
   if (c && c.ev >= EV_MIN && c.pin_ev >= EV_MIN) opts.push({ p: c, cons: c.ev, pin: c.pin_ev, kind: 'full' });
-  else if (c && AGREE_LEAGUES.has(c.league) && c.ev >= AGREE_CONS && c.pin_ev >= AGREE_PIN) opts.push({ p: c, cons: c.ev, pin: c.pin_ev, kind: 'full' });
+  // Dec 18 (user-approved 25-alert rule): notify.json agree_alerts = 'paused' stops AGREE-rule alerts only (picks still logged + graded).
+  else if (c && NOTIFY.agree_alerts !== 'paused' && AGREE_LEAGUES.has(c.league) && c.ev >= AGREE_CONS && c.pin_ev >= AGREE_PIN) opts.push({ p: c, cons: c.ev, pin: c.pin_ev, kind: 'full' });
   if (q && q.cons_ev >= EV_MIN && q.ev >= EV_MIN) opts.push({ p: q, cons: q.cons_ev, pin: q.ev, kind: 'full' });
   // Pinnacle-led bets switched OFF Dec 12 after the history test (-5% ROI on 182 bets when the other US books disagreed); still logged as a test.
   if (PIN_LED_ON && !opts.length && q && q.ev >= EV_MIN && q.mk !== 'x' && Number(q.pin?.limit || 0) >= PIN_LED_LIMIT && pinGap(q) <= PIN_LED_GAP)

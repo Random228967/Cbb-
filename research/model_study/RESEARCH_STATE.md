@@ -17,6 +17,13 @@ prices from Action Network dropped (stale).
   -> /tmp/model/hist_cands.pkl (~3 min; needs the worktree). research/strategy_tests/load.py reads /tmp/od.
 - Probe workflow: commit auto/<script>, dispatch probe.yml (inputs script, args), read logs via `gh api .../runs/<id>/logs` (zip). Delete after.
 
+## Fixed Dec 18 (audit)
+- Scanner used Action Network only when SBR was EMPTY; SBR returns partial boards (Dec 18: 1 of 35 NCAAB games) and past finals ->
+  most games were skipped and 'an' picks never graded. Now: whichever source lists more games wins; each pick is graded from its own
+  source (gid 'an…' -> Action Network). 23 stuck picks graded; scan count NCAAB 3 -> 121 (today+tomorrow).
+- research/model_study/audit_ledgers.py re-grades every graded pick from its stored score/stat: 0 errors (2 test-book rows graded at the
+  live-checked price, as designed). Run it each run.
+
 ## Live and real-money (Dec 18)
 - Real bets 7-4 +1.88u. TRUE-CLOSE CLV (clv_recheck.py): verified/alerted AGREE n=7 -5.0% (DK -8.5% n=3, FD -4.0% n=3); not-offered
   AGREE n=31 +3.9% (phantom). 4 real bets flagged "line wasn't there". Volume: ~1 verified DK/FD AGREE alert/day.
@@ -30,9 +37,12 @@ prices from Action Network dropped (stale).
 - "Just fix it on your own going forward": clear bugs, INCLUDING pricing-math bugs in the live scanner, are fixed directly (back with
   data, verify with ev-scan-now, log + report). New strategies/thresholds/markets/stakes/hours still need his yes.
 
+## APPROVED RULES (user)
+- 25-ALERT RULE (approved Dec 18): daily_status prints '25-ALERT RULE: n/25 ... true-close CLV'. When n >= 25 and CLV < 0, set
+  auto/notify.json "agree_alerts": "paused" (stops AGREE alerts only; picks still logged + graded; scanner reads it each pass), commit,
+  and tell the user in the summary. Stakes stay full size meanwhile (user did not pick the ½u option). Dec 18: 6/25 at -6.2%.
+
 ## PENDING PROPOSALS (need the user's yes)
-- P3 (Dec 18): pre-registered decision rule: after 25 verified DK/FD AGREE alerts (6 so far), if true-close CLV < 0 -> recommend pausing
-  AGREE alerts. Asked the user whether to also cut AGREE stakes meanwhile.
 - P1 APPROVED + LIVE Dec 15 ~12:07 UTC (commit d40e930): auto/ev_scan.mjs effD() removes the (-0.5,+0.5) band when translating
   NCAAB/NBA spreads (pinFair + fairA). Verified: scan-now pass clean. Follow-ups: re-grade CLV of logged zero-crossing picks with the
   trim; rerun the AGREE backtest (hyp.py/grid.py, hb.py translation) with it; expect ~16% fewer AGREE spread alerts.
