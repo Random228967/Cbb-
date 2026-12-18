@@ -3269,6 +3269,8 @@
           // Dec 17 order: 1) bets to make  2) bets you made (collapsed)  3) found but not recommended  4) logged test picks (collapsed)
           // v10.17: 1) BET NOW (and older rows with the button)  2) WAIT for the injury update (no button)  3) bets you made  4) the rest (incl. player out)
           var recR = rows.filter(function (r) { var s = nuFpState(r); return s === 'now' || (s !== 'wait' && s !== 'out' && !!nuFpMakeBet(r)); });
+          // Dec 18: one-time picks first (in start-time order), then the rest by edge
+          recR.sort(function (x, y) { var xo = x.one_off ? 0 : 1, yo = y.one_off ? 0 : 1; if (xo !== yo) return xo - yo; if (xo === 0) return String(x.commence_time).localeCompare(String(y.commence_time)); return ((y.mine && y.mine.edge) || 0) - ((x.mine && x.mine.edge) || 0); });
           var waitR = rows.filter(function (r) { return nuFpState(r) === 'wait'; });
           var restR = rows.filter(function (r) { return recR.indexOf(r) === -1 && waitR.indexOf(r) === -1; });
           var nDone = recR.filter(function (r) { return nuFpUserPlaced(r); }).length;
