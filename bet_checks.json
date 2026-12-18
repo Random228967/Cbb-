@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T22:39:57.234Z",
+ "updated_at": "2026-12-18T23:06:50.636Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1758,6 +1758,39 @@
     }
    },
    "stake_u": 1,
+   "stake_usd": 20
+  },
+  "fp|3cecb31c2f804bcfeccaa6922b5fee91|Yaxel Lendeborg|Under|4.5|player_assists": {
+   "placed_at": "2026-12-18T23:06:49.213Z",
+   "updated_at": "2026-12-18T23:06:49.213Z",
+   "row": {
+    "event_id": "3cecb31c2f804bcfeccaa6922b5fee91",
+    "game": "Golden State Warriors @ Toronto Raptors",
+    "commence_time": "2026-12-19T00:10:00Z",
+    "player": "Yaxel Lendeborg",
+    "team": "GSW",
+    "sport": "NBA",
+    "mk": "player_assists",
+    "stat": "assists",
+    "line": 4.5,
+    "side": "Under",
+    "proj": 3,
+    "edge": 0.617,
+    "mine": {
+     "book": "fanatics",
+     "name": "Fanatics",
+     "price": 105,
+     "edge": 0.563,
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226194050%22%2C%22marketId%22%3A%22829465612%22%2C%22selectionId%22%3A%222036935428%22%7D%5D%7D"
+    },
+    "best": {
+     "book": "williamhill_us",
+     "name": "Caesars",
+     "price": 112,
+     "link": "https://sportsbook.caesars.com/?selectionIds=9c1af396-1940-345b-8a86-8d42a499958a&dl=betslip"
+    }
+   },
+   "stake_u": 0.75,
    "stake_usd": 20
   }
  }
