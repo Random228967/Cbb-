@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T20:06:50.231Z",
+ "updated_at": "2026-12-18T22:34:55.857Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1594,6 +1594,39 @@
    "matchup": "South Carolina State Bulldogs @ Wichita State Shockers",
    "commence_time": "2026-12-19T00:30:00.000Z",
    "pick_id": "ev_NCAAB_an298322_t_under"
+  },
+  "fp|f8d1f260b9ff6b176b16106428da0105|Jusuf Nurkic|Under|4.5|player_assists": {
+   "placed_at": "2026-12-18T22:34:54.424Z",
+   "updated_at": "2026-12-18T22:34:54.424Z",
+   "row": {
+    "event_id": "f8d1f260b9ff6b176b16106428da0105",
+    "game": "Utah Jazz @ Boston Celtics",
+    "commence_time": "2026-12-19T00:40:00Z",
+    "player": "Jusuf Nurkic",
+    "team": "UTH",
+    "sport": "NBA",
+    "mk": "player_assists",
+    "stat": "assists",
+    "line": 4.5,
+    "side": "Under",
+    "proj": 3,
+    "edge": 0.563,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 105,
+     "edge": 0.563,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398543955%232409584751_13L42648Q1871198532Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 105,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398543955%232409584751_13L42648Q1871198532Q20"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 20
   }
  }
 }
