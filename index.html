@@ -3082,6 +3082,10 @@
       }
       function nuFpMakeBet(r) {
         var st = nuFpState(r); if (st === 'wait' || st === 'out') return '';   // v10.17: no button while waiting on injury news, or when he is out
+        if (r.one_off) {   // Dec 18 one-time: exactly one button, on the book and stake you chose
+          var ob = r.one_off.book, ox = (r.books3 || {})[ob] || {}, ohref = ox.link || NU_HOME[ob] || '#';
+          return '<a class="nu-big" style="margin-top:10px;min-height:48px;height:auto;padding-top:8px;padding-bottom:8px;font-size:16px" href="' + esc(ohref) + '" target="_blank" rel="noopener noreferrer" data-fp-copy="' + esc(r.player) + '">Bet $' + r.one_off.stake + ' on ' + esc(nuBookName(ob)) + (ox.price != null ? ' ' + fmtOdds(ox.price) : '') + '</a>';
+        }
         // Dec 17: line 3+, 35%+ edge at your own book (graded history: 35%+ 8-5, under 30% 2-4), projection 20%+ past the line, 20+ min, 4+ books
         if (!(Number(r.line) >= 3) || !r.mine || !(r.mine.edge >= 0.35) || !(r.gap >= 0.20) || !(r.minutes >= 20) || !(r.n_books >= 4)) return '';
         var m = r.mine, slip = nuIsSlip(m.book, m.link);
@@ -3665,6 +3669,7 @@
               if (!hit) return;
               r.bet_state = (r.bet_state === 'out') ? r.bet_state : 'now';
               r.note = 'One-time pick for today: $' + hit.stake + ' on ' + (hit.book === 'fanatics' ? 'Fanatics' : 'DraftKings') + '.';
+              r.one_off = { book: hit.book, stake: hit.stake };
             });
           })();
           if (res[8]) state.nuFpLed = res[8];
