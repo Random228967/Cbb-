@@ -337,7 +337,10 @@ for (const [arr, T] of [[picks, touched], [ppicks, ptouched], [xpicks, xtouched]
 let graded = 0;
 for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x, ptouched]), ...xpicks.map((x) => [x, xtouched]), ...tpicks.map((x) => [x, ttouched])].filter(([x]) => x.status === 'OPEN')) {
   if (!FULL || new Date(p.commence_time).getTime() > now - 2.5 * 3600e3) continue;
-  const G = (await games(p.sport, p.sbr_day)).get(String(p.gid));   // ids as text on both sides (was number vs text: nothing ever matched)
+  // Dec 18 fix: picks logged from the Action Network fallback (gid 'an…') are graded from Action Network directly. games() only falls back
+  // when SportsbookReview's board is EMPTY, and SBR still lists finished games for past dates, so 'an' picks were never found (and would
+  // have been voided as 'game not found' after 4 days, real bets included).
+  const G = (String(p.gid).startsWith('an') ? await anGames(p.sport, p.sbr_day) : await games(p.sport, p.sbr_day)).get(String(p.gid));   // ids as text on both sides
   if (!G) { if (now - new Date(p.commence_time).getTime() > 4 * 86400e3) { p.status = 'VOID'; p.note = 'game not found'; T.set(p.pick_id, p); } continue; }
   if (!G.final || !Number.isFinite(G.hs) || !Number.isFinite(G.as)) { if (now - new Date(p.commence_time).getTime() > 3 * 86400e3) { p.status = 'VOID'; p.note = 'no final score after 3 days (postponed/cancelled)'; T.set(p.pick_id, p); } continue; }
   const mk = p.mk, m = G.hs - G.as, tot = G.hs + G.as;
