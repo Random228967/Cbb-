@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T18:28:49.934Z",
+ "updated_at": "2026-12-18T20:06:50.231Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1582,6 +1582,18 @@
    "matchup": "Iowa State Cyclones @ Missouri State Bears",
    "commence_time": "2026-12-19T02:30:00.000Z",
    "pick_id": "ev_NCAAB_an298329_s_home"
+  },
+  "ev|NCAAB_an298322_t_under": {
+   "placed_at": "2026-12-18T20:06:48.853Z",
+   "updated_at": "2026-12-18T20:06:48.853Z",
+   "selection": "Under 147.5",
+   "book": "fanduel",
+   "price": -105,
+   "line": 147.5,
+   "league": "NCAAB",
+   "matchup": "South Carolina State Bulldogs @ Wichita State Shockers",
+   "commence_time": "2026-12-19T00:30:00.000Z",
+   "pick_id": "ev_NCAAB_an298322_t_under"
   }
  }
 }
