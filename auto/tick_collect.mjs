@@ -26,6 +26,10 @@ const etDay = (d = new Date()) => new Date(d.toLocaleString('en-US', { timeZone:
 const out = fs.createWriteStream(OUT, { flags: 'a' });
 const emit = (o) => out.write(JSON.stringify(o) + '\n');
 const last = new Map(), seen = new Set();
+// Dec 18: injury reports were re-emitted in full every chunk (~16k lines/day, nearly all unchanged). Keep their last state across the
+// chunks of one workflow job in /tmp so only real changes are written (a new job still starts with one full snapshot).
+const INJ_STATE = '/tmp/tick_inj_state.json';
+try { for (const [k, v] of Object.entries(JSON.parse(fs.readFileSync(INJ_STATE, 'utf8')))) last.set(k, v); } catch (e) { /* first chunk of the job */ }
 let nTicks = 0;
 function tick(s, g, b, k, v, lim) {
   const key = `${s}|${g}|${b}|${k}`, val = JSON.stringify([v, lim ?? null]);
@@ -68,6 +72,44 @@ async function sbr(sport) {
         if (kind === 't1' && Number.isFinite(c.total) && okP(c.overOdds) && okP(c.underOdds)) tick('sbr', gid, b, 't1', [c.total, c.overOdds, c.underOdds]);
       }
     }
+  }
+}
+// Dec 18: SportsbookReview's boards went empty for NCAAB/NBA/NHL on Dec 16 (only NFL left), so the US-book timeline stopped.
+// Action Network's public scoreboard (same source as the scanner's fallback) is recorded every pass as well. Ticks keep s:'sbr' so the
+// analysis scripts work unchanged; the game id is 'an<id>' (provenance). Fanatics is left out (Dec 16 audit: its prices on this feed are stale).
+const AN_LEAGUE = { 'ncaa-basketball': 'ncaab', 'nba-basketball': 'nba', 'nhl-hockey': 'nhl', 'nfl-football': 'nfl' };
+const AN_BOOK = { 68: 'draftkings', 1997: 'draftkings', 1968: 'fanduel', 69: 'fanduel', 1368: 'betmgm', 75: 'betmgm', 1969: 'caesars', 123: 'caesars', 1964: 'bet_rivers_co', 71: 'bet_rivers_co', 79: 'bet365' };
+const AN_PREF = [68, 1968, 69, 1368, 75, 1969, 123, 1964, 71, 79];
+let anLogged = 0;
+async function an(sport) {
+  const lg = SPORTS[sport], now = Date.now();
+  const etH = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }).format(new Date()));
+  const days = [etDay(), ...(etH >= 17 ? [etDay(new Date(Date.now() + 24 * 3600e3))] : [])].map((d) => d.replace(/-/g, ''));
+  for (const day of days) {
+    let j = null;
+    for (let a = 0; a < 2 && !j; a++) {
+      try { const r = await fetch(`https://api.actionnetwork.com/web/v2/scoreboard/${AN_LEAGUE[sport]}?period=game&bookIds=${AN_PREF.join(',')}&date=${day}`, { headers: { ...UA, accept: 'application/json' } }); if (r.ok) j = await r.json(); } catch (e) { /* retry */ }
+      if (!j) await sleep(2000);
+    }
+    let n = 0;
+    for (const g of j?.games || []) {
+      if (!g.start_time || new Date(g.start_time).getTime() <= now) continue;   // pre-game only
+      const hm = (g.teams || []).find((t) => t.id === g.home_team_id), aw = (g.teams || []).find((t) => t.id === g.away_team_id); if (!hm || !aw) continue;
+      const gid = 'an' + g.id; meta('sbr', gid, lg, hm.full_name, aw.full_name, g.start_time); n++;
+      const byBook = {};
+      for (const [bid, m] of Object.entries(g.markets || {})) { const nm = AN_BOOK[bid]; if (!nm || !m.event) continue; const rank = AN_PREF.indexOf(Number(bid)); if (!byBook[nm] || rank < byBook[nm][0]) byBook[nm] = [rank, m.event]; }
+      for (const [nm, [, e]] of Object.entries(byBook)) {
+        const ok = (o) => o && okP(o.odds) && o.line_status !== 'suspended';
+        const sh = (e.spread || []).find((o) => o.side === 'home' && ok(o)), sa = (e.spread || []).find((o) => o.side === 'away' && ok(o));
+        if (sh && sa && Number.isFinite(sh.value)) tick('sbr', gid, nm, 's', [sh.value, sh.odds, sa.odds]);
+        const mh = (e.moneyline || []).find((o) => o.side === 'home' && ok(o)), ma = (e.moneyline || []).find((o) => o.side === 'away' && ok(o));
+        if (mh && ma) tick('sbr', gid, nm, 'm', [mh.odds, ma.odds]);
+        const to = (e.total || []).find((o) => o.side === 'over' && ok(o)), tu = (e.total || []).find((o) => o.side === 'under' && ok(o));
+        if (to && tu && Number.isFinite(to.value) && to.value === tu.value) tick('sbr', gid, nm, 't', [to.value, to.odds, tu.odds]);
+      }
+    }
+    if (anLogged++ < 8) console.log(`action network ${lg} ${day}: ${n} pre-game games`);
+    await sleep(800);
   }
 }
 async function pinJson(u) { try { const r = await fetch(u, { headers: PIN_HDR }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
@@ -118,6 +160,7 @@ while (Date.now() < end) {
   for (const sp of Object.keys(SPORTS)) {
     try { await pin(sp); } catch (e) { console.log('pin', sp, e.message); }   // Pinnacle first: it is the reference we time the books against
     try { await sbr(sp); } catch (e) { console.log('sbr', sp, e.message); }
+    try { await an(sp); } catch (e) { console.log('an', sp, e.message); }
   }
   if (pass % 3 === 0) await injuries();
   pass++; console.log(`pass ${pass} done in ${Math.round((Date.now() - t0) / 1000)} s, ticks so far ${nTicks}`);
@@ -126,4 +169,5 @@ while (Date.now() < end) {
   if (wait > 0) await sleep(wait);
 }
 out.end();
+try { fs.writeFileSync(INJ_STATE, JSON.stringify(Object.fromEntries([...last].filter(([k]) => k.startsWith('inj|'))))); } catch (e) { /* ignore */ }
 console.log(`chunk done: ${pass} passes, ${nTicks} ticks -> ${OUT}`);
