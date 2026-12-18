@@ -1,0 +1,11 @@
+You are a skeptical quant reviewer for a small pre-game sports-betting project (US college basketball, $20 units at DraftKings/FanDuel/Fanatics; the user never uses proxies or breaks book terms). Be concrete, <= 350 words.
+
+Our live rule "AGREE" alerts a US-book price that beats Pinnacle's no-vig price by >= 2% AND the other US books' median by >= 1%. Before alerting, the scanner re-checks the price via a paid odds API; if the book doesn't offer it, no alert. Backtest (Odds API snapshots 4x/day, Jan-Mar 2026 train + Nov-Dec 2026 holdout): FanDuel AGREE n=144, CLV +3.3% vs the LAST PRE-TIP SNAPSHOT of Pinnacle (often hours before tip), ROI +17% train / +41% holdout (n=23).
+
+Live, Dec 11-18, recomputed against Pinnacle's TRUE close (our own archive):
+- 45 AGREE-tagged picks. 34 were "not offered" when re-checked (31 of them Fanatics prices from a free odds board later found to be stale). Those phantom prices show CLV +3.9%, 87% beating the close.
+- The 7 that were really offered and alerted: CLV -5.0% (DK -8.5% n=3, FD -4.0% n=3), 2 of 7 beat the close. Real-money record still 7-4 overall.
+- Pinnacle tick data around 5 DK/FD alerts: in 3, Pinnacle had been flat 1-5 h and then moved TO the US book's line within minutes after the alert (the US book had moved first). In our NCAAB data Pinnacle moves toward the US-book median 68-74% of the time.
+- Our "availability sample" of non-alerted shadow picks: 9 of 46 really offered; those 7 with a close had CLV -7.6% vs +3.8% for the not-offered ones.
+
+Questions: (1) Is this adverse selection (executable gaps are the informed ones; stale gaps are the phantom ones), noise (n=7), or a measurement artifact (backtest close proxy)? (2) What single pre-registered decision rule would you set now (sample size + threshold) for continuing vs pausing alerts? (3) What filter observable AT alert time could separate good from bad gaps (e.g., which side moved last, Pinnacle limit tier, time since Pinnacle's last line change)? (4) What are we probably getting wrong?

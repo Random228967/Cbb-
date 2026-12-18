@@ -75,3 +75,20 @@ if os.path.exists('alt_ledger.json'):
     for b in (0,2,4,6):
         g=[x for r in R if r['status']=='GRADED' for x in r['ladder'] if abs(x['bought']-b)<1.01 and x.get('res') in ('WIN','LOSS')]
         if g: print(f"   bought ~{b}: {sum(x['res']=='WIN' for x in g)}-{sum(x['res']=='LOSS' for x in g)} pnl {sum(x['pnl'] for x in g):+.2f}u")
+# Dec 18: CLV that counts = on prices that were REALLY at the book. Recomputed vs Pinnacle's true close (odds-data archive, zero-band
+# translation) -> research/model_study/clv_recheck.py. Most AGREE-tagged shadow picks are 'not offered' feed prices (mostly Fanatics).
+try:
+    import sys as _s, re as _re
+    _s.argv = [_s.argv[0], '/tmp/od']; _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+    import clv_recheck as _C
+    if os.path.isdir('/tmp/od/pinnacle'):
+        _ev = json.load(open('ev_ledger.json'))['picks']; _out = {}
+        for p in _ev:
+            if not p.get('agree_rule') or p.get('status') not in ('WIN', 'LOSS', 'PUSH', 'OPEN'): continue
+            g, sw = _C.find(p); f = _C.fair_close(p, g, sw) if g else None
+            if f is None: continue
+            k = 'verified (alerted)' if p.get('alerted_at') else ('not offered / blocked' if p.get('bet_block') else 'other')
+            _out.setdefault(k, []).append(f * _C.dec(float(p['price'])) - 1)
+        for k, v in _out.items(): print(f"AGREE true-close CLV, {k:22s}: n={len(v):3d} mean {sum(v)/len(v):+.3f} beat close {sum(x > 0 for x in v)/len(v):.0%}")
+except Exception as e:
+    print('true-close CLV check skipped:', e)
