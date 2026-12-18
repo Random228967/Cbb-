@@ -76,7 +76,7 @@ async function board(sport, day, kind) {
   cache.set(key, rows || []); return rows || [];
 }
 // game: {gid, start, final, home, away, hs, as, books:{book:{s:[line,hp,ap], m:[hp,ap], t:[line,op,up]}}}
-async function games(sport, day) {
+async function sbrGames(sport, day) {
   const out = new Map();
   for (const kind of SPORTS[sport]?.three ? ['s', 't'] : ['s', 'm', 't']) {
     for (const g of await board(sport, day, kind)) {
@@ -99,8 +99,16 @@ async function games(sport, day) {
       out.set(String(v.gameId), G);
     }
   }
-  if (!out.size && !SPORTS[sport]?.three) for (const [id, G] of await anGames(sport, day)) out.set(id, G);   // Dec 16: SportsbookReview went empty for basketball/hockey -> Action Network fallback
   return out;
+}
+// Dec 18 fix: SportsbookReview often returns a PARTIAL board (Dec 18: 1 of 35 college games) or only finished games, and the old fallback
+// ran only when SBR was completely empty -> the scanner silently skipped most games. Now: whichever source lists more games for that
+// sport/day wins. Grading looks up each pick in its own source (gid 'an…' = Action Network, else SBR), so source switches can't orphan picks.
+async function games(sport, day) {
+  const out = await sbrGames(sport, day);
+  if (SPORTS[sport]?.three) return out;
+  const A = await anGames(sport, day);
+  return A.size > out.size ? A : out;
 }
 // ---------- Action Network fallback (free, same shape as SBR games) ----------
 const AN_LEAGUE = { 'ncaa-basketball': 'ncaab', 'nba-basketball': 'nba', 'wnba-basketball': 'wnba', 'nhl-hockey': 'nhl', 'nfl-football': 'nfl', 'college-football': 'ncaaf', 'mlb-baseball': 'mlb' };
@@ -340,7 +348,7 @@ for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x
   // Dec 18 fix: picks logged from the Action Network fallback (gid 'an…') are graded from Action Network directly. games() only falls back
   // when SportsbookReview's board is EMPTY, and SBR still lists finished games for past dates, so 'an' picks were never found (and would
   // have been voided as 'game not found' after 4 days, real bets included).
-  const G = (String(p.gid).startsWith('an') ? await anGames(p.sport, p.sbr_day) : await games(p.sport, p.sbr_day)).get(String(p.gid));   // ids as text on both sides
+  const G = (String(p.gid).startsWith('an') ? await anGames(p.sport, p.sbr_day) : await sbrGames(p.sport, p.sbr_day)).get(String(p.gid));   // ids as text on both sides
   if (!G) { if (now - new Date(p.commence_time).getTime() > 4 * 86400e3) { p.status = 'VOID'; p.note = 'game not found'; T.set(p.pick_id, p); } continue; }
   if (!G.final || !Number.isFinite(G.hs) || !Number.isFinite(G.as)) { if (now - new Date(p.commence_time).getTime() > 3 * 86400e3) { p.status = 'VOID'; p.note = 'no final score after 3 days (postponed/cancelled)'; T.set(p.pick_id, p); } continue; }
   const mk = p.mk, m = G.hs - G.as, tot = G.hs + G.as;
