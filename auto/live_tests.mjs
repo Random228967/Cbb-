@@ -30,7 +30,7 @@ async function windAlert(p) {
   const appUrl = (NOTIFY.app_url || 'https://random228967.github.io/Cbb-/') + '#nupick=' + Buffer.from(JSON.stringify(appPick)).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const time = new Date(p.commence_time).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
   const discreet = NOTIFY.style !== 'detailed';
-  const body = discreet ? `Got a small one for ${time}. Tap to see it.`
+  const body = discreet ? `Got a ½ bet for ${time}. Tap to see it.`
     : LG === 'NHL' ? `${p.game} (NHL), ${time} ET\nDraftKings ${p.selection} ${amS(p.price)}\nBacked-up goalie: ${p.backup_goalie}. Facing: ${p.other_goalie}.\nStake: 0.5u. Nothing is bet unless you place it.`
     : `${p.game} (NFL), ${time} ET\nDraftKings ${p.selection} ${amS(p.price)}\nForecast wind ${p.wind} mph (gusts ${p.gust}) at kickoff. Wind unders: 60% over 483 games.\nStake: 0.5u. Nothing is bet unless you place it.`;
   const headers = discreet ? { Title: NOTIFY.title || 'Message', Priority: 'default', Click: appUrl } : { Title: `Bet? ${p.selection} ${amS(p.price)} @ DraftKings`, Priority: 'high', Click: appUrl };

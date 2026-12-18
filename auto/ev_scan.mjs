@@ -827,7 +827,7 @@ if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
       ? { Title: NOTIFY.title || 'Message', Priority: 'default', Click: click, Actions: `view, Open, ${click}` }
       : { Title: `Bet? ${p.selection} ${am(p.price)} @ ${p.book_name}`, Tags: 'moneybag', Priority: (both || p.both_agree) ? 'high' : 'default', Click: click,
           Actions: p.slip_link ? `view, Make bet (opens bet slip), ${p.slip_link}` : `view, Open ${p.book_name}, ${p.event_link || bookUrl(p.book, p.league)}` };
-    const text = discreet ? (p.bet_kind === 'small' ? `Got a small one for ${timeOnly}. Tap to see it.` : `Got one for ${timeOnly}. Tap to see it.`) : body;
+    const text = discreet ? (p.bet_kind === 'small' || Number(p.stake_u) === 0.5 ? `Got a ½ bet for ${timeOnly}. Tap to see it.` : `Got one for ${timeOnly}. Tap to see it.`) : body;   // Dec 18: say '½ bet' (user request)
     try {
       await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: text, headers });
       console.log('alert sent:', p.selection);
