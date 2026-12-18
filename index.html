@@ -3647,6 +3647,26 @@
           if (res[5]) state.nuProps = res[5];
           if (res[6]) state.nuTB = res[6];
           if (res[7]) state.nuFp = res[7];
+          // One-time override for Fri Dec 18 (ET): the 7 picks you approved, $25 each, split DraftKings / Fanatics. Expires on its own after today.
+          (function () {
+            var ONE_OFF = { day: '2026-12-18', picks: [
+              { player: 'Yaxel Lendeborg', side: 'Under', line: 4.5, stat: 'player_assists', book: 'fanatics', stake: 25 },
+              { player: 'Jusuf Nurkic', side: 'Under', line: 4.5, stat: 'player_assists', book: 'draftkings', stake: 25 },
+              { player: 'Anthony Black', side: 'Under', line: 4.5, stat: 'player_rebounds', book: 'draftkings', stake: 25 },
+              { player: 'Peyton Watson', side: 'Over', line: 3.5, stat: 'player_rebounds', book: 'fanatics', stake: 25 },
+              { player: "Kel'el Ware", side: 'Under', line: 14.5, stat: 'player_points', book: 'draftkings', stake: 25 },
+              { player: 'Oso Ighodaro', side: 'Over', line: 4.5, stat: 'player_rebounds', book: 'draftkings', stake: 25 },
+              { player: 'Isaiah Jackson', side: 'Over', line: 6.5, stat: 'player_points', book: 'draftkings', stake: 25 }
+            ] };
+            var today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+            if (today !== ONE_OFF.day || !state.nuFp || !state.nuFp.rows) return;
+            state.nuFp.rows.forEach(function (r) {
+              var hit = ONE_OFF.picks.filter(function (p) { return p.player === r.player && p.side === r.side && Number(p.line) === Number(r.line) && p.stat === r.stat; })[0];
+              if (!hit) return;
+              r.bet_state = (r.bet_state === 'out') ? r.bet_state : 'now';
+              r.note = 'One-time pick for today: $' + hit.stake + ' on ' + (hit.book === 'fanatics' ? 'Fanatics' : 'DraftKings') + '.';
+            });
+          })();
           if (res[8]) state.nuFpLed = res[8];
           if (res[9]) state.nuLive = res[9];
           if (res[10]) { state.nuBonus = res[10]; try { nuRenderBonus(); } catch (e) {} }
