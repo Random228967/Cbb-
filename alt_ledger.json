@@ -1176,11 +1176,245 @@
    "status": "GRADED",
    "score": "Alcorn State Braves 56 @ Miami (FL) Hurricanes 119",
    "graded_at": "2026-12-17T10:18:10.080Z"
+  },
+  {
+   "pick_id": "ev_NCAAB_an301819_t_over",
+   "league": "NCAAB",
+   "mk": "t",
+   "side": "over",
+   "book": "draftkings",
+   "home": "UIC Flames",
+   "away": "Charlotte 49ers",
+   "commence_time": "2026-12-18T17:00:00.000Z",
+   "pick_line": 137.5,
+   "pick_price": -110,
+   "logged_at": "2026-12-18T16:39:48.920Z",
+   "alerted_at": null,
+   "fetched_at": "2026-12-18T16:42:45.270Z",
+   "lag_min": 3,
+   "pin_main": [
+    {
+     "name": "Over",
+     "price": -104,
+     "point": 139.5
+    },
+    {
+     "name": "Under",
+     "price": -117,
+     "point": 139.5
+    }
+   ],
+   "pin_ladder": [
+    [
+     "Over",
+     139.5,
+     -104
+    ],
+    [
+     "Under",
+     139.5,
+     -117
+    ],
+    [
+     "Over",
+     139.5,
+     -104
+    ],
+    [
+     "Over",
+     137.5,
+     -129
+    ],
+    [
+     "Over",
+     138,
+     -124
+    ],
+    [
+     "Over",
+     138.5,
+     -117
+    ],
+    [
+     "Over",
+     139,
+     -111
+    ],
+    [
+     "Over",
+     140,
+     102
+    ],
+    [
+     "Over",
+     140.5,
+     108
+    ],
+    [
+     "Over",
+     141,
+     115
+    ],
+    [
+     "Over",
+     141.5,
+     120
+    ],
+    [
+     "Under",
+     139.5,
+     -117
+    ],
+    [
+     "Under",
+     137.5,
+     105
+    ],
+    [
+     "Under",
+     138,
+     100
+    ],
+    [
+     "Under",
+     138.5,
+     -105
+    ],
+    [
+     "Under",
+     139,
+     -111
+    ],
+    [
+     "Under",
+     140,
+     -126
+    ],
+    [
+     "Under",
+     140.5,
+     -133
+    ],
+    [
+     "Under",
+     141,
+     -142
+    ],
+    [
+     "Under",
+     141.5,
+     -150
+    ]
+   ],
+   "fair_mu": 138.9,
+   "ladder": [
+    {
+     "L": 137.5,
+     "price": -114,
+     "bought": 0,
+     "fair_p": 0.5329,
+     "ev": 0.0004,
+     "pin_p": 0.5359,
+     "pin_ev": 0.006
+    },
+    {
+     "L": 136.5,
+     "price": -130,
+     "bought": 1,
+     "fair_p": 0.5562,
+     "ev": -0.0159,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 135.5,
+     "price": -145,
+     "bought": 2,
+     "fair_p": 0.5793,
+     "ev": -0.0211,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 134.5,
+     "price": -160,
+     "bought": 3,
+     "fair_p": 0.6022,
+     "ev": -0.0214,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 133.5,
+     "price": -180,
+     "bought": 4,
+     "fair_p": 0.6247,
+     "ev": -0.0282,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 132.5,
+     "price": -200,
+     "bought": 5,
+     "fair_p": 0.6468,
+     "ev": -0.0298,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 131.5,
+     "price": -220,
+     "bought": 6,
+     "fair_p": 0.6684,
+     "ev": -0.0278,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 130.5,
+     "price": -250,
+     "bought": 7,
+     "fair_p": 0.6895,
+     "ev": -0.0348,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 129.5,
+     "price": -280,
+     "bought": 8,
+     "fair_p": 0.7099,
+     "ev": -0.0365,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 128.5,
+     "price": -315,
+     "bought": 9,
+     "fair_p": 0.7297,
+     "ev": -0.0386,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 127.5,
+     "price": -345,
+     "bought": 10,
+     "fair_p": 0.7488,
+     "ev": -0.0341,
+     "pin_p": null,
+     "pin_ev": null
+    }
+   ],
+   "status": "OPEN"
   }
  ],
  "credits": {
   "2026-12-14": 6,
-  "2026-12-16": 6
+  "2026-12-16": 6,
+  "2026-12-18": 2
  },
- "last_run": "2026-12-18T10:17:53.466Z"
+ "last_run": "2026-12-18T16:42:45.270Z"
 }
