@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T23:06:50.636Z",
+ "updated_at": "2026-12-18T23:14:34.762Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1792,6 +1792,39 @@
    },
    "stake_u": 0.75,
    "stake_usd": 20
+  },
+  "fp|d635602acc416b9ef25bd0c0fa032440|Oso Ighodaro|Over|4.5|player_rebounds": {
+   "placed_at": "2026-12-18T23:14:33.413Z",
+   "updated_at": "2026-12-18T23:14:33.413Z",
+   "row": {
+    "event_id": "d635602acc416b9ef25bd0c0fa032440",
+    "game": "Phoenix Suns @ Milwaukee Bucks",
+    "commence_time": "2026-12-19T01:10:00Z",
+    "player": "Oso Ighodaro",
+    "team": "PHO",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 4.5,
+    "side": "Over",
+    "proj": 6,
+    "edge": 0.391,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 100,
+     "edge": 0.391,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398552142%232409027998_13L42648Q1-150170292Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 100,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398552142%232409027998_13L42648Q1-150170292Q20"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 25
   }
  }
 }
