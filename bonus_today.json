@@ -2,7 +2,7 @@
  "day": "2026-12-18",
  "until": "2026-12-18",
  "note": "Pick for today's DraftKings NBA 30% Parlay Boost. Prices are DraftKings lines from about 1 PM ET, so check each price and the minimum odds on the slip before you place anything. You place every bet yourself.",
- "footer": "Skipped today: NHL Chicago-Ottawa SGP (already started, you bet pre-game only) and the 50% CBB SGP(x) boost (see why in chat). The ESPN Bet token is for the subscription, not for profit.",
+ "footer": "Skipped today: NHL Chicago-Ottawa SGP (already started, you bet pre-game only) and the 50% CBB SGP(x) boost (see why in chat). The ESPN Unlimited token is for the subscription, not for profit.",
  "tokens": [
   {
    "id": "GNRPWQ",
@@ -44,39 +44,39 @@
   {
    "id": "8W2E8O",
    "order": 2,
-   "title": "ESPN Bet College Football Bet & Get",
-   "status": "Opt in, apply the token on the slip, place before 8:00 PM ET",
+   "title": "DraftKings College Football Bet & Get (ESPN Unlimited)",
+   "status": "Opt in on DraftKings, apply the token on the slip, place before 8:00 PM ET",
    "rule": "$5+ CFB parlay, SGP or SGPx, 3+ legs, total odds +300 or longer, cash funds. Prize is 12 months of ESPN Unlimited",
    "type": "3-leg same-game parlay",
    "game": "Indiana @ BYU \u00b7 8:00 PM ET",
    "legs": [
     {
      "text": "Indiana Hoosiers moneyline",
-     "price": "-104",
-     "link": "https://sportsbook.thescore.bet/?market_selection_id[0]=10345533-58f9-4b3a-8682-d837352555b3&odds_numerator[0]=2&odds_denominator[0]=1"
+     "price": "-110",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0ML87583155_3"
     },
     {
      "text": "Total points Over 43.5",
-     "price": "-105",
-     "link": "https://sportsbook.thescore.bet/?market_selection_id[0]=51f4376e-ce0c-4431-a2be-d7f07f60c047&odds_numerator[0]=2&odds_denominator[0]=1"
+     "price": "-110",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87583155O4350_1"
     },
     {
-     "text": "Charlie Becker Over 79.5 receiving yards",
-     "price": "-105",
-     "link": "https://sportsbook.thescore.bet/?market_selection_id[0]=020b1768-d107-430a-93eb-833406bde713&odds_numerator[0]=2&odds_denominator[0]=1"
+     "text": "Charlie Becker anytime touchdown",
+     "price": "-110",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA396161146%232397844408_13L87637Q1-1459046746Q20"
     }
    ],
    "stake": "$5 (minimum)",
-   "est_odds": "About +450 to +550 on the slip (ESPN trims same-game payouts)",
-   "win": "About 14%",
+   "est_odds": "About +450 to +550 on the slip (DraftKings trims same-game payouts)",
+   "win": "About 13%",
    "best_for": "Cheapest way to qualify: you are playing for the subscription, not the payout",
-   "why": "Each leg is priced within about 2.5% of the market, the lowest cost set I found. Expected cost is about $0.50 to $1 on the $5. Only Indiana-BYU starts before the 8 PM cutoff, so this has to be a same-game parlay.",
+   "why": "Three near-even-money legs, so the price is as low a cost as I found at DraftKings. DraftKings has no receiving-yards prop for this game, so the third leg is an anytime touchdown. Expected cost is about $0.50 to $1 on the $5. Only Indiana-BYU starts before the 8 PM cutoff, so this has to be a same-game parlay.",
    "steps": [
-    "Opt in to the token on ESPN Bet",
-    "The Make bet buttons open ESPN Bet and add each leg. They may add one leg at a time, so confirm all three are on the slip",
-    "Add the three legs and apply the token before placing",
-    "Confirm total odds show +300 or longer. If not, swap Becker for Josh Hoover Over 5.5 rushing yards (-115)",
-    "Check Becker's availability first; if he is out, swap that leg"
+    "Opt in to the token on DraftKings",
+    "Tap each Make bet button to add the leg, and confirm all three are on the slip (it may add one at a time)",
+    "Apply the token on the slip and confirm total odds show +300 or longer. If not, switch the total to Over 44.5 (+100)",
+    "Check Becker's availability first; if he is out, swap that leg",
+    "Place it before 8:00 PM ET with cash funds (min $5)"
    ]
   }
  ]
