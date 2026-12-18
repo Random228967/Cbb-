@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T15:29:50.088Z",
+ "updated_at": "2026-12-18T15:30:10.389Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1368,6 +1368,39 @@
      "name": "DraftKings",
      "price": -125,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398527996%232408916955_13L42648Q1-23932598Q20"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 20
+  },
+  "fp|43cc55052c7a57745a18e19876ab6a5c|Anthony Black|Under|4.5|player_rebounds": {
+   "placed_at": "2026-12-18T15:30:08.998Z",
+   "updated_at": "2026-12-18T15:30:08.998Z",
+   "row": {
+    "event_id": "43cc55052c7a57745a18e19876ab6a5c",
+    "game": "Orlando Magic @ Brooklyn Nets",
+    "commence_time": "2026-12-19T00:40:00Z",
+    "player": "Anthony Black",
+    "team": "ORL",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 4.5,
+    "side": "Under",
+    "proj": 3,
+    "edge": 0.382,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -126,
+     "edge": 0.382,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398529200%232409099108_13L42648Q1-1659398539Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -126,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398529200%232409099108_13L42648Q1-1659398539Q20"
     }
    },
    "stake_u": 1,
