@@ -160,7 +160,27 @@
    "logged_at": "2026-12-18T14:14:46.440Z",
    "status": "OPEN",
    "pnl": 0
+  },
+  {
+   "pick_id": "nhl_goalie_401892955",
+   "test": "nhl_goalie",
+   "sport": "NHL",
+   "event_id": "401892955",
+   "game": "Nashville Predators @ New York Rangers",
+   "commence_time": "2026-12-19T00:00Z",
+   "selection": "Nashville Predators ML",
+   "side": "away",
+   "price": -115,
+   "book": "DraftKings",
+   "pin_fair": 0.515,
+   "pin_ev": -0.0372,
+   "starter_src": "espn/espn",
+   "backup_goalie": "Joonas Korpisalo (10 of 35 starts)",
+   "other_goalie": "Juuse Saros (25 of 34 starts)",
+   "logged_at": "2026-12-18T19:14:55.782Z",
+   "status": "OPEN",
+   "pnl": 0
   }
  ],
- "updated_at": "2026-12-18T15:57:48.096Z"
+ "updated_at": "2026-12-18T19:14:55.782Z"
 }
