@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T22:34:55.857Z",
+ "updated_at": "2026-12-18T22:36:00.134Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1623,6 +1623,39 @@
      "name": "DraftKings",
      "price": 105,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398543955%232409584751_13L42648Q1871198532Q20"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 20
+  },
+  "fp|99a611bb567a29c81d1817f281674209|John Collins|Over|5.5|player_rebounds": {
+   "placed_at": "2026-12-18T22:35:58.780Z",
+   "updated_at": "2026-12-18T22:35:58.780Z",
+   "row": {
+    "event_id": "99a611bb567a29c81d1817f281674209",
+    "game": "Cleveland Cavaliers @ Detroit Pistons",
+    "commence_time": "2026-12-19T00:40:00Z",
+    "player": "John Collins",
+    "team": "DET",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 5.5,
+    "side": "Over",
+    "proj": 7,
+    "edge": 0.511,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 122,
+     "edge": 0.511,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635064451&selectionId=15742045"
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 122,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635064451&selectionId=15742045"
     }
    },
    "stake_u": 1,
