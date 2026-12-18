@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T15:30:43.736Z",
+ "updated_at": "2026-12-18T15:30:56.307Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1467,6 +1467,39 @@
      "name": "DraftKings",
      "price": -118,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398549800%232409346697_13L42648Q1-1195564899Q20"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 20
+  },
+  "fp|29e4766ce10a58ce47c86c23243d6916|Tobias Harris|Over|4.5|player_rebounds": {
+   "placed_at": "2026-12-18T15:30:54.886Z",
+   "updated_at": "2026-12-18T15:30:54.886Z",
+   "row": {
+    "event_id": "29e4766ce10a58ce47c86c23243d6916",
+    "game": "Chicago Bulls @ San Antonio Spurs",
+    "commence_time": "2026-12-19T01:10:00Z",
+    "player": "Tobias Harris",
+    "team": "SAS",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 4.5,
+    "side": "Over",
+    "proj": 6,
+    "edge": 0.439,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 107,
+     "edge": 0.439,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398549899%232409015590_13L42648Q1-150170292Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 107,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398549899%232409015590_13L42648Q1-150170292Q20"
     }
    },
    "stake_u": 1,
