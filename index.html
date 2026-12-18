@@ -3087,8 +3087,19 @@
         var m = r.mine, slip = nuIsSlip(m.book, m.link);
         var href = slip ? m.link : (NU_HOME[m.book] || m.link || '#');
         var bw = nuBetWord(nuFpStakeU(r), nuFpStakeUsd(r));   // v10.16: says "½ bet ($10)" when the card says to bet half
+        var row3 = nuFpBookRow(r); if (row3) return '<div class="nu-sub" style="margin-top:10px">Stake ' + esc(bw) + ' · pick the book with funds</div>' + row3;
         return '<a class="nu-big" style="margin-top:10px;min-height:48px;height:auto;padding-top:8px;padding-bottom:8px;font-size:16px" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer"' + (slip ? '' : ' data-fp-copy="' + esc(r.player) + '"') + '>' +
           (slip ? 'Make ' + bw + ' on ' + esc(m.name || nuBookName(m.book)) + ' ' + fmtOdds(m.price) : 'Make ' + bw + ': open ' + esc(m.name || nuBookName(m.book)) + ' · copies "' + esc(r.player) + '"') + '</a>';
+      }
+      // Dec 18: three one-tap buttons (DraftKings, FanDuel, Fanatics) so you can bet where you have funds
+      function nuFpBookRow(r) {
+        var b3 = r.books3 || {}, out = '';
+        ['draftkings', 'fanduel', 'fanatics'].forEach(function (k) {
+          var x = b3[k]; if (!x || x.price == null) return;
+          var href = x.link || NU_HOME[k] || '#';
+          out += '<a class="nu-big" style="flex:1;margin:0;min-height:48px;height:auto;padding:8px 4px;font-size:15px;text-align:center" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(nuBookName(k)) + ' ' + fmtOdds(x.price) + '</a>';
+        });
+        return out ? '<div style="display:flex;gap:8px">' + out + '</div>' : '';
       }
       // FantasyPros stake: stake_u from the feed, else the card's "$10" text divided by the unit, else 1 unit
       function nuFpStakeU(r) {
