@@ -348,7 +348,9 @@
    ],
    "fair_mu": -32.58,
    "ladder": [],
-   "status": "OPEN"
+   "status": "GRADED",
+   "score": "Campbell Fighting Camels 69 @ Duke Blue Devils 80",
+   "graded_at": "2026-12-18T10:17:53.466Z"
   },
   {
    "pick_id": "ev_NCAAB_393641_t_under",
@@ -480,7 +482,9 @@
    ],
    "fair_mu": 135.46,
    "ladder": [],
-   "status": "OPEN"
+   "status": "GRADED",
+   "score": "Pacific Tigers 52 @ New Mexico State Aggies 55",
+   "graded_at": "2026-12-18T10:17:53.466Z"
   },
   {
    "pick_id": "ev_NCAAB_an298270_t_under",
@@ -1178,5 +1182,5 @@
   "2026-12-14": 6,
   "2026-12-16": 6
  },
- "last_run": "2026-12-17T10:18:10.080Z"
+ "last_run": "2026-12-18T10:17:53.466Z"
 }
