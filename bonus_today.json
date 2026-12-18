@@ -2,7 +2,7 @@
  "day": "2026-12-18",
  "until": "2026-12-18",
  "note": "Pick for today's DraftKings NBA 30% Parlay Boost. Prices are DraftKings lines from about 1 PM ET, so check each price and the minimum odds on the slip before you place anything. You place every bet yourself.",
- "footer": "Skipped today: NHL Chicago-Ottawa SGP (already started, you bet pre-game only) and the 50% CBB SGP(x) boost (see why in chat).",
+ "footer": "Skipped today: NHL Chicago-Ottawa SGP (already started, you bet pre-game only) and the 50% CBB SGP(x) boost (see why in chat). The ESPN Bet token is for the subscription, not for profit.",
  "tokens": [
   {
    "id": "GNRPWQ",
@@ -39,6 +39,43 @@
     "Tap each leg to add it to the slip",
     "Pick the 30% boost on the slip and confirm total odds show +300 or longer",
     "Check inactives about 6:30 PM ET: Celtics stars, Reaves, and the Rockets and Grizzlies rotations"
+   ]
+  },
+  {
+   "id": "8W2E8O",
+   "order": 2,
+   "title": "ESPN Bet College Football Bet & Get",
+   "status": "Opt in, apply the token on the slip, place before 8:00 PM ET",
+   "rule": "$5+ CFB parlay, SGP or SGPx, 3+ legs, total odds +300 or longer, cash funds. Prize is 12 months of ESPN Unlimited",
+   "type": "3-leg same-game parlay",
+   "game": "Indiana @ BYU \u00b7 8:00 PM ET",
+   "legs": [
+    {
+     "text": "Indiana Hoosiers moneyline",
+     "price": "-104",
+     "link": null
+    },
+    {
+     "text": "Total points Over 43.5",
+     "price": "-105",
+     "link": null
+    },
+    {
+     "text": "Charlie Becker Over 79.5 receiving yards",
+     "price": "-105",
+     "link": null
+    }
+   ],
+   "stake": "$5 (minimum)",
+   "est_odds": "About +450 to +550 on the slip (ESPN trims same-game payouts)",
+   "win": "About 14%",
+   "best_for": "Cheapest way to qualify: you are playing for the subscription, not the payout",
+   "why": "Each leg is priced within about 2.5% of the market, the lowest cost set I found. Expected cost is about $0.50 to $1 on the $5. Only Indiana-BYU starts before the 8 PM cutoff, so this has to be a same-game parlay.",
+   "steps": [
+    "Opt in to the token on ESPN Bet",
+    "Add the three legs and apply the token before placing",
+    "Confirm total odds show +300 or longer. If not, swap Becker for Josh Hoover Over 5.5 rushing yards (-115)",
+    "Check Becker's availability first; if he is out, swap that leg"
    ]
   }
  ]
