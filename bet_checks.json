@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T23:14:34.762Z",
+ "updated_at": "2026-12-18T23:14:53.090Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1821,6 +1821,39 @@
      "name": "DraftKings",
      "price": 100,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398552142%232409027998_13L42648Q1-150170292Q20"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 25
+  },
+  "fp|d635602acc416b9ef25bd0c0fa032440|Kel'el Ware|Under|14.5|player_points": {
+   "placed_at": "2026-12-18T23:14:51.706Z",
+   "updated_at": "2026-12-18T23:14:51.706Z",
+   "row": {
+    "event_id": "d635602acc416b9ef25bd0c0fa032440",
+    "game": "Phoenix Suns @ Milwaukee Bucks",
+    "commence_time": "2026-12-19T01:10:00Z",
+    "player": "Kel'el Ware",
+    "team": "MIL",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 14.5,
+    "side": "Under",
+    "proj": 10,
+    "edge": 0.593,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -106,
+     "edge": 0.593,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398552755%232409328001_13L42648Q1-23932598Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -106,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398552755%232409328001_13L42648Q1-23932598Q20"
     }
    },
    "stake_u": 1,
