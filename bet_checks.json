@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T14:55:15.783Z",
+ "updated_at": "2026-12-18T14:56:02.586Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1269,6 +1269,39 @@
      "name": "FanDuel",
      "price": -120,
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635088387&selectionId=12257194"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 20
+  },
+  "fp|f8d1f260b9ff6b176b16106428da0105|Jaren Jackson Jr|Over|10.5|player_points": {
+   "placed_at": "2026-12-18T14:56:01.098Z",
+   "updated_at": "2026-12-18T14:56:01.098Z",
+   "row": {
+    "event_id": "f8d1f260b9ff6b176b16106428da0105",
+    "game": "Utah Jazz @ Boston Celtics",
+    "commence_time": "2026-12-19T00:40:00Z",
+    "player": "Jaren Jackson Jr",
+    "team": "UTH",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 10.5,
+    "side": "Over",
+    "proj": 17,
+    "edge": 0.634,
+    "mine": {
+     "book": "fanatics",
+     "name": "Fanatics",
+     "price": -110,
+     "edge": 0.597,
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226194044%22%2C%22marketId%22%3A%22829433073%22%2C%22selectionId%22%3A%222036859409%22%7D%5D%7D"
+    },
+    "best": {
+     "book": "betmgm",
+     "name": "BetMGM",
+     "price": -105,
+     "link": "https://sports.{state}.betmgm.com/en/sports?options=6:53084-5101325-8648899&type=Single"
     }
    },
    "stake_u": 1,
