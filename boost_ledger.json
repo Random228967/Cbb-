@@ -1,0 +1,180 @@
+{
+ "picks": [
+  {
+   "key": "2026-12-16|props30|Evan Mobley Over 14.5 points",
+   "day": "2026-12-16",
+   "token": "props30",
+   "title": "NBA Player Props 30% Profit Boost",
+   "rule": "Any NBA player prop single, parlay or SGP, total odds -200 or longer, max $25",
+   "boost": "",
+   "legs": [
+    {
+     "text": "Evan Mobley Over 14.5 points",
+     "price": "-107",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398140592%232407149018_13L42648Q1-1855597963Q20"
+    }
+   ],
+   "recorded_from": "/tmp/claude-0/-home-claude-cbb-/21f9aa02-61fa-54ec-8d86-1911dc1cf099/scratchpad/d16.json",
+   "recorded_at": "2026-12-18T16:21:16.925Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
+  },
+  {
+   "key": "2026-12-16|was50|Boston Celtics moneyline|Mitchell Robinson Over 7.5 rebounds|Kyshawn George Under 3.5 assists",
+   "day": "2026-12-16",
+   "token": "was50",
+   "title": "WAS Wizards @ BOS Celtics 50% SGP Boost",
+   "rule": "3+ leg Wizards @ Celtics SGP, total odds +300 or longer, max $25",
+   "boost": "",
+   "legs": [
+    {
+     "text": "Boston Celtics moneyline",
+     "price": "-543",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0ML87684872_1"
+    },
+    {
+     "text": "Mitchell Robinson Over 7.5 rebounds",
+     "price": "-105",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398040197%232407110650_13L42648Q1-25326551Q20"
+    },
+    {
+     "text": "Kyshawn George Under 3.5 assists",
+     "price": "+112",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398039465%232406630623_13L42648Q11701984101Q20"
+    }
+   ],
+   "recorded_from": "/tmp/claude-0/-home-claude-cbb-/21f9aa02-61fa-54ec-8d86-1911dc1cf099/scratchpad/d16.json",
+   "recorded_at": "2026-12-18T16:21:16.928Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
+  },
+  {
+   "key": "2026-12-16|sgpx50|Houston Rockets moneyline|Kel'el Ware Under 9.5 rebounds|Ousmane Dieng Under 3.5 rebounds",
+   "day": "2026-12-16",
+   "token": "sgpx50",
+   "title": "NBA 50% SGP(x) Boost",
+   "rule": "3+ leg NBA SGP/SGPx, total odds +100 or longer, max $50",
+   "boost": "",
+   "legs": [
+    {
+     "text": "Houston Rockets moneyline",
+     "price": "-920",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0ML87684883_1"
+    },
+    {
+     "text": "Kel'el Ware Under 9.5 rebounds",
+     "price": "-113",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398064327%232406813573_13L42648Q1-1408532810Q20"
+    },
+    {
+     "text": "Ousmane Dieng Under 3.5 rebounds",
+     "price": "-128",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398064119%232406768893_13L42648Q1647990913Q20"
+    }
+   ],
+   "recorded_from": "/tmp/claude-0/-home-claude-cbb-/21f9aa02-61fa-54ec-8d86-1911dc1cf099/scratchpad/d16.json",
+   "recorded_at": "2026-12-18T16:21:16.928Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
+  },
+  {
+   "key": "2026-12-16|nhl30|Cutter Gauthier Under 1.5 points|Leo Carlsson Under 2.5 shots on goal|Jackson LaCombe Under 1.5 shots on goal",
+   "day": "2026-12-16",
+   "token": "nhl30",
+   "title": "NHL 30% SGP(X) Boost",
+   "rule": "3+ leg NHL SGP/SGPx, each leg -250 or longer, total +100 or longer, max $30",
+   "boost": "",
+   "legs": [
+    {
+     "text": "Cutter Gauthier Under 1.5 points",
+     "price": "-165",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA397997251%232406425660_15L42133Q1-1229418735Q20"
+    },
+    {
+     "text": "Leo Carlsson Under 2.5 shots on goal",
+     "price": "-160",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA397997265%232407196393_15L42133Q11542364575Q20"
+    },
+    {
+     "text": "Jackson LaCombe Under 1.5 shots on goal",
+     "price": "-145",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA397997572%232407051778_15L42133Q11425790173Q20"
+    }
+   ],
+   "recorded_from": "/tmp/claude-0/-home-claude-cbb-/21f9aa02-61fa-54ec-8d86-1911dc1cf099/scratchpad/d16.json",
+   "recorded_at": "2026-12-18T16:21:16.928Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
+  },
+  {
+   "key": "2026-12-17|GNRGGE|Zaccharie Risacher Under 10.5 points|Daniel Gafford Under 7.5 rebounds|LeBron James Over 11.5 points",
+   "day": "2026-12-17",
+   "token": "GNRGGE",
+   "title": "NBA 30% SGP(X) Boost",
+   "rule": "3+ leg NBA SGP or SGPx, total odds +100 or longer, max wager $25, expires after the last NBA game tonight",
+   "boost": "",
+   "legs": [
+    {
+     "text": "Zaccharie Risacher Under 10.5 points",
+     "price": "+102",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398316695%232408221029_13L42648Q1670756388Q20"
+    },
+    {
+     "text": "Daniel Gafford Under 7.5 rebounds",
+     "price": "-114",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398317497%232408221223_13L42648Q1-877137389Q20"
+    },
+    {
+     "text": "LeBron James Over 11.5 points",
+     "price": "-370",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398316763%232407948371_13L42648Q12000308824Q20"
+    }
+   ],
+   "recorded_from": "/tmp/claude-0/-home-claude-cbb-/21f9aa02-61fa-54ec-8d86-1911dc1cf099/scratchpad/d17.json",
+   "recorded_at": "2026-12-18T16:21:16.928Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
+  },
+  {
+   "key": "2026-12-17|1P8ZO7|Deebo Samuel 20+ receiving yards|Christian McCaffrey 25+ receiving yards|Quentin Johnston Under 2.5 receptions",
+   "day": "2026-12-17",
+   "token": "1P8ZO7",
+   "title": "49ers @ Chargers 30% SGP Boost",
+   "rule": "3+ leg SF @ LAC SGP, total odds +300 or longer, max bet $50, expires after the game",
+   "boost": "",
+   "legs": [
+    {
+     "text": "Deebo Samuel 20+ receiving yards",
+     "price": "-317",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA396604248%232399724789_13L88808Q11649361331Q20"
+    },
+    {
+     "text": "Christian McCaffrey 25+ receiving yards",
+     "price": "-185",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA396605363%232399728728_13L88808Q144673524Q20"
+    },
+    {
+     "text": "Quentin Johnston Under 2.5 receptions",
+     "price": "+133",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA396605082%232399890894_13L88808Q11045072483Q20"
+    }
+   ],
+   "recorded_from": "/tmp/claude-0/-home-claude-cbb-/21f9aa02-61fa-54ec-8d86-1911dc1cf099/scratchpad/d17.json",
+   "recorded_at": "2026-12-18T16:21:16.928Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
+  }
+ ]
+}
