@@ -53,17 +53,17 @@
     {
      "text": "Indiana Hoosiers moneyline",
      "price": "-104",
-     "link": null
+     "link": "https://sportsbook.thescore.bet/?market_selection_id[0]=10345533-58f9-4b3a-8682-d837352555b3&odds_numerator[0]=2&odds_denominator[0]=1"
     },
     {
      "text": "Total points Over 43.5",
      "price": "-105",
-     "link": null
+     "link": "https://sportsbook.thescore.bet/?market_selection_id[0]=51f4376e-ce0c-4431-a2be-d7f07f60c047&odds_numerator[0]=2&odds_denominator[0]=1"
     },
     {
      "text": "Charlie Becker Over 79.5 receiving yards",
      "price": "-105",
-     "link": null
+     "link": "https://sportsbook.thescore.bet/?market_selection_id[0]=020b1768-d107-430a-93eb-833406bde713&odds_numerator[0]=2&odds_denominator[0]=1"
     }
    ],
    "stake": "$5 (minimum)",
@@ -73,6 +73,7 @@
    "why": "Each leg is priced within about 2.5% of the market, the lowest cost set I found. Expected cost is about $0.50 to $1 on the $5. Only Indiana-BYU starts before the 8 PM cutoff, so this has to be a same-game parlay.",
    "steps": [
     "Opt in to the token on ESPN Bet",
+    "The Make bet buttons open ESPN Bet and add each leg. They may add one leg at a time, so confirm all three are on the slip",
     "Add the three legs and apply the token before placing",
     "Confirm total odds show +300 or longer. If not, swap Becker for Josh Hoover Over 5.5 rushing yards (-115)",
     "Check Becker's availability first; if he is out, swap that leg"
