@@ -4,25 +4,23 @@ Read this FIRST every run, then FINDINGS.md and EXPLORATION_LOG.md. Rewrite it a
 where this one stopped. Keep it under ~150 lines: current threads, not history (history goes in FINDINGS.md / EXPLORATION_LOG.md).
 
 ## Last updated
-2026-12-15 daily run 04:55-06:15 ET (5 research credits). Read LINEMAKING.md too (how lines are made + our measurements).
+2026-12-18 deep session (user asked to resume after pausing Dec 16-18 to save Claude credits). Daily run re-enabled (4:55 AM ET).
+Note: other sessions Dec 16-17 changed things: unit = $20; Props tab Make-bet needs 35% edge at your book; Bonuses tab + CFP boost
+workflow; CBB tab hidden from nav; scanner uses Action Network when SBR is empty (SBR basketball/hockey empty since Dec 16); Fanatics
+prices from Action Network dropped (stale).
 
 ## Quick start each run
-- `python3 research/model_study/daily_status.py` (repo root) = record, ROI ±90% CI, CLV vs Pinnacle close, stuck picks, credits, for every ledger.
+- `python3 research/model_study/daily_status.py` (repo root; needs /tmp/od for the true-close CLV lines) = record, ROI ±90% CI, CLV vs Pinnacle close, stuck picks, credits, for every ledger.
   Note: ledger `pnl` is per 1u staked; the script multiplies by stake_u. Shadow-ledger CLV includes prices never verified at the book
   (Dec 14: pin-led 10 of 12 checked were not offered) -> trust CLV only on alerted/verified picks.
 - Data: `git worktree add -f /tmp/od origin/odds-data` (espn2, sbr2, oddsapi_hist, pinnacle archive). Hist dataset: `python3 research/model_study/hb.py`
   -> /tmp/model/hist_cands.pkl (~3 min; needs the worktree). research/strategy_tests/load.py reads /tmp/od.
 - Probe workflow: commit auto/<script>, dispatch probe.yml (inputs script, args), read logs via `gh api .../runs/<id>/logs` (zip). Delete after.
 
-## Live and real-money (Dec 15 morning)
-- Real bets (excl. "line wasn't there"): 4-3, +1.06u, CLV vs Pinnacle close +3.2% (n=7; may be inflated for +1/+1.5 spreads, see Z6).
-  Open 2 (Campbell +34.5 FD, Pacific/NMSU Under 136.5 FD, both Dec 15 night). Placement delay median ~14 min (0.4-72).
-- NFL wind real ½u bets: none yet. nfl_teaser 1-0. nhl_goalie: 1 open (SJ ML -218, logged with pin_ev -3.8%).
-- Credits: 10,435 left (Dec 15 ~10:00Z). Dec 14 used 180 (target 260). Research today 5 of 40.
-
-## Ledger snapshot (Dec 15 morning)
-- ev AGREE 5-4 CLV +5.2%; ev shadow 16-21 CLV +2.4%; pin-led 31-31 CLV +5.5% (availability 0/5 -> phantom); pass 34-37 CLV -0.6%;
-  testbooks 7-9 CLV +2.0%; halves 1-0; props 5-2; FP NBA big 5-0, small 3-6; NFL 0-2. Availability sample: ev 4/8 really offered.
+## Live and real-money (Dec 18)
+- Real bets 7-4 +1.88u. TRUE-CLOSE CLV (clv_recheck.py): verified/alerted AGREE n=7 -5.0% (DK -8.5% n=3, FD -4.0% n=3); not-offered
+  AGREE n=31 +3.9% (phantom). 4 real bets flagged "line wasn't there". Volume: ~1 verified DK/FD AGREE alert/day.
+- Credits: 9,649 left (Dec 18 12Z), ~262/day. Research Dec 18: 0.
 
 ## Scanner logging (Dec 14, user-approved, logging only)
 - ev / pass / test-books picks store pin_limit; up to 8 new shadow picks per run get an availability check (avail, avail_price,
@@ -33,6 +31,8 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
   data, verify with ev-scan-now, log + report). New strategies/thresholds/markets/stakes/hours still need his yes.
 
 ## PENDING PROPOSALS (need the user's yes)
+- P3 (Dec 18): pre-registered decision rule: after 25 verified DK/FD AGREE alerts (6 so far), if true-close CLV < 0 -> recommend pausing
+  AGREE alerts. Asked the user whether to also cut AGREE stakes meanwhile.
 - P1 APPROVED + LIVE Dec 15 ~12:07 UTC (commit d40e930): auto/ev_scan.mjs effD() removes the (-0.5,+0.5) band when translating
   NCAAB/NBA spreads (pinFair + fairA). Verified: scan-now pass clean. Follow-ups: re-grade CLV of logged zero-crossing picks with the
   trim; rerun the AGREE backtest (hyp.py/grid.py, hb.py translation) with it; expect ~16% fewer AGREE spread alerts.
@@ -45,7 +45,13 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
    late), logs lag_min. KILL RULE (pre-registered): after 20 picks WITH lag_min <= 10 and main-rung edge >= 2% at fetch, median
    +1.5..+4.5 rung edge < 1% -> dead. Next: confirm a scheduled window ran today (gh runs of alt-test.yml) and new rows have lag_min.
    The first 3 rows (lag 44-82 min / empty FD ladders) don't count.
-1a. TICK COLLECTOR (test-only, 0 credits) -> odds-data ticks/. Dec 15: also logs ESPN injury changes (s='inj', g=team, b=player,
+1a0. EXECUTION THREAD (top priority): each run, print daily_status true-close CLV for verified AGREE alerts; at 25 apply P3. Run
+   research/model_study/who_moved.py: for alerts from Dec 18 on it reports 'book moved last' vs 'pinnacle moved last' (US-book line
+   timeline from Action Network ticks). Pre-registered: if 'book moved last' alerts have CLV < 0 and 'pinnacle moved last' > 0 at >= 15
+   each -> propose an alert-time filter (scanner would need to remember each book's last line change).
+1a. TICK COLLECTOR (test-only, 0 credits) -> odds-data ticks/. Dec 18: SBR basketball/hockey empty since Dec 16 -> now also records Action
+   Network every pass (ticks keep s='sbr', gid 'an<id>', no Fanatics); starts 6:45 AM ET; injuries only on change. US-book data for
+   basketball exists Dec 14-15 (SBR) and from Dec 18 (AN). Latency map moved to ~Dec 28. Dec 15: also logs ESPN injury changes (s='inj', g=team, b=player,
    k=league, v=[status,date,comment], every 3rd pass) and tomorrow's SBR board after 5 PM ET. On ~Dec 21: latency_map.py. On ~Dec 28:
    gap_life.py (AGREE gap lifetime by book; Dec 15 first look: 5 gaps, median 3 min) and a first injury -> Pinnacle/US move timing
    study (define before looking: move = Pinnacle spread/total change >= 0.5 within 60 min after an NBA status change to Out/Doubtful

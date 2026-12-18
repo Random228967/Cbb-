@@ -363,3 +363,27 @@ Running tally before today: ~87 looks. Hypotheses written BEFORE computing.
   LOWER than when Pinnacle moved within the last 30 min (book stale). Pass = CLV(recent) - CLV(static) >= 2 pts in ev AGREE+shadow
   combined, same sign in pin-led. Variants: static cut 60 and 120 min (2). Motivation: of the 5 DK/FD AGREE alerts Dec 16-17, Pinnacle
   had been flat 1.5-5 h before 3 of them and then moved TO the book's line within minutes (Oral Roberts U157.5, Alcorn U161.5, Idaho St U147.5).
+### Results (2026-12-18) — scripts research/model_study/clv_recheck.py, who_moved.py
+- PROTECT 1: SportsbookReview's NCAAB/NBA/NHL boards went empty Dec 16 (scanner already switched to Action Network that day). The tick
+  collector's US-book timeline had died with it (only NFL + Pinnacle + injuries recorded Dec 16-17). Fixed: collector now records the
+  Action Network board every pass (verified: NCAAB 35, NBA 12, NHL 8, NFL 15 pre-game games). Collector now starts 6:45 AM ET (was 9 AM).
+  Injury reports now written only on real changes across chunks (were ~16k repeated lines/day).
+- PROTECT 2: ~36 graded picks (mostly Dec 16 games) kept a stale "Pinnacle close" from 9-11 h before tip (their SBR game ids vanished at
+  the switch). New clv_recheck.py recomputes CLV for every graded pick from our Pinnacle archive's TRUE close with the zero-band
+  translation; daily_status.py now prints AGREE CLV split verified vs not offered.
+- MAIN FINDING (execution reality): AGREE-tagged picks Dec 11-18 = 45. 34 were "not offered" when the scanner re-checked them (31 Fanatics,
+  from a free board later found stale): those show true-close CLV +3.9%, 87% beat the close -> phantom. The 7 really offered and
+  alerted: CLV -5.0% (DK -8.5% n=3, FD -4.0% n=3, Fanatics +2.5% n=1), 2 of 7 beat the close. Availability sample of shadow picks: 9 of
+  46 really offered; offered ones CLV -7.6% (n=7) vs not offered +3.8% (n=33). Pinnacle ticks around 5 DK/FD alerts: in 3 Pinnacle had
+  been flat 1-5 h and then moved TO the US book's line within minutes (the US book moved first = informed). Backtest caveat: its CLV
+  used the last 4x/day snapshot, not the true close, so late moves against us were invisible; its outcome ROI is still strong (FD +17%
+  train n=121, +41% holdout n=23). n=7 live is small; direction is bad and the mechanism is plausible.
+- Z7 who-moved-first (Pinnacle static >= 60 min vs moved <= 30 min): AGREE+shadow +3.7% (n=23) vs +3.0% (n=5); <= 2 picks at 120 min.
+  INCONCLUSIVE (collector didn't cover mornings; most covered picks were phantom Fanatics). who_moved.py now also computes the US
+  book's last line change from our own ticks (Action Network since Dec 18) -> "who moved last" can be judged on future alerts.
+- Multi-book / other checks: none new.
+- AI critiques: Gemini Pro (adverse selection + backtest close artifact; rule: pause if true-close CLV < 0 after 25 executable alerts;
+  filter: skip when the US book moved more recently than Pinnacle; trust Pinnacle more near tip when limits rise). Nemotron Ultra (same
+  diagnosis; wanted an immediate pause and 200 filled bets, which is too strict for our volume; flagged that API "offered" != fillable
+  at size -> the user's own ticket = ground truth). Gemma 429, Flint timeout, one tool-only model 400.
+Day tally: Z7 (2 cuts) + verified-vs-phantom split (1) = 3 looks. Running ~90. New edges 0; 2 protect fixes; 1 decision rule proposed.

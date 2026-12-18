@@ -178,3 +178,19 @@ Credits: research 5 (alt-market kill-check). Dec 14 total (04:35Z -> Dec 15 04:2
 - Ruled out / untestable: multi-book AGREE (too rare: 4% of bets), favorite spread -> moneyline carry-over (too few favorite AGREE spreads).
 - Dec 15 ~7 AM ET: the user approved the zero-band fix; live in auto/ev_scan.mjs (effD in pinFair and the consensus fairA). A scan-now
   pass on the new code ran cleanly. Scheduled windows from 6:58 AM ET onward use it.
+
+## Dec 18, 2026 (deep session after the Dec 16-18 pause): the live AGREE edge is mostly on prices you can't get
+Credits: research 0 (all free data). Odds API: 10,435 (Dec 15 10Z) -> 9,649 (Dec 18 12Z) = ~262/day, on budget.
+- PROTECT: SportsbookReview's basketball/hockey boards went empty Dec 16; the scanner had moved to Action Network, but our tick collector
+  had not -> fixed (records Action Network every pass, from 6:45 AM ET). Stale "closes" on ~36 picks around the switch -> new
+  clv_recheck.py recomputes CLV from our Pinnacle archive's true close. No stuck picks; all jobs ran; FP prop bet-slip links work (57/60).
+- MAIN: of 45 AGREE-tagged picks since Dec 11, 34 were not really offered (31 Fanatics feed prices) and those carry the good-looking
+  CLV (+3.9%). The 7 real, alerted prices: CLV -5.0% vs Pinnacle's true close (2 of 7 beat it). In 3 of 5 DK/FD alerts, the US book had
+  moved first and Pinnacle followed within minutes. Likely adverse selection: the gaps you can actually bet are often informed US-book
+  moves, and the stale gaps are the ones you can't get. The backtest's CLV used a snapshot hours before tip, so it couldn't see this;
+  its outcome ROI is still positive. n=7 is small. Real-money record 7-4 (+1.88u) so far.
+- DECISION RULE (proposed to the user; Gemini Pro's suggestion): after 25 verified DK/FD AGREE alerts (now 6), if their true-close CLV
+  is still below 0, recommend pausing AGREE alerts. Next research: "who moved last" (US book vs Pinnacle) as an alert-time filter,
+  measured on our own tick data from Dec 18 on.
+- Tests: Caesars/BetRivers 18-35 (-28.5% ROI) but true-close CLV +1.5% -> mostly bad luck so far. FantasyPros big-line props 17-14
+  (the early 5-0 regressed).
