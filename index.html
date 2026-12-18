@@ -3259,7 +3259,7 @@
             var bg = placedNow ? 'opacity:0.4;' : st === 'now' ? 'background:#3A3410;border-color:#FFD166;' : st === 'wait' ? 'background:#20252E;border-color:#8A6A3A;' : st === 'out' ? 'opacity:0.55;' : '';
             var why = (st === 'wait' && r.wait_reason ? '<div class="nu-sub" style="margin-top:6px;color:#FFB86B">' + esc(r.wait_reason) + '. No bet yet: you\'ll get an alert and a BET NOW label after the late-afternoon injury update.</div>' : '') +
               (st === 'out' ? '<div class="nu-sub" style="margin-top:6px;color:#FF8A8A">' + esc(r.wait_reason || 'Ruled out') + '. Don\'t bet.</div>' : '') +
-              (r.note ? '<div class="nu-sub" style="margin-top:4px">' + esc(r.note) + '</div>' : '');
+              (r.bet_note ? '<div class="nu-sub" style="margin-top:6px;color:#FFB86B;font-weight:700">⚠ ' + esc(r.bet_note) + '. Check before betting.</div>' : '') + (r.note ? '<div class="nu-sub" style="margin-top:4px">' + esc(r.note) + '</div>' : '');
             return '<article class="nu-card done" style="margin-bottom:10px;' + bg + '"><div class="nu-meta"><span>NBA · ' + esc(t) + ' · ' + esc(r.team || '') + lbl + '</span>' + nuFpEdgeTag(r.mine ? r.mine.edge : r.edge) + '</div>' +
               '<div class="nu-pick" style="font-size:19px">' + esc(r.player) + ' ' + esc(r.side) + ' ' + r.line + ' ' + esc(FP_STAT[r.stat] || r.stat) + '</div>' +
               '<div class="nu-game">' + esc(r.game) + '</div>' + why +
@@ -3658,17 +3658,24 @@
             var ONE_OFF = { day: '2026-12-18', picks: [
               { player: 'Yaxel Lendeborg', side: 'Under', line: 4.5, stat: 'player_assists', book: 'fanatics', stake: 25 },
               { player: 'Jusuf Nurkic', side: 'Under', line: 4.5, stat: 'player_assists', book: 'draftkings', stake: 25 },
-              { player: 'Anthony Black', side: 'Under', line: 4.5, stat: 'player_rebounds', book: 'draftkings', stake: 25 },
               { player: 'Peyton Watson', side: 'Over', line: 3.5, stat: 'player_rebounds', book: 'fanatics', stake: 25 },
               { player: "Kel'el Ware", side: 'Under', line: 14.5, stat: 'player_points', book: 'draftkings', stake: 25 },
               { player: 'Oso Ighodaro', side: 'Over', line: 4.5, stat: 'player_rebounds', book: 'draftkings', stake: 25 },
               { player: 'Isaiah Jackson', side: 'Over', line: 6.5, stat: 'player_points', book: 'draftkings', stake: 25 }
             ] };
+            var HOLD = [
+              { player: 'Anthony Black', mk: 'player_rebounds', why: 'Wendell Carter Jr. ruled out (6:07 PM ET): more rebounds for Orlando, the Under is worse. Do not bet.' },
+              { player: 'Yaxel Lendeborg', mk: 'player_assists', why: 'Curry still questionable; if he sits Lendeborg handles more. Wait for the Curry decision.' },
+              { player: "Kel'el Ware", mk: 'player_points', why: 'Herro and LeVert still questionable; if they sit Ware shoots more. Wait for their status.' }
+            ];
             var today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
             if (today !== ONE_OFF.day || !state.nuFp || !state.nuFp.rows) return;
             state.nuFp.rows.forEach(function (r) {
+              HOLD.forEach(function (h) { if (today === ONE_OFF.day && h.player === r.player && h.mk === r.mk) { r.bet_state = 'wait'; r.wait_reason = h.why; } });
+            });
+            state.nuFp.rows.forEach(function (r) {
               var hit = ONE_OFF.picks.filter(function (p) { return p.player === r.player && p.side === r.side && Number(p.line) === Number(r.line) && (p.stat === r.mk || p.stat === r.stat); })[0];
-              if (!hit) return;
+              if (!hit || r.bet_state === 'wait') return;
               r.bet_state = (r.bet_state === 'out') ? r.bet_state : 'now';
               r.note = 'One-time pick for today: $' + hit.stake + ' on ' + (hit.book === 'fanatics' ? 'Fanatics' : 'DraftKings') + '.';
               r.one_off = { book: hit.book, stake: hit.stake };
