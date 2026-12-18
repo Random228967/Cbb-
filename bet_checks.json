@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T22:36:00.134Z",
+ "updated_at": "2026-12-18T22:37:32.785Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1656,6 +1656,39 @@
      "name": "FanDuel",
      "price": 122,
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635064451&selectionId=15742045"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 20
+  },
+  "fp|99a611bb567a29c81d1817f281674209|Peyton Watson|Over|3.5|player_rebounds": {
+   "placed_at": "2026-12-18T22:37:31.433Z",
+   "updated_at": "2026-12-18T22:37:31.433Z",
+   "row": {
+    "event_id": "99a611bb567a29c81d1817f281674209",
+    "game": "Cleveland Cavaliers @ Detroit Pistons",
+    "commence_time": "2026-12-19T00:40:00Z",
+    "player": "Peyton Watson",
+    "team": "CLE",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 3.5,
+    "side": "Over",
+    "proj": 5,
+    "edge": 0.499,
+    "mine": {
+     "book": "fanatics",
+     "name": "Fanatics",
+     "price": 105,
+     "edge": 0.463,
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226194048%22%2C%22marketId%22%3A%22829352240%22%2C%22selectionId%22%3A%222036672244%22%7D%5D%7D"
+    },
+    "best": {
+     "book": "betmgm",
+     "name": "BetMGM",
+     "price": 110,
+     "link": "https://sports.{state}.betmgm.com/en/sports?options=6:53086-5109255-8664822&type=Single"
     }
    },
    "stake_u": 1,
