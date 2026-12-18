@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T14:56:26.236Z",
+ "updated_at": "2026-12-18T15:29:50.088Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1339,6 +1339,39 @@
    },
    "stake_u": 0.5,
    "stake_usd": 10
+  },
+  "fp|a62f407f6e1208dcff81d624346911e9|Jared McCain|Under|14.5|player_points": {
+   "placed_at": "2026-12-18T15:29:48.696Z",
+   "updated_at": "2026-12-18T15:29:48.696Z",
+   "row": {
+    "event_id": "a62f407f6e1208dcff81d624346911e9",
+    "game": "Oklahoma City Thunder @ Charlotte Hornets",
+    "commence_time": "2026-12-19T00:10:00Z",
+    "player": "Jared McCain",
+    "team": "OKC",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 14.5,
+    "side": "Under",
+    "proj": 11,
+    "edge": 0.35,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -125,
+     "edge": 0.35,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398527996%232408916955_13L42648Q1-23932598Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -125,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398527996%232408916955_13L42648Q1-23932598Q20"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 20
   }
  }
 }
