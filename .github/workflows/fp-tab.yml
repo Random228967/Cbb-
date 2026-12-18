@@ -3,13 +3,14 @@ name: FantasyPros research tab
 on:
   schedule:
     - cron: '30 16 * * *'   # ~11:30 AM ET first scan
+    - cron: '35 14 * * 0,6' # Dec 18 fix: ~9:35 AM ET Sat/Sun scan so 1 PM NFL kickoffs are not missed when the 11:30 cron starts late
     - cron: '40 19 * * *'   # ~2:40 PM ET
     - cron: '20 21 * * *'   # ~4:20 PM ET re-price
     - cron: '40 22 * * *'   # ~5:40 PM ET (before the 7 PM tips)
     - cron: '50 3 * * *'    # ~10:50 PM ET grade (early games final)
     - cron: '30 5 * * *'    # ~12:30 AM ET grade
     - cron: '30 7 * * *'    # ~2:30 AM ET grade (west-coast games)
-    - cron: '5 9 * * *'     # ~4:05 AM ET grade (before the 5 AM research run)
+    - cron: '7 8 * * *'     # ~3:07 AM EST / 4:07 AM EDT grade. # Dec 18 fix: 08:xx UTC = before the 4:55 AM ET research run in both EST and EDT
   workflow_dispatch:
     inputs:
       mode: { description: 'scan or grade', required: true, default: 'scan' }
@@ -33,14 +34,17 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           FP_DAY_CAP: ${{ inputs.cap }}
           EARLY: ${{ inputs.early }}
-          MODE: ${{ inputs.mode || (contains(fromJSON('["5 9 * * *","50 3 * * *","30 5 * * *","30 7 * * *"]'), github.event.schedule) && 'grade' || 'scan') }}
+          FP_NFL_ONLY: ${{ github.event.schedule == '35 14 * * 0,6' && '1' || '' }}   # Dec 18 fix: weekend morning run = NFL only (keeps the NBA props budget)
+          MODE: ${{ inputs.mode || (contains(fromJSON('["7 8 * * *","50 3 * * *","30 5 * * *","30 7 * * *"]'), github.event.schedule) && 'grade' || 'scan') }}
         run: node auto/fp_tab.mjs
       - name: Save
         run: |
           git config user.name "fp-tab" && git config user.email "actions@users.noreply.github.com"
-          for i in 1 2 3 4 5; do
+          ok=0   # Dec 18 fix: 8 attempts, and fail loudly if the push never lands (was: silent data loss, green check)
+          for i in 1 2 3 4 5 6 7 8; do
             cp fp_ledger.json /tmp/l.json; [ -f fp_today.json ] && cp fp_today.json /tmp/t.json
             git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/l.json fp_ledger.json && ([ -f /tmp/t.json ] && cp /tmp/t.json fp_today.json || true)
             git add fp_ledger.json fp_today.json 2>/dev/null; (git commit -q -m "FantasyPros tab" || exit 0)
-            git push -q origin HEAD:main && break; sleep $((RANDOM % 20 + 5))
+            git push -q origin HEAD:main && { ok=1; break; }; sleep $((RANDOM % 20 + 5))
           done
+          [ $ok = 1 ] || { echo "::error::push to main failed after 8 attempts; this run's results were NOT saved"; exit 1; }

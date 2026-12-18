@@ -6,7 +6,7 @@ name: Alt-line paper test
 on:
   schedule:
     - cron: '12,42 14-23,0-3 * * *'   # long windows ~10 AM - 11:45 PM ET
-    - cron: '35 9 * * *'              # ~4:35 AM ET grade (after the scanner graded the night's games)
+    - cron: '25 8 * * *'              # ~3:25 AM EST / 4:25 AM EDT grade (after the scanner graded the night's games). # Dec 18 fix: 08:xx UTC = before the 4:55 AM ET research run in both EST and EDT
   workflow_dispatch:
     inputs:
       mode: { description: 'scan or grade', required: true, default: 'scan' }
@@ -25,19 +25,20 @@ jobs:
       - name: Run
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          MODE: ${{ inputs.mode || (github.event.schedule == '35 9 * * *' && 'grade' || 'scan') }}
+          MODE: ${{ inputs.mode || (github.event.schedule == '25 8 * * *' && 'grade' || 'scan') }}
         run: |
           git config user.name "alt-test" && git config user.email "actions@users.noreply.github.com"
           save() {
             [ -f alt_ledger.json ] || return 0
             cp alt_ledger.json /tmp/a.json
-            for i in 1 2 3 4 5; do
+            for i in 1 2 3 4 5 6 7 8; do   # Dec 18 fix: 8 attempts, then fail loudly
               git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/a.json alt_ledger.json
               git add alt_ledger.json && (git commit -q -m "Alt-line paper test" || return 0)
               git push -q origin HEAD:main && return 0; sleep $((RANDOM % 20 + 5))
             done
+            echo "::error::push to main failed after 8 attempts; alt_ledger.json NOT saved"; return 1
           }
-          if [ "$MODE" = "grade" ]; then node auto/alt_test.mjs; save; exit 0; fi
+          if [ "$MODE" = "grade" ]; then node auto/alt_test.mjs; save || exit 1; exit 0; fi
           if [ "${{ github.event_name }}" = "schedule" ]; then
             NOW=$(( 10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M) ))
             { [ $NOW -ge 600 ] && [ $NOW -lt 1420 ]; } || { echo "Outside hours; skipping."; exit 0; }
@@ -48,6 +49,6 @@ jobs:
             { git fetch -q origin main && git reset -q --hard origin/main; } || true
             node auto/alt_test.mjs | grep -v "0 candidate picks" || true
             # commit only when a row was added (the scan rewrites last_run every pass)
-            if node -e "const a=require('./alt_ledger.json'),b=JSON.parse(require('child_process').execSync('git show HEAD:alt_ledger.json'));process.exit(a.rows.length!==b.rows.length||JSON.stringify(a.credits)!==JSON.stringify(b.credits)?0:1)"; then save; fi
+            if node -e "const a=require('./alt_ledger.json'),b=JSON.parse(require('child_process').execSync('git show HEAD:alt_ledger.json'));process.exit(a.rows.length!==b.rows.length||JSON.stringify(a.credits)!==JSON.stringify(b.credits)?0:1)"; then save || true; fi
             sleep 180
           done

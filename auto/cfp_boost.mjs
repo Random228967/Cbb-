@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 const env = process.env, KEY = env.ODDS_API_KEY, DRY = env.DRY === '1';
 const NOTIFY = JSON.parse(fs.readFileSync('auto/notify.json', 'utf8')), NTFY = env.NTFY_TOPIC || NOTIFY.ntfy_topic;
-const CFP = JSON.parse(fs.readFileSync('auto/cfp.json', 'utf8')).teams;
+const CFPJ = JSON.parse(fs.readFileSync('auto/cfp.json', 'utf8')), CFP = CFPJ.teams;
 const OTHERS = 'fanduel,betmgm,williamhill_us,betrivers,espnbet,hardrockbet,pinnacle,bovada';
 const MK = 'h2h,spreads,totals,alternate_spreads,alternate_totals,player_pass_yds,player_rush_yds,player_reception_yds';
 const dec = (a) => (a > 0 ? 1 + a / 100 : 1 + 100 / -a), imp = (a) => 1 / dec(a);
@@ -13,6 +13,8 @@ const med = (a) => { const s = [...a].sort((x, y) => x - y); const n = s.length;
 const etDay = (d = new Date()) => d.toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
 const etTime = (iso) => new Date(iso).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' });
 let left = '';
+// Dec 18 fix: the workflow cron fires every Dec 18-19; only run while this promo is live (ET day <= promo_until)
+if (!CFPJ.promo_until || etDay() > CFPJ.promo_until) { console.log('cfp boost: promo expired or not set (promo_until', CFPJ.promo_until, '); nothing to do'); process.exit(0); }
 async function api(path) { const r = await fetch(`https://api.the-odds-api.com/v4/${path}${path.includes('?') ? '&' : '?'}apiKey=${KEY}`); left = r.headers.get('x-requests-remaining') || left; if (!r.ok) throw new Error(path.split('?')[0] + ' ' + r.status); return r.json(); }
 const ev = await api('sports/americanfootball_ncaaf/events');
 const now = Date.now();
@@ -73,7 +75,7 @@ const mkLeg = (l) => ({ text: l.text + ' (' + l.game.replace(/ (Bulldogs|Utes|Fi
 const tokens = [];
 if (pick1) tokens.push({ id: 'PW6EWX-50', order: tokens.length + 1, title: 'CFP Round 1 50% Profit Boost', status: 'Opt in done? Pick the token on the slip', rule: 'Single, parlay, SGP or SGPx, total odds -200 or longer, max $50', type: pick1.legs.length === 1 ? 'Single' : '2-leg parlay', game: [...new Set(pick1.legs.map((l) => `${l.game} · ${etTime(l.start)} ET`))].join(' + '), legs: pick1.legs.map(mkLeg), stake: pick1.p >= 0.55 ? '$50 (max)' : '$25', est_odds: `${am(pick1.D)} before boost`, win: `About ${(pick1.p * 100).toFixed(0)}%`, best_for: 'Higher win rate', why: `Priced at or near the market's no-vig price (${(pick1.un * 100).toFixed(1)}% vs consensus of ${Math.min(...pick1.legs.map((l) => l.n))}+ books), so the 50% boost on the winnings does the work. Boosted EV about ${(pick1.ev * 100).toFixed(0)}%.`, steps: ['Add the leg(s) from the links', 'Select the 50% boost in the slip before you place it', 'Confirm total odds are -200 or longer and the price has not moved against you', 'Check for opt-outs and injuries before kickoff'] });
 if (pick2) tokens.push({ id: 'PW6EWX-30', order: tokens.length + 1, title: 'CFP Round 1 30% Parlay Boost', status: 'Pick the token on the slip', rule: '3+ leg parlay, total odds +300 or longer, max $50', type: `${pick2.legs.length}-leg parlay`, game: [...new Set(pick2.legs.map((l) => etTime(l.start) + ' ET'))].join(' / '), legs: pick2.legs.map(mkLeg), stake: '$10 (max $50)', est_odds: `${am(pick2.D)} before boost`, win: `About ${(pick2.p * 100).toFixed(0)}%`, best_for: 'Best EV among 3+ leg parlays at +300 or longer', why: `Legs from different games priced near the market's no-vig price. Long shot by design, so keep the stake small. Boosted EV about ${(pick2.ev * 100).toFixed(0)}%.`, steps: ['Add all legs from the links', 'Select the 30% boost and confirm total odds show +300 or longer, else skip', 'Check for opt-outs and injuries before kickoff'] });
-const until = etDay(new Date(Math.max(...games.map((g) => +new Date(g.commence_time)))));
+const until = games.length ? etDay(new Date(Math.max(...games.map((g) => +new Date(g.commence_time))))) : etDay();   // Dec 18 fix: no games -> no Invalid Date
 const out = { day: etDay(), until, note: 'CFP Round 1 Profit Boost Pack picks. Prices are DraftKings lines from this morning, so check each price and the minimum odds on the slip before you place anything. You place every bet yourself.', footer: 'Win chances are estimates from the other books\' no-vig prices. Check opt-outs and injuries before kickoff.', tokens };
 console.log(JSON.stringify(out).slice(0, 1500));
 const lines = [];
@@ -84,5 +86,6 @@ if (!pick2) lines.push('30% boost: nothing strong, skip it.');
 const body = (tokens.length ? 'Playoff boost picks ready. ' : 'Playoff boosts: ') + lines.join(' ') + ' Check price and minimum odds on the slip.';
 if (DRY) { console.log('DRY RUN\n' + body); process.exit(0); }
 if (tokens.length) fs.writeFileSync('bonus_today.json', JSON.stringify(out, null, 1));
-if (NTFY && NOTIFY.alerts !== 'paused') { try { await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body, headers: { Title: NOTIFY.title || 'Message', Priority: tokens.length ? 'high' : 'default', Click: (NOTIFY.app_url || 'https://random228967.github.io/Cbb-/') } }); console.log('ntfy sent'); } catch (e) { console.log('ntfy failed', e.message); } }
+// Dec 18 fix: push only when there are picks
+if (NTFY && NOTIFY.alerts !== 'paused' && tokens.length) { try { await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body, headers: { Title: NOTIFY.title || 'Message', Priority: tokens.length ? 'high' : 'default', Click: (NOTIFY.app_url || 'https://random228967.github.io/Cbb-/') } }); console.log('ntfy sent'); } catch (e) { console.log('ntfy failed', e.message); } }
 console.log('END credits left', left);

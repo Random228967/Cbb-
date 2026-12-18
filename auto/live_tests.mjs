@@ -17,14 +17,16 @@ const am = (x) => { if (x == null) return null; const s = String(x).trim().repla
 const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, '');
 const led = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : { schema: 'live_tests_v1', note: 'Free live tests (Dec 13, 2026). nfl_wind real bets (1/2u) from Dec 13; others never bet. nfl_wind: forecast wind unders; nhl_goalie: fade teams starting a backup goalie.', picks: [] };
 const have = new Set(led.picks.map((p) => p.pick_id));
-const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+// Dec 18 fix: strip accents first (NHL API 'Dostál' vs 'Dostal' made a starter look like a backup)
+const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
 
 // Phone alert for a real wind bet (same discreet style and app card as the scanner's alerts). You place it, or not.
 const NOTIFY = (() => { try { return JSON.parse(fs.readFileSync('auto/notify.json', 'utf8')) || {}; } catch (e) { return {}; } })();
 const NTFY = process.env.NTFY_TOPIC || NOTIFY.ntfy_topic || '';
 async function windAlert(p) {
   const etMin = (() => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })); return d.getHours() * 60 + d.getMinutes(); })();
-  if (!NTFY || NOTIFY.alerts === 'paused' || etMin < 418 || etMin >= 1425) return;            // alerts 6:58 AM - 11:45 PM ET only
+  // Dec 18 fix: returns null when sent, else the reason it was not (the caller marks the pick a real bet only when sent)
+  if (!NTFY) return 'no ntfy topic'; if (NOTIFY.alerts === 'paused') return 'alerts paused'; if (etMin < 418 || etMin >= 1425) return 'outside alert hours';   // alerts 6:58 AM - 11:45 PM ET only
   const amS = (o) => (o > 0 ? '+' : '') + o, LG = p.sport || 'NFL', url = LG === 'NHL' ? 'https://sportsbook.draftkings.com/leagues/hockey/nhl' : 'https://sportsbook.draftkings.com/leagues/football/nfl';
   const appPick = { s: p.selection, g: p.game, l: LG, t: p.commence_time, p: p.price, b: 'draftkings', su: 0.5, u: url, k: p.pick_id, a: [], f: LG === 'NHL' ? (p.pin_fair ?? 0.55) : (p.pin_under_fair ?? 0.6), e: Number((100 * ((LG === 'NHL' ? (p.pin_fair ?? 0.55) : (p.pin_under_fair ?? 0.6)) * dec(p.price) - 1)).toFixed(1)) };
   const appUrl = (NOTIFY.app_url || 'https://random228967.github.io/Cbb-/') + '#nupick=' + Buffer.from(JSON.stringify(appPick)).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -34,7 +36,7 @@ async function windAlert(p) {
     : LG === 'NHL' ? `${p.game} (NHL), ${time} ET\nDraftKings ${p.selection} ${amS(p.price)}\nBacked-up goalie: ${p.backup_goalie}. Facing: ${p.other_goalie}.\nStake: 0.5u. Nothing is bet unless you place it.`
     : `${p.game} (NFL), ${time} ET\nDraftKings ${p.selection} ${amS(p.price)}\nForecast wind ${p.wind} mph (gusts ${p.gust}) at kickoff. Wind unders: 60% over 483 games.\nStake: 0.5u. Nothing is bet unless you place it.`;
   const headers = discreet ? { Title: NOTIFY.title || 'Message', Priority: 'default', Click: appUrl } : { Title: `Bet? ${p.selection} ${amS(p.price)} @ DraftKings`, Priority: 'high', Click: appUrl };
-  try { await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body, headers }); p.alerted_at = new Date().toISOString(); console.log('wind alert sent:', p.game, p.selection); } catch (e) { console.log('alert failed', e.message); }
+  try { const r = await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body, headers }); if (!r.ok) return `ntfy HTTP ${r.status}`; p.alerted_at = new Date().toISOString(); console.log('alert sent:', p.game, p.selection); return null; } catch (e) { console.log('alert failed', e.message); return 'ntfy failed'; }
 }
 
 // DraftKings line from ESPN's odds feed: current (pre-game) or close (graded)
@@ -44,7 +46,7 @@ async function dkOdds(sp, lg, id) {
   if (!it) return null;
   const pick = (side, k) => { const t = it[side] || {}; return am(t[k]?.moneyLine?.american ?? (k === 'current' ? t.moneyLine : null)); };
   const tot = (k) => { const t = it[k] || {}; return { total: am(t.total?.american ?? t.total?.alternateDisplayValue), over: am(t.over?.american), under: am(t.under?.american) }; };
-  return { provider: it.provider?.name, ml_home: pick('homeTeamOdds', 'current'), ml_away: pick('awayTeamOdds', 'current'), cur: tot('current'), close: tot('close'),
+  return { provider: it.provider?.name, under_real: am(it.current?.under?.american) ?? am(it.underOdds), ml_home: pick('homeTeamOdds', 'current'), ml_away: pick('awayTeamOdds', 'current'), cur: tot('current'), close: tot('close'),
     spread_home: it.spread != null ? Number(it.spread) : null,
     ml_home_close: pick('homeTeamOdds', 'close'), ml_away_close: pick('awayTeamOdds', 'close'), total_now: it.overUnder != null ? Number(it.overUnder) : null, under_odds: am(it.underOdds) };
 }
@@ -97,7 +99,10 @@ async function scanWind() {
     have.add(id); n++;
     // Dec 13: approved as a REAL bet at 1/2 unit, but only on the rule the backtest proved (sustained wind 10+ mph; gust-only stays a test)
     const pk = led.picks[led.picks.length - 1];
-    if (wind >= 10 && pk.price >= -125) { pk.bet = true; pk.stake_u = 0.5; await windAlert(pk); }
+    // Dec 18 fix: only a real DraftKings under price can become a bet (was: a missing price defaulted to -110, other providers labelled DraftKings)
+    const realDk = dk?.provider === 'DraftKings' && dk.under_real != null;
+    if (!realDk) pk.price_note = `no real DraftKings under price (provider ${dk?.provider || 'none'}); test only`;
+    if (wind >= 10 && realDk && pk.price >= -125) { pk.stake_u = 0.5; const why = await windAlert(pk); if (why == null) pk.bet = true; else { delete pk.stake_u; pk.bet_suppressed = why; } }
   }
   console.log(`nfl_wind: ${checked} outdoor games checked, ${n} logged`);
 }
@@ -139,7 +144,7 @@ async function scanGoalies() {
     const gl = stats.get(a)?.goalies || []; const tot = gl.reduce((s, g) => s + (g.gamesStarted || 0), 0);
     const last = norm(name).split(' ').pop(), first = norm(name)[0];
     const g = gl.find((x) => norm(x.lastName?.default) === last && norm(x.firstName?.default)[0] === first) || gl.find((x) => norm(x.lastName?.default) === last);
-    return { gs: g ? g.gamesStarted || 0 : 0, tot, share: tot >= 10 ? (g ? (g.gamesStarted || 0) / tot : 0) : null, found: !!g };
+    return { gs: g ? g.gamesStarted || 0 : 0, tot, share: tot >= 10 && g ? (g.gamesStarted || 0) / tot : null, found: !!g };   // Dec 18 fix: goalie not found -> unknown (skip), not a 0% backup
   };
   for (const ev of sb?.events || []) {
     const c = ev.competitions?.[0] || {}, t = new Date(ev.date).getTime(), id = `nhl_goalie_${ev.id}`;
@@ -170,7 +175,7 @@ async function scanGoalies() {
     // Dec 15: promoted to a REAL 1/2u bet at the user's request. Guard: DraftKings must not be more than 2% worse than Pinnacle's fair price
     // (the market already prices many backup starts; Dec 14's SJ -218 was -3.8% vs Pinnacle). Cheaper prices stay logged as tests only.
     const pk = led.picks[led.picks.length - 1];
-    if (pk.pin_ev != null && pk.pin_ev >= -0.02 && price >= -250 && price <= 200) { pk.bet = true; pk.stake_u = 0.5; await windAlert(pk); }
+    if (pk.pin_ev != null && pk.pin_ev >= -0.02 && price >= -250 && price <= 200) { pk.stake_u = 0.5; const why = await windAlert(pk); if (why == null) pk.bet = true; else { delete pk.stake_u; pk.bet_suppressed = why; } }   // Dec 18 fix: bet only once alerted
   }
   console.log(`nhl_goalie: ${games} upcoming games, ${confirmed} with both starters confirmed (ESPN or DailyFaceoff: ${dfo.length} DFO games read), ${n} logged`);
 }
@@ -200,7 +205,16 @@ async function grade() {
   console.log(`graded ${g}`);
 }
 
-if (MODE === 'grade') await grade(); else { await scanWind(); await scanTeasers(); await scanGoalies(); }
+// Dec 18: a qualifying bet whose alert could not go out (outside alert hours, ntfy error) is retried on later runs until 30 min before start.
+async function retrySuppressed() {
+  for (const p of led.picks) {
+    if (!p.bet_suppressed || p.bet || p.bet_suppressed === 'alerts paused' || p.status !== 'OPEN') continue;
+    if (new Date(p.commence_time).getTime() - Date.now() < 30 * 60e3) continue;
+    const why = await windAlert(p);
+    if (why == null) { p.bet = true; p.stake_u = 0.5; delete p.bet_suppressed; } else p.bet_suppressed = why;
+  }
+}
+if (MODE === 'grade') await grade(); else { await retrySuppressed(); await scanWind(); await scanTeasers(); await scanGoalies(); }
 led.updated_at = new Date().toISOString();
 fs.writeFileSync(FILE, JSON.stringify(led, null, 1));
 const rec = (t) => { const x = led.picks.filter((p) => p.test === t), w = x.filter((p) => p.status === 'WIN').length, l = x.filter((p) => p.status === 'LOSS').length; return `${t} ${w}-${l} (${x.reduce((s, p) => s + (p.pnl || 0), 0).toFixed(2)}u), ${x.filter((p) => p.status === 'OPEN').length} open`; };

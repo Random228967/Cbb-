@@ -17,6 +17,9 @@ const etDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_Yo
 const norm = (x) => String(x || '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/['’.]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9 ]/g, ' ')
   .replace(/\b(saint|state|st)\b/g, 'st').replace(/\s+/g, ' ').trim();
 const hit = (a, b) => { const x = norm(a), y = norm(b); return x.length >= 3 && y.length >= 3 && (x === y || x.startsWith(y + ' ') || y.startsWith(x + ' ')); };
+// Dec 18 fix: network/JSON errors no longer abort the run (credits already spent would go unrecorded and caps re-spent)
+const safeFetch = async (u) => { try { const r = await fetch(u); const rem = r.headers.get('x-requests-remaining'); let j = null; try { j = await r.json(); } catch (e) { /* not JSON */ } return { ok: r.ok, status: r.status, j, rem: rem == null ? null : Number(rem), last: Number(r.headers.get('x-requests-last') || 0) }; } catch (e) { console.log('fetch failed', u.split('?')[0], String(e).slice(0, 80)); return { ok: false, status: 0, j: null, rem: null, last: 0 }; } };
+const getJson = async (u) => { const r = await safeFetch(u); return r.ok ? r.j : null; };
 const led = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : { schema: 'deriv_test_v1', note: 'TEST ONLY: first-half and team-total prices vs Pinnacle. Never bets.', picks: [], credits: {} };
 const have = new Set(led.picks.map((p) => p.pick_id));
 
@@ -51,7 +54,8 @@ if (MODE === 'scan') {
   const F = (led.fetched[day] ||= {});
   let left = null, calls = 0, compared = 0, logged = 0;
   for (const [sport, lg] of [['basketball_nba', 'NBA'], ['basketball_ncaab', 'NCAAB']]) {
-    const ev = await (await fetch(`https://api.the-odds-api.com/v4/sports/${sport}/events?apiKey=${K}`)).json();   // free
+    const evR = await safeFetch(`https://api.the-odds-api.com/v4/sports/${sport}/events?apiKey=${K}`), ev = evR.j;   // free
+    if (evR.rem != null) left = evR.rem;   // Dec 18 fix: seed the floor check before the first paid call
     const now = Date.now();
     let games = (Array.isArray(ev) ? ev : []).filter((g) => { const t = new Date(g.commence_time).getTime(); return t > now + 15 * 60e3 && t < now + (lg === 'NBA' ? 8 : 5) * 3600e3; })
       .sort((a, b) => new Date(a.commence_time) - new Date(b.commence_time));
@@ -65,11 +69,11 @@ if (MODE === 'scan') {
       // half the daily budget per sport, so early college games can't use up the NBA's share
       if (led.credits[day] + 3 > DAY_CAP || cs[lg] + 3 > DAY_CAP / 2) { console.log(`deriv: ${lg} daily cap reached`); break; }
       if (left != null && left < FLOOR) { console.log('deriv: credit floor reached'); break; }
-      const r = await fetch(`https://api.the-odds-api.com/v4/sports/${sport}/events/${g.id}/odds?apiKey=${K}&bookmakers=${BOOKS}&markets=${MARKETS}&oddsFormat=american`);
-      left = Number(r.headers.get('x-requests-remaining')); const used = Number(r.headers.get('x-requests-last') || 0); led.credits[day] += used; led.credits_by[day][lg] += used; calls++;
+      const r = await safeFetch(`https://api.the-odds-api.com/v4/sports/${sport}/events/${g.id}/odds?apiKey=${K}&bookmakers=${BOOKS}&markets=${MARKETS}&oddsFormat=american`);
+      left = r.rem ?? 0; const used = r.last; led.credits[day] += used; led.credits_by[day][lg] += used; calls++;
       F[g.id] = [...f, Math.round(mins)];
-      if (!r.ok) { console.log('deriv: HTTP', r.status, g.home_team); continue; }
-      const j = await r.json();
+      if (!r.ok || !r.j) { console.log('deriv: HTTP', r.status, g.home_team); continue; }
+      const j = r.j;
       const bks = Object.fromEntries((j.bookmakers || []).map((b) => [b.key, b]));
       if (!bks.pinnacle) continue;
       for (const mkey of MARKETS.split(',')) {
@@ -129,7 +133,7 @@ if (MODE === 'grade') {
   let graded = 0;
   for (const p of open) {
     const b = box.find((x) => x.lg === p.league && Math.abs(new Date(x.start) - new Date(p.commence_time)) < 12 * 3600e3 && hit(x.home, p.home) && hit(x.away, p.away));
-    if (!b || !Number.isFinite(b.h1) || !Number.isFinite(b.a1)) continue;
+    if (!b || !Number.isFinite(b.h1) || !Number.isFinite(b.a1)) { if (Date.now() - new Date(p.commence_time) > 72 * 3600e3) { p.status = 'VOID'; p.note = 'no ESPN result matched after 72 h (team name mismatch or postponed)'; } continue; }   // Dec 18 fix: was OPEN forever
     let m;
     if (p.mk === 'spreads_h1') { const isHome = hit(p.side, p.home); m = (isHome ? b.h1 - b.a1 : b.a1 - b.h1) + p.line; }
     else if (p.mk === 'totals_h1') { const t = b.h1 + b.a1; m = p.side === 'Over' ? t - p.line : p.line - t; }

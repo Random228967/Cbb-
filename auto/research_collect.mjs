@@ -13,6 +13,21 @@ const MAP = {
   nba: ['basketball', 'nba', ''], ncaab: ['basketball', 'mens-college-basketball', '&groups=50&limit=500'],
   nfl: ['football', 'nfl', ''], cfb: ['football', 'college-football', '&groups=80&limit=500'], nhl: ['hockey', 'nhl', ''],
 };
+// Dec 18 fix: files are one per month, so a run covering part of a month used to overwrite the rest of that month on odds-data.
+// MERGE_INTO=<odds-data checkout>: merge every OUT/*.jsonl.gz into the same path there (dedupe by sport+id, the new record wins), then exit.
+if (env.MERGE_INTO) {
+  const walk = (d) => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]) : [];
+  for (const f of walk(OUT).filter((x) => x.endsWith('.jsonl.gz'))) {
+    const rel = f.slice(OUT.length).replace(/^\/+/, ''), dst = `${env.MERGE_INTO}/${rel}`, recs = new Map();
+    const load = (file) => zlib.gunzipSync(fs.readFileSync(file)).toString().split('\n').filter(Boolean).forEach((l) => { try { const o = JSON.parse(l); recs.set(`${o.sport}|${o.id}`, l); } catch (e) { /* skip bad line */ } });
+    if (fs.existsSync(dst)) load(dst);
+    load(f);
+    fs.mkdirSync(dst.replace(/\/[^/]+$/, ''), { recursive: true });
+    fs.writeFileSync(dst, zlib.gzipSync([...recs.values()].join('\n') + '\n'));
+    console.log('merged', rel, recs.size, 'records');
+  }
+  process.exit(0);
+}
 const [SP, LG, Q] = MAP[SPORT];
 const UA = { 'User-Agent': 'Mozilla/5.0 (research; personal betting model)', Accept: 'application/json' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

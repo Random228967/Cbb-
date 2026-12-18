@@ -43,5 +43,6 @@ jobs:
             gzip -c $OUT > $D/$(basename $OUT).gz; rm -f $OUT
             git add ticks
             git commit -q -m "ticks: $(ls $D | wc -l) chunks today" || true
-            for i in 1 2 3 4 5; do git pull -q --rebase origin odds-data && git push -q origin HEAD:odds-data && break; sleep $((i*7)); done
+            ok=0; for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin odds-data && git push -q origin HEAD:odds-data && { ok=1; break; }; git rebase --abort 2>/dev/null || true; sleep $((i*7)); done
+            [ $ok = 1 ] || echo "::warning::tick chunk push failed after 8 attempts; it stays committed locally and goes up with the next chunk"   # Dec 18 fix
           done

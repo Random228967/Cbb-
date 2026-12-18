@@ -27,9 +27,11 @@ jobs:
         run: |
           git config user.name "cfp-boost" && git config user.email "actions@users.noreply.github.com"
           [ -f bonus_today.json ] || exit 0
-          for i in 1 2 3 4 5; do
+          ok=0   # Dec 18 fix: 8 attempts, and fail loudly if the push never lands (was: silent data loss, green check)
+          for i in 1 2 3 4 5 6 7 8; do
             cp bonus_today.json /tmp/b.json
             git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/b.json bonus_today.json
             git add bonus_today.json; (git commit -q -m "CFP boost picks" || exit 0)
-            git push -q origin HEAD:main && break; sleep $((RANDOM % 20 + 5))
+            git push -q origin HEAD:main && { ok=1; break; }; sleep $((RANDOM % 20 + 5))
           done
+          [ $ok = 1 ] || { echo "::error::push to main failed after 8 attempts; this run's results were NOT saved"; exit 1; }

@@ -5,7 +5,7 @@ on:
   schedule:
     - cron: '40 15 * * *'   # 10:40 AM ET scan
     - cron: '40 0 * * *'    # 7:40 PM ET scan
-    - cron: '40 9 * * *'    # 4:40 AM ET grade
+    - cron: '31 8 * * *'    # ~3:31 AM EST / 4:31 AM EDT grade. # Dec 18 fix: 08:xx UTC = before the 4:55 AM ET research run in both EST and EDT
   workflow_dispatch:
     inputs:
       mode: { description: 'scan or grade', required: true, default: 'scan' }
@@ -22,15 +22,17 @@ jobs:
         with: { node-version: 22 }
       - name: Run
         env:
-          MODE: ${{ inputs.mode || (github.event.schedule == '40 9 * * *' && 'grade' || 'scan') }}
+          MODE: ${{ inputs.mode || (github.event.schedule == '31 8 * * *' && 'grade' || 'scan') }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: node auto/soccer_test.mjs
       - name: Save
         run: |
           git config user.name "soccer-test" && git config user.email "actions@users.noreply.github.com"
-          for i in 1 2 3 4 5; do
+          ok=0   # Dec 18 fix: 8 attempts, and fail loudly if the push never lands (was: silent data loss, green check)
+          for i in 1 2 3 4 5 6 7 8; do
             cp soccer_ledger.json /tmp/s.json
             git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/s.json soccer_ledger.json
             git add soccer_ledger.json; (git commit -q -m "soccer test" || exit 0)
-            git push -q origin HEAD:main && break; sleep $((RANDOM % 20 + 5))
+            git push -q origin HEAD:main && { ok=1; break; }; sleep $((RANDOM % 20 + 5))
           done
+          [ $ok = 1 ] || { echo "::error::push to main failed after 8 attempts; this run's results were NOT saved"; exit 1; }

@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '20 15,17,19,21,23 * * *'   # ~10:20 AM to 6:20 PM ET, every 2 h (scan)
     - cron: '20 1 * * *'                # ~8:20 PM ET (scan, late games)
-    - cron: '50 8 * * *'                # ~3:50 AM ET (grade, before the 5 AM research run)
+    - cron: '2 8 * * *'                 # ~3:02 AM EST / 4:02 AM EDT grade. # Dec 18 fix: 08:xx UTC = before the 4:55 AM ET research run in both EST and EDT
   workflow_dispatch:
     inputs:
       mode: { description: 'scan or grade', required: true, default: 'scan' }
@@ -22,14 +22,24 @@ jobs:
       - name: Run
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          MODE: ${{ inputs.mode || (github.event.schedule == '50 8 * * *' && 'grade' || 'scan') }}
-        run: node auto/deriv_scan.mjs; node auto/props_test.mjs
+          MODE: ${{ inputs.mode || (github.event.schedule == '2 8 * * *' && 'grade' || 'scan') }}
+        run: node auto/deriv_scan.mjs
+        continue-on-error: true   # Dec 18 fix: separate steps; a crash in one no longer skips the other or the Save step
+      - name: Props test
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          MODE: ${{ inputs.mode || (github.event.schedule == '2 8 * * *' && 'grade' || 'scan') }}
+        run: node auto/props_test.mjs
+        continue-on-error: true
       - name: Save
+        if: always()
         run: |
           git config user.name "deriv-test" && git config user.email "actions@users.noreply.github.com"
-          for i in 1 2 3 4 5; do
+          ok=0   # Dec 18 fix: 8 attempts, and fail loudly if the push never lands (was: silent data loss, green check)
+          for i in 1 2 3 4 5 6 7 8; do
             cp deriv_ledger.json /tmp/d.json; cp props_ledger.json /tmp/pr.json
             git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/d.json deriv_ledger.json && cp /tmp/pr.json props_ledger.json
             git add deriv_ledger.json props_ledger.json && (git commit -q -m "Halves/team totals/props test" || exit 0)
-            git push -q origin HEAD:main && break; sleep $((RANDOM % 20 + 5))
+            git push -q origin HEAD:main && { ok=1; break; }; sleep $((RANDOM % 20 + 5))
           done
+          [ $ok = 1 ] || { echo "::error::push to main failed after 8 attempts; this run's results were NOT saved"; exit 1; }

@@ -29,7 +29,13 @@ const pn = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ
 const etDay = (t = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(t);
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } };
 const led = read('fp_ledger.json', { schema: 'fp_test_v1', note: 'TEST ONLY: FantasyPros projection vs the books\' prop line. Never bets.', picks: [], credits: {} });
-const fpGet = async (path) => { for (let a = 0; a < 3; a++) { const r = await fetch(FP + path, { headers: FH }); if (r.status === 429) { await sleep(4000); continue; } return r.ok ? r.json() : null; } return null; };
+// Dec 18 fix: network/JSON errors no longer abort the run (credits already spent would go unrecorded). Returns { ok, status, j, rem }.
+const safeFetch = async (u) => { try { const r = await fetch(u); const rem = r.headers.get('x-requests-remaining'); let j = null; try { j = await r.json(); } catch (e) { /* not JSON */ } return { ok: r.ok, status: r.status, j, rem: rem == null ? null : Number(rem), last: Number(r.headers.get('x-requests-last') || 0) }; } catch (e) { console.log('fetch failed', u.split('?')[0], String(e).slice(0, 80)); return { ok: false, status: 0, j: null, rem: null, last: 0 }; } };
+const getJson = async (u) => { const r = await safeFetch(u); return r.ok ? r.j : null; };
+// Dec 18 fix: odds-feed vs ESPN name variants (both sides map to one key) + accent/Jr. stripping via pn
+const ALIAS = { 'nic claxton': 'nicolas claxton', 'herb jones': 'herbert jones', 'bub carrington': 'carlton carrington' };
+const cn = (x) => { const n = pn(x); return ALIAS[n] || n; };
+const fpGet = async (path) => { for (let a = 0; a < 3; a++) { try { const r = await fetch(FP + path, { headers: FH }); if (r.status === 429 || r.status >= 500) { await sleep(4000); continue; } return r.ok ? await r.json() : null; } catch (e) { await sleep(3000); } } return null; };   // Dec 18 fix: retry network errors / 5xx
 const probOver = (mu, line, k) => {   // stat > line (half-point) / >= line+1 (whole number; push at line)
   const sd = Math.sqrt(k * Math.max(mu, 0.3) + (0.15 * mu) ** 2);
   return Number.isInteger(line) ? { over: 1 - Phi((line + 0.5 - mu) / sd), under: Phi((line - 0.5 - mu) / sd) } : { over: 1 - Phi((line - mu) / sd), under: Phi((line - mu) / sd) };
@@ -48,8 +54,12 @@ if (MODE === 'scan') {
 const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap >= LOG_GAP && r.minutes >= LOG_MIN && r.n_books >= 4;
   const prior = read('fp_today.json', {}).rows || [], refreshedKeep = new Map();
   for (const r of prior) if (!r.early && isBBrow(r)) { const e = refreshedKeep.get(r.event_id) || { mks: new Set(), old: [] }; e.mks.add(r.mk); refreshedKeep.set(r.event_id, e); }
-  if (OAK) {
-    const ev = await (await fetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events?apiKey=${OAK}`)).json();
+  // Dec 18 fix: if FantasyPros projections did not load, every game would be paid for, marked done and produce no rows (blank tab all day).
+  const PROJ_OK = P.size >= 50, NFL_ONLY = env.FP_NFL_ONLY === '1';   // Dec 18 fix: weekend 9:35 AM run scans NFL only
+  if (OAK && !PROJ_OK) console.log(`fp: only ${P.size} projections loaded; skipping NBA props this run (no credits spent)`);
+  if (OAK && PROJ_OK && !NFL_ONLY) {
+    const evR = await safeFetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events?apiKey=${OAK}`);   // free
+    const ev = evR.j; if (evR.rem != null) left = evR.rem;   // Dec 18 fix: seed the credit floor check before the first paid call
     const games = (Array.isArray(ev) ? ev : []).filter((g) => { const t = new Date(g.commence_time).getTime(); return t > Date.now() + 15 * 60e3 && t < Date.now() + (EARLY ? 18 : 14) * 3600e3; });
     // Dec 14: with the small daily credit cap, fetch each game's props once a day (so later games still get a turn) and keep
     // earlier rows for games already fetched; before this, a run that hit the cap wrote an empty list and the tab went blank.
@@ -69,11 +79,11 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
       if (isRef) { if (led.credits_ref[day] + 3 > REF_CAP || (left != null && left < FLOOR)) { console.log('fp: refresh budget stop'); continue; } }
       else if (led.credits[day] + 4 > DAY_CAP || (left != null && left < FLOOR)) { console.log('fp: props budget stop'); break; }
       const mkWanted = isRef ? [...refreshedKeep.get(g.id).mks] : Object.keys(MK);
-      const r = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events/${g.id}/odds?apiKey=${OAK}&bookmakers=${BOOKS}&markets=${mkWanted.join(',')}&oddsFormat=american&includeLinks=true&includeSids=true`);   // links: no extra credits (Dec 15, for the app's Make bet button)
-      left = Number(r.headers.get('x-requests-remaining')); (isRef ? led.credits_ref : led.credits)[day] += Number(r.headers.get('x-requests-last') || 0);
-      if (!r.ok) continue;
-      if (EARLY) earlyDone.push(g.id); else if (isRef) { led.fp_refreshed[g.id] = Date.now(); refreshedNow.add(g.id); } else { done.push(g.id); fetchedNow.add(g.id); led.fp_refreshed[g.id] = Date.now(); }
-      const j = await r.json();
+      const r = await safeFetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events/${g.id}/odds?apiKey=${OAK}&bookmakers=${BOOKS}&markets=${mkWanted.join(',')}&oddsFormat=american&includeLinks=true&includeSids=true`);   // links: no extra credits (Dec 15, for the app's Make bet button)
+      left = r.rem ?? 0; (isRef ? led.credits_ref : led.credits)[day] += r.last;
+      if (!r.ok || !r.j) continue;
+      if (EARLY) earlyDone.push(g.id); else if (isRef) { led.fp_refreshed[g.id] = Date.now(); refreshedNow.add(g.id); }
+      const j = r.j, rows0 = rows.length;
       for (const [mkey, [field, , k]] of Object.entries(MK)) {
         if (isRef && !mkWanted.includes(mkey)) continue;
         const by = {}, lk = {};   // player -> line -> book -> {Over, Under}; lk = bet-slip link per player|line|book|side (outcome, else market, else book)
@@ -106,13 +116,24 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
           }
         }
       }
+      // Dec 18 fix: a regular scan marks the game done only if it produced rows (props not posted yet -> try again next scan)
+      if (!EARLY && !isRef && rows.length > rows0) { done.push(g.id); fetchedNow.add(g.id); led.fp_refreshed[g.id] = Date.now(); }
     }
   }
+  // Dec 18 fix (#3): injury-news check, shared by the re-price path and the PLAY NOW pick. Full-name word match; negations don't count as good.
+  const bad = /\bout\b|ruled out|doubtful|questionable|game-time|will not play|won't play|sidelined|\blimited\b|minutes restriction|\brest(ing)?\b|unavailable|not (be )?available|won't be available|\b(will|to) miss\b/i;
+  const good = /off (the )?injury report|\bcleared\b|\bwill play\b|\bavailable\b|\bprobable\b/i;
+  const neg = /\b(not|no|never|won't|isn't|wasn't|unlikely|un)\b[\w\s']{0,20}\b(available|cleared|probable|play)\b|\bunavailable\b/i;
+  const inj = [...((nbaNews && nbaNews.items) || [])].filter((n) => Date.now() - new Date(String(n.created).replace(' ', 'T') + 'Z') < 36 * 3600e3);
+  const flagged = (player) => {
+    const re = new RegExp(`\\b${pn(player).replace(/ /g, '\\s+')}\\b`);
+    return inj.some((n) => { const t = n.title + ' ' + (n.desc || ''); return re.test(pn(t)) && bad.test(t) && !(good.test(n.title) && !neg.test(n.title)); });
+  };
   {   // carry over rows for games fetched earlier today that haven't started
     const fresh = new Set(rows.map((r) => r.event_id)), reMk = new Map();
     for (const e of refreshedNow) reMk.set(e, refreshedKeep.get(e).mks);
     const was = new Map(prior.filter((r) => r.play_now).map((r) => [`${r.player}|${r.mk}|${r.side}|${r.line}`, r]));
-    for (const r of rows) { const o = was.get(`${r.player}|${r.mk}|${r.side}|${r.line}`); if (o && refreshedNow.has(r.event_id) && isBBrow(r)) { r.play_now = true; r.stake = o.stake; r.checked_live = `${new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' })} ET: ${BNAME[r.mine.book]} ${r.mine.price > 0 ? '+' : ''}${r.mine.price}`; } }
+    for (const r of rows) { const o = was.get(`${r.player}|${r.mk}|${r.side}|${r.line}`); if (o && refreshedNow.has(r.event_id) && isBBrow(r) && !flagged(r.player)) { r.play_now = true; r.stake = o.stake; r.checked_live = `${new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' })} ET: ${BNAME[r.mine.book]} ${r.mine.price > 0 ? '+' : ''}${r.mine.price}`; } }
     for (const r of prior) {
       if (new Date(r.commence_time).getTime() <= Date.now()) continue;
       if (!fresh.has(r.event_id)) { rows.push(r); continue; }
@@ -132,7 +153,8 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
   // ---- NFL: most accurate analysts vs the props (games in the next 9 hours) ----
   const nflRows = []; let nflInfo = null;
   led.credits_nfl = led.credits_nfl || {}; led.credits_nfl[day] = led.credits_nfl[day] || 0;
-  const nflEv = OAK ? await (await fetch(`https://api.the-odds-api.com/v4/sports/americanfootball_nfl/events?apiKey=${OAK}`)).json().catch(() => []) : [];
+  const nflR = OAK ? await safeFetch(`https://api.the-odds-api.com/v4/sports/americanfootball_nfl/events?apiKey=${OAK}`) : { j: [] };   // Dec 18 fix: safe + seeds left
+  const nflEv = nflR.j; if (nflR.rem != null) left = nflR.rem;
   const nflGames = (Array.isArray(nflEv) ? nflEv : []).filter((g) => { const t = new Date(g.commence_time).getTime(); return t > Date.now() + 15 * 60e3 && t < Date.now() + 9 * 3600e3; });
   if (nflGames.length) {
     const yr = new Date().getFullYear() - (new Date().getMonth() >= 6 ? 0 : 1);
@@ -161,10 +183,10 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
       nflInfo = { week: Number(week), rest: restN, analysts: top.map((e) => ({ name: e.name, source: e.source, rank: acc(e) })), ranked: R.size };
       for (const g of nflGames) {
         if (led.credits_nfl[day] + 3 > NFL_DAY_CAP || (left != null && left < FLOOR)) { console.log('fp: NFL props budget stop'); break; }
-        const r = await fetch(`https://api.the-odds-api.com/v4/sports/americanfootball_nfl/events/${g.id}/odds?apiKey=${OAK}&bookmakers=${BOOKS}&markets=${Object.keys(NFL_MKT).join(',')}&oddsFormat=american`);
-        left = Number(r.headers.get('x-requests-remaining')); led.credits_nfl[day] += Number(r.headers.get('x-requests-last') || 0);
-        if (!r.ok) continue;
-        const j = await r.json();
+        const r = await safeFetch(`https://api.the-odds-api.com/v4/sports/americanfootball_nfl/events/${g.id}/odds?apiKey=${OAK}&bookmakers=${BOOKS}&markets=${Object.keys(NFL_MKT).join(',')}&oddsFormat=american`);
+        left = r.rem ?? 0; led.credits_nfl[day] += r.last;   // Dec 18 fix: safeFetch
+        if (!r.ok || !r.j) continue;
+        const j = r.j;
         for (const mkey of Object.keys(NFL_MKT)) {
           const by = {};
           for (const B of j.bookmakers || []) {
@@ -223,9 +245,6 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     const etMin = (() => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })); return d.getHours() * 60 + d.getMinutes(); })();
     led.fp_alerted = led.fp_alerted || {}; for (const d of Object.keys(led.fp_alerted)) if (d < day) delete led.fp_alerted[d];
     const sent = (led.fp_alerted[day] ||= []);
-    const bad = /out\b|ruled out|doubtful|questionable|game-time|will not play|won't play|sidelined|limited|minutes restriction|rest/i, good = /off (the )?injury report|cleared|will play|available|probable|return/i;
-    const inj = [...(nbaNews && nbaNews.items || [])].filter((n) => Date.now() - new Date(String(n.created).replace(' ', 'T') + 'Z') < 36 * 3600e3);
-    const flagged = (player) => { const last = pn(player).split(' ').slice(-1)[0]; return inj.some((n) => pn(n.title + ' ' + (n.desc || '')).includes(last) && bad.test(n.title + ' ' + (n.desc || '')) && !good.test(n.title)); };
     const cand = rows.filter((r) => fetchedNow.has(r.event_id) && !r.early && r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap >= LOG_GAP && r.minutes >= LOG_MIN && r.n_books >= 4 && !flagged(r.player) && !sent.includes(`${r.player}|${r.mk}|${r.side}`) && new Date(r.commence_time) - Date.now() > 20 * 60e3).sort((a, b) => b.gap - a.gap);
     const placedSide = {}; for (const [k, c] of Object.entries(read('bet_checks.json', {}).checks || {})) if (k.startsWith('fp|') && c.placed_at) { const q = k.slice(3).split('|'); placedSide[`${q[0]}|${q[1]}|${q[4]}`] = q[2]; }   // never suggest the other side of a bet you already made
     for (let i = cand.length - 1; i >= 0; i--) { const ps = placedSide[`${cand[i].event_id}|${cand[i].player}|${cand[i].mk}`]; if (ps && ps !== cand[i].side) cand.splice(i, 1); }
@@ -267,32 +286,34 @@ if (MODE === 'grade') {
   const isNfl = (p) => p.sport === 'NFL';
   const days = [...new Set(open.filter((p) => !isNfl(p)).map((p) => etDay(new Date(p.commence_time)).replace(/-/g, '')))];
   const nflDays = [...new Set(open.filter(isNfl).map((p) => etDay(new Date(p.commence_time)).replace(/-/g, '')))];
-  const stats = {};
+  const stats = {}, ini = {};
   for (const d of days) {
-    const sb = await (await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=${d}`)).json();
+    const sb = await getJson(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=${d}`) || {};   // Dec 18 fix: safe
     for (const e of sb.events || []) {
       if (!e.competitions?.[0]?.status?.type?.completed) continue;
-      const s = await (await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=${e.id}`)).json();
+      const s = await getJson(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=${e.id}`) || {};
       for (const team of s.boxscore?.players || []) for (const grp of team.statistics || []) {
         const lab = grp.labels || [];
         for (const a of grp.athletes || []) {
           if (!a.stats || !a.stats.length) continue;
           const v = (k) => { const i = lab.indexOf(k); return i < 0 ? null : a.stats[i]; };
-          stats[`${d}|${pn(a.athlete?.displayName)}`] = { PTS: Number(v('PTS')), REB: Number(v('REB')), AST: Number(v('AST')), '3PT': v('3PT') ? Number(String(v('3PT')).split('-')[0]) : null };
+          const nm = cn(a.athlete?.displayName), w = nm.split(' ');
+          (ini[`${d}|${w[0][0]}|${w[w.length - 1]}`] ||= []).push(nm);   // Dec 18 fix: first-initial + last-name fallback index
+          stats[`${d}|${nm}`] = { PTS: Number(v('PTS')), REB: Number(v('REB')), AST: Number(v('AST')), '3PT': v('3PT') ? Number(String(v('3PT')).split('-')[0]) : null };
         }
       }
     }
   }
   const nfl = {};   // day|player -> { passing:{YDS}, rushing:{YDS}, receiving:{REC,YDS} }  (player in the box but not in a group = 0)
   for (const d of nflDays) {
-    const sb = await (await fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${d}`)).json();
+    const sb = await getJson(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${d}`) || {};   // Dec 18 fix: safe
     for (const e of sb.events || []) {
       if (!e.competitions?.[0]?.status?.type?.completed) continue;
-      const s = await (await fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=${e.id}`)).json();
+      const s = await getJson(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=${e.id}`) || {};
       for (const team of s.boxscore?.players || []) for (const grp of team.statistics || []) {
         const lab = grp.labels || [];
         for (const a of grp.athletes || []) {
-          const k = `${d}|${pn(a.athlete?.displayName)}`, o = (nfl[k] ||= {});
+          const k = `${d}|${cn(a.athlete?.displayName)}`, o = (nfl[k] ||= {});
           const row = {}; lab.forEach((l, i) => { row[l] = Number(String(a.stats?.[i] ?? '').replace(/,/g, '')); });
           o[grp.name] = row;
         }
@@ -300,17 +321,20 @@ if (MODE === 'grade') {
     }
   }
   let graded = 0;
+  // Dec 18 fix: never auto-VOID a bet you placed (name mismatch / zero-catch WR would void real money): REVIEW + note instead
+  const noResult = (p, why) => { if (Date.now() - new Date(p.commence_time) <= 48 * 3600e3) return; if (p.user_placed || p.user_only) { p.status = 'REVIEW'; p.note = `${why}; your bet, check the result by hand`; } else { p.status = 'VOID'; p.note = why; } };
   for (const p of open.filter(isNfl)) {
-    const st = nfl[`${etDay(new Date(p.commence_time)).replace(/-/g, '')}|${pn(p.player)}`];
-    if (!st) { if (Date.now() - new Date(p.commence_time) > 48 * 3600e3) { p.status = 'VOID'; p.note = 'not in the box score (did not play?)'; } continue; }
+    const st = nfl[`${etDay(new Date(p.commence_time)).replace(/-/g, '')}|${cn(p.player)}`];
+    if (!st) { noResult(p, 'not in the box score (did not play, or no catches/carries?)'); continue; }
     const [grp, lab] = NFL_MKT[p.mk], val = st[grp] ? st[grp][lab] : 0;
     if (!Number.isFinite(val)) continue;
     const m = p.side === 'Over' ? val - p.line : p.line - val, price = p.mine ? p.mine.price : p.best.price;
     p.result_stat = val; p.status = m > 0 ? 'WIN' : m < 0 ? 'LOSS' : 'PUSH'; p.pnl = p.status === 'WIN' ? Number((dec(price) - 1).toFixed(4)) : p.status === 'LOSS' ? -1 : 0; graded++;
   }
   for (const p of open.filter((x) => !isNfl(x))) {
-    const st = stats[`${etDay(new Date(p.commence_time)).replace(/-/g, '')}|${pn(p.player)}`], val = st ? st[MK[p.mk][1]] : null;
-    if (val == null || !Number.isFinite(val)) { if (Date.now() - new Date(p.commence_time) > 48 * 3600e3) { p.status = 'VOID'; p.note = 'no box score (did not play?)'; } continue; }
+    const d8 = etDay(new Date(p.commence_time)).replace(/-/g, ''), nm = cn(p.player), w = nm.split(' '), alt = ini[`${d8}|${(w[0] || ' ')[0]}|${w[w.length - 1]}`];
+    const st = stats[`${d8}|${nm}`] || (alt && alt.length === 1 ? stats[`${d8}|${alt[0]}`] : null), val = st ? st[MK[p.mk][1]] : null;   // Dec 18 fix: unique initial+last fallback
+    if (val == null || !Number.isFinite(val)) { noResult(p, 'no box score (did not play?)'); continue; }
     const m = p.side === 'Over' ? val - p.line : p.line - val, price = p.mine ? p.mine.price : p.best.price;
     p.result_stat = val; p.status = m > 0 ? 'WIN' : m < 0 ? 'LOSS' : 'PUSH'; p.pnl = p.status === 'WIN' ? Number((dec(price) - 1).toFixed(4)) : p.status === 'LOSS' ? -1 : 0; graded++;
   }

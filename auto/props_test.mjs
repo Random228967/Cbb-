@@ -13,19 +13,22 @@ const imp = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100)), dec = (o) => (o 
 const median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
 const pn = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z ]/g, '').replace(/\b(jr|sr|ii|iii|iv)\b/g, '').replace(/\s+/g, ' ').trim();
 const etDay = (t = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(t);
+// Dec 18 fix: network/JSON errors no longer abort the run (credits already spent would go unrecorded and caps re-spent)
+const safeFetch = async (u) => { try { const r = await fetch(u); const rem = r.headers.get('x-requests-remaining'); let j = null; try { j = await r.json(); } catch (e) { /* not JSON */ } return { ok: r.ok, status: r.status, j, rem: rem == null ? null : Number(rem), last: Number(r.headers.get('x-requests-last') || 0) }; } catch (e) { console.log('fetch failed', u.split('?')[0], String(e).slice(0, 80)); return { ok: false, status: 0, j: null, rem: null, last: 0 }; } };
+const getJson = async (u) => { const r = await safeFetch(u); return r.ok ? r.j : null; };
 const led = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : { schema: 'props_test_v1', note: 'TEST ONLY: NBA player props vs the other books. Never bets.', picks: [], credits: {} };
 const have = new Set(led.picks.map((p) => p.pick_id));
 
 if (MODE === 'scan') {
   const day = etDay(); led.credits[day] = led.credits[day] || 0; let left = null;
-  const ev = await (await fetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events?apiKey=${K}`)).json();
+  const evR = await safeFetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events?apiKey=${K}`), ev = evR.j; if (evR.rem != null) left = evR.rem;   // Dec 18 fix: free call seeds the floor check
   const games = (Array.isArray(ev) ? ev : []).filter((g) => { const t = new Date(g.commence_time).getTime(); return t > Date.now() + 20 * 60e3 && t < Date.now() + 10 * 3600e3; });
   for (const g of games) {
     if (led.credits[day] + 4 > DAY_CAP || (left != null && left < FLOOR)) { console.log('props: budget stop'); break; }
-    const r = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events/${g.id}/odds?apiKey=${K}&bookmakers=${BOOKS}&markets=${Object.keys(MK).join(',')}&oddsFormat=american`);
-    left = Number(r.headers.get('x-requests-remaining')); led.credits[day] += Number(r.headers.get('x-requests-last') || 0);
-    if (!r.ok) continue;
-    const j = await r.json();
+    const r = await safeFetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events/${g.id}/odds?apiKey=${K}&bookmakers=${BOOKS}&markets=${Object.keys(MK).join(',')}&oddsFormat=american`);
+    left = r.rem ?? 0; led.credits[day] += r.last;
+    if (!r.ok || !r.j) continue;
+    const j = r.j;
     for (const mkey of Object.keys(MK)) {
       const lines = {};   // player|point -> book -> {Over, Under}
       for (const B of j.bookmakers || []) {
@@ -61,10 +64,10 @@ if (MODE === 'grade') {
   const days = [...new Set(open.map((p) => etDay(new Date(p.commence_time)).replace(/-/g, '')))];
   const stats = {};   // player name -> {PTS, REB, AST, 3PT}, per ESPN event
   for (const d of days) {
-    const sb = await (await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=${d}`)).json();
+    const sb = await getJson(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=${d}`) || {};
     for (const e of sb.events || []) {
       if (!e.competitions?.[0]?.status?.type?.completed) continue;
-      const s = await (await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=${e.id}`)).json();
+      const s = await getJson(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=${e.id}`) || {};
       for (const team of s.boxscore?.players || []) for (const grp of team.statistics || []) {
         const lab = grp.labels || grp.keys || [];
         for (const a of grp.athletes || []) {

@@ -3,5 +3,7 @@
  "season": "2026-27",
  "postseason_from": "2026-12-13",
  "postseason_until": "2027-02-01",
+ "promo_until": "2026-12-19",
+ "promo_note": "Dec 18 fix: last ET day the DraftKings CFP Round 1 boost pack (PW6EWX) can be used; cfp_boost.mjs exits after it (the cron also fires every Dec 18-19).",
  "teams": ["Georgia Bulldogs", "Utah Utes", "Notre Dame Fighting Irish", "Wake Forest Demon Deacons", "Texas Longhorns", "Tennessee Volunteers", "Miami Hurricanes", "BYU Cougars", "Indiana Hoosiers", "Texas Tech Red Raiders", "Iowa Hawkeyes", "Boise State Broncos"]
 }

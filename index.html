@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.15.0">
+<html lang="en" data-build="v10.16.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.15.0</title>
+  <title>CBB Deep Edge Engine — Build v10.16.0</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -296,7 +296,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.15.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.16.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -626,7 +626,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.15.1';
+      var BUILD_VERSION = 'v10.16.0';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -1875,9 +1875,16 @@
         if (r && r.status === 404) return { data: null, text: '', same: false };
         if (r && r.ok) text = await r.text();
         else {                                                    // fallback: the older base64 read, so the app never stops updating
-          var j = await (await fetch(ghUrl(path) + '?ref=' + encodeURIComponent(ref) + '&t=' + Date.now(), { headers: ghHeaders(), cache: 'no-store' })).json();
-          text = j && j.content ? fromBase64Utf8(j.content) : (j && j.download_url ? await (await fetch(j.download_url, { cache: 'no-store' })).text() : '');
+          // v10.16: an error reply (rate limit 403, 5xx) must THROW, never come back as "empty file" (that used to wipe every live bet card)
+          var r2 = await fetch(ghUrl(path) + '?ref=' + encodeURIComponent(ref) + '&t=' + Date.now(), { headers: ghHeaders(), cache: 'no-store' });
+          if (r2.status === 404) return { data: null, text: '', same: false };
+          if (!r2.ok) throw new Error('GitHub ' + path + ' HTTP ' + r2.status + (r && !r.ok ? ' (first try ' + r.status + ')' : ''));
+          var j = await r2.json();
+          if (j && j.content) text = fromBase64Utf8(j.content);
+          else if (j && j.download_url) { var r3 = await fetch(j.download_url, { cache: 'no-store' }); if (!r3.ok) throw new Error('GitHub ' + path + ' download HTTP ' + r3.status); text = await r3.text(); }
+          else text = '';
         }
+        if (!text || !/\S/.test(text)) throw new Error('GitHub ' + path + ': empty reply');   // a real file is never empty; keep what is on screen
         var key = path + '@' + ref, m = ghRawMemo[key];
         if (m && m.text === text) return { data: m.data, text: text, same: true };
         var data = text ? JSON.parse(text) : null; ghRawMemo[key] = { text: text, data: data };
@@ -2697,6 +2704,12 @@
       function nuUnit() { var u = Number(S.unitSize); return u > 0 ? u : 20; }
       function nuAm(p) { p = Number(p); if (!(p > 0 && p < 1)) return '—'; return Math.abs(p - 0.5) < 0.0025 ? '+100' : p > 0.5 ? String(-Math.round(100 * p / (1 - p))) : '+' + Math.round(100 * (1 - p) / p); }
       function nuMoney(x) { return '$' + (Math.round(x * 100) / 100).toFixed(x % 1 ? 2 : 0); }
+      // v10.16: one wording for the bet size everywhere (card button, bet sheet, FantasyPros button): "½ bet ($10)", "full bet ($20)", "0.25u bet ($5)"
+      function nuStakeU(u) { u = Number(u); return u > 0 && isFinite(u) ? u : 1; }
+      function nuBetWord(su, usd) {
+        su = nuStakeU(su); var amt = isNum(usd) && Number(usd) > 0 ? Number(usd) : nuUnit() * su;
+        return (Math.abs(su - 0.5) < 1e-9 ? '½ bet' : Math.abs(su - 1) < 1e-9 ? 'full bet' : (Math.round(su * 100) / 100) + 'u bet') + ' (' + nuMoney(amt) + ')';
+      }
       function nuBookName(k) { return NU_BOOKS[k] || BOOK_NAMES[k] || k; }
       function nuRenderSafe() { try { if (document.getElementById('nu')) nuRender(); } catch (e) { console.log('nu render', e); } }
       var nuCbbList = [];
@@ -2704,6 +2717,7 @@
       // Bet checkmarks: "I placed this bet" and "Line wasn't there", each with the time you ticked it.
       // Kept on the phone and copied to bet_checks.json in the repo (so false lines can be reviewed later).
       function nuChecks() {
+        if (nuChecks.mem) { try { return JSON.parse(JSON.stringify(nuChecks.mem)); } catch (e) {} }   // storage was full: this session's copy wins
         var m = null; try { m = JSON.parse(localStorage.getItem('nu_checks') || 'null'); } catch (e) {}
         if (!m) { m = {}; try { var old = JSON.parse(localStorage.getItem('nu_placed') || '{}') || {}; Object.keys(old).forEach(function (k) { m[k] = { placed_at: old[k], updated_at: old[k] }; }); } catch (e) {} }
         return m;
@@ -2714,7 +2728,18 @@
         var d = new Date(ck.missing_at) - new Date(alertAt);
         return isFinite(d) && d <= 10 * 60000;
       }
-      function nuSaveChecks(m) { try { localStorage.setItem('nu_checks', JSON.stringify(m)); } catch (e) {} }
+      // v10.16: a full or blocked phone storage no longer drops the tick silently: keep it in memory, free the rebuildable scanner cache, warn once.
+      function nuSaveChecks(m) {
+        var s = JSON.stringify(m);
+        try { localStorage.setItem('nu_checks', s); nuChecks.mem = null; return true; } catch (e) {}
+        try { localStorage.removeItem('nu_ev_cache'); localStorage.setItem('nu_checks', s); nuChecks.mem = null; return true; } catch (e2) {}
+        nuChecks.mem = m;
+        if (!nuSaveChecks.warned) { nuSaveChecks.warned = 1; try { toast('Phone storage is full: checkmarks are kept for this session and sent to GitHub.', 'err'); } catch (e3) {} }
+        return false;
+      }
+      function nuDirty(on) { try { if (on) localStorage.setItem('nu_checks_dirty', '1'); else localStorage.removeItem('nu_checks_dirty'); } catch (e) {} nuDirty.v = !!on; }
+      function nuIsDirty() { try { return localStorage.getItem('nu_checks_dirty') === '1' || !!nuDirty.v; } catch (e) { return !!nuDirty.v; } }
+      function nuPushIfDirty() { if (nuIsDirty() && !nuPushChecks.busy && S.githubPat && String(S.githubRepo || '').indexOf('/') !== -1) nuPushChecks(); }
       function nuPlacedMap() { var m = nuChecks(), o = {}; Object.keys(m).forEach(function (k) { if (m[k].placed_at) o[k] = m[k].placed_at; }); return o; }
       var nuCheckTimer = null, nuCheckInfo = {}, nuTestOpen = false;
       function nuSetCheck(key, field, on) {
@@ -2722,19 +2747,37 @@
         e[field] = on ? ts : null; e.updated_at = ts;
         var info = nuCheckInfo[key]; if (info) Object.keys(info).forEach(function (f) { e[f] = info[f]; });
         m[key] = e; nuSaveChecks(m);
+        nuSetCheck.gen = (nuSetCheck.gen || 0) + 1; nuDirty(true);   // stays "dirty" until GitHub has it (retried on every load / return to the app)
+        if (!S.githubPat || String(S.githubRepo || '').indexOf('/') === -1) {
+          if (!nuSetCheck.warnedRO) { nuSetCheck.warnedRO = 1; try { toast('Saved in this browser only (no GitHub token here). Open the home-screen app to sync it.', 'warn'); } catch (er) {} }
+          return;
+        }
         clearTimeout(nuCheckTimer); nuCheckTimer = setTimeout(nuPushChecks, 1200);
       }
       async function nuPushChecks() {
         if (!S.githubPat || String(S.githubRepo || '').indexOf('/') === -1) return;
-        for (var attempt = 0; attempt < 3; attempt++) {
-          try {
-            var f = await ghGetFile('bet_checks.json'), remote = {};
-            try { remote = f && f.content ? JSON.parse(f.content).checks || {} : {}; } catch (e) {}
-            var local = nuChecks(), merged = Object.assign({}, remote);
-            Object.keys(local).forEach(function (k) { if (!merged[k] || String(local[k].updated_at || '') >= String(merged[k].updated_at || '')) merged[k] = local[k]; });
-            await ghPutFile('bet_checks.json', JSON.stringify({ updated_at: new Date().toISOString(), note: 'Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.', checks: merged }, null, 1), 'App: bet checkmarks', f && f.sha);
-            nuSaveChecks(merged); return;
-          } catch (e) { console.log('nu checks push', e.message); await sleep(800); }
+        if (nuPushChecks.busy) { nuPushChecks.again = true; return; }   // one push at a time; a tick made meanwhile is sent right after
+        nuPushChecks.busy = true;
+        try {
+          for (var attempt = 0; attempt < 3; attempt++) {
+            try {
+              var gen = nuSetCheck.gen || 0;
+              var f = await ghGetFile('bet_checks.json'), remote = {};
+              try { remote = f && f.content ? JSON.parse(f.content).checks || {} : {}; } catch (e) {}
+              var local = nuChecks(), merged = Object.assign({}, remote);
+              Object.keys(local).forEach(function (k) { if (!merged[k] || String(local[k].updated_at || '') >= String(merged[k].updated_at || '')) merged[k] = local[k]; });
+              await ghPutFile('bet_checks.json', JSON.stringify({ updated_at: new Date().toISOString(), note: 'Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.', checks: merged }, null, 1), 'App: bet checkmarks', f && f.sha);
+              // v10.16: merge INTO what is on the phone now (a tick made during the upload used to be overwritten and lost)
+              var cur = nuChecks();
+              Object.keys(merged).forEach(function (k) { if (!cur[k] || String(merged[k].updated_at || '') > String(cur[k].updated_at || '')) cur[k] = merged[k]; });
+              nuSaveChecks(cur);
+              if ((nuSetCheck.gen || 0) === gen) nuDirty(false); else nuPushChecks.again = true;
+              return;
+            } catch (e) { console.log('nu checks push', e.message); await sleep(800 * (attempt + 1)); }
+          }
+        } finally {
+          nuPushChecks.busy = false;
+          if (nuPushChecks.again) { nuPushChecks.again = false; setTimeout(nuPushChecks, 1200); }
         }
       }
       async function nuPullChecks() {
@@ -2774,7 +2817,8 @@
           var day0 = nuDayStart();
           Object.keys(grp).forEach(function (k) {
             var c = grp[k].c, q = grp[k].q, p = c || q;
-            if (p.deleted || new Date(p.commence_time).getTime() < day0) return;          // keep every pick for today's games; resets at 1:00 AM ET
+            var ct0 = new Date(p.commence_time).getTime();
+            if (p.deleted || !isFinite(ct0) || ct0 < day0) return;                         // keep every pick for today's games; resets at 1:00 AM ET (no start time = never a live card)
             var cons = c ? c.ev : q.cons_ev, pin = q ? q.ev : c.pin_ev;
             var started = new Date(p.commence_time).getTime() <= now;
             var signalled = !!((c && c.bet) || (q && q.bet));                             // the scanner's BET signal (alert sent)
@@ -2796,12 +2840,12 @@
             var kind = (c && c.bet_kind) || (q && q.bet_kind) || 'full';
             out.push({ src: 'ev', key: 'ev|' + k, tier: isBet ? 'Bet' : 'Test', small: isBet && kind === 'small', pinLed: isBet && kind === 'pin', stakeU: (c && isNum(c.stake_u) && c.bet) ? Number(c.stake_u) : (q && isNum(q.stake_u) && q.bet) ? Number(q.stake_u) : isBet && kind === 'small' ? 0.5 : 1, clvPin: (c && isNum(c.pin_clv_ev)) ? Number(c.pin_clv_ev) : (q && isNum(q.pin_clv_ev)) ? Number(q.pin_clv_ev) : null, why: why, cons: cons, pin: pin, found: found, betAt: betAt, started: started, status: p.status, moved: isBet && moved, edgeNow: pinNow, skipAt: (c && c.skip_alerted_at) || (q && q.skip_alerted_at) || null, gapWarn: gapWarn, verified: (c && c.verified) || (q && q.verified) || null, league: p.league, when: etTime(p.commence_time), start: p.commence_time, pick: p.selection, game: p.matchup,
               price: isBet && isNum(p.slip_price) ? Number(p.slip_price) : p.price, book: p.book, edge: Number(isBet && isNum(p.edge_at_alert) ? p.edge_at_alert : p.ev) * 100, fair: p.fair_p, link: p.slip_link || p.event_link || null,
-              alts: Object.keys(p.alt || {}).map(function (b) { return { book: b, odds: p.alt[b].price, line: p.alt[b].line, ev: p.alt[b].ev, link: null }; }), baseLine: p.line, est: true });
+              alts: Object.keys(p.alt || {}).map(function (b) { return { book: b, odds: p.alt[b].price, line: p.alt[b].line, ev: p.alt[b].ev, link: null }; }), baseLine: p.line, mk: p.mk || (p.market === 'total' ? 't' : p.market === 'spread' ? 's' : p.market === 'moneyline' ? 'm' : ''), side: p.side || '', est: true });
           });
           // Real bets from the free live tests (NFL wind unders, NHL backup-goalie fades): shown as Bet cards like the scanner's bets.
           try {
             ((state.nuLive && state.nuLive.picks) || []).forEach(function (lp) {
-              if (!lp.bet || lp.status === 'VOID' || !lp.commence_time) return;
+              if (!lp.bet || lp.status === 'VOID' || !isFinite(new Date(lp.commence_time).getTime())) return;
               var fairP = isNum(lp.pin_fair) ? Number(lp.pin_fair) : isNum(lp.pin_under_fair) ? Number(lp.pin_under_fair) : null;
               var ev = fairP != null && isNum(lp.price) ? (fairP * (lp.price > 0 ? 1 + lp.price / 100 : 1 + 100 / -lp.price) - 1) * 100 : 0;
               var k = 'ev|' + lp.pick_id, started = new Date(lp.commence_time).getTime() <= now;
@@ -2855,9 +2899,9 @@
             '<br>' + (lr ? 'Last ran ' + esc(nuAgo(lr)) : 'Last ran: waiting for the first run') + ' · updates itself';
         };
         var logged;
-        logged = nuLoggedCount('ev'); setRec(['nuRec', 'nuUnits', 'nuClv', 'nuTestLine'], nuTestCombined('ev'), 'scanner test');
+        try { logged = nuLoggedCount('ev'); setRec(['nuRec', 'nuUnits', 'nuClv', 'nuTestLine'], nuTestCombined('ev'), 'scanner test'); } catch (e) { console.log('nu rec0', e); }   // v10.16: records never block the bet cards
         // Real-money record on top (picks the app signalled as bets); the test (every logged pick) underneath.
-        (function () {
+        try { (function () {
           var grp = {}, add = function (p) {
             if (!p || p.deleted || p.status === 'VOID' || !nuInTest(p)) return;
             var k = String(p.pick_id).replace(/^(evp?|pass)_/, ''), g = grp[k] = grp[k] || { bet: false, p: null };
@@ -2911,8 +2955,8 @@
                 })();
             })() + '</div>' +
             '<div style="margin-top:6px">' + (lr ? 'Last ran ' + esc(nuAgo(lr)) : 'Last ran: waiting for the first run') + ' · updates itself</div>';
-        })();
-        nuRenderBooksTest();
+        })(); } catch (e) { console.log('nu rec', e); }
+        try { nuRenderBooksTest(); } catch (e) { console.log('nu tb', e); }
         var resTag = function (x) {
           if (x.status === 'WIN') return '<span class="nu-tag bet">WON</span>';
           if (x.status === 'LOSS') return '<span class="nu-tag" style="background:#3A1C1C;color:#FF8A8A">LOST</span>';
@@ -2920,7 +2964,7 @@
           return '<span class="nu-tag" style="background:#232A35;color:#AEB6C2">STARTED</span>';
         };
         var td = $('nuTestDetails'); if (td) nuTestOpen = td.open;
-        var stakeTxt = function (u) { u = Number(u) || 1; return u === 0.5 ? '½u' : (Math.round(u * 100) / 100) + 'u'; };
+        var stakeTxt = function (u) { u = nuStakeU(u); return Math.abs(u - 0.5) < 1e-9 ? '½u' : (Math.round(u * 100) / 100) + 'u'; };
         var card = function (x, i, list) {
           if (x.tier === 'Test') return '<article class="nu-card" style="opacity:.6"><div class="nu-meta"><span>' + esc(x.league + (x.when ? ' · ' + x.when : '')) + '</span>' + (x.started ? resTag(x) : '<span class="nu-tag" style="background:#232A35;color:#AEB6C2">TEST ONLY</span>') + '</div>' +
             '<div class="nu-pick" style="font-size:17px">' + esc(x.pick) + '</div><div class="nu-game">' + esc(x.game) + '</div>' +
@@ -2941,7 +2985,7 @@
             (live && x.moved && !placedAt ? '<div class="nu-sub" style="margin-top:4px;color:#FFB86B">' + (x.edgeNow < 0.01 ? '<b>Skip it.</b> The line moved and the edge is gone (now ' + (x.edgeNow * 100).toFixed(1) + '%). It stays logged and graded at the signal price.' : 'The line moved; edge is down to about ' + (x.edgeNow * 100).toFixed(1) + '%. Only bet if the price is still ' + fmtOdds(x.price) + ' or better.') + '</div>' : '') +
             (live && x.moved && placedAt ? '<div class="nu-sub" style="margin-top:4px">The line moved after you bet. That\'s normal: don\'t hedge or bet the other side.</div>' : '') +
             '<div class="nu-row"><div class="nu-price"><b>' + fmtOdds(x.price) + '</b> <span>' + esc(nuBookName(x.book)) + ' · ' + (x.est ? 'est. ' : '') + 'edge ' + Number(x.edge).toFixed(1) + '%</span></div>' +
-            (live ? '<button type="button" class="nu-go' + (placedAt || missingAt || x.moved ? ' soft' : '') + '" data-nu-open="' + list + ':' + i + '">' + (placedAt ? 'Bet more' : (Number(x.stakeU) === 0.5 ? 'Make ½ bet' : 'Make bet')) + (x.small ? ' <span style="background:#FFD166;color:#1A1300;border-radius:999px;padding:1px 7px;font-size:14px;font-weight:700;margin-left:4px;vertical-align:1px">½u</span>' : '') + '</button>' : '') + '</div>' +
+            (live ? '<button type="button" class="nu-go' + (placedAt || missingAt || x.moved ? ' soft' : '') + '" data-nu-open="' + list + ':' + i + '">' + (placedAt ? 'Bet more' : 'Make ' + nuBetWord(x.stakeU)) + (x.small && Math.abs(nuStakeU(x.stakeU) - 0.5) > 1e-9 ? ' <span style="background:#FFD166;color:#1A1300;border-radius:999px;padding:1px 7px;font-size:14px;font-weight:700;margin-left:4px;vertical-align:1px">½u</span>' : '') + '</button>' : '') + '</div>' +
             (list === 'ev' ? '<label class="nu-placed"><input type="checkbox" data-nu-check="placed_at" data-nu-key="' + esc(x.key) + '"' + (placedAt ? ' checked' : '') + '> ' + (placedAt ? 'Placed ' + clock(placedAt) : 'I placed this bet') + '</label>' +
               '<label class="nu-placed" style="margin-top:6px"><input type="checkbox" data-nu-check="missing_at" data-nu-key="' + esc(x.key) + '"' + (missingAt ? ' checked' : '') + '> ' + (missingAt ? 'Line wasn\'t there · ' + clock(missingAt) + (nuNoLine(ck, x.betAt) ? ' · not counted' : '') : 'Line wasn\'t there') + '</label>' : '') + '</article>';
         };
@@ -2949,14 +2993,16 @@
         nuList = allEv.filter(function (x) { return x.tier !== 'Test'; });
         var open = nuList.filter(function (x) { return !x.started; }).length;
         $('nuCount').textContent = open + ' to bet' + (nuList.length > open ? ' · ' + (nuList.length - open) + ' started' : '');
-        $('nuPicks').innerHTML = (nuList.length ? nuList.map(function (x, i) { return card(x, i, 'ev'); }).join('') +
+        $('nuPicks').innerHTML = (nuList.length ? nuList.map(function (x, i) { try { return card(x, i, 'ev'); } catch (e) { console.log('nu card', e); return '<article class="nu-card bet"><div class="nu-pick">' + esc(String(x && x.pick || '')) + '</div><div class="nu-game">' + esc(String(x && x.game || '')) + '</div><button type="button" class="nu-go" data-nu-open="ev:' + i + '">Open bet</button></article>'; } }).join('') +
           '<div class="nu-fine">Both pricing methods agree on these. Real edge is about 2-3%, less than shown. Check the price in the sportsbook before betting.</div>'
           : '<div class="nu-empty">No bets yet today.<br>You\'ll get a text-style alert the moment a bet qualifies. The scanner checks every couple of minutes, 7:15 AM to midnight ET; most bets show up in the morning.</div>') +
           (testList.length ? '<details id="nuTestDetails" style="margin-top:14px"' + (nuTestOpen ? ' open' : '') + '><summary class="nu-sub" style="cursor:pointer;padding:6px 0">Logged for the test only (' + testList.length + ') · don\'t bet these</summary><div style="display:grid;gap:10px;margin-top:8px">' +
-            testList.map(function (x, i) { return card(x, i, 'test'); }).join('') + '</div></details>' : '');
+            testList.map(function (x, i) { try { return card(x, i, 'test'); } catch (e) { return ''; } }).join('') + '</div></details>' : '');
         nuCbbList = [];
-        $('nuCbbPicks').innerHTML = nuBooksTestList();
-        nuRenderResults(); nuRenderSettings(); nuAutoPop();
+        try { $('nuCbbPicks').innerHTML = nuBooksTestList(); } catch (e) { console.log('nu tb list', e); }
+        try { nuRenderResults(); } catch (e) { console.log('nu results', e); }
+        try { nuRenderSettings(); } catch (e) { console.log('nu settings', e); }
+        try { nuAutoPop(); } catch (e) { console.log('nu pop', e); }
       }
       // ---- FantasyPros research tab (Dec 13): separate from the betting tabs ----
       var nuFpView = 'gaps';
@@ -2988,7 +3034,7 @@
       document.addEventListener('change', function (e) {
         var t = e.target; if (!t || !t.getAttribute || !t.hasAttribute('data-fp-bet')) return;
         var k = t.getAttribute('data-fp-bet'), r = nuFpRows[k];
-        if (r) nuCheckInfo['fp|' + k] = { row: { event_id: r.event_id, game: r.game, commence_time: r.commence_time, player: r.player, team: r.team, sport: r.sport || (r.pos ? 'NFL' : 'NBA'), mk: r.mk, stat: r.stat, line: r.line, side: r.side, proj: r.proj, edge: r.edge, mine: r.mine || null, best: r.best || null } };
+        if (r) nuCheckInfo['fp|' + k] = { row: { event_id: r.event_id, game: r.game, commence_time: r.commence_time, player: r.player, team: r.team, sport: r.sport || (r.pos ? 'NFL' : 'NBA'), mk: r.mk, stat: r.stat, line: r.line, side: r.side, proj: r.proj, edge: r.edge, mine: r.mine || null, best: r.best || null }, stake_u: nuFpStakeU(r), stake_usd: nuFpStakeUsd(r) };
         nuSetCheck('fp|' + k, 'placed_at', t.checked); nuRenderFp();
       });
       // Dec 15 (user request): "Make bet" button on BIG-line NBA prop cards that meet the logged-test-pick bar (the 'big' test group). Opens your book's
@@ -3006,8 +3052,21 @@
         if (!(Number(r.line) >= 3) || !r.mine || !(r.mine.edge >= 0.35) || !(r.gap >= 0.20) || !(r.minutes >= 20) || !(r.n_books >= 4)) return '';
         var m = r.mine, slip = !!m.link && m.book !== 'fanatics' && !/onelink\.me|sportsbook\.fanatics\.com\/?$/.test(m.link);
         var href = slip ? m.link : (NU_HOME[m.book] || m.link || '#');
-        return '<a class="nu-big" style="margin-top:10px;height:48px;font-size:16px" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer"' + (slip ? '' : ' data-fp-copy="' + esc(r.player) + '"') + '>' +
-          (slip ? 'Make bet on ' + esc(m.name) + ' ' + fmtOdds(m.price) : 'Make bet: open ' + esc(m.name) + ' · copies "' + esc(r.player) + '"') + '</a>';
+        var bw = nuBetWord(nuFpStakeU(r), nuFpStakeUsd(r));   // v10.16: says "½ bet ($10)" when the card says to bet half
+        return '<a class="nu-big" style="margin-top:10px;min-height:48px;height:auto;padding-top:8px;padding-bottom:8px;font-size:16px" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer"' + (slip ? '' : ' data-fp-copy="' + esc(r.player) + '"') + '>' +
+          (slip ? 'Make ' + bw + ' on ' + esc(m.name || nuBookName(m.book)) + ' ' + fmtOdds(m.price) : 'Make ' + bw + ': open ' + esc(m.name || nuBookName(m.book)) + ' · copies "' + esc(r.player) + '"') + '</a>';
+      }
+      // FantasyPros stake: stake_u from the feed, else the card's "$10" text divided by the unit, else 1 unit
+      function nuFpStakeU(r) {
+        if (r && isNum(r.stake_u) && Number(r.stake_u) > 0) return Number(r.stake_u);
+        var mm = /\$\s*(\d+(?:\.\d+)?)/.exec(String((r && r.stake) || ''));
+        if (mm && Number(mm[1]) > 0) { var u = Number(mm[1]) / nuUnit(); return Math.round(u * 4) / 4 || 1; }   // nearest quarter unit
+        return 1;
+      }
+      function nuFpStakeUsd(r) {
+        if (r && isNum(r.stake_u) && Number(r.stake_u) > 0) return nuUnit() * Number(r.stake_u);
+        var mm = /\$\s*(\d+(?:\.\d+)?)/.exec(String((r && r.stake) || ''));
+        return mm && Number(mm[1]) > 0 ? Number(mm[1]) : nuUnit();
       }
       document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('[data-fp-copy]'); if (!a) return;
@@ -3119,7 +3178,7 @@
         L.forEach(function (p) { if (p.status !== 'OPEN') graded[nuFpKey(p)] = 1; });
         if (nuFpView === 'nfl') {
           var nf = d.nfl, nrows = (d.nfl_rows || []).filter(function (r) { return !nuFpGone(r, graded); }).sort(function (a, b) { return (b.in_depth - a.in_depth) || (b.rel - a.rel); }).slice(0, 30);
-          html = (nf ? '<div class="nu-sub" style="font-size:15px;margin-bottom:10px">Week ' + nf.week + ' · the 10 most accurate analysts this season: ' + esc(nf.analysts.map(function (a) { return a.name; }).join(', ')) + '. Each card is one player they rank differently from the rest of FantasyPros\' default weekly panel (' + (nf.rest || '?') + ' analysts), with his main yardage prop leaned their way.</div>' : '') +
+          html = (nf ? '<div class="nu-sub" style="font-size:15px;margin-bottom:10px">Week ' + nf.week + ' · the 10 most accurate analysts this season: ' + esc((nf.analysts || []).map(function (a) { return a.name; }).join(', ')) + '. Each card is one player they rank differently from the rest of FantasyPros\' default weekly panel (' + (nf.rest || '?') + ' analysts), with his main yardage prop leaned their way.</div>' : '') +
             (nrows.length ? nrows.map(function (r) {
               var t = nuFpWhen(r.commence_time);
               var big = r.in_depth && r.move >= 3 && r.rel >= 0.15 && r.n_books >= 3;
@@ -3127,27 +3186,29 @@
                 '<div class="nu-pick" style="font-size:19px">' + esc(r.player) + ' ' + esc(r.side) + ' ' + r.line + ' ' + esc(FP_NFL[r.mk] || r.mk) + '</div>' +
                 '<div class="nu-game">' + esc(r.game) + (big ? ' · <b>logged test</b>' : '') + '</div>' +
                 '<div class="nu-sub" style="margin-top:6px">Top-10 analysts rank him <b>' + esc(r.pos) + r.rank_top + '</b> · the rest of the panel (' + r.n_all + '): ' + esc(r.pos) + r.rank_all + ' (' + r.move + ' spot' + (r.move === 1 ? '' : 's') + ' ' + (r.side === 'Over' ? 'higher' : 'lower') + ')</div>' +
-                '<div class="nu-sub" style="margin-top:4px">Books\' fair chance ' + (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%') + ' · Best: ' + fmtOdds(r.best.price) + ' ' + esc(r.best.name) + (r.mine ? ' · your books: ' + fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : ' · not at your books') + '</div>' + nuFpBetBox(r) + '</article>';
+                '<div class="nu-sub" style="margin-top:4px">Books\' fair chance ' + (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%') + ' · Best: ' + fmtOdds((r.best || {}).price) + ' ' + esc((r.best || {}).name || '') + (r.mine ? ' · your books: ' + fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : ' · not at your books') + '</div>' + nuFpBetBox(r) + '</article>';
             }).join('') : '<div class="nu-empty">No NFL games in the next 6 hours with props posted yet. This fills in about 2–6 hours before kickoff.</div>') + '<details style="margin-top:12px"><summary style="cursor:pointer;color:#8B95A3;font-weight:600">Finished bets and logged picks</summary>' + nuFpResults(L, 'NFL') + '</details>';
         } else if (nuFpView === 'gaps') {
           var fpPlaced = {}; Object.keys(nuChecks()).forEach(function (k) { var c = nuChecks()[k]; if (k.indexOf('fp|') !== 0 || !c.placed_at) return; var q = k.slice(3).split('|'); fpPlaced[q[0] + '|' + q[1] + '|' + q[4]] = q[2]; });   // Dec 16: event|player|market -> side you already bet
           var rows = (d.rows || []).slice().filter(function (r) { var ps = fpPlaced[r.event_id + '|' + r.player + '|' + r.mk]; return r.gap > 0 && !nuFpGone(r, graded) && !(ps && ps !== r.side); })   // same-side bets you made stay in the list, grayed out; the opposite side is hidden
             .sort(function (a, b) { return (b.mine ? b.mine.edge : b.edge) - (a.mine ? a.mine.edge : a.edge); }).slice(0, 40);
-          var MN = nuFpMine(L), cardOf = function (r) {
+          var MN = { open: '', done: '' }; try { MN = nuFpMine(L); } catch (e) { console.log('fp mine', e); }
+          var safeCard = function (r) { try { return cardOf(r); } catch (e) { console.log('fp card', e); return ''; } };   // v10.16: one bad row never blanks the tab
+          var cardOf = function (r) {
             var t = nuFpWhen(r.commence_time);
             var placedNow = nuFpUserPlaced(r);
             return '<article class="nu-card done" style="margin-bottom:10px;' + (placedNow ? 'opacity:0.4;' : r.play_now ? 'background:#3A3410;border-color:#FFD166;' : '') + '"><div class="nu-meta"><span>NBA · ' + esc(t) + ' · ' + esc(r.team || '') + (r.play_now ? ' · <b style="color:#FFD166">PLAY NOW · ' + esc(r.stake || '') + ' · live ' + esc((r.checked_live || '').replace(/^[^:]*:\d\d [AP]M ET: /, '')) + '</b>' : nuFpIsBB(r) ? ' · <b style="color:#3DDC84">BET BUTTON</b>' + (r.priced_at ? ' · priced ' + new Date(r.priced_at).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) : '') : '') + '</span>' + nuFpEdgeTag(r.mine ? r.mine.edge : r.edge) + '</div>' +
               '<div class="nu-pick" style="font-size:19px">' + esc(r.player) + ' ' + esc(r.side) + ' ' + r.line + ' ' + esc(FP_STAT[r.stat] || r.stat) + '</div>' +
               '<div class="nu-game">' + esc(r.game) + '</div>' +
               '<div class="nu-sub" style="margin-top:6px">FantasyPros projects <b>' + r.proj + '</b> (' + (r.gap * 100).toFixed(0) + '% ' + (r.side === 'Over' ? 'above' : 'below') + ' the line) in ' + r.minutes + ' min · books\' fair chance ' + (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%') + ' vs FantasyPros-based ' + Math.round(r.p_model * 100) + '%</div>' +
-              '<div class="nu-sub" style="margin-top:4px">Best: ' + fmtOdds(r.best.price) + ' ' + esc(r.best.name) + (r.mine ? ' · your books: ' + fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : ' · not at your books') + '</div>' + (placedNow ? '<div style="margin-top:6px;font-weight:700;color:#3DDC84">✓ YOU ALREADY BET THIS — don\'t bet again</div>' : '') + (nuFpMakeBet(r) ? '<div class="nu-sub" style="margin-top:6px">Recommended <b>' + nuFpRecAt(r.rec_at || r.priced_at) + '</b></div>' : '') + nuFpMakeBet(r) + nuFpBetBox(r) + '</article>';
+              '<div class="nu-sub" style="margin-top:4px">Best: ' + fmtOdds((r.best || {}).price) + ' ' + esc((r.best || {}).name || '') + (r.mine ? ' · your books: ' + fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : ' · not at your books') + '</div>' + (placedNow ? '<div style="margin-top:6px;font-weight:700;color:#3DDC84">✓ YOU ALREADY BET THIS — don\'t bet again</div>' : '') + (nuFpMakeBet(r) ? '<div class="nu-sub" style="margin-top:6px">Recommended <b>' + nuFpRecAt(r.rec_at || r.priced_at) + '</b></div>' : '') + nuFpMakeBet(r) + nuFpBetBox(r) + '</article>';
           };
           // Dec 17 order: 1) bets to make  2) bets you made (collapsed)  3) found but not recommended  4) logged test picks (collapsed)
           var recR = rows.filter(function (r) { return !!nuFpMakeBet(r); }), restR = rows.filter(function (r) { return !nuFpMakeBet(r); });   // top = every prop that has a Make bet button, biggest model edge first
           var nDone = recR.filter(function (r) { return nuFpUserPlaced(r); }).length;
-          html = '<div style="font-weight:700;font-size:15px;margin-bottom:8px">Bets to make · ' + (recR.length - nDone) + (nDone ? ' <span style="color:#8B95A3;font-weight:400">(+ ' + nDone + ' you already bet, grayed out)</span>' : '') + '</div>' + (recR.length ? recR.map(cardOf).join('') : '<div class="nu-empty" style="margin-bottom:10px">No props meet the bet cut right now.</div>');
+          html = '<div style="font-weight:700;font-size:15px;margin-bottom:8px">Bets to make · ' + (recR.length - nDone) + (nDone ? ' <span style="color:#8B95A3;font-weight:400">(+ ' + nDone + ' you already bet, grayed out)</span>' : '') + '</div>' + (recR.length ? recR.map(safeCard).join('') : '<div class="nu-empty" style="margin-bottom:10px">No props meet the bet cut right now.</div>');
           html += (MN.open || MN.done ? '<details style="margin:12px 0"><summary style="cursor:pointer;color:#8B95A3;font-weight:600">Bets you made</summary>' + MN.open + (MN.done ? '<div style="margin-top:8px">' + MN.done + '</div>' : '') + '</details>' : '');
-          html += '<div style="font-weight:700;font-size:15px;margin:14px 0 8px">Found, not recommended · ' + restR.length + '</div><div class="nu-sub" style="font-size:15px;margin-bottom:8px">FantasyPros disagrees with the line, but the edge is too small or the line too short to bet.</div>' + (restR.length ? restR.map(cardOf).join('') : '<div class="nu-empty">None.</div>');
+          html += '<div style="font-weight:700;font-size:15px;margin:14px 0 8px">Found, not recommended · ' + restR.length + '</div><div class="nu-sub" style="font-size:15px;margin-bottom:8px">FantasyPros disagrees with the line, but the edge is too small or the line too short to bet.</div>' + (restR.length ? restR.map(safeCard).join('') : '<div class="nu-empty">None.</div>');
           html += '<details style="margin-top:12px"><summary style="cursor:pointer;color:#8B95A3;font-weight:600">Logged test picks and results</summary>' + nuFpResults(L, 'NBA') + '</details>';
         } else {
           var items = (d.news || []).filter(function (n) { return nuFpView === 'news' || n.injury; });
@@ -3410,9 +3471,8 @@
       }
       function nuOpenSheet(i) {
         var x = typeof i === 'object' ? i : nuList[i]; if (!x) return; nuSheetIdx = typeof i === 'object' ? -1 : i;
-        var stake = nuUnit() * (x.stakeU || (x.tier === 'Bet' ? 1 : 0.5)), bn = nuBookName(x.book);
         // Dec 18 (user request): the button says the size to bet, e.g. "Make ½ bet ($10) on DraftKings".
-        var su = Number(x.stakeU || (x.tier === 'Bet' ? 1 : 0.5)), betWord = (su === 0.5 ? '½ bet' : su === 1 ? 'full bet' : (Math.round(su * 100) / 100) + 'u bet') + ' ($' + (Math.round(stake * 100) / 100) + ')';
+        var su = nuStakeU(Number(x.stakeU) > 0 ? x.stakeU : (x.tier === 'Bet' ? 1 : 0.5)), stake = nuUnit() * su, bn = nuBookName(x.book), betWord = nuBetWord(su);
         // Only DraftKings/FanDuel links put the bet in the slip; Fanatics (and any home-page link) just opens the app.
         var slip = !!x.link && x.book !== 'fanatics' && !/onelink\.me|sportsbook\.fanatics\.com\/?$/.test(x.link);
         var teams = String(x.game || '').split(' @ '), pickTeam = /^(Over|Under) /.test(x.pick) ? (teams[1] || x.game) : String(x.pick).replace(/ ML$| to win$| [+-]\d+(\.\d+)?$/, '');
@@ -3421,7 +3481,11 @@
           : '<a class="nu-big" id="nuGoBook" data-copy="' + esc(pickTeam) + '" href="' + esc(x.link || NU_HOME[x.book] || '#') + '" target="_blank" rel="noopener noreferrer">Open ' + esc(bn) + ' · ' + betWord + ' · copies "' + esc(pickTeam) + '"</a>';
         var alts = (x.alts || []).filter(function (a) { return a && a.book !== x.book; }).map(function (a) {
           var diff = isNum(a.line) && isNum(x.baseLine) && Math.abs(a.line - x.baseLine) > 0.01;   // a different number is a different bet: say so
-          var t = esc(nuBookName(a.book) + ' ' + fmtOdds(a.odds)) + (diff ? ' <small style="opacity:.75">at ' + esc((a.line > 0 ? '+' : '') + a.line) + '</small>' : '');
+          // v10.16: a total is "Over 145.5", never "+145.5" (that reads like a spread)
+          var isTot = x.mk === 't' || /^(Over|Under) /.test(String(x.pick || ''));
+          var ouWord = isTot ? (/^Under /.test(String(x.pick || '')) || x.side === 'under' ? 'Under ' : 'Over ') : '';
+          var lineTxt = isTot ? ouWord + Number(a.line) : (Number(a.line) > 0 ? '+' : '') + Number(a.line);
+          var t = esc(nuBookName(a.book) + ' ' + fmtOdds(a.odds)) + (diff ? ' <small style="opacity:.75">' + (isTot ? '' : 'at ') + esc(lineTxt) + '</small>' : '');
           return a.link ? '<a href="' + esc(a.link) + '" target="_blank" rel="noopener noreferrer">' + t + '</a>' : '<span>' + t + '</span>';
         });
         $('nuSheet').innerHTML = '<div class="nu-grab" aria-hidden="true"></div>' +
@@ -3459,7 +3523,7 @@
       function nuAutoPop() {
         if (!S.autoPop || !nuOn() || document.body.classList.contains('nu-open') || !$('nuVPicks').classList.contains('on')) return;
         var seen = {}; try { seen = JSON.parse(localStorage.getItem('nu_seen') || '{}') || {}; } catch (e) {}
-        var today = todayEst(); if (seen.d !== today) seen = { d: today, k: {} };
+        var today = 'd' + Math.round(nuDayStart() / 3600e3); if (seen.d !== today || !seen.k) seen = { d: today, k: (seen.d === todayEst() && seen.k) || {} };   // betting day starts 1:00 AM ET (v10.16); old date-keyed list carried over once
         var idx = -1;
         nuList.forEach(function (x, i) { if (x.tier === 'Bet' && !x.started && !seen.k[x.key] && idx === -1) idx = i; });
         nuList.forEach(function (x) { seen.k[x.key] = 1; });
@@ -3476,9 +3540,10 @@
         document.querySelectorAll('[data-nu]').forEach(function (o) { o.classList.toggle('on', o.getAttribute('data-nu') === 'nuVPicks'); });
         document.querySelectorAll('.nu-view').forEach(function (v) { v.classList.toggle('on', v.id === 'nuVPicks'); });
         nuOpenSheet({ src: 'ev', tier: 'Bet', league: d.l || '', when: d.t ? etTime(d.t) : '', start: d.t, pick: d.s, game: d.g || '', price: Number(d.p), book: d.b || '',
-          edge: Number(d.e) || 0, fair: Number(d.f), link: d.u || null, alts: (d.a || []).map(function (a) { return { book: a[0], odds: a[1], link: null }; }), est: true });
+          edge: Number(d.e) || 0, fair: Number(d.f), link: d.u || null, alts: (d.a || []).map(function (a) { return { book: a[0], odds: a[1], link: null }; }), est: true,
+          key: d.k ? 'ev|' + d.k : null, stakeU: isNum(d.su) && Number(d.su) > 0 ? Number(d.su) : d.sm ? 0.5 : 1, small: !!d.sm });   // v10.16: the alert's size (½ bet) reaches the button
         try { localStorage.setItem('nu_pending', JSON.stringify({ d: d, at: Date.now() })); } catch (e) {}
-        nuRenderSafe(); setTimeout(nuLoadEv, 5000); setTimeout(nuLoadEv, 20000); setTimeout(nuLoadEv, 60000);
+        nuRenderSafe(); setTimeout(function () { nuLoadEv(true); }, 20000);   // one forced follow-up (skips the read-only 4-min wait; saves GitHub's 60/hour limit)
         try { var seen = JSON.parse(localStorage.getItem('nu_seen') || '{}') || {}; if (seen.k && d.k) { seen.k['ev|' + d.k] = 1; localStorage.setItem('nu_seen', JSON.stringify(seen)); } } catch (e) {}
         return true;
       }
@@ -3502,10 +3567,11 @@
       function nuCacheSave() {
         try { localStorage.setItem('nu_ev_cache', JSON.stringify({ ev: state.nuEv, pin: state.nuPin, pass: state.nuPass, hb: state.nuHb })); } catch (e) {}
       }
-      async function nuLoadEv() {
+      async function nuLoadEv(force) {
+        try { nuPushIfDirty(); } catch (e) {}                                     // a checkmark that failed to reach GitHub earlier: try again now
         if (!S.evMode) return;
         if (!S.githubPat) {                                                       // read-only (e.g. an alert opened in Safari): GitHub allows ~60 reads/hour without a token
-          if (Date.now() - (nuLoadEv.lastRO || 0) < 4 * 60e3 && state.nuEv) return;
+          if (force !== true && Date.now() - (nuLoadEv.lastRO || 0) < 4 * 60e3 && state.nuEv) return;
           nuLoadEv.lastRO = Date.now();
         }
         if (nuLoading) return nuLoading;
@@ -3523,9 +3589,9 @@
           if (res[10]) { state.nuBonus = res[10]; try { nuRenderBonus(); } catch (e) {} }
           if (!fresh && state.nuEv) { nuRenderSafe(); nuPullChecks(); return; }   // nothing changed on GitHub: no parsing or saving, just refresh the clock text
           try { nuRenderFp(); } catch (e) {}
-          if (res[0] !== undefined) state.nuEv = res[0] || { picks: [] };
-          if (res[1] !== undefined) state.nuPin = res[1];
-          if (res[2] !== undefined) state.nuPass = res[2];
+          if (res[0] && Array.isArray(res[0].picks)) state.nuEv = res[0]; else if (res[0] === null && !state.nuEv) state.nuEv = { picks: [] };   // null = file not on GitHub (404)
+          if (res[1] && Array.isArray(res[1].picks)) state.nuPin = res[1];
+          if (res[2] && Array.isArray(res[2].picks)) state.nuPass = res[2];
           if (res[3] !== undefined && res[3]) state.nuHb = res[3];
           nuCacheSave(); nuRenderSafe();                         // scanner numbers on screen now
           nuPullChecks();

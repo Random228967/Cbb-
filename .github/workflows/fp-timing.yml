@@ -6,7 +6,7 @@ on:
     - cron: '0 17 * * *'    # ~12:00 PM ET
     - cron: '0 20 * * *'    # ~3:00 PM ET
     - cron: '0 23 * * *'    # ~6:00 PM ET
-    - cron: '25 9 * * *'    # ~4:25 AM ET grade
+    - cron: '18 8 * * *'    # ~3:18 AM EST / 4:18 AM EDT grade. # Dec 18 fix: 08:xx UTC = before the 4:55 AM ET research run in both EST and EDT
   workflow_dispatch:
     inputs:
       mode: { description: 'snap or grade', required: true, default: 'snap' }
@@ -25,14 +25,16 @@ jobs:
         env:
           FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          MODE: ${{ inputs.mode || (github.event.schedule == '25 9 * * *' && 'grade' || 'snap') }}
+          MODE: ${{ inputs.mode || (github.event.schedule == '18 8 * * *' && 'grade' || 'snap') }}
         run: node auto/fp_timing.mjs
       - name: Save
         run: |
           git config user.name "fp-timing" && git config user.email "actions@users.noreply.github.com"
-          for i in 1 2 3 4 5; do
+          ok=0   # Dec 18 fix: 8 attempts, and fail loudly if the push never lands (was: silent data loss, green check)
+          for i in 1 2 3 4 5 6 7 8; do
             cp fp_timing.json /tmp/t.json
             git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/t.json fp_timing.json
             git add fp_timing.json; (git commit -q -m "FP timing test" || exit 0)
-            git push -q origin HEAD:main && break; sleep $((RANDOM % 20 + 5))
+            git push -q origin HEAD:main && { ok=1; break; }; sleep $((RANDOM % 20 + 5))
           done
+          [ $ok = 1 ] || { echo "::error::push to main failed after 8 attempts; this run's results were NOT saved"; exit 1; }

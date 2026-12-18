@@ -15,22 +15,27 @@ const pn = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ
 const etDay = (t = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(t);
 const etHM = () => new Intl.DateTimeFormat('en-GB', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit' }).format(new Date());
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } };
+// Dec 18 fix: network/JSON errors no longer abort the run (credits already spent would go unrecorded and caps re-spent)
+const safeFetch = async (u) => { try { const r = await fetch(u); const rem = r.headers.get('x-requests-remaining'); let j = null; try { j = await r.json(); } catch (e) { /* not JSON */ } return { ok: r.ok, status: r.status, j, rem: rem == null ? null : Number(rem), last: Number(r.headers.get('x-requests-last') || 0) }; } catch (e) { console.log('fetch failed', u.split('?')[0], String(e).slice(0, 80)); return { ok: false, status: 0, j: null, rem: null, last: 0 }; } };
+const getJson = async (u) => { const r = await safeFetch(u); return r.ok ? r.j : null; };
 const T = read('fp_timing.json', { note: 'Paper test only: best time of day to take NBA props. Never bets.', credits: {}, games: {}, rows: [] });
 const probOver = (mu, line, k) => { const sd = Math.sqrt(k * Math.max(mu, 0.3) + (0.15 * mu) ** 2); return Number.isInteger(line) ? { over: 1 - Phi((line + 0.5 - mu) / sd), under: Phi((line - 0.5 - mu) / sd) } : { over: 1 - Phi((line - mu) / sd), under: Phi((line - mu) / sd) }; };
 const day = etDay(); T.credits[day] ||= 0;
 if (MODE === 'snap') {
-  const proj = await (await fetch(`https://api.fantasypros.com/public/v2/json/nba/${new Date().getFullYear() - (new Date().getMonth() >= 8 ? 0 : 1)}/projections?type=daily`, { headers: { 'x-api-key': FPK } })).json();
+  let proj = null; try { const pr = await fetch(`https://api.fantasypros.com/public/v2/json/nba/${new Date().getFullYear() - (new Date().getMonth() >= 8 ? 0 : 1)}/projections?type=daily`, { headers: { 'x-api-key': FPK } }); proj = pr.ok ? await pr.json() : null; } catch (e) { proj = null; }   // Dec 18 fix: safe
+  proj = proj || {};
   const P = new Map(); for (const p of proj.player || []) P.set(pn(p.name), p);
-  const ev = await (await fetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events?apiKey=${OAK}`)).json();
+  const evR = await safeFetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events?apiKey=${OAK}`), ev = evR.j;
   const today = (Array.isArray(ev) ? ev : []).filter((g) => etDay(new Date(g.commence_time)) === day).sort((a, b) => a.commence_time.localeCompare(b.commence_time));
   const chosen = (T.games[day] ||= today.slice(0, GAMES).map((g) => g.id));   // the same 2 games all day
-  const label = etHM(); let left = null, n = 0;
+  const label = etHM(); let left = evR.rem, n = 0;   // Dec 18 fix: seeded from the free events call
+  if ((proj.player || []).length < 50) { console.log('timing: projections missing; no snapshot this run'); today.length = 0; }
   for (const g of today.filter((x) => chosen.includes(x.id))) {
     if (new Date(g.commence_time).getTime() < Date.now() + 10 * 60e3) continue;   // started or about to
     if (T.credits[day] + 4 > DAY_CAP || (left != null && left < FLOOR)) { console.log('timing: budget stop'); break; }
-    const r = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events/${g.id}/odds?apiKey=${OAK}&bookmakers=${BOOKS}&markets=${Object.keys(MK).join(',')}&oddsFormat=american`);
-    left = Number(r.headers.get('x-requests-remaining')); T.credits[day] += Number(r.headers.get('x-requests-last') || 0); if (!r.ok) continue;
-    const j = await r.json();
+    const r = await safeFetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events/${g.id}/odds?apiKey=${OAK}&bookmakers=${BOOKS}&markets=${Object.keys(MK).join(',')}&oddsFormat=american`);
+    left = r.rem ?? 0; T.credits[day] += r.last; if (!r.ok || !r.j) continue;
+    const j = r.j;
     for (const [mkey, [field, , k]] of Object.entries(MK)) {
       const by = {};
       for (const B of j.bookmakers || []) { const m = (B.markets || []).find((x) => x.key === mkey); if (!m) continue; for (const o of m.outcomes || []) if (o.point != null) ((((by[o.description] ||= {})[o.point]) ||= {})[B.key] ||= {})[o.name] = o.price; }
@@ -53,8 +58,8 @@ if (MODE === 'snap') {
 if (MODE === 'grade') {
   const open = T.rows.filter((r) => r.status === 'OPEN' && new Date(r.commence_time).getTime() < Date.now() - 3.5 * 3600e3), stats = {};
   for (const d of [...new Set(open.map((r) => etDay(new Date(r.commence_time)).replace(/-/g, '')))]) {
-    const sb = await (await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=${d}`)).json();
-    for (const e of sb.events || []) { if (!e.competitions?.[0]?.status?.type?.completed) continue; const s = await (await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=${e.id}`)).json();
+    const sb = await getJson(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=${d}`) || {};
+    for (const e of sb.events || []) { if (!e.competitions?.[0]?.status?.type?.completed) continue; const s = await getJson(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=${e.id}`) || {};
       for (const team of s.boxscore?.players || []) for (const grp of team.statistics || []) { const lab = grp.labels || []; for (const a of grp.athletes || []) { if (!a.stats?.length) continue; const v = (k) => { const i = lab.indexOf(k); return i < 0 ? null : a.stats[i]; };
         stats[`${d}|${pn(a.athlete?.displayName)}`] = { PTS: Number(v('PTS')), REB: Number(v('REB')), AST: Number(v('AST')), '3PT': v('3PT') ? Number(String(v('3PT')).split('-')[0]) : null }; } } }
   }

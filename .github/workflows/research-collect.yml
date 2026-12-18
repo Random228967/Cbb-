@@ -34,8 +34,11 @@ jobs:
           git clone --depth 1 --branch odds-data "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" data
           cd data
           git config user.name "research-collector"; git config user.email "actions@users.noreply.github.com"
-          for i in 1 2 3 4 5 6; do
-            cp -r ../out/. . && git add -A && (git commit -q -m "research ${{ inputs.sport }} ${{ inputs.start }}-${{ inputs.end }}" || true)
-            git push -q origin HEAD:odds-data && break
+          ok=0
+          for i in 1 2 3 4 5 6 7 8; do
+            # Dec 18 fix: merge into the month files (by game id) instead of overwriting them with this run's partial range
+            MERGE_INTO=. OUT=../out node ../app/auto/research_collect.mjs && git add -A && (git commit -q -m "research ${{ inputs.sport }} ${{ inputs.start }}-${{ inputs.end }}" || true)
+            git push -q origin HEAD:odds-data && { ok=1; break; }
             sleep $((RANDOM % 20 + 5)); git fetch -q origin odds-data && git reset -q --hard origin/odds-data
           done
+          [ $ok = 1 ] || { echo "::error::push to odds-data failed after 8 attempts; research data NOT saved"; exit 1; }
