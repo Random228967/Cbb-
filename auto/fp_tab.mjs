@@ -155,7 +155,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
   led.credits_nfl = led.credits_nfl || {}; led.credits_nfl[day] = led.credits_nfl[day] || 0;
   const nflR = OAK ? await safeFetch(`https://api.the-odds-api.com/v4/sports/americanfootball_nfl/events?apiKey=${OAK}`) : { j: [] };   // Dec 18 fix: safe + seeds left
   const nflEv = nflR.j; if (nflR.rem != null) left = nflR.rem;
-  const nflGames = (Array.isArray(nflEv) ? nflEv : []).filter((g) => { const t = new Date(g.commence_time).getTime(); return t > Date.now() + 15 * 60e3 && t < Date.now() + 9 * 3600e3; });
+  const nflGames = (Array.isArray(nflEv) ? nflEv : []).filter((g) => { const t = new Date(g.commence_time).getTime(); return t > Date.now() + 15 * 60e3 && t < Date.now() + Number(env.FP_NFL_HOURS || 9) * 3600e3; });   // Dec 18: morning run passes 16
   if (nflGames.length) {
     const yr = new Date().getFullYear() - (new Date().getMonth() >= 6 ? 0 : 1);
     await sleep(2000); const ex = await fpGet(`/nfl/${yr}/rankings/experts?type=weekly`);
