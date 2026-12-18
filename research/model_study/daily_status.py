@@ -88,7 +88,7 @@ try:
             g, sw = _C.find(p); f = _C.fair_close(p, g, sw) if g else None
             if f is None: continue
             k = 'verified (alerted)' if p.get('alerted_at') else ('not offered / blocked' if p.get('bet_block') else 'other')
-            _out.setdefault(k, []).append(f * _C.dec(float(p['price'])) - 1)
+            _out.setdefault(k, []).append(f * _C.dec(_C.gprice(p)) - 1)
         for k, v in _out.items(): print(f"AGREE true-close CLV, {k:22s}: n={len(v):3d} mean {sum(v)/len(v):+.3f} beat close {sum(x > 0 for x in v)/len(v):.0%}")
 except Exception as e:
     print('true-close CLV check skipped:', e)

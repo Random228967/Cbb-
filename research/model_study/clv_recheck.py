@@ -59,6 +59,11 @@ def fair_close(p, g, swap):
         if sl is None or abs(d) > 3 + 1e-9: return None
         po = po - sl * d
     return po if side == 'over' else 1 - po
+def gprice(p):
+    # the price the pick is graded at: your bet slip for real bets, the live-checked price for test books, else the logged price
+    if p.get('bet') and isinstance(p.get('slip_price'), (int, float)): return float(p['slip_price'])
+    if p.get('engine') == 'test-books' and isinstance(p.get('live_price'), (int, float)): return float(p['live_price'])
+    return float(p['price'])
 def run(file, filt=lambda p: True, label=None):
     ps = [p for p in json.load(open(file))['picks'] if p.get('status') in ('WIN', 'LOSS', 'PUSH') and filt(p)]
     old, new, n_nf = [], [], 0
@@ -67,7 +72,7 @@ def run(file, filt=lambda p: True, label=None):
         if g is None: n_nf += 1; continue
         f = fair_close(p, g, sw)
         if f is None: continue
-        new.append(f * dec(float(p['price'])) - 1)
+        new.append(f * dec(gprice(p)) - 1)
         old.append(p['pin_clv_ev'] if isinstance(p.get('pin_clv_ev'), (int, float)) else np.nan)
         p['_clv2'] = new[-1]
     o = np.array(old, float); n = np.array(new, float)

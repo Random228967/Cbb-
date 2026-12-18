@@ -70,7 +70,7 @@ for file, lab in [('ev_ledger.json', None), ('ev_pin_ledger.json', 'pin-led'), (
         if fc is None: continue
         bst, bnever = book_static(p, lt)
         out.append(dict(book_static=bst, book_never=bnever, led=lab or ('AGREE' if p.get('agree_rule') else 'shadow'), book=p['book'], mk=p['mk'], static=static, never=last_change is None,
-                        clv=fc * C.dec(float(p['price'])) - 1, alerted=bool(p.get('alerted_at')), st=p['status'], pnl=p.get('pnl')))
+                        clv=fc * C.dec(C.gprice(p)) - 1, alerted=bool(p.get('alerted_at')), st=p['status'], pnl=p.get('pnl')))
 D = pd.DataFrame(out)
 print('picks with tick coverage + archive close:', len(D)); print(D.groupby('led').size().to_dict())
 for cut in (60, 120):
