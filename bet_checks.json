@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T14:25:07.477Z",
+ "updated_at": "2026-12-18T14:25:12.936Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1228,6 +1228,18 @@
    "matchup": "Southern University Jaguars @ Pacific Tigers",
    "commence_time": "2026-12-19T04:00:00.000Z",
    "pick_id": "ev_NCAAB_an298313_t_over"
+  },
+  "ev|NCAAB_an301821_t_over": {
+   "missing_at": "2026-12-18T14:25:11.537Z",
+   "updated_at": "2026-12-18T14:25:11.537Z",
+   "selection": "Over 153.5",
+   "book": "fanduel",
+   "price": -115,
+   "line": 153.5,
+   "league": "NCAAB",
+   "matchup": "Northern Iowa Panthers @ Southern Illinois Salukis",
+   "commence_time": "2026-12-19T01:00:00.000Z",
+   "pick_id": "ev_NCAAB_an301821_t_over"
   }
  }
 }
