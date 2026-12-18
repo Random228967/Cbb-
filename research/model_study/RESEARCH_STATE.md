@@ -24,6 +24,19 @@ prices from Action Network dropped (stale).
 - research/model_study/audit_ledgers.py re-grades every graded pick from its stored score/stat: 0 errors (2 test-book rows graded at the
   live-checked price, as designed). Run it each run.
 
+## Bug sweep Dec 18 (user-requested full review; 3 reviewers + fixes, all verified with live runs)
+- Scanner: cross-source duplicate guard (crossDup), field-level merge on save, pre-alert dedupe, small bets need Pinnacle feed ok, bets
+  need Pinnacle seen THIS pass, notify.json read live each pass, 3-min live-check cache, closest-start matching, AN spread side check,
+  no voids on feed failure / for real bets, grading falls back to the other source. Scan-now pass after: 121 NCAAB games, saves OK.
+- Jobs: fp_tab no-projection guard + safe fetches + injury filter fix + alias names + REVIEW instead of VOID for your placed props;
+  live_tests accent fix, wind bet only on a real DK price, bets only once the alert is sent (+ retry if outside hours); deriv void 72 h;
+  saves retry 8x and fail loudly; morning grade crons moved to 08:0x UTC (DST-safe); cfp promo expiry; weekend early NFL props scan.
+- App v10.16.0: GitHub errors no longer blank the bet list; alert links carry the ½ stake; checkmark sync race fixed + retry; per-section
+  error isolation; Over/Under shown on alt lines; shared bet-size wording.
+- KNOWN, NOT YET FIXED (next runs): ledgers + git history grow forever (archive graded picks > 30 days, skip unchanged PUTs); Kelly
+  day-cap undercount (matters after 300 graded bets); out-of-band ledger edits can be overwritten by job saves (use an overrides file);
+  app ledger.json sha race (old CBB tab); 'REVIEW' status shows as a plain tag; older one-off workflows still use the old push loop.
+
 ## Live and real-money (Dec 18)
 - Real bets 7-4 +1.88u. TRUE-CLOSE CLV (clv_recheck.py): verified/alerted AGREE n=7 -5.0% (DK -8.5% n=3, FD -4.0% n=3); not-offered
   AGREE n=31 +3.9% (phantom). 4 real bets flagged "line wasn't there". Volume: ~1 verified DK/FD AGREE alert/day.
