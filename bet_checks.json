@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T14:25:12.936Z",
+ "updated_at": "2026-12-18T14:55:15.783Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1240,6 +1240,39 @@
    "matchup": "Northern Iowa Panthers @ Southern Illinois Salukis",
    "commence_time": "2026-12-19T01:00:00.000Z",
    "pick_id": "ev_NCAAB_an301821_t_over"
+  },
+  "fp|337a082604acb078e9485c194fca3c0f|Andrew Wiggins|Over|6.5|player_points": {
+   "placed_at": "2026-12-18T14:55:14.408Z",
+   "updated_at": "2026-12-18T14:55:14.408Z",
+   "row": {
+    "event_id": "337a082604acb078e9485c194fca3c0f",
+    "game": "Los Angeles Clippers @ Miami Heat",
+    "commence_time": "2026-12-19T00:10:00Z",
+    "player": "Andrew Wiggins",
+    "team": "MIA",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 6.5,
+    "side": "Over",
+    "proj": 13,
+    "edge": 0.601,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -120,
+     "edge": 0.601,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635088387&selectionId=12257194"
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -120,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635088387&selectionId=12257194"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 20
   }
  }
 }
