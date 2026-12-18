@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T23:14:53.090Z",
+ "updated_at": "2026-12-18T23:15:02.463Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1854,6 +1854,39 @@
      "name": "DraftKings",
      "price": -106,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398552755%232409328001_13L42648Q1-23932598Q20"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 25
+  },
+  "fp|337a082604acb078e9485c194fca3c0f|Isaiah Jackson|Over|6.5|player_points": {
+   "placed_at": "2026-12-18T23:15:01.090Z",
+   "updated_at": "2026-12-18T23:15:01.090Z",
+   "row": {
+    "event_id": "337a082604acb078e9485c194fca3c0f",
+    "game": "Los Angeles Clippers @ Miami Heat",
+    "commence_time": "2026-12-19T01:10:00Z",
+    "player": "Isaiah Jackson",
+    "team": "LAC",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 6.5,
+    "side": "Over",
+    "proj": 10,
+    "edge": 0.538,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 102,
+     "edge": 0.538,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398538348%232409197027_13L42648Q1-1554373190Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 102,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398538348%232409197027_13L42648Q1-1554373190Q20"
     }
    },
    "stake_u": 1,
