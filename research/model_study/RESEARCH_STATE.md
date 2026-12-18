@@ -66,7 +66,7 @@ prices from Action Network dropped (stale).
 - 1.5 was a judgment call, not a data cut. Data (17 spread/total picks with a Pinnacle close): gap 0-1 n=6 +3.3% CLV; 1-1.5 n=2 +3.3%; 2.0 n=9 -0.4%. Too small to set a cutoff, and it conflicts with the Dec 10 backtest (1-2 pts = profitable), which is unrechecked.
 - daily_status.py now prints "LINE-GAP BAND" lines each run. Revisit when every band with n>=30 has a true-close CLV. Also recheck the Dec 10 backtest.
 - Missouri State +31.5 (Dec 18, FanDuel -120): the only book at 31.5; the rest at 29.5. Its edge was the line gap, DK at 29.5 was -6.4% EV. Pinnacle close fair (0.559) was recorded on the same line, so it is not an independent check.
-- Open: why the "Also" line did not show "at +29.5" on that card (app rule says it should). Not yet traced.
+- FIXED Dec 18 (app v10.17.1): the alert-opened card lost the alt lines. The alert link carried alt prices but not lines, so "Also" showed no "at +29.5". Scanner now sends each alt line and the pick line (ln) in the alert link (display only; no betting logic changed). Old alerts already sent keep the old display.
 
 ## PENDING PROPOSALS (need the user's yes)
 - P1 APPROVED + LIVE Dec 15 ~12:07 UTC (commit d40e930): auto/ev_scan.mjs effD() removes the (-0.5,+0.5) band when translating

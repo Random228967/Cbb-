@@ -626,7 +626,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.17.0';
+      var BUILD_VERSION = 'v10.17.1';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -3592,7 +3592,7 @@
         document.querySelectorAll('[data-nu]').forEach(function (o) { o.classList.toggle('on', o.getAttribute('data-nu') === 'nuVPicks'); });
         document.querySelectorAll('.nu-view').forEach(function (v) { v.classList.toggle('on', v.id === 'nuVPicks'); });
         nuOpenSheet({ src: 'ev', tier: 'Bet', league: d.l || '', when: d.t ? etTime(d.t) : '', start: d.t, pick: d.s, game: d.g || '', price: Number(d.p), book: d.b || '',
-          edge: Number(d.e) || 0, fair: Number(d.f), link: d.u || null, alts: (d.a || []).map(function (a) { return { book: a[0], odds: a[1], link: null }; }), est: true,
+          edge: Number(d.e) || 0, fair: Number(d.f), link: d.u || null, baseLine: isNum(d.ln) ? Number(d.ln) : null, mk: /^(Over|Under) /.test(String(d.s || '')) ? 't' : (isNum(d.ln) ? 's' : ''), alts: (d.a || []).map(function (a) { return { book: a[0], odds: a[1], line: isNum(a[2]) ? Number(a[2]) : null, link: null }; }), est: true,
           key: d.k ? 'ev|' + d.k : null, stakeU: isNum(d.su) && Number(d.su) > 0 ? Number(d.su) : d.sm ? 0.5 : 1, small: !!d.sm });   // v10.16: the alert's size (½ bet) reaches the button
         try { localStorage.setItem('nu_pending', JSON.stringify({ d: d, at: Date.now() })); } catch (e) {}
         nuRenderSafe(); setTimeout(function () { nuLoadEv(true); }, 20000);   // one forced follow-up (skips the read-only 4-min wait; saves GitHub's 60/hour limit)
