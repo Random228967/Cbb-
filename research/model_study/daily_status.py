@@ -101,3 +101,16 @@ try:
             print(f"25-ALERT RULE: {len(_r)}/25 verified DK/FD AGREE alerts, true-close CLV {m:+.3f}" + ("  -> RULE TRIGGERED: set auto/notify.json agree_alerts='paused' and tell the user" if len(_r) >= 25 and m < 0 else ""))
 except Exception as e:
     print('true-close CLV check skipped:', e)
+
+# Line-gap bands (Dec 18 decision): research-only. Live guard stays at 2.0 pts until this shows a real difference.
+try:
+    _gb = {}
+    for _p in ev:
+        if _p.get('mk') not in ('s', 't') or _p.get('line_gap') is None or _p.get('pin_close_fair') is None or _p.get('price') is None: continue
+        _g = float(_p['line_gap']); _k = '0-1' if _g <= 1 else ('1-1.5' if _g <= 1.5 else ('1.5-2' if _g < 2 else ('2' if _g == 2 else '>2')))
+        _gb.setdefault(_k, []).append(_p['pin_close_fair'] * (1 + (_p['price'] / 100 if _p['price'] > 0 else 100 / -_p['price'])) - 1)
+    for _k in ['0-1', '1-1.5', '1.5-2', '2', '>2']:
+        _v = _gb.get(_k, [])
+        if _v: print(f"LINE-GAP BAND {_k:>6}: n={len(_v):3d} CLV vs Pinnacle close {100*sum(_v)/len(_v):+.1f}% (need n>=30 per band before any rule change)")
+except Exception as _e:
+    print('line-gap band report skipped:', _e)
