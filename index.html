@@ -3665,7 +3665,7 @@
             var today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
             if (today !== ONE_OFF.day || !state.nuFp || !state.nuFp.rows) return;
             state.nuFp.rows.forEach(function (r) {
-              var hit = ONE_OFF.picks.filter(function (p) { return p.player === r.player && p.side === r.side && Number(p.line) === Number(r.line) && p.stat === r.stat; })[0];
+              var hit = ONE_OFF.picks.filter(function (p) { return p.player === r.player && p.side === r.side && Number(p.line) === Number(r.line) && (p.stat === r.mk || p.stat === r.stat); })[0];
               if (!hit) return;
               r.bet_state = (r.bet_state === 'out') ? r.bet_state : 'now';
               r.note = 'One-time pick for today: $' + hit.stake + ' on ' + (hit.book === 'fanatics' ? 'Fanatics' : 'DraftKings') + '.';
