@@ -140,7 +140,27 @@
    "close_price": -105,
    "clv_ev": -0.0855,
    "graded_at": "2026-12-18T09:52:37.303Z"
+  },
+  {
+   "pick_id": "nhl_goalie_401891810",
+   "test": "nhl_goalie",
+   "sport": "NHL",
+   "event_id": "401891810",
+   "game": "Chicago Blackhawks @ Ottawa Senators",
+   "commence_time": "2026-12-18T18:00Z",
+   "selection": "Ottawa Senators ML",
+   "side": "home",
+   "price": -375,
+   "book": "DraftKings",
+   "pin_fair": 0.7611,
+   "pin_ev": -0.036,
+   "starter_src": "espn/espn",
+   "backup_goalie": "Drew Commesso (4 of 34 starts)",
+   "other_goalie": "Linus Ullmark (21 of 36 starts)",
+   "logged_at": "2026-12-18T14:14:46.440Z",
+   "status": "OPEN",
+   "pnl": 0
   }
  ],
- "updated_at": "2026-12-18T09:52:37.303Z"
+ "updated_at": "2026-12-18T14:14:46.440Z"
 }
