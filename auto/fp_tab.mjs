@@ -99,6 +99,8 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     // earlier rows for games already fetched; before this, a run that hit the cap wrote an empty list and the tab went blank.
     led.fp_fetched = led.fp_fetched || {}; for (const d of Object.keys(led.fp_fetched)) if (d < day) delete led.fp_fetched[d];
     const done = (led.fp_fetched[day] ||= []);
+    // Dec 18: rows priced before the per-book buttons existed have no books3. Re-fetch those games once (until each row is rebuilt with books3).
+    if (!EARLY) { const stale = new Set(prior.filter((r) => r.sport === 'NBA' && !r.books3).map((r) => r.event_id)); for (let i = done.length - 1; i >= 0; i--) if (stale.has(done[i])) done.splice(i, 1); }
     // Dec 16: a 6:50 AM EARLY preview scan looks 18h ahead so tonight's slate shows up in the morning. Its rows are tagged early and are
     // never logged as test picks (stale lines); the regular scans re-fetch each game once within 10h of tip, which replaces them.
     const early = (led.fp_early ||= {}); for (const d of Object.keys(early)) if (d < day) delete early[d];
