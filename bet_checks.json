@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T15:32:58.714Z",
+ "updated_at": "2026-12-18T18:28:49.934Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1570,6 +1570,18 @@
    },
    "stake_u": 1,
    "stake_usd": 20
+  },
+  "ev|NCAAB_an298329_s_home": {
+   "missing_at": "2026-12-18T18:28:48.525Z",
+   "updated_at": "2026-12-18T18:28:48.525Z",
+   "selection": "Missouri State Bears +31.5",
+   "book": "fanduel",
+   "price": -120,
+   "line": 31.5,
+   "league": "NCAAB",
+   "matchup": "Iowa State Cyclones @ Missouri State Bears",
+   "commence_time": "2026-12-19T02:30:00.000Z",
+   "pick_id": "ev_NCAAB_an298329_s_home"
   }
  }
 }
