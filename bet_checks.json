@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T15:30:56.307Z",
+ "updated_at": "2026-12-18T15:31:13.873Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1500,6 +1500,39 @@
      "name": "DraftKings",
      "price": 107,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398549899%232409015590_13L42648Q1-150170292Q20"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 20
+  },
+  "fp|a62f407f6e1208dcff81d624346911e9|Ajay Mitchell|Under|16.5|player_points": {
+   "placed_at": "2026-12-18T15:31:12.496Z",
+   "updated_at": "2026-12-18T15:31:12.496Z",
+   "row": {
+    "event_id": "a62f407f6e1208dcff81d624346911e9",
+    "game": "Oklahoma City Thunder @ Charlotte Hornets",
+    "commence_time": "2026-12-19T00:10:00Z",
+    "player": "Ajay Mitchell",
+    "team": "OKC",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 16.5,
+    "side": "Under",
+    "proj": 12,
+    "edge": 0.576,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -102,
+     "edge": 0.576,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635080276&selectionId=53679062"
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -102,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635080276&selectionId=53679062"
     }
    },
    "stake_u": 1,
