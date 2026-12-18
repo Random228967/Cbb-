@@ -38,7 +38,7 @@ const SPORTS = {
 };
 const PAGES = { s: '', m: 'money-line/full-game/', t: 'totals/full-game/' };
 const UA = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', accept: 'text/html' };
-// Prefer DraftKings/FanDuel over Fanatics when they have the same line within 1% of the edge: their bets come with a one-tap bet-slip link (Fanatics can't).
+// Prefer DraftKings/FanDuel over Fanatics when they have the same line within 1% of the edge (their feed prices are more reliable; Fanatics slip links do exist, Dec 18).
 const preferLinkable = (list) => {
   const ok = list.sort((a, b) => b[1].ev - a[1].ev);
   if (!ok.length || ok[0][0] !== 'fanatics') return ok[0];
