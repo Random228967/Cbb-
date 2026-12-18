@@ -41,8 +41,42 @@ const probOver = (mu, line, k) => {   // stat > line (half-point) / >= line+1 (w
   return Number.isInteger(line) ? { over: 1 - Phi((line + 0.5 - mu) / sd), under: Phi((line - 0.5 - mu) / sd) } : { over: 1 - Phi((line - mu) / sd), under: Phi((line - mu) / sd) };
 };
 
+// <inj-classifier> Dec 18: ESPN injury report -> per-entry class. 'out' | 'question' | 'in' (settled as playing).
+const INJ_OUT = /ruled out|will not play|won't play|has been downgraded to out|\bnot (be )?available\b|\bunavailable\b/i;
+const INJ_IN = /(?<!not )\bavailable\b|\bprobable\b|will play|cleared to play|will return/i;
+const injClass = (e) => { const c = String(e.shortComment || e.longComment || ''); if (/^out$/i.test(String(e.status || ''))) return 'out'; if (INJ_OUT.test(c)) return 'out'; if (INJ_IN.test(c)) return 'in'; return 'question'; };
+// </inj-classifier>
+const tnick = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim().split(/\s+/).pop();   // Dec 18: NBA nicknames are unique ('LA Clippers' = 'Los Angeles Clippers')
+// Dec 18: closing-line tracking. For every OPEN NBA fp_ledger pick on this event whose market was fetched, record the latest line/price at the
+// pick's book (close_*). Called after every props fetch (scan, re-price, MODE=close); the last call before tip is the close.
+const recordCloses = (g, j) => {
+  let n = 0;
+  for (const p of led.picks) {
+    if (p.event_id !== g.id || p.status !== 'OPEN' || (p.sport && p.sport !== 'NBA') || !MK[p.mk]) continue;
+    const by = {};   // line -> book -> {Over, Under} for this player
+    for (const B of j.bookmakers || []) {
+      const m = (B.markets || []).find((x) => x.key === p.mk); if (!m) continue;
+      for (const o of m.outcomes || []) if (o.point != null && cn(o.description) === cn(p.player)) (((by[o.point] ||= {})[B.key]) ||= {})[o.name] = o.price;
+    }
+    if (!Object.keys(by).length) continue;   // market not fetched or player pulled: keep the previous close
+    const bk = (p.mine && p.mine.book) || (p.best && p.best.book);
+    let L = by[p.line] && by[p.line][bk] && by[p.line][bk][p.side] != null ? p.line : null;
+    if (L == null) { const offered = Object.keys(by).filter((l) => by[l][bk] && by[l][bk][p.side] != null).map(Number).sort((a, b) => Math.abs(a - p.line) - Math.abs(b - p.line)); L = offered.length ? offered[0] : null; }
+    if (L == null) L = Number(Object.entries(by).sort((a, b) => Object.keys(b[1]).length - Object.keys(a[1]).length)[0][0]);   // book gone: consensus line, no price
+    const books = by[L] || {}, full = Object.values(books).filter((x) => x.Over && x.Under);
+    const mkt = full.length ? median(full.map((x) => imp(x.Over) / (imp(x.Over) + imp(x.Under)))) : null;
+    p.close_line = Number(L); p.close_book = bk || null; p.close_price = books[bk] && books[bk][p.side] != null ? books[bk][p.side] : null;
+    p.close_p_market = mkt == null ? null : Number((p.side === 'Over' ? mkt : 1 - mkt).toFixed(3)); p.close_line_moved = Number(L) !== Number(p.line); p.close_at = new Date().toISOString(); n++;
+  }
+  return n;
+};
+
 if (MODE === 'scan') {
   const day = etDay(); led.credits[day] = led.credits[day] || 0;
+  const RUN_START = new Date().toISOString();   // Dec 18: rows priced at/after this were re-checked this run
+  const etMinNow = (() => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })); return d.getHours() * 60 + d.getMinutes(); })();
+  const LATE = etMinNow >= 17 * 60;   // Dec 18: the late-afternoon update (5:40 PM ET scan) settles 'wait' rows
+  const espnInj = await getJson('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries');   // Dec 18: free, once per scan
   const proj = await fpGet(`/nba/${new Date().getFullYear() - (new Date().getMonth() >= 8 ? 0 : 1)}/projections?type=daily`); await sleep(1500);
   const nbaNews = await fpGet('/nba/news?limit=40'); await sleep(1500);
   const nflNews = await fpGet('/nfl/news?limit=30');
@@ -73,15 +107,23 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     // lines that moved are updated and a prop that is no longer a bet loses its Bet button / PLAY NOW flag.
     const REF_CAP = Number(env.FP_REFRESH_CAP || 24); led.credits_ref = led.credits_ref || {}; led.credits_ref[day] = led.credits_ref[day] || 0; led.fp_refreshed = led.fp_refreshed || {};
     for (const d of Object.keys(led.credits_ref)) if (d < day) delete led.credits_ref[d];
+    // Dec 18: from 5 PM ET, games with 'wait' rows can be re-priced from their own allowance even when the other caps are used up
+    const LATE_CAP = Number(env.FP_LATE_CAP || 20); led.credits_late = led.credits_late || {}; for (const d of Object.keys(led.credits_late)) if (d < day) delete led.credits_late[d]; led.credits_late[day] ||= 0;
+    const waitGames = new Set(prior.filter((r) => r.bet_state === 'wait').map((r) => r.event_id));
     for (const g of games) {
       const isRef = !EARLY && done.includes(g.id) && refreshedKeep.has(g.id) && Date.now() - (led.fp_refreshed[g.id] || 0) > 20 * 60e3;
       if ((done.includes(g.id) && !isRef) || (EARLY && earlyDone.includes(g.id))) continue;
-      if (isRef) { if (led.credits_ref[day] + 3 > REF_CAP || (left != null && left < FLOOR)) { console.log('fp: refresh budget stop'); continue; } }
+      let useLate = false;
+      if (isRef && LATE && waitGames.has(g.id) && led.credits_ref[day] + 3 > REF_CAP) {   // Dec 18: late re-check allowance
+        if (led.credits_late[day] + refreshedKeep.get(g.id).mks.size > LATE_CAP || (left != null && left < FLOOR)) { console.log('fp: late re-check budget stop'); continue; }
+        useLate = true;
+      } else if (isRef) { if (led.credits_ref[day] + 3 > REF_CAP || (left != null && left < FLOOR)) { console.log('fp: refresh budget stop'); continue; } }
       else if (led.credits[day] + 4 > DAY_CAP || (left != null && left < FLOOR)) { console.log('fp: props budget stop'); break; }
       const mkWanted = isRef ? [...refreshedKeep.get(g.id).mks] : Object.keys(MK);
       const r = await safeFetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events/${g.id}/odds?apiKey=${OAK}&bookmakers=${BOOKS}&markets=${mkWanted.join(',')}&oddsFormat=american&includeLinks=true&includeSids=true`);   // links: no extra credits (Dec 15, for the app's Make bet button)
-      left = r.rem ?? 0; (isRef ? led.credits_ref : led.credits)[day] += r.last;
+      left = r.rem ?? 0; (useLate ? led.credits_late : isRef ? led.credits_ref : led.credits)[day] += r.last;
       if (!r.ok || !r.j) continue;
+      if (!EARLY) recordCloses(g, r.j);   // Dec 18: closing-line tracking
       if (EARLY) earlyDone.push(g.id); else if (isRef) { led.fp_refreshed[g.id] = Date.now(); refreshedNow.add(g.id); }
       const j = r.j, rows0 = rows.length;
       for (const [mkey, [field, , k]] of Object.entries(MK)) {
@@ -132,8 +174,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
   {   // carry over rows for games fetched earlier today that haven't started
     const fresh = new Set(rows.map((r) => r.event_id)), reMk = new Map();
     for (const e of refreshedNow) reMk.set(e, refreshedKeep.get(e).mks);
-    const was = new Map(prior.filter((r) => r.play_now).map((r) => [`${r.player}|${r.mk}|${r.side}|${r.line}`, r]));
-    for (const r of rows) { const o = was.get(`${r.player}|${r.mk}|${r.side}|${r.line}`); if (o && refreshedNow.has(r.event_id) && isBBrow(r) && !flagged(r.player)) { r.play_now = true; r.stake = o.stake; r.checked_live = `${new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' })} ET: ${BNAME[r.mine.book]} ${r.mine.price > 0 ? '+' : ''}${r.mine.price}`; } }
+    // Dec 18: play_now / bet_state are now set for every row each scan (below), so nothing is carried here except the rows themselves
     for (const r of prior) {
       if (new Date(r.commence_time).getTime() <= Date.now()) continue;
       if (!fresh.has(r.event_id)) { rows.push(r); continue; }
@@ -149,6 +190,58 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
       const o = pk.get(`${r.event_id}|${r.player}|${r.mk}|${r.side}|${r.line}`);
       r.rec_at = (o && o.rec_at) || (o && isBtn(o) && o.priced_at) || r.priced_at || new Date().toISOString();
     }
+  }
+  // Dec 18 (user-approved): BET NOW only for bet-button props with no injury questions on either team. Questionable players, or teammates
+  // whose status could change his minutes, wait for the late-afternoon update (5 PM ET+); then the row becomes 'now' if the player himself is
+  // clear and the re-checked price still passes. Fields per bet-button row: bet_state 'now'|'wait'|'out', wait_reason, bet_now_at, bet_note.
+  const nowKeys = [];
+  {
+    const projTs = proj && proj.last_updated_ts ? proj.last_updated_ts * 1000 : null;
+    const teams = new Map(); for (const t of (espnInj && espnInj.injuries) || []) teams.set(tnick(t.displayName), t);
+    const pkPrior = new Map(prior.map((r) => [`${r.event_id}|${r.player}|${r.mk}|${r.side}|${r.line}`, r]));
+    const placedSide = {}; for (const [k, c] of Object.entries(read('bet_checks.json', {}).checks || {})) if (k.startsWith('fp|') && c.placed_at) { const q = k.slice(3).split('|'); placedSide[`${q[0]}|${q[1]}|${q[4]}`] = q[2]; }   // never suggest the other side of a bet you already made
+    const hm = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+    const short = (a) => a.slice(0, 3).join(', ') + (a.length > 3 ? ` +${a.length - 3} more` : '');
+    for (const r of rows) {
+      const clear = () => { for (const k of ['bet_state', 'wait_reason', 'bet_now_at', 'bet_note', 'play_now', 'stake']) delete r[k]; };
+      const ps = placedSide[`${r.event_id}|${r.player}|${r.mk}`];
+      if (r.early || !isBBrow(r) || (ps && ps !== r.side)) { clear(); continue; }
+      const o = pkPrior.get(`${r.event_id}|${r.player}|${r.mk}|${r.side}|${r.line}`);
+      let state, reason = null, note = null;
+      if (!espnInj) { state = 'wait'; reason = 'ESPN injury report unavailable this run'; }
+      else {
+        const [aw, hmT] = String(r.game).split(' @ '), me = cn(r.player), q = [], fresh = [];
+        let self = null;
+        for (const [tn, abbr] of [[aw, aw], [hmT, hmT]]) {
+          const t = teams.get(tnick(tn)); if (!t) continue;
+          const ab = t.abbreviation || String(tn).split(' ').pop();
+          for (const e of t.injuries || []) {
+            const who = e.athlete && e.athlete.displayName; if (!who) continue;
+            const c = injClass(e);
+            if (cn(who) === me) { self = c; continue; }
+            if (c === 'question') q.push(`${who} (${ab})`);
+            else if (c === 'out') { const dt = Date.parse(e.date); if (Number.isFinite(dt) && (projTs ? dt > projTs : Date.now() - dt < 18 * 3600e3)) fresh.push(`${who} (${ab})`); }
+          }
+        }
+        const teamQ = [...(q.length ? [`Questionable: ${short(q)}`] : []), ...(fresh.length ? [`new absence: ${short(fresh)}`] : [])].join('; ');
+        if (self === 'out') { state = 'out'; reason = `${r.player} is out`; }
+        else if (self === 'question') { state = 'wait'; reason = `${r.player} questionable`; }
+        else if (!LATE && flagged(r.player)) { state = 'wait'; reason = `${r.player}: injury news (FantasyPros)`; }   // Dec 18: extra pre-5 PM caution from FP news
+        else if (!teamQ) state = 'now';
+        else if (LATE && r.priced_at >= RUN_START) { state = 'now'; note = `still questionable at 5 PM: ${teamQ}`; }
+        else { state = 'wait'; reason = teamQ + (LATE ? ' (price not re-checked this run)' : ''); }
+      }
+      r.bet_state = state; r.play_now = state === 'now';
+      if (reason) r.wait_reason = reason; else delete r.wait_reason;
+      if (note) r.bet_note = note; else delete r.bet_note;
+      if (state === 'now') {
+        r.stake = '$20';
+        r.bet_now_at = (o && o.bet_now_at) || new Date().toISOString();
+        if (r.priced_at >= RUN_START) r.checked_live = `${hm} ET: ${BNAME[r.mine.book]} ${r.mine.price > 0 ? '+' : ''}${r.mine.price}`;
+        nowKeys.push(r);
+      } else { delete r.stake; if (o && o.bet_now_at) r.bet_now_at = o.bet_now_at; else delete r.bet_now_at; }
+    }
+    console.log(`fp bet-now: ${rows.filter((r) => r.bet_state === 'now').length} now, ${rows.filter((r) => r.bet_state === 'wait').length} wait, ${rows.filter((r) => r.bet_state === 'out').length} out (ESPN injuries ${espnInj ? 'ok' : 'unavailable'}, ${LATE ? 'late update' : 'before 5 PM'})`);
   }
   // ---- NFL: most accurate analysts vs the props (games in the next 9 hours) ----
   const nflRows = []; let nflInfo = null;
@@ -238,24 +331,21 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
   }
   const injury = (n) => /injur|out |ruled out|questionable|doubtful|sidelined|day-to-day|will not play|won't play|status/i.test(n.title + ' ' + (n.desc || '')) || (n.categories || []).some((c) => /injur/i.test(c));
   const news = (src, sport) => ((src && src.items) || []).map((n) => ({ sport, created: n.created, team: n.team_id, title: n.title, desc: n.desc, impact: n.impact, injury: injury(n), link: n.link }));
-  // Dec 16: after each scan, check the freshly fetched games against FantasyPros injury news and, if any bet-button props are clean,
-  // flag the top 4 as PLAY NOW (yellow in the app) and send one discreet push. Alerts 6:58 AM - 11:45 PM ET. Never bets.
+  // Dec 18: one discreet push per scan when props NEWLY became BET NOW (dedupe per day by player|mk|side|line). Alerts 6:58 AM - 11:45 PM ET. Never bets.
   try {
     const NOTIFY = read('auto/notify.json', {}), NTFY = env.NTFY_TOPIC || NOTIFY.ntfy_topic;
-    const etMin = (() => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })); return d.getHours() * 60 + d.getMinutes(); })();
     led.fp_alerted = led.fp_alerted || {}; for (const d of Object.keys(led.fp_alerted)) if (d < day) delete led.fp_alerted[d];
     const sent = (led.fp_alerted[day] ||= []);
-    const cand = rows.filter((r) => fetchedNow.has(r.event_id) && !r.early && r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap >= LOG_GAP && r.minutes >= LOG_MIN && r.n_books >= 4 && !flagged(r.player) && !sent.includes(`${r.player}|${r.mk}|${r.side}`) && new Date(r.commence_time) - Date.now() > 20 * 60e3).sort((a, b) => b.gap - a.gap);
-    const placedSide = {}; for (const [k, c] of Object.entries(read('bet_checks.json', {}).checks || {})) if (k.startsWith('fp|') && c.placed_at) { const q = k.slice(3).split('|'); placedSide[`${q[0]}|${q[1]}|${q[4]}`] = q[2]; }   // never suggest the other side of a bet you already made
-    for (let i = cand.length - 1; i >= 0; i--) { const ps = placedSide[`${cand[i].event_id}|${cand[i].player}|${cand[i].mk}`]; if (ps && ps !== cand[i].side) cand.splice(i, 1); }
-    const take = []; const perGame = {};
-    for (const r of cand) { if (take.length >= 4) break; if ((perGame[r.event_id] || 0) >= 2) continue; perGame[r.event_id] = (perGame[r.event_id] || 0) + 1; take.push(r); }
+    const fresh = nowKeys.filter((r) => new Date(r.commence_time) - Date.now() > 10 * 60e3 && !sent.includes(`${r.player}|${r.mk}|${r.side}|${r.line}`) && !sent.includes(`${r.player}|${r.mk}|${r.side}`));
     const hm = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
-    take.forEach((r, i) => { r.play_now = true; r.stake = i === 3 ? '$10' : '$20'; r.checked_live = `${hm} ET: ${BNAME[r.mine.book]} ${r.mine.price > 0 ? '+' : ''}${r.mine.price}`; sent.push(`${r.player}|${r.mk}|${r.side}`); });
-    if (take.length && NTFY && NOTIFY.alerts !== 'paused' && etMin >= 418 && etMin < 1425)
-      await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Props checked against injury news. ${take.length} ready. Tap to see.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'default', Click: NOTIFY.app_url || 'https://random228967.github.io/Cbb-/' } });
-    console.log(`fp play-now: ${take.length} flagged from ${cand.length} candidates (${fetchedNow.size} games fetched this run)`);
-  } catch (e) { console.log('fp play-now error', String(e).slice(0, 120)); }
+    let pushed = false;
+    if (fresh.length && NTFY && NOTIFY.alerts !== 'paused' && etMinNow >= 418 && etMinNow < 1425) {
+      const res = await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Props: ${fresh.length} bet now (sent ${hm} ET). Tap to see.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'high', Click: NOTIFY.app_url || 'https://random228967.github.io/Cbb-/' } });
+      pushed = res.ok;
+    }
+    if (pushed || !fresh.length) for (const r of fresh) sent.push(`${r.player}|${r.mk}|${r.side}|${r.line}`);   // not pushed (paused / hours / failure): try again next scan
+    console.log(`fp bet-now alert: ${fresh.length} newly bet now, push ${pushed ? 'sent' : 'not sent'}`);
+  } catch (e) { console.log('fp bet-now alert error', String(e).slice(0, 120)); }
   const out = { generated_at: new Date().toISOString(), proj_updated: proj && proj.last_updated_ts ? new Date(proj.last_updated_ts * 1000).toISOString() : null, proj_count: proj ? proj.count : 0,
     rows: rows.slice(0, 60), rows_total: rows.length, nfl: nflInfo || read('fp_today.json', {}).nfl || null, nfl_rows: nflRows.slice(0, 80), news: [...news(nbaNews, 'NBA'), ...news(nflNews, 'NFL')].sort((a, b) => String(b.created).localeCompare(String(a.created))).slice(0, 60) };
   fs.writeFileSync('fp_today.json', JSON.stringify(out));
@@ -279,6 +369,26 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     if (p) { p.user_placed = !!c.placed_at; p.user_placed_at = c.placed_at || null; }
     if (p && c.placed_at && c.row.mine && c.row.mine.price != null) { p.mine = { ...(p.mine || {}), ...c.row.mine }; if (c.stake_usd) p.stake_usd = c.stake_usd; }   // Dec 17: your real book + price (and $ stake) are what get graded
   }
+}
+// Dec 18: MODE=close (~6:35 PM and ~9:35 PM ET): for NBA games tipping within 75 min that have OPEN fp picks, fetch the picks' markets and
+// record the closing line/price (recordCloses). Own cap FP_CLOSE_CAP (default 16 credits/day), never below FLOOR.
+if (MODE === 'close') {
+  const day = etDay(), CLOSE_CAP = Number(env.FP_CLOSE_CAP || 16);
+  led.credits_close = led.credits_close || {}; for (const d of Object.keys(led.credits_close)) if (d < day) delete led.credits_close[d]; led.credits_close[day] ||= 0;
+  const openBy = new Map(); for (const p of led.picks) if (p.status === 'OPEN' && (!p.sport || p.sport === 'NBA') && MK[p.mk] && p.event_id) (openBy.get(p.event_id) || openBy.set(p.event_id, new Set()).get(p.event_id)).add(p.mk);
+  let games = [], left = null, fetched = 0, recorded = 0;
+  if (OAK && openBy.size) {
+    const evR = await safeFetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events?apiKey=${OAK}`); if (evR.rem != null) left = evR.rem;   // free
+    games = (Array.isArray(evR.j) ? evR.j : []).filter((g) => openBy.has(g.id) && new Date(g.commence_time).getTime() > Date.now() && new Date(g.commence_time).getTime() <= Date.now() + 75 * 60e3);
+    for (const g of games) {
+      const mks = [...openBy.get(g.id)];
+      if (led.credits_close[day] + mks.length > CLOSE_CAP || (left != null && left < FLOOR)) { console.log('fp close: budget stop'); break; }
+      const r = await safeFetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events/${g.id}/odds?apiKey=${OAK}&bookmakers=${BOOKS}&markets=${mks.join(',')}&oddsFormat=american`);
+      left = r.rem ?? 0; led.credits_close[day] += r.last; fetched++;
+      if (r.ok && r.j) recorded += recordCloses(g, r.j);
+    }
+  }
+  console.log(`fp close: ${openBy.size} events with open picks, ${games.length} tipping within 75 min, ${fetched} fetched, ${recorded} closes recorded, credits today ${led.credits_close[day]}/${CLOSE_CAP}, left ${left}`);
 }
 if (MODE === 'grade') {
   // Dec 16: NBA picks are graded as soon as ESPN marks the game final (it was 3.5 h after tip); NFL keeps 3.5 h
