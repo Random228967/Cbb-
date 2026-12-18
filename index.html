@@ -3273,7 +3273,9 @@
           recR.sort(function (x, y) { var xo = x.one_off ? 0 : 1, yo = y.one_off ? 0 : 1; if (xo !== yo) return xo - yo; if (xo === 0) return String(x.commence_time).localeCompare(String(y.commence_time)); return ((y.mine && y.mine.edge) || 0) - ((x.mine && x.mine.edge) || 0); });
           var waitR = rows.filter(function (r) { return nuFpState(r) === 'wait'; });
           var restR = rows.filter(function (r) { return recR.indexOf(r) === -1 && waitR.indexOf(r) === -1; });
-          var nDone = recR.filter(function (r) { return nuFpUserPlaced(r); }).length;
+          var nDone; nDone = recR.filter(function (r) { return nuFpUserPlaced(r); }).length;
+          recR = recR.filter(function (r) { return !nuFpUserPlaced(r); });   // Dec 18: bets you already made are hidden here (they stay under "Bets you made")
+          nDone = 0;
           html = '<div style="font-weight:700;font-size:15px;margin-bottom:8px">Bets to make · ' + (recR.length - nDone) + (nDone ? ' <span style="color:#8B95A3;font-weight:400">(+ ' + nDone + ' you already bet, grayed out)</span>' : '') + '</div>' + (recR.length ? recR.map(safeCard).join('') : '<div class="nu-empty" style="margin-bottom:10px">No props meet the bet cut right now.</div>');
           if (waitR.length) html += '<div style="font-weight:700;font-size:15px;margin:14px 0 8px">Waiting for the injury update · ' + waitR.length + '</div><div class="nu-sub" style="font-size:15px;margin-bottom:8px">Someone in this game is questionable. Checked again after the late-afternoon injury report (~5:40 PM ET); you\'ll get an alert when it turns into BET NOW.</div>' + waitR.map(safeCard).join('');
           html += (MN.open || MN.done ? '<details style="margin:12px 0"><summary style="cursor:pointer;color:#8B95A3;font-weight:600">Bets you made</summary>' + MN.open + (MN.done ? '<div style="margin-top:8px">' + MN.done + '</div>' : '') + '</details>' : '');
