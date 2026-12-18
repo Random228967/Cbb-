@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T22:37:32.785Z",
+ "updated_at": "2026-12-18T22:38:45.466Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -1689,6 +1689,39 @@
      "name": "BetMGM",
      "price": 110,
      "link": "https://sports.{state}.betmgm.com/en/sports?options=6:53086-5109255-8664822&type=Single"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 20
+  },
+  "fp|99a611bb567a29c81d1817f281674209|Meleek Thomas|Over|7.5|player_points": {
+   "placed_at": "2026-12-18T22:38:44.064Z",
+   "updated_at": "2026-12-18T22:38:44.064Z",
+   "row": {
+    "event_id": "99a611bb567a29c81d1817f281674209",
+    "game": "Cleveland Cavaliers @ Detroit Pistons",
+    "commence_time": "2026-12-19T00:40:00Z",
+    "player": "Meleek Thomas",
+    "team": "CLE",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 7.5,
+    "side": "Over",
+    "proj": 11,
+    "edge": 0.478,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -106,
+     "edge": 0.458,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635067823&selectionId=91901210"
+    },
+    "best": {
+     "book": "betrivers",
+     "name": "BetRivers",
+     "price": -103,
+     "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754447?coupon={pickType}|4461305113|{wagerAmount}"
     }
    },
    "stake_u": 1,
