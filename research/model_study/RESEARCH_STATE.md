@@ -37,6 +37,12 @@ prices from Action Network dropped (stale).
   day-cap undercount (matters after 300 graded bets); out-of-band ledger edits can be overwritten by job saves (use an overrides file);
   app ledger.json sha race (old CBB tab); 'REVIEW' status shows as a plain tag; older one-off workflows still use the old push loop.
 
+## Props rule (user, Dec 18)
+- fp_tab labels bet-test NBA props: BET NOW (no injury question on either team, ESPN injuries + new absences after the projection) /
+  WAIT (no button; re-checked by the 5:40 PM ET scan, then BET NOW + alert if the player himself is clear) / out. Alert on each new
+  BET NOW. Closing lines now recorded on prop picks (close_* fields; close passes 6:35 + 9:35 PM ET, cap 16). props_test paused (cap 0)
+  to fund it. Next: after ~2 weeks compare BET NOW-morning vs WAIT-then-bet results and CLV (fp_ledger close fields + fp_timing).
+
 ## Live and real-money (Dec 18)
 - Real bets 7-4 +1.88u. TRUE-CLOSE CLV (clv_recheck.py): verified/alerted AGREE n=7 -5.0% (DK -8.5% n=3, FD -4.0% n=3); not-offered
   AGREE n=31 +3.9% (phantom). 4 real bets flagged "line wasn't there". Volume: ~1 verified DK/FD AGREE alert/day.
