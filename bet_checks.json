@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T16:53:54.124Z",
+ "updated_at": "2026-12-19T17:01:40.542Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2272,6 +2272,18 @@
    "matchup": "Nicholls State Colonels @ Incarnate Word Cardinals",
    "commence_time": "2026-12-19T22:00:00.000Z",
    "pick_id": "ev_NCAAB_an298339_m_away"
+  },
+  "ev|NCAAB_an298386_t_over": {
+   "missing_at": "2026-12-19T17:01:39.120Z",
+   "updated_at": "2026-12-19T17:01:39.120Z",
+   "selection": "Over 151.5",
+   "book": "fanduel",
+   "price": -110,
+   "line": 151.5,
+   "league": "NCAAB",
+   "matchup": "Monmouth Hawks @ Pennsylvania Quakers",
+   "commence_time": "2026-12-19T18:00:00.000Z",
+   "pick_id": "ev_NCAAB_an298386_t_over"
   }
  }
 }
