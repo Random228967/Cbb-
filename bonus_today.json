@@ -1,39 +1,39 @@
 {
  "day": "2026-12-19",
  "until": "2026-12-19",
- "note": "Fanatics boost tokens. Prices as of 12:05 PM ET; check the price before you bet.",
+ "note": "FanDuel boost tokens. Prices as of 12:10 PM ET; check the price before you bet.",
  "footer": "Skipped: Kansas-Ohio State (tipped at noon), NBA 3+ leg 30% parlay token (wins only about 12%). FCS 50% token: use only if 'Any NCAA FCS event +1 more' covers college football; otherwise send the FCS game to price.",
  "tokens": [
   {
    "id": "CBB30",
    "order": 1,
-   "title": "30% Profit Boost: UNC @ Kentucky (Fanatics)",
+   "title": "30% Profit Boost: UNC @ Kentucky (FanDuel)",
    "status": "open",
    "rule": "$10 max, -200 or longer, expires 6 PM ET",
    "type": "single",
    "game": "UNC vs Kentucky, 2:30 PM ET",
    "legs": [
     {
-     "text": "Over 151.5 total points",
-     "price": -110,
-     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226207171%22%2C%22marketId%22%3A%22830308608%22%2C%22selectionId%22%3A%222038879106%22%7D%5D%7D"
+     "text": "Kentucky to win (moneyline)",
+     "price": -118,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635242312&selectionId=332189"
     }
    ],
    "stake": "$10",
-   "est_odds": "-110 boosted to about +118",
-   "win": "About 51%",
-   "best_for": "Highest value at a coin-flip win rate",
-   "why": "Sharp line is 151, so 151.5 at -110 is close to fair. The 30% boost turns it into about +11% value. Win pays about $11.82 profit.",
+   "est_odds": "-118 boosted to about +110",
+   "win": "About 52%",
+   "best_for": "Highest win rate at full value",
+   "why": "Sharp books make Kentucky about a 52% favorite. With the 30% boost it is about +9% value. Win pays about $11.02 profit.",
    "steps": [
-    "Open Fanatics, find UNC vs Kentucky",
-    "Add Over 151.5 at -110",
-    "Toggle on the 30% boost, stake $10"
+    "Tap Make bet to load Kentucky ML on FanDuel",
+    "Toggle on the 30% boost, stake $10",
+    "Place before 2:30 PM ET"
    ]
   },
   {
    "id": "TTU30",
    "order": 2,
-   "title": "30% Profit Boost: Texas Tech @ Miami (Fanatics)",
+   "title": "30% Profit Boost: Texas Tech @ Miami (FanDuel)",
    "status": "open",
    "rule": "$25 max, -200 or longer",
    "type": "single",
@@ -42,7 +42,7 @@
     {
      "text": "Texas Tech +7.5",
      "price": -110,
-     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226174635%22%2C%22marketId%22%3A%22812273570%22%2C%22selectionId%22%3A%221996984146%22%7D%5D%7D"
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.631779172&selectionId=662040"
     }
    ],
    "stake": "$25",
@@ -51,15 +51,15 @@
    "best_for": "Covers a 7-point Miami win",
    "why": "Sharp line has Texas Tech +7.5 slightly better than even. With the boost it is about +10% value. Win pays about $29.55 profit.",
    "steps": [
-    "Open Fanatics, find Texas Tech @ Miami",
-    "Add Texas Tech +7.5 at -110",
-    "Toggle on the 30% boost, stake $25"
+    "Tap Make bet to load Texas Tech +7.5 on FanDuel",
+    "Toggle on the 30% boost, stake $25",
+    "Place before 7:30 PM ET"
    ]
   },
   {
    "id": "FCS50",
    "order": 3,
-   "title": "50% Profit Boost: FCS +1 more (Fanatics)",
+   "title": "50% Profit Boost: FCS +1 more (FanDuel)",
    "status": "open",
    "rule": "$25 max, -200 or longer. Only if '+1 more' includes college football (FBS)",
    "type": "single",
@@ -67,18 +67,18 @@
    "legs": [
     {
      "text": "Over 62.5 total points",
-     "price": -110,
-     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226174635%22%2C%22marketId%22%3A%22812274130%22%2C%22selectionId%22%3A%221996985264%22%7D%5D%7D"
+     "price": -105,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.631779173&selectionId=7017916"
     }
    ],
    "stake": "$25",
-   "est_odds": "-110 boosted to about +136",
+   "est_odds": "-105 boosted to about +143",
    "win": "About 50%",
    "best_for": "Check the token covers this game first",
-   "why": "Sharp total is 62, so Over 62.5 at -110 is near fair. The 50% boost makes it about +13% value. Win pays about $34.09 profit.",
+   "why": "Sharp total is 62, so Over 62.5 at -105 is better than fair. The 50% boost makes it about +22% value. Win pays about $35.71 profit.",
    "steps": [
     "Tap the token's info button and confirm college football is covered",
-    "Add Over 62.5 at -110 in Texas Tech @ Miami",
+    "Tap Make bet to load Over 62.5 on FanDuel",
     "Toggle on the 50% boost, stake $25"
    ]
   }
