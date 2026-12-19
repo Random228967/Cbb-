@@ -626,7 +626,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.17.2';
+      var BUILD_VERSION = 'v10.17.3';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -3675,11 +3675,7 @@
           // (ORL, questionable, ankle). Expires on its own after today. picks: none (Dec 18 one-off picks expired).
           (function () {
             var ONE_OFF = { day: '2026-12-19', picks: [] };
-            var HOLD = [
-              { player: 'Tristan da Silva', mk: 'player_points', why: 'Wendell Carter Jr. (his teammate) still questionable: if he sits, da Silva shoots more and the Under gets worse. Wait for the Carter decision (~6:30-6:45 PM ET).' },
-              { player: 'Kevin Porter Jr.', mk: 'player_assists', why: 'Wendell Carter Jr. (his teammate) still questionable: his absence changes Orlando\'s rotation. Wait for the Carter decision (~6:30-6:45 PM ET).' },
-              { player: 'Kingston Flemings', mk: 'player_rebounds', why: 'Wendell Carter Jr. (Orlando center) still questionable: if he sits, Atlanta gets more rebounds and the Under gets worse. Wait for the Carter decision.' }
-            ];
+            var HOLD = [];   // 6:26 PM ET: Wendell Carter Jr. AVAILABLE (team) -> holds lifted
             var today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
             if (today !== ONE_OFF.day || !state.nuFp || !state.nuFp.rows) return;
             state.nuFp.rows.forEach(function (r) {
