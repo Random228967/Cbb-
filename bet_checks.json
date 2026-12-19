@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T17:13:33.064Z",
+ "updated_at": "2026-12-19T22:54:24.009Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2341,6 +2341,39 @@
    "matchup": "Bowling Green Falcons @ Akron Zips",
    "commence_time": "2026-12-19T19:00:00.000Z",
    "pick_id": "ev_NCAAB_an298349_t_over"
+  },
+  "fp|eda6e3b9d9b1bbf5672382761b9196bf|Cooper Flagg|Under|8.5|player_assists": {
+   "placed_at": "2026-12-19T22:54:22.594Z",
+   "updated_at": "2026-12-19T22:54:22.594Z",
+   "row": {
+    "event_id": "eda6e3b9d9b1bbf5672382761b9196bf",
+    "game": "Chicago Bulls @ Dallas Mavericks",
+    "commence_time": "2026-12-20T01:10:00Z",
+    "player": "Cooper Flagg",
+    "team": "DAL",
+    "sport": "NBA",
+    "mk": "player_assists",
+    "stat": "assists",
+    "line": 8.5,
+    "side": "Under",
+    "proj": 6,
+    "edge": 0.531,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -108,
+     "edge": 0.531,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635452982&selectionId=75811222"
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -108,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635452982&selectionId=75811222"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
   }
  }
 }
