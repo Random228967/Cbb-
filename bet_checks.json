@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T13:35:16.051Z",
+ "updated_at": "2026-12-19T16:53:17.672Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2248,6 +2248,18 @@
    "matchup": "Chicago State Cougars @ South Dakota Coyotes",
    "commence_time": "2026-12-19T17:00:00.000Z",
    "pick_id": "ev_NCAAB_an303166_t_under"
+  },
+  "ev|NCAAB_an301322_t_under": {
+   "placed_at": "2026-12-19T16:53:16.221Z",
+   "updated_at": "2026-12-19T16:53:16.221Z",
+   "selection": "Under 143.5",
+   "book": "fanduel",
+   "price": -108,
+   "line": 143.5,
+   "league": "NCAAB",
+   "matchup": "Seton Hall Pirates @ Georgetown Hoyas",
+   "commence_time": "2026-12-19T17:00:00.000Z",
+   "pick_id": "ev_NCAAB_an301322_t_under"
   }
  }
 }
