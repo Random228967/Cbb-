@@ -158,8 +158,12 @@
    "backup_goalie": "Drew Commesso (4 of 34 starts)",
    "other_goalie": "Linus Ullmark (21 of 36 starts)",
    "logged_at": "2026-12-18T14:14:46.440Z",
-   "status": "OPEN",
-   "pnl": 0
+   "status": "LOSS",
+   "pnl": -1,
+   "score": "5-1",
+   "close_price": -355,
+   "clv_ev": -0.0528,
+   "graded_at": "2026-12-19T08:44:59.606Z"
   },
   {
    "pick_id": "nhl_goalie_401892955",
@@ -178,9 +182,13 @@
    "backup_goalie": "Joonas Korpisalo (10 of 35 starts)",
    "other_goalie": "Juuse Saros (25 of 34 starts)",
    "logged_at": "2026-12-18T19:14:55.782Z",
-   "status": "OPEN",
-   "pnl": 0
+   "status": "WIN",
+   "pnl": 0.8696,
+   "score": "5-1",
+   "close_price": -130,
+   "clv_ev": 0.0147,
+   "graded_at": "2026-12-19T08:44:59.815Z"
   }
  ],
- "updated_at": "2026-12-19T02:06:18.073Z"
+ "updated_at": "2026-12-19T08:44:59.816Z"
 }
