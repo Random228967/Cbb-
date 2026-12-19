@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T04:00:34.239Z",
+ "updated_at": "2026-12-19T04:55:24.455Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2059,6 +2059,18 @@
    "matchup": "Rice Owls @ Denver Pioneers",
    "commence_time": "2026-12-19T20:00:00.000Z",
    "pick_id": "ev_NCAAB_an298393_t_over"
+  },
+  "ev|NBA_an295596_m_home": {
+   "missing_at": "2026-12-19T04:55:23.061Z",
+   "updated_at": "2026-12-19T04:55:23.061Z",
+   "selection": "Minnesota Timberwolves ML",
+   "book": "fanduel",
+   "price": -110,
+   "line": null,
+   "league": "NBA",
+   "matchup": "Los Angeles Lakers @ Minnesota Timberwolves",
+   "commence_time": "2026-12-19T01:00:00.000Z",
+   "pick_id": "ev_NBA_an295596_m_home"
   }
  }
 }
