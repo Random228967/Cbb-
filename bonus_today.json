@@ -1,82 +1,85 @@
 {
- "day": "2026-12-18",
- "until": "2026-12-18",
- "note": "Pick for today's DraftKings NBA 30% Parlay Boost. Prices are DraftKings lines from about 1 PM ET, so check each price and the minimum odds on the slip before you place anything. You place every bet yourself.",
- "footer": "Skipped today: NHL Chicago-Ottawa SGP (already started, you bet pre-game only) and the 50% CBB SGP(x) boost (see why in chat). The ESPN Unlimited token is for the subscription, not for profit.",
+ "day": "2026-12-19",
+ "until": "2026-12-19",
+ "note": "Fanatics boost tokens. Prices as of 12:05 PM ET; check the price before you bet.",
+ "footer": "Skipped: Kansas-Ohio State (tipped at noon), NBA 3+ leg 30% parlay token (wins only about 12%). FCS 50% token: use only if 'Any NCAA FCS event +1 more' covers college football; otherwise send the FCS game to price.",
  "tokens": [
   {
-   "id": "GNRPWQ",
+   "id": "CBB30",
    "order": 1,
-   "title": "NBA 30% Parlay Boost",
-   "status": "Opt in first, then pick the token on the slip",
-   "rule": "3+ leg NBA parlay, SGP or SGPx, total odds +300 or longer, max $50, expires after the last NBA game tonight",
-   "type": "3-leg cross-game parlay",
-   "game": "Rockets @ Grizzlies, Jazz @ Celtics, Lakers @ Timberwolves (7:10 to 8:10 PM ET)",
+   "title": "30% Profit Boost: UNC @ Kentucky (Fanatics)",
+   "status": "open",
+   "rule": "$10 max, -200 or longer, expires 6 PM ET",
+   "type": "single",
+   "game": "UNC vs Kentucky, 2:30 PM ET",
    "legs": [
     {
-     "text": "Rockets @ Grizzlies Over 221.5 total points",
-     "price": "-108",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87712532O22150_1"
-    },
-    {
-     "text": "Boston Celtics to win (vs Jazz)",
-     "price": "-610",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0ML87712526_1"
-    },
-    {
-     "text": "Austin Reaves Under 5.5 assists (Lakers @ Wolves)",
-     "price": "-112",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398533995%232409217150_13L42648Q1-557215984Q20"
+     "text": "Over 151.5 total points",
+     "price": -110,
+     "link": "https://fanatics.onelink.me/5kut/katbw37x"
     }
    ],
-   "stake": "$15 (max $50)",
-   "est_odds": "About +324 before boost, about +420 with the 30% boost",
-   "win": "About 22%",
-   "best_for": "Highest win rate within a few points of the best EV",
-   "why": "Three legs from three different games, so they do not affect each other. Each is priced about 2 to 3% worse than the other books, so the boost is what makes it positive (about +13% EV). The Celtics leg is a heavy favorite that lifts the win rate. Total odds only just clear +300, so skip it if the slip shows less.",
+   "stake": "$10",
+   "est_odds": "-110 boosted to about +118",
+   "win": "About 51%",
+   "best_for": "Highest value at a coin-flip win rate",
+   "why": "Sharp line is 151, so 151.5 at -110 is close to fair. The 30% boost turns it into about +11% value. Win pays about $11.82 profit.",
    "steps": [
-    "Tap Opt In on the NBA 30% Parlay Boost in DraftKings",
-    "Tap each leg to add it to the slip",
-    "Pick the 30% boost on the slip and confirm total odds show +300 or longer",
-    "Check inactives about 6:30 PM ET: Celtics stars, Reaves, and the Rockets and Grizzlies rotations"
+    "Open Fanatics, find UNC vs Kentucky",
+    "Add Over 151.5 at -110",
+    "Toggle on the 30% boost, stake $10"
    ]
   },
   {
-   "id": "8W2E8O",
+   "id": "TTU30",
    "order": 2,
-   "title": "DraftKings College Football Bet & Get (ESPN Unlimited)",
-   "status": "Opt in on DraftKings, apply the token on the slip, place before 8:00 PM ET",
-   "rule": "$5+ CFB parlay, SGP or SGPx, 3+ legs, total odds +300 or longer, cash funds. Prize is 12 months of ESPN Unlimited",
-   "type": "3-leg same-game parlay",
-   "game": "Indiana @ BYU \u00b7 8:00 PM ET",
+   "title": "30% Profit Boost: Texas Tech @ Miami (Fanatics)",
+   "status": "open",
+   "rule": "$25 max, -200 or longer",
+   "type": "single",
+   "game": "Texas Tech @ Miami, 7:30 PM ET",
    "legs": [
     {
-     "text": "Indiana Hoosiers moneyline",
-     "price": "-110",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0ML87583155_3"
-    },
-    {
-     "text": "Total points Over 43.5",
-     "price": "-110",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87583155O4350_1"
-    },
-    {
-     "text": "Bear Bachmeier anytime touchdown",
-     "price": "-115",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0QA396161146%232397844240_13L87637Q11358529540Q20"
+     "text": "Texas Tech +7.5",
+     "price": -110,
+     "link": "https://fanatics.onelink.me/5kut/katbw37x"
     }
    ],
-   "stake": "$5 (minimum)",
-   "est_odds": "About +450 to +550 on the slip (DraftKings trims same-game payouts)",
-   "win": "About 13%",
-   "best_for": "Cheapest way to qualify: you are playing for the subscription, not the payout",
-   "why": "Three near-even-money legs at DraftKings, the cheapest set I found. Bear Bachmeier is BYU's starting quarterback and a dual-threat runner, so he is very likely to play and to score, which makes a void unlikely. Expected cost is about $0.50 to $1 on the $5. Only Indiana-BYU starts before the 8 PM cutoff, so this has to be a same-game parlay.",
+   "stake": "$25",
+   "est_odds": "-110 boosted to about +118",
+   "win": "About 50%",
+   "best_for": "Covers a 7-point Miami win",
+   "why": "Sharp line has Texas Tech +7.5 slightly better than even. With the boost it is about +10% value. Win pays about $29.55 profit.",
    "steps": [
-    "Opt in to the token on DraftKings",
-    "Tap each Make bet button to add the leg, and confirm all three are on the slip (it may add one at a time)",
-    "Apply the token on the slip and confirm total odds show +300 or longer. If not, switch the total to Over 44.5 (+100)",
-    "Check Bachmeier's status on the availability report before placing",
-    "Place it before 8:00 PM ET with cash funds (min $5)"
+    "Open Fanatics, find Texas Tech @ Miami",
+    "Add Texas Tech +7.5 at -110",
+    "Toggle on the 30% boost, stake $25"
+   ]
+  },
+  {
+   "id": "FCS50",
+   "order": 3,
+   "title": "50% Profit Boost: FCS +1 more (Fanatics)",
+   "status": "open",
+   "rule": "$25 max, -200 or longer. Only if '+1 more' includes college football (FBS)",
+   "type": "single",
+   "game": "Texas Tech @ Miami, 7:30 PM ET",
+   "legs": [
+    {
+     "text": "Over 62.5 total points",
+     "price": -110,
+     "link": "https://fanatics.onelink.me/5kut/katbw37x"
+    }
+   ],
+   "stake": "$25",
+   "est_odds": "-110 boosted to about +136",
+   "win": "About 50%",
+   "best_for": "Check the token covers this game first",
+   "why": "Sharp total is 62, so Over 62.5 at -110 is near fair. The 50% boost makes it about +13% value. Win pays about $34.09 profit.",
+   "steps": [
+    "Tap the token's info button and confirm college football is covered",
+    "Add Over 62.5 at -110 in Texas Tech @ Miami",
+    "Toggle on the 50% boost, stake $25"
    ]
   }
  ]
