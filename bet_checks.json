@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T13:27:19.252Z",
+ "updated_at": "2026-12-19T13:35:16.051Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2236,6 +2236,18 @@
    },
    "stake_u": 0.75,
    "stake_usd": 20
+  },
+  "ev|NCAAB_an303166_t_under": {
+   "placed_at": "2026-12-19T13:35:14.640Z",
+   "updated_at": "2026-12-19T13:35:14.640Z",
+   "selection": "Under 140.5",
+   "book": "draftkings",
+   "price": -105,
+   "line": 140.5,
+   "league": "NCAAB",
+   "matchup": "Chicago State Cougars @ South Dakota Coyotes",
+   "commence_time": "2026-12-19T17:00:00.000Z",
+   "pick_id": "ev_NCAAB_an303166_t_under"
   }
  }
 }
