@@ -3516,12 +3516,25 @@
         nuTestPicks().forEach(function (x) { lines.push([x.logged, x.start, x.strat, x.sport, x.pick, x.game, x.book, x.price, x.edge === null ? '' : x.edge.toFixed(2), x.edgeNote, x.status, x.status === 'OPEN' ? '' : x.units.toFixed(3), x.clvTxt, x.score].map(q).join(',')); });
         copyClipboard(lines.join('\n')).then(function (ok) { toast(ok ? 'Copied ' + (lines.length - 1) + ' picks as CSV.' : 'Copy failed.', ok ? '' : 'err'); });
       }
+      function nuRealHtml() {
+        var B = (state.nuReal && state.nuReal.bets) || []; if (!B.length) return '';
+        var line = function (name, g) {
+          var w = 0, l = 0, o = 0, st = 0, n = 0; g.forEach(function (b) { if (b.result === 'W') w++; else if (b.result === 'L') l++; else o++; st += b.wager; n += b.net; });
+          var d = w + l ? Math.round(100 * w / (w + l)) : 0, roi = st ? (100 * n / st) : 0;
+          return '<div class="nu-li"><span>' + esc(name) + ' <small>' + w + '-' + l + (o ? '-' + o : '') + ' · ' + d + '% · $' + Math.round(st) + ' staked</small></span><b class="' + (n > 0 ? 'nu-pos' : n < 0 ? 'nu-neg' : '') + '">' + (n >= 0 ? '+$' : '-$') + Math.abs(Math.round(n)) + ' <small>' + (roi >= 0 ? '+' : '') + roi.toFixed(0) + '%</small></b></div>';
+        };
+        var by = function (k) { var m = {}; B.forEach(function (b) { (m[b[k]] = m[b[k]] || []).push(b); }); return Object.keys(m).sort(function (a, b) { return m[b].length - m[a].length; }).map(function (x) { return line(x, m[x]); }).join(''); };
+        var since = B.reduce(function (a, b) { return b.date < a ? b.date : a; }, '9999');
+        return '<div class="nu-group"><h3>Your real record (since ' + esc(since) + ')</h3><div class="nu-box">' + line('All bets', B) + '</div>' +
+          '<h3>By bet type</h3><div class="nu-box">' + by('type') + '</div><h3>By sportsbook</h3><div class="nu-box">' + by('book') + '</div><h3>By sport</h3><div class="nu-box">' + by('sport') + '</div>' +
+          '<div class="nu-sub" style="padding:6px 4px;font-size:13px">Settled bets from your sportsbook histories. Pushes, voids and cash-outs count as the third number.</div></div>';
+      }
       function nuRenderResults() {
         var L = state.ledger.filter(function (p) { return !p.deleted; });
         var evRows = (state.nuEv && state.nuEv.picks || []).filter(function (p) { return p.status !== 'VOID'; }).map(function (p) { return { status: p.status, tier: 'Bet', open_odds: p.price, clv_ev: p.clv_ev }; });
         var recent = nuModelRows().filter(function (p) { return p.status === 'WIN' || p.status === 'LOSS' || p.status === 'PUSH'; })
           .sort(function (a, b) { return new Date(b.commence_time || 0) - new Date(a.commence_time || 0); }).slice(0, 15);
-        $('nuResults').innerHTML = nuTestHtml() + nuLogHtml() +
+        $('nuResults').innerHTML = nuRealHtml() + nuTestHtml() + nuLogHtml() +
           '<div class="nu-group"><h3>By strategy (shadow picks, 1 unit each)</h3><div class="nu-box">' +
           nuStratLine('Model picks (Bets & Leans)', nuModelRows()) +
           nuStratLine('All-sports +EV scanner', evRows, state.nuEv ? '' : 'loads with GitHub token') +
@@ -3652,7 +3665,8 @@
           var fresh = 0;
           var get = function (f, ref) { return ghRaw(f, ref).then(function (x) { if (!x.same) fresh++; return x.data; }).catch(function (e) { console.log('nu ' + f, e.message); return undefined; }); };
           var hb = get('status/ev_scan.json', 'odds-data');
-          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json'), get('ev_testbooks_ledger.json'), get('fp_today.json'), get('fp_ledger.json'), get('live_tests_ledger.json'), get('bonus_today.json')]);
+          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json'), get('ev_testbooks_ledger.json'), get('fp_today.json'), get('fp_ledger.json'), get('live_tests_ledger.json'), get('bonus_today.json'), get('real_bets.json')]);
+          if (res[11]) state.nuReal = res[11];
           if (res[4]) state.nuDeriv = res[4];
           if (res[5]) state.nuProps = res[5];
           if (res[6]) state.nuTB = res[6];
