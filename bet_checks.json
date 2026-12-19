@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T13:09:46.959Z",
+ "updated_at": "2026-12-19T13:10:44.716Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2100,6 +2100,39 @@
      "name": "ESPN Bet",
      "price": 100,
      "link": "https://sportsbook.thescore.bet/?market_selection_id[0]=e39280ab-a098-48b2-9112-229020ee391f&odds_numerator[0]=2&odds_denominator[0]=1"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|eb144fd68b70fe42e639abfb73c195cd|Nickeil Alexander-Walker|Under|23.5|player_points": {
+   "placed_at": "2026-12-19T13:10:43.318Z",
+   "updated_at": "2026-12-19T13:10:43.318Z",
+   "row": {
+    "event_id": "eb144fd68b70fe42e639abfb73c195cd",
+    "game": "Orlando Magic @ Atlanta Hawks",
+    "commence_time": "2026-12-20T00:10:00Z",
+    "player": "Nickeil Alexander-Walker",
+    "team": "ATL",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 23.5,
+    "side": "Under",
+    "proj": 18,
+    "edge": 0.481,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -114,
+     "edge": 0.481,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398755579%232410042743_13L42648Q1-246698947Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -114,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398755579%232410042743_13L42648Q1-246698947Q20"
     }
    },
    "stake_u": 0.75,
