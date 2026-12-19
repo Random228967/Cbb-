@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T22:55:04.460Z",
+ "updated_at": "2026-12-19T23:30:49.752Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2407,6 +2407,39 @@
    },
    "stake_u": 0.75,
    "stake_usd": 20
+  },
+  "fp|eb144fd68b70fe42e639abfb73c195cd|Kevin Porter Jr.|Over|3.5|player_assists": {
+   "placed_at": "2026-12-19T23:30:48.383Z",
+   "updated_at": "2026-12-19T23:30:48.383Z",
+   "row": {
+    "event_id": "eb144fd68b70fe42e639abfb73c195cd",
+    "game": "Orlando Magic @ Atlanta Hawks",
+    "commence_time": "2026-12-20T00:10:00Z",
+    "player": "Kevin Porter Jr.",
+    "team": "ORL",
+    "sport": "NBA",
+    "mk": "player_assists",
+    "stat": "assists",
+    "line": 3.5,
+    "side": "Over",
+    "proj": 5,
+    "edge": 0.598,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 126,
+     "edge": 0.598,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398755299%232410041508_13L42648Q1-1851975937Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 126,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398755299%232410041508_13L42648Q1-1851975937Q20"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 25
   }
  }
 }
