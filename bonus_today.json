@@ -1,43 +1,33 @@
 {
  "day": "2026-12-19",
  "until": "2026-12-19",
- "note": "DraftKings 25% SGP(x) boost (ID JG2NQE). Prices as of 12:15 PM ET.",
- "footer": "Build it as one SGPx parlay. Check injury news for Denver-Lakers before betting.",
+ "note": "DraftKings Clash on the Court 30% boost (ID X8JVVG). Prices as of 12:20 PM ET; check the price before you bet.",
+ "footer": "Select the token in the slip before placing. Gonzaga-Michigan State tips 5:00 PM ET. Check injury news before betting.",
  "tokens": [
   {
-   "id": "JG2NQE",
+   "id": "X8JVVG",
    "order": 1,
-   "title": "DraftKings NBA 25% SGP(x) Boost",
+   "title": "DraftKings Clash on the Court 30% Boost: Gonzaga ML",
    "status": "open",
-   "rule": "3+ legs, +100 or longer, $50 max; expires after the last NBA game today",
-   "type": "sgpx",
-   "game": "Three NBA games tonight",
+   "rule": "$20 max, odds -200 or better, expires end of Clash games today. Select the token before placing.",
+   "type": "single",
+   "game": "Gonzaga @ Michigan State, 5:00 PM ET",
    "legs": [
     {
-     "text": "Portland Trail Blazers to win (vs Charlotte, 6:10 PM)",
-     "price": -185,
-     "link": "https://sportsbook.draftkings.com/?outcomes=0ML87739731_3"
-    },
-    {
-     "text": "Dallas Mavericks to win (vs Chicago, 8:10 PM)",
-     "price": -229,
-     "link": "https://sportsbook.draftkings.com/?outcomes=0ML87739776_1"
-    },
-    {
-     "text": "Denver Nuggets to win (vs Lakers, 9:10 PM)",
-     "price": -203,
-     "link": "https://sportsbook.draftkings.com/?outcomes=0ML87739777_1"
+     "text": "Gonzaga Bulldogs to win (moneyline)",
+     "price": -113,
+     "link": "https://sportsbook.draftkings.com/"
     }
    ],
-   "stake": "$20 (1 unit)",
-   "est_odds": "About +230, boosted to about +288",
-   "win": "About 27%",
-   "best_for": "Highest win rate of today's options",
-   "why": "Three favorites. With the 25% boost it is about +5% value. A win pays about $57.60 profit on $20.",
+   "stake": "$20",
+   "est_odds": "-113 boosted to about +124",
+   "win": "About 51%",
+   "best_for": "Highest value at a coin-flip win rate",
+   "why": "Sharp no-vig line is about 51% for Gonzaga. With the 30% boost it is about +9% value. A win pays about $24.8 profit.",
    "steps": [
-    "Tap each Make bet button to add the leg to your DraftKings slip",
-    "Confirm it shows as one SGPx at about +230",
-    "Toggle on the 25% boost, stake $20"
+    "Tap Make bet to open DraftKings, find Gonzaga @ Michigan State",
+    "Add Gonzaga ML at -113 to the slip",
+    "Select the 30% token in the slip, then place the $20 bet"
    ]
   }
  ]
