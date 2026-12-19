@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T13:26:48.950Z",
+ "updated_at": "2026-12-19T13:27:19.252Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2199,6 +2199,39 @@
      "name": "BetRivers",
      "price": 100,
      "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754399?coupon={pickType}|4462836785|{wagerAmount}"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|eb144fd68b70fe42e639abfb73c195cd|Kingston Flemings|Under|6.5|player_assists": {
+   "placed_at": "2026-12-19T13:27:17.838Z",
+   "updated_at": "2026-12-19T13:27:17.838Z",
+   "row": {
+    "event_id": "eb144fd68b70fe42e639abfb73c195cd",
+    "game": "Orlando Magic @ Atlanta Hawks",
+    "commence_time": "2026-12-20T00:10:00Z",
+    "player": "Kingston Flemings",
+    "team": "ATL",
+    "sport": "NBA",
+    "mk": "player_assists",
+    "stat": "assists",
+    "line": 6.5,
+    "side": "Under",
+    "proj": 4,
+    "edge": 0.603,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -114,
+     "edge": 0.59,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635442049&selectionId=91126164"
+    },
+    "best": {
+     "book": "williamhill_us",
+     "name": "Caesars",
+     "price": -112,
+     "link": "https://sportsbook.caesars.com/?selectionIds=7b5b31c2-7874-3d78-ad6e-5244ab196908&dl=betslip"
     }
    },
    "stake_u": 0.75,
