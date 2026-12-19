@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T13:10:44.716Z",
+ "updated_at": "2026-12-19T13:26:15.036Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2133,6 +2133,39 @@
      "name": "DraftKings",
      "price": -114,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398755579%232410042743_13L42648Q1-246698947Q20"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|eb144fd68b70fe42e639abfb73c195cd|Dyson Daniels|Under|8.5|player_rebounds": {
+   "placed_at": "2026-12-19T13:26:13.664Z",
+   "updated_at": "2026-12-19T13:26:13.664Z",
+   "row": {
+    "event_id": "eb144fd68b70fe42e639abfb73c195cd",
+    "game": "Orlando Magic @ Atlanta Hawks",
+    "commence_time": "2026-12-20T00:10:00Z",
+    "player": "Dyson Daniels",
+    "team": "ATL",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 8.5,
+    "side": "Under",
+    "proj": 6,
+    "edge": 0.466,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -124,
+     "edge": 0.45,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398755511%232410041743_13L42648Q1-1958042016Q20"
+    },
+    "best": {
+     "book": "betrivers",
+     "name": "BetRivers",
+     "price": -121,
+     "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754399?coupon={pickType}|4462850936|{wagerAmount}"
     }
    },
    "stake_u": 0.75,
