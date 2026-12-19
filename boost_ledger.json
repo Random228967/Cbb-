@@ -175,6 +175,68 @@
    "placed": null,
    "result": null,
    "close": null
+  },
+  {
+   "key": "2026-12-18|GNRPWQ|Rockets @ Grizzlies Over 221.5 total points|Boston Celtics to win (vs Jazz)|Austin Reaves Under 5.5 assists (Lakers @ Wolves)",
+   "day": "2026-12-18",
+   "token": "GNRPWQ",
+   "title": "NBA 30% Parlay Boost",
+   "rule": "3+ leg NBA parlay, SGP or SGPx, total odds +300 or longer, max $50, expires after the last NBA game tonight",
+   "boost": "",
+   "legs": [
+    {
+     "text": "Rockets @ Grizzlies Over 221.5 total points",
+     "price": "-108",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87712532O22150_1"
+    },
+    {
+     "text": "Boston Celtics to win (vs Jazz)",
+     "price": "-610",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0ML87712526_1"
+    },
+    {
+     "text": "Austin Reaves Under 5.5 assists (Lakers @ Wolves)",
+     "price": "-112",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398533995%232409217150_13L42648Q1-557215984Q20"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-19T15:52:13.284Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
+  },
+  {
+   "key": "2026-12-18|8W2E8O|Indiana Hoosiers moneyline|Total points Over 43.5|Bear Bachmeier anytime touchdown",
+   "day": "2026-12-18",
+   "token": "8W2E8O",
+   "title": "DraftKings College Football Bet & Get (ESPN Unlimited)",
+   "rule": "$5+ CFB parlay, SGP or SGPx, 3+ legs, total odds +300 or longer, cash funds. Prize is 12 months of ESPN Unlimited",
+   "boost": "",
+   "legs": [
+    {
+     "text": "Indiana Hoosiers moneyline",
+     "price": "-110",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0ML87583155_3"
+    },
+    {
+     "text": "Total points Over 43.5",
+     "price": "-110",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87583155O4350_1"
+    },
+    {
+     "text": "Bear Bachmeier anytime touchdown",
+     "price": "-115",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA396161146%232397844240_13L87637Q11358529540Q20"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-19T15:52:13.284Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
   }
  ]
 }
