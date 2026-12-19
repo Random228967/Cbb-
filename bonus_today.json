@@ -1,69 +1,33 @@
 {
  "day": "2026-12-19",
  "until": "2026-12-19",
- "note": "DraftKings CFP Round 1 Profit Boost Pack (ID PW6EWX): 50% on a single, 30% on a 3+ leg parlay. Prices as of 12:35 PM ET; check before betting.",
- "footer": "Select each boost in the slip before placing. The parlay is a long shot (about 15%) with a 30% boost, so $10 is the size I'd use. Tennessee ML: the boost is capped at $50. Check injury news before betting.",
+ "note": "DraftKings CFP Round 1 Profit Boost Pack (PW6EWX). Prices as of 12:40 PM ET. Tennessee ML is off: Iowa-Tennessee already started. Only one pre-game pick is left.",
+ "footer": "The 30% parlay boost is unused: no 3-leg parlay still before kickoff clears +300 at a realistic win chance. Select the 50% token in the slip before placing. Confirm Thomas Castellanos is playing before betting.",
  "tokens": [
   {
    "id": "PW6EWX-50",
    "order": 1,
-   "title": "50% Profit Boost: Tennessee ML (CFP Round 1)",
+   "title": "50% Profit Boost: Texas Tech +7.5 at Miami (CFP Round 1)",
    "status": "open",
-   "rule": "Single, -200 or better, $50 max, ends after CFP Round 1 on 12/19",
+   "rule": "Single, -200 or better, $50 max, ends after CFP Round 1 on 12/19. Pre-game only.",
    "type": "single",
-   "game": "Iowa @ Tennessee, 12:00 PM ET",
+   "game": "Texas Tech @ Miami, 7:30 PM ET",
    "legs": [
-    {
-     "text": "Tennessee Volunteers to win (moneyline)",
-     "price": -138,
-     "link": "https://sportsbook.draftkings.com/?outcomes=0ML87753082_1"
-    }
-   ],
-   "stake": "$25",
-   "est_odds": "-138 boosted to about +163",
-   "win": "About 59%",
-   "best_for": "Best win rate and best value today",
-   "why": "Sharp no-vig line gives Tennessee about 59%. With the 50% boost it is about +23% value. A win pays about $27.17 profit on $25.",
-   "steps": [
-    "Tap Make bet to open DraftKings with Tennessee ML",
-    "Add Tennessee ML at -138 to the slip",
-    "Select the 50% token in the slip, then place $25"
-   ]
-  },
-  {
-   "id": "PW6EWX-30",
-   "order": 2,
-   "title": "30% Profit Boost: 3-leg parlay (CFP Round 1)",
-   "status": "open",
-   "rule": "Parlay or SGP, 3+ legs, +300 or longer, $50 max, ends after CFP Round 1 on 12/19",
-   "type": "parlay",
-   "game": "Tennessee, Texas, Texas Tech",
-   "legs": [
-    {
-     "text": "Tennessee Volunteers to win (moneyline)",
-     "price": -138,
-     "link": "https://sportsbook.draftkings.com/?outcomes=0ML87753082_1"
-    },
-    {
-     "text": "Texas Longhorns -17.5",
-     "price": -112,
-     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87583098N1750_1"
-    },
     {
      "text": "Texas Tech Red Raiders +7.5",
      "price": -110,
      "link": "https://sportsbook.draftkings.com/?outcomes=0HC87583156P750_3"
     }
    ],
-   "stake": "$10",
-   "est_odds": "About +520 before the boost (confirm in slip)",
-   "win": "About 15%",
-   "best_for": "Long shot, only if you want the upside",
-   "why": "Sharp prices multiply to about +520, which clears the +300 minimum. Win chance is about 15%, so the 30% boost adds about +17% value on paper. DraftKings' parlay price may be lower than the sharp math.",
+   "stake": "$25",
+   "est_odds": "-110 boosted to about +155",
+   "win": "About 50%",
+   "best_for": "Best remaining pre-game pick",
+   "why": "Sharp no-vig line is about 50% for Texas Tech +7.5. With the 50% boost it is about +19% value. A win pays about $34 profit on $25.",
    "steps": [
-    "Tap each leg's Make bet to add it to one DraftKings parlay",
-    "Confirm the total shows +300 or longer",
-    "Select the 30% token in the slip, then place $10"
+    "Confirm Castellanos is playing before tip-off",
+    "Tap Make bet to open DraftKings with Texas Tech +7.5",
+    "Select the 50% token in the slip, then place $25"
    ]
   }
  ]
