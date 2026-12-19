@@ -1,85 +1,43 @@
 {
  "day": "2026-12-19",
  "until": "2026-12-19",
- "note": "FanDuel boost tokens. Prices as of 12:10 PM ET; check the price before you bet.",
- "footer": "Skipped: Kansas-Ohio State (tipped at noon), NBA 3+ leg 30% parlay token (wins only about 12%). FCS 50% token: use only if 'Any NCAA FCS event +1 more' covers college football; otherwise send the FCS game to price.",
+ "note": "DraftKings 25% SGP(x) boost (ID JG2NQE). Prices as of 12:15 PM ET.",
+ "footer": "Build it as one SGPx parlay. Check injury news for Denver-Lakers before betting.",
  "tokens": [
   {
-   "id": "CBB30",
+   "id": "JG2NQE",
    "order": 1,
-   "title": "30% Profit Boost: UNC @ Kentucky (FanDuel)",
+   "title": "DraftKings NBA 25% SGP(x) Boost",
    "status": "open",
-   "rule": "$10 max, -200 or longer, expires 6 PM ET",
-   "type": "single",
-   "game": "UNC vs Kentucky, 2:30 PM ET",
+   "rule": "3+ legs, +100 or longer, $50 max; expires after the last NBA game today",
+   "type": "sgpx",
+   "game": "Three NBA games tonight",
    "legs": [
     {
-     "text": "Kentucky to win (moneyline)",
-     "price": -118,
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635242312&selectionId=332189"
-    }
-   ],
-   "stake": "$10",
-   "est_odds": "-118 boosted to about +110",
-   "win": "About 52%",
-   "best_for": "Highest win rate at full value",
-   "why": "Sharp books make Kentucky about a 52% favorite. With the 30% boost it is about +9% value. Win pays about $11.02 profit.",
-   "steps": [
-    "Tap Make bet to load Kentucky ML on FanDuel",
-    "Toggle on the 30% boost, stake $10",
-    "Place before 2:30 PM ET"
-   ]
-  },
-  {
-   "id": "TTU30",
-   "order": 2,
-   "title": "30% Profit Boost: Texas Tech @ Miami (FanDuel)",
-   "status": "open",
-   "rule": "$25 max, -200 or longer",
-   "type": "single",
-   "game": "Texas Tech @ Miami, 7:30 PM ET",
-   "legs": [
+     "text": "Portland Trail Blazers to win (vs Charlotte, 6:10 PM)",
+     "price": -185,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0ML87739731_3"
+    },
     {
-     "text": "Texas Tech +7.5",
-     "price": -110,
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.631779172&selectionId=662040"
-    }
-   ],
-   "stake": "$25",
-   "est_odds": "-110 boosted to about +118",
-   "win": "About 50%",
-   "best_for": "Covers a 7-point Miami win",
-   "why": "Sharp line has Texas Tech +7.5 slightly better than even. With the boost it is about +10% value. Win pays about $29.55 profit.",
-   "steps": [
-    "Tap Make bet to load Texas Tech +7.5 on FanDuel",
-    "Toggle on the 30% boost, stake $25",
-    "Place before 7:30 PM ET"
-   ]
-  },
-  {
-   "id": "FCS50",
-   "order": 3,
-   "title": "50% Profit Boost: FCS +1 more (FanDuel)",
-   "status": "open",
-   "rule": "$25 max, -200 or longer. Only if '+1 more' includes college football (FBS)",
-   "type": "single",
-   "game": "Texas Tech @ Miami, 7:30 PM ET",
-   "legs": [
+     "text": "Dallas Mavericks to win (vs Chicago, 8:10 PM)",
+     "price": -229,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0ML87739776_1"
+    },
     {
-     "text": "Over 62.5 total points",
-     "price": -105,
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.631779173&selectionId=7017916"
+     "text": "Denver Nuggets to win (vs Lakers, 9:10 PM)",
+     "price": -203,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0ML87739777_1"
     }
    ],
-   "stake": "$25",
-   "est_odds": "-105 boosted to about +143",
-   "win": "About 50%",
-   "best_for": "Check the token covers this game first",
-   "why": "Sharp total is 62, so Over 62.5 at -105 is better than fair. The 50% boost makes it about +22% value. Win pays about $35.71 profit.",
+   "stake": "$20 (1 unit)",
+   "est_odds": "About +230, boosted to about +288",
+   "win": "About 27%",
+   "best_for": "Highest win rate of today's options",
+   "why": "Three favorites. With the 25% boost it is about +5% value. A win pays about $57.60 profit on $20.",
    "steps": [
-    "Tap the token's info button and confirm college football is covered",
-    "Tap Make bet to load Over 62.5 on FanDuel",
-    "Toggle on the 50% boost, stake $25"
+    "Tap each Make bet button to add the leg to your DraftKings slip",
+    "Confirm it shows as one SGPx at about +230",
+    "Toggle on the 25% boost, stake $20"
    ]
   }
  ]
