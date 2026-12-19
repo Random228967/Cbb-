@@ -402,3 +402,34 @@ Running tally before today: ~90 looks. Hypotheses written BEFORE computing.
 - H3 PINNACLE LIMIT AS ANCHOR QUALITY (thread 7b): graded ev-family picks with pin_limit: CLV vs Pinnacle true close is higher when the
   limit is >= the median than below it (Pinnacle's number is firmer). Compare within executable picks and within all. Pass = >= 2 pts
   difference in the executable group with n >= 30 per half. (2 looks.)
+- H4 (asked by all 3 AIs today) IS PINNACLE THE RIGHT ANCHOR IN NCAAB? Odds API history snapshots (train Jan-Mar 2026, holdout
+  Nov 18-Dec 11 2026): one row per game x market at its first snapshot, both books translated to the same line (zero-band trim).
+  Where |Pinnacle no-vig - US-others median| >= 2 pts, compare log loss on the actual result: Pinnacle vs US median vs 50/50 midpoint.
+  Hypothesis: Pinnacle has the lower log loss on holdout. Fail = US median or midpoint lower on BOTH train and holdout. (1 look + the
+  fitted blend weight, 2 looks.) Note Dec 13 Benter blend (all rows, not the disagreement subset) found almost no gain.
+### Results (2026-12-19) — scripts results_breakdown.py (new), hb.py (TRIM flag, default on), gap_life.py, latency_map.py
+- R1 FAIL (nothing beats the current rule). Executable graded picks = 94 (14 real bets, 80 verified offered, mostly Caesars/BetRivers test
+  books). Every split is n < 30 except NCAAB / totals / gap 0-1 / Caesars / midday; none of those differs from "all" beyond noise. Holdout
+  (train 59 to Dec 17, holdout 26): the filters picked on train (morning only, MLs only, drop DK/FD, gap < 2, NCAAB only) did not beat "all"
+  on holdout (morning -1.2% vs +2.2%, MLs -1.9%); holdout n < 30 for all -> too few to judge. No proposal.
+- H1 INCONCLUSIVE: with the zero-band trim, AGREE spreads/totals at DK/FD/Fanatics in the backtest are only 24 train / 22 holdout bets
+  (most of the old AGREE spread edge was the translation bug); bands have 6-9 bets each -> cannot recheck the Dec 10 "1-2 pt gap" claim.
+  AGREE at the 3 books is now mostly moneylines: train 115 bets +13.4% ROI ±21.8, holdout 9. Live guard 2.0 stays.
+- H2 FAIL as stated (missing-line attempts were not later: median 16 min vs 23 min placed), BUT tick timelines show why: on 3 of 4
+  FanDuel misses with tick coverage the line moved 8, 9 and 15 min after the alert (toward Pinnacle). It's speed vs a fast close.
+- Gap life (planned for ~Dec 28, read early because n reached 30): AGREE-size gaps at DK/FD/Fanatics, n=30: median life 11 min; still open
+  after 3 min 80%, 9 min 63%, 15 min 43%, 30 min 23%; closed by the book moving 14, Pinnacle 6, both 6. Dec 15 hypothesis "median < 15
+  min" holds (n=30). Placement delay median ~16-23 min -> about half the gaps are gone by the time a bet is attempted.
+- Latency map (first look, 5 days, 569 games, AN/SBR ticks): after a Pinnacle move >= 0.5 pt, US books follow within 60 min only
+  15-25% of the time; 55-70% never follow before tip (NCAAB). US books are not "slow followers" of Pinnacle in college basketball.
+- H3 FAIL: Pinnacle limit >= median does NOT go with better CLV (executable: hi +0.2% n=35 vs lo +1.6% n=21; all: +1.3% vs +2.3%).
+- H4 FAIL for Pinnacle (AIs' question): when Pinnacle and the US median disagree by >= 2 pts at the first snapshot (NCAAB), the US median
+  predicts results better: log loss train 0.6896 vs Pinnacle 0.6919 (n=437, CI of diff -0.003..+0.007, not sig), holdout 0.6912 vs
+  0.7096 (n=38, CI +0.004..+0.032). Best blend weight on Pinnacle = 0 in both. Spreads were the exception on train (Pinnacle better,
+  n=107). Consistent with Pinnacle-led being switched off and AGREE requiring both. Check: CLV vs the US consensus close agrees with
+  Pinnacle-close CLV on every group (real bets -1.4% vs -1.5%, verified +1.0% vs +0.5%, not offered +4.9% vs +5.0%) -> the judge is fine.
+- AI critiques (Gemini Pro, Nemotron Ultra, Intellect-4; Gemma 429, toolcall model 400): all three said speed can't fix a negative-CLV
+  set (fair: real-bet CLV -1.5% n=11), that Pinnacle may be the follower in NCAAB (H4 partly supports), and asked to log the real offered
+  price at the moment of the user's attempt (we have placed/missing flags; a price-at-tap field would need an app change). Intellect-4
+  correctly noted gaps' median life ~11-14 min, not "under 10".
+Day tally: R1 9 + H1 1 + H2 1 + H3 2 + H4 2 = 15 looks. Running ~105. New bettable edges 0. Bugs found 0.

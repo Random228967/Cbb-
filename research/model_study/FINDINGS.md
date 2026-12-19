@@ -203,3 +203,24 @@ Credits: research 0 (all free data). Odds API: 10,435 (Dec 15 10Z) -> 9,649 (Dec
   college games. The running scanner window (old code) was cancelled so the fixed one took over at once.
 - clv_recheck.py now measures CLV at the price each pick is graded at (bet slip / live-checked price).
 - 25-alert pause rule APPROVED; built as notify.json "agree_alerts" switch (AGREE alerts only) + a counter line in daily_status (6/25, -6.2%).
+
+## Dec 19, 2026 (daily run): no strategy change beats the current rules; speed is where real bets are lost
+Credits: research 0. Account 9,144 left (Dec 19 04Z). Use by UTC day: Dec 16 ~430, Dec 17 ~370, Dec 18 ~480 - over the ~260 target, almost
+all from manual sessions (scan-now passes, probes, boost pulls). Scheduled jobs alone: scanner live checks ~60/day + paper tests ~130/day
+= ~190-200/day -> ~4,100 left at the ~Jan 13 reset if no heavy sessions (floor 3,000 safe). No caps lowered. Note: the scanner's live-check
+budget divides by days to MONTH END, not to the ~13th reset, so in late December it allows up to 150 checks/day; it has not bound yet.
+- PROTECT: all jobs ran; no pick stuck > 2 days (late West Coast games from last night grade on the next scanner pass); audit_ledgers 0
+  errors (3 test-book rows graded at the live-checked price by design). 25-alert rule 12/25, true-close CLV -1.7% (no pause yet).
+  No NFL wind bets yet this weekend (scans 10:30 AM / 1:30 / 4:30 PM ET look 8 h ahead).
+- RESULTS (new results_breakdown.py, step 5b): 94 executable graded picks (14 real, 80 verified offered). Real bets 8-6 +0.83u, CLV -1.5%
+  (n=11). No group with n >= 30 stands out; 9 candidate filters chosen on the first 70% all failed or were too small on the last 30%.
+  -> Nothing to propose. Same verdict with CLV measured against the US books' close instead of Pinnacle's.
+- EXECUTION: 8 of 22 real-bet attempts found the line gone. Our ticks show FanDuel moving 8-15 min after the alert in those cases. AGREE-size
+  gaps live a median 11 min (n=30): 80% still there at 3 min, 63% at 9, 43% at 15, 23% at 30. Your median time to attempt is ~16-23 min.
+  Practical: bets placed within ~5 min of the alert are the ones that exist. (Caveat from all 3 AIs: the real bets' CLV is -1.5%, so
+  faster betting only helps if those gaps are good ones; the 25-alert rule still decides.)
+- NEW: in college basketball, when Pinnacle and the US books disagree by 2+ pts, the US median predicted results better than Pinnacle
+  (holdout n=38, significant; train n=437, not). Supports keeping AGREE (needs both) and keeping Pinnacle-led off.
+- RULED OUT: Pinnacle's limit as a quality signal; morning-only / ML-only / book filters on real data (too small, flipped on holdout).
+- Backtest recheck: with the zero-band fix, AGREE spreads/totals at your 3 books are rare (46 bets in 52 days) - the AGREE backtest is now
+  mostly moneylines (+13% ROI on 115 train bets, wide interval). The Dec 10 "1-2 pt gap" claim can't be rechecked (6-9 bets per band).
