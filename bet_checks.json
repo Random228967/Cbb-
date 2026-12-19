@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T16:53:17.672Z",
+ "updated_at": "2026-12-19T16:53:54.124Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2260,6 +2260,18 @@
    "matchup": "Seton Hall Pirates @ Georgetown Hoyas",
    "commence_time": "2026-12-19T17:00:00.000Z",
    "pick_id": "ev_NCAAB_an301322_t_under"
+  },
+  "ev|NCAAB_an298339_m_away": {
+   "placed_at": "2026-12-19T16:53:52.663Z",
+   "updated_at": "2026-12-19T16:53:52.663Z",
+   "selection": "Nicholls State Colonels ML",
+   "book": "fanatics",
+   "price": 175,
+   "line": null,
+   "league": "NCAAB",
+   "matchup": "Nicholls State Colonels @ Incarnate Word Cardinals",
+   "commence_time": "2026-12-19T22:00:00.000Z",
+   "pick_id": "ev_NCAAB_an298339_m_away"
   }
  }
 }
