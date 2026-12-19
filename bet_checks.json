@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T01:40:46.115Z",
+ "updated_at": "2026-12-19T04:00:34.239Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2047,6 +2047,18 @@
    "matchup": "New Mexico Lobos @ UC Irvine Anteaters",
    "commence_time": "2026-12-19T03:00:00.000Z",
    "pick_id": "ev_NCAAB_an303346_m_home"
+  },
+  "ev|NCAAB_an298393_t_over": {
+   "placed_at": "2026-12-19T04:00:32.735Z",
+   "updated_at": "2026-12-19T04:00:32.735Z",
+   "selection": "Over 146.5",
+   "book": "fanduel",
+   "price": -110,
+   "line": 146.5,
+   "league": "NCAAB",
+   "matchup": "Rice Owls @ Denver Pioneers",
+   "commence_time": "2026-12-19T20:00:00.000Z",
+   "pick_id": "ev_NCAAB_an298393_t_over"
   }
  }
 }
