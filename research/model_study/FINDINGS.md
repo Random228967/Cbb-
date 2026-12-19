@@ -224,3 +224,8 @@ budget divides by days to MONTH END, not to the ~13th reset, so in late December
 - RULED OUT: Pinnacle's limit as a quality signal; morning-only / ML-only / book filters on real data (too small, flipped on holdout).
 - Backtest recheck: with the zero-band fix, AGREE spreads/totals at your 3 books are rare (46 bets in 52 days) - the AGREE backtest is now
   mostly moneylines (+13% ROI on 115 train bets, wide interval). The Dec 10 "1-2 pt gap" claim can't be rechecked (6-9 bets per band).
+- BET SIZING (user question, Dec 19): bigger stakes on higher-edge picks are NOT worth it yet. In the backtest, higher edges beat the close
+  by more (CLV 2% -> 4%), but they won less often and realized ROI didn't rise; tiered stakes added ~1-2u expected per ~200 bets for ~30%
+  bigger drawdowns. On the 104 real/verified live picks, 2u on 5%+ edges would have lost ~4u more (noise) and on your 16 real bets
+  expected value is ~0 under every scheme. The approved quarter-Kelly (after 300 bets) would mostly stake 1/2u at a 100u bank.
+  Revisit at ~30 verified 5%+ edge bets with CLV clearly above the rest.

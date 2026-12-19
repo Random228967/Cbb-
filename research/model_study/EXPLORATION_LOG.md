@@ -433,3 +433,13 @@ Running tally before today: ~90 looks. Hypotheses written BEFORE computing.
   price at the moment of the user's attempt (we have placed/missing flags; a price-at-tap field would need an app change). Intellect-4
   correctly noted gaps' median life ~11-14 min, not "under 10".
 Day tally: R1 9 + H1 1 + H2 1 + H3 2 + H4 2 = 15 looks. Running ~105. New bettable edges 0. Bugs found 0.
+- S1 BET SIZING BY CONFIDENCE (user request, Dec 19 live): does bigger stake on higher-edge picks pay? Schemes: flat 1u, current (1u /
+  1/2u small), quarter-Kelly 1/2-2u (approved, starts at 300 bets), 2u if edge >= 5%, tiers 1/2/1/2u (<3/3-5/>=5%). Judged on CLV-expected
+  units first, realized units, worst drawdown; backtest train/holdout separate; props by FP edge tercile (cut set on first 60%).
+  Results: backtest AGREE CLV rises with edge (3 books 2.1/3.9/4.2%; 7 books 2.1/3.1/3.5%, same order on holdout) but realized ROI does
+  not (3 books train 5-8% edge: 37.8% win, -1.7% ROI); tiers add ~1-2u CLV-expected per 140-240 bets and ~30% more drawdown. Live
+  executable (n=104): tiers -3.9u vs flat +0.9u realized, CLV-expected +1.0u vs +0.4u, drawdown 17.6-19.9u vs 15.1u. Real bets (n=16):
+  every scheme CLV-expected ~0u; 2u-on-5% would have been +5.4u vs +3.1u actual (luck). Props: top-third FP edge +0.20u/bet on your
+  placed props (n=18) but on the time holdout -0.01 vs -0.05 (n=20/26) -> not reliable. Quarter-Kelly at 100u bank gives mostly 1/2u.
+  -> NO CHANGE NOW. Revisit when the 25-alert rule ends with CLV >= 0 and the 5%+ edge group has >= 30 verified bets with CLV >= 2 pts
+  above the rest. (5 schemes x 3 data sets ~ 6 looks; running ~111.)
