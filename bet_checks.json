@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T22:54:24.009Z",
+ "updated_at": "2026-12-19T22:55:04.460Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2370,6 +2370,39 @@
      "name": "FanDuel",
      "price": -108,
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635452982&selectionId=75811222"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|eda6e3b9d9b1bbf5672382761b9196bf|Daniel Gafford|Under|13.5|player_points": {
+   "placed_at": "2026-12-19T22:55:02.998Z",
+   "updated_at": "2026-12-19T22:55:02.998Z",
+   "row": {
+    "event_id": "eda6e3b9d9b1bbf5672382761b9196bf",
+    "game": "Chicago Bulls @ Dallas Mavericks",
+    "commence_time": "2026-12-20T01:10:00Z",
+    "player": "Daniel Gafford",
+    "team": "DAL",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 13.5,
+    "side": "Under",
+    "proj": 10,
+    "edge": 0.508,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -102,
+     "edge": 0.508,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398805804%232410412115_13L42648Q1-148850323Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -102,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398805804%232410412115_13L42648Q1-148850323Q20"
     }
    },
    "stake_u": 0.75,
