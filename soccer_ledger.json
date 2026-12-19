@@ -1,13 +1,160 @@
 {
  "schema": "soccer_test_v1",
  "note": "PAPER TEST ONLY (Dec 14 2026): EPL 3-way prices at DK/FD/Fanatics vs Pinnacle no-vig and the other US books. Never bets, never alerts.",
- "picks": [],
+ "picks": [
+  {
+   "pick_id": "soc_6a21bda9a4928a268d1cf1c325cc4c2e_draw_fanatics",
+   "league": "EPL",
+   "event_id": "6a21bda9a4928a268d1cf1c325cc4c2e",
+   "home": "Liverpool",
+   "away": "Tottenham Hotspur",
+   "commence_time": "2026-12-19T17:30:00Z",
+   "outcome": "draw",
+   "selection": "Draw",
+   "book": "fanatics",
+   "price": 300,
+   "pin_p": 0.2556,
+   "ev_pin": 0.0225,
+   "ev_cons": -0.0193,
+   "n_others": 6,
+   "agree": false,
+   "hrs_to_start": 15.9,
+   "snapshot": {
+    "pinnacle": [
+     -110,
+     279,
+     309
+    ],
+    "fanatics": [
+     -125,
+     300,
+     300
+    ],
+    "fanduel": [
+     -115,
+     280,
+     300
+    ],
+    "draftkings": [
+     -115,
+     285,
+     295
+    ],
+    "betrivers": [
+     -127,
+     300,
+     310
+    ],
+    "williamhill_us": [
+     -125,
+     280,
+     280
+    ],
+    "espnbet": [
+     -120,
+     280,
+     290
+    ],
+    "betmgm": [
+     -120,
+     300,
+     260
+    ],
+    "lowvig": [
+     -112,
+     279,
+     311
+    ],
+    "betonlineag": [
+     -112,
+     279,
+     311
+    ]
+   },
+   "status": "OPEN",
+   "pnl": 0,
+   "logged_at": "2026-12-19T01:38:42.734Z"
+  },
+  {
+   "pick_id": "soc_62a071dd8ec7c330800083b0cec9f74c_away_draftkings",
+   "league": "EPL",
+   "event_id": "62a071dd8ec7c330800083b0cec9f74c",
+   "home": "Arsenal",
+   "away": "Manchester United",
+   "commence_time": "2026-12-20T16:30:00Z",
+   "outcome": "away",
+   "selection": "Manchester United",
+   "book": "draftkings",
+   "price": 650,
+   "pin_p": 0.1365,
+   "ev_pin": 0.0237,
+   "ev_cons": 0.0069,
+   "n_others": 6,
+   "agree": false,
+   "hrs_to_start": 38.9,
+   "snapshot": {
+    "pinnacle": [
+     -254,
+     468,
+     608
+    ],
+    "fanatics": [
+     -275,
+     425,
+     600
+    ],
+    "fanduel": [
+     -270,
+     450,
+     600
+    ],
+    "draftkings": [
+     -270,
+     450,
+     650
+    ],
+    "betrivers": [
+     -286,
+     450,
+     700
+    ],
+    "williamhill_us": [
+     -275,
+     425,
+     600
+    ],
+    "betmgm": [
+     -275,
+     450,
+     550
+    ],
+    "lowvig": [
+     -255,
+     472,
+     600
+    ],
+    "betonlineag": [
+     -255,
+     472,
+     600
+    ],
+    "espnbet": [
+     -280,
+     450,
+     600
+    ]
+   },
+   "status": "OPEN",
+   "pnl": 0,
+   "logged_at": "2026-12-19T01:38:42.734Z"
+  }
+ ],
  "credits": {
   "2026-12-14": 3,
   "2026-12-15": 2,
   "2026-12-16": 2,
   "2026-12-17": 2,
-  "2026-12-18": 1
+  "2026-12-18": 2
  },
- "last_run": "2026-12-18T16:14:16.551Z"
+ "last_run": "2026-12-19T01:38:42.735Z"
 }
