@@ -1,8 +1,8 @@
 {
  "day": "2026-12-19",
  "until": "2026-12-19",
- "note": "Two boosts today. DraftKings 50% (Under 51.5) and Fanatics 20% (Miami -7.5). Prices as of 12:45 PM ET. Pre-game only.",
- "footer": "DraftKings: select the 50% token in the slip before placing. Fanatics: select the 20% boost in the slip before placing (max $20). Check the price before betting.",
+ "note": "Two boosts today. DraftKings 50% (Under 51.5) and Fanatics 20% (Under 51.5). Prices as of 12:46 PM ET. Pre-game only.",
+ "footer": "DraftKings: select the 50% token in the slip before placing. Fanatics: select the 20% boost in the slip before placing (max $20). Both bets are on the same total, so together you have $45 on one game.",
  "tokens": [
   {
    "id": "PW6EWX-50",
@@ -33,26 +33,26 @@
   {
    "id": "FAN20",
    "order": 2,
-   "title": "Fanatics 20% Boost: Miami -7.5 (Saturday CFB)",
+   "title": "Fanatics 20% Boost: Texas vs Boise State Under 51.5",
    "status": "open",
    "rule": "Saturday CFB, max $20, -200 or better, 20% on winnings. Pre-game only.",
    "type": "single",
-   "game": "Texas Tech @ Miami, 7:30 PM ET",
+   "game": "Boise State @ Texas, 3:30 PM ET",
    "legs": [
     {
-     "text": "Miami Hurricanes -7.5",
-     "price": -110,
-     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226174635%22%2C%22marketId%22%3A%22812273570%22%2C%22selectionId%22%3A%221996984144%22%7D%5D%7D"
+     "text": "Under 51.5 total points",
+     "price": -115,
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226174645%22%2C%22marketId%22%3A%22812276201%22%2C%22selectionId%22%3A%221996989666%22%7D%5D%7D"
     }
    ],
    "stake": "$20",
-   "est_odds": "-110 boosted to about +127",
-   "win": "About 50%",
-   "best_for": "Best Fanatics pick, different game from the DK Under",
-   "why": "Sharp no-vig line is about 50% for Miami -7.5. With the 20% boost it is about +4% value. A win pays about $21.80 profit. Edge is small, so the 50% win rate is the main reason to take it.",
+   "est_odds": "-115 boosted to about +120",
+   "win": "About 52%",
+   "best_for": "Second choice that avoids the Texas Tech game",
+   "why": "Sharp no-vig line is about 52% for the Under. With the 20% boost it is about +5% value. Same total as the DraftKings bet, so the two bets stack on one game.",
    "steps": [
-    "Check Texas Tech's QB status before betting",
-    "Tap Make bet to open Fanatics with Miami -7.5",
+    "Check the total is still 51.5 before betting",
+    "Tap Make bet to open Fanatics with Under 51.5",
     "Select the 20% boost in the slip, then place $20"
    ]
   }
