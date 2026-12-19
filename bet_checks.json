@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T17:01:40.542Z",
+ "updated_at": "2026-12-19T17:02:23.518Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2284,6 +2284,18 @@
    "matchup": "Monmouth Hawks @ Pennsylvania Quakers",
    "commence_time": "2026-12-19T18:00:00.000Z",
    "pick_id": "ev_NCAAB_an298386_t_over"
+  },
+  "ev|NCAAB_an298398_t_under": {
+   "placed_at": "2026-12-19T17:02:21.996Z",
+   "updated_at": "2026-12-19T17:02:21.996Z",
+   "selection": "Under 144.5",
+   "book": "fanduel",
+   "price": -105,
+   "line": 144.5,
+   "league": "NCAAB",
+   "matchup": "Stephen F. Austin Lumberjacks @ Texas Rio Grande Valley Vaqueros",
+   "commence_time": "2026-12-19T22:30:00.000Z",
+   "pick_id": "ev_NCAAB_an298398_t_under"
   }
  }
 }
