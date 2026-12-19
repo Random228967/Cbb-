@@ -1,59 +1,43 @@
 {
  "day": "2026-12-19",
  "until": "2026-12-19",
- "note": "Two boosts today. DraftKings 50% (Under 51.5) and Fanatics 20% (Under 51.5). Prices as of 12:46 PM ET. Pre-game only.",
- "footer": "DraftKings: select the 50% token in the slip before placing. Fanatics: select the 20% boost in the slip before placing (max $20). Both bets are on the same total, so together you have $45 on one game.",
+ "note": "FanDuel 30% NBA parlay boost (3+ legs, $10 max, +100 or longer, expires about 2 AM ET). Prices as of 4:50 PM ET. Pre-game only. The Texas-Boise tokens are removed because that game has started.",
+ "footer": "Build the parlay before 7:10 PM ET (Portland tips first). Check the official NBA injury report first, and confirm the parlay shows +100 or longer and the 30% boost is selected before placing. Other boosts today (30% NFL, 25% any-event) are not on this tab yet.",
  "tokens": [
   {
-   "id": "PW6EWX-50",
+   "id": "FD30NBA",
    "order": 1,
-   "title": "50% Profit Boost: Texas vs Boise State Under 51.5 (CFP Round 1)",
+   "title": "FanDuel 30% NBA Profit Boost: 3-leg moneyline parlay",
    "status": "open",
-   "rule": "Single, -200 or better, $50 max, ends after CFP Round 1 on 12/19. Pre-game only.",
-   "type": "single",
-   "game": "Boise State @ Texas, 3:30 PM ET",
+   "rule": "NBA only, 3+ leg parlay, $10 max, +100 min, expires about 2 AM ET Dec 20. Pre-game only.",
+   "type": "parlay",
+   "game": "Dallas, Denver and Portland moneylines (tips 7:10, 8:10, 9:10 PM ET)",
    "legs": [
     {
-     "text": "Under 51.5 total points",
-     "price": -112,
-     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87583098U5150_3"
-    }
-   ],
-   "stake": "$25",
-   "est_odds": "-112 boosted to about +139",
-   "win": "About 52%",
-   "best_for": "Best pre-game pick without the Castellanos question",
-   "why": "Sharp no-vig line is about 52% for the Under. With the 50% boost it is about +21% value. A win pays about $33 profit on $25. Texas is missing six players, including two offensive linemen, and Boise State has three out.",
-   "steps": [
-    "Check the total is still 51.5 before betting",
-    "Tap Make bet to open DraftKings with Under 51.5",
-    "Select the 50% token in the slip, then place $25"
-   ]
-  },
-  {
-   "id": "FAN20",
-   "order": 2,
-   "title": "Fanatics 20% Boost: Texas vs Boise State Under 51.5",
-   "status": "open",
-   "rule": "Saturday CFB, max $20, -200 or better, 20% on winnings. Pre-game only.",
-   "type": "single",
-   "game": "Boise State @ Texas, 3:30 PM ET",
-   "legs": [
+     "text": "Portland Trail Blazers ML (@ Charlotte, 7:10 PM)",
+     "price": -172,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634830631&selectionId=237480"
+    },
     {
-     "text": "Under 51.5 total points",
-     "price": -115,
-     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226174645%22%2C%22marketId%22%3A%22812276201%22%2C%22selectionId%22%3A%221996989666%22%7D%5D%7D"
+     "text": "Dallas Mavericks ML (vs Chicago, 8:10 PM)",
+     "price": -260,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634830638&selectionId=237472"
+    },
+    {
+     "text": "Denver Nuggets ML (vs Lakers, 9:10 PM)",
+     "price": -260,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634830628&selectionId=237492"
     }
    ],
-   "stake": "$20",
-   "est_odds": "-115 boosted to about +120",
-   "win": "About 52%",
-   "best_for": "Second choice that avoids the Texas Tech game",
-   "why": "Sharp no-vig line is about 52% for the Under. With the 20% boost it is about +5% value. Same total as the DraftKings bet, so the two bets stack on one game.",
+   "stake": "$10",
+   "est_odds": "About +203, boosted profit about $26 on $10",
+   "win": "About 29%",
+   "best_for": "Highest win rate of any 3-leg parlay I could build",
+   "why": "Fair win chance from Pinnacle no-vig is about 29%; boosted EV is about +5% (about +$0.50 on $10). Gemini and Nemotron both picked it. Higher-EV swap: replace Portland with Over 213.5 (-106) for about 24% win and +11% EV. Gemini says Orlando may be missing Banchero, Wagner and Carter, which I could not verify.",
    "steps": [
-    "Check the total is still 51.5 before betting",
-    "Tap Make bet to open Fanatics with Under 51.5",
-    "Select the 20% boost in the slip, then place $20"
+    "Open each leg link to add it to one slip, then make sure all three are in a single parlay",
+    "Check the parlay is +100 or longer and select the 30% NBA boost",
+    "Place $10 before 7:10 PM ET"
    ]
   }
  ]
