@@ -1,0 +1,52 @@
+You are a sharp, skeptical sports-betting analyst. Pick the single best bet for this promo. Now is Saturday Dec 19, 2026, 4:50 PM ET.
+
+PROMO: FanDuel 25% Profit Boost (Rewards Club). Any event, any sport, SGP/SGP+ allowed, pre-game or live. Min odds +100, max odds +200000. No minimum wager, $25 MAX wager. Expires 12/22/2026 (so any game through Dec 22 works). Boost = profit x 1.25. Bettor is in Maryland; one unit = $20; he places the bet himself.
+BETTOR PREFERENCE: "I would rather win less money but win much more often." When EV is similar, prefer the higher win probability and say what it costs in EV. Pre-game only. Because of the +100 minimum, the highest possible win rate is about 49-50% (a -3.5 spread at +100, etc.).
+HIS REAL RECORD (166 bets, Nov 19-Dec 19): 96-61-9, +25% ROI. NBA props 33-15, totals 14-5, women's college spreads 27-12, men's college spreads 13-10, parlays/SGP/live 2-13 (bad), live bets 0-4. Boosted bets 12-12 but +38% ROI. He avoids parlays/live. He already has 6 open Orlando @ Atlanta NBA Under props and a Texas-Boise game bet. He is ALSO using a separate 30% FanDuel NFL boost tonight on Bills ML -178 (Dec 19 only), so do not use that one here.
+APP DATA: the app's props scanner today has NO FanDuel prop at +100 or longer that passes its filter (its FanDuel props are -102 to -115). Its main scanner has an open Lakers ML (+240 FanDuel at scan time) at Denver as an EV pick.
+
+FANDUEL vs PINNACLE NO-VIG SWEEP (all main-line spreads, totals, moneylines at +100 or longer, games from now through Dec 22). Win% is Pinnacle no-vig; longshot probabilities from proportional de-vig are usually a bit generous, so discount EV on dogs of +300 or more. Pinnacle prices for small college games can be stale/thin:
+- Seattle Seahawks @ Philadelphia Eagles | 12-19T22:00Z | h2h Philadelphia Eagles | FanDuel +560 | Pinnacle no-vig win 18.6% | boosted EV +48.5%
+- Miami Dolphins @ Green Bay Packers | 12-20T18:00Z | h2h Miami Dolphins | FanDuel +810 | Pinnacle no-vig win 13.2% | boosted EV +46.8%
+- Wyoming Cowboys @ Portland Pilots | 12-20T01:00Z | h2h Portland Pilots | FanDuel +440 | Pinnacle no-vig win 18.9% | boosted EV +23.0%
+- New York Jets @ Arizona Cardinals | 12-20T21:05Z | h2h Arizona Cardinals | FanDuel +210 | Pinnacle no-vig win 33.9% | boosted EV +22.8%
+- New Orleans Saints @ Tampa Bay Buccaneers | 12-20T18:00Z | h2h New Orleans Saints | FanDuel +265 | Pinnacle no-vig win 27.6% | boosted EV +19.1%
+- New England Patriots @ Kansas City Chiefs | 12-22T01:15Z | h2h New England Patriots | FanDuel +480 | Pinnacle no-vig win 16.8% | boosted EV +17.4%
+- Chicago Bulls @ Dallas Mavericks | 12-20T01:10Z | h2h Chicago Bulls | FanDuel +215 | Pinnacle no-vig win 31.8% | boosted EV +17.3%
+- Wofford Terriers @ Samford Bulldogs | 12-19T22:00Z | h2h Wofford Terriers | FanDuel +162 | Pinnacle no-vig win 38.4% | boosted EV +16.2%
+- San Francisco Dons @ GW Revolutionaries | 12-19T23:00Z | h2h San Francisco Dons | FanDuel +240 | Pinnacle no-vig win 28.8% | boosted EV +15.0%
+- Toledo Rockets @ Georgia Southern Eagles | 12-22T22:00Z | h2h Toledo Rockets | FanDuel +340 | Pinnacle no-vig win 21.8% | boosted EV +14.6%
+- Dallas Cowboys @ Los Angeles Rams | 12-20T21:25Z | h2h Dallas Cowboys | FanDuel +176 | Pinnacle no-vig win 35.7% | boosted EV +14.4%
+- Denver Broncos @ Las Vegas Raiders | 12-20T21:25Z | h2h Las Vegas Raiders | FanDuel +250 | Pinnacle no-vig win 27.7% | boosted EV +14.2%
+- SE Missouri St Redhawks @ Lipscomb Bisons | 12-19T22:00Z | h2h SE Missouri St Redhawks | FanDuel +160 | Pinnacle no-vig win 38.1% | boosted EV +14.2%
+- Atlanta Falcons @ Washington Commanders | 12-20T18:00Z | h2h Atlanta Falcons | FanDuel +215 | Pinnacle no-vig win 30.9% | boosted EV +14.1%
+- Los Angeles Kings @ Columbus Blue Jackets | 12-20T00:10Z | spreads Los Angeles Kings -1.5 | FanDuel +225 | Pinnacle no-vig win 29.8% | boosted EV +13.6%
+- Utah State Aggies @ Tulsa Golden Hurricane | 12-20T01:30Z | h2h Tulsa Golden Hurricane | FanDuel +550 | Pinnacle no-vig win 14.4% | boosted EV +13.4%
+- Orlando Magic @ Atlanta Hawks | 12-20T00:10Z | h2h Orlando Magic | FanDuel +148 | Pinnacle no-vig win 39.5% | boosted EV +12.6%
+- Arkansas Razorbacks @ Arizona Wildcats | 12-19T23:30Z | h2h Arkansas Razorbacks | FanDuel +240 | Pinnacle no-vig win 28.0% | boosted EV +12.0%
+- Xavier Musketeers @ Marquette Golden Eagles | 12-19T23:30Z | h2h Xavier Musketeers | FanDuel +220 | Pinnacle no-vig win 29.8% | boosted EV +11.8%
+- Stephen F. Austin Lumberjacks @ UT Rio Grande Valley Vaqueros | 12-19T22:30Z | h2h UT Rio Grande Valley Vaqueros | FanDuel +104 | Pinnacle no-vig win 48.6% | boosted EV +11.7%
+- St Louis Blues @ Washington Capitals | 12-20T00:10Z | totals Over 6.5 | FanDuel +106 | Pinnacle no-vig win 47.8% | boosted EV +11.2%
+- St Louis Blues @ Washington Capitals | 12-20T00:10Z | h2h St Louis Blues | FanDuel +146 | Pinnacle no-vig win 39.3% | boosted EV +11.0%
+- Los Angeles Lakers @ Denver Nuggets | 12-20T02:10Z | h2h Los Angeles Lakers | FanDuel +215 | Pinnacle no-vig win 30.1% | boosted EV +10.9%
+- Baltimore Ravens @ Pittsburgh Steelers | 12-20T18:00Z | h2h Baltimore Ravens | FanDuel +126 | Pinnacle no-vig win 43.0% | boosted EV +10.7%
+- Montréal Canadiens @ Minnesota Wild | 12-20T00:00Z | h2h Montréal Canadiens | FanDuel +136 | Pinnacle no-vig win 41.0% | boosted EV +10.7%
+- Chicago Bears @ Buffalo Bills | 12-20T01:20Z | spreads Buffalo Bills -3.5 | FanDuel +100 | Pinnacle no-vig win 49.1% | boosted EV +10.4%
+- Cincinnati Bengals @ Carolina Panthers | 12-20T18:00Z | spreads Cincinnati Bengals -3.5 | FanDuel +100 | Pinnacle no-vig win 49.1% | boosted EV +10.4%
+- Detroit Lions @ Minnesota Vikings | 12-21T01:20Z | spreads Minnesota Vikings -4.5 | FanDuel +100 | Pinnacle no-vig win 48.9% | boosted EV +9.9%
+- Miami Dolphins @ Green Bay Packers | 12-20T18:00Z | totals Under 42.5 | FanDuel +100 | Pinnacle no-vig win 47.5% | boosted EV +6.8%
+- Old Dominion Monarchs @ South Alabama Jaguars | 12-19T22:30Z | h2h South Alabama Jaguars | FanDuel +104 | Pinnacle no-vig win 46.3% | boosted EV +6.5%
+- Central Arkansas Bears @ Oral Roberts Golden Eagles | 12-20T01:00Z | h2h Oral Roberts Golden Eagles | FanDuel +108 | Pinnacle no-vig win 45.8% | boosted EV +7.7%
+- SE Louisiana Lions @ East Texas A&M Lions | 12-19T23:00Z | h2h SE Louisiana Lions | FanDuel +102 | Pinnacle no-vig win 45.6% | boosted EV +3.8%
+- Tampa Bay Lightning @ Toronto Maple Leafs | 12-20T00:10Z | h2h Toronto Maple Leafs | FanDuel +112 | Pinnacle no-vig win 44.4% | boosted EV +6.6%
+- San Jose Sharks @ Vancouver Canucks | 12-20T03:10Z | totals Under 6.5 | FanDuel +110 | Pinnacle no-vig win 44.4% | boosted EV +5.4%
+- Dallas Stars @ Winnipeg Jets | 12-20T00:10Z | h2h Winnipeg Jets | FanDuel +122 | Pinnacle no-vig win 42.8% | boosted EV +8.2%
+- Delaware Blue Hens @ Miami (OH) RedHawks | 12-22T18:30Z | h2h Miami (OH) RedHawks | FanDuel +118 | Pinnacle no-vig win 42.0% | boosted EV +4.0%
+- Cleveland Browns @ New York Giants | 12-20T18:00Z | h2h Cleveland Browns | FanDuel +132 | Pinnacle no-vig win 41.1% | boosted EV +9.0%
+- San Jose Sharks @ Vancouver Canucks | 12-20T03:10Z | h2h Vancouver Canucks | FanDuel +140 | Pinnacle no-vig win 39.5% | boosted EV +8.5%
+- Portland Trail Blazers @ Charlotte Hornets | 12-19T23:10Z | h2h Charlotte Hornets | FanDuel +144 | Pinnacle no-vig win 39.4% | boosted EV +10.3%
+- San Jose Sharks @ Vancouver Canucks | 12-20T03:10Z | spreads San Jose Sharks -1.5 | FanDuel +142 | Pinnacle no-vig win 39.4% | boosted EV +9.5%
+- St Louis Blues @ Washington Capitals | 12-20T00:10Z | spreads Washington Capitals -1.5 | FanDuel +138 | Pinnacle no-vig win 39.3% | boosted EV +7.1%
+- Cincinnati Bengals @ Carolina Panthers | 12-20T18:00Z | h2h Carolina Panthers | FanDuel +150 | Pinnacle no-vig win 37.3% | boosted EV +7.2%
+
+TASKS: (1) Use current injury/lineup news and any expert info to check the top candidates. (2) Give ONE best pick for the boost, estimated win probability, boosted EV math shown, a runner-up, and the biggest risk. (3) Name the best HIGH-WIN-RATE pick (about 45-50%) and the best HIGHER-EV pick, and state what the high-win-rate one costs in EV. (4) Consider whether it is better to use the boost today or on tomorrow's/Monday's slate (expires 12/22), since lines are still moving. Under 400 words. Mark clearly which numbers are verified vs your estimates. Do not invent prices that are not in the sweep.
