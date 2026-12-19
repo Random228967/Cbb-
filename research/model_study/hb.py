@@ -5,6 +5,8 @@ import numpy as np, pandas as pd
 ROOT = '/tmp/od'
 SL = {'basketball_ncaab': {'spreads': 0.033, 'totals': 0.026}, 'basketball_nba': {'spreads': 0.030, 'totals': 0.022}}
 MAXD = 2.0
+import os
+TRIM = os.environ.get('TRIM', '1') == '1'   # default ON since Dec 19 (matches live scanner); TRIM=0 = pre-Dec-15 dataset
 TARGET = ['draftkings', 'fanduel', 'fanatics', 'betmgm', 'williamhill_us', 'betrivers', 'espnbet']
 SHARP = ['pinnacle', 'betonlineag', 'lowvig']
 imp = lambda o: -o / (-o + 100) if o < 0 else 100 / (o + 100)
@@ -76,6 +78,8 @@ def fair_first(e, mkey, L, slope):
     if mkey == 'h2h': return p
     d = L - e[0]
     if abs(d) > MAXD + 1e-9: return None
+    if mkey == 'spreads' and TRIM:   # Dec 15 zero-band fix (live scanner effD): no credit for the (-0.5, +0.5) band
+        lo, hi = min(e[0], L), max(e[0], L); d = np.sign(d) * (abs(d) - max(0.0, min(hi, .5) - max(lo, -.5)))
     return p + slope * d if mkey == 'spreads' else p - slope * d
 
 rows = []

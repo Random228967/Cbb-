@@ -387,3 +387,18 @@ Running tally before today: ~87 looks. Hypotheses written BEFORE computing.
   diagnosis; wanted an immediate pause and 200 filled bets, which is too strict for our volume; flagged that API "offered" != fillable
   at size -> the user's own ticket = ground truth). Gemma 429, Flint timeout, one tool-only model 400.
 Day tally: Z7 (2 cuts) + verified-vs-phantom split (1) = 3 looks. Running ~90. New edges 0; 2 protect fixes; 1 decision rule proposed.
+
+## 2026-12-19 (daily run)
+Running tally before today: ~90 looks. Hypotheses written BEFORE computing.
+- R1 RESULTS BREAKDOWN (step 5b, new results_breakdown.py): executable picks (real bets + verified offered) split by sport/market/gap/
+  book/price/AGREE/time; 9 candidate filters decided on the first 70% (time order) and scored on the last 30%. Pass = a filter picked on
+  train beats "all" on holdout CLV with holdout n >= 30. (9 looks.)
+- H1 LINE-GAP RECHECK of the Dec 10 backtest (open item from the Dec 18 line-gap decision): rebuild the Odds API history dataset with the
+  Dec 15 zero-band trim; among AGREE bets (pin >= 2%, US others >= 1%) at DK/FD/Fanatics, compare gap bands 0 / 0.5-1 / 1.5 / 2+ by ROI and
+  snapshot CLV, train and holdout separately. Hypothesis: the 2-pt band is no worse than 0-1.5 (so the live 2.0 guard is fine). Fail =
+  2-pt band ROI below 0 in BOTH train and holdout with n >= 30 each. (1 look, 4 bands.)
+- H2 MISSING-LINE TIMING (execution): of real bets, the ones flagged "line wasn't there" were attempted later after the alert than the ones
+  placed. Measure minutes alert -> placed_at / missing_at (bet_checks.json). Pass = median delay of missing > placed by >= 10 min. (1 look.)
+- H3 PINNACLE LIMIT AS ANCHOR QUALITY (thread 7b): graded ev-family picks with pin_limit: CLV vs Pinnacle true close is higher when the
+  limit is >= the median than below it (Pinnacle's number is firmer). Compare within executable picks and within all. Pass = >= 2 pts
+  difference in the executable group with n >= 30 per half. (2 looks.)
