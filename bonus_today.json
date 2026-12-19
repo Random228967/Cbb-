@@ -1,32 +1,32 @@
 {
  "day": "2026-12-19",
  "until": "2026-12-19",
- "note": "DraftKings CFP Round 1 Profit Boost Pack (PW6EWX). Prices as of 12:40 PM ET. Tennessee ML is off: Iowa-Tennessee already started. Only one pre-game pick is left.",
- "footer": "The 30% parlay boost is unused: no 3-leg parlay still before kickoff clears +300 at a realistic win chance. Select the 50% token in the slip before placing. Confirm Thomas Castellanos is playing before betting.",
+ "note": "DraftKings CFP Round 1 Profit Boost (PW6EWX). Prices as of 12:42 PM ET. Pre-game only.",
+ "footer": "Select the 50% token in the slip before placing. The Under is a read on the Texas and Boise State injury reports; check the total before betting.",
  "tokens": [
   {
    "id": "PW6EWX-50",
    "order": 1,
-   "title": "50% Profit Boost: Texas Tech +7.5 at Miami (CFP Round 1)",
+   "title": "50% Profit Boost: Texas vs Boise State Under 51.5 (CFP Round 1)",
    "status": "open",
    "rule": "Single, -200 or better, $50 max, ends after CFP Round 1 on 12/19. Pre-game only.",
    "type": "single",
-   "game": "Texas Tech @ Miami, 7:30 PM ET",
+   "game": "Boise State @ Texas, 3:30 PM ET",
    "legs": [
     {
-     "text": "Texas Tech Red Raiders +7.5",
-     "price": -110,
-     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87583156P750_3"
+     "text": "Under 51.5 total points",
+     "price": -112,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87583098U5150_3"
     }
    ],
    "stake": "$25",
-   "est_odds": "-110 boosted to about +155",
-   "win": "About 50%",
-   "best_for": "Best remaining pre-game pick",
-   "why": "Sharp no-vig line is about 50% for Texas Tech +7.5. With the 50% boost it is about +19% value. A win pays about $34 profit on $25.",
+   "est_odds": "-112 boosted to about +139",
+   "win": "About 52%",
+   "best_for": "Best pre-game pick without the Castellanos question",
+   "why": "Sharp no-vig line is about 52% for the Under. With the 50% boost it is about +21% value. A win pays about $33 profit on $25. Texas is missing six players, including two offensive linemen, and Boise State has three out.",
    "steps": [
-    "Confirm Castellanos is playing before tip-off",
-    "Tap Make bet to open DraftKings with Texas Tech +7.5",
+    "Check the total is still 51.5 before betting",
+    "Tap Make bet to open DraftKings with Under 51.5",
     "Select the 50% token in the slip, then place $25"
    ]
   }
