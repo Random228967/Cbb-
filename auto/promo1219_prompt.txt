@@ -1,0 +1,14 @@
+You are a sharp, skeptical sports-betting analyst. Pick the single best bet for this promo. Today is Saturday Dec 19, 2026.
+
+PROMO: FanDuel 30% profit boost, one bet. Valid on any NFL wager on Dec 19 at odds -200 or longer. Max wager $25. Boost applies to profit (profit x 1.3). Not valid on bonus funds. Expires 12:00 AM ET Dec 20. Pre-game only. Bettor is in Maryland.
+GOAL: The bettor prefers a higher win rate over higher EV when EV is similar. Rank by (a) estimated true win probability, (b) boosted EV, and say what the higher-win-rate choice costs in EV.
+
+GAMES TODAY:
+1) Seahawks @ Eagles, 5:00 PM ET. SEA -11.5 (SEA is the favorite), total 39.5-40.5. Hurts on IR, Goedert and Woolen out.
+2) Bears @ Bills, 8:20 PM ET, Orchard Park. Pinnacle no-vig: BUF -185 / CHI +165, spread BUF -3.5, total 56. FanDuel: BUF ML -178, BUF -3.5 at +100, total 55.5. Bears out: Loveland, Trapilo, Lewis, Phillips. Bills TE Latu out. Bills DE Rousseau questionable (limited in practice). Bears DE Booker questionable.
+
+PROP LINES (FanDuel vs market): Rome Odunze rec yds FanDuel Over 62.5 (-113); other books 63.5-65.5 (DK 64.5 -113, Circa 64.5 -110, Fanatics 65.5). Cole Kincaid rec yds FanDuel 39.5 (-113); others 40.5-43.5. James Cook rush yds FanDuel 90.5 (-113); others 89.5-93.5, DK 91.5.
+Candidate bets already considered: A) Bills ML -178 (~63% win, ~+9% boosted EV by my math). B) Odunze Over 62.5 (~52% win, ~+12% boosted EV, edge from line shopping only). C) Cook Over 90.5 (~51%). D) Bills -3.5 at +100 (~49%).
+Another AI claimed Odunze Over 62.5 has +9.7% raw EV from a projection model (58% hit) and that Rousseau is not expected to play, Kmet on IR. Check those claims.
+
+TASKS: Use current injury news and expert info. Verify the injury claims. Give your single best pick, estimated win probability, boosted EV math shown, the runner-up, and the biggest risk. Disagree with the candidates if you think another bet (any NFL market on FanDuel at -200 or longer today) is better. Under 350 words. Say clearly which numbers are verified versus your estimate.
