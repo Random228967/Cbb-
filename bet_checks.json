@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T17:12:46.270Z",
+ "updated_at": "2026-12-19T17:13:33.064Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2329,6 +2329,18 @@
    },
    "stake_u": 0.75,
    "stake_usd": 20
+  },
+  "ev|NCAAB_an298349_t_over": {
+   "placed_at": "2026-12-19T17:13:31.683Z",
+   "updated_at": "2026-12-19T17:13:31.683Z",
+   "selection": "Over 150.5",
+   "book": "fanduel",
+   "price": -110,
+   "line": 150.5,
+   "league": "NCAAB",
+   "matchup": "Bowling Green Falcons @ Akron Zips",
+   "commence_time": "2026-12-19T19:00:00.000Z",
+   "pick_id": "ev_NCAAB_an298349_t_over"
   }
  }
 }
