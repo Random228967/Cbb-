@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T17:02:23.518Z",
+ "updated_at": "2026-12-19T17:12:46.270Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2296,6 +2296,39 @@
    "matchup": "Stephen F. Austin Lumberjacks @ Texas Rio Grande Valley Vaqueros",
    "commence_time": "2026-12-19T22:30:00.000Z",
    "pick_id": "ev_NCAAB_an298398_t_under"
+  },
+  "fp|eb144fd68b70fe42e639abfb73c195cd|Luguentz Dort|Under|12.5|player_points": {
+   "placed_at": "2026-12-19T17:12:44.859Z",
+   "updated_at": "2026-12-19T17:12:44.859Z",
+   "row": {
+    "event_id": "eb144fd68b70fe42e639abfb73c195cd",
+    "game": "Orlando Magic @ Atlanta Hawks",
+    "commence_time": "2026-12-20T00:10:00Z",
+    "player": "Luguentz Dort",
+    "team": "ATL",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 12.5,
+    "side": "Under",
+    "proj": 9,
+    "edge": 0.472,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -111,
+     "edge": 0.472,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398755515%232410433855_13L42648Q1-1693375913Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -111,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398755515%232410433855_13L42648Q1-1693375913Q20"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
   }
  }
 }
