@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T23:03:54.528Z",
+ "updated_at": "2026-12-20T23:04:14.082Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2896,6 +2896,39 @@
      "name": "DraftKings",
      "price": -107,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA399000314%232411697650_13L42648Q1-238425594Q20"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|7368856be3f6d4491e4926d982f05ff8|Yves Missi|Over|4.5|player_points": {
+   "placed_at": "2026-12-20T23:04:12.525Z",
+   "updated_at": "2026-12-20T23:04:12.525Z",
+   "row": {
+    "event_id": "7368856be3f6d4491e4926d982f05ff8",
+    "game": "San Antonio Spurs @ New Orleans Pelicans",
+    "commence_time": "2026-12-21T00:10:00Z",
+    "player": "Yves Missi",
+    "team": "NOR",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 4.5,
+    "side": "Over",
+    "proj": 7,
+    "edge": 0.498,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 104,
+     "edge": 0.491,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399002231%232411351602_13L42648Q1-721261422Q20"
+    },
+    "best": {
+     "book": "betmgm",
+     "name": "BetMGM",
+     "price": 105,
+     "link": "https://sports.{state}.betmgm.com/en/sports?options=6:53270-5145748-8740097&type=Single"
     }
    },
    "stake_u": 0.75,
