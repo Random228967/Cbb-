@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T14:20:30.376Z",
+ "updated_at": "2026-12-20T14:29:51.240Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2731,6 +2731,18 @@
    "matchup": "Jackson State Tigers @ Saint Louis Billikens",
    "commence_time": "2026-12-20T20:00:00.000Z",
    "pick_id": "ev_NCAAB_an298413_s_home"
+  },
+  "ev|NCAAB_an298429_s_away": {
+   "placed_at": "2026-12-20T14:29:49.845Z",
+   "updated_at": "2026-12-20T14:29:49.845Z",
+   "selection": "Utah Tech Trailblazers +10.5",
+   "book": "fanduel",
+   "price": -110,
+   "line": 10.5,
+   "league": "NCAAB",
+   "matchup": "Utah Tech Trailblazers @ Cal State Fullerton Titans",
+   "commence_time": "2026-12-20T22:00:00.000Z",
+   "pick_id": "ev_NCAAB_an298429_s_away"
   }
  }
 }
