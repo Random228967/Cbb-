@@ -354,7 +354,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     const hm = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
     let pushed = false;
     if (fresh.length && NTFY && NOTIFY.alerts !== 'paused' && etMinNow >= 418 && etMinNow < 1425) {
-      const res = await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Props: ${fresh.length} bet now (sent ${hm} ET). Tap to see.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'high', Click: NOTIFY.app_click || NOTIFY.app_url || 'https://random228967.github.io/Cbb-/' } });
+      const res = NOTIFY.ntfy === 'off' ? { ok: true } : await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Props: ${fresh.length} bet now (sent ${hm} ET). Tap to see.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'high', Click: NOTIFY.app_click || NOTIFY.app_url || 'https://random228967.github.io/Cbb-/' } });
       pushed = res.ok;
       console.log(await pushSend({ title: NOTIFY.title || 'Message', body: `Props: ${fresh.length} bet now (sent ${hm} ET). Tap to see.`, url: NOTIFY.app_click || NOTIFY.app_url || 'https://random228967.github.io/Cbb-/' }));
     }

@@ -908,7 +908,7 @@ if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
     const sentAt = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });   // Dec 18: shows if the phone got it late
     const text = discreet ? (p.bet_kind === 'small' || Number(p.stake_u) === 0.5 ? `Got a ½ bet for ${timeOnly} (sent ${sentAt}). Tap to see it.` : `Got one for ${timeOnly} (sent ${sentAt}). Tap to see it.`) : body;   // Dec 18: say '½ bet' (user request)
     try {
-      await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: text, headers });
+      if (NOTIFY.ntfy !== 'off') await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: text, headers });   // Dec 20: ntfy off, app web-push only
       console.log('alert sent:', p.selection, '|', await pushSend({ title: NOTIFY.title || 'Message', body: text, url: appUrl }));
     } catch (e) { console.log('alert failed', e.message); }
   }
@@ -918,7 +918,7 @@ if (NTFY && !DRY && NOTIFY.alerts !== 'paused') for (const x of skipList) {
   const timeOnly = new Date(x.commence_time).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
   const click = NOTIFY.app_click || NOTIFY.app_url || 'https://random228967.github.io/Cbb-/';
   try {
-    await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Skip the ${timeOnly}. Tap to see it.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'high', Click: click } });
+    if (NOTIFY.ntfy !== 'off') await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Skip the ${timeOnly}. Tap to see it.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'high', Click: click } });
     console.log('skip text sent:', x.selection, '|', await pushSend({ title: NOTIFY.title || 'Message', body: `Skip the ${timeOnly}. Tap to see it.`, url: click }));
   } catch (e) { console.log('skip text failed', e.message); }
 }

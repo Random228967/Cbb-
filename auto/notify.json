@@ -9,5 +9,7 @@
  "late_until": "2026-12-13T06:00:00Z",
  "late_note": "Dec 12 only: bets and alerts keep going until 1:00 AM ET Dec 13 (normally quiet from midnight). Ignored after that time.",
  "agree_alerts": "on",
- "agree_note": "Dec 18, user-approved: after 25 verified DraftKings/FanDuel AGREE alerts, if their CLV vs Pinnacle's true close is below 0, the daily research run sets agree_alerts to \"paused\" (AGREE alerts stop; picks keep being logged and graded) and tells the user."
+ "agree_note": "Dec 18, user-approved: after 25 verified DraftKings/FanDuel AGREE alerts, if their CLV vs Pinnacle's true close is below 0, the daily research run sets agree_alerts to \"paused\" (AGREE alerts stop; picks keep being logged and graded) and tells the user.",
+ "ntfy": "off",
+ "ntfy_note": "Dec 20: ntfy text alerts off at the user request; alerts go through the app (web push, auto/push_lib.mjs). Set ntfy to \"on\" to bring them back."
 }
