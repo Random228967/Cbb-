@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T12:24:28.399Z",
+ "updated_at": "2026-12-20T12:26:26.434Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2616,6 +2616,39 @@
      "name": "Fanatics",
      "price": -105,
      "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226216918%22%2C%22marketId%22%3A%22833205375%22%2C%22selectionId%22%3A%222045472498%22%7D%5D%7D"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|63710a92da97008a76f8505525594146|Peyton Watson|Over|9.5|player_points": {
+   "placed_at": "2026-12-20T12:26:25.083Z",
+   "updated_at": "2026-12-20T12:26:25.083Z",
+   "row": {
+    "event_id": "63710a92da97008a76f8505525594146",
+    "game": "Utah Jazz @ Cleveland Cavaliers",
+    "commence_time": "2026-12-20T23:10:00Z",
+    "player": "Peyton Watson",
+    "team": "CLE",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 9.5,
+    "side": "Over",
+    "proj": 13,
+    "edge": 0.42,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -112,
+     "edge": 0.383,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635743684&selectionId=54472264"
+    },
+    "best": {
+     "book": "betrivers",
+     "name": "BetRivers",
+     "price": -106,
+     "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754377?coupon={pickType}|4464088355|{wagerAmount}"
     }
    },
    "stake_u": 0.75,
