@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T23:30:49.752Z",
+ "updated_at": "2026-12-20T01:09:12.598Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2440,6 +2440,18 @@
    },
    "stake_u": 1,
    "stake_usd": 25
+  },
+  "ev|NCAAB_an298425_t_under": {
+   "placed_at": "2026-12-20T01:09:11.205Z",
+   "updated_at": "2026-12-20T01:09:11.205Z",
+   "selection": "Under 155.5",
+   "book": "fanduel",
+   "price": -110,
+   "line": 155.5,
+   "league": "NCAAB",
+   "matchup": "Sacred Heart Pioneers @ Dartmouth Big Green",
+   "commence_time": "2026-12-20T19:00:00.000Z",
+   "pick_id": "ev_NCAAB_an298425_t_under"
   }
  }
 }
