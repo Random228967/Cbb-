@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T03:57:21.701Z",
+ "updated_at": "2026-12-20T12:23:07.132Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2488,6 +2488,39 @@
    "matchup": "Fairleigh Dickinson Knights @ Nebraska Cornhuskers",
    "commence_time": "2026-12-20T21:00:00.000Z",
    "pick_id": "ev_NCAAB_an298415_t_over"
+  },
+  "fp|63710a92da97008a76f8505525594146|Jaren Jackson Jr|Over|11.5|player_points": {
+   "placed_at": "2026-12-20T12:23:05.751Z",
+   "updated_at": "2026-12-20T12:23:05.751Z",
+   "row": {
+    "event_id": "63710a92da97008a76f8505525594146",
+    "game": "Utah Jazz @ Cleveland Cavaliers",
+    "commence_time": "2026-12-20T23:10:00Z",
+    "player": "Jaren Jackson Jr",
+    "team": "UTH",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 11.5,
+    "side": "Over",
+    "proj": 21,
+    "edge": 0.658,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -118,
+     "edge": 0.658,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398994433%232411662440_13L42648Q1-1856570546Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -118,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398994433%232411662440_13L42648Q1-1856570546Q20"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
   }
  }
 }
