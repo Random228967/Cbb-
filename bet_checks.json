@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T12:23:07.132Z",
+ "updated_at": "2026-12-20T12:23:34.934Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2517,6 +2517,39 @@
      "name": "DraftKings",
      "price": -118,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398994433%232411662440_13L42648Q1-1856570546Q20"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|63710a92da97008a76f8505525594146|Meleek Thomas|Over|8.5|player_points": {
+   "placed_at": "2026-12-20T12:23:33.551Z",
+   "updated_at": "2026-12-20T12:23:33.551Z",
+   "row": {
+    "event_id": "63710a92da97008a76f8505525594146",
+    "game": "Utah Jazz @ Cleveland Cavaliers",
+    "commence_time": "2026-12-20T23:10:00Z",
+    "player": "Meleek Thomas",
+    "team": "CLE",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 8.5,
+    "side": "Over",
+    "proj": 13,
+    "edge": 0.571,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 100,
+     "edge": 0.571,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635744148&selectionId=91901210"
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 100,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635744148&selectionId=91901210"
     }
    },
    "stake_u": 0.75,
