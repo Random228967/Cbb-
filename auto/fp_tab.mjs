@@ -235,6 +235,11 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
         else if (LATE && r.priced_at >= RUN_START) { state = 'now'; note = `still questionable at 5 PM: ${teamQ}`; }
         else { state = 'wait'; reason = teamQ + (LATE ? ' (price not re-checked this run)' : ''); }
       }
+      try {   // Dec 20: picks the user told Claude to skip (fp_manual_skip.json) stay 'out' for that day
+        const etDay = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+        const skipWhy = (JSON.parse(fs.readFileSync('fp_manual_skip.json', 'utf8'))[etDay] || {})[`${r.player}|${r.mk}|${r.side}|${r.line}`];
+        if (skipWhy) { state = 'out'; reason = skipWhy; r.manual_skip = true; note = null; }
+      } catch (e) { /* no skip file */ }
       r.bet_state = state; r.play_now = state === 'now';
       if (reason) r.wait_reason = reason; else delete r.wait_reason;
       if (note) r.bet_note = note; else delete r.bet_note;

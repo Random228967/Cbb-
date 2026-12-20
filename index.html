@@ -3266,7 +3266,7 @@
             var live = String(r.checked_live || '').replace(/^[^:]*:\d\d [AP]M ET: /, '');
             var lbl = st === 'now' ? ' · <b style="color:#FFD166">BET NOW' + (r.stake ? ' · ' + esc(r.stake) : '') + (r.bet_now_at ? ' · since ' + esc(nuFpEtClock(r.bet_now_at)) : '') + (live ? ' · live ' + esc(live) : '') + '</b>'
               : st === 'wait' ? ' · <b style="color:#FFB86B">WAIT · injury update ~5:40 PM ET</b>'
-              : st === 'out' ? ' · <b style="color:#FF8A8A">Player out</b>'
+              : st === 'out' ? (r.manual_skip ? ' · <b style="color:#FF8A8A">SKIP' + (r.wait_reason ? ' · ' + esc(r.wait_reason) : '') + '</b>' : ' · <b style="color:#FF8A8A">Player out</b>')
               : st === 'bb' ? ' · <b style="color:#3DDC84">BET BUTTON</b>' + (r.priced_at ? ' · priced ' + new Date(r.priced_at).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) : '') : '';
             var bg = placedNow ? 'opacity:0.4;' : st === 'now' ? 'background:#3A3410;border-color:#FFD166;' : st === 'wait' ? 'background:#20252E;border-color:#8A6A3A;' : st === 'out' ? 'opacity:0.55;' : '';
             var why = (st === 'wait' && r.wait_reason ? '<div class="nu-sub" style="margin-top:6px;color:#FFB86B">' + esc(r.wait_reason) + '. No bet yet: you\'ll get an alert and a BET NOW label after the late-afternoon injury update.</div>' : '') +
