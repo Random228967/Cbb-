@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: '30 16 * * *'   # ~11:30 AM ET scan (re-prices; picks up games whose props posted after the morning run)
     - cron: '50 11 * * *'   # ~6:50 AM EST / 7:50 EDT: FIRST scan of the day, NBA + NFL, whole day's games (user, Dec 18: props by ~7 AM). Same daily credit caps; later scans re-price.
+    - cron: '20 14 * * *'   # Dec 20: ~9:20 AM EST, extra news/injury scan for the weekend slate
+    - cron: '50 17 * * *'   # Dec 20: ~12:50 PM EST, extra news/injury scan
+    - cron: '40 20 * * *'   # Dec 20: ~3:40 PM EST, extra news/injury scan before the 4 PM games
     - cron: '40 19 * * *'   # ~2:40 PM ET
     - cron: '20 21 * * *'   # ~4:20 PM ET re-price
     - cron: '40 22 * * *'   # ~5:40 PM ET (before the 7 PM tips)
