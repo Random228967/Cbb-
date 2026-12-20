@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T23:03:26.029Z",
+ "updated_at": "2026-12-20T23:03:54.528Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2863,6 +2863,39 @@
      "name": "Caesars",
      "price": 120,
      "link": "https://sportsbook.caesars.com/?selectionIds=96fd8f52-a79c-3116-bc8c-53fbe35c64fc&dl=betslip"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|b1721a91fff98ad0e9ea93c9efdff72e|Yaxel Lendeborg|Under|19.5|player_points": {
+   "placed_at": "2026-12-20T23:03:53.053Z",
+   "updated_at": "2026-12-20T23:03:53.053Z",
+   "row": {
+    "event_id": "b1721a91fff98ad0e9ea93c9efdff72e",
+    "game": "Golden State Warriors @ Milwaukee Bucks",
+    "commence_time": "2026-12-21T01:10:00Z",
+    "player": "Yaxel Lendeborg",
+    "team": "GSW",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 19.5,
+    "side": "Under",
+    "proj": 14,
+    "edge": 0.592,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -107,
+     "edge": 0.592,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399000314%232411697650_13L42648Q1-238425594Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -107,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399000314%232411697650_13L42648Q1-238425594Q20"
     }
    },
    "stake_u": 0.75,
