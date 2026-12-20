@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T12:51:30.295Z",
+ "updated_at": "2026-12-20T14:20:30.376Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2719,6 +2719,18 @@
    },
    "stake_u": 1,
    "stake_usd": 25
+  },
+  "ev|NCAAB_an298413_s_home": {
+   "placed_at": "2026-12-20T14:20:28.923Z",
+   "updated_at": "2026-12-20T14:20:28.923Z",
+   "selection": "Saint Louis Billikens -29.5",
+   "book": "fanduel",
+   "price": -118,
+   "line": -29.5,
+   "league": "NCAAB",
+   "matchup": "Jackson State Tigers @ Saint Louis Billikens",
+   "commence_time": "2026-12-20T20:00:00.000Z",
+   "pick_id": "ev_NCAAB_an298413_s_home"
   }
  }
 }
