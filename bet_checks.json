@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T23:06:16.454Z",
+ "updated_at": "2026-12-20T23:06:51.229Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3127,6 +3127,39 @@
      "name": "FanDuel",
      "price": -113,
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635717686&selectionId=43049038"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|7368856be3f6d4491e4926d982f05ff8|Stephon Castle|Over|17.5|player_points": {
+   "placed_at": "2026-12-20T23:06:50.408Z",
+   "updated_at": "2026-12-20T23:06:50.408Z",
+   "row": {
+    "event_id": "7368856be3f6d4491e4926d982f05ff8",
+    "game": "San Antonio Spurs @ New Orleans Pelicans",
+    "commence_time": "2026-12-21T00:10:00Z",
+    "player": "Stephon Castle",
+    "team": "SAS",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 17.5,
+    "side": "Over",
+    "proj": 21,
+    "edge": 0.36,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 100,
+     "edge": 0.36,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635717386&selectionId=64780942"
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 100,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635717386&selectionId=64780942"
     }
    },
    "stake_u": 0.75,
