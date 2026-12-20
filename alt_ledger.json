@@ -1690,13 +1690,229 @@
    "status": "GRADED",
    "score": "Western Carolina Catamounts 60 @ Furman Paladins 78",
    "graded_at": "2026-12-20T08:59:50.285Z"
+  },
+  {
+   "pick_id": "ev_NCAAB_an298411_s_home",
+   "league": "NCAAB",
+   "mk": "s",
+   "side": "home",
+   "book": "draftkings",
+   "home": "UTEP Miners",
+   "away": "Howard Bison",
+   "commence_time": "2026-12-21T02:00:00.000Z",
+   "pick_line": -6.5,
+   "pick_price": -113,
+   "logged_at": "2026-12-20T14:36:55.016Z",
+   "alerted_at": "2026-12-20T14:37:19.270Z",
+   "fetched_at": "2026-12-20T15:45:24.539Z",
+   "lag_min": 68,
+   "pin_main": [
+    {
+     "name": "Howard Bison",
+     "price": -109,
+     "point": 7
+    },
+    {
+     "name": "UTEP Miners",
+     "price": -107,
+     "point": -7
+    }
+   ],
+   "pin_ladder": [
+    [
+     "Howard Bison",
+     7,
+     -109
+    ],
+    [
+     "UTEP Miners",
+     -7,
+     -107
+    ],
+    [
+     "Howard Bison",
+     7,
+     -109
+    ],
+    [
+     "Howard Bison",
+     5,
+     130
+    ],
+    [
+     "Howard Bison",
+     5.5,
+     121
+    ],
+    [
+     "Howard Bison",
+     6,
+     111
+    ],
+    [
+     "Howard Bison",
+     6.5,
+     101
+    ],
+    [
+     "Howard Bison",
+     7.5,
+     -122
+    ],
+    [
+     "Howard Bison",
+     8,
+     -134
+    ],
+    [
+     "Howard Bison",
+     8.5,
+     -146
+    ],
+    [
+     "Howard Bison",
+     9,
+     -159
+    ],
+    [
+     "UTEP Miners",
+     -7,
+     -107
+    ],
+    [
+     "UTEP Miners",
+     -5,
+     -157
+    ],
+    [
+     "UTEP Miners",
+     -5.5,
+     -144
+    ],
+    [
+     "UTEP Miners",
+     -6,
+     -132
+    ],
+    [
+     "UTEP Miners",
+     -6.5,
+     -120
+    ],
+    [
+     "UTEP Miners",
+     -7.5,
+     102
+    ],
+    [
+     "UTEP Miners",
+     -8,
+     112
+    ],
+    [
+     "UTEP Miners",
+     -8.5,
+     122
+    ],
+    [
+     "UTEP Miners",
+     -9,
+     132
+    ]
+   ],
+   "fair_mu": 6.94,
+   "ladder": [
+    {
+     "L": -6.5,
+     "price": -113,
+     "bought": 0,
+     "fair_p": 0.5159,
+     "ev": -0.0275,
+     "pin_p": 0.523,
+     "pin_ev": -0.0142
+    },
+    {
+     "L": -5.5,
+     "price": -136,
+     "bought": 1,
+     "fair_p": 0.552,
+     "ev": -0.0421,
+     "pin_p": 0.566,
+     "pin_ev": -0.0178
+    },
+    {
+     "L": -4.5,
+     "price": -156,
+     "bought": 2,
+     "fair_p": 0.5877,
+     "ev": -0.0355,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": -3.5,
+     "price": -181,
+     "bought": 3,
+     "fair_p": 0.6227,
+     "ev": -0.0333,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": -2.5,
+     "price": -218,
+     "bought": 4,
+     "fair_p": 0.6567,
+     "ev": -0.042,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": -1.5,
+     "price": -272,
+     "bought": 5,
+     "fair_p": 0.6895,
+     "ev": -0.057,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 1.5,
+     "price": -407,
+     "bought": 8,
+     "fair_p": 0.7785,
+     "ev": -0.0302,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 2.5,
+     "price": -508,
+     "bought": 9,
+     "fair_p": 0.8046,
+     "ev": -0.0371,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 3.5,
+     "price": -630,
+     "bought": 10,
+     "fair_p": 0.8287,
+     "ev": -0.0398,
+     "pin_p": null,
+     "pin_ev": null
+    }
+   ],
+   "status": "OPEN"
   }
  ],
  "credits": {
   "2026-12-14": 6,
   "2026-12-16": 6,
   "2026-12-18": 2,
-  "2026-12-19": 2
+  "2026-12-19": 2,
+  "2026-12-20": 2
  },
- "last_run": "2026-12-20T08:59:50.285Z"
+ "last_run": "2026-12-20T15:45:24.540Z"
 }
