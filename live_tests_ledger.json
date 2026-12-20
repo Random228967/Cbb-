@@ -239,9 +239,29 @@
    "logged_at": "2026-12-20T15:57:54.922Z",
    "status": "OPEN",
    "pnl": 0
+  },
+  {
+   "pick_id": "nhl_goalie_401892974",
+   "test": "nhl_goalie",
+   "sport": "NHL",
+   "event_id": "401892974",
+   "game": "Nashville Predators @ New Jersey Devils",
+   "commence_time": "2026-12-21T00:00Z",
+   "selection": "New Jersey Devils ML",
+   "side": "home",
+   "price": -162,
+   "book": "DraftKings",
+   "pin_fair": 0.5834,
+   "pin_ev": -0.0565,
+   "starter_src": "espn/espn",
+   "backup_goalie": "Justus Annunen (8 of 35 starts)",
+   "other_goalie": "Connor Hellebuyck (19 of 36 starts)",
+   "logged_at": "2026-12-20T19:10:32.326Z",
+   "status": "OPEN",
+   "pnl": 0
   }
  ],
- "updated_at": "2026-12-20T15:57:55.993Z",
+ "updated_at": "2026-12-20T19:10:32.327Z",
  "wind_obs": {
   "401873127": {
    "game": "Atlanta Falcons @ Washington Commanders",
@@ -366,6 +386,13 @@
      "at": "2026-12-20T15:57:54.844Z",
      "wind": 8.8,
      "gust": 12.6,
+     "temp": 67,
+     "dk_total": 51.5
+    },
+    {
+     "at": "2026-12-20T19:10:31.837Z",
+     "wind": 5.9,
+     "gust": 10,
      "temp": 67,
      "dk_total": 51.5
     }
