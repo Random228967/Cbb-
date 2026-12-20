@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T12:26:26.434Z",
+ "updated_at": "2026-12-20T12:47:57.986Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2653,6 +2653,39 @@
    },
    "stake_u": 0.75,
    "stake_usd": 20
+  },
+  "fp|e58faf763286daa4529f08c169a0f70a|Jalen Duren|Over|6.5|player_rebounds": {
+   "placed_at": "2026-12-20T12:47:56.581Z",
+   "updated_at": "2026-12-20T12:47:56.581Z",
+   "row": {
+    "event_id": "e58faf763286daa4529f08c169a0f70a",
+    "game": "Detroit Pistons @ Boston Celtics",
+    "commence_time": "2026-12-21T01:10:00Z",
+    "player": "Jalen Duren",
+    "team": "DET",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 6.5,
+    "side": "Over",
+    "proj": 11,
+    "edge": 0.811,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 100,
+     "edge": 0.725,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635776551&selectionId=43524646"
+    },
+    "best": {
+     "book": "espnbet",
+     "name": "ESPN Bet",
+     "price": 110,
+     "link": "https://sportsbook.thescore.bet/?market_selection_id[0]=9329715a-717a-4c22-b1f9-2838fb075e47&odds_numerator[0]=2&odds_denominator[0]=1"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 25
   }
  }
 }
