@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T23:04:14.082Z",
+ "updated_at": "2026-12-20T23:04:40.306Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2929,6 +2929,39 @@
      "name": "BetMGM",
      "price": 105,
      "link": "https://sports.{state}.betmgm.com/en/sports?options=6:53270-5145748-8740097&type=Single"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|b1721a91fff98ad0e9ea93c9efdff72e|Kel'el Ware|Under|14.5|player_points": {
+   "placed_at": "2026-12-20T23:04:38.790Z",
+   "updated_at": "2026-12-20T23:04:38.790Z",
+   "row": {
+    "event_id": "b1721a91fff98ad0e9ea93c9efdff72e",
+    "game": "Golden State Warriors @ Milwaukee Bucks",
+    "commence_time": "2026-12-21T01:10:00Z",
+    "player": "Kel'el Ware",
+    "team": "MIL",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 14.5,
+    "side": "Under",
+    "proj": 11,
+    "edge": 0.485,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -102,
+     "edge": 0.485,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398999975%232411340277_13L42648Q1-23932598Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -102,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398999975%232411340277_13L42648Q1-23932598Q20"
     }
    },
    "stake_u": 0.75,
