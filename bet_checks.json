@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T23:05:59.220Z",
+ "updated_at": "2026-12-20T23:06:16.454Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3094,6 +3094,39 @@
      "name": "BetRivers",
      "price": -113,
      "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754367?coupon={pickType}|4464075998|{wagerAmount}"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|7368856be3f6d4491e4926d982f05ff8|Julian Champagnie|Over|10.5|player_points": {
+   "placed_at": "2026-12-20T23:06:14.991Z",
+   "updated_at": "2026-12-20T23:06:14.991Z",
+   "row": {
+    "event_id": "7368856be3f6d4491e4926d982f05ff8",
+    "game": "San Antonio Spurs @ New Orleans Pelicans",
+    "commence_time": "2026-12-21T00:10:00Z",
+    "player": "Julian Champagnie",
+    "team": "SAS",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 10.5,
+    "side": "Over",
+    "proj": 14,
+    "edge": 0.362,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -113,
+     "edge": 0.362,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635717686&selectionId=43049038"
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -113,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635717686&selectionId=43049038"
     }
    },
    "stake_u": 0.75,
