@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T23:06:53.794Z",
+ "updated_at": "2026-12-20T23:54:21.277Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3160,6 +3160,39 @@
      "name": "FanDuel",
      "price": 100,
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635717386&selectionId=64780942"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|b1721a91fff98ad0e9ea93c9efdff72e|Brayden Burries|Under|15.5|player_points": {
+   "placed_at": "2026-12-20T23:54:19.899Z",
+   "updated_at": "2026-12-20T23:54:19.899Z",
+   "row": {
+    "event_id": "b1721a91fff98ad0e9ea93c9efdff72e",
+    "game": "Golden State Warriors @ Milwaukee Bucks",
+    "commence_time": "2026-12-21T01:10:00Z",
+    "player": "Brayden Burries",
+    "team": "MIL",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 15.5,
+    "side": "Under",
+    "proj": 12,
+    "edge": 0.438,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -106,
+     "edge": 0.438,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399000570%232412633932_13L42648Q11172504274Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -106,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399000570%232412633932_13L42648Q11172504274Q20"
     }
    },
    "stake_u": 0.75,
