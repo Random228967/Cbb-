@@ -1,6 +1,9 @@
 {
  "note": "Picks you told Claude to skip. Key = player|market|side|line. The props scan marks them 'out' (no bet, no alert) for that day only.",
  "2026-12-20": {
-  "Allen Graves|player_points|Under|9.5": "Skipped: Poeltl and Barnes are out, so Graves likely plays more minutes than the projection assumed"
+  "Allen Graves|player_points|Under|9.5": "Skipped: Poeltl and Barnes are out, so Graves likely plays more minutes than the projection assumed",
+  "Jaren Jackson Jr|player_rebounds|Over|3.5": "Not picked: lower edge and it stacks a second bet on a game you already have",
+  "Peyton Watson|player_points|Over|9.5": "Not picked: lower edge and it stacks a second bet on a game you already have",
+  "Peyton Watson|player_rebounds|Over|3.5": "Not picked: lower edge and it stacks a second bet on a game you already have"
  }
 }
