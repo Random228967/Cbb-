@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T23:54:21.277Z",
+ "updated_at": "2026-12-20T23:54:49.035Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3193,6 +3193,39 @@
      "name": "DraftKings",
      "price": -106,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA399000570%232412633932_13L42648Q11172504274Q20"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|e58faf763286daa4529f08c169a0f70a|Jordan Walsh|Over|4.5|player_points": {
+   "placed_at": "2026-12-20T23:54:47.588Z",
+   "updated_at": "2026-12-20T23:54:47.588Z",
+   "row": {
+    "event_id": "e58faf763286daa4529f08c169a0f70a",
+    "game": "Detroit Pistons @ Boston Celtics",
+    "commence_time": "2026-12-21T01:10:00Z",
+    "player": "Jordan Walsh",
+    "team": "BOS",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 4.5,
+    "side": "Over",
+    "proj": 7,
+    "edge": 0.378,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -113,
+     "edge": 0.378,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635965657&selectionId=50110786"
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -113,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635965657&selectionId=50110786"
     }
    },
    "stake_u": 0.75,
