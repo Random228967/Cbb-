@@ -5,7 +5,7 @@ const sb = await J('https://site.api.espn.com/apis/site/v2/sports/football/nfl/s
 for (const ev of sb?.events || []) {
   const c = ev.competitions?.[0] || {}; const tm = (s) => (c.competitors || []).find((x) => x.homeAway === s)?.team?.displayName;
   const name = `${tm('away')} @ ${tm('home')} ${ev.date}`;
-  if (ev.status?.type?.state !== 'pre') { console.log('PEEK', name, 'not pre-game'); continue; }
+  if (ev.status?.type?.state !== 'pre') console.log('PEEK', name, 'STATUS', JSON.stringify(ev.status?.type), 'indoor', c.venue?.indoor);
   if (c.venue?.indoor !== false) { console.log('PEEK', name, 'indoor/roof'); continue; }
   const city = c.venue?.address?.city, st = c.venue?.address?.state || '';
   const g = await J(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=10&country_code=US`);
