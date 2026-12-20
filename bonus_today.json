@@ -1,43 +1,143 @@
 {
- "day": "2026-12-19",
- "until": "2026-12-19",
- "note": "FanDuel 30% NBA parlay boost (3+ legs, $10 max, +100 or longer, expires about 2 AM ET). Prices as of 4:50 PM ET. Pre-game only. The Texas-Boise tokens are removed because that game has started.",
- "footer": "Build the parlay before 7:10 PM ET (Portland tips first). Check the official NBA injury report first, and confirm the parlay shows +100 or longer and the 30% boost is selected before placing. Other boosts today (30% NFL, 25% any-event) are not on this tab yet.",
+ "day": "2026-12-20",
+ "until": "2026-12-20",
+ "note": "Dec 20 boosts. Prices as of about 11:50 AM ET. Pre-game only. Nothing here is placed for you.",
+ "footer": "Check injuries and the player's status right before each bet. If a prop player sits, DK drops that leg and the parlay may fall under +300 and lose the boost. Select the token in the betslip BEFORE placing.",
  "tokens": [
   {
-   "id": "FD30NBA",
+   "id": "DK50NBA-PROPS",
    "order": 1,
-   "title": "FanDuel 30% NBA Profit Boost: 3-leg moneyline parlay",
+   "title": "DraftKings 50% NBA Profit Boost: 3-leg player-prop parlay",
    "status": "open",
-   "rule": "NBA only, 3+ leg parlay, $10 max, +100 min, expires about 2 AM ET Dec 20. Pre-game only.",
+   "rule": "NBA Parlay/SGP, 3+ legs, total odds +300 or longer, $100 max, must settle by 11:59 PM ET. Boost applies to winnings only. Select the token before placing.",
    "type": "parlay",
-   "game": "Dallas, Denver and Portland moneylines (tips 7:10, 8:10, 9:10 PM ET)",
+   "game": "Quickley (Rockets @ Raptors 3:40 PM), Jackson Jr. and Acuff (6:10 PM)",
    "legs": [
     {
-     "text": "Portland Trail Blazers ML (@ Charlotte, 7:10 PM)",
-     "price": -172,
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634830631&selectionId=237480"
+     "text": "Immanuel Quickley Under 19.5 points (Rockets @ Raptors, 3:40 PM ET)",
+     "price": -106,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398992227%232411629687_13L42648Q1-238425594Q20"
     },
     {
-     "text": "Dallas Mavericks ML (vs Chicago, 8:10 PM)",
-     "price": -260,
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634830638&selectionId=237472"
+     "text": "Jaren Jackson Jr. Over 11.5 points (Jazz @ Cavaliers, 6:10 PM ET)",
+     "price": -116,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398994433%232411662440_13L42648Q1-1856570546Q20"
     },
     {
-     "text": "Denver Nuggets ML (vs Lakers, 9:10 PM)",
-     "price": -260,
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634830628&selectionId=237492"
+     "text": "Darius Acuff Jr. Under 24.5 points (Kings @ Heat, 6:10 PM ET)",
+     "price": -111,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA398995656%232411662191_13L42648Q1-237944221Q20"
     }
    ],
-   "stake": "$10",
-   "est_odds": "About +203, boosted profit about $26 on $10",
-   "win": "About 29%",
-   "best_for": "Highest win rate of any 3-leg parlay I could build",
-   "why": "Fair win chance from Pinnacle no-vig is about 29%; boosted EV is about +5% (about +$0.50 on $10). Gemini and Nemotron both picked it. Higher-EV swap: replace Portland with Over 213.5 (-106) for about 24% win and +11% EV. Gemini says Orlando may be missing Banchero, Wagner and Carter, which I could not verify.",
+   "stake": "$30-40",
+   "est_odds": "About +588; $40 wins about $350 profit with the boost",
+   "win": "About 35% (about 12% if every leg were only a coin flip)",
+   "best_for": "Highest edge: boosted EV is about +23% even at coin-flip odds per leg",
+   "why": "Top three DK edges from the props scan, in three different games (+67%, +39%, +38%). The model is overconfident (graded picks: model 73%, actual 54%), so these are shrunk to about 62% for the Over and 75% for the Unders. Recommended Unders have hit 85% (13 picks), recommended Overs 61% (18).",
    "steps": [
-    "Open each leg link to add it to one slip, then make sure all three are in a single parlay",
-    "Check the parlay is +100 or longer and select the 30% NBA boost",
-    "Place $10 before 7:10 PM ET"
+    "Place Quickley before 3:40 PM ET, so build the slip early",
+    "Open each link, put all three in one parlay, select the 50% token",
+    "Confirm the slip shows +300 or longer, then place $30-40",
+    "Re-check news first: if any player is out, skip or rebuild"
+   ]
+  },
+  {
+   "id": "DK50NBA-ML",
+   "order": 2,
+   "title": "DraftKings 50% NBA Profit Boost: moneyline parlay (backup)",
+   "status": "open",
+   "rule": "Same token as above. Use only one of the two parlays unless you want to split the token (single-use).",
+   "type": "parlay",
+   "game": "Spurs, Celtics and Bucks moneylines (8:10 PM ET starts)",
+   "legs": [
+    {
+     "text": "San Antonio Spurs ML (@ New Orleans, 7:10 PM ET)",
+     "price": -420
+    },
+    {
+     "text": "Boston Celtics ML (vs Detroit, 8:10 PM ET)",
+     "price": -323
+    },
+    {
+     "text": "Milwaukee Bucks ML (vs Golden State, 8:10 PM ET)",
+     "price": 157
+    }
+   ],
+   "stake": "$40",
+   "est_odds": "About +316; $40 wins about $190 profit with the boost",
+   "win": "About 22%",
+   "best_for": "No void risk",
+   "why": "Pinnacle no-vig fair probabilities, boosted EV about +25%. Cushion over the +300 minimum is thin, so confirm the slip. If under +300, swap Bucks for Wizards ML (+125).",
+   "steps": [
+    "Add all three moneylines to one parlay",
+    "Select the 50% token and confirm +300 or longer",
+    "Place $40"
+   ]
+  },
+  {
+   "id": "FANATICS-TRIPLE-TD",
+   "order": 3,
+   "title": "Fanatics Triple TD Jackpot: $250K FanCash",
+   "status": "open",
+   "rule": "Opt in, $5+ cash, 3-leg anytime-TD parlay, each a different player from Dec 20 NFL games, combined odds +1000 or longer (your slip may show +2000). A voided leg disqualifies the entry. Share of $250K split among winners.",
+   "type": "parlay",
+   "game": "Hubbard (Bengals @ Panthers), McMillan (Saints @ Buccaneers), Allgeier (Jets @ Cardinals)",
+   "legs": [
+    {
+     "text": "Chuba Hubbard anytime TD",
+     "price": -225
+    },
+    {
+     "text": "Jalen McMillan anytime TD",
+     "price": 525
+    },
+    {
+     "text": "Tyler Allgeier anytime TD",
+     "price": 150
+    }
+   ],
+   "stake": "$5",
+   "est_odds": "About +2156",
+   "win": "About 5.5%",
+   "best_for": "Lottery ticket for the pool",
+   "why": "Built to clear +2000 with legs from three different games. Check inactives (about 11:30 AM ET for 1 PM games). If the slip needs only +1000, Freiermuth +340 / Chase Brown -155 / Tony Pollard -175 is about +1037 at 9.7%.",
+   "steps": [
+    "Opt in on the promo page",
+    "Add all three anytime TDs, apply the promo in the betslip",
+    "Confirm combined odds meet the minimum, place $5"
+   ]
+  },
+  {
+   "id": "FANATICS-DETMIN-SGP",
+   "order": 4,
+   "title": "Fanatics 25% SGP Boost: Lions @ Vikings (marginal)",
+   "status": "open",
+   "rule": "3+ legs, +100 min, $25 max, opt-in, expires 1:00 AM ET Dec 21. Game 8:20 PM ET.",
+   "type": "parlay",
+   "game": "Lions @ Vikings, 8:20 PM ET",
+   "legs": [
+    {
+     "text": "Over 39.5 total points",
+     "price": -240
+    },
+    {
+     "text": "Lions +9.5",
+     "price": -240
+    },
+    {
+     "text": "Jahmyr Gibbs anytime TD",
+     "price": -190
+    }
+   ],
+   "stake": "$10-15",
+   "est_odds": "About +206 before boost, about +258 after (if no correlation haircut)",
+   "win": "About 30%",
+   "best_for": "Only if the slip shows about +190 or better before the boost",
+   "why": "Fanatics' real SGP price is not in the API. Edge is about +7% with no haircut and about 0% with a typical one. Skip if the price is low. Gibbs voids if he is inactive, so check at about 7 PM ET.",
+   "steps": [
+    "Build the three legs as one SGP",
+    "Confirm the pre-boost price is about +190 or better and the boost is applied",
+    "Place $10-15"
    ]
   }
  ]
