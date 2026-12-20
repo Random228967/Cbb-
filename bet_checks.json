@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T01:32:14.085Z",
+ "updated_at": "2026-12-20T03:16:23.732Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2464,6 +2464,18 @@
    "matchup": "Utah Tech Trailblazers @ Cal State Fullerton Titans",
    "commence_time": "2026-12-20T22:00:00.000Z",
    "pick_id": "ev_NCAAB_an298429_t_over"
+  },
+  "ev|NCAAB_an302495_t_over": {
+   "placed_at": "2026-12-20T03:16:22.361Z",
+   "updated_at": "2026-12-20T03:16:22.361Z",
+   "selection": "Over 154.5",
+   "book": "fanduel",
+   "price": -110,
+   "line": 154.5,
+   "league": "NCAAB",
+   "matchup": "Portland State Vikings @ Oregon Ducks",
+   "commence_time": "2026-12-20T21:30:00.000Z",
+   "pick_id": "ev_NCAAB_an302495_t_over"
   }
  }
 }
