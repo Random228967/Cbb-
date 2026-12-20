@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T12:47:57.986Z",
+ "updated_at": "2026-12-20T12:51:30.295Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2682,6 +2682,39 @@
      "name": "ESPN Bet",
      "price": 110,
      "link": "https://sportsbook.thescore.bet/?market_selection_id[0]=9329715a-717a-4c22-b1f9-2838fb075e47&odds_numerator[0]=2&odds_denominator[0]=1"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 25
+  },
+  "fp|e58faf763286daa4529f08c169a0f70a|Isaiah Joe|Under|14.5|player_points": {
+   "placed_at": "2026-12-20T12:51:28.879Z",
+   "updated_at": "2026-12-20T12:51:28.879Z",
+   "row": {
+    "event_id": "e58faf763286daa4529f08c169a0f70a",
+    "game": "Detroit Pistons @ Boston Celtics",
+    "commence_time": "2026-12-21T01:10:00Z",
+    "player": "Isaiah Joe",
+    "team": "DET",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 14.5,
+    "side": "Under",
+    "proj": 10,
+    "edge": 0.514,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -118,
+     "edge": 0.514,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635777540&selectionId=41819634"
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -118,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635777540&selectionId=41819634"
     }
    },
    "stake_u": 1,
