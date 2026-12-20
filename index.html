@@ -3024,7 +3024,7 @@
       }
       function nuFpRecord(list) {
         var w = 0, l = 0, u = 0, open = 0;
-        list = list.filter(function (p) { return !p.paper; });   // Dec 20: 3-book paper-test picks never count in any record
+        list = list.filter(function (p) { return !p.paper || nuFpUserPlaced(p); });   // Dec 20: 3-book paper-test picks count only once you tick "I made this bet"
         list.forEach(function (p) { if (p.status === 'WIN') { w++; u += Number(p.pnl) || 0; } else if (p.status === 'LOSS') { l++; u -= 1; } else if (p.status === 'OPEN') open++; });
         return { w: w, l: l, u: u, open: open, txt: w + '–' + l + ' (' + fmtSigned(u, 'u', 1) + ')' };
       }
