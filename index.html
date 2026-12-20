@@ -179,6 +179,11 @@
     .nu-go.soft { background: #232A35; color: #E9EDF2; font-weight: 600; }
     .nu-placed { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: #AEB6C2; cursor: pointer; user-select: none; }
     .nu-placed input { width: 20px; height: 20px; accent-color: #3DDC84; margin: 0; }
+    /* Dec 20: the 'I made this bet' / 'Line wasn't there' boxes sit in the card's upper-right corner, away from the bet button */
+    .nu-card:has(.nu-corner) { position: relative; padding-right: 150px; }
+    .nu-corner { position: absolute !important; top: 10px !important; right: 12px !important; width: 128px; margin: 0 !important; padding: 6px 8px; border-radius: 10px; background: #0E1116; border: 1px solid #2A313C; font-size: 12px !important; line-height: 1.25; z-index: 2; }
+    .nu-corner input { width: 16px; height: 16px; }
+    .nu-corner.nu-corner2 { top: 58px !important; }
     .nu-card.done { border-color: #2A313C; }
     .nu-empty { text-align: center; color: #9AA4B2; padding: 36px 12px; font-size: 14px; line-height: 1.5; }
     .nu-card.nu-checked { opacity: .45; filter: grayscale(1); }      /* ticked "placed" or "line wasn't there": whole bet grayed out */
@@ -2987,8 +2992,8 @@
             (live && x.moved && placedAt ? '<div class="nu-sub" style="margin-top:4px">The line moved after you bet. That\'s normal: don\'t hedge or bet the other side.</div>' : '') +
             '<div class="nu-row"><div class="nu-price"><b>' + fmtOdds(x.price) + '</b> <span>' + esc(nuBookName(x.book)) + ' · ' + (x.est ? 'est. ' : '') + 'edge ' + Number(x.edge).toFixed(1) + '%</span></div>' +
             (live ? '<button type="button" class="nu-go' + (placedAt || missingAt || x.moved ? ' soft' : '') + '" data-nu-open="' + list + ':' + i + '">' + (placedAt ? 'Bet more' : 'Make ' + nuBetWord(x.stakeU)) + (x.small && Math.abs(nuStakeU(x.stakeU) - 0.5) > 1e-9 ? ' <span style="background:#FFD166;color:#1A1300;border-radius:999px;padding:1px 7px;font-size:14px;font-weight:700;margin-left:4px;vertical-align:1px">½u</span>' : '') + '</button>' : '') + '</div>' +
-            (list === 'ev' ? '<label class="nu-placed"><input type="checkbox" data-nu-check="placed_at" data-nu-key="' + esc(x.key) + '"' + (placedAt ? ' checked' : '') + '> ' + (placedAt ? 'Placed ' + clock(placedAt) : 'I placed this bet') + '</label>' +
-              '<label class="nu-placed" style="margin-top:6px"><input type="checkbox" data-nu-check="missing_at" data-nu-key="' + esc(x.key) + '"' + (missingAt ? ' checked' : '') + '> ' + (missingAt ? 'Line wasn\'t there · ' + clock(missingAt) + (nuNoLine(ck, x.betAt) ? ' · not counted' : '') : 'Line wasn\'t there') + '</label>' : '') + '</article>';
+            (list === 'ev' ? '<label class="nu-placed nu-corner"><input type="checkbox" data-nu-check="placed_at" data-nu-key="' + esc(x.key) + '"' + (placedAt ? ' checked' : '') + '> ' + (placedAt ? 'Placed ' + clock(placedAt) : 'I placed this bet') + '</label>' +
+              '<label class="nu-placed nu-corner nu-corner2" style="margin-top:6px"><input type="checkbox" data-nu-check="missing_at" data-nu-key="' + esc(x.key) + '"' + (missingAt ? ' checked' : '') + '> ' + (missingAt ? 'Line wasn\'t there · ' + clock(missingAt) + (nuNoLine(ck, x.betAt) ? ' · not counted' : '') : 'Line wasn\'t there') + '</label>' : '') + '</article>';
         };
         var allEv = nuCollect('ev'), testList = allEv.filter(function (x) { return x.tier === 'Test'; });
         nuList = allEv.filter(function (x) { return x.tier !== 'Test'; });
@@ -3030,7 +3035,7 @@
       var nuFpRows = {};
       function nuFpBetBox(r) {
         var k = nuFpKey(r), ck = nuChecks()['fp|' + k] || {}; nuFpRows[k] = r;
-        return '<label class="nu-placed" style="margin-top:8px"><input type="checkbox" data-fp-bet="' + esc(k) + '"' + (ck.placed_at ? ' checked' : '') + '> ' + (ck.placed_at ? 'You made this bet' : 'I made this bet') + '</label>';
+        return '<label class="nu-placed nu-corner" style="margin-top:8px"><input type="checkbox" data-fp-bet="' + esc(k) + '"' + (ck.placed_at ? ' checked' : '') + '> ' + (ck.placed_at ? 'You made this bet' : 'I made this bet') + '</label>';
       }
       document.addEventListener('change', function (e) {
         var t = e.target; if (!t || !t.getAttribute || !t.hasAttribute('data-fp-bet')) return;
