@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T18:10:41.366Z",
+ "updated_at": "2026-12-20T18:11:00.863Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2758,7 +2758,7 @@
   },
   "ev|NCAAB_an298422_m_away": {
    "missing_at": null,
-   "updated_at": "2026-12-20T18:10:39.971Z",
+   "updated_at": "2026-12-20T18:10:59.464Z",
    "selection": "Delaware Fightin Blue Hens ML",
    "book": "fanduel",
    "price": -142,
@@ -2766,7 +2766,8 @@
    "league": "NCAAB",
    "matchup": "Delaware Fightin Blue Hens @ Bryant Bulldogs",
    "commence_time": "2026-12-20T18:00:00.000Z",
-   "pick_id": "ev_NCAAB_an298422_m_away"
+   "pick_id": "ev_NCAAB_an298422_m_away",
+   "placed_at": "2026-12-20T18:10:59.464Z"
   }
  }
 }
