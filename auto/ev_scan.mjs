@@ -6,6 +6,7 @@
 // EV of each pick (CLV), the fastest honest signal.
 // Writes ev_ledger.json only (never ledger.json). Each pick: one per game-market-side, at the best of the user's books.
 import fs from 'node:fs';
+import { pushSend } from './push_lib.mjs';   // Dec 20: app web-push alongside ntfy
 
 const env = process.env;
 const REPO = env.GITHUB_REPOSITORY, TOKEN = env.GITHUB_TOKEN, BRANCH = env.GITHUB_REF_NAME || 'main';
@@ -908,7 +909,7 @@ if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
     const text = discreet ? (p.bet_kind === 'small' || Number(p.stake_u) === 0.5 ? `Got a ½ bet for ${timeOnly} (sent ${sentAt}). Tap to see it.` : `Got one for ${timeOnly} (sent ${sentAt}). Tap to see it.`) : body;   // Dec 18: say '½ bet' (user request)
     try {
       await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: text, headers });
-      console.log('alert sent:', p.selection);
+      console.log('alert sent:', p.selection, '|', await pushSend({ title: NOTIFY.title || 'Message', body: text, url: appUrl }));
     } catch (e) { console.log('alert failed', e.message); }
   }
 }
@@ -918,7 +919,7 @@ if (NTFY && !DRY && NOTIFY.alerts !== 'paused') for (const x of skipList) {
   const click = NOTIFY.app_click || NOTIFY.app_url || 'https://random228967.github.io/Cbb-/';
   try {
     await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Skip the ${timeOnly}. Tap to see it.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'high', Click: click } });
-    console.log('skip text sent:', x.selection);
+    console.log('skip text sent:', x.selection, '|', await pushSend({ title: NOTIFY.title || 'Message', body: `Skip the ${timeOnly}. Tap to see it.`, url: click }));
   } catch (e) { console.log('skip text failed', e.message); }
 }
 

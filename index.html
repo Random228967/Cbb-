@@ -267,6 +267,11 @@
     </section>
     <section class="nu-view" id="nuVSettings">
       <div class="nu-sec" style="padding-top:4px"><h2>Settings</h2></div>
+      <div class="nu-group"><h3>App alerts</h3><div class="nu-box">
+        <div class="nu-li" style="display:block"><div>Alerts that open this app</div><div class="nu-sub" id="nuPushState" style="margin-top:6px;font-size:15px">Tap the button, allow notifications, then copy the code and send it to Claude.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn btn-primary" id="nuPushOn">Turn on app alerts</button><button type="button" class="btn btn-ghost" id="nuPushCopy" style="display:none">Copy code</button></div>
+          <textarea id="nuPushCode" readonly style="display:none;width:100%;margin-top:10px;height:90px;font-size:12px"></textarea></div>
+      </div></div>
       <div class="nu-group"><h3>Betting</h3><div class="nu-box">
         <label class="nu-li">Unit size<span style="display:flex;align-items:center;gap:4px;color:#9AA4B2">$<input class="nu-in" id="nuUnit" inputmode="decimal" aria-label="Unit size in dollars"></span></label>
         <div class="nu-li" style="display:block"><div>Make picks at</div><div class="nu-chips" id="nuBooks"></div><div class="nu-sub" style="margin-top:8px;font-size:15px">Each pick goes to whichever of these has the best price.</div></div>
@@ -3855,5 +3860,32 @@
       });
     })();
   </script>
+<script>
+/* Dec 20: web push so alerts open the installed app. Public key only; the private key lives encrypted in the repo. */
+(function () {
+  var PUB = "BLCkGhPx58AO5eU73pSSBpXyXwecwrwVqDI91CicLumK8lYDHSTCoRfXKA7k79Ad6c1HX0o5Nge-w3ahKQgkYMU";
+  function b64u(s) { var p = '='.repeat((4 - s.length % 4) % 4); var b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); var a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  var $ = function (i) { return document.getElementById(i); };
+  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {}); } catch (e) {} }
+  function setState(t) { var el = $('nuPushState'); if (el) el.textContent = t; }
+  function show(sub) { var c = $('nuPushCode'); c.style.display = 'block'; c.value = JSON.stringify(sub); $('nuPushCopy').style.display = ''; }
+  async function on() {
+    try {
+      if (!('serviceWorker' in navigator) || !('PushManager' in window)) { setState('This needs the app opened from your Home Screen icon (iOS 16.4 or later).'); return; }
+      var perm = await Notification.requestPermission();
+      if (perm !== 'granted') { setState('Notifications are off. Allow them for Deep Edge in iPhone Settings, then try again.'); return; }
+      var reg = await navigator.serviceWorker.ready;
+      var sub = await reg.pushManager.getSubscription();
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(PUB) });
+      show(sub.toJSON()); setState('Done on this phone. Copy the code below and send it to Claude.');
+    } catch (e) { setState('Could not turn on: ' + (e && e.message ? e.message : e)); }
+  }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target; if (!t || !t.id) return;
+    if (t.id === 'nuPushOn') on();
+    if (t.id === 'nuPushCopy') { var c = $('nuPushCode'); c.select(); try { navigator.clipboard.writeText(c.value); setState('Copied. Paste it to Claude.'); } catch (e) { document.execCommand('copy'); setState('Copied. Paste it to Claude.'); } }
+  });
+})();
+</script>
 </body>
 </html>

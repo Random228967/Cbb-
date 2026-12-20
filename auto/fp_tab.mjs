@@ -8,6 +8,7 @@
 //             (QB pass yds, RB rush yds, WR/TE rec yds) as a TEST.
 // MODE=grade: grades fp_ledger.json from ESPN box scores.
 import fs from 'node:fs';
+import { pushSend } from './push_lib.mjs';   // Dec 20: app web-push alongside ntfy
 const env = process.env, EARLY = env.EARLY === '1', MODE = env.MODE || 'scan', FPK = env.FANTASYPROS_API_KEY, OAK = env.ODDS_API_KEY;
 const FP = 'https://api.fantasypros.com/public/v2/json', FH = { 'x-api-key': FPK, accept: 'application/json' };
 const BOOKS = 'draftkings,fanduel,fanatics,betmgm,williamhill_us,betrivers,espnbet';
@@ -355,6 +356,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     if (fresh.length && NTFY && NOTIFY.alerts !== 'paused' && etMinNow >= 418 && etMinNow < 1425) {
       const res = await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Props: ${fresh.length} bet now (sent ${hm} ET). Tap to see.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'high', Click: NOTIFY.app_click || NOTIFY.app_url || 'https://random228967.github.io/Cbb-/' } });
       pushed = res.ok;
+      console.log(await pushSend({ title: NOTIFY.title || 'Message', body: `Props: ${fresh.length} bet now (sent ${hm} ET). Tap to see.`, url: NOTIFY.app_click || NOTIFY.app_url || 'https://random228967.github.io/Cbb-/' }));
     }
     if (pushed || !fresh.length) for (const r of fresh) sent.push(`${r.player}|${r.mk}|${r.side}|${r.line}`);   // not pushed (paused / hours / failure): try again next scan
     console.log(`fp bet-now alert: ${fresh.length} newly bet now, push ${pushed ? 'sent' : 'not sent'}`);
