@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T23:04:40.306Z",
+ "updated_at": "2026-12-20T23:05:02.362Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2962,6 +2962,39 @@
      "name": "DraftKings",
      "price": -102,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398999975%232411340277_13L42648Q1-23932598Q20"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|f619028bc3348673fa24593a827e1b4f|Kingston Flemings|Under|6.5|player_assists": {
+   "placed_at": "2026-12-20T23:05:00.965Z",
+   "updated_at": "2026-12-20T23:05:00.965Z",
+   "row": {
+    "event_id": "f619028bc3348673fa24593a827e1b4f",
+    "game": "Oklahoma City Thunder @ Atlanta Hawks",
+    "commence_time": "2026-12-21T00:10:00Z",
+    "player": "Kingston Flemings",
+    "team": "ATL",
+    "sport": "NBA",
+    "mk": "player_assists",
+    "stat": "assists",
+    "line": 6.5,
+    "side": "Under",
+    "proj": 4,
+    "edge": 0.565,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -138,
+     "edge": 0.461,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635773754&selectionId=91126164"
+    },
+    "best": {
+     "book": "betrivers",
+     "name": "BetRivers",
+     "price": -118,
+     "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754354?coupon={pickType}|4464514139|{wagerAmount}"
     }
    },
    "stake_u": 0.75,
