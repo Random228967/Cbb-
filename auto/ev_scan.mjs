@@ -466,7 +466,10 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
   const pgs = await pinGames(sport);
   for (const g of pgs) pinArchive.push({ ...g, lg: cfg.label });
   if (env.DEBUG && pgs.length) console.log(`PINLIST ${sport}: ` + pgs.map((g) => `${g.away} @ ${g.home} ${String(g.start).slice(5, 16)}`).join(' | '));
-  for (const day of FULL ? [today, addDays(today, 1)] : [today]) {
+  // Dec 19: fast passes also scan tomorrow's games as soon as Pinnacle lists one (they used to wait for the 20-min full pass).
+  const etOf = (iso) => ymd(new Date(new Date(iso).toLocaleString('en-US', { timeZone: 'America/New_York' })));
+  const pinTomorrow = pgs.some((g) => g.start && etOf(g.start) === addDays(today, 1));
+  for (const day of FULL || pinTomorrow ? [today, addDays(today, 1)] : [today]) {
     for (const G of (await games(sport, day)).values()) {
       if (!G.start || G.final || new Date(G.start).getTime() < now + 10 * 60e3) continue;
       if (seenG.has(sport + G.gid)) continue; seenG.add(sport + G.gid);
