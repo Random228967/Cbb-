@@ -353,7 +353,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     const hm = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
     let pushed = false;
     if (fresh.length && NTFY && NOTIFY.alerts !== 'paused' && etMinNow >= 418 && etMinNow < 1425) {
-      const res = await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Props: ${fresh.length} bet now (sent ${hm} ET). Tap to see.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'high', Click: NOTIFY.app_url || 'https://random228967.github.io/Cbb-/' } });
+      const res = await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Props: ${fresh.length} bet now (sent ${hm} ET). Tap to see.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'high', Click: NOTIFY.app_click || NOTIFY.app_url || 'https://random228967.github.io/Cbb-/' } });
       pushed = res.ok;
     }
     if (pushed || !fresh.length) for (const r of fresh) sent.push(`${r.player}|${r.mk}|${r.side}|${r.line}`);   // not pushed (paused / hours / failure): try again next scan

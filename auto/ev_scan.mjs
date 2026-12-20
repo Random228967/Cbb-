@@ -895,7 +895,7 @@ if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
     ].join('\n');
     const appPick = { s: p.selection, g: p.matchup, l: p.league, t: p.commence_time, p: p.price, b: p.book, f: p.fair_p, e: Number((100 * p.ev).toFixed(1)), sm: p.bet_kind === 'small' ? 1 : 0, su: p.stake_u,
       u: p.slip_link || p.event_link || bookUrl(p.book, p.league), k: keyOf(p.pick_id), ln: p.line, a: Object.entries(p.alt || {}).map(([b, y]) => [b, y.price, y.line]) };   // Dec 18: alt line sent so the app can say 'at +29.5'
-    const appUrl = (NOTIFY.app_url || 'https://random228967.github.io/Cbb-/') + '#nupick=' + Buffer.from(JSON.stringify(appPick)).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const appUrl = NOTIFY.app_click || (NOTIFY.app_url || 'https://random228967.github.io/Cbb-/') + '#nupick=' + Buffer.from(JSON.stringify(appPick)).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     const click = NOTIFY.open === 'sportsbook' ? (p.slip_link || p.event_link || bookUrl(p.book, p.league)) : appUrl;
     // Discreet (default): reads like a short text, no teams, books, odds, money words or emoji.
     const timeOnly = new Date(p.commence_time).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
@@ -915,7 +915,7 @@ if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
 
 if (NTFY && !DRY && NOTIFY.alerts !== 'paused') for (const x of skipList) {
   const timeOnly = new Date(x.commence_time).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
-  const click = NOTIFY.app_url || 'https://random228967.github.io/Cbb-/';
+  const click = NOTIFY.app_click || NOTIFY.app_url || 'https://random228967.github.io/Cbb-/';
   try {
     await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Skip the ${timeOnly}. Tap to see it.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'high', Click: click } });
     console.log('skip text sent:', x.selection);
