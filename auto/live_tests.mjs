@@ -89,6 +89,13 @@ async function scanWind() {
     const wind = avg(h.wind_speed_10m), gust = avg(h.wind_gusts_10m), temp = avg(h.temperature_2m);
     const team = (s) => (c.competitors || []).find((x) => x.homeAway === s)?.team?.displayName;
     console.log(`  ${team('away')} @ ${team('home')} (${city}): forecast wind ${wind?.toFixed(1)} mph, gusts ${gust?.toFixed(1)}`);
+    // Dec 20 (research data, logging only): every checked outdoor game gets a forecast row (+ DK total now); grade() adds the observed
+    // wind (Open-Meteo past hours), the final total and the DK close -> forecast-vs-actual + total-move dataset. Never bets or alerts.
+    try {
+      const ob = ((led.wind_obs ||= {})[ev.id] ||= { game: `${team('away')} @ ${team('home')}`, commence_time: ev.date, venue: c.venue.fullName, lat: loc.latitude, lon: loc.longitude, fc: [] });
+      const dk0 = (wind >= 10 || gust >= 25) ? null : await dkOdds('football', 'nfl', ev.id);
+      ob.fc.push({ at: new Date().toISOString(), wind: wind == null ? null : Number(wind.toFixed(1)), gust: gust == null ? null : Number(gust.toFixed(1)), temp: temp == null ? null : Math.round(temp), dk_total: dk0?.cur?.total ?? dk0?.total_now ?? null });
+    } catch (e) { console.log('wind_obs:', e.message); }
     if (!(wind >= 10 || gust >= 25)) continue;
     const dk = await dkOdds('football', 'nfl', ev.id); const line = dk?.cur?.total ?? dk?.total_now; if (line == null) continue;
     const P = pinFor(pins, team('home'), team('away'), ev.date);
@@ -203,6 +210,21 @@ async function grade() {
     p.pnl = p.status === 'WIN' ? Number((dec(p.price) - 1).toFixed(4)) : p.status === 'LOSS' ? -1 : 0; p.graded_at = new Date().toISOString(); g++;
   }
   console.log(`graded ${g}`);
+  // Dec 20: complete wind_obs rows (observed wind = Open-Meteo past-hours series at kickoff..+2h; final total; DK close). Logging only.
+  let wo = 0;
+  for (const [id, ob] of Object.entries(led.wind_obs || {})) {
+    if (ob.obs || Date.now() - new Date(ob.commence_time) < 4 * 3600e3 || Date.now() - new Date(ob.commence_time) > 6 * 86400e3) continue;
+    const f = await J(`https://api.open-meteo.com/v1/forecast?latitude=${ob.lat}&longitude=${ob.lon}&hourly=wind_speed_10m,wind_gusts_10m,temperature_2m&wind_speed_unit=mph&temperature_unit=fahrenheit&timezone=UTC&past_days=5&forecast_days=1`);
+    const h = f?.hourly, k0 = h?.time ? h.time.findIndex((x) => x.slice(0, 13) === ob.commence_time.slice(0, 13)) : -1;
+    const avg = (a) => { const v = [0, 1, 2].map((i) => a?.[k0 + i]).filter((x) => x != null); return v.length ? Number((v.reduce((s, x) => s + x, 0) / v.length).toFixed(1)) : null; };
+    const s = await J(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=${id}`);
+    const comp = s?.header?.competitions?.[0]; if (!comp?.status?.type?.completed || k0 < 0) continue;
+    const tot = (comp.competitors || []).reduce((a, x) => a + Number(x.score || 0), 0);
+    const dk = await dkOdds('football', 'nfl', id);
+    ob.obs = { src: 'open-meteo past_days', wind: avg(h.wind_speed_10m), gust: avg(h.wind_gusts_10m), temp: avg(h.temperature_2m), at: new Date().toISOString() };
+    ob.final_total = tot; ob.dk_close_total = dk?.close?.total ?? null; wo++;
+  }
+  console.log(`wind_obs completed ${wo}`);
 }
 
 // Dec 18: a qualifying bet whose alert could not go out (outside alert hours, ntfy error) is retried on later runs until 30 min before start.

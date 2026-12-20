@@ -443,3 +443,35 @@ Day tally: R1 9 + H1 1 + H2 1 + H3 2 + H4 2 = 15 looks. Running ~105. New bettab
   placed props (n=18) but on the time holdout -0.01 vs -0.05 (n=20/26) -> not reliable. Quarter-Kelly at 100u bank gives mostly 1/2u.
   -> NO CHANGE NOW. Revisit when the 25-alert rule ends with CLV >= 0 and the 5%+ edge group has >= 30 verified bets with CLV >= 2 pts
   above the rest. (5 schemes x 3 data sets ~ 6 looks; running ~111.)
+
+## 2026-12-20 (Sunday daily run) — hypotheses written BEFORE computing
+- I1 STALE-FOLLOW (tick data Dec 14-19, 0 credits; reruns Y2 "stale book after Pinnacle move" because 3-min ticks replace 3-h
+  snapshots). Event = sustained Pinnacle spread/total move >= 0.5 pt (latency_map.py definition), NCAAB + NBA, >= 30 min before tip.
+  Bet = the side Pinnacle moved toward, at a US book whose line 6 min after the move is still its pre-move line AND is >= 0.5 pt better
+  than Pinnacle's post-move line. Score vs Pinnacle's last pre-tip line: point CLV and approx EV (Pinnacle close no-vig + 3%/pt spreads,
+  2.2%/pt totals; book's own price). PASS = DK+FD combined, holdout (last 30% of events by time) mean EV >= +1.5% AND >= 55% beat the
+  close, n >= 30. I1b = same, but a second US book had already moved with Pinnacle by +6 min (consensus move). 2 looks (+ other books
+  as context, not a test). Caveat set in advance: feed prices may not be real (Dec 14 phantom lesson) -> any pass needs a live check.
+- I2 PROP CLOSES (fp_ledger close_* fields): FP "big" picks beat the closing line (line moved toward us, or same line at a better price)
+  more often than they lose to it. PASS = >= 60% of non-tied rows favourable with n >= 30 non-tied. 1 look.
+- I3 FOLLOW-THE-LEADER: Caesars "led" Pinnacle most often in the latency map (30-38%). Hypothesis: a sustained Caesars move >= 0.5 pt
+  (NCAAB spreads/totals) that Pinnacle has NOT matched within 6 min predicts Pinnacle's close (Pinnacle's close ends >= 0.5 pt toward
+  the Caesars move in >= 50% of cases, vs a base rate measured on random Pinnacle 6-min windows). Also EV of betting DK/FD still at the
+  old line. PASS = toward-rate >= base + 15 pts AND DK/FD EV >= +1.5% on holdout, n >= 30. 2 looks.
+### Results (2026-12-20) — scripts stale_follow.py (new), results_breakdown.py, latency_map.py, who_moved.py
+- R1 re-score (162 executable, holdout n=45): no train-picked filter beats "all" (+1.4%) beyond noise. No proposal. (9 looks)
+- I1 FAIL: DK+FD stale after a sustained Pinnacle move: n=531 (130 games) beat close 73%, +0.84 pt, EV -1.23% ±0.45 (train -0.32%,
+  holdout -3.47% n=152). First bet per game x market x book: -1.42% (n=331). NCAAB -1.0%, NBA -1.8%; spreads -1.8%, totals -0.8%.
+- I1b FAIL: with a second US book already moved: EV -2.21% (n=176; holdout -2.92% n=50).
+- Context (not a test): Fanatics +1.75% (n=93, 38 games), Hard Rock +1.49% (n=100) -> killed by availability: Fanatics shadow prices
+  availability-checked 1 of 49 really offered (DK 4/13, FD 20/35); Fanatics real attempts 3 of 5 missing.
+- I3 FAIL: Caesars-led moves (n=801 events): Pinnacle close >= 0.5 toward 36% (train 39%, holdout 29%) vs ~29% chance (58%/2);
+  DK/FD stale after Caesars EV -2.83% (n=783).
+- I2 PASS (thin): FP prop closes: 21/30 non-tied favourable (big 9-0, small 7-4, untagged 5-5); train 15/21, holdout 6/9. 2 slates only
+  -> no action beyond continuing the props test.
+- who_moved: AGREE 'book moved last' 2 vs 'pinnacle moved last' 11 -> still below 15 each.
+- AI critiques: Gemini Pro (phantom/latency, post-hoc Fanatics slice -- agreed; idea: same-book 1H lag, parked), GLM (clustering: effective
+  n ~ games not bets -- valid, verdicts unchanged since all FAIL; '73% beat close is mechanical' because we select lines already better
+  than Pinnacle's new number -- valid; idea: slow-book alt ladders ~ our alt_test), Liquid LFM 1.7B (misread the setup; ignored).
+  Nemotron/Gemma/Intellect 400/429, Flint timeouts.
+Day tally: R1 9 + I1 2 + context 1 + I2 1 + I3 2 = 15 looks. Running ~126. New bettable edges 0. Bugs 0.

@@ -4,9 +4,9 @@ Read this FIRST every run, then FINDINGS.md and EXPLORATION_LOG.md. Rewrite it a
 where this one stopped. Keep it under ~150 lines: current threads, not history (history goes in FINDINGS.md / EXPLORATION_LOG.md).
 
 ## Last updated
-2026-12-19 daily run (4:55 AM ET). Previous: Dec 18 deep session. Daily run is on (4:55 AM ET).
-Dec 19: nothing beats the current rules (results_breakdown.py); real-bet misses = speed (gaps median 11 min); US median beats Pinnacle
-in NCAAB disagreements (H4). 0 bugs, 0 research credits.
+2026-12-20 daily run (Sunday, 4:55 AM ET). Previous: Dec 19 daily run.
+Dec 20: nothing beats the current rules again; stale-follow after Pinnacle moves (I1/I1b) and Caesars-led moves (I3) FAIL after vig;
+FP prop closes 21/30 our way (I2, thin); Fanatics feed prices 1/49 really offered; new wind_obs logging. 0 bugs, 0 research credits.
 
 ## Quick start each run
 - `python3 research/model_study/results_breakdown.py` (step 5b: every group n/win/units/true-close CLV ±90% + 9-filter time holdout).
@@ -31,15 +31,12 @@ in NCAAB disagreements (H4). 0 bugs, 0 research credits.
   BET NOW. Closing lines now recorded on prop picks (close_* fields; close passes 6:35 + 9:35 PM ET, cap 16). props_test paused (cap 0)
   to fund it. Next: after ~2 weeks compare BET NOW-morning vs WAIT-then-bet results and CLV (fp_ledger close fields + fp_timing).
 
-## Live and real-money (Dec 19)
-- Real bets 8-6 +0.83u (3 open), true-close CLV -1.5% (n=11); same vs US close (-1.4%). 8 of 22 attempts "line wasn't there"
-  (5 FanDuel). Verified offered (mostly test books) n=80 CLV +0.5%; not offered n=67 +5.1% (phantom). 25-ALERT RULE 12/25, -1.7%.
-- Credits: 9,144 (Dec 19 04Z). Dec 16-18 used ~370-480/day (manual sessions); scheduled baseline ~190-200/day -> ~4,100 at reset.
-  Research Dec 19: 0.
-
-## Scanner logging (Dec 14, user-approved, logging only)
-- ev / pass / test-books picks store pin_limit; up to 8 new shadow picks per run get an availability check (avail, avail_price,
-  avail_at, avail_note; <= 6 credits/day). Confirmed working Dec 15 (daily_status prints it).
+## Live and real-money (Dec 20)
+- Real bets 16-6 +9.0u (4 open), true-close CLV +1.0% (n=22) / -0.0% executable n=18 -> record ahead of price quality.
+  9 of 31 attempts "line wasn't there" (6 FanDuel, 3 Fanatics of 5 Fanatics attempts). 25-ALERT RULE 16/25, -1.3%.
+- FANATICS: availability sample 1/49 really offered (DK 4/13, FD 20/35). If Fanatics misses keep coming, propose (user's call) dropping
+  Fanatics from real alerts or a second live check before a Fanatics alert. Re-read at 10 Fanatics attempts.
+- Credits: 8,823 (Dec 20 09:35Z), ~260/day over the last day. Research Dec 19: 0, Dec 20: 0.
 
 ## Standing permission (user, Dec 15)
 - "Just fix it on your own going forward": clear bugs, INCLUDING pricing-math bugs in the live scanner, are fixed directly (back with
@@ -62,7 +59,6 @@ in NCAAB disagreements (H4). 0 bugs, 0 research credits.
 - P2 (Dec 14): suppress ½u "small" consensus-only alerts while the Pinnacle feed is failing.
 
 ## Open threads (pick up here)
-0. Pinnacle outage Dec 14 resolved (feed ok Dec 15). Proposal P2 above still open.
 0b. ALT-LINE PAPER TEST: auto/alt_test.mjs + alt-test.yml -> alt_ledger.json (<= 6 credits/day). Dec 15 repairs: skips FanDuel/
    Fanatics NCAAB (Odds API has no alt markets there; DK only), polls ev_ledger every 3 min in long windows (was fetched 45-80 min
    late), logs lag_min. KILL RULE (pre-registered): after 20 picks WITH lag_min <= 10 and main-rung edge >= 2% at fetch, median
@@ -72,7 +68,9 @@ in NCAAB disagreements (H4). 0 bugs, 0 research credits.
    research/model_study/who_moved.py: for alerts from Dec 18 on it reports 'book moved last' vs 'pinnacle moved last' (US-book line
    timeline from Action Network ticks). Pre-registered: if 'book moved last' alerts have CLV < 0 and 'pinnacle moved last' > 0 at >= 15
    each -> propose an alert-time filter. Dec 19: 1 vs 6 -> wait. Also check real-bet MISSING timelines in ticks (Dec 19: FD moved
-   8/9/15 min after the alert on 3 of 4 misses).
+   8/9/15 min after the alert on 3 of 4 misses). Dec 20: 2 vs 11 -> wait.
+1a-. Dec 20: latency_map.py rerun (Dec 14-19) + stale_follow.py (I1/I3, FAIL). Lag exists but does not pay at -110. Rerun
+   stale_follow.py ~Dec 28 with 2x data ONLY for the price-insensitive question 'line beats close %' by book; no new variants.
 1a. TICK COLLECTOR (test-only, 0 credits) -> odds-data ticks/. Dec 18: SBR basketball/hockey empty since Dec 16 -> now also records Action
    Network every pass (ticks keep s='sbr', gid 'an<id>', no Fanatics); starts 6:45 AM ET; injuries only on change. US-book data for
    basketball exists Dec 14-15 (SBR) and from Dec 18 (AN). Dec 19 first look (5 days): US books follow a Pinnacle move within 60 min
@@ -87,16 +85,18 @@ in NCAAB disagreements (H4). 0 bugs, 0 research credits.
    The idea FAILED its kill-check the same day (same-moment snapshots: 0 of 450 prices >= 2% over Pinnacle), so this is only a cheap
    tripwire for posting-moment openers. Retire it (delete workflow + script, keep ledger) on Dec 28 if < 5 picks logged. Grader verified
    offline with a mocked fetch (WIN/pnl/pin_clv_ev correct).
-2. NFL wind real bets (and queue f): archived-forecast backtest passes overall (63%, n=216) but 2024-26 ~54-55% at close vs 55.6% break-even at -125.
+2. NFL wind: Dec 20 added led.wind_obs in live_tests.mjs (every checked outdoor game: forecasts per scan + DK total; grade adds
+   observed wind via Open-Meteo past_days, final total, DK close). Verified offline with a mocked fetch. Next: after ~3 NFL weeks,
+   forecast-vs-observed error by lead time + total move vs forecast. Pinnacle close: join from odds-data pinnacle/ (lg NFL).
+   NFL wind real bets (and queue f): archived-forecast backtest passes overall (63%, n=216) but 2024-26 ~54-55% at close vs 55.6% break-even at -125.
    For every live wind bet record DK price, DK close, Pinnacle close and actual wind (CLV is the early judge). If live CLV <= 0 after ~15
    bets, propose tightening to -115 or better / 12+ mph. Data: research/data/nfl_wind_forecasts_2022_26.jsonl, script t_wind_fc.py.
 3. Halves/team totals test (rewritten Dec 13): 1 graded. First read at ~50 graded.
-4. FantasyPros NBA: 61-56 (n=117); big line 22-14 +4.15u (n=36), small 22-22 (n=44); your placed props 29-24 +3.35u (n=53). Haliburton/
+4. Dec 20 I2: FP prop closes 21 of 30 non-tied moved our way (70%; big 9-0) -- only Dec 18-19; re-read at 60 non-tied.
+   FantasyPros NBA: 61-56 (n=117); big line 22-14 +4.15u (n=36), small 22-22 (n=44); your placed props 29-24 +3.35u (n=53). Haliburton/
    Sengun auto-VOID confirmed. Prop closes: 25 rows have close_line; line moved our way 4, against 1, same 20 -> too few. Re-read big
    vs small at 50 each. BET NOW vs WAIT: 6 rows -> first read ~Jan 1.
-5. Pin-led ledger: CLV looks strong (+5% vs Pinnacle and US closes, n=51) BUT of pin-led picks the scanner live-checked, only 2 were
-   really at the book and 10 were 'does not offer' -> mostly phantom/stale feed prices. Proposal plan CANCELLED Dec 14. Only revisit with
-   CLV on live-verified picks (would need a scanner change = user approval).
+5. Pin-led ledger: CLV +5% but mostly phantom feed prices (live checks). Parked; revisit only with live-verified CLV (user approval).
 6. nhl_goalie live test: 3-4 (n=7), logs DK close_price + clv_ev (vs DK close) but no Pinnacle close; starter_src 'espn/espn'.
    Next: add Pinnacle true-close CLV from the archive (lg NHL) when n >= 15.
 7. Caesars/BetRivers (queue e): lean BetRivers (backtest +13.9% n=110 vs +4.6% n=101; live 5-3 vs 2-5); not significant. Re-read at 30 live each.
@@ -106,23 +106,22 @@ in NCAAB disagreements (H4). 0 bugs, 0 research credits.
    Pinnacle archive open->close; nothing historical to test) and NBA projection staleness; (g) higher min edge inside AGREE once
    >= 30 AGREE bets per bucket.
 
-## Own-line program (Dec 14) — status
-- Score-only ratings add nothing over Pinnacle + US consensus; derived 1H markets priced consistently (D1-D4). SBR historical 1H "current"
-  lines are IN-GAME (never use as closes). Unexplored: team totals / props vs our own pricing (deriv + fp paper tests log them).
-
 ## Ideas parked
 - NFL backtest of the college AGREE rule (~1,500-2,000 credits; user said not now).
 - Wind-under teaser legs (+6): 76-79% per leg, no win-rate gain; could be a tag in nfl_teaser later.
-- AGREE by Pinnacle limit: only testable live; the ev ledger does not store Pinnacle's limit (pin ledger does). Propose logging it.
+- Gemini Pro Dec 20 idea: same-book derivative lag (DK/FD 1H line slow to follow its own full-game move). Needs 1H ticks (collector
+  has none). Kill-check: log DK/FD 1H next to full-game in ticks for 48 h; if 1H updates within one poll > 80% -> dead.
 - Earlier morning scan: AGREE bets at a game's first snapshot (9 AM) are by far the best (+31%/+48% train/holdout); whether 6-7 AM is
   even better can't be tested from 4-snapshot history. Scanner hours are the user's call.
 - Wind alerts ~24 h early (bet before totals drop 1.65 pts): day-ahead forecasts as accurate, but 2024-26 at-close rates sit near break-even;
   both AIs said wait. Revisit once ~10 live wind bets have CLV.
-- Execution: AGREE prices last only 22-28% of the time 3 h later (Y4) -> if alert-to-bet delays ever show up, that is real money.
-  Expected value at current stakes ~$5-6/week; volume/stake, not edge, is the bottleneck.
-- REJECTED Dec 14: skipping AGREE MLs +150..+300 to win more often (those MLs have the best CLV, +4.1%, 80% positive).
+
+- Own-line program (Dec 14): score-only ratings add nothing over Pinnacle + US consensus; SBR historical 1H 'current' = IN-GAME.
+- Scanner logging (Dec 14, approved): pin_limit + availability sample (avail, avail_price, avail_at, avail_note; <= 6 credits/day).
 
 ## Ruled out (cumulative; skip unless new evidence; details in EXPLORATION_LOG.md)
+Dec 20: stale-follow after a sustained Pinnacle move at DK/FD (I1, -1.2%, holdout -3.5%), same with a 2nd US book moved (I1b, -2.2%),
+Caesars-led moves (I3, -2.8%), Fanatics/Hard Rock 'slow book' lag (phantom prices: 1/49 Fanatics really offered).
 Dec 19: Pinnacle limit as anchor quality (H3), real-data filters by time of day / ML-only / book / gap < 2 (R1, too small + flipped),
 "missing lines were attempted later" (H2: it is fast book moves, not later attempts), Pinnacle as better anchor than US median in
 NCAAB disagreements (H4: US median better on holdout).
@@ -154,5 +153,8 @@ Dec 15: multi-book AGREE (too rare), favorite-spread -> ML carry-over (too few c
 - research/model_study/gap_life.py: AGREE gap lifetime from ticks (merges SBR flicker).
 - hb.py now applies the zero-band trim by default (TRIM=0 for the old dataset); 8,678 rows, ~40 s.
 - Probe args: prompt file path is relative to auto/ (args="prompt_x.txt ...", not "auto/prompt_x.txt").
-- Running multiple-testing tally: ~105 looks (Dec 19), 0 new bettable edges since the AGREE rule.
+- Running multiple-testing tally: ~126 looks (Dec 20: R1 9 re-scored + I1 2 + book context 1 + I2 1 + I3 2 = 15), 0 new bettable
+  edges since the AGREE rule.
+- research/model_study/stale_follow.py: I1/I3 on ticks (EV vs Pinnacle close, 3%/pt spreads, 2.2%/pt totals).
+- ai_models.mjs: 'all n=8' tries more labs (top 4 were 429/400 on Dec 20).
 - WebSearch/WebFetch work directly in the session (no probe needed) for reading public pages.

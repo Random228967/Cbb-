@@ -229,3 +229,28 @@ budget divides by days to MONTH END, not to the ~13th reset, so in late December
   bigger drawdowns. On the 104 real/verified live picks, 2u on 5%+ edges would have lost ~4u more (noise) and on your 16 real bets
   expected value is ~0 under every scheme. The approved quarter-Kelly (after 300 bets) would mostly stake 1/2u at a 100u bank.
   Revisit at ~30 verified 5%+ edge bets with CLV clearly above the rest.
+
+## Dec 20, 2026 (Sunday daily run): chasing US books after Pinnacle moves loses after the vig; Fanatics prices are mostly not real
+Credits: research 0 (Sunday allowance of 150 not needed: nothing survived to a kill-check). Account 8,823 left (Dec 20 09:35Z) vs 9,144
+(Dec 19 04Z) -> ~260/day, on target. No caps changed.
+- PROTECT: all jobs ran; nothing stuck > 2 days. audit_ledgers: 4 test-book rows graded at the live-checked price (by design; 1 new).
+  6 FP props from Dec 18 (Wiggins x3, Draymond x2, W. Carter Jr) have no box score -> they auto-VOID (or REVIEW for your placed Wiggins
+  points over 6.5) after 48 h; if Wiggins sat, the book voids that bet. No NFL wind bet yet; Sunday games are scanned 10:30 AM ET on.
+- RESULTS (results_breakdown.py): real bets 16-6 +9.0u (big Saturday), but true-close CLV ~0% (+1.0% n=22 by daily_status, -0.0% n=18
+  executable) -> the record is ahead of the price quality. 25-ALERT RULE 16/25 at -1.3%. 162 executable graded picks; 9 train-picked filters
+  re-scored on the last 30% (n=45): none beats "all" by more than noise (drop DK +1.6% vs +1.4%; MLs-only +4.0% but n=20). No proposal.
+  Executable MLs CLV +2.0% (n=53) vs totals -0.3% (n=68): watch, not yet a holdout result.
+- FANATICS AVAILABILITY: of 49 Fanatics shadow prices availability-checked, 1 was really on the board (DK 4/13, FD 20/35). Your real
+  Fanatics alerts: 3 of 5 attempts missing. The Fanatics prices our feeds show are mostly stale. (Logged as a protect note; any change
+  to which books alert is your call.)
+- I1 STALE-FOLLOW FAIL (new stale_follow.py, 3-min ticks Dec 14-19): betting DK/FD when they still sit on the old line 6 min after a
+  sustained Pinnacle move beats Pinnacle's close 73% of the time by +0.84 pt, but after the -110 vig EV is -1.2% (holdout -3.5%, n=152).
+  With a second US book already moved: -2.2%. Slow books (Fanatics/Hard Rock, +1.5-1.8%) are the phantom-price books above.
+- I3 FOLLOW-THE-LEADER FAIL: a Caesars move Pinnacle hasn't matched predicts Pinnacle's close only a bit above chance (36% vs ~29%);
+  DK/FD stale bets -2.8% (n=783).
+- I2 PROP CLOSES (pre-registered PASS, thin): of 30 FP props whose close differed from our price/line, 21 moved our way (70%; train 15/21,
+  holdout 6/9; 'big' 9-0). Only Dec 18-19 slates -> supports continuing the props test; not a rule change.
+- NEW DATA (logging only): live_tests.mjs now keeps wind_obs for EVERY checked outdoor NFL game (forecast at each scan + DK total),
+  completed at grading with observed wind (Open-Meteo past hours), final total and DK close -> forecast-vs-actual + total-move archive.
+- Latency map refresh (Dec 14-19): after a Pinnacle move, US books follow within 5 min 6-20% of the time; 43-86% never before tip
+  (NCAAB); Caesars follows fastest (median 15 min). The money question (does that lag pay?) is I1: no, not after the vig.
