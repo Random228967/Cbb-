@@ -332,6 +332,16 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     if (have.has(id)) continue; have.add(id);
     led.picks.push({ pick_id: id, ...r, logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0 }); today++;
   }
+  // Dec 20 PAPER TEST: 3-book props that pass every other recommendation rule. Not a bet recommendation; graded separately (paper:'3-book')
+  // so we can decide whether the 4-book minimum should drop to 3. Capped at 10 per day.
+  let paperToday = led.picks.filter((p) => p.pick_id.startsWith(`fp3_${day}_`)).length;
+  for (const r of [...rows].sort((a, b) => b.gap - a.gap)) {
+    if (paperToday >= 10) break;
+    if (r.early || r.n_books !== 3 || !r.mine || r.line < 3 || r.mine.edge < 0.35 || r.gap < LOG_GAP || r.minutes < LOG_MIN) continue;
+    const id = `fp3_${day}_${pn(r.player).replace(/ /g, '_')}_${r.mk}_${r.side}`;
+    if (have.has(id)) continue; have.add(id);
+    led.picks.push({ pick_id: id, ...r, logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0, paper: '3-book' }); paperToday++;
+  }
   const injury = (n) => /injur|out |ruled out|questionable|doubtful|sidelined|day-to-day|will not play|won't play|status/i.test(n.title + ' ' + (n.desc || '')) || (n.categories || []).some((c) => /injur/i.test(c));
   const news = (src, sport) => ((src && src.items) || []).map((n) => ({ sport, created: n.created, team: n.team_id, title: n.title, desc: n.desc, impact: n.impact, injury: injury(n), link: n.link }));
   // Dec 18: one discreet push per scan when props NEWLY became BET NOW (dedupe per day by player|mk|side|line). Alerts 6:58 AM - 11:45 PM ET. Never bets.
