@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T23:05:02.362Z",
+ "updated_at": "2026-12-20T23:05:18.601Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2995,6 +2995,39 @@
      "name": "BetRivers",
      "price": -118,
      "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754354?coupon={pickType}|4464514139|{wagerAmount}"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|f619028bc3348673fa24593a827e1b4f|Nickeil Alexander-Walker|Under|22.5|player_points": {
+   "placed_at": "2026-12-20T23:05:17.128Z",
+   "updated_at": "2026-12-20T23:05:17.128Z",
+   "row": {
+    "event_id": "f619028bc3348673fa24593a827e1b4f",
+    "game": "Oklahoma City Thunder @ Atlanta Hawks",
+    "commence_time": "2026-12-21T00:10:00Z",
+    "player": "Nickeil Alexander-Walker",
+    "team": "ATL",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 22.5,
+    "side": "Under",
+    "proj": 18,
+    "edge": 0.447,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -106,
+     "edge": 0.447,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635773455&selectionId=38310473"
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -106,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635773455&selectionId=38310473"
     }
    },
    "stake_u": 0.75,
