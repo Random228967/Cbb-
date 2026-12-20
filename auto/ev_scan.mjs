@@ -21,7 +21,8 @@ const MAX_GAP_T = 2;
 // BOTH Pinnacle's no-vig line by 2%+ AND the other US books' median by 1%+ won +15% (Jan-Mar 2026) and +23% (Nov-Dec 2026) ROI;
 // spreads/totals won 58%. Pinnacle-only edges (other US books disagree) did not hold up (-5% on 182 bets). College basketball only:
 // the NBA had almost no such prices.
-const AGREE_PIN = 0.02, AGREE_CONS = 0.01, AGREE_LEAGUES = new Set(['NCAAB']);
+// Dec 20: AGREE_PIN raised 2% -> 2.5% at the user's request (Delaware ML -142 was a 2.0%/1.1% edge). On the 67 settled AGREE bets, pin edge < 2.5% went 6-8 (-21% ROI, 14 bets); 2.5%+ went 32-21 (+19% ROI, 53 bets).
+const AGREE_PIN = 0.025, AGREE_CONS = 0.01, AGREE_LEAGUES = new Set(['NCAAB']);
 const PASS_MIN = Number(env.PASS_MIN || 0.02);   // reviewed-but-passed bets with est. edge in [PASS_MIN, EV_MIN) are logged and graded for comparison
 const MINE = { draftkings: 'DraftKings', fanduel: 'FanDuel', fanatics: 'Fanatics' };
 const BOOKNAME = { ...MINE, betmgm: 'BetMGM', bet365: 'bet365', bet_rivers_co: 'BetRivers', bet_rivers_ny: 'BetRivers', caesars: 'Caesars', hardrock: 'Hard Rock', espnbet: 'ESPN BET' };
