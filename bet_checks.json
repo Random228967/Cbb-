@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T23:05:32.309Z",
+ "updated_at": "2026-12-20T23:05:59.220Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3061,6 +3061,39 @@
      "name": "DraftKings",
      "price": -119,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA398997284%232411323384_13L42648Q1-1693375913Q20"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|7368856be3f6d4491e4926d982f05ff8|Devin Vassell|Over|11.5|player_points": {
+   "placed_at": "2026-12-20T23:05:57.746Z",
+   "updated_at": "2026-12-20T23:05:57.746Z",
+   "row": {
+    "event_id": "7368856be3f6d4491e4926d982f05ff8",
+    "game": "San Antonio Spurs @ New Orleans Pelicans",
+    "commence_time": "2026-12-21T00:10:00Z",
+    "player": "Devin Vassell",
+    "team": "SAS",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 11.5,
+    "side": "Over",
+    "proj": 16,
+    "edge": 0.431,
+    "mine": {
+     "book": "fanatics",
+     "name": "Fanatics",
+     "price": -125,
+     "edge": 0.366,
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217123%22%2C%22marketId%22%3A%22833175771%22%2C%22selectionId%22%3A%222045397853%22%7D%5D%7D"
+    },
+    "best": {
+     "book": "betrivers",
+     "name": "BetRivers",
+     "price": -113,
+     "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754367?coupon={pickType}|4464075998|{wagerAmount}"
     }
    },
    "stake_u": 0.75,
