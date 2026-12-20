@@ -14,7 +14,8 @@ const want = (args.find((a) => a.startsWith('model=')) || '').slice(6);
 const PREF = [/nemotron-3-ultra/, /gemma-4-31b/, /^meta\//, /deepseek/, /qwen/, /mistral/, /nemotron-3.5-super/, /gemma-4/];
 const byLab = []; for (const re of PREF) { const m = list.find((x) => re.test(x.id) && !byLab.some((y) => y.split('/')[0] === x.id.split('/')[0])); if (m) byLab.push(m.id); }
 for (const m of list) if (!byLab.includes(m.id) && !byLab.some((y) => y.split('/')[0] === m.id.split('/')[0])) byLab.push(m.id);
-const models = want ? [want.endsWith(':free') ? want : want + ':free'] : args.includes('all') ? byLab.slice(0, 4) : byLab.slice(0, 1);
+const models = want ? [want.endsWith(':free') ? want : want + ':free'] : args.includes('all') ? byLab.slice(0, Number((args.find((a) => a.startsWith('n=')) || 'n=4').slice(2)))   // Dec 20: 'n=8' tries more labs when the top ones are rate-limited
+   : byLab.slice(0, 1);
 for (const model of models) {
   let r, t;
   for (let i = 0; i < 2; i++) {
