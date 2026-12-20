@@ -24,6 +24,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
+      - run: npm install --no-save web-push@3 --silent || echo "web-push install failed (app alerts off)"
       - name: Scan loop
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
