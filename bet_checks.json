@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T18:48:48.603Z",
+ "updated_at": "2026-12-20T23:03:26.029Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2830,6 +2830,39 @@
      "name": "Fanatics",
      "price": -115,
      "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226216920%22%2C%22marketId%22%3A%22833169939%22%2C%22selectionId%22%3A%222045383154%22%7D%5D%7D"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|b1721a91fff98ad0e9ea93c9efdff72e|Yaxel Lendeborg|Under|4.5|player_assists": {
+   "placed_at": "2026-12-20T23:03:24.580Z",
+   "updated_at": "2026-12-20T23:03:24.580Z",
+   "row": {
+    "event_id": "b1721a91fff98ad0e9ea93c9efdff72e",
+    "game": "Golden State Warriors @ Milwaukee Bucks",
+    "commence_time": "2026-12-21T01:10:00Z",
+    "player": "Yaxel Lendeborg",
+    "team": "GSW",
+    "sport": "NBA",
+    "mk": "player_assists",
+    "stat": "assists",
+    "line": 4.5,
+    "side": "Under",
+    "proj": 3,
+    "edge": 0.678,
+    "mine": {
+     "book": "fanatics",
+     "name": "Fanatics",
+     "price": 115,
+     "edge": 0.64,
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217419%22%2C%22marketId%22%3A%22833286705%22%2C%22selectionId%22%3A%222045669545%22%7D%5D%7D"
+    },
+    "best": {
+     "book": "williamhill_us",
+     "name": "Caesars",
+     "price": 120,
+     "link": "https://sportsbook.caesars.com/?selectionIds=96fd8f52-a79c-3116-bc8c-53fbe35c64fc&dl=betslip"
     }
    },
    "stake_u": 0.75,
