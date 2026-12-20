@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T18:11:00.863Z",
+ "updated_at": "2026-12-20T18:48:44.138Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -2768,6 +2768,39 @@
    "commence_time": "2026-12-20T18:00:00.000Z",
    "pick_id": "ev_NCAAB_an298422_m_away",
    "placed_at": "2026-12-20T18:10:59.464Z"
+  },
+  "fp|4d243c3c96b31d13fc381239e6cec042|Domantas Sabonis|Over|3.5|player_assists": {
+   "placed_at": "2026-12-20T18:48:42.727Z",
+   "updated_at": "2026-12-20T18:48:42.727Z",
+   "row": {
+    "event_id": "4d243c3c96b31d13fc381239e6cec042",
+    "game": "Sacramento Kings @ Miami Heat",
+    "commence_time": "2026-12-20T23:10:00Z",
+    "player": "Domantas Sabonis",
+    "team": "SAC",
+    "sport": "NBA",
+    "mk": "player_assists",
+    "stat": "assists",
+    "line": 3.5,
+    "side": "Over",
+    "proj": 6,
+    "edge": 0.492,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -125,
+     "edge": 0.431,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635723749&selectionId=12601272"
+    },
+    "best": {
+     "book": "betrivers",
+     "name": "BetRivers",
+     "price": -114,
+     "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754373?coupon={pickType}|4464004203|{wagerAmount}"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
   }
  }
 }
