@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.17.4">
+<html lang="en" data-build="v10.17.5">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -637,7 +637,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.17.4';
+      var BUILD_VERSION = 'v10.17.5';
       // Captured before any rendering, so deploys never bake live data or UI state into index.html.
       var PRISTINE_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       var SETTINGS_KEY = 'cbb_settings_v8';
@@ -3092,6 +3092,19 @@
         }
         return txt + (mark ? ' <b style="color:' + (mark === 'beat close' ? '#3DDC84' : mark === 'same as close' ? '#AEB6C2' : '#FFB86B') + '">· ' + mark + '</b>' : '');
       }
+      // v10.17.5: Pinnacle's own prop line next to every prop (information only; never hides or changes a bet). r.pin comes from fp_tab.mjs.
+      function nuFpPin(r) {
+        if (r.pin === undefined) return '';
+        if (!r.pin) return '<div class="nu-sub" style="margin-top:4px">Pinnacle check: no line posted for this prop</div>';
+        var p = r.pin, ln = 'Pinnacle: ' + p.line + ' (Over ' + fmtOdds(p.over) + ' / Under ' + fmtOdds(p.under) + ')', ev = p.ev, tag = '', col = '#8B95A3';
+        if (ev != null) {
+          var v = (ev > 0 ? '+' : '') + (ev * 100).toFixed(1) + '%';
+          if (ev >= 0) { col = '#3DDC84'; tag = 'your price beats it, ' + v; }
+          else if (ev < -0.05) { col = '#FFB86B'; tag = '⚠ your price is worse than its fair price, ' + v; }
+          else tag = 'about the normal book cut, ' + v;
+        }
+        return '<div class="nu-sub" style="margin-top:4px">' + esc(ln) + (tag ? ' · <b style="color:' + col + '">' + esc(tag) + '</b>' : '') + '</div>';
+      }
       function nuFpMakeBet(r) {
         var st = nuFpState(r); if (st === 'wait' || st === 'out') return '';   // v10.17: no button while waiting on injury news, or when he is out
         if (r.one_off) {   // Dec 18 one-time: exactly one button, on the book and stake you chose
@@ -3247,7 +3260,7 @@
                 '<div class="nu-pick" style="font-size:19px">' + esc(r.player) + ' ' + esc(r.side) + ' ' + r.line + ' ' + esc(FP_NFL[r.mk] || r.mk) + '</div>' +
                 '<div class="nu-game">' + esc(r.game) + (big ? ' · <b>logged test</b>' : '') + '</div>' +
                 '<div class="nu-sub" style="margin-top:6px">Top-10 analysts rank him <b>' + esc(r.pos) + r.rank_top + '</b> · the rest of the panel (' + r.n_all + '): ' + esc(r.pos) + r.rank_all + ' (' + r.move + ' spot' + (r.move === 1 ? '' : 's') + ' ' + (r.side === 'Over' ? 'higher' : 'lower') + ')</div>' +
-                '<div class="nu-sub" style="margin-top:4px">Books\' fair chance ' + (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%') + ' · Best: ' + fmtOdds((r.best || {}).price) + ' ' + esc((r.best || {}).name || '') + (r.mine ? ' · your books: ' + fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : ' · not at your books') + '</div>' + nuFpBetBox(r) + '</article>';
+                '<div class="nu-sub" style="margin-top:4px">Books\' fair chance ' + (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%') + ' · Best: ' + fmtOdds((r.best || {}).price) + ' ' + esc((r.best || {}).name || '') + (r.mine ? ' · your books: ' + fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : ' · not at your books') + '</div>' + nuFpPin(r) + nuFpBetBox(r) + '</article>';
             }).join('') : '<div class="nu-empty">No NFL games in the next 6 hours with props posted yet. This fills in about 2–6 hours before kickoff.</div>') + '<details style="margin-top:12px"><summary style="cursor:pointer;color:#8B95A3;font-weight:600">Finished bets and logged picks</summary>' + nuFpResults(L, 'NFL') + '</details>';
         } else if (nuFpView === 'gaps') {
           var fpPlaced = {}; Object.keys(nuChecks()).forEach(function (k) { var c = nuChecks()[k]; if (k.indexOf('fp|') !== 0 || !c.placed_at) return; var q = k.slice(3).split('|'); fpPlaced[q[0] + '|' + q[1] + '|' + q[4]] = q[2]; });   // Dec 16: event|player|market -> side you already bet
@@ -3276,7 +3289,7 @@
               '<div class="nu-pick" style="font-size:19px">' + esc(r.player) + ' ' + esc(r.side) + ' ' + r.line + ' ' + esc(FP_STAT[r.stat] || r.stat) + '</div>' +
               '<div class="nu-game">' + esc(r.game) + '</div>' + why +
               '<div class="nu-sub" style="margin-top:6px">FantasyPros projects <b>' + r.proj + '</b> (' + (r.gap * 100).toFixed(0) + '% ' + (r.side === 'Over' ? 'above' : 'below') + ' the line) in ' + r.minutes + ' min · books\' fair chance ' + (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%') + ' vs FantasyPros-based ' + Math.round(r.p_model * 100) + '%</div>' +
-              '<div class="nu-sub" style="margin-top:4px">Best: ' + fmtOdds((r.best || {}).price) + ' ' + esc((r.best || {}).name || '') + (r.mine ? ' · your books: ' + fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : ' · not at your books') + '</div>' + (placedNow ? '<div style="margin-top:6px;font-weight:700;color:#3DDC84">✓ YOU ALREADY BET THIS — don\'t bet again</div>' : '') + (nuFpMakeBet(r) ? '<div class="nu-sub" style="margin-top:6px">Recommended <b>' + nuFpRecAt(r.rec_at || r.priced_at) + '</b></div>' : '') + nuFpMakeBet(r) + nuFpBetBox(r) + '</article>';
+              '<div class="nu-sub" style="margin-top:4px">Best: ' + fmtOdds((r.best || {}).price) + ' ' + esc((r.best || {}).name || '') + (r.mine ? ' · your books: ' + fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : ' · not at your books') + '</div>' + nuFpPin(r) + (placedNow ? '<div style="margin-top:6px;font-weight:700;color:#3DDC84">✓ YOU ALREADY BET THIS — don\'t bet again</div>' : '') + (nuFpMakeBet(r) ? '<div class="nu-sub" style="margin-top:6px">Recommended <b>' + nuFpRecAt(r.rec_at || r.priced_at) + '</b></div>' : '') + nuFpMakeBet(r) + nuFpBetBox(r) + '</article>';
           };
           // Dec 17 order: 1) bets to make  2) bets you made (collapsed)  3) found but not recommended  4) logged test picks (collapsed)
           // v10.17: 1) BET NOW (and older rows with the button)  2) WAIT for the injury update (no button)  3) bets you made  4) the rest (incl. player out)

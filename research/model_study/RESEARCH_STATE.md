@@ -49,18 +49,19 @@ Dec 21: NBA props have no measurable edge (J1, prop CLV) -> P3 proposed; Pinnacl
   auto/notify.json "agree_alerts": "paused" (stops AGREE alerts only; picks still logged + graded; scanner reads it each pass), commit,
   and tell the user in the summary. Stakes stay full size meanwhile (user did not pick the ½u option). Dec 18: 6/25 at -6.2%.
 
+- PROPS (user, Dec 21, answering P3): "Leave them as is except make sure to check against the pinnacle lines going forward." -> NBA props stay live
+  at the same rules and stakes. DO NOT re-propose pausing without materially new data. Built the same day: auto/pin_props.mjs; fp_tab adds
+  r.pin {line, over, under, fair, ev, lim, at} to every NBA/NFL prop row (information only, never blocks), saves it on logged picks (pin / pin_first),
+  records pin_close in MODE=close; app v10.17.5 shows it on each card; the push says how many are > 5% worse than Pinnacle.
+  Each run: report daily_status 'fp pin price' and 'PROP PRICE vs close, Pinnacle' lines. At n >= 30 per group compare them; a filter needs his yes.
+  P3 evidence for reference: 108 graded won 50.9% vs market 51.5%; placed price vs no-vig US close -3.7% ±1.4 (n=36); J8 hint at 10-35% gaps.
+
 ## Line-gap guard (Dec 18, user: "do what you think is best")
 - Live guard stays at 2.0 pts (auto/ev_scan.mjs MAX_GAP). No live change made.
 - LINE-GAP BAND lines print in daily_status each run; revisit when every band has n>=30. Dec 19: the Dec 10 backtest can't be
   rechecked (zero-band trim leaves 6-9 AGREE bets per band). Missouri State +31.5 (FD, only book at 31.5) = classic gap pick.
 
 ## PENDING PROPOSALS (need the user's yes)
-- P3 (Dec 21) NBA PROPS TO PAPER: keep logging/grading FantasyPros props, stop BET NOW alerts/real bets until placed-price CLV is >= 0 over the next
-  50 props. Evidence: 108 graded won 50.9% vs market 51.5%; price vs no-vig close -3.7% ±1.4 placed (n=36), last 30% -5.1% (n=11, too few alone).
-  Expected effect: ~+0.037u saved per 1u prop (interval 0.023-0.051), ~0.4u/day at 10 props. Win rate given up: none shown (market-level ~51%).
-  Against: his real prop record is 43-22 exported (55-41 with ticked-but-not-exported). Would change our mind: 'big' group CLV > 0 at n >= 30 (now
-  -0.5% n=12), or FP passing the J8 re-test. Softer option: half stakes.
-  Mixed note: J8's wider set hints at value in 10-35% gaps, none at 35%+; not proven.
 - Dec 19 step 5b: NO strategy change proposed (no group with n >= 30 beat the current rule on holdout CLV). Advice only: attempt
   bets within ~5 min of the alert (gap survival 80% at 3 min, 43% at 15 min).
 - P1 LIVE Dec 15 (zero-band trim). Follow-ups done: clv_recheck uses it; hb.py rebuilt with it Dec 19 (AGREE at 3 books now mostly MLs).

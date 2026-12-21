@@ -149,11 +149,17 @@ try:
     _pn=[]
     for p in _q:
         t=_T(p['commence_time']); c=[x for x in _pp.get(_nm(p['player']),[]) if _K[p['mk']][1] in x[1] and t-8*3600<x[0]<t]
+        if not c and (p.get('pin_close') or {}).get('fair') is not None: _pn.append((p,p['pin_close']['fair']*_dec((p.get('mine') or p['best'])['price'])-1))   # recorded by fp_tab MODE=close
         if c:
             L,o,u=max(c)[2]; f=_imp(o)/(_imp(o)+_imp(u)); f=f if p['side']=='Over' else 1-f; _pn.append((p,(f+_adj(p,L))*_dec((p.get('mine') or p['best'])['price'])-1))
     _show('Pinnacle, all',[c for _,c in _pn]); _show('Pinnacle, placed',[c for p,c in _pn if p.get('user_placed')]); print('  Pinnacle prop archive: players',len(_pp),'ticks',sum(map(len,_pp.values())))
 except Exception as _e:
     print('prop price check skipped:', _e)
+# Dec 21 (user): props vs Pinnacle AT BET TIME, by whether our price beat Pinnacle's fair price
+_pb=[(p,(p.get('pin') or p.get('pin_first') or {}).get('ev')) for p in fp]
+for _l,_fn in (('>= 0',lambda e:e>=0),('-5% to 0',lambda e:-.05<=e<0),('< -5%',lambda e:e<-.05)):
+    _x=[p for p,e in _pb if e is not None and _fn(e)]
+    if _x: summ(_x,f'fp pin price {_l}')
 # Dec 21: credit pace vs the ~13th reset (keep 3,000 in reserve)
 _r=dt.datetime(now.year+(now.month==12 and now.day>=13),(now.month%12+1) if now.day>=13 else now.month,13,tzinfo=dt.timezone.utc)
 if d.get('credits_left'): print(f"CREDIT PACE: {d['credits_left']} left, {(_r-now).days} days to reset -> max {(d['credits_left']-3000)/max(1,(_r-now).days):.0f}/day to keep 3,000")

@@ -8,6 +8,7 @@
 //             (QB pass yds, RB rush yds, WR/TE rec yds) as a TEST.
 // MODE=grade: grades fp_ledger.json from ESPN box scores.
 import fs from 'node:fs';
+import { pinProps, pinCheck } from './pin_props.mjs';   // Dec 21: Pinnacle's own props as a price check (information only)
 import { pushSend } from './push_lib.mjs';   // Dec 20: app web-push alongside ntfy
 const env = process.env, EARLY = env.EARLY === '1', MODE = env.MODE || 'scan', FPK = env.FANTASYPROS_API_KEY, OAK = env.ODDS_API_KEY;
 const FP = 'https://api.fantasypros.com/public/v2/json', FH = { 'x-api-key': FPK, accept: 'application/json' };
@@ -199,6 +200,8 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
   // whose status could change his minutes, wait for the late-afternoon update (5 PM ET+); then the row becomes 'now' if the player himself is
   // clear and the re-checked price still passes. Fields per bet-button row: bet_state 'now'|'wait'|'out', wait_reason, bet_now_at, bet_note.
   const nowKeys = [];
+  let pinN = null;   // Dec 21 (user): every NBA prop is compared with Pinnacle's current line. Never changes bet_state.
+  try { const PP = await pinProps('NBA', cn); if (PP.ok) { pinN = 0; for (const r of rows) { r.pin = pinCheck(r, PP, cn); if (r.pin) pinN++; } } else for (const r of rows) delete r.pin; console.log(`pinnacle check NBA: ${PP.ok ? `${PP.map.size} props posted, ${pinN} of ${rows.length} rows matched` : 'feed unavailable'}`); } catch (e) { console.log('pinnacle check error', String(e).slice(0, 100)); }
   {
     const projTs = proj && proj.last_updated_ts ? proj.last_updated_ts * 1000 : null;
     const teams = new Map(); for (const t of (espnInj && espnInj.injuries) || []) teams.set(tnick(t.displayName), t);
@@ -315,6 +318,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
       }
     }
   }
+  if (nflRows.length) try { const PP = await pinProps('NFL', cn); if (PP.ok) for (const r of nflRows) r.pin = pinCheck(r, PP, cn); } catch (e) { console.log('pinnacle check NFL error', String(e).slice(0, 100)); }
   nflRows.sort((a, b) => (b.in_depth - a.in_depth) || (b.rel - a.rel));
   {   // log the biggest disagreements between the 10 most accurate analysts and everyone
     const have = new Set(led.picks.map((p) => p.pick_id));
@@ -327,6 +331,8 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
       led.picks.push({ pick_id: id, ...r, logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0 }); n++;
     }
   }
+  // Dec 21: picks logged before Pinnacle posted get the first Pinnacle line we see (pin_first); the one at logging time stays in p.pin
+  for (const p of led.picks) if (p.status === 'OPEN' && !p.pin && !p.pin_first) { const r = rows.find((x) => x.pin && x.event_id === p.event_id && x.player === p.player && x.mk === p.mk && x.side === p.side && x.line === p.line); if (r) p.pin_first = r.pin; }
   // log the strongest gaps as a test (once per player/stat/side/day)
   const have = new Set(led.picks.map((p) => p.pick_id));
   let today = led.picks.filter((p) => p.pick_id.startsWith(`fp_${day}_`)).length;
@@ -358,10 +364,11 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     const fresh = nowKeys.filter((r) => new Date(r.commence_time) - Date.now() > 10 * 60e3 && !sent.includes(`${r.player}|${r.mk}|${r.side}|${r.line}`) && !sent.includes(`${r.player}|${r.mk}|${r.side}`));
     const hm = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
     let pushed = false;
+    const worse = fresh.filter((r) => r.pin && r.pin.ev != null && r.pin.ev < -0.05).length, pinNote = worse ? `, ${worse} priced worse than Pinnacle` : '';
     if (fresh.length && NTFY && NOTIFY.alerts !== 'paused' && etMinNow >= 418 && etMinNow < 1425) {
-      const res = NOTIFY.ntfy === 'off' ? { ok: true } : await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Props: ${fresh.length} bet now (sent ${hm} ET). Tap to see.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'high', Click: NOTIFY.app_click || NOTIFY.app_url || 'https://random228967.github.io/Cbb-/' } });
+      const res = NOTIFY.ntfy === 'off' ? { ok: true } : await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Props: ${fresh.length} bet now (sent ${hm} ET)${pinNote}. Tap to see.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'high', Click: NOTIFY.app_click || NOTIFY.app_url || 'https://random228967.github.io/Cbb-/' } });
       pushed = res.ok;
-      console.log(await pushSend({ title: NOTIFY.title || 'Message', body: `Props: ${fresh.length} bet now (sent ${hm} ET). Tap to see.`, url: NOTIFY.app_click || NOTIFY.app_url || 'https://random228967.github.io/Cbb-/' }));
+      console.log(await pushSend({ title: NOTIFY.title || 'Message', body: `Props: ${fresh.length} bet now (sent ${hm} ET)${pinNote}. Tap to see.`, url: NOTIFY.app_click || NOTIFY.app_url || 'https://random228967.github.io/Cbb-/' }));
     }
     if (pushed || !fresh.length) for (const r of fresh) sent.push(`${r.player}|${r.mk}|${r.side}|${r.line}`);   // not pushed (paused / hours / failure): try again next scan
     console.log(`fp bet-now alert: ${fresh.length} newly bet now, push ${pushed ? 'sent' : 'not sent'}`);
@@ -408,6 +415,11 @@ if (MODE === 'close') {
       if (r.ok && r.j) recorded += recordCloses(g, r.j);
     }
   }
+  try {   // Dec 21: Pinnacle's closing prop price, free, for every open NBA pick tipping within 75 min (also when the credit cap stopped the fetch above)
+    const PP = await pinProps('NBA', cn); let k = 0;
+    if (PP.ok) for (const p of led.picks) { const t = new Date(p.commence_time) - Date.now(); if (p.status !== 'OPEN' || (p.sport && p.sport !== 'NBA') || !(t > 0 && t <= 75 * 60e3)) continue; const c = pinCheck(p, PP, cn); if (c) { p.pin_close = c; k++; } }
+    console.log(`pinnacle prop closes recorded: ${k}`);
+  } catch (e) { console.log('pinnacle close error', String(e).slice(0, 100)); }
   console.log(`fp close: ${openBy.size} events with open picks, ${games.length} tipping within 75 min, ${fetched} fetched, ${recorded} closes recorded, credits today ${led.credits_close[day]}/${CLOSE_CAP}, left ${left}`);
 }
 if (MODE === 'grade') {
