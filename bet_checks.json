@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T14:32:00.679Z",
+ "updated_at": "2026-12-21T14:34:49.095Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3501,6 +3501,19 @@
    "matchup": "North Florida Ospreys @ Texas A&M Aggies",
    "commence_time": "2026-12-21T19:00:00.000Z",
    "pick_id": "ev_NCAAB_an298443_t_under"
+  },
+  "ev|NCAAB_an298467_t_over": {
+   "placed_at": "2026-12-21T14:34:47.738Z",
+   "updated_at": "2026-12-21T14:34:47.738Z",
+   "missing_at": null,
+   "selection": "Over 153.5",
+   "book": "fanduel",
+   "price": -110,
+   "line": 153.5,
+   "league": "NCAAB",
+   "matchup": "George Washington Colonials @ Utah State Aggies",
+   "commence_time": "2026-12-21T23:30:00.000Z",
+   "pick_id": "ev_NCAAB_an298467_t_over"
   }
  }
 }
