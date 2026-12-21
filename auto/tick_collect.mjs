@@ -135,6 +135,19 @@ async function pin(sport) {
     if (k.type === 'spread' && pr.home && pr.away && Number.isFinite(pr.home.points)) tick('pin', g, 'pinnacle', 's', [pr.home.points, pr.home.price, pr.away.price], lim);
     if (k.type === 'total' && pr.over && pr.under && Number.isFinite(pr.over.points)) tick('pin', g, 'pinnacle', 't', [pr.over.points, pr.over.price, pr.under.price], lim);
   }
+  // Dec 21: Pinnacle PLAYER PROPS (NBA points, NFL receptions/yards...; they are 'special' matchups in the same two responses, so no extra
+  // calls). Gives every prop bet a sharp closing price. Tick: {s:'pinp', g:<main matchup id>, b:<player>, k:<stat units>, v:[line,over,under], lim}
+  const sp = new Map(); for (const m of mus) if (m.type === 'special' && /player/i.test(m.special?.category || '') && m.parentId && new Date(m.startTime).getTime() > now) sp.set(m.id, m);
+  let np = 0;
+  for (const k of mks) {
+    const m = sp.get(k.matchupId); if (!m || k.type !== 'total' || k.isAlternate || (k.status && k.status !== 'open')) continue;
+    const nm = Object.fromEntries((m.participants || []).map((x) => [x.id, String(x.name).toLowerCase()])), o = {}; for (const x of k.prices || []) o[nm[x.participantId]] = x;
+    if (!o.over || !o.under || !Number.isFinite(o.over.points) || o.over.points !== o.under.points) continue;
+    const g = String(m.parentId), h = (m.parent?.participants || []).find((x) => x.alignment === 'home'), a = (m.parent?.participants || []).find((x) => x.alignment === 'away');
+    if (!ok.has(m.parentId) && h && a) meta('pin', g, lgName, h.name, a.name, m.startTime);
+    tick('pinp', g, String(m.special.description || '').replace(/ Total .*$/, '').trim(), m.units || '?', [o.over.points, o.over.price, o.under.price], (k.limits || []).find((x) => x.type === 'maxRiskStake')?.amount); np++;
+  }
+  if (np && pass % 10 === 0) console.log(`pinnacle ${lgName} player props: ${np}`);
 }
 // Dec 15: ESPN injury report timeline (free). Each status change gets OUR timestamp, so later we can measure how many minutes after
 // an injury/status change Pinnacle and each US book move (news-timing thread). Tick: {s:'inj', g:team, b:player, k:league, v:[status, date, comment]}

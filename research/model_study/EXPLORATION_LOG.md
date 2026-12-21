@@ -495,3 +495,6 @@ Day tally: R1 9 + I1 2 + context 1 + I2 1 + I3 2 = 15 looks. Running ~126. New b
   props and 45 NFL props on its public site ($250-500 limits). Hypothesis: DraftKings/FanDuel/Fanatics prices that beat Pinnacle's no-vig
   by >= 2% at the SAME line and moment exist in >= 5% of player-lines. Kill-check today: one same-moment comparison (<= 10 credits). If
   0-1% -> no immediate edge, but still collect (gives a sharp closing line to judge every prop bet). 1 look.
+- J7b (written before pricing): when a US book's NBA points line is 1+ pt off Pinnacle's, is the off-line side >= +2% EV after translating
+  Pinnacle's price (slope from the books' own different lines, normal model as cross-check)? Kill-check: one same-moment pull (3 credits).
+  PASS to 'collect + paper-test proposal' = >= 10% of off-line rows at DK/FD/Fanatics with EV >= +2%. 1 look.

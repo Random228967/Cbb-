@@ -10,12 +10,13 @@ const BOOKS = 'pinnacle,draftkings,fanduel,fanatics,betmgm,williamhill_us,betriv
 const MINE = ['draftkings', 'fanduel', 'fanatics'];
 const US = ['draftkings', 'fanduel', 'fanatics', 'betmgm', 'williamhill_us', 'betrivers', 'espnbet'];
 const MARKETS = 'spreads_h1,totals_h1,team_totals';
-const DAY_CAP = Number(env.DERIV_DAY_CAP || 40), FLOOR = Number(env.DERIV_FLOOR || 3000), NCAAB_MAX = Number(env.NCAAB_MAX || 10);
+// Dec 21: cap 40 -> 16. Account use ran ~300 credits/day vs the ~240/day that keeps 3,000 in reserve at the ~Jan 13 reset.
+const DAY_CAP = Number(env.DERIV_DAY_CAP || 16), FLOOR = Number(env.DERIV_FLOOR || 3000), NCAAB_MAX = Number(env.NCAAB_MAX || 10);
 const imp = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100)), dec = (o) => (o > 0 ? 1 + o / 100 : 1 + 100 / -o);
 const median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
 const etDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
 const norm = (x) => String(x || '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/['’.]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9 ]/g, ' ')
-  .replace(/\b(saint|state|st)\b/g, 'st').replace(/\s+/g, ' ').trim();
+  .replace(/\buniv\b/g, 'university').replace(/\b(saint|state|st)\b/g, 'st').replace(/\s+/g, ' ').trim();
 const hit = (a, b) => { const x = norm(a), y = norm(b); return x.length >= 3 && y.length >= 3 && (x === y || x.startsWith(y + ' ') || y.startsWith(x + ' ')); };
 // Dec 18 fix: network/JSON errors no longer abort the run (credits already spent would go unrecorded and caps re-spent)
 const safeFetch = async (u) => { try { const r = await fetch(u); const rem = r.headers.get('x-requests-remaining'); let j = null; try { j = await r.json(); } catch (e) { /* not JSON */ } return { ok: r.ok, status: r.status, j, rem: rem == null ? null : Number(rem), last: Number(r.headers.get('x-requests-last') || 0) }; } catch (e) { console.log('fetch failed', u.split('?')[0], String(e).slice(0, 80)); return { ok: false, status: 0, j: null, rem: null, last: 0 }; } };
@@ -132,7 +133,12 @@ if (MODE === 'grade') {
   }
   let graded = 0;
   for (const p of open) {
-    const b = box.find((x) => x.lg === p.league && Math.abs(new Date(x.start) - new Date(p.commence_time)) < 12 * 3600e3 && hit(x.home, p.home) && hit(x.away, p.away));
+    const near = (x) => x.lg === p.league && Math.abs(new Date(x.start) - new Date(p.commence_time)) < 12 * 3600e3;
+    let b = box.find((x) => near(x) && hit(x.home, p.home) && hit(x.away, p.away));
+    if (!b) {   // Dec 21 fix: ESPN sometimes lists home/away the other way round (Syracuse/Providence Dec 19); flip it to our orientation
+      const f = box.find((x) => near(x) && hit(x.home, p.away) && hit(x.away, p.home));
+      if (f) b = { ...f, home: f.away, away: f.home, hs: f.as, as: f.hs, h1: f.a1, a1: f.h1 };
+    }
     if (!b || !Number.isFinite(b.h1) || !Number.isFinite(b.a1)) { if (Date.now() - new Date(p.commence_time) > 72 * 3600e3) { p.status = 'VOID'; p.note = 'no ESPN result matched after 72 h (team name mismatch or postponed)'; } continue; }   // Dec 18 fix: was OPEN forever
     let m;
     if (p.mk === 'spreads_h1') { const isHome = hit(p.side, p.home); m = (isHome ? b.h1 - b.a1 : b.a1 - b.h1) + p.line; }
