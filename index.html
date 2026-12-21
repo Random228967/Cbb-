@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.18.0">
+<html lang="en" data-build="v10.18.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.18.0</title>
+  <title>CBB Deep Edge Engine — Build v10.18.1</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -317,7 +317,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.18.0 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
+        <span class="badge-build" id="buildBadge">v10.18.1 &bull; EV tiers &bull; Sharp anchor &bull; Learning</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span id="teleRiskSummary" class="tele-chip">BR $100</span>
           <span class="tele-chip"><span id="apiDot" class="status-dot"></span><span id="apiStatusLabel">Keys</span></span>
@@ -647,7 +647,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.18.0';
+      var BUILD_VERSION = 'v10.18.1';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -2932,7 +2932,7 @@
       function nuBetAdvice(x) {
         if (x.started) return '<div class="nu-sub" style="margin-top:4px;color:#FF8A8A;font-weight:600">This game has started. Don\'t bet it.</div>';
         var h = '';
-        if (x.moved) h = '<div class="nu-sub" style="margin-top:4px;color:#FFB86B">' + (x.edgeNow == null || x.edgeNow < 0.01 ? '<b>Skip it.</b> The line moved and the edge is gone' + (x.edgeNow == null || x.edgeNow <= -0.1 ? '' : ' (now ' + (x.edgeNow * 100).toFixed(1) + '%)') + '. It stays logged and graded at the signal price.' : 'The line moved; edge is down to about ' + (x.edgeNow * 100).toFixed(1) + '%.') + '</div>';
+        if (x.moved) h = '<div class="nu-sub" style="margin-top:4px;color:#FFB86B">' + (x.edgeNow == null || x.edgeNow < 0.01 ? '<b>Skip it.</b> The market moved against this bet, so the edge is gone' + (x.edgeNow == null || x.edgeNow <= -0.1 ? '' : ' (now ' + (x.edgeNow * 100).toFixed(1) + '%)') + '. It stays logged and graded at the signal price.' : 'The line moved; edge is down to about ' + (x.edgeNow * 100).toFixed(1) + '%.') + '</div>';
         if (x.beP > 0 && x.beP < 1 && !(x.moved && (x.edgeNow == null || x.edgeNow < 0.01))) h += '<div class="nu-sub" style="margin-top:4px">Break-even price: <b style="color:#E9EDF2">' + nuAm(x.beP) + '</b>. Skip it if your book shows that or worse, or a different line.</div>';
         var t = new Date(x.betAt || 0).getTime(), m = isFinite(t) && t > 0 ? Math.round((Date.now() - t) / 60000) : null;
         if (m != null && m >= 15 && !x.moved) h += '<div class="nu-sub" style="margin-top:4px;color:#FFB86B">Sent ' + (m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min') + ' ago. Fewer than half of these lines last 15 minutes, so check the number first.</div>';
