@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T20:15:37.927Z",
+ "updated_at": "2026-12-21T20:16:23.481Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3531,6 +3531,11 @@
   "ev|nhl_goalie_401892979": {
    "placed_at": "2026-12-21T20:15:36.533Z",
    "updated_at": "2026-12-21T20:15:36.533Z",
+   "missing_at": null
+  },
+  "ev|nfl_wind_401873139": {
+   "placed_at": "2026-12-21T20:16:22.047Z",
+   "updated_at": "2026-12-21T20:16:22.047Z",
    "missing_at": null
   }
  }
