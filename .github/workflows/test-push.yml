@@ -1,4 +1,4 @@
-# Manual test of the phone alert channel (ntfy). Sends one discreet test push. Never places bets.
+# Manual test of the phone alert channel (app web push, same code path as the scanner). Sends one discreet test push. Never places bets.
 name: Test push
 on:
   workflow_dispatch:
@@ -10,12 +10,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm install --no-save web-push@3 --silent
       - name: Send test push
         env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TOPIC="${NTFY_TOPIC:-$(jq -r .ntfy_topic auto/notify.json)}"
-          echo "topic set: $([ -n "$TOPIC" ] && echo yes || echo no)"
-          CODE=$(curl -s -o /dev/null -w "%{http_code}" -H "Title: Message" -H "Click: https://random228967.github.io/Cbb-/" -d "Test. Tap to open Deep Edge." "https://ntfy.sh/$TOPIC")
-          echo "ntfy response: $CODE"
-          test "$CODE" = "200"
+          OUT=$(node auto/push_test.mjs); echo "$OUT"
+          echo "$OUT" | grep -q "sent [1-9]" || { echo "::error::test alert NOT delivered"; exit 1; }
