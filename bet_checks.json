@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T12:17:56.758Z",
+ "updated_at": "2026-12-21T12:18:28.749Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3295,6 +3295,39 @@
      "name": "BetMGM",
      "price": -105,
      "link": "https://sports.{state}.betmgm.com/en/sports?options=6:53342-5162277-8776826&type=Single"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|ed4c5282f50add2243a234ceedcd6f90|Brayden Burries|Under|14.5|player_points": {
+   "placed_at": "2026-12-21T12:18:27.249Z",
+   "updated_at": "2026-12-21T12:18:27.249Z",
+   "row": {
+    "event_id": "ed4c5282f50add2243a234ceedcd6f90",
+    "game": "Milwaukee Bucks @ San Antonio Spurs",
+    "commence_time": "2026-12-22T01:10:00Z",
+    "player": "Brayden Burries",
+    "team": "MIL",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 14.5,
+    "side": "Under",
+    "proj": 11,
+    "edge": 0.5,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 100,
+     "edge": 0.5,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636010885&selectionId=92719056"
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 100,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636010885&selectionId=92719056"
     }
    },
    "stake_u": 0.75,
