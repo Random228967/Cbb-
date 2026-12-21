@@ -27,9 +27,15 @@ def chk(p):
     k='ev|'+p['pick_id'].replace('ev_','',1); return bc.get(k,{})
 placed=[p for p in real if chk(p).get('placed_at')]
 missing=[p for p in real if chk(p).get('missing_at')]
-countable=[p for p in real if not chk(p).get('missing_at')]
+# Dec 21: a bet ticked AFTER tip-off is not the pre-game pick the scanner sent (Delaware ML Dec 20: alert -142, really bet +154 in-game) -> not counted
+def late(p):
+    a,c=chk(p).get('placed_at'),p.get('commence_time')
+    return bool(a and c and dt.datetime.fromisoformat(a.replace('Z','+00:00'))>dt.datetime.fromisoformat(c.replace('Z','+00:00')))
+for p in real:
+    if late(p): print('  excluded from real record (ticked after tip-off):',p['selection'],p['book'],p['price'],p['status'])
+countable=[p for p in real if not chk(p).get('missing_at') and not late(p)]
 stuck(summ(countable,'REAL bets (excl. missing)'),'ev')
-summ(placed,'  ticked placed')
+summ([p for p in placed if not late(p)],'  ticked placed')
 print('  real bets flagged missing:',len(missing))
 summ([p for p in ev if not p.get('bet')],'ev shadow/non-bet')
 summ([p for p in ev if p.get('agree_rule') or p.get('both_agree')],'ev AGREE-tagged')
@@ -114,3 +120,40 @@ try:
         if _v: print(f"LINE-GAP BAND {_k:>6}: n={len(_v):3d} CLV vs Pinnacle close {100*sum(_v)/len(_v):+.1f}% (need n>=30 per band before any rule change)")
 except Exception as _e:
     print('line-gap band report skipped:', _e)
+
+# Dec 21: PROP PRICE QUALITY = price taken vs (1) the no-vig US-book close and (2) Pinnacle's own prop close (tick collector, s='pinp', from Dec 21).
+try:
+    import math as _m, gzip as _gz, glob as _gl, unicodedata as _u
+    _dec=lambda o: 1+o/100 if o>0 else 1+100/-o; _imp=lambda o: -o/(-o+100) if o<0 else 100/(o+100)
+    _T=lambda s: dt.datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()
+    _K={'player_points':(2.2,'points'),'player_rebounds':(1.3,'rebounds'),'player_assists':(1.4,'assists'),'player_threes':(1.3,'three')}
+    def _nm(x):
+        x=''.join(c for c in _u.normalize('NFD',str(x)) if not _u.combining(c)).lower(); x=_re.sub(r'[^a-z ]','',x); return _re.sub(r'\s+',' ',_re.sub(r'\b(jr|sr|ii|iii|iv)\b','',x)).strip()
+    def _adj(p,L): d=(L-p['line'])*(1 if p['side']=='Over' else -1); return .24*d/_m.sqrt(_K[p['mk']][0]*max(p['line'],.5)+(.15*p['line'])**2)   # books' own per-point slope ~0.6 x normal model
+    def _show(lbl,v):
+        if len(v)>1:
+            m=sum(v)/len(v); sd=(sum((x-m)**2 for x in v)/(len(v)-1))**.5; print(f"PROP PRICE vs close, {lbl:34s} n={len(v):3d} {100*m:+.1f}% ±{164.5*sd/len(v)**.5:.1f}")
+        else: print(f"PROP PRICE vs close, {lbl:34s} n={len(v)}")
+    _q=[p for p in fp if p.get('mk') in _K]; _us=[]
+    for p in _q:
+        if p.get('close_p_market') is None or _T(p['commence_time'])-_T(p['close_at'])>5400: continue
+        _us.append((p,(p['close_p_market']+_adj(p,p['close_line']))*_dec((p.get('mine') or p['best'])['price'])-1))
+    _show('US no-vig, all',[c for _,c in _us]); _show('US no-vig, placed',[c for p,c in _us if p.get('user_placed')]); _show("US no-vig, 'big'",[c for p,c in _us if p.get('line_size')=='big'])
+    _pp={}
+    for f in sorted(_gl.glob('/tmp/od/ticks/*/*/*/*.gz')):
+        if f.split('ticks/')[1][:10]<'2026/12/21': continue
+        for l in _gz.open(f,'rt'):
+            if '"pinp"' in l:
+                o=json.loads(l)
+                if 't' in o: _pp.setdefault(_nm(o['b']),[]).append((o['t'],o['k'].lower(),o['v']))
+    _pn=[]
+    for p in _q:
+        t=_T(p['commence_time']); c=[x for x in _pp.get(_nm(p['player']),[]) if _K[p['mk']][1] in x[1] and t-8*3600<x[0]<t]
+        if c:
+            L,o,u=max(c)[2]; f=_imp(o)/(_imp(o)+_imp(u)); f=f if p['side']=='Over' else 1-f; _pn.append((p,(f+_adj(p,L))*_dec((p.get('mine') or p['best'])['price'])-1))
+    _show('Pinnacle, all',[c for _,c in _pn]); _show('Pinnacle, placed',[c for p,c in _pn if p.get('user_placed')]); print('  Pinnacle prop archive: players',len(_pp),'ticks',sum(map(len,_pp.values())))
+except Exception as _e:
+    print('prop price check skipped:', _e)
+# Dec 21: credit pace vs the ~13th reset (keep 3,000 in reserve)
+_r=dt.datetime(now.year+(now.month==12 and now.day>=13),(now.month%12+1) if now.day>=13 else now.month,13,tzinfo=dt.timezone.utc)
+if d.get('credits_left'): print(f"CREDIT PACE: {d['credits_left']} left, {(_r-now).days} days to reset -> max {(d['credits_left']-3000)/max(1,(_r-now).days):.0f}/day to keep 3,000")

@@ -498,3 +498,31 @@ Day tally: R1 9 + I1 2 + context 1 + I2 1 + I3 2 = 15 looks. Running ~126. New b
 - J7b (written before pricing): when a US book's NBA points line is 1+ pt off Pinnacle's, is the off-line side >= +2% EV after translating
   Pinnacle's price (slope from the books' own different lines, normal model as cross-check)? Kill-check: one same-moment pull (3 credits).
   PASS to 'collect + paper-test proposal' = >= 10% of off-line rows at DK/FD/Fanatics with EV >= +2%. 1 look.
+### Results (2026-12-21) — scripts day1221.py, middles.py, pin_props_moment.py (all new)
+- R1 re-score (183 executable, holdout n=51): no train-picked filter beats "all" (+1.0%) beyond noise. No proposal from it. (9 looks)
+- J1 FAIL: n=108: won 50.9%, market 51.5%, FP model 73.5%. w = -0.07 (first 60%), +0.02 (all), bootstrap 90% -0.30..+0.25. Holdout (n=44) log
+  loss market 0.7018 < blend 0.7058 < model 0.8073; holdout ROI -1.2% ±23.9. FP projections deserve ~0 weight on the picks we choose.
+- J2 47 of 60 non-tied: 30 our way, 17 against, 16 same (no verdict by the n >= 60 rule). BUT the moves are tiny: price taken vs the no-vig
+  close (close taken <= 90 min before tip) = -2.6% ±1.6 all (n=52), -3.7% ±1.4 placed (n=36; first 70% -3.0% n=25, last 30% -5.1% n=11),
+  'big' -0.5% ±4.8 (n=12). "Moved our way" was the wrong yardstick: it ignores the vig. This replaces the Dec 20 I2 'pass'.
+- J3 FAIL at the kill-check. Realized: spreads holdout +2.2% ±8.9 (n=32; met the letter of the pass rule), totals -1.6% (n=56). Expected ROI with
+  the middle chance from ~2,200 games: zero-crossing spreads -2.3% (72 pairs), totals -0.1% (126), normal spreads +2.5% but 8 pairs.
+- J4 College spreads paused Dec 20: ev-ledger true-close CLV spreads +0.2% ±1.7 (n=45) vs totals +2.2% ±1.5 (n=57) -> direction supports the
+  pause; across all 4 ledgers spreads +1.6% ±0.9 (n=149) vs totals +0.9% -> not proof. AGREE pin edge 2.0-2.5%: +2.5% ±2.6 (n=12) vs >= 2.5%:
+  +1.1% ±1.5 (n=49) -> too few to judge the 2.5% minimum; nothing says the thin ones are worse.
+- J5 Real NCAAM/NBA game bets matched to Pinnacle's close, unboosted: -1.5% ±3.4 (n=28; totals -0.3% n=11, sides -2.3% n=17). Loose name/day
+  matching. Delaware +154 (a bet ticked 11 min AFTER tip, +45% 'CLV') is in there wrongly; without it the mean is lower (~-3%).
+- J6 NCAAW: no Pinnacle league listed; Action Network had odds on 27 of 73 games Dec 20 (US books only, 0 of 49 for Dec 21 at 5 AM). Consensus-only
+  prices were our weakest method -> parked.
+- J7: per price 4 of 472 >= 2% (NBA+NFL, 1 pull); per best side at DK/FD/Fanatics 3 of 54 (all Josh Hart) in the 2nd pull. FAIL as an edge.
+  J7b FAIL: off-line rows 0 of 15 >= 2% (book-slope translation; 1 of 15 with the steeper normal model). Per-point slope in books' own lines
+  0.040 vs normal model 0.065 (n=21) -> the normal model overstates half-point value.
+- AIs: Gemini Pro + Gemini Flash (one lab; OpenRouter free models all 400/429/timeout). Both agree with A, B, D. Both doubt Pinnacle as the prop judge
+  (low limits; US books take more volume) -> valid, now a pre-registered test. Both suggest testing FP on ALL players, not only big gaps -> queued.
+  Flash's break-even for a middle (8.7%) is wrong (4.8% at -110/-110). Idea: teammate props right after a late scratch -> needs speed we lack
+  (median 16-23 min from alert to bet); parked.
+Day tally: R1 9 + J1 1 + J2 1 + J3 4 + J4 2 + J5 1 + J7 2 = 20 looks. Running ~146. New bettable edges 0. Bugs fixed 3 (test/reporting only).
+- J8 ALL-PLAYERS FP TEST (written before pulling results; both AIs' question): every NBA player-prop line shown in fp_today.json (git history, Dec 13-20),
+  not only big gaps. One row per player x market x day (last version before tip; Over side). Fit w as in J1 on the first 60% of days, score the
+  last 40%. PASS = blend log loss < market on holdout AND w's 90% interval (bootstrap by game) above 0. Also report win rate minus market by
+  gap size (|gap| < 10%, 10-20%, 20%+). 2 looks.

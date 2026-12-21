@@ -269,3 +269,21 @@ Credits: research 0 (Sunday allowance of 150 not needed: nothing survived to a k
 - Duplicate: Utah Tech Over 166.5 was placed twice at FanDuel ($15 each); both won. Our ledger had both rows, which matches your bets.
 - Open for Monday (FanDuel): Lindenwood @ Kansas State Over 151.5 ($33), West Virginia -34.5 ($25), SE Louisiana @ NW State Under 135.5 ($25).
   The scanner's Monday scans will not know about these; I will treat them as unreviewed until the next scan.
+
+## Dec 21, 2026 (daily run): NBA props show no edge; Pinnacle's own props now recorded
+Credits: research 10 (7 + 3 same-moment prop pulls). Account 8,515 left. Dec 20 used ~303: jobs ~190 (scanner 50, FP props 100, halves 36, other 4),
+manual sessions ~113. To keep 3,000 at the ~Jan 13 reset we can spend ~250/day -> paper caps cut: halves/team totals 40 -> 16, NFL props 15 -> 6.
+- PROPS (most important): the 108 graded FantasyPros picks won 50.9% vs 51.5% implied by the market and 73.5% claimed by the model; best weight on
+  the projections ~0. Price paid vs the no-vig close: -3.7% ±1.4 on placed props (n=36). Proposal P3 in RESEARCH_STATE.md. Correction: Dec 20's
+  "21 of 30 closes moved our way" ignored the vig and overstated the case for props.
+- REAL PROP RECORD: exported history says 43-22, but 31 props ticked as placed in the app are not in the export (12-19). Together 55-41. The Dec 19
+  export has 4 bets while the app has 15 ticks that day -> export looks incomplete (some ticks may never have been placed).
+- FIXED: (1) halves/team totals grader missed games that ESPN lists home/away swapped (Syracuse) or as 'University' vs 'Univ.' (UMass Lowell/BU);
+  both were heading for a wrong VOID; now graded LOSS / WIN. (2) daily_status counted Delaware ML as a real pre-game loss; it was ticked 11 min
+  after tip at a different price/book -> bets ticked after tip-off are excluded (real 20-8, +8.8u). (3) 'Pinnacle has no NBA props' was wrong.
+- NEW DATA (free, 0 extra calls): tick_collect.mjs records Pinnacle player props every ~3 min (s='pinp', g=main matchup id, b=player, k=units,
+  v=[line,over,under]); verified live (38 players in the first pass). daily_status prints PROP PRICE vs both closes.
+- RULED OUT: DK/FD middles in NCAAB; US props vs Pinnacle's price as a broad edge; FP weight on big-gap picks.
+- GAME BETS: no filter beats the current rule. 25-ALERT RULE 21/25 at -1.6% -> can trigger within a day or two.
+- WIND: first 8 games of forecast-vs-observed (forecast 2-3 h before kickoff): see wind_obs; mean error under 2 mph, no game reached the wind rule.
+- Settings changed Dec 20 in a live session, now recorded in RESEARCH_STATE: college spreads paper-only, AGREE Pinnacle minimum 2.5%.

@@ -4,9 +4,9 @@ Read this FIRST every run, then FINDINGS.md and EXPLORATION_LOG.md. Rewrite it a
 where this one stopped. Keep it under ~150 lines: current threads, not history (history goes in FINDINGS.md / EXPLORATION_LOG.md).
 
 ## Last updated
-2026-12-20 daily run (Sunday, 4:55 AM ET). Previous: Dec 19 daily run.
-Dec 20: nothing beats the current rules again; stale-follow after Pinnacle moves (I1/I1b) and Caesars-led moves (I3) FAIL after vig;
-FP prop closes 21/30 our way (I2, thin); Fanatics feed prices 1/49 really offered; new wind_obs logging. 0 bugs, 0 research credits.
+2026-12-21 daily run (Monday, 4:55 AM ET). Previous: Dec 20 daily run.
+Dec 21: NBA props have no measurable edge (J1, prop CLV) -> P3 proposed; Pinnacle DOES post NBA/NFL props, now collected; middles dead;
+2 grading fixes; paper-test caps cut. 10 research credits.
 
 ## Quick start each run
 - `python3 research/model_study/results_breakdown.py` (step 5b: every group n/win/units/true-close CLV ±90% + 9-filter time holdout).
@@ -31,12 +31,14 @@ FP prop closes 21/30 our way (I2, thin); Fanatics feed prices 1/49 really offere
   BET NOW. Closing lines now recorded on prop picks (close_* fields; close passes 6:35 + 9:35 PM ET, cap 16). props_test paused (cap 0)
   to fund it. Next: after ~2 weeks compare BET NOW-morning vs WAIT-then-bet results and CLV (fp_ledger close fields + fp_timing).
 
-## Live and real-money (Dec 20)
-- Real bets 16-6 +9.0u (4 open), true-close CLV +1.0% (n=22) / -0.0% executable n=18 -> record ahead of price quality.
-  9 of 31 attempts "line wasn't there" (6 FanDuel, 3 Fanatics of 5 Fanatics attempts). 25-ALERT RULE 16/25, -1.3%.
-- FANATICS: availability sample 1/49 really offered (DK 4/13, FD 20/35). If Fanatics misses keep coming, propose (user's call) dropping
-  Fanatics from real alerts or a second live check before a Fanatics alert. Re-read at 10 Fanatics attempts.
-- Credits: 8,823 (Dec 20 09:35Z), ~260/day over the last day. Research Dec 19: 0, Dec 20: 0.
+## Live and real-money (Dec 21)
+- Real scanner bets 20-8 +8.8u (4 open; UTEP -6.5 won, grades on the next pass), CLV +1.0% (n=28). 25-ALERT RULE 21/25 at -1.6%: LIKELY TO TRIGGER SOON.
+- SETTINGS CHANGED Dec 20 with his yes: notify.json college_spreads="paper" (NCAAB spreads logged, never bet); AGREE_PIN 2.0 -> 2.5%. Evidence so
+  far: ev-ledger spreads CLV +0.2% (n=45) vs totals +2.2% (n=57); pin edge 2.0-2.5% group n=12, too few. Re-read both at n >= 30 each.
+- real_bets.json = his book exports (dollars; he stakes $15-45). Dec 19 export incomplete (4 bets vs 15 app ticks) -> ask him for the Dec 19 history.
+- Bets ticked after tip-off are excluded from the real record (daily_status late()).
+- FANATICS: availability 1/49 (Dec 20 read). Re-read at 10 real Fanatics attempts.
+- Credits: 8,515 (Dec 21). daily_status prints CREDIT PACE (max/day to keep 3,000). Caps: halves 16, NFL props 6 (cut Dec 21).
 
 ## Standing permission (user, Dec 15)
 - "Just fix it on your own going forward": clear bugs, INCLUDING pricing-math bugs in the live scanner, are fixed directly (back with
@@ -53,6 +55,11 @@ FP prop closes 21/30 our way (I2, thin); Fanatics feed prices 1/49 really offere
   rechecked (zero-band trim leaves 6-9 AGREE bets per band). Missouri State +31.5 (FD, only book at 31.5) = classic gap pick.
 
 ## PENDING PROPOSALS (need the user's yes)
+- P3 (Dec 21) NBA PROPS TO PAPER: keep logging/grading FantasyPros props, stop BET NOW alerts/real bets until placed-price CLV is >= 0 over the next
+  50 props. Evidence: 108 graded won 50.9% vs market 51.5%; price vs no-vig close -3.7% ±1.4 placed (n=36), last 30% -5.1% (n=11, too few alone).
+  Expected effect: ~+0.037u saved per 1u prop (interval 0.023-0.051), ~0.4u/day at 10 props. Win rate given up: none shown (market-level ~51%).
+  Against: his real prop record is 43-22 exported (55-41 with ticked-but-not-exported). Would change our mind: 'big' group CLV > 0 at n >= 30 (now
+  -0.5% n=12), or FP beating the market in the all-players test. Softer option: half stakes.
 - Dec 19 step 5b: NO strategy change proposed (no group with n >= 30 beat the current rule on holdout CLV). Advice only: attempt
   bets within ~5 min of the alert (gap survival 80% at 3 min, 43% at 15 min).
 - P1 LIVE Dec 15 (zero-band trim). Follow-ups done: clv_recheck uses it; hb.py rebuilt with it Dec 19 (AGREE at 3 books now mostly MLs).
@@ -91,8 +98,12 @@ FP prop closes 21/30 our way (I2, thin); Fanatics feed prices 1/49 really offere
    NFL wind real bets (and queue f): archived-forecast backtest passes overall (63%, n=216) but 2024-26 ~54-55% at close vs 55.6% break-even at -125.
    For every live wind bet record DK price, DK close, Pinnacle close and actual wind (CLV is the early judge). If live CLV <= 0 after ~15
    bets, propose tightening to -115 or better / 12+ mph. Data: research/data/nfl_wind_forecasts_2022_26.jsonl, script t_wind_fc.py.
-3. Halves/team totals test (rewritten Dec 13): 1 graded. First read at ~50 graded.
-4. Dec 20 I2: FP prop closes 21 of 30 non-tied moved our way (70%; big 9-0) -- only Dec 18-19; re-read at 60 non-tied.
+3. Halves/team totals test (rewritten Dec 13): 18 graded (10-8). First read at ~50 graded.
+4. PROPS (top thread after 1a0): (a) read PROP PRICE lines in daily_status daily, incl. the new Pinnacle close (ticks 'pinp' from Dec 21);
+   (b) PRE-REGISTERED: who is the sharper prop judge? log loss of Pinnacle's last pre-tip no-vig vs US median at the same line, >= 200 props graded from
+   ESPN; until then treat both as judges; (c) test FP projections on ALL players (not only big gaps): needs daily projections stored next to lines
+   -> add free logging of every FP projection (fp_tab already fetches them) and grade; w > 0 on holdout needed to revive props.
+   Superseded: Dec 20 I2 (moved-our-way counts ignore the vig; now 30-17).
    FantasyPros NBA: 61-56 (n=117); big line 22-14 +4.15u (n=36), small 22-22 (n=44); your placed props 29-24 +3.35u (n=53). Haliburton/
    Sengun auto-VOID confirmed. Prop closes: 25 rows have close_line; line moved our way 4, against 1, same 20 -> too few. Re-read big
    vs small at 50 each. BET NOW vs WAIT: 6 rows -> first read ~Jan 1.
@@ -120,6 +131,8 @@ FP prop closes 21/30 our way (I2, thin); Fanatics feed prices 1/49 really offere
 - Scanner logging (Dec 14, approved): pin_limit + availability sample (avail, avail_price, avail_at, avail_note; <= 6 credits/day).
 
 ## Ruled out (cumulative; skip unless new evidence; details in EXPLORATION_LOG.md)
+Dec 21: FP projections as extra info on big-gap props (J1), DK/FD 2+ pt middles NCAAB (J3), US props vs Pinnacle props as a broad edge (J7/J7b).
+Parked: NCAAW (no Pinnacle; AN odds on ~1/3 of games), teammate props after a late scratch (needs speed).
 Dec 20: stale-follow after a sustained Pinnacle move at DK/FD (I1, -1.2%, holdout -3.5%), same with a 2nd US book moved (I1b, -2.2%),
 Caesars-led moves (I3, -2.8%), Fanatics/Hard Rock 'slow book' lag (phantom prices: 1/49 Fanatics really offered).
 Dec 19: Pinnacle limit as anchor quality (H3), real-data filters by time of day / ML-only / book / gap < 2 (R1, too small + flipped),
@@ -153,8 +166,9 @@ Dec 15: multi-book AGREE (too rare), favorite-spread -> ML carry-over (too few c
 - research/model_study/gap_life.py: AGREE gap lifetime from ticks (merges SBR flicker).
 - hb.py now applies the zero-band trim by default (TRIM=0 for the old dataset); 8,678 rows, ~40 s.
 - Probe args: prompt file path is relative to auto/ (args="prompt_x.txt ...", not "auto/prompt_x.txt").
-- Running multiple-testing tally: ~126 looks (Dec 20: R1 9 re-scored + I1 2 + book context 1 + I2 1 + I3 2 = 15), 0 new bettable
+- Running multiple-testing tally: ~146 looks (Dec 21: 20), 0 new bettable
   edges since the AGREE rule.
 - research/model_study/stale_follow.py: I1/I3 on ticks (EV vs Pinnacle close, 3%/pt spreads, 2.2%/pt totals).
+- day1221.py (props/spreads/real-bet checks), middles.py, pin_props_moment.py. Books' own prop slope is ~0.6x the normal model per point.
 - ai_models.mjs: 'all n=8' tries more labs (top 4 were 429/400 on Dec 20).
 - WebSearch/WebFetch work directly in the session (no probe needed) for reading public pages.
