@@ -112,7 +112,8 @@ async function games(sport, day) {
   const out = await sbrGames(sport, day);
   if (SPORTS[sport]?.three) return out;
   const A = await anGames(sport, day);
-  return A.size > out.size ? A : out;
+  const up = (m) => [...m.values()].filter((g) => !g.final && new Date(g.start).getTime() > now).length, ua = up(A), us = up(out);
+  return ua > us || (ua === us && A.size > out.size) ? A : out;
 }
 // ---------- Action Network fallback (free, same shape as SBR games) ----------
 const AN_LEAGUE = { 'ncaa-basketball': 'ncaab', 'nba-basketball': 'nba', 'wnba-basketball': 'wnba', 'nhl-hockey': 'nhl', 'nfl-football': 'nfl', 'college-football': 'ncaaf', 'mlb-baseball': 'mlb' };
@@ -329,14 +330,15 @@ async function readFile(FILE = 'ev_ledger.json') {
   if (!r.ok) throw new Error(`GET ${FILE} HTTP ${r.status}`);
   const j = await r.json();
   let raw = j.content ? Buffer.from(j.content, 'base64').toString('utf8') : '';
-  if (!raw && j.download_url) raw = await (await fetch(j.download_url, { headers: gh })).text();
-  return { sha: j.sha, data: raw ? JSON.parse(raw) : { picks: [] } };
+  if (!raw && j.sha) { const b = await fetch(`https://api.github.com/repos/${REPO}/git/blobs/${j.sha}`, { headers: gh }); if (!b.ok) throw new Error(`GET ${FILE} blob HTTP ${b.status}`); raw = Buffer.from((await b.json()).content || '', 'base64').toString('utf8'); }
+  if (!raw.trim()) throw new Error(`GET ${FILE}: empty reply`);   // Dec 21: an empty reply must never be saved back as an empty ledger
+  return { sha: j.sha, data: JSON.parse(raw) };
 }
 async function writeFile(data, sha, msg, FILE = 'ev_ledger.json') {
   if (DRY) { fs.writeFileSync(FILE, JSON.stringify(data)); return { ok: true }; }
   const body = { message: msg, branch: BRANCH, content: Buffer.from(JSON.stringify(data)).toString('base64') };
   if (sha) body.sha = sha;
-  return fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}`, { method: 'PUT', headers: gh, body: JSON.stringify(body) });
+  return fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}`, { method: 'PUT', headers: gh, body: JSON.stringify(body) }).catch((e) => ({ ok: false, status: 599 }));
 }
 
 // ---------- 1) grade ----------
@@ -382,10 +384,10 @@ for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x
   const isAn = String(p.gid).startsWith('an');
   let G = (isAn ? await anGames(p.sport, p.sbr_day) : await sbrGames(p.sport, p.sbr_day)).get(String(p.gid));   // ids as text on both sides
   let flip = false;
-  if (!G) {   // Dec 18: not in its own source -> find the same game in the other source by teams + start (home/away may be swapped)
+  if (!G || ((!G.final || !Number.isFinite(G.hs)) && now - new Date(p.commence_time).getTime() > 6 * 3600e3)) {   // Dec 21: also when its own source is stuck before 'final'. Dec 18: not in its own source -> find the same game in the other source by teams + start (home/away may be swapped)
     const [h, a] = teamsOf(p), t0 = new Date(p.commence_time).getTime();
     for (const X of (isAn ? await sbrGames(p.sport, p.sbr_day) : await anGames(p.sport, p.sbr_day)).values()) {
-      if (Math.abs(new Date(X.start).getTime() - t0) > 3 * 3600e3) continue;
+      if (Math.abs(new Date(X.start).getTime() - t0) > 3 * 3600e3 || (G && !X.final)) continue;
       if (nameHit(h, X.hn) && nameHit(a, X.an)) { G = X; break; }
       if (nameHit(h, X.an) && nameHit(a, X.hn)) { G = X; flip = true; break; }
     }
@@ -393,7 +395,7 @@ for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x
   }
   const failed = feedFail.has(`sbr|${p.sport}|${p.sbr_day}`) || feedFail.has(`an|${p.sport}|${p.sbr_day}`);
   if (!G) { if (!failed && now - new Date(p.commence_time).getTime() > 4 * 86400e3) { if (p.bet) { if (!p.note) { p.note = 'game not found in either feed: grade by hand'; T.set(p.pick_id, p); } } else { p.status = 'VOID'; p.note = 'game not found'; T.set(p.pick_id, p); } } continue; }
-  if (!G.final || !Number.isFinite(G.hs) || !Number.isFinite(G.as)) { if (now - new Date(p.commence_time).getTime() > 3 * 86400e3) { p.status = 'VOID'; p.note = 'no final score after 3 days (postponed/cancelled)'; T.set(p.pick_id, p); } continue; }
+  if (!G.final || !Number.isFinite(G.hs) || !Number.isFinite(G.as)) { if (now - new Date(p.commence_time).getTime() > 3 * 86400e3) { if (p.bet) { if (!p.note) { p.note = 'no final score after 3 days: check your sportsbook and grade by hand'; T.set(p.pick_id, p); } continue; } p.status = 'VOID'; p.note = 'no final score after 3 days (postponed/cancelled)'; T.set(p.pick_id, p); } continue; }
   const mk = p.mk, m = G.hs - G.as, tot = G.hs + G.as;
   let r;
   if (mk === 'x') r = p.side === 'draw' ? (m === 0 ? 1 : -1) : p.side === 'home' ? m : -m;
@@ -457,7 +459,7 @@ function crossDup(id, G, mk, side) {
 const before = new Set(have); let urgent = false;
 const openBy = new Map(); for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x, ptouched]), ...xpicks.map((x) => [x, xtouched]), ...tpicks.map((x) => [x, ttouched])]) if (p.status === 'OPEN') (openBy.get(p.sport + p.gid) || openBy.set(p.sport + p.gid, []).get(p.sport + p.gid)).push([p, T]);
 const freshP = [], freshX = [], freshT = [];
-const pinSeenGame = new Set();
+const pinSeenGame = new Set(), pinNow = new Set(), pinFarBad = new Set();
 const fresh = []; const scanned = {}; const near = []; const seenG = new Set();
 const today = ymd(etNow());
 const IN_SEASON = { 'ncaa-basketball': [11, 4], 'nba-basketball': [10, 6], 'wnba-basketball': [5, 10], 'nfl-football': [9, 2], 'college-football': [8, 1], 'nhl-hockey': [10, 6], 'mlb-baseball': [3, 11], 'english-premier-league': [8, 5] };
@@ -474,6 +476,8 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
   for (const day of FULL || pinTomorrow ? [today, addDays(today, 1)] : [today]) {
     for (const G of (await games(sport, day)).values()) {
       if (!G.start || G.final || new Date(G.start).getTime() < now + 10 * 60e3) continue;
+      const al = [...picks, ...ppicks, ...xpicks, ...tpicks].find((p) => p.status === 'OPEN' && p.sport === sport && Math.abs(new Date(p.commence_time).getTime() - new Date(G.start).getTime()) <= 3 * 3600e3 && ((t) => nameHit(t[0], G.hn) && nameHit(t[1], G.an))(teamsOf(p)));
+      if (al) G.gid = String(al.gid);
       if (seenG.has(sport + G.gid)) continue; seenG.add(sport + G.gid);
       if (skipBowl(sport, G.start, G.home, G.away)) continue;                    // non-playoff bowl
       scanned[cfg.label] = (scanned[cfg.label] || 0) + 1;
@@ -482,7 +486,9 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
       if (pgs.length) { pinStats.games++; if (P) pinStats.matched++; else if (pinStats.unmatched.length < 12) pinStats.unmatched.push(`${cfg.label}: ${G.away} @ ${G.home}`); }
       // last Pinnacle price seen before the game = Pinnacle 'close' for every open pick on this game
       for (const [op, T] of openBy.get(sport + G.gid) || []) {
-        const pf = P && pinFair(cfg, op.mk, P, op.side, op.line);
+        const pf = P && pinFair(cfg, op.mk, P, op.side, op.line); if (pf != null) pinNow.add(op.pick_id);
+        // Dec 21 fix: a Pinnacle move of more than 3 points can't be priced (pf is null), so the 'Skip it' text never went out for the biggest moves
+        if (P && pf == null && op.bet && (op.mk === 's' || op.mk === 't') && P[op.mk] && cfg[op.mk]?.[0]) { const d = (op.mk === 's' && op.side === 'away' ? -Number(op.line) : Number(op.line)) - P[op.mk][0]; if (Math.abs(d) > 3 && (op.side === 'home' || op.side === 'under' ? d < 0 : d > 0)) pinFarBad.add(op.pick_id); }
         if (op.pin_posted !== !!P && !(op.pin_posted && !P)) { op.pin_posted = !!P; T.set(op.pick_id, op); }            // Pinnacle posted the game since (never flips back)
         if (P && op.fair_src === 'consensus' && op.pin_ev == null && pf != null) { op.pin_ev = Number((pf * dec(op.price) - 1).toFixed(4)); T.set(op.pick_id, op); }
         if (pf != null && pf !== op.pin_close_fair) { op.pin_close_fair = Number(pf.toFixed(4)); op.pin_close_at = new Date().toISOString(); T.set(op.pick_id, op); if (new Date(G.start).getTime() - now < 20 * 60e3) urgent = true; }
@@ -586,11 +592,13 @@ const linkLog0 = file.data.link_calls || {}, etDay0 = ymd(etNow());
 const lastLeft = Number(file.data.credits_left);
 const daysLeft = (() => { const d = etNow(); return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate() - d.getDate() + 1; })();
 // cap = what today already used + an even share of what's left (credits_left is read after today's earlier calls).
-const LINK_CAP = env.LINK_CAP ? Number(env.LINK_CAP) : (linkLog0[etDay0] || 0) + (Number.isFinite(lastLeft) ? Math.max(4, Math.min(150, Math.floor((lastLeft - CREDIT_FLOOR) / daysLeft / 3))) : 12);
+const LINK_CAP = env.LINK_CAP ? Number(env.LINK_CAP) : (Number.isFinite(lastLeft) ? Math.max(4, Math.min(150, Math.floor((lastLeft + (linkLog0[etDay0] || 0) - CREDIT_FLOOR) / daysLeft / 3))) : 12);
 let creditsLeft = Number.isFinite(lastLeft) ? lastLeft : null;
 const OA_SPORT = { EPL: 'soccer_epl', NCAAB: 'basketball_ncaab', NBA: 'basketball_nba', WNBA: 'basketball_wnba', NFL: 'americanfootball_nfl', NCAAF: 'americanfootball_ncaaf', NHL: 'icehockey_nhl', MLB: 'baseball_mlb' };
 const OA_MK = { m: 'h2h', s: 'spreads', t: 'totals', x: 'h2h' };
 const linkLog = file.data.link_calls || {};
+const remOf = (r) => { const h = r.headers.get('x-requests-remaining'); return h == null || h === '' ? NaN : Number(h); };
+if (ODDS_KEY && !DRY && creditsLeft != null && creditsLeft < CREDIT_FLOOR) try { const r = await fetch(`https://api.the-odds-api.com/v4/sports/?apiKey=${encodeURIComponent(ODDS_KEY)}`); const v = remOf(r); if (r.ok && Number.isFinite(v)) creditsLeft = v; } catch (e) { /* keep the stored number */ }
 const etDay = ymd(etNow());
 const keyOf2 = (id) => id.replace(/^evp?_/, '');
 // ---------- BET picks: the ones worth real money (backtest Dec 10, 2026: 5%+ edge at early prices beat the close 61% of the time) ----------
@@ -678,7 +686,7 @@ for (const [k, g] of QUIET ? [] : groups) {
   if (p.league === 'NCAAB' && p.mk === 's' && NOTIFY.college_spreads !== 'live') { block(g, 'College spreads are paper-only for now (logged and graded, not a bet)'); blocks++; continue; }
   if (otherSideTaken(p)) { block(g, 'the other side of this game was already signalled or placed (never bet both sides)'); blocks++; continue; }
   // Dec 18 fix: never approve a bet on an old Pinnacle number (outage, or Pinnacle moved > 3 pts so the close stopped updating)
-  if (kind !== 'small' && !pinSeenGame.has(p.sport + String(p.gid))) continue;   // re-checked on the next pass that sees Pinnacle (no bet_block note: it isn't a verdict)
+  if (kind !== 'small' && (!pinSeenGame.has(p.sport + String(p.gid)) || !(pinNow.has(p.pick_id) || fresh.includes(p) || freshP.includes(p)))) continue;   // re-checked on the next pass that sees Pinnacle (no bet_block note: it isn't a verdict)
   const pinP = p.pin_close_fair ?? (kind === 'small' ? p.fair_p : p === q ? q.fair_p : (pin + 1) / dec(p.price));
   if (pinP * dec(p.price) - 1 < (kind === 'pin' ? PIN_LED_MIN : AGREE_LEAGUES.has(p.league) ? AGREE_PIN : 0.03)) continue;            // Pinnacle has moved against it since
   const gap = lineGap(c && c.snapshot ? c : q, q, p);
@@ -705,7 +713,7 @@ if (ODDS_KEY && !DRY && cands.length && NOTIFY.alerts !== 'paused') try {
       if (creditsLeft != null && creditsLeft < CREDIT_FLOOR) { console.log('odds api credits below floor, no live checks'); break; }
       const u = `https://api.the-odds-api.com/v4/sports/${OA_SPORT[p.league]}/odds/?apiKey=${encodeURIComponent(ODDS_KEY)}&markets=${OA_MK[p.mk]}&bookmakers=draftkings,fanduel,fanatics&oddsFormat=american&includeLinks=true&includeSids=true`;
       try {
-        const r = await fetch(u); const left = Number(r.headers.get('x-requests-remaining'));
+        const r = await fetch(u); const left = remOf(r);
         linkLog[etDay] = (linkLog[etDay] || 0) + 1; linkCalls++;
         if (Number.isFinite(left)) creditsLeft = left;
         oaCache.set(ck, r.ok ? await r.json() : null);
@@ -752,7 +760,7 @@ if (ODDS_KEY && !DRY && freshT.length && NOTIFY.alerts !== 'paused') try {
     if (!tc.has(ck)) {
       if ((linkLog[etDay] || 0) >= LINK_CAP || (creditsLeft != null && creditsLeft < CREDIT_FLOOR)) { console.log('test books: no live-check budget left'); break; }
       const r = await fetch(`https://api.the-odds-api.com/v4/sports/${OA_SPORT[p.league]}/odds/?apiKey=${encodeURIComponent(ODDS_KEY)}&markets=${OA_MK[p.mk]}&bookmakers=williamhill_us,betrivers&oddsFormat=american`);
-      const left = Number(r.headers.get('x-requests-remaining')); linkLog[etDay] = (linkLog[etDay] || 0) + 1; linkCalls++; if (Number.isFinite(left)) creditsLeft = left;
+      const left = remOf(r); linkLog[etDay] = (linkLog[etDay] || 0) + 1; linkCalls++; if (Number.isFinite(left)) creditsLeft = left;
       tc.set(ck, r.ok ? await r.json() : null);
       if (tc.get(ck)) try { await fs.promises.writeFile(`/tmp/oa_cache_${ck}.json`, JSON.stringify({ at: Date.now(), data: tc.get(ck) })); } catch (e) {}
     }
@@ -787,7 +795,7 @@ if (ODDS_KEY && !DRY && (fresh.length || freshP.length)) try {
     if (!games) {
       if ((linkLog[sk] || 0) >= SAMPLE_CAP || (creditsLeft != null && creditsLeft < 3000)) continue;
       const r = await fetch(`https://api.the-odds-api.com/v4/sports/${OA_SPORT[p.league]}/odds/?apiKey=${encodeURIComponent(ODDS_KEY)}&markets=${OA_MK[p.mk]}&bookmakers=draftkings,fanduel,fanatics&oddsFormat=american&includeLinks=true&includeSids=true`);
-      const left = Number(r.headers.get('x-requests-remaining')); linkLog[sk] = (linkLog[sk] || 0) + 1; linkCalls++; if (Number.isFinite(left)) creditsLeft = left;
+      const left = remOf(r); linkLog[sk] = (linkLog[sk] || 0) + 1; linkCalls++; if (Number.isFinite(left)) creditsLeft = left;
       games = r.ok ? await r.json() : null;
       if (games) try { await fs.promises.writeFile(`/tmp/oa_cache_${ck}.json`, JSON.stringify({ at: Date.now(), data: games })); } catch (e) {}
     }
@@ -859,9 +867,10 @@ for (const [k, g] of QUIET ? [] : groups) {
   const recs = ['c', 'p'].map((kind) => g[kind]).filter((x) => x && x[0].bet);
   if (!recs.length || recs.some(([x]) => x.skip_alerted_at)) continue;
   const x = recs[0][0];
-  if (new Date(x.commence_time).getTime() <= now || x.pin_close_fair == null) continue;
+  const farBad = recs.some(([r]) => pinFarBad.has(r.pick_id));
+  if (new Date(x.commence_time).getTime() <= now || (x.pin_close_fair == null && !farBad)) continue;
   if ((placedChecks['ev|' + k] || {}).placed_at) continue;
-  const edgeNow = x.pin_close_fair * dec(x.slip_price || x.price) - 1;
+  const edgeNow = farBad ? -0.1 : x.pin_close_fair * dec(x.slip_price || x.price) - 1;
   if (edgeNow >= 0.01) continue;
   const ts = new Date().toISOString();
   for (const [r, T] of recs) { Object.assign(r, { skip_alerted_at: ts, edge_now: Number(edgeNow.toFixed(4)) }); T.set(r.pick_id, r); }
@@ -878,13 +887,26 @@ const am = (o) => (o > 0 ? '+' : '') + o;
 const dedupe = (map) => { for (const b of betList) if (b.ids.some((id) => map.get(id)?.alerted_at && map.get(id).alerted_at !== b.ts)) { b.dup = true; console.log('  already alerted by another run:', b.selection); } };
 // Dec 18 fix: check the CURRENT ledgers right before texting. The 'already alerted by another run' check used to run only inside the save
 // retries, i.e. after the text was sent, so overlapping runs (Scan now + the loop) could both text the same bet.
+// Dec 21 fix: a local note of delivered alerts (same runner), so a pass whose ledger saves all failed can't send the same bet twice.
+const SENT_F = '/tmp/ev_sent_alerts.json'; let sentLocal = {}; try { sentLocal = JSON.parse(fs.readFileSync(SENT_F, 'utf8')); } catch (e) { /* none yet */ }
+if (!DRY) for (const b of betList) if (sentLocal[keyOf2(b.pick_id)]) { b.dup = true; console.log('  already sent from this runner:', b.selection); }
 if (NTFY && !DRY && betList.length) try {
   const [f1, f2] = await Promise.all([readFile(), readFile(PFILE)]);
   dedupe(new Map([...(f1.data.picks || []), ...(f2.data.picks || [])].map((p) => [p.pick_id, p])));
 } catch (e) { console.log('pre-alert dedupe read failed:', e.message); }
+let alertChanged = false;
 if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
   const keyOf = (id) => id.replace(/^evp?_/, '');
-  for (const p of betList.filter((b) => !b.dup)) {           // BET picks only, once each
+  // Dec 21 fix: a push that fails (expired phone subscription, install error, network) used to be logged as 'alert sent' and never retried.
+  // Now the bet's rows get alert_failed; later passes re-send while the game is 10+ min away and the edge is still there, and the app shows a warning.
+  const retry = new Map();
+  for (const x of [...picks, ...ppicks]) {
+    if (!x.alert_failed || !x.bet || x.status !== 'OPEN' || new Date(x.commence_time).getTime() < now + 10 * 60e3 || (x.alert_tries || 0) >= 30) continue;
+    const kk = keyOf(x.pick_id); if ((placedChecks['ev|' + kk] || {}).placed_at || x.skip_alerted_at) continue;
+    if (x.pin_close_fair != null && x.pin_close_fair * dec(x.slip_price || x.price) - 1 < 0.01) continue;
+    if (!retry.has(kk)) retry.set(kk, { ...x, price: x.slip_price || x.price, ids: [], retry: true }); retry.get(kk).ids.push(x.pick_id);
+  }
+  for (const p of [...betList.filter((b) => !b.dup), ...retry.values()]) {           // BET picks only, once each
     const both = true;
     const pinEv = p.pin_ev, consEv = p.cons_ev;
     const fairOdds = p.fair_p >= 0.5 ? -Math.round(100 * p.fair_p / (1 - p.fair_p)) : Math.round(100 * (1 - p.fair_p) / p.fair_p);
@@ -912,8 +934,11 @@ if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
     const text = discreet ? (p.bet_kind === 'small' || Number(p.stake_u) === 0.5 ? `Got a ½ bet for ${timeOnly} (sent ${sentAt}). Tap to see it.` : `Got one for ${timeOnly} (sent ${sentAt}). Tap to see it.`) : body;   // Dec 18: say '½ bet' (user request)
     try {
       if (NOTIFY.ntfy !== 'off') await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: text, headers });   // Dec 20: ntfy off, app web-push only
-      console.log('alert sent:', p.selection, '|', await pushSend({ title: NOTIFY.title || 'Message', body: text, url: appUrl }));
-    } catch (e) { console.log('alert failed', e.message); }
+    } catch (e) { console.log('ntfy failed', e.message); }
+    const pr = await pushSend({ title: NOTIFY.title || 'Message', body: text, url: appUrl }), delivered = /sent [1-9]/.test(pr);
+    console.log(delivered ? 'alert sent:' : '::error::ALERT NOT DELIVERED:', p.selection, '|', pr); alertChanged = true;
+    if (delivered) { sentLocal[keyOf2(p.pick_id)] = Date.now(); try { fs.writeFileSync(SENT_F, JSON.stringify(sentLocal)); } catch (e) { /* best effort */ } }
+    for (const id of p.ids || []) for (const T of [touched, ptouched]) { const x = T.get(id) || (T === touched ? picks : ppicks).find((y) => y.pick_id === id) || null; if (!x) continue; if (delivered) { delete x.alert_failed; delete x.alert_tries; } else { x.alert_failed = pr.slice(0, 80); x.alert_tries = (x.alert_tries || 0) + 1; } T.set(id, x); }
   }
 }
 
@@ -957,7 +982,7 @@ function log() {
 
 // ---------- save ----------
 // Another run (the Scan now button) may have alerted the same bet a moment ago: if the fresh file already has it, don't text twice.
-if (fresh.length || urgent || linkCalls || blocks || betList.length || skipList.length || bowlVoids || (FULL && touched.size) || !file.sha) {
+if (alertChanged || fresh.length || urgent || linkCalls || blocks || betList.length || skipList.length || bowlVoids || (FULL && touched.size) || !file.sha) {
   for (let attempt = 0; attempt < 4; attempt++) {
     const cur = attempt === 0 ? file : await readFile();
     const map = new Map((cur.data.picks || []).map((p) => [p.pick_id, p]));
@@ -967,12 +992,12 @@ if (fresh.length || urgent || linkCalls || blocks || betList.length || skipList.
     const out = { schema: 'cbb_ev_ledger_v1', picks: [...map.values()], last_run: new Date().toISOString(), ev_min: EV_MIN, scanned, logged: fresh.length, graded, link_calls: linkLog, credits_left: creditsLeft ?? cur.data.credits_left ?? null };
     const r = await writeFile(out, cur.sha, `+EV scan: +${fresh.length} picks, ${graded} graded`);
     if (r.ok) { console.log('saved'); break; }
-    if (r.status !== 409 && r.status !== 422) { console.error(`::error::PUT ${FILE} HTTP ${r.status} (other ledgers still saved)`); break; }   // Dec 18: was a throw that skipped the other ledgers
+    if (r.status !== 409 && r.status !== 422 && r.status < 500) { console.error(`::error::PUT ${FILE} HTTP ${r.status} (other ledgers still saved)`); break; }   // Dec 18: was a throw that skipped the other ledgers
     if (attempt === 3) console.error(`::error::${FILE} not saved after 4 attempts (conflicts)`);
     await sleep(1500);
   }
 } else console.log('nothing to save');
-if (freshP.length || urgent || blocks || betList.length || skipList.length || bowlVoids || (FULL && ptouched.size) || !pfile.sha) {
+if (alertChanged || freshP.length || urgent || blocks || betList.length || skipList.length || bowlVoids || (FULL && ptouched.size) || !pfile.sha) {
   for (let attempt = 0; attempt < 4; attempt++) {
     const cur = attempt === 0 ? pfile : await readFile(PFILE);
     const map = new Map((cur.data.picks || []).map((p) => [p.pick_id, p]));
@@ -982,7 +1007,7 @@ if (freshP.length || urgent || blocks || betList.length || skipList.length || bo
     const out = { schema: 'cbb_ev_pin_ledger_v1', picks: [...map.values()], last_run: new Date().toISOString(), ev_min: EV_MIN, pinnacle: { ok: pinStats.ok, matched: pinStats.matched, games: pinStats.games } };
     const r = await writeFile(out, cur.sha, `Pinnacle EV: +${freshP.length} picks`, PFILE);
     if (r.ok) { console.log('saved pin'); break; }
-    if (r.status !== 409 && r.status !== 422) { console.error(`::error::PUT ${PFILE} HTTP ${r.status} (other ledgers still saved)`); break; }   // Dec 18: was a throw that skipped the other ledgers
+    if (r.status !== 409 && r.status !== 422 && r.status < 500) { console.error(`::error::PUT ${PFILE} HTTP ${r.status} (other ledgers still saved)`); break; }   // Dec 18: was a throw that skipped the other ledgers
     if (attempt === 3) console.error(`::error::${PFILE} not saved after 4 attempts (conflicts)`);
     await sleep(1500);
   }
@@ -997,7 +1022,7 @@ if (freshX.length || bowlVoids || (FULL && xtouched.size) || urgent || !xfile.sh
     const out = { schema: 'cbb_ev_pass_ledger_v1', note: 'Bets the scanner reviewed and passed on (est. edge between PASS_MIN and EV_MIN). Graded for comparison only; never alerted.', picks: [...map.values()], last_run: new Date().toISOString(), pass_min: PASS_MIN, ev_min: EV_MIN };
     const r = await writeFile(out, cur.sha, `Passes: +${freshX.length}`, XFILE);
     if (r.ok) { console.log(`saved ${freshX.length} passes`); break; }
-    if (r.status !== 409 && r.status !== 422) { console.error(`::error::PUT ${XFILE} HTTP ${r.status} (other ledgers still saved)`); break; }   // Dec 18: was a throw that skipped the other ledgers
+    if (r.status !== 409 && r.status !== 422 && r.status < 500) { console.error(`::error::PUT ${XFILE} HTTP ${r.status} (other ledgers still saved)`); break; }   // Dec 18: was a throw that skipped the other ledgers
     if (attempt === 3) console.error(`::error::${XFILE} not saved after 4 attempts (conflicts)`);
     await sleep(1500);
   }
@@ -1012,7 +1037,7 @@ if (freshT.length || (FULL && ttouched.size) || urgent || !tfile.sha) {
     const out = { schema: 'cbb_ev_testbooks_v1', note: 'TEST: AGREE-rule prices at Caesars and BetRivers (books you do not have yet). Logged, checked live and graded; never alerted.', picks: [...map.values()], last_run: new Date().toISOString() };
     const r = await writeFile(out, cur.sha, `Test books: +${freshT.length}`, TFILE);
     if (r.ok) { console.log(`saved ${freshT.length} test-book picks`); break; }
-    if (r.status !== 409 && r.status !== 422) { console.error(`::error::PUT ${TFILE} HTTP ${r.status} (other ledgers still saved)`); break; }   // Dec 18: was a throw that skipped the other ledgers
+    if (r.status !== 409 && r.status !== 422 && r.status < 500) { console.error(`::error::PUT ${TFILE} HTTP ${r.status} (other ledgers still saved)`); break; }   // Dec 18: was a throw that skipped the other ledgers
     if (attempt === 3) console.error(`::error::${TFILE} not saved after 4 attempts (conflicts)`);
     await sleep(1500);
   }

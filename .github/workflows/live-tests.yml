@@ -22,8 +22,10 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
+      - run: npm install --no-save web-push@3 --silent || echo "web-push install failed (app alerts off)"
       - name: Run
         env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # only decrypts the web-push keys; no Odds API calls here
           MODE: ${{ inputs.mode || (github.event.schedule == '12 8 * * *' && 'grade' || 'scan') }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: node auto/live_tests.mjs

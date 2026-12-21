@@ -7,6 +7,7 @@
 //               team's starter 50%+: back the other team's moneyline at DraftKings. Backtest: +8.6% ROI, n=1,297 (with caveats).
 // MODE=scan logs new picks into live_tests_ledger.json; MODE=grade grades finished games from ESPN and records the DraftKings close.
 import fs from 'node:fs';
+import { pushSend } from './push_lib.mjs';   // Dec 21 fix: alerts go through the app like every other alert (ntfy was turned off Dec 20)
 const MODE = process.env.MODE || 'scan', FILE = 'live_tests_ledger.json';
 const UA = { 'user-agent': 'Mozilla/5.0 (Deep Edge research)', accept: 'application/json' };
 const PIN = 'https://guest.api.arcadia.pinnacle.com/0.1', PH = { ...UA, origin: 'https://www.pinnacle.com', referer: 'https://www.pinnacle.com/' };
@@ -36,7 +37,10 @@ async function windAlert(p) {
     : LG === 'NHL' ? `${p.game} (NHL), ${time} ET\nDraftKings ${p.selection} ${amS(p.price)}\nBacked-up goalie: ${p.backup_goalie}. Facing: ${p.other_goalie}.\nStake: 0.5u. Nothing is bet unless you place it.`
     : `${p.game} (NFL), ${time} ET\nDraftKings ${p.selection} ${amS(p.price)}\nForecast wind ${p.wind} mph (gusts ${p.gust}) at kickoff. Wind unders: 60% over 483 games.\nStake: 0.5u. Nothing is bet unless you place it.`;
   const headers = discreet ? { Title: NOTIFY.title || 'Message', Priority: 'high', Click: appUrl } : { Title: `Bet? ${p.selection} ${amS(p.price)} @ DraftKings`, Priority: 'high', Click: appUrl };
-  try { const r = await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body, headers }); if (!r.ok) return `ntfy HTTP ${r.status}`; p.alerted_at = new Date().toISOString(); console.log('alert sent:', p.game, p.selection); return null; } catch (e) { console.log('alert failed', e.message); return 'ntfy failed'; }
+  const pr = await pushSend({ title: NOTIFY.title || 'Message', body, url: appUrl }); let ok = /sent [1-9]/.test(pr);
+  if (NOTIFY.ntfy !== 'off') try { ok = (await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body, headers })).ok || ok; } catch (e) { console.log('ntfy failed', e.message); }
+  if (!ok) { console.log('::error::ALERT NOT DELIVERED:', p.game, p.selection, pr); return pr; }
+  p.alerted_at = new Date().toISOString(); console.log('alert sent:', p.game, p.selection); return null;
 }
 
 // DraftKings line from ESPN's odds feed: current (pre-game) or close (graded)
@@ -232,6 +236,10 @@ async function retrySuppressed() {
   for (const p of led.picks) {
     if (!p.bet_suppressed || p.bet || p.bet_suppressed === 'alerts paused' || p.status !== 'OPEN') continue;
     if (new Date(p.commence_time).getTime() - Date.now() < 30 * 60e3) continue;
+    // Dec 21 fix: a delayed alert goes out only if DraftKings still has the same bet at a price the rule allows
+    const dk = p.test === 'nhl_goalie' ? await dkOdds('hockey', 'nhl', p.event_id) : await dkOdds('football', 'nfl', p.event_id);
+    if (p.test === 'nfl_wind') { if (dk?.provider !== 'DraftKings' || Number(dk.cur?.total ?? dk.total_now) !== Number(p.line) || dk.under_real == null || !(dk.under_real >= -125)) { console.log('delayed alert held: line or price changed', p.game); continue; } p.price = dk.under_real; }
+    else { const ml = dk?.provider === 'DraftKings' ? (p.side === 'home' ? dk.ml_home : dk.ml_away) : null; if (ml == null || dec(ml) < dec(p.price) - 0.05) { console.log('delayed alert held: price changed', p.game); continue; } }
     const why = await windAlert(p);
     if (why == null) { p.bet = true; p.stake_u = 0.5; delete p.bet_suppressed; } else p.bet_suppressed = why;
   }

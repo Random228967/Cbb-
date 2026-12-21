@@ -21,7 +21,11 @@ export async function pushSend({ title = 'Message', body = '', url = 'https://ra
   try {
     if (!SECRET() || !fs.existsSync('auto/push_keys.json') || !fs.existsSync('auto/push_sub.json')) return 'push: not set up';
     const keys = JSON.parse(fs.readFileSync('auto/push_keys.json', 'utf8'));
-    const subs = JSON.parse(open(JSON.parse(fs.readFileSync('auto/push_sub.json', 'utf8')).enc));
+    // Dec 21 fix: a scan window runs up to 5.5 h on its starting checkout, so a re-subscribed phone got nothing until the next window. Read the newest copy first.
+    let subRaw = fs.readFileSync('auto/push_sub.json', 'utf8');
+    const repo = process.env.GITHUB_REPOSITORY, tok = process.env.GITHUB_TOKEN;
+    if (repo && tok) try { const r = await fetch(`https://api.github.com/repos/${repo}/contents/auto/push_sub.json?ref=main`, { headers: { Authorization: `Bearer ${tok}`, Accept: 'application/vnd.github.raw+json' }, signal: AbortSignal.timeout(8000) }); if (r.ok) { const t = await r.text(); if (JSON.parse(t).enc) subRaw = t; } } catch (e) { /* use the checkout copy */ }
+    const subs = JSON.parse(open(JSON.parse(subRaw).enc));
     const webpush = (await import('web-push')).default;
     webpush.setVapidDetails('mailto:alerts@example.com', keys.pub, open(keys.enc));
     const list = Array.isArray(subs) ? subs : [subs];
