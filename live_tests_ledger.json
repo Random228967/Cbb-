@@ -269,9 +269,57 @@
    "close_price": -155,
    "clv_ev": -0.0571,
    "graded_at": "2026-12-21T09:04:02.428Z"
+  },
+  {
+   "pick_id": "nfl_wind_401873139",
+   "test": "nfl_wind",
+   "sport": "NFL",
+   "event_id": "401873139",
+   "game": "New England Patriots @ Kansas City Chiefs",
+   "commence_time": "2026-12-22T01:15Z",
+   "selection": "Under 36.5",
+   "side": "under",
+   "line": 36.5,
+   "price": -106,
+   "book": "DraftKings",
+   "pin_total": 37,
+   "pin_under_fair": 0.5171,
+   "wind": 13.4,
+   "gust": 39.1,
+   "temp": 55,
+   "venue": "Arrowhead Stadium",
+   "logged_at": "2026-12-21T19:15:39.947Z",
+   "status": "OPEN",
+   "pnl": 0,
+   "stake_u": 0.5,
+   "alerted_at": "2026-12-21T19:15:40.575Z",
+   "bet": true
+  },
+  {
+   "pick_id": "nhl_goalie_401892979",
+   "test": "nhl_goalie",
+   "sport": "NHL",
+   "event_id": "401892979",
+   "game": "St. Louis Blues @ Florida Panthers",
+   "commence_time": "2026-12-22T00:00Z",
+   "selection": "Florida Panthers ML",
+   "side": "home",
+   "price": -218,
+   "book": "DraftKings",
+   "pin_fair": 0.6732,
+   "pin_ev": -0.018,
+   "starter_src": "espn/espn",
+   "backup_goalie": "Jordan Binnington (10 of 37 starts)",
+   "other_goalie": "Jacob Markstrom (22 of 36 starts)",
+   "logged_at": "2026-12-21T19:15:41.211Z",
+   "status": "OPEN",
+   "pnl": 0,
+   "stake_u": 0.5,
+   "alerted_at": "2026-12-21T19:15:41.349Z",
+   "bet": true
   }
  ],
- "updated_at": "2026-12-21T16:10:05.152Z",
+ "updated_at": "2026-12-21T19:15:41.349Z",
  "wind_obs": {
   "401873127": {
    "game": "Atlanta Falcons @ Washington Commanders",
@@ -479,6 +527,22 @@
    },
    "final_total": 53,
    "dk_close_total": 52.5
+  },
+  "401873139": {
+   "game": "New England Patriots @ Kansas City Chiefs",
+   "commence_time": "2026-12-22T01:15Z",
+   "venue": "Arrowhead Stadium",
+   "lat": 39.09973,
+   "lon": -94.57857,
+   "fc": [
+    {
+     "at": "2026-12-21T19:15:39.807Z",
+     "wind": 13.4,
+     "gust": 39.1,
+     "temp": 55,
+     "dk_total": null
+    }
+   ]
   }
  }
 }
