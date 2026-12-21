@@ -491,3 +491,7 @@ Day tally: R1 9 + I1 2 + context 1 + I2 1 + I3 2 = 15 looks. Running ~126. New b
 - J5 REAL BETS, ALL OF THEM (real_bets.json, incl. ones the scanner never logged): true-close CLV vs Pinnacle for every settled NCAAM/NBA
   game bet we can match to the Pinnacle archive. Descriptive, 1 look.
 - J6 NCAAW: is there any free Pinnacle + DraftKings/FanDuel price source for women's college basketball (user has bet it 47 times)? Data check.
+- J7 PINNACLE PLAYER PROPS (new, written before pricing): our code assumed 'Pinnacle has no NBA props'. A free probe today found 23 NBA points
+  props and 45 NFL props on its public site ($250-500 limits). Hypothesis: DraftKings/FanDuel/Fanatics prices that beat Pinnacle's no-vig
+  by >= 2% at the SAME line and moment exist in >= 5% of player-lines. Kill-check today: one same-moment comparison (<= 10 credits). If
+  0-1% -> no immediate edge, but still collect (gives a sharp closing line to judge every prop bet). 1 look.
