@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T12:19:20.541Z",
+ "updated_at": "2026-12-21T12:19:54.327Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3427,6 +3427,39 @@
      "name": "DraftKings",
      "price": -109,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA399281773%232412982982_13L42648Q1-1856570546Q20"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|cb8922b3ac0e004b0dbf29e5bf98509e|Domantas Sabonis|Over|3.5|player_assists": {
+   "placed_at": "2026-12-21T12:19:52.941Z",
+   "updated_at": "2026-12-21T12:19:52.941Z",
+   "row": {
+    "event_id": "cb8922b3ac0e004b0dbf29e5bf98509e",
+    "game": "Sacramento Kings @ Orlando Magic",
+    "commence_time": "2026-12-22T00:10:00Z",
+    "player": "Domantas Sabonis",
+    "team": "SAC",
+    "sport": "NBA",
+    "mk": "player_assists",
+    "stat": "assists",
+    "line": 3.5,
+    "side": "Over",
+    "proj": 5,
+    "edge": 0.387,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -108,
+     "edge": 0.362,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399281702%232412982992_13L42648Q1-1851975937Q20"
+    },
+    "best": {
+     "book": "betrivers",
+     "name": "BetRivers",
+     "price": -104,
+     "link": "https://{state}.betrivers.com/?page=sportsbook#event/1028754478?coupon={pickType}|4465449766|{wagerAmount}"
     }
    },
    "stake_u": 0.75,
