@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T22:17:28.635Z",
+ "updated_at": "2026-12-21T22:17:59.612Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3550,6 +3550,40 @@
    "matchup": "Omaha Mavericks @ Howard Bison",
    "commence_time": "2026-12-22T00:00:00.000Z",
    "pick_id": "ev_NCAAB_an310720_m_away"
+  },
+  "fp|ed4c5282f50add2243a234ceedcd6f90|Dylan Harper|Under|23.5|player_points": {
+   "placed_at": "2026-12-21T22:17:58.281Z",
+   "updated_at": "2026-12-21T22:17:58.281Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "ed4c5282f50add2243a234ceedcd6f90",
+    "game": "Milwaukee Bucks @ San Antonio Spurs",
+    "commence_time": "2026-12-22T01:10:00Z",
+    "player": "Dylan Harper",
+    "team": "SAS",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 23.5,
+    "side": "Under",
+    "proj": 17,
+    "edge": 0.657,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -102,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399285532%232413366162_13L42648Q1-246698947Q20",
+     "edge": 0.658
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -102,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399285532%232413366162_13L42648Q1-246698947Q20"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
   }
  }
 }
