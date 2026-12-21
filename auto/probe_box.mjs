@@ -1,5 +1,0 @@
-// one-off: NBA box scores Dec 12-20 (free ESPN) for the all-players projection test
-const J = async (u) => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u); if (r.ok) return await r.json(); } catch (e) { /* retry */ } await new Promise((z) => setTimeout(z, 1500)); } return {}; };
-for (let d = 12; d <= 20; d++) { const s = await J(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=202612${d}`);
-  for (const e of s.events || []) { if (!e.competitions[0].status.type.completed) continue; const b = await J(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=${e.id}`);
-    for (const t of b.boxscore?.players || []) for (const g of t.statistics || []) { const ix = (l) => g.labels.indexOf(l); for (const a of g.athletes || []) { const v = a.stats || []; if (!v.length) continue; const n = (l) => parseInt(String(v[ix(l)]), 10) || 0; console.log('BOX ' + JSON.stringify([e.date, t.team.abbreviation, a.athlete.displayName, n('PTS'), n('REB'), n('AST'), n('3PT'), n('MIN')])); } } } }

@@ -59,7 +59,8 @@ Dec 21: NBA props have no measurable edge (J1, prop CLV) -> P3 proposed; Pinnacl
   50 props. Evidence: 108 graded won 50.9% vs market 51.5%; price vs no-vig close -3.7% ±1.4 placed (n=36), last 30% -5.1% (n=11, too few alone).
   Expected effect: ~+0.037u saved per 1u prop (interval 0.023-0.051), ~0.4u/day at 10 props. Win rate given up: none shown (market-level ~51%).
   Against: his real prop record is 43-22 exported (55-41 with ticked-but-not-exported). Would change our mind: 'big' group CLV > 0 at n >= 30 (now
-  -0.5% n=12), or FP beating the market in the all-players test. Softer option: half stakes.
+  -0.5% n=12), or FP passing the J8 re-test. Softer option: half stakes.
+  Mixed note: J8's wider set hints at value in 10-35% gaps, none at 35%+; not proven.
 - Dec 19 step 5b: NO strategy change proposed (no group with n >= 30 beat the current rule on holdout CLV). Advice only: attempt
   bets within ~5 min of the alert (gap survival 80% at 3 min, 43% at 15 min).
 - P1 LIVE Dec 15 (zero-band trim). Follow-ups done: clv_recheck uses it; hb.py rebuilt with it Dec 19 (AGREE at 3 books now mostly MLs).
@@ -101,8 +102,9 @@ Dec 21: NBA props have no measurable edge (J1, prop CLV) -> P3 proposed; Pinnacl
 3. Halves/team totals test (rewritten Dec 13): 18 graded (10-8). First read at ~50 graded.
 4. PROPS (top thread after 1a0): (a) read PROP PRICE lines in daily_status daily, incl. the new Pinnacle close (ticks 'pinp' from Dec 21);
    (b) PRE-REGISTERED: who is the sharper prop judge? log loss of Pinnacle's last pre-tip no-vig vs US median at the same line, >= 200 props graded from
-   ESPN; until then treat both as judges; (c) test FP projections on ALL players (not only big gaps): needs daily projections stored next to lines
-   -> add free logging of every FP projection (fp_tab already fetches them) and grade; w > 0 on holdout needed to revive props.
+   ESPN; until then treat both as judges; (c) J8 done Dec 21 (675 props from fp_today.json git history, FAIL on holdout). PRE-REGISTERED re-test on games from Dec 21 on: gap 10-35%,
+   FP side minus market >= +3 pts, by-game 90% interval above 0, n >= 400 (~Dec 30). Run fp_all_players.py extract + ESPN box dump ('BOX' lines,
+   see log for format [date,team,name,PTS,REB,AST,3PT,MIN]) and filter commence_time >= 2026-12-21T12.
    Superseded: Dec 20 I2 (moved-our-way counts ignore the vig; now 30-17).
    FantasyPros NBA: 61-56 (n=117); big line 22-14 +4.15u (n=36), small 22-22 (n=44); your placed props 29-24 +3.35u (n=53). Haliburton/
    Sengun auto-VOID confirmed. Prop closes: 25 rows have close_line; line moved our way 4, against 1, same 20 -> too few. Re-read big
@@ -166,7 +168,7 @@ Dec 15: multi-book AGREE (too rare), favorite-spread -> ML carry-over (too few c
 - research/model_study/gap_life.py: AGREE gap lifetime from ticks (merges SBR flicker).
 - hb.py now applies the zero-band trim by default (TRIM=0 for the old dataset); 8,678 rows, ~40 s.
 - Probe args: prompt file path is relative to auto/ (args="prompt_x.txt ...", not "auto/prompt_x.txt").
-- Running multiple-testing tally: ~146 looks (Dec 21: 20), 0 new bettable
+- Running multiple-testing tally: ~148 looks (Dec 21: 22), 0 new bettable
   edges since the AGREE rule.
 - research/model_study/stale_follow.py: I1/I3 on ticks (EV vs Pinnacle close, 3%/pt spreads, 2.2%/pt totals).
 - day1221.py (props/spreads/real-bet checks), middles.py, pin_props_moment.py. Books' own prop slope is ~0.6x the normal model per point.

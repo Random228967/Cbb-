@@ -274,7 +274,9 @@ Credits: research 0 (Sunday allowance of 150 not needed: nothing survived to a k
 Credits: research 10 (7 + 3 same-moment prop pulls). Account 8,515 left. Dec 20 used ~303: jobs ~190 (scanner 50, FP props 100, halves 36, other 4),
 manual sessions ~113. To keep 3,000 at the ~Jan 13 reset we can spend ~250/day -> paper caps cut: halves/team totals 40 -> 16, NFL props 15 -> 6.
 - PROPS (most important): the 108 graded FantasyPros picks won 50.9% vs 51.5% implied by the market and 73.5% claimed by the model; best weight on
-  the projections ~0. Price paid vs the no-vig close: -3.7% ±1.4 on placed props (n=36). Proposal P3 in RESEARCH_STATE.md. Correction: Dec 20's
+  the projections ~0. Price paid vs the no-vig close: -3.7% ±1.4 on placed props (n=36). Proposal P3 in RESEARCH_STATE.md. Wider set (J8, 675 props incl. ones never picked): also fails its holdout, but the
+  projections' side won 3.6 pts more than the market implied, all of it at MODERATE gaps (10-35%), none at the 35%+ gaps -> re-test on fresh days.
+  Correction: Dec 20's
   "21 of 30 closes moved our way" ignored the vig and overstated the case for props.
 - REAL PROP RECORD: exported history says 43-22, but 31 props ticked as placed in the app are not in the export (12-19). Together 55-41. The Dec 19
   export has 4 bets while the app has 15 ticks that day -> export looks incomplete (some ticks may never have been placed).

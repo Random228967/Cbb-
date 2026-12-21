@@ -526,3 +526,10 @@ Day tally: R1 9 + J1 1 + J2 1 + J3 4 + J4 2 + J5 1 + J7 2 = 20 looks. Running ~1
   not only big gaps. One row per player x market x day (last version before tip; Over side). Fit w as in J1 on the first 60% of days, score the
   last 40%. PASS = blend log loss < market on holdout AND w's 90% interval (bootstrap by game) above 0. Also report win rate minus market by
   gap size (|gap| < 10%, 10-20%, 20%+). 2 looks.
+### J8 result (2026-12-21) — script fp_all_players.py
+- FAIL as pre-registered: every prop kept in fp_today.json history (675 graded, 59 games; the file keeps the FP-favoured side, so not truly 'all players').
+  w train +0.27, holdout log loss market 0.6999 < blend 0.7086; w 90% -0.03..+0.28. (First extraction dropped the Under side by mistake; rescored.)
+- Nuance, not a result: the FP side won 3.6 pts more often than the market said (by-game 90% +0.6..+7.4; train +4.3, holdout +2.9 with an interval
+  that includes 0); ~+2.3 is needed to cover the vig. By gap: 10-20% +7.9 ±7.1 (n=132), 20-35% +4.1 ±4.3 (n=368), 35%+ (the kind he bets most)
+  +0.6 ±7.3 (n=124). Post-hoc -> needs fresh days: PRE-REGISTERED re-test on Dec 21+ games only, gap 10-35%, PASS = FP side minus market >= +3 pts
+  with the by-game 90% interval above 0 at n >= 400. J8 = 2 looks -> day 22, running ~148.

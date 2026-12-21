@@ -8,8 +8,10 @@ if sys.argv[1]=='extract':
         try: J=json.loads(subprocess.run(['git','show',f'{h}:fp_today.json'],capture_output=True,text=True).stdout)
         except Exception: continue
         for r in J.get('rows') or []:
-            if r.get('side')=='Over' and r.get('p_market') is not None and r.get('p_model') is not None and r.get('mk','').startswith('player_') and (r.get('sport') or 'NBA')=='NBA':
+            if r.get('side') in('Over','Under') and r.get('p_market') is not None and r.get('p_model') is not None and r.get('mk','').startswith('player_') and (r.get('sport') or 'NBA')=='NBA':
                 R[(r['event_id'],pn(r['player']),r['mk'])]={k:r.get(k) for k in('game','commence_time','player','mk','line','proj','minutes','gap','p_model','p_market','n_books')}
+                v=R[(r['event_id'],pn(r['player']),r['mk'])]
+                if r['side']=='Under': v['p_model'],v['p_market'],v['gap']=1-v['p_model'],1-v['p_market'],-v['gap']   # stored file keeps mostly the favoured side; convert to Over terms
     json.dump(list(R.values()),open('/tmp/model/fp_all.json','w')); print(len(R),collections.Counter(v['commence_time'][:10] for v in R.values())); sys.exit()
 R=json.load(open('/tmp/model/fp_all.json')); box=collections.defaultdict(dict)
 for l in open(sys.argv[2]):
@@ -36,3 +38,6 @@ s=np.sign(G); hit=np.where(s>0,W,1-W); mk=np.where(s>0,M,1-M); fm=np.where(s>0,F
 for a,z in((0,.1),(.1,.2),(.2,.35),(.35,9)):
     ix=(abs(G)>=a)&(abs(G)<z); d=hit[ix]-mk[ix]; print(f'gap {a:.2f}-{z}: n={ix.sum()} FP side won {hit[ix].mean():.3f} market {mk[ix].mean():.3f} FP {fm[ix].mean():.3f} diff {100*d.mean():+.1f} ±{164.5*d.std()/max(1,ix.sum())**.5:.1f} pts')
 print('Over rate all',W.mean(),'market',M.mean())
+for n,ix in(('all',np.arange(len(rows))),('train',tr),('holdout',ho)):
+    d=hit[ix]-mk[ix]; gs=[d[gm[ix]==g] for g in set(gm[ix])]; bb=[np.mean(np.concatenate([gs[i] for i in rng.integers(0,len(gs),len(gs))])) for _ in range(500)]
+    print(f'FP side minus market, {n}: n={len(ix)} {100*d.mean():+.1f} pts (90% by game {100*np.percentile(bb,5):+.1f}..{100*np.percentile(bb,95):+.1f}); needs about +2.3 to cover the vig')
