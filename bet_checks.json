@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T22:17:59.612Z",
+ "updated_at": "2026-12-21T22:30:19.777Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3580,6 +3580,40 @@
      "name": "DraftKings",
      "price": -102,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA399285532%232413366162_13L42648Q1-246698947Q20"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|ed4c5282f50add2243a234ceedcd6f90|Julian Champagnie|Under|13.5|player_points": {
+   "placed_at": "2026-12-21T22:30:18.415Z",
+   "updated_at": "2026-12-21T22:30:18.415Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "ed4c5282f50add2243a234ceedcd6f90",
+    "game": "Milwaukee Bucks @ San Antonio Spurs",
+    "commence_time": "2026-12-22T01:10:00Z",
+    "player": "Julian Champagnie",
+    "team": "SAS",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 13.5,
+    "side": "Under",
+    "proj": 10,
+    "edge": 0.493,
+    "mine": {
+     "book": "fanatics",
+     "name": "Fanatics",
+     "price": -105,
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226227650%22%2C%22marketId%22%3A%22835675739%22%2C%22selectionId%22%3A%222051245539%22%7D%5D%7D",
+     "edge": 0.486
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -104,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636137971&selectionId=43049039"
     }
    },
    "stake_u": 0.75,
