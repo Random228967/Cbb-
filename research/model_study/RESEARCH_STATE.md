@@ -179,3 +179,7 @@ Dec 15: multi-book AGREE (too rare), favorite-spread -> ML carry-over (too few c
 - day1221.py (props/spreads/real-bet checks), middles.py, pin_props_moment.py. Books' own prop slope is ~0.6x the normal model per point.
 - ai_models.mjs: 'all n=8' tries more labs (top 4 were 429/400 on Dec 20).
 - WebSearch/WebFetch work directly in the session (no probe needed) for reading public pages.
+
+WATCH LEDGER (Dec 21, user yes): college games Pinnacle doesn't list. The pass ledger (ev_pass_ledger.json, pin_ev null, NCAAB) already logs them
+(2-5% consensus edge, never alerted). Dec 21: 31-42, -14.2u, ROI -19.5% +-18 (n=73). daily_status.py prints "WATCH no-Pinnacle". At n>=100 decide;
+needs a logged consensus CLOSE for true CLV (not yet stored; add to pass-ledger close step as a bug-free logging change). Past: CLV -3.7%, X24 failed.

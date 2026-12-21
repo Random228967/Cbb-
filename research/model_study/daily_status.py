@@ -163,3 +163,11 @@ for _l,_fn in (('>= 0',lambda e:e>=0),('-7% to 0',lambda e:-.07<=e<0),('< -7%',l
 # Dec 21: credit pace vs the ~13th reset (keep 3,000 in reserve)
 _r=dt.datetime(now.year+(now.month==12 and now.day>=13),(now.month%12+1) if now.day>=13 else now.month,13,tzinfo=dt.timezone.utc)
 if d.get('credits_left'): print(f"CREDIT PACE: {d['credits_left']} left, {(_r-now).days} days to reset -> max {(d['credits_left']-3000)/max(1,(_r-now).days):.0f}/day to keep 3,000")
+# Dec 21 (user yes): WATCH-ONLY ledger for college games Pinnacle does NOT list. The pass ledger (2-5% consensus edge) already logs them (pin_ev null).
+# Never alerted. Decide at n>=100 graded: only if ROI CI is above 0 AND true-close CLV (needs consensus close, not yet logged) is positive.
+try:
+    _W=[p for p in json.load(open('ev_pass_ledger.json'))['picks'] if p['league']=='NCAAB' and p.get('pin_ev') is None and p['status'] in('WIN','LOSS')]
+    if _W:
+        _v=[p['pnl'] for p in _W]; _n=len(_v); _m=sum(_v)/_n; _s=(sum((x-_m)**2 for x in _v)/max(1,_n-1))**.5
+        print(f"WATCH no-Pinnacle NCAAB (consensus 2-5%, never alerted): {sum(p['status']=='WIN' for p in _W)}-{sum(p['status']=='LOSS' for p in _W)} pnl {sum(_v):+.2f}u ROI {_m*100:+.1f}% +-{1.645*_s/_n**.5*100:.0f} | need 100 graded (have {_n})")
+except Exception as _e: print('watch ledger err',_e)
