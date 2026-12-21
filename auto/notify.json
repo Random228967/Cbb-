@@ -11,5 +11,7 @@
  "agree_alerts": "on",
  "agree_note": "Dec 18, user-approved: after 25 verified DraftKings/FanDuel AGREE alerts, if their CLV vs Pinnacle's true close is below 0, the daily research run sets agree_alerts to \"paused\" (AGREE alerts stop; picks keep being logged and graded) and tells the user.",
  "ntfy": "off",
+ "college_spreads": "paper",
+ "college_spreads_note": "Dec 20, user-approved: college basketball spreads are logged and graded but never sent as bets. Set to \"live\" to bring them back.",
  "ntfy_note": "Dec 20: ntfy text alerts off at the user request; alerts go through the app (web push, auto/push_lib.mjs). Set ntfy to \"on\" to bring them back."
 }

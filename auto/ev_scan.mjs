@@ -673,6 +673,9 @@ for (const [k, g] of QUIET ? [] : groups) {
   if (!opts.length) continue;
   opts.sort((a, b) => Math.min(b.cons, b.pin ?? b.cons) - Math.min(a.cons, a.pin ?? a.cons));
   const { p, cons, pin, kind } = opts[0];
+  // Dec 20 (user-approved): college basketball spreads go to paper (logged and graded, never a BET or alert). +EV spreads went 21-27
+  // (-16.5%) Dec 11-20 while totals went 49-24 (+28%). Set notify.json college_spreads to "live" to bring them back.
+  if (p.league === 'NCAAB' && p.mk === 's' && NOTIFY.college_spreads !== 'live') { block(g, 'College spreads are paper-only for now (logged and graded, not a bet)'); blocks++; continue; }
   if (otherSideTaken(p)) { block(g, 'the other side of this game was already signalled or placed (never bet both sides)'); blocks++; continue; }
   // Dec 18 fix: never approve a bet on an old Pinnacle number (outage, or Pinnacle moved > 3 pts so the close stopped updating)
   if (kind !== 'small' && !pinSeenGame.has(p.sport + String(p.gid))) continue;   // re-checked on the next pass that sees Pinnacle (no bet_block note: it isn't a verdict)
