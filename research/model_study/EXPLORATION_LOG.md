@@ -475,3 +475,19 @@ Day tally: R1 9 + H1 1 + H2 1 + H3 2 + H4 2 = 15 looks. Running ~105. New bettab
   than Pinnacle's new number -- valid; idea: slow-book alt ladders ~ our alt_test), Liquid LFM 1.7B (misread the setup; ignored).
   Nemotron/Gemma/Intellect 400/429, Flint timeouts.
 Day tally: R1 9 + I1 2 + context 1 + I2 1 + I3 2 = 15 looks. Running ~126. New bettable edges 0. Bugs 0.
+
+## 2026-12-21 (Monday daily run) — hypotheses written BEFORE computing
+- J1 PROP CALIBRATION (structural; real money goes on these): do FantasyPros projections add anything to the market price? Rows = graded
+  fp_ledger props with p_market and p_model. Fit logit(win) = logit(p_market) + w*(logit(p_model) - logit(p_market)), one parameter w, on
+  the first 60% by date; score log loss against the market alone (w=0) on the last 40%. PASS = holdout log loss better than market AND
+  holdout flat-stake ROI > 0, n >= 40 holdout. 1 look. (Caveat set in advance: every row was SELECTED for a big FP-market gap.)
+- J2 PROP CLOSES re-read (I2 follow-up; was to be re-read at 60 non-tied; report the count now, verdict only if >= 60).
+- J3 MIDDLES (user prefers low variance): when DraftKings and FanDuel hang lines >= G points apart on the same NCAAB game at the same
+  snapshot (oddsapi_hist), bet BOTH sides (over the low total + under the high total; same for spreads). No model or Pinnacle needed.
+  EV per unit staked from actual results. Train = before 2026-11-01, holdout = Nov-Dec 2026. Variants: G = 2, 3 x spreads, totals = 4
+  looks. PASS = holdout ROI >= +1.5% of total stake with n >= 30, and train ROI > 0. One pair per game x market (first snapshot).
+- J4 TWO LIVE SETTINGS CHANGED Dec 20 with the user's yes (college spreads to paper; AGREE Pinnacle edge minimum 2.0 -> 2.5%): the spreads
+  change was based on win-loss results, so check it against true-close CLV (executable + all). Descriptive check, 2 looks.
+- J5 REAL BETS, ALL OF THEM (real_bets.json, incl. ones the scanner never logged): true-close CLV vs Pinnacle for every settled NCAAM/NBA
+  game bet we can match to the Pinnacle archive. Descriptive, 1 look.
+- J6 NCAAW: is there any free Pinnacle + DraftKings/FanDuel price source for women's college basketball (user has bet it 47 times)? Data check.
