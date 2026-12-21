@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T12:18:28.749Z",
+ "updated_at": "2026-12-21T12:18:43.482Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3328,6 +3328,39 @@
      "name": "FanDuel",
      "price": 100,
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636010885&selectionId=92719056"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|cb8922b3ac0e004b0dbf29e5bf98509e|Tristan da Silva|Under|14.5|player_points": {
+   "placed_at": "2026-12-21T12:18:42.064Z",
+   "updated_at": "2026-12-21T12:18:42.064Z",
+   "row": {
+    "event_id": "cb8922b3ac0e004b0dbf29e5bf98509e",
+    "game": "Sacramento Kings @ Orlando Magic",
+    "commence_time": "2026-12-22T00:10:00Z",
+    "player": "Tristan da Silva",
+    "team": "ORL",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 14.5,
+    "side": "Under",
+    "proj": 10,
+    "edge": 0.486,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -123,
+     "edge": 0.486,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399281700%232412943481_13L42648Q1-23932598Q20"
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -123,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399281700%232412943481_13L42648Q1-23932598Q20"
     }
    },
    "stake_u": 0.75,
