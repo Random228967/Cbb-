@@ -203,8 +203,10 @@
    "price": null,
    "book": "DraftKings",
    "logged_at": "2026-12-20T15:57:54.914Z",
-   "status": "OPEN",
-   "pnl": 0
+   "status": "WIN",
+   "pnl": 0,
+   "score": "14-20",
+   "graded_at": "2026-12-21T09:04:02.203Z"
   },
   {
    "pick_id": "nfl_teaser_401873130",
@@ -220,8 +222,10 @@
    "price": null,
    "book": "DraftKings",
    "logged_at": "2026-12-20T15:57:54.918Z",
-   "status": "OPEN",
-   "pnl": 0
+   "status": "WIN",
+   "pnl": 0,
+   "score": "13-21",
+   "graded_at": "2026-12-21T09:04:02.261Z"
   },
   {
    "pick_id": "nfl_teaser_401873128",
@@ -237,8 +241,10 @@
    "price": null,
    "book": "DraftKings",
    "logged_at": "2026-12-20T15:57:54.922Z",
-   "status": "OPEN",
-   "pnl": 0
+   "status": "WIN",
+   "pnl": 0,
+   "score": "13-13",
+   "graded_at": "2026-12-21T09:04:02.313Z"
   },
   {
    "pick_id": "nhl_goalie_401892974",
@@ -257,11 +263,15 @@
    "backup_goalie": "Justus Annunen (8 of 35 starts)",
    "other_goalie": "Connor Hellebuyck (19 of 36 starts)",
    "logged_at": "2026-12-20T19:10:32.326Z",
-   "status": "OPEN",
-   "pnl": 0
+   "status": "LOSS",
+   "pnl": -1,
+   "score": "3-2",
+   "close_price": -155,
+   "clv_ev": -0.0571,
+   "graded_at": "2026-12-21T09:04:02.428Z"
   }
  ],
- "updated_at": "2026-12-21T02:23:54.230Z",
+ "updated_at": "2026-12-21T09:04:03.274Z",
  "wind_obs": {
   "401873127": {
    "game": "Atlanta Falcons @ Washington Commanders",
@@ -277,7 +287,16 @@
      "temp": 45,
      "dk_total": 43.5
     }
-   ]
+   ],
+   "obs": {
+    "src": "open-meteo past_days",
+    "wind": 6.4,
+    "gust": 13,
+    "temp": 46.5,
+    "at": "2026-12-21T09:04:02.632Z"
+   },
+   "final_total": 43,
+   "dk_close_total": 43.5
   },
   "401873128": {
    "game": "Baltimore Ravens @ Pittsburgh Steelers",
@@ -293,7 +312,16 @@
      "temp": 44,
      "dk_total": 39.5
     }
-   ]
+   ],
+   "obs": {
+    "src": "open-meteo past_days",
+    "wind": 7.5,
+    "gust": 17,
+    "temp": 44.5,
+    "at": "2026-12-21T09:04:02.716Z"
+   },
+   "final_total": 26,
+   "dk_close_total": 39.5
   },
   "401873129": {
    "game": "Cincinnati Bengals @ Carolina Panthers",
@@ -309,7 +337,16 @@
      "temp": 47,
      "dk_total": 56.5
     }
-   ]
+   ],
+   "obs": {
+    "src": "open-meteo past_days",
+    "wind": 5.7,
+    "gust": 10.6,
+    "temp": 50.3,
+    "at": "2026-12-21T09:04:02.817Z"
+   },
+   "final_total": 65,
+   "dk_close_total": 56.5
   },
   "401873130": {
    "game": "Cleveland Browns @ New York Giants",
@@ -325,7 +362,16 @@
      "temp": 43,
      "dk_total": 40.5
     }
-   ]
+   ],
+   "obs": {
+    "src": "open-meteo past_days",
+    "wind": 9.1,
+    "gust": 16.3,
+    "temp": 44.4,
+    "at": "2026-12-21T09:04:02.897Z"
+   },
+   "final_total": 34,
+   "dk_close_total": 41.5
   },
   "401873131": {
    "game": "Indianapolis Colts @ Tennessee Titans",
@@ -341,7 +387,16 @@
      "temp": 56,
      "dk_total": 46.5
     }
-   ]
+   ],
+   "obs": {
+    "src": "open-meteo past_days",
+    "wind": 7.8,
+    "gust": 12,
+    "temp": 58.3,
+    "at": "2026-12-21T09:04:02.978Z"
+   },
+   "final_total": 34,
+   "dk_close_total": 48.5
   },
   "401873133": {
    "game": "Miami Dolphins @ Green Bay Packers",
@@ -357,7 +412,16 @@
      "temp": 40,
      "dk_total": 44.5
     }
-   ]
+   ],
+   "obs": {
+    "src": "open-meteo past_days",
+    "wind": 6.5,
+    "gust": 18.2,
+    "temp": 36.8,
+    "at": "2026-12-21T09:04:03.110Z"
+   },
+   "final_total": 35,
+   "dk_close_total": 45.5
   },
   "401873134": {
    "game": "New Orleans Saints @ Tampa Bay Buccaneers",
@@ -373,7 +437,16 @@
      "temp": 64,
      "dk_total": 43.5
     }
-   ]
+   ],
+   "obs": {
+    "src": "open-meteo past_days",
+    "wind": 6.8,
+    "gust": 10.8,
+    "temp": 67,
+    "at": "2026-12-21T09:04:03.192Z"
+   },
+   "final_total": 52,
+   "dk_close_total": 43.5
   },
   "401873136": {
    "game": "Dallas Cowboys @ Los Angeles Rams",
@@ -396,7 +469,16 @@
      "temp": 67,
      "dk_total": 51.5
     }
-   ]
+   ],
+   "obs": {
+    "src": "open-meteo past_days",
+    "wind": 5.7,
+    "gust": 8.5,
+    "temp": 72.3,
+    "at": "2026-12-21T09:04:03.274Z"
+   },
+   "final_total": 53,
+   "dk_close_total": 52.5
   }
  }
 }
