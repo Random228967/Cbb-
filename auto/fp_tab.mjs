@@ -364,7 +364,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     const fresh = nowKeys.filter((r) => new Date(r.commence_time) - Date.now() > 10 * 60e3 && !sent.includes(`${r.player}|${r.mk}|${r.side}|${r.line}`) && !sent.includes(`${r.player}|${r.mk}|${r.side}`));
     const hm = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
     let pushed = false;
-    const worse = fresh.filter((r) => r.pin && r.pin.ev != null && r.pin.ev < -0.05).length, pinNote = worse ? `, ${worse} priced worse than Pinnacle` : '';
+    const worse = fresh.filter((r) => r.pin && r.pin.ev != null && r.pin.ev < -0.07).length, pinNote = worse ? `, ${worse} priced worse than Pinnacle` : '';
     if (fresh.length && NTFY && NOTIFY.alerts !== 'paused' && etMinNow >= 418 && etMinNow < 1425) {
       const res = NOTIFY.ntfy === 'off' ? { ok: true } : await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Props: ${fresh.length} bet now (sent ${hm} ET)${pinNote}. Tap to see.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'high', Click: NOTIFY.app_click || NOTIFY.app_url || 'https://random228967.github.io/Cbb-/' } });
       pushed = res.ok;

@@ -1,5 +1,0 @@
-import fs from 'node:fs'; import { pinProps, pinCheck } from './pin_props.mjs';
-const cn = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z ]/g, '').replace(/\b(jr|sr|ii|iii|iv)\b/g, '').replace(/\s+/g, ' ').trim();
-for (const lg of ['NBA', 'NFL']) { const P = await pinProps(lg, cn); const c = {}; for (const k of P.map.keys()) c[k.split('|')[1]] = (c[k.split('|')[1]] || 0) + 1; console.log(lg, P.ok, P.map.size, JSON.stringify(c)); let n = 0;
-  for (const [k, v] of P.map) { if (n++ > 5) break; const [player, mk] = k.split('|'); for (const d of [0, 1, -1]) for (const side of ['Over', 'Under']) console.log('T', JSON.stringify([player, mk, side, v[0].line + d, pinCheck({ player, mk, side, line: v[0].line + d, commence_time: v[0].start, mine: { price: -110 } }, P, cn)])); }
-  const t = JSON.parse(fs.readFileSync('fp_today.json')); for (const r of (lg === 'NBA' ? t.rows : t.nfl_rows) || []) { const x = pinCheck(r, P, cn); if (x) console.log('REAL', r.player, r.mk, r.side, r.line, r.mine?.price, JSON.stringify(x)); } }

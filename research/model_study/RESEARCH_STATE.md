@@ -52,7 +52,7 @@ Dec 21: NBA props have no measurable edge (J1, prop CLV) -> P3 proposed; Pinnacl
 - PROPS (user, Dec 21, answering P3): "Leave them as is except make sure to check against the pinnacle lines going forward." -> NBA props stay live
   at the same rules and stakes. DO NOT re-propose pausing without materially new data. Built the same day: auto/pin_props.mjs; fp_tab adds
   r.pin {line, over, under, fair, ev, lim, at} to every NBA/NFL prop row (information only, never blocks), saves it on logged picks (pin / pin_first),
-  records pin_close in MODE=close; app v10.17.5 shows it on each card; the push says how many are > 5% worse than Pinnacle.
+  records pin_close in MODE=close; app v10.17.5 shows it on each card; the push says how many are > 7% worse than Pinnacle.
   Each run: report daily_status 'fp pin price' and 'PROP PRICE vs close, Pinnacle' lines. At n >= 30 per group compare them; a filter needs his yes.
   P3 evidence for reference: 108 graded won 50.9% vs market 51.5%; placed price vs no-vig US close -3.7% ±1.4 (n=36); J8 hint at 10-35% gaps.
 

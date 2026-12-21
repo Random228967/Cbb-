@@ -157,7 +157,7 @@ except Exception as _e:
     print('prop price check skipped:', _e)
 # Dec 21 (user): props vs Pinnacle AT BET TIME, by whether our price beat Pinnacle's fair price
 _pb=[(p,(p.get('pin') or p.get('pin_first') or {}).get('ev')) for p in fp]
-for _l,_fn in (('>= 0',lambda e:e>=0),('-5% to 0',lambda e:-.05<=e<0),('< -5%',lambda e:e<-.05)):
+for _l,_fn in (('>= 0',lambda e:e>=0),('-7% to 0',lambda e:-.07<=e<0),('< -7%',lambda e:e<-.07)):
     _x=[p for p,e in _pb if e is not None and _fn(e)]
     if _x: summ(_x,f'fp pin price {_l}')
 # Dec 21: credit pace vs the ~13th reset (keep 3,000 in reserve)

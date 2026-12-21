@@ -3100,7 +3100,7 @@
         if (ev != null) {
           var v = (ev > 0 ? '+' : '') + (ev * 100).toFixed(1) + '%';
           if (ev >= 0) { col = '#3DDC84'; tag = 'your price beats it, ' + v; }
-          else if (ev < -0.05) { col = '#FFB86B'; tag = '⚠ your price is worse than its fair price, ' + v; }
+          else if (ev < -0.07) { col = '#FFB86B'; tag = '⚠ your price is worse than its fair price, ' + v; }
           else tag = 'about the normal book cut, ' + v;
         }
         return '<div class="nu-sub" style="margin-top:4px">' + esc(ln) + (tag ? ' · <b style="color:' + col + '">' + esc(tag) + '</b>' : '') + '</div>';
