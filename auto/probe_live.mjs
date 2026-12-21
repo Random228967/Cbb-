@@ -1,0 +1,1 @@
+const b='https://random228967.github.io/Cbb-/'; for (const f of ['', 'sw.js']) { const r = await fetch(b + f + '?t=' + Date.now()); const t = await r.text(); console.log(f || 'index', r.status, (t.match(/data-build="([^"]+)"/) || [])[1] || (t.includes('deep-edge-shell') ? 'new sw' : 'old sw')); }
