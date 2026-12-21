@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T22:30:42.046Z",
+ "updated_at": "2026-12-21T22:42:18.287Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3648,6 +3648,40 @@
      "name": "FanDuel",
      "price": -106,
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636159372&selectionId=90729209"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|ed4c5282f50add2243a234ceedcd6f90|Ryan Rollins|Under|15.5|player_points": {
+   "placed_at": "2026-12-21T22:42:16.933Z",
+   "updated_at": "2026-12-21T22:42:16.933Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "ed4c5282f50add2243a234ceedcd6f90",
+    "game": "Milwaukee Bucks @ San Antonio Spurs",
+    "commence_time": "2026-12-22T01:10:00Z",
+    "player": "Ryan Rollins",
+    "team": "MIL",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 15.5,
+    "side": "Under",
+    "proj": 12,
+    "edge": 0.412,
+    "mine": {
+     "book": "fanatics",
+     "name": "Fanatics",
+     "price": -120,
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226227650%22%2C%22marketId%22%3A%22835785983%22%2C%22selectionId%22%3A%222051489236%22%7D%5D%7D",
+     "edge": 0.357
+    },
+    "best": {
+     "book": "williamhill_us",
+     "name": "Caesars",
+     "price": -110,
+     "link": "https://sportsbook.caesars.com/?selectionIds=2ff14db9-8750-3bf1-9293-1549af4fdb2e&dl=betslip"
     }
    },
    "stake_u": 0.75,
