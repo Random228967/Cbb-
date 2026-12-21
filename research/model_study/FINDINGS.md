@@ -254,3 +254,18 @@ Credits: research 0 (Sunday allowance of 150 not needed: nothing survived to a k
   completed at grading with observed wind (Open-Meteo past hours), final total and DK close -> forecast-vs-actual + total-move archive.
 - Latency map refresh (Dec 14-19): after a Pinnacle move, US books follow within 5 min 6-20% of the time; 43-86% never before tip
   (NCAAB); Caesars follows fastest (median 15 min). The money question (does that lag pay?) is I1: no, not after the vig.
+
+## Dec 20, 2026 — reconciliation of my real bets (I logged this; written in first person from here on)
+- I logged all 36 settled Dec 20 bets (19 won, 11 lost, 2 void, 4 parlays lost) and the 3 open FanDuel Monday bets to real_bets.json.
+  Net +$69.30: game bets 9-3 +$104.60; single props 10-8 with 2 voids +$16.70; parlays 0-4 -$52.00. Total staked $871.
+- I corrected my own earlier statements: (1) Delaware was a DraftKings moneyline +154 for $25 (lost), not the FanDuel -142 in the scanner
+  ledger, which you did not place; (2) Saint Louis was -30.5, not -29.5; (3) Duren was 7+ rebounds at DraftKings +116 (voided), not 6.5;
+  (4) Wiggins points was Fanatics -120, not -115; (5) Flemings was FanDuel -136. (6) My "1-1" game-bet count was wrong: it is 9-3.
+- I found the scanner missed several real bets: Virginia +3.5 ($45, won) and Virginia ML ($10 boosted, won) at Fanatics, and props on
+  Murphy, Vassell, Castle, Champagnie, Walsh, Burries, Ware and Dort. So the scanner's real-bet record covers only part of your betting.
+  The Dec 20 scanner tally (1-1 game bets) therefore understates your results. I am not changing the live scanner for this.
+- Parlays: 4 of 4 lost (-$52). The scanner does not track parlays; I am not recommending them either way.
+- Unit mismatch: the standing unit in our records is $20 (user, Dec 16); your export uses $25 per unit. I kept dollars in real_bets.json.
+- Duplicate: Utah Tech Over 166.5 was placed twice at FanDuel ($15 each); both won. Our ledger had both rows, which matches your bets.
+- Open for Monday (FanDuel): Lindenwood @ Kansas State Over 151.5 ($33), West Virginia -34.5 ($25), SE Louisiana @ NW State Under 135.5 ($25).
+  The scanner's Monday scans will not know about these; I will treat them as unreviewed until the next scan.
