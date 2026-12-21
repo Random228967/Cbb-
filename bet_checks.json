@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T04:17:36.615Z",
+ "updated_at": "2026-12-21T12:17:56.758Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3266,6 +3266,39 @@
    "matchup": "Lindenwood Lions @ Kansas State Wildcats",
    "commence_time": "2026-12-22T01:00:00.000Z",
    "pick_id": "ev_NCAAB_an298433_t_over"
+  },
+  "fp|cb8922b3ac0e004b0dbf29e5bf98509e|Nikola Vucevic|Under|8.5|player_rebounds": {
+   "placed_at": "2026-12-21T12:17:55.360Z",
+   "updated_at": "2026-12-21T12:17:55.360Z",
+   "row": {
+    "event_id": "cb8922b3ac0e004b0dbf29e5bf98509e",
+    "game": "Sacramento Kings @ Orlando Magic",
+    "commence_time": "2026-12-22T00:10:00Z",
+    "player": "Nikola Vucevic",
+    "team": "ORL",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 8.5,
+    "side": "Under",
+    "proj": 6,
+    "edge": 0.568,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -107,
+     "edge": 0.553,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399281721%232412983106_13L42648Q1-1958042016Q20"
+    },
+    "best": {
+     "book": "betmgm",
+     "name": "BetMGM",
+     "price": -105,
+     "link": "https://sports.{state}.betmgm.com/en/sports?options=6:53342-5162277-8776826&type=Single"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
   }
  }
 }
