@@ -3682,6 +3682,18 @@
           row('Gemini news check', !!S.geminiApiKey, 'Connected') + row('GitHub sync', !!S.githubPat, 'Connected');
         $('nuVer').textContent = BUILD_VERSION;
       }
+      // Dec 21: a game pick shows a button for each of the three books, with that book's price when we have it.
+      // The pick's own book uses its bet-slip link; the other two open the book's home page (no slip link is available for them).
+      function nuPickBookRow(x, pickTeam) {
+        var out = '';
+        ['draftkings', 'fanduel', 'fanatics'].forEach(function (k) {
+          var alt = ((x.alts || []).filter(function (a) { return a && a.book === k; })[0]) || null;
+          var price = k === x.book ? x.price : (alt && alt.price != null ? alt.price : null);
+          var href = (k === x.book && x.link) ? x.link : (NU_HOME[k] || '#');
+          out += '<a class="nu-big" style="flex:1;margin:0;min-height:48px;height:auto;padding:8px 4px;font-size:15px;text-align:center" data-copy="' + esc(pickTeam) + '" href="' + esc(safeHref(href)) + '" target="_blank" rel="noopener noreferrer">' + esc(nuBookName(k)) + ' ' + fmtOdds(price) + '</a>';
+        });
+        return out ? '<div style="display:flex;gap:8px">' + out + '</div>' : '';
+      }
       function nuOpenSheet(i) {
         var x = typeof i === 'object' ? i : nuList[i]; if (!x) return; nuSheetIdx = typeof i === 'object' ? -1 : i;
         // Dec 18 (user request): the button says the size to bet, e.g. "Make ½ bet ($10) on DraftKings".
@@ -3689,7 +3701,8 @@
         // Slip links (DraftKings, FanDuel, and Fanatics consume-betslip links) put the bet in the slip; a home-page link just opens the app.
         var slip = nuIsSlip(x.book, x.link);
         var teams = String(x.game || '').split(' @ '), pickTeam = /^(Over|Under) /.test(x.pick) ? (teams[1] || x.game) : String(x.pick).replace(/ ML$| to win$| [+-]\d+(\.\d+)?$/, '');
-        var main = slip
+        var three = nuPickBookRow(x, pickTeam);   // Dec 21 (user request): one button for each of DraftKings, FanDuel, Fanatics
+        var main = three ? three : slip
           ? '<a class="nu-big" href="' + esc(safeHref(x.link)) + '" target="_blank" rel="noopener noreferrer">Make ' + betWord + ' on ' + esc(bn) + ' <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>'
           : '<a class="nu-big" id="nuGoBook" data-copy="' + esc(pickTeam) + '" href="' + esc(safeHref(x.link || NU_HOME[x.book] || '#')) + '" target="_blank" rel="noopener noreferrer">Open ' + esc(bn) + ' · ' + betWord + ' · copies "' + esc(pickTeam) + '"</a>';
         var alts = (x.alts || []).filter(function (a) { return a && a.book !== x.book; }).map(function (a) {
