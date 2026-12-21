@@ -293,3 +293,26 @@ manual sessions ~113. To keep 3,000 at the ~Jan 13 reset we can spend ~250/day -
 - Dec 21 (later, user request): NBA props stay live as they are; every prop is now checked against Pinnacle (auto/pin_props.mjs, app v10.17.5, information
   only). First live scan: 20 of 224 rows matched; Pinnacle had 23 props, points only, so just 1 of 10 bet/wait props had a line. ~12 credits.
   Bug fixed: NFL prop rows went blank when a scan did not re-fetch the game.
+
+## Dec 21, 2026 — app bug audit (v10.17.6): I fixed 22 defects
+I audited index.html as a commercial app: 3 independent code reviews (one per third of the file) plus a headless-Chrome run at
+390 px with the real ledgers, a GitHub-rate-limit run, and before/after comparisons. Fixed (verified on screen):
+- FantasyPros "Your bets" counted a paper row at another line as your bet (Kevin Porter Jr. 2.5 vs your 3.5): 43-39 -> 43-38, +1.55u -> +2.55u.
+- A prop the book VOIDed came back as OPEN forever (Dylan Harper): 9 open -> 8. Header also printed units twice.
+- Real-money record counted open bets as staked and as voids: ROI +21% -> +23% ($4,241 -> $3,951 settled stakes); pending bets now
+  listed separately. My Dec 20 log used new type labels ("Props - Points") that split the by-type table; I normalised them.
+- If GitHub can't be reached and the phone has no saved copy, the app showed "0-0, no bets today" with no warning. It now shows a red
+  banner saying picks are NOT loaded.
+- Deep links (#nupick) could put any URL behind the "Make bet" button; links are now limited to sportsbook https hosts, and every
+  href in the app goes through an https check (blocks javascript: links).
+- iPhone zoom on the unit-size box + unbold buttons (invalid CSS font shorthand on 7 rules); bottom bar had 6 columns for 5 tabs.
+- "Scan now" said "Scan finished" on a failed or timed-out GitHub run, and matched runs by the phone clock; now checks the run's result.
+- Checkmark data (~100 KB) was re-parsed hundreds of times per render; now cached (cleared on every save).
+- "Copied" shown even when the copy failed; REVIEW props showed as "IN PLAY / PENDING"; small negatives showed as red "-0.0".
+- Classic app: phone-fallback scan lost its Stop button/timer; a re-logged deleted bet could vanish on reload; sync could overwrite a
+  GitHub Action's commit (now checks the file's hash before writing); storage pruning deleted old history from GitHub (now phone-only);
+  two Settings dropdowns didn't save; "Prob NaN%" on 346 rows; blank stake set $0; startup crash if storage is blocked; "Re-publish"
+  and "Copy app source" would ship a truncated app without push alerts (now refused).
+Not changed (flagged): the classic seed row "Villanova +10.5 LOSS" with note "58-65" conflicts with the score, but your sportsbook
+history also says Lost, so I left it; read-only mode (no token) can hit GitHub's 60/hour limit; a missing price defaults to -110 in
+the classic ledger math; manually-correcting an auto-grade can be undone by the next sync (classic only).
