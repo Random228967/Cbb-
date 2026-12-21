@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T12:18:43.482Z",
+ "updated_at": "2026-12-21T12:19:05.813Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3361,6 +3361,39 @@
      "name": "DraftKings",
      "price": -123,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA399281700%232412943481_13L42648Q1-23932598Q20"
+    }
+   },
+   "stake_u": 0.75,
+   "stake_usd": 20
+  },
+  "fp|ed4c5282f50add2243a234ceedcd6f90|Kel'el Ware|Under|13.5|player_points": {
+   "placed_at": "2026-12-21T12:19:04.432Z",
+   "updated_at": "2026-12-21T12:19:04.432Z",
+   "row": {
+    "event_id": "ed4c5282f50add2243a234ceedcd6f90",
+    "game": "Milwaukee Bucks @ San Antonio Spurs",
+    "commence_time": "2026-12-22T01:10:00Z",
+    "player": "Kel'el Ware",
+    "team": "MIL",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 13.5,
+    "side": "Under",
+    "proj": 10,
+    "edge": 0.487,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -116,
+     "edge": 0.418,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399285777%232412968227_13L42648Q1-148850323Q20"
+    },
+    "best": {
+     "book": "espnbet",
+     "name": "ESPN Bet",
+     "price": -105,
+     "link": "https://sportsbook.thescore.bet/?market_selection_id[0]=0ba3b0d1-4a5d-42b7-b175-605ab8552631&odds_numerator[0]=2&odds_denominator[0]=1"
     }
    },
    "stake_u": 0.75,
