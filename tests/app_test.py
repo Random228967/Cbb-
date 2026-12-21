@@ -1,0 +1,104 @@
+# App regression test (Dec 21 2026): drives index.html at iPhone size with mocked GitHub. Run before EVERY app release: python3 tests/app_test.py
+import json,sys,re,datetime as dt,copy,base64
+from playwright.sync_api import sync_playwright
+import os,subprocess,atexit,time
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
+os.makedirs('/tmp/t',exist_ok=True); _srv=subprocess.Popen([sys.executable,'-m','http.server','8124','-d',ROOT],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); atexit.register(_srv.kill); time.sleep(1); now=dt.datetime.now(dt.timezone.utc); iso=lambda m:(now+dt.timedelta(minutes=m)).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+def load(n): return json.load(open(ROOT+n))
+ok=0; bad=[]
+def check(name,c,info=''):
+    global ok
+    if c: ok+=1; print('PASS',name)
+    else: bad.append(name); print('FAIL',name,str(info)[:400])
+def evdata():
+    ev=load('ev_ledger.json'); base=[p for p in ev['picks'] if p.get('bet')][-1]
+    def mk(i,**k): 
+        p=copy.deepcopy(base); 
+        for x in('skip_alerted_at','edge_now','alert_failed','note','pin_clv_ev','clv_ev'): p.pop(x,None)
+        p.update(dict(pick_id=f'ev_NCAAB_test{i}_t_over',gid=f'test{i}',mk='t',market='total',side='over',selection=f'Over {140+i}.5',line=140+i+.5,league='NCAAB',matchup=f'Away{i} @ Home{i}',commence_time=iso(300),status='OPEN',bet=True,price=-110,slip_price=-110,book='fanduel',slip_link='https://sportsbook.fanduel.com/addToBetslip?marketId=1&selectionId=2',alerted_at=iso(-4),logged_at=iso(-5),pin_ev=.026,pin_close_fair=.5374,fair_p=.531,fair_src='consensus',ev=.0137,edge_at_alert=.026,stake_u=1,bet_kind='full',line_gap=1,snapshot={'fanduel':[140.5,-110,-110],'caesars':[141.5,-110,-110]},alt={})); p.update(k); return p
+    ev['picks']=[p for p in ev['picks'] if p['status']!='OPEN']+[mk(1),mk(2,pin_close_fair=.49),mk(3,commence_time=iso(-20)),mk(4,alert_failed='push: sent 0/1'),mk(5,alerted_at=iso(-40)),mk(6,skip_alerted_at=iso(-2),edge_now=-.1)]
+    ev['last_run']=iso(-1); return ev
+class App:
+    def __init__(s,pw,token='tok',mode='ok',fp=None,ls=None,persist=None):
+        s.b=pw.chromium.launch() if not persist else None
+        s.c=s.b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='allow'); s.mode=mode; s.puts=[]; s.fp=fp; s.err=[]; s.files={}
+        s.c.route(re.compile(r'https://(api\.github\.com|raw\.githubusercontent\.com)/.*'),s.gh); s.c.route(re.compile(r'https://fonts\..*'),lambda r:r.abort())
+        s.c.add_init_script("if(!localStorage.getItem('cbb_keys_v1')){localStorage.setItem('cbb_keys_v1',JSON.stringify({githubPat:%s}));%s}"%(json.dumps(token),ls or ''))
+        s.p=s.c.new_page(); s.p.on('pageerror',lambda e:s.err.append(str(e)))
+    def body(s,path):
+        if path in s.files: return s.files[path]
+        if path=='ev_ledger.json':
+            e=evdata(); e['last_run']=iso(-1 if s.mode!='deadscan' else -120); return json.dumps(e)
+        if path=='ev_pin_ledger.json': return json.dumps({'picks':[],'last_run':iso(-1 if s.mode!='deadscan' else -120)})
+        if path=='fp_today.json': return json.dumps(s.fp or load(path))
+        if path=='status/ev_scan.json': return json.dumps({'last_run':iso(-1 if s.mode!='deadscan' else -120)})
+        if path=='ev_pass_ledger.json' and s.mode=='deadscan': return json.dumps({'picks':[],'last_run':iso(-120)})
+        try: return open(ROOT+path).read()
+        except Exception: return None
+    def gh(s,r):
+        u=r.request.url; auth=r.request.headers.get('authorization')
+        if s.mode=='down': return r.abort()
+        raw=u.startswith('https://raw')
+        if raw: path=u.split('/main/')[-1].split('/odds-data/')[-1]
+        elif '/contents/' in u: path=u.split('/contents/')[1].split('?')[0]
+        else: return r.fulfill(status=200,json={'workflow_runs':[]})
+        if not raw and s.mode=='401' : return r.fulfill(status=401,json={'message':'Bad credentials'})
+        if not raw and s.mode=='403': return r.fulfill(status=403,json={'message':'rate limit'})
+        if r.request.method=='PUT':
+            s.puts.append((path,json.loads(base64.b64decode(json.loads(r.request.post_data)['content'])) if path.endswith('json') else None)); return r.fulfill(status=200,json={'commit':{'sha':'abc'},'content':{'sha':'n'}})
+        t=s.body(path)
+        if t is None: return r.fulfill(status=404,json={})
+        if raw or 'raw' in (r.request.headers.get('accept') or ''): return r.fulfill(status=200,body=t)
+        if s.mode=='emptychecks' and path=='bet_checks.json': return r.fulfill(status=200,json={'sha':'x','content':''})
+        return r.fulfill(status=200,json={'sha':'x','content':base64.b64encode(t.encode()).decode()})
+    def go(s,w=3500): s.p.goto('http://127.0.0.1:8124/index.html'); s.p.wait_for_timeout(w); return s
+    def tab(s,v): s.p.click(f'[data-nu="{v}"]'); s.p.wait_for_timeout(400)
+    def txt(s,sel): return s.p.inner_text(sel)
+    def close(s): s.b.close()
+FP=load('fp_today.json')
+def fpdata():
+    d=copy.deepcopy(FP); R=[r for r in d['rows'] if r.get('mine')]; base=copy.deepcopy(R[0]); rows=[]
+    def mk(n,**k):
+        r=copy.deepcopy(base); r.update(dict(player=n,event_id='E'+n[:2],mk='player_points',stat='points',side='Over',line=14.5,proj=22,gap=.5,minutes=32,n_books=6,p_model=.8,p_market=.5,edge=.5,commence_time=iso(300),bet_state='now',play_now=True,stake='$20',priced_at=iso(-10),bet_now_at=iso(-10),mine=dict(book='draftkings',name='DraftKings',price=-110,edge=.5,link='https://sportsbook.draftkings.com/?outcomes=1'),best=dict(book='betmgm',name='BetMGM',price=-105),books3={'draftkings':{'price':-110,'link':'https://sportsbook.draftkings.com/?outcomes=1'},'fanduel':{'price':-118,'link':'https://sportsbook.fanduel.com/addToBetslip?marketId=1&selectionId=2'}},pin=None)); r.pop('wait_reason',None); r.pop('checked_live',None); r.update(k); return r
+    d['rows']=[mk('Fresh Guy'),mk('Stale Guy',priced_at=iso(-200)),mk('Started Guy',commence_time=iso(-15)),mk('Waiting Guy',bet_state='wait',play_now=False,wait_reason='X questionable')]; d['generated_at']=iso(-5); d['alert_error']=None; return d
+with sync_playwright() as pw:
+    print('--- normal'); a=App(pw,fp=fpdata()).go(); t=a.txt('#nuPicks'); a.p.screenshot(path='/tmp/t/picks.png',full_page=False)
+    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.18.0')
+    cards=a.p.eval_on_selector_all('#nuPicks > article','e=>e.map(x=>x.innerText)')
+    c=lambda n: next((x for x in cards if f'Over {140+n}.5' in x),'')
+    check('fresh 2.6% college bet is not called moved','moved' not in c(1),c(1)); check('break-even shown','Break-even price: -113' in c(1),c(1))
+    check('moved bet says skip','Skip it' in c(2),c(2)); check('started bet has no make-bet button','Make ' not in c(3),c(3)); check('old signal warned','ago. Fewer than half' in c(5),c(5)); check('skip-text bet shows skip','Skip it' in c(6),c(6))
+    check('undelivered alert banner','did not reach your phone' in a.txt('#nuNote'),a.txt('#nuNote')); check('count',a.txt('#nuCount').startswith('3 to bet'),a.txt('#nuCount'))
+    y=a.p.evaluate("document.querySelector('#nuPicks article').getBoundingClientRect().top"); check('first bet is visible without scrolling',y<420,y)
+    # sheet
+    a.p.locator('#nuPicks > article',has_text='Over 142.5').locator('[data-nu-open]').click(); a.p.wait_for_timeout(300); check('sheet shows skip warning','Skip it' in a.txt('#nuSheet'),a.txt('#nuSheet')); a.p.keyboard.press('Escape'); check('escape closes sheet',not a.p.evaluate("document.body.classList.contains('nu-open')"))
+    # exclusive ticks
+    k='ev|NCAAB_test1_t_over'; box=lambda f:a.p.locator(f'[data-nu-check="{f}"][data-nu-key="{k}"]')
+    box('placed_at').check(); a.p.wait_for_timeout(200); box('missing_at').check(); a.p.wait_for_timeout(300); st=a.p.evaluate("JSON.parse(localStorage.nu_checks)['%s']"%k); check('placed and missing never both',bool(st['missing_at']) and not st['placed_at'],st)
+    a.p.wait_for_timeout(2500); pt=[x for x in a.puts if x[0]=='bet_checks.json']; check('ticks saved with all earlier ticks',pt and len(pt[-1][1]['checks'])>=136,len(pt))
+    # open section survives refresh
+    a.p.evaluate("document.querySelector('#nuTestDetails') && (document.querySelector('#nuTestDetails').open=true)")
+    # props
+    a.tab('nuVFp'); f=a.txt('#nuFpBody'); a.p.evaluate("document.querySelector('#nuFpBody article').scrollIntoView()"); a.p.screenshot(path='/tmp/t/props.png'); mk=f.split('Waiting for the injury')[0]
+    check('started prop is gone','Started Guy' not in f); check('fresh prop offered','Fresh Guy' in mk); h=a.p.evaluate("document.querySelector('#nuFpBody article .nu-meta').getBoundingClientRect().height"); check('prop heading not squeezed',h<110,h); check('stale price flagged','Price is 3 h' in mk,mk[:600]); check('fresh price age','Price checked' in mk)
+    card=a.p.locator('#nuFpBody article',has_text='Fresh Guy'); a.c.on('page',lambda p:p.close()); card.locator('[data-fp-book="fanduel"]').click(); a.p.wait_for_timeout(300); card.locator('[data-fp-bet]').check(); a.p.wait_for_timeout(300)
+    row=[v for kk,v in a.p.evaluate('JSON.parse(localStorage.nu_checks)').items() if 'Fresh Guy' in kk][0]['row']; check('records the book you tapped',row['mine']['book']=='fanduel' and row['mine']['price']==-118,row['mine'])
+    f=a.txt('#nuFpBody'); check('ticked prop leaves bets to make','Fresh Guy' not in f.split('Waiting for the injury')[0].split('Bets you made')[0],f[:300])
+    a.p.evaluate("document.querySelectorAll('#nuFpBody details').forEach(d=>d.open=true)"); a.p.locator('#nuFpBody article',has_text='Fresh Guy').locator('[data-fp-bet]').uncheck(); a.p.wait_for_timeout(300); check('un-tick works right away','Fresh Guy' in a.txt('#nuFpBody').split('Waiting for the injury')[0])
+    n=a.p.evaluate("document.querySelectorAll('#nuFpBody details[open]').length"); check('opened sections stay open after redraw',n>=2,n)
+    for v in('nuVResults','nuVBonus','nuVSettings','nuVPicks'): 
+        a.tab(v); w=a.p.evaluate('document.documentElement.scrollWidth'); check(v+' no sideways scroll, has content',w<=391 and len(a.txt('#'+v))>40,w)
+    check('still no page errors',not a.err,a.err)
+    # offline
+    a.p.wait_for_timeout(800); a.mode='down'; a.c.set_offline(True); a.p.goto('http://127.0.0.1:8124/index.html'); a.p.wait_for_timeout(3500); check('opens offline with bets','Over 141.5' in a.txt('#nuPicks')); a.tab('nuVFp'); check('props available offline','Stale Guy' in a.txt('#nuFpBody')); check('offline warned','reach GitHub' in a.txt('#nuErrBar'),a.txt('#nuErrBar')); a.close()
+    print('--- token refused'); a=App(pw,mode='401').go(); check('401: picks still load','Over 141.5' in a.txt('#nuPicks')); check('401: told why','token was refused' in a.txt('#nuNote'),a.txt('#nuNote')); check('401: never writes ledger',not a.puts); a.close()
+    a=App(pw,mode='403').go(); check('rate limit: picks still load','Over 141.5' in a.txt('#nuPicks')); check('rate limit: token not blamed','token' not in a.txt('#nuNote')); a.close()
+    a=App(pw,mode='deadscan').go(); check('dead scanner warned','has not run for 1' in a.txt('#nuNote')); a.close()
+    print('--- unreadable checkmark file'); a=App(pw,mode='emptychecks').go(); a.p.locator('[data-nu-check="placed_at"]').first.check(); a.p.wait_for_timeout(7000); check('unreadable file is never overwritten',not [x for x in a.puts if x[0]=='bet_checks.json'],a.puts); a.close()
+    print('--- +EV off'); a=App(pw,ls="localStorage.setItem('cbb_settings_v8',JSON.stringify({evMode:0,githubRepo:'Random228967/Cbb-'}))",fp=fpdata()).go(); a.tab('nuVFp'); check('props load with +EV off','Fresh Guy' in a.txt('#nuFpBody'),a.txt('#nuFpBody')[:100]); a.close()
+    print('--- alert link'); a=App(pw); d=dict(s='Over 142.5',g='A @ B',l='NCAAB',t=iso(300),p=-110,b='fanduel',f=.53,e=2.6,su=1,k='NCAAB_test2_t_over',u='https://evil.example.com/x',ln=142.5,a=[]); h=base64.b64encode(json.dumps(d).encode()).decode().replace('+','-').replace('/','_').rstrip('=')
+    a.p.goto('http://127.0.0.1:8124/index.html#nupick='+h); a.p.wait_for_timeout(3500); t=a.txt('#nuSheet'); check('alert sheet updates to skip when line moved','Skip it' in t,t); check('no foreign link',"evil" not in a.p.inner_html('#nuSheet')); a.close()
+    print('--- real data, real clock'); a=App(pw); a.files={'ev_ledger.json':open(ROOT+'ev_ledger.json').read(),'ev_pin_ledger.json':open(ROOT+'ev_pin_ledger.json').read()}; a.go(); a.p.screenshot(path='/tmp/t/real.png'); print(a.txt('#nuNote')[:200],'|',a.txt('#nuCount'),'|',a.txt('.nu-rec')[:260].replace('\n',' ')); a.tab('nuVFp'); a.p.screenshot(path='/tmp/t/realfp.png'); print(a.txt('#nuFpRec')[:120].replace('\n',' ')); check('real data no errors',not a.err,a.err)
+    ms=a.p.evaluate("(()=>{const t=performance.now();for(let i=0;i<5;i++)document.dispatchEvent(new Event('visibilitychange'));return (performance.now()-t)/5})()"); print('  redraw ms',round(ms,1)); a.close()
+print('\nPASSED',ok,'FAILED',bad)
+sys.exit(1 if bad else 0)

@@ -157,6 +157,9 @@ Dec 14 (3rd): own score-model lines vs Pinnacle/DK/close and as an AGREE filter 
 Dec 15: multi-book AGREE (too rare), favorite-spread -> ML carry-over (too few cases). Bug (not an edge): constant-slope translation across 0.
 
 ## Tools
+- BEFORE ANY APP RELEASE: python3 tests/app_test.py (43 checks, needs Playwright; must print FAILED []). Scanner scenarios: tests/scanner_mock.mjs.
+  Other sessions also edit index.html: git pull and read `git log -- index.html` right before editing and before pushing.
+- Prefer clv_recheck.py over pin_clv_ev for picks before Dec 21 (frozen closes after feed switches / late games, fixed Dec 21).
 - Gemini: auto/gemini.mjs via probe (default gemini-3.8-flash). Pro model id = gemini-pro-latest (gemini-3.8-pro does not exist; args=list shows ids). Good critic (caught opener-timing leakage).
 - Other AIs: auto/ai_models.mjs via probe, OpenRouter free (`all` = up to 4 labs). Dec 14: nemotron-3-ultra and meta/muse-ember answered
   (muse flagged a duplicate-row issue worth checking: real in the raw file, no effect on bets); gemma-4 rate-limited; recursive/flint hung

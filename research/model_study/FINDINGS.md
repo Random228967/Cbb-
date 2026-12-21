@@ -316,3 +316,22 @@ I audited index.html as a commercial app: 3 independent code reviews (one per th
 Not changed (flagged): the classic seed row "Villanova +10.5 LOSS" with note "58-65" conflicts with the score, but your sportsbook
 history also says Lost, so I left it; read-only mode (no token) can hit GitHub's 60/hour limit; a missing price defaults to -110 in
 the classic ledger math; manually-correcting an auto-grade can be undone by the next sync (classic only).
+
+## Dec 21, 2026 — commercial-grade review (app v10.18.0 + scanner/prop jobs)
+Built on the other session's v10.17.6 audit. Independent reviewer + offline reproduction of the scanner; app driven at 390 px (43 checks, tests/app_test.py).
+Scanner / jobs (deployed 8:22 AM ET, window restarted):
+- Undelivered alerts were logged as sent and never retried (ntfy off, web push only). Now retried while the edge lasts; app shows a banner. Wind/goalie
+  alerts still went to ntfy only -> app push. A re-subscribed phone works at once (was up to 5.5 h).
+- Bets could alert on an old Pinnacle price after a > 3 pt move or a pulled market; 'Skip it' was never sent for > 3 pt moves. Both fixed.
+- A feed switch could alert both sides of a game or the same bet twice; and could drop late games (Dec 18 from 9:40 PM, Dec 20 from 9:30 PM ET).
+- One bad Odds API reply (or the monthly reset) could lock out all live checks for good. The daily live-check cap never bound.
+- Props: BET NOW alerts went out on 3.5-hour-old prices (Dec 20: Wiggins, Sabonis, Graves) -> price must be < 60 min old; a prop the books pulled
+  stayed BET NOW; one network error skipped the rest of the slate; bet rows beyond the top 60 could vanish.
+- Real bets are never auto-voided; stuck games are graded from the other feed; an empty GitHub reply can't be saved as an empty ledger.
+App v10.18.0: bets first, records underneath; break-even price and signal age on every bet; 'moved' used 3% though college alerts start at 2.5%;
+the bet sheet shows skip warnings and updates itself; started props are removed; prop price age; 'I made this bet' saves the book you tapped;
+placed/not-there exclusive; un-tick works at once; expired token or rate limit falls back to the public copy with a notice; notices for undelivered
+alerts, alerts off, stale prices, stopped scanner; opens offline; checkmark file can't be overwritten from an unreadable copy; +EV off no longer blanks
+props; update check asks the live site; problem report in Settings; redraws only on change (open sections stay open).
+CLV records before Dec 21 for late West Coast games and feed-switch picks (e.g. Campbell +34.5, Pacific U136.5) used frozen Pinnacle closes; use
+clv_recheck.py numbers, not pin_clv_ev, for those.
