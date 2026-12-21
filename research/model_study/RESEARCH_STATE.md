@@ -53,6 +53,7 @@ Dec 21: NBA props have no measurable edge (J1, prop CLV) -> P3 proposed; Pinnacl
   at the same rules and stakes. DO NOT re-propose pausing without materially new data. Built the same day: auto/pin_props.mjs; fp_tab adds
   r.pin {line, over, under, fair, ev, lim, at} to every NBA/NFL prop row (information only, never blocks), saves it on logged picks (pin / pin_first),
   records pin_close in MODE=close; app v10.17.5 shows it on each card; the push says how many are > 7% worse than Pinnacle.
+  COVERAGE is thin (Dec 21 8 AM: points only, 23 props, 1 of 10 bet props). Report coverage daily.
   Each run: report daily_status 'fp pin price' and 'PROP PRICE vs close, Pinnacle' lines. At n >= 30 per group compare them; a filter needs his yes.
   P3 evidence for reference: 108 graded won 50.9% vs market 51.5%; placed price vs no-vig US close -3.7% ±1.4 (n=36); J8 hint at 10-35% gaps.
 

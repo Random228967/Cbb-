@@ -289,3 +289,7 @@ manual sessions ~113. To keep 3,000 at the ~Jan 13 reset we can spend ~250/day -
 - GAME BETS: no filter beats the current rule. 25-ALERT RULE 21/25 at -1.6% -> can trigger within a day or two.
 - WIND: first 8 games of forecast-vs-observed (forecast 2-3 h before kickoff): see wind_obs; mean error under 2 mph, no game reached the wind rule.
 - Settings changed Dec 20 in a live session, now recorded in RESEARCH_STATE: college spreads paper-only, AGREE Pinnacle minimum 2.5%.
+
+- Dec 21 (later, user request): NBA props stay live as they are; every prop is now checked against Pinnacle (auto/pin_props.mjs, app v10.17.5, information
+  only). First live scan: 20 of 224 rows matched; Pinnacle had 23 props, points only, so just 1 of 10 bet/wait props had a line. ~12 credits.
+  Bug fixed: NFL prop rows went blank when a scan did not re-fetch the game.

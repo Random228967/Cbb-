@@ -318,6 +318,10 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
       }
     }
   }
+  {   // Dec 21 fix: NFL rows from an earlier scan stay until kickoff when this scan didn't re-fetch that game (outside the hour window or credit cap reached); before, the list went blank
+    const got = new Set(nflRows.map((r) => r.event_id));
+    for (const r of read('fp_today.json', {}).nfl_rows || []) if (!got.has(r.event_id) && new Date(r.commence_time).getTime() > Date.now()) nflRows.push(r);
+  }
   if (nflRows.length) try { const PP = await pinProps('NFL', cn); if (PP.ok) for (const r of nflRows) r.pin = pinCheck(r, PP, cn); } catch (e) { console.log('pinnacle check NFL error', String(e).slice(0, 100)); }
   nflRows.sort((a, b) => (b.in_depth - a.in_depth) || (b.rel - a.rel));
   {   // log the biggest disagreements between the 10 most accurate analysts and everyone
