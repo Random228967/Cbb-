@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T12:19:54.327Z",
+ "updated_at": "2026-12-21T12:33:57.140Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3464,6 +3464,18 @@
    },
    "stake_u": 0.75,
    "stake_usd": 20
+  },
+  "ev|NCAAB_an298439_t_over": {
+   "placed_at": "2026-12-21T12:33:55.744Z",
+   "updated_at": "2026-12-21T12:33:55.744Z",
+   "selection": "Over 151.5",
+   "book": "fanduel",
+   "price": -110,
+   "line": 151.5,
+   "league": "NCAAB",
+   "matchup": "Northern Illinois Huskies @ Arizona Wildcats",
+   "commence_time": "2026-12-22T02:00:00.000Z",
+   "pick_id": "ev_NCAAB_an298439_t_over"
   }
  }
 }
