@@ -149,9 +149,14 @@
      600
     ]
    },
-   "status": "OPEN",
-   "pnl": 0,
-   "logged_at": "2026-12-19T01:38:42.734Z"
+   "status": "LOSS",
+   "pnl": -1,
+   "logged_at": "2026-12-19T01:38:42.734Z",
+   "score": "3-2",
+   "graded_at": "2026-12-21T09:27:30.956Z",
+   "pin_close_p": 0.1331,
+   "pin_close_at": "2026-12-20T16:29:10.930Z",
+   "pin_clv_ev": -0.0016
   },
   {
    "pick_id": "soc_e659a79df5633ddadf312a6330fbc67b_away_fanduel",
@@ -222,9 +227,14 @@
      849
     ]
    },
-   "status": "OPEN",
-   "pnl": 0,
-   "logged_at": "2026-12-19T16:06:23.081Z"
+   "status": "LOSS",
+   "pnl": -1,
+   "logged_at": "2026-12-19T16:06:23.081Z",
+   "score": "4-0",
+   "graded_at": "2026-12-21T09:27:31.524Z",
+   "pin_close_p": 0.0907,
+   "pin_close_at": "2026-12-20T13:56:43.425Z",
+   "pin_clv_ev": -0.0927
   }
  ],
  "credits": {
@@ -236,5 +246,5 @@
   "2026-12-19": 2,
   "2026-12-20": 2
  },
- "last_run": "2026-12-21T02:01:47.396Z"
+ "last_run": "2026-12-21T09:27:31.525Z"
 }
