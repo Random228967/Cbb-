@@ -88,6 +88,9 @@ Dec 22: credit caps cut (4,356 left); fp-tab save bug fixed (3 runs lost); NFL w
 - Dec 22 step 5b: NO strategy change proposed (no group n >= 30 beats the current rule on holdout CLV). Advice: attempt bets within ~5 min (fill 12/12 vs 25/34 later).
 
 ## Open threads (pick up here)
+0000a. W2 OUR WOMEN'S MODEL, PAPER TEST LIVE Dec 22 (user asked for it): auto/ncaaw_model.py + ncaaw-model.yml (every 30 min, free) -> ncaaw_model.json. Passed its backtest at the OPEN (57.6%, n=585), worth ~0 at 1.5-2
+    pts worse. Decided by the 7:30 AM line. Each run: report record, share of lines unchanged from open at 7:30, average move. Pre-registered read in the file header (stop at 50 if move <= 0; read at 100). Code research/ncaaw/.
+    Do not tell him to bet model-only picks before that read. Friend's picks: he bets first, before 8 AM; user pastes them in chat, never publish them before tip.
 0000. TOP LEAD, W1 WOMEN'S COLLEGE SPREADS (Dec 22): user's own NCAAW picks beat the close 34-0-6, +2.9 pts (n=40, 28-12). Blind 15+ favorites at the open failed the every-season bar. SOURCE (user, Dec 22): the picks come from a friend's own model, not the user or the app. NEXT: log every pick with time received, number then, number bet; keep skipped ones too;
     paper test (free, needs his OK): log DraftKings NCAAW opens and moves, big favorites of ranked teams, bet number = open and +1h/+3h, judge on the close, n >= 100. FINDINGS Dec 22 real-money section.
 000. RANKED NBA EXPERTS (user idea, Dec 22) - DONE, see E1/E3/E4 in EXPLORATION_LOG. FantasyPros has no per-expert NBA projections (in-house numbers; ranked 20th of 21 by DailyOverlay 2025-26).

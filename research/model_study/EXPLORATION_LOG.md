@@ -748,3 +748,8 @@ Tune parameters (carry-over, update speed, margin cap, home edge) ONLY on 2023-2
 T1 copy test: on his ~40 picks, does the model (rating line vs the number bet) take his side? Compare with how often it takes the favorite in ALL lined 2026-27 games (base rate), since he mostly bets favorites.
 T2 edge test: bet the model's side at the OPENING spread when it differs by >= 3 points (primary; 5 and 7 also shown). PASS = > 52.4% AND average line move toward us > 0 in BOTH 2025-26 and 2026-27, pooled
 90% interval above 52.4%, AND better than blindly betting the favorite in the same games. Closes that moved > 12 points are dropped as corrupted. Outcomes of 2026-27 big favorites were already seen in W1 -> the baseline matters.
+W2 RESULT (Dec 22): T1 our model takes the friend's side on 29 of 37 games at the number bet (24 by 3+); base rate for favorites 63-64% -> similar view, not a copy (40 picks cannot identify his formula).
+T2 PASS on the written rule: 3+ pts off the OPEN: 2025-26 197-145, 2026-27 140-103, both 57.6%, pooled [54.2,61.0]; move +1.8 pts, 336 for / 80 against. Vs blind favorite same games 55.9% (gap not significant).
+KILL-CHECK, number got: open +10.0% ROI; 0.5 worse +8.4%; 1 worse +5.4%; 1.5 worse +1.6%; 2 worse -2.2%; halfway to close +3.8%; close 0.0%. Favorites at 1.5 worse 55.1% [50.5,59.5]; underdogs 48.7%.
+Nearby parameter settings: 51.4%-56.0% at the open -> the exact 57.6% is likely flattering. Model adds nothing beyond the close (weight 0.09 +-0.12), 0.34 +-0.10 beyond the open.
+AIs: Gemini Pro (open may be unbettable; test the 8 AM line = decisive), Gemma 4 (open timestamps; favorite bias), Nemotron (look-ahead through tuning: checked, WRONG, parameters used only 2023-25). Tally ~265.
