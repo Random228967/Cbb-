@@ -624,3 +624,9 @@ Hypothesis: DK/FD/Fanatics NBA props that are off the other books' prices OR lin
 EXPLORE on Oct 20 - Nov 21, CHECK on Nov 22 - Dec 12, CONFIRM once on Jan 5 - Apr 12 (untouched). Grid: min edge 2/3/5/8%, same line vs different line, book, stat, side, hours to tip,
 reference = all others / Pinnacle / each single book. Every cell counts as a look. A cell goes to CONFIRM only if n >= 100, ROI > 0 in BOTH explore and check, and value vs the
 same-line close > 0. At most 3 cells may be taken to CONFIRM.
+
+S5 result on Oct 20 - Dec 12 (38 looks; tally ~197). FROZEN for the one-shot CONFIRM on Jan 5 - Apr 12 (Dec 22, 12:10 AM, before any of those games were scored). Bet = first snapshot
+10 h to 30 min before tip, our book's main line, price 1.40-4.00, 3+ other books, fair = median implied average of the other books moved to our line (price_search.py unchanged).
+- C2 PRIMARY: edge 5%+ (explore+check n=976, ROI +8.7% [+4.0,+13.4], vs close +5.1%).  C1: same and our line 1+ better than the median (n=606, +9.5% [+3.8,+15.4], +6.1%).
+- C3: edge 8%+ (n=316, +14.7% [+5.8,+23.4], +10.1%).
+PASS = C2 ROI 90% by-game interval above 0 and vs close > +2%. Then S6: minute-by-minute replay (how long the price lasted; bet 1/3/5/10 min after it appears).
