@@ -681,3 +681,10 @@ if locked profit >= 1%, still there at the next snapshot, happens >= 3 times a w
 Results (Dec 22): D22a no difference (drop +0.6% vs keep +0.7% power CLV, n=40/45) -> power no-vig is a measurement fix, not a filter. D22b fast ticks CLV -1.2% (n=12) vs
 +0.2% at 15-60 min -> hypothesis FAILS on CLV (n<30); fill is better when fast (12/12 vs 25/34). D22c BetRivers FAIL (power + verified: train -0.9%, holdout +0.5% [-1.1,+2.0]).
 AI critiques logged in FINDINGS. Looks today: 3 + 4 split checks. Running tally ~222, 0 new bettable edges since the AGREE rule.
+
+## Dec 22, 2026 (6:15 AM): S3 college AGREE replay, read once (1,459 games)
+- PRIMARY totals+ML, 3 min: n=182, +3.3% vs Pinnacle's close [+2.5,+4.1], 87-93, ROI +3.1% [-10.8,+16.9] -> meets the frozen PASS line, but NOT ACCEPTED: failed a data check made after the read.
+- Why: vendor prices look frozen (median "life" 347 min; ~130 of 182 unchanged to the end). Against our own ticks Dec 14-20 (looser gaps, 1.5%/0%): our book's price confirmed 3 min later 45 of 62, midway
+  through its life only 26 of 62. Confirmed ones under the live rule: n=10, +1.1% [-2.6,+4.8]. Moneylines also use proportional no-vig, which flatters underdogs ~2 pts.
+- Real alerts are the better evidence: 27 verified, true-close CLV -1.5%. AGREE stays paused. OddsPapi college history must not be used for price availability.
+- The same frozen-price risk applies to the S8 prop lead (vendor data too): judge it only on the live gap test.

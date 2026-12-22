@@ -14,6 +14,8 @@ Dec 22: credit caps cut (4,356 left); fp-tab save bug fixed (3 runs lost); NFL w
 - ASKED THE USER Dec 22: (1) make NBA props paper-only (frees ~55/day; S1/S2 say no edge), or (2) keep them and accept no live checks/prop prices ~Jan 2-13, or (3) allow below 3,000.
   Until he answers, nothing live changed. Re-read credits each run (daily_status CREDIT PACE).
 
+## Overnight results (Dec 22): S3 AGREE replay not accepted (frozen vendor prices), AGREE stays paused; S8 prop gaps + S9 locks = paper only (gap_ledger.json); only backtest that holds up = BOOSTS (B1/B2).
+
 ## Quick start each run
 - `python3 research/model_study/results_breakdown.py` (step 5b: every group n/win/units/true-close CLV ±90% + 9-filter time holdout).
 - `python3 research/model_study/daily_status.py` (repo root; needs /tmp/od for the true-close CLV lines) = record, ROI ±90% CI, CLV vs Pinnacle close, stuck picks, credits, for every ledger.
@@ -83,8 +85,6 @@ Dec 22: credit caps cut (4,356 left); fp-tab save bug fixed (3 runs lost); NFL w
 - S3 college AGREE replay: reading rule = read ONCE at 6:15 AM ET Dec 22 or when the job ends (cbb_replay_score.py on /tmp/sp/papi_cbb). NOT read by the Dec 22 4:55 run
   (finished before 6:15). Next run: check FINDINGS for the read; if absent, read it once per the rule and log.
 - POWER NO-VIG (pending since Dec 21 night): D22a says it changes reported dog EV/CLV (~2 pts) but not which picks are better. Still proposed as a measurement fix before AGREE resumes.
-- IN PROGRESS OVERNIGHT Dec 21-22 by the interactive session (do NOT duplicate or start OddsPapi jobs in the 4:55 AM run): S2 Jan-Apr prop confirmation, S3 college AGREE backtest
-  on OddsPapi history, S4 injury-speed backtest (archived NBA injury PDFs + prop history). User allowed free overnight work, low API credits, no live strategy changes.
 - Dec 22 step 5b: NO strategy change proposed (no group n >= 30 beats the current rule on holdout CLV). Advice: attempt bets within ~5 min (fill 12/12 vs 25/34 later).
 
 ## Open threads (pick up here)

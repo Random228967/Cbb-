@@ -401,3 +401,10 @@ NEW (0 credits): D22a power no-vig on live ML picks: picks that fall below 2.5% 
 AI red team: Gemini 3.8 Flash (power is fine; n=68 underpowered, not proof of no edge; deep links + pre-funded accounts for fills) and Nemotron 3 Ultra (check full log loss / Shin,
   not one bucket; survivorship in 'verified' -> checked: unverified rows are the phantom ones; negative CLV with a winning record = red flag). Gemma 4 / Intellect 4 rate-limited.
 CREDITS used Dec 21: ~178 normal + 3,990 history pull. This run: 0.
+
+## Dec 22, 2026 (6:15 AM): S3 college AGREE replay, read once (1,459 games)
+- PRIMARY totals+ML, 3 min: n=182, +3.3% vs Pinnacle's close [+2.5,+4.1], 87-93, ROI +3.1% [-10.8,+16.9] -> meets the frozen PASS line, but NOT ACCEPTED: failed a data check made after the read.
+- Why: vendor prices look frozen (median "life" 347 min; ~130 of 182 unchanged to the end). Against our own ticks Dec 14-20 (looser gaps, 1.5%/0%): our book's price confirmed 3 min later 45 of 62, midway
+  through its life only 26 of 62. Confirmed ones under the live rule: n=10, +1.1% [-2.6,+4.8]. Moneylines also use proportional no-vig, which flatters underdogs ~2 pts.
+- Real alerts are the better evidence: 27 verified, true-close CLV -1.5%. AGREE stays paused. OddsPapi college history must not be used for price availability.
+- The same frozen-price risk applies to the S8 prop lead (vendor data too): judge it only on the live gap test.
