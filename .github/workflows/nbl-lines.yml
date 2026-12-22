@@ -1,0 +1,28 @@
+# PAPER TEST ONLY (Dec 22 2026, user request): record Australia NBL totals. No bets, no alerts. About 5-8 Odds API credits a day.
+name: NBL lines (paper)
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch: {}
+  push:
+    paths: ['auto/nbl_lines.mjs', '.github/workflows/nbl-lines.yml']
+permissions: { contents: write }
+concurrency: { group: nbl-lines, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - run: node auto/nbl_lines.mjs
+        env: { ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}' }
+      - run: |
+          git config user.name "nbl-lines" && git config user.email "actions@users.noreply.github.com"
+          cp nbl_lines.json /tmp/nbl.json
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/nbl.json nbl_lines.json && git add nbl_lines.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "NBL lines (paper)" && git push -q origin HEAD:main && exit 0; sleep $((RANDOM % 15 + 4))
+          done
+          echo "::error::nbl_lines.json not saved"; exit 1
