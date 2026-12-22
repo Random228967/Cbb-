@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.20.0">
+<html lang="en" data-build="v10.21.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.20.0</title>
+  <title>CBB Deep Edge Engine — Build v10.21.0</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -244,6 +244,7 @@
         <div><div class="nu-k">Beat close</div><div class="nu-v" id="nuClv">—</div></div>
         <div class="nu-sub" id="nuTestLine" style="grid-column:1/-1;font-size:15px">300-pick test</div>
       </div>
+      <div id="nuMeac" style="margin:18px 20px 100px"></div>
     </section>
     <section class="nu-view" id="nuVResults">
       <div class="nu-sec" style="padding-top:4px"><h2>Results</h2></div>
@@ -303,7 +304,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.20.0</span>
+        <span class="badge-build" id="buildBadge">v10.21.0</span>
       </div>
     </div>
   </header>
@@ -379,7 +380,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.20.0';
+      var BUILD_VERSION = 'v10.21.0';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1743,12 +1744,12 @@
         [d && d.rows, d && d.nfl_rows, d && d.picks].forEach(function (L) { if (Array.isArray(L)) L.forEach(function (r) { if (!r) return; F.forEach(function (f) { if (typeof r[f] === 'string') { var n = Number(r[f]); r[f] = r[f].trim() !== '' && isFinite(n) ? n : null; } }); if (r.one_off) r.one_off.stake = Number(r.one_off.stake) || 0; }); });
         return d;
       }
-      var NU_KEEP = { 'fp_today.json': 'nuFp', 'fp_ledger.json': 'nuFpLed', 'live_tests_ledger.json': 'nuLive', 'bonus_today.json': 'nuBonus', 'real_bets.json': 'nuReal', 'deriv_ledger.json': 'nuDeriv', 'props_ledger.json': 'nuProps', };
+      var NU_KEEP = { 'fp_today.json': 'nuFp', 'fp_ledger.json': 'nuFpLed', 'live_tests_ledger.json': 'nuLive', 'bonus_today.json': 'nuBonus', 'real_bets.json': 'nuReal', 'deriv_ledger.json': 'nuDeriv', 'props_ledger.json': 'nuProps', 'meac_ledger.json': 'nuMeac' };
       function nuKeep(name, obj) { try { if (window.caches && NU_KEEP[name]) caches.open('deep-edge-data').then(function (c) { return c.put('./kept/' + name, new Response(JSON.stringify(obj), { headers: { 'content-type': 'application/json' } })); }).catch(function () {}); } catch (e) {} }
       async function nuKeepLoad() {   // v10.18: props, bonuses and results show right away (and offline); fresh data replaces them
         if (!window.caches) return; var got = 0;
         try { var c = await caches.open('deep-edge-data'); await Promise.all(Object.keys(NU_KEEP).map(async function (n) { var r = await c.match('./kept/' + n); if (r && !state[NU_KEEP[n]]) { var j = await r.json(); if (!state[NU_KEEP[n]]) { state[NU_KEEP[n]] = nuNums(j); got++; } } })); } catch (e) { console.log('nu keep', e.message); }
-        if (got) { nuRenderSafe(); try { nuRenderFp(); nuRenderBonus(); } catch (e) {} }
+        if (got) { nuRenderSafe(); try { nuRenderFp(); nuRenderBonus(); nuRenderMeac(); } catch (e) {} }
       }
       function nuCacheLoad() {
         try { var c = JSON.parse(localStorage.getItem('nu_ev_cache') || 'null'); if (c) { state.nuEv = c.ev; state.nuPin = c.pin; state.nuPass = c.pass; state.nuHb = c.hb; } } catch (e) {}
@@ -1768,12 +1769,13 @@
           var errs = [];   // v10.17.6: a failed GitHub read is shown on screen (it used to look like '0-0, no bets today')
           var get = function (f, ref) { return ghRaw(f, ref).then(function (x) { if (!x.same) { fresh++; if (x.data) nuKeep(f, x.data); } return x.data; }).catch(function (e) { console.log('nu ' + f, e.message); errs.push(f + ': ' + e.message); errLog('load', f + ': ' + e.message); return undefined; }); };
           var hb = get('status/ev_scan.json', 'odds-data');
-          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json'), Promise.resolve(null), get('fp_today.json'), get('fp_ledger.json'), get('live_tests_ledger.json'), get('bonus_today.json'), get('real_bets.json')]);
+          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json'), Promise.resolve(null), get('fp_today.json'), get('fp_ledger.json'), get('live_tests_ledger.json'), get('bonus_today.json'), get('real_bets.json'), get('meac_ledger.json')]);
           try { var eb = $('nuErrBar'); if (eb) { var core = res[0] === undefined || res[7] === undefined; var have = state.nuEv && state.nuEv.picks && state.nuEv.picks.length;
             if (core) { eb.textContent = 'Can\'t reach GitHub right now (' + String(errs[0] || '').replace(/^[^:]*: /, '').slice(0, 80) + '). ' + (have ? 'Showing the last data saved on this phone; check prices in your book.' : 'Picks and records are NOT loaded: this does not mean there are no bets. Try again in a few minutes.'); eb.style.display = 'block'; }
             else eb.style.display = 'none'; }
             if (!core) nuLoadEv.okAt = Date.now(); } catch (e) {}
           if (res[11]) state.nuReal = res[11];
+          if (res[12]) { state.nuMeac = res[12]; try { nuRenderMeac(); } catch (e) { console.log('nu meac', e); } }
           if (res[4]) state.nuDeriv = res[4];
           if (res[5]) state.nuProps = res[5];
           if (res[7]) state.nuFp = nuNums(res[7]);
@@ -1839,6 +1841,38 @@
           else toast('Scan finished.');
         } catch (e) { toast('Scan failed: ' + e.message, 'err'); }
         finally { nuScanBusy = false; setL('Scan now'); }
+      }
+      // Dec 21: MEAC specialist PAPER test -> meac_ledger.json (auto/meac.py). Shown at the bottom of Picks, never as a bet; no bet buttons on purpose.
+      function nuRenderMeac() {
+        var d = state.nuMeac, el = $('nuMeac'); if (!d || !el) return;
+        var wasOpen = !!(el.querySelector('details') || {}).open, now = Date.now();
+        var ln = function (home, away, homeLine) {   // always written from the favorite's side
+          if (homeLine == null || !isFinite(Number(homeLine))) return '—'; var x = Number(homeLine);
+          return x === 0 ? 'Even' : esc(x < 0 ? home : away) + ' −' + Math.abs(x).toFixed(1).replace('.0', '');
+        };
+        var tot = function (t) { return t == null || !isFinite(Number(t)) ? '—' : Number(t).toFixed(1).replace('.0', ''); };
+        var pickTxt = function (p) { var l = Number(p.line); return p.mk === 'total' ? esc(p.side) + ' ' + tot(l) : esc(p.team) + ' ' + (l > 0 ? '+' : l < 0 ? '−' : '') + (l === 0 ? 'PK' : Math.abs(l)); };
+        var games = Object.keys(d.games || {}).map(function (k) { return d.games[k]; }), up = games.filter(function (g) { return g.status === 'pre' && new Date(g.date).getTime() > now; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+        var picks = d.picks || [], rec = d.record || {}, sub = 'color:#8B95A3;font-size:15px;line-height:1.45';
+        var cards = up.map(function (g) {
+          var t = new Date(g.date).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+          var row = function (n, s, o) { return '<tr><td style="padding:4px 8px 4px 0;color:#8B95A3">' + n + '</td><td style="padding:4px 8px 4px 0">' + s + '</td><td style="padding:4px 0;text-align:right">' + o + '</td></tr>'; };
+          var own = g.own || {}, dk = g.now || {}, op = g.first || {}, pin = g.pin || {}, mine = picks.filter(function (p) { return p.game_id === g.id; });
+          return '<div style="border:1px solid #232A35;border-radius:14px;padding:12px;margin-top:10px"><div style="' + sub + '">' + esc(t) + ' ET · ' + (g.league ? 'League game' : 'Warm-up, no pick') + '</div>' +
+            '<div style="font-size:18px;font-weight:700;margin:2px 0 6px">' + esc(g.away) + ' @ ' + esc(g.home) + '</div><table style="width:100%;border-collapse:collapse;font-size:15px">' +
+            row('Our line', ln(g.home, g.away, own.margin == null ? null : -own.margin), tot(own.total)) + row('DraftKings', ln(g.home, g.away, dk.spread), tot(dk.total)) +
+            (op.spread != null && (op.spread !== dk.spread || op.total !== dk.total) ? row('First seen', ln(g.home, g.away, op.spread), tot(op.total)) : '') + row('Pinnacle', ln(g.home, g.away, pin.spread), tot(pin.total)) + '</table>' +
+            mine.map(function (p) { return '<div style="margin-top:6px;font-size:15px"><b>Paper pick:</b> ' + pickTxt(p) + ' (' + fmtOdds(p.price) + ')</div>'; }).join('') +
+            (g.flags || []).map(function (f) { return '<div style="margin-top:6px;color:#FFB86B;font-size:15px">' + esc(f) + '</div>'; }).join('') + '</div>';
+        }).join('') || '<div style="' + sub + ';margin-top:10px">No MEAC games in the next few days.</div>';
+        var done = picks.filter(function (p) { return /WIN|LOSS|PUSH/.test(p.status); }).slice(-10).reverse();
+        var news = []; Object.keys(d.news || {}).forEach(function (k) { (d.news[k] || []).forEach(function (n) { news.push(n); }); });
+        var h4 = function (t) { return '<div style="font-weight:700;margin:16px 0 4px">' + t + '</div>'; };
+        el.innerHTML = '<details' + (wasOpen ? ' open' : '') + '><summary style="cursor:pointer;color:#8B95A3;font-weight:600;padding:8px 0">MEAC paper test · ' + up.length + ' upcoming · don\'t bet these</summary>' +
+          '<div style="' + sub + '">Record ' + (rec.w || 0) + '–' + (rec.l || 0) + ' · ' + fmtSigned(rec.units || 0, 'u', 2) + ' · vs. closing line ' + (rec.clv == null ? '—' : fmtSigned(rec.clv, ' pts', 2) + ' (' + rec.n_clv + ' picks)') + '<br>Updated ' + nuAgo(d.updated_at) + '</div>' + cards +
+          h4('Power ratings') + '<div style="' + sub + '">Points vs. an average Division I team</div><table style="width:100%;border-collapse:collapse;font-size:15px">' + (d.ratings || []).map(function (r) { return '<tr><td style="padding:4px 0">' + esc(r.team) + '</td><td style="text-align:right">' + fmtSigned(r.rating, '', 1) + '</td></tr>'; }).join('') + '</table>' +
+          (news.length ? h4('Injury and roster headlines') + news.map(function (n) { return '<a href="' + esc(safeHref(n.url)) + '" target="_blank" rel="noopener noreferrer" style="display:block;color:#8AB4F8;font-size:15px;padding:5px 0">' + esc(n.title) + '</a>'; }).join('') : '') +
+          (done.length ? h4('Finished paper picks') + done.map(function (p) { return '<div style="font-size:15px;padding:4px 0">' + esc(p.status) + ' · ' + pickTxt(p) + ' · ' + esc(p.game) + (p.clv_pts == null ? '' : ' · ' + fmtSigned(p.clv_pts, ' pts vs close', 1)) + '</div>'; }).join('') : '') + '</details>';
       }
       // Dec 16: Bonuses tab -> bonus_today.json (written by Claude each day the user shares his sportsbook boosts). Never bets.
       function nuRenderBonus() {

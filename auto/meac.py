@@ -117,7 +117,7 @@ def lineup(tid,evs):
         if avg>=20 and len(pl)>=2 and out: miss.append(dict(name=n,mpg=round(avg,1),missed=out))
         elif avg>=20 and len(pl)>=2: top.append(dict(name=n,mpg=round(avg,1)))
     return dict(games=len(seq),last=seq[-1][0]['date'],missing=sorted(miss,key=lambda x:-x['mpg']),top=sorted(top,key=lambda x:-x['mpg'])[:7])
-WORDS=re.compile(r'\b(injur\w*|out for|sidelined|suspend\w*|suspension|dismiss\w*|ruled out|return\w*|surgery|ineligible|eligib\w*|transfer\w*|fired|interim|illness|torn|acl|knee|ankle)\b',re.I); NOT=re.compile(r"\b(women|women's|wbb|football|baseball|softball|volleyball|soccer|lacrosse|wrestling|nfl)\b",re.I)
+WORDS=re.compile(r'\b(injur\w*|out for|sidelined|suspend\w*|suspension|dismiss\w*|ruled out|surgery|ineligible|eligib\w*|fired|interim|illness|torn|acl|knee|ankle)\b',re.I); NOT=re.compile(r"\b(women|women's|wbb|football|baseball|softball|volleyball|soccer|lacrosse|wrestling|nfl)\b",re.I)
 SCHOOL={'47':'Howard Bison','2154':'Coppin State','2415':'Morgan State','2379':'Maryland Eastern Shore','2169':'Delaware State','2450':'Norfolk State','2428':'North Carolina Central','2569':'South Carolina State'}
 def news(tid):
     b=raw('https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q='+urllib.parse.quote(f'"{SCHOOL[tid]}" men\'s basketball when:7d'),2); out=[]
@@ -126,6 +126,7 @@ def news(tid):
     key=SCHOOL[tid].split(' Bison')[0].lower()
     for i in items:
         t=i.findtext('title') or ''; u=i.findtext('link') or ''
+        if re.search(r'\b(over|against|vs\.?|versus|beats?|rout of|hosts?|host|to face|faces?|downs?|past|tops?|win (over|vs))\s+(the\s+)?'+re.escape(key),t,re.I): continue   # a story about the opponent
         if key in t.lower() and WORDS.search(t) and not NOT.search(t) and u.startswith('https://'): out.append(dict(title=t[:160],url=u,at=(i.findtext('pubDate') or '')[:16]))
     return out[:3]
 
@@ -192,5 +193,6 @@ def main():
     old=iso(now-dt.timedelta(days=10)); keep={p['game_id'] for p in L['picks']}; L['games']={i:g for i,g in L['games'].items() if g['date']>old or i in keep}
     json.dump(L,open(FILE,'w'),indent=1); print(f"MEAC: {len(done)} finished games, {len(up)} upcoming, {sum(1 for r in up if L['games'][r['id']].get('now'))} with a DraftKings line, {sum(1 for r in up if L['games'][r['id']].get('pin'))} with Pinnacle, {len(L['picks'])} paper picks, record {s}")
     for r in up: g=L['games'][r['id']]; print(' ',r['date'],r['away'],'@',r['home'],'LEAGUE' if r['league'] else '','own',g['own'],'dk',{k:(g.get('now') or {}).get(k) for k in('spread','total')},'pin',g.get('pin'),g['flags'])
+    for e in [e for e in evs if e['fin']][-3:]: print('  line check (finished)',e['date'],e['away'],'@',e['home'],dk(e['id']))
     print('ratings',[(x['team'],x['rating'],x['games']) for x in L['ratings']]); print('news',{MEAC[t]:[n['title'] for n in v] for t,v in nw.items() if v})
 if __name__=='__main__': main()
