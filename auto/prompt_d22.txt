@@ -1,9 +1,0 @@
-You are a skeptical sports-betting quant reviewing our results. Be brief (under 250 words), concrete, and say where we are wrong.
-Context: we measure closing-line value (CLV) of US sportsbook bets vs Pinnacle's last pre-game price, de-vigged.
-1) College basketball moneylines. Re-measuring CLV with POWER de-vig (p_i = q_i^k, sum = 1) instead of PROPORTIONAL de-vig cut the apparent CLV of
-underdog bets (median price +160) by about 1.7-2.3 points. A calibration check on 1,013 college underdogs (20-30% bucket: actual 23.9%, power 23.6%,
-proportional 25.2%) favored power. Is using power for measurement sound? Any better choice (Shin, additive, logit) for two-way college moneylines?
-2) A test book (BetRivers) looked like +2.3% CLV (n=87) under proportional, but restricted to prices verified as really offered and with power de-vig it is
-+0.0% [-1.2,+1.2] (n=68). Our conclusion: no proven edge at BetRivers; don't open it for that reason. Agree? What would you check before concluding?
-3) Our 33 real bets went 23-13 (+7.6 units) but CLV vs Pinnacle close is -0.2% [-2.0,+1.5]. We say the record is mostly variance. Agree?
-4) Real-bet fill: bets the user tried within 5 minutes of the alert were all available (12/12); 5-15 min 9/13; later 16/21. Is "attempt within 5 minutes" the right advice, and what else would raise fill rate legally?

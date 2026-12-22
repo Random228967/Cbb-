@@ -380,3 +380,24 @@ clv_recheck.py numbers, not pin_clv_ev, for those.
 - S9 two-book prop locks at DK/FD/Fanatics (424 games, 58 days): 262 first seen (31.6/week, median lock 2.0%); only 36 (4.3/week) still up at the next snapshot, median lock 1.7%, average result +2.5% of the
   total stake. Real by construction IF both prices can be bet; 3 of the top pairs involve Fanatics (live availability of its GAME lines was 1 of 49). Logged live from Dec 22 in gap_ledger.json `arbs` (paper).
   Money is small: $60 across both sides at 2.5% = $1.50 each.
+
+## Dec 22, 2026 — daily run (4:55 AM ET)
+PROTECT / FIXES
+- CREDITS: 4,356 left (Dec 21 night history pull X1/X2 spent 3,990, user allowed up to 4,000). Normal use was ~178/day vs ~65/day pace to keep 3,000 to the ~Jan 13 reset.
+  Paper-test caps cut (scanner untouched): halves deriv 16->0, prop timing 32->0, soccer tripwire 3->0 (retired early, 3 picks 0-3), injury-speed 18->9, alt 6->2, prop closes 16->10.
+  Expected use now ~118/day (scanner ~35, live NBA props ~56, rest paper) -> floor reached ~Jan 2 unless live prop scans are cut (user's call; see RESEARCH_STATE).
+- BUG FIXED: fp-tab save step died (exit 128) on every run since the gap test was added (git add of a gap_ledger.json that did not exist yet): 3 grade runs
+  (06:13, 08:26, 08:54 UTC) saved nothing. Fixed + re-ran grade (saved). The morning prop scan would have failed the same way.
+- BUG FIXED: NFL wind bets stored Pinnacle's fair Under chance at PINNACLE's total, and the app showed it as the fair chance of DK's line. Dec 21 KC Under 36.5 -106:
+  shown +0.5% EV, really ~-3% (Pinnacle 37 -106/-106 at bet and close). Now moved to DK's line (3.5%/pt); raw value kept as pin_under_fair_at_pin_line. KC row corrected.
+- NFL wind bet #1: Under 36.5 -106 DK, DK close 37.5, Pinnacle close 37, final 43 (LOSS, -0.5u). Forecast wind 13.4 mph / gusts 39, observed 15.5 / 44.7.
+- fp_ledger: 5 Dec 20 props (Wiggins x3, Duren x2) have no box score -> auto-VOID at 48 h (not bets). Wiggins Dec 18 points REVIEW (your bet): check by hand.
+RESULTS (step 5b): real bets 23-13 +7.6u, but true-close CLV -0.2% [-2.0,+1.5] (n=33): no measurable edge; the record is mostly variance. Holdout filters: none with n>=30 beats
+  the current rule meaningfully ('no morning' +1.7% vs +0.5% on n=38 holdout, inside noise). NO PROPOSAL.
+NEW (0 credits): D22a power no-vig on live ML picks: picks that fall below 2.5% under power have the same true-close CLV as those that stay (+0.6% vs +0.7%, n=40/45);
+  proportional no-vig overstates underdog EV ~1.8 pts and CLV ~2 pts. D22b alert-to-tick delay: fill 12/12 within 5 min vs 25/34 later; CLV not better when fast (n<30, too few).
+  D22c BetRivers: verified prices, power no-vig: train -0.9% (n=23), holdout +0.5% [-1.1,+2.0] (n=45) -> FAIL; its "+2.3%" came from proportional no-vig on dogs plus prices
+  not really offered (unverified n=19 +3.8%). Caesars +0.1%. No reason to open BetRivers for edge. New tool clv_power.py (+ daily_status POWER-ML lines).
+AI red team: Gemini 3.8 Flash (power is fine; n=68 underpowered, not proof of no edge; deep links + pre-funded accounts for fills) and Nemotron 3 Ultra (check full log loss / Shin,
+  not one bucket; survivorship in 'verified' -> checked: unverified rows are the phantom ones; negative CLV with a winning record = red flag). Gemma 4 / Intellect 4 rate-limited.
+CREDITS used Dec 21: ~178 normal + 3,990 history pull. This run: 0.

@@ -4,9 +4,15 @@ Read this FIRST every run, then FINDINGS.md and EXPLORATION_LOG.md. Rewrite it a
 where this one stopped. Keep it under ~150 lines: current threads, not history (history goes in FINDINGS.md / EXPLORATION_LOG.md).
 
 ## Last updated
-2026-12-21 daily run (Monday, 4:55 AM ET). Previous: Dec 20 daily run.
-Dec 21: NBA props have no measurable edge (J1, prop CLV) -> P3 proposed; Pinnacle DOES post NBA/NFL props, now collected; middles dead;
-2 grading fixes; paper-test caps cut. 10 research credits.
+2026-12-22 daily run (Tuesday, 4:55 AM ET). Previous: Dec 21 night interactive session (S1-S9, X1/X2, boosts).
+Dec 22: credit caps cut (4,356 left); fp-tab save bug fixed (3 runs lost); NFL wind fair-price fix; BetRivers ruled out on power/verified CLV; real-bet CLV ~0.
+
+## CREDITS (read first)
+- 4,356 left Dec 22 (3,990 went to the Dec 21 X1/X2 history pull, user-approved). Pace to keep 3,000 to the ~Jan 13 reset = ~65/day.
+- Caps after Dec 22 cuts: deriv 0, fp_timing 0, soccer 0 (retired early), inj 9, alt 2, fp close 10, fp NFL 6; scanner untouched (LINK_CAP ~45/day to month end, then 4/day in Jan
+  because daysLeft resets to 31 -> that undercounts the 13th reset but is on the safe side). Expected ~118/day -> floor ~Jan 2.
+- ASKED THE USER Dec 22: (1) make NBA props paper-only (frees ~55/day; S1/S2 say no edge), or (2) keep them and accept no live checks/prop prices ~Jan 2-13, or (3) allow below 3,000.
+  Until he answers, nothing live changed. Re-read credits each run (daily_status CREDIT PACE).
 
 ## Quick start each run
 - `python3 research/model_study/results_breakdown.py` (step 5b: every group n/win/units/true-close CLV ±90% + 9-filter time holdout).
@@ -17,14 +23,10 @@ Dec 21: NBA props have no measurable edge (J1, prop CLV) -> P3 proposed; Pinnacl
 - Probe workflow: commit auto/<script>, dispatch probe.yml (inputs script, args), read logs via `gh api .../runs/<id>/logs` (zip). Delete after.
 
 ## Fixed Dec 18 (details in FINDINGS.md) + known open items
-- Scanner: AN vs SBR source choice + per-pick grading source; bug sweep (crossDup, merges, live-check cache, etc.); app v10.16-10.17.1.
 - audit_ledgers.py re-grades every graded pick: run each run (Dec 19: 0 errors; 3 test-book rows at live-checked price by design).
 - KNOWN, NOT YET FIXED: ledgers + git history grow forever (archive graded picks > 30 days, skip unchanged PUTs); Kelly day-cap
   undercount (matters after 300 graded bets); out-of-band ledger edits can be overwritten by job saves (use an overrides file);
   'REVIEW' status shows as a plain tag; older one-off workflows still use the old push loop.
-- Scanner LINK_CAP spreads credits over days to MONTH END, not to the ~13th quota reset (allows up to 150 live checks/day in late Dec).
-  Not binding yet; if credits run tight, divide by days to the reset instead (budget math; would be a bug fix).
-
 ## Props rule (user, Dec 18)
 - fp_tab labels bet-test NBA props: BET NOW (no injury question on either team, ESPN injuries + new absences after the projection) /
   WAIT (no button; re-checked by the 5:40 PM ET scan, then BET NOW + alert if the player himself is clear) / out. Alert on each new
@@ -32,13 +34,13 @@ Dec 21: NBA props have no measurable edge (J1, prop CLV) -> P3 proposed; Pinnacl
   to fund it. Next: after ~2 weeks compare BET NOW-morning vs WAIT-then-bet results and CLV (fp_ledger close fields + fp_timing).
 
 ## Live and real-money (Dec 21)
-- Real scanner bets 20-8 +8.8u (4 open; UTEP -6.5 won, grades on the next pass), CLV +1.0% (n=28). 25-ALERT RULE 21/25 at -1.6%: LIKELY TO TRIGGER SOON.
+- Real scanner bets 23-13 +7.6u (Dec 22), true-close CLV -0.2% [-2.0,+1.5] (n=33, clv_power.py) = no measurable edge. AGREE alerts PAUSED (25-alert rule, Dec 21).
 - SETTINGS CHANGED Dec 20 with his yes: notify.json college_spreads="paper" (NCAAB spreads logged, never bet); AGREE_PIN 2.0 -> 2.5%. Evidence so
   far: ev-ledger spreads CLV +0.2% (n=45) vs totals +2.2% (n=57); pin edge 2.0-2.5% group n=12, too few. Re-read both at n >= 30 each.
 - real_bets.json = his book exports (dollars; he stakes $15-45). Dec 19 export incomplete (4 bets vs 15 app ticks) -> ask him for the Dec 19 history.
 - Bets ticked after tip-off are excluded from the real record (daily_status late()).
 - FANATICS: availability 1/49 (Dec 20 read). Re-read at 10 real Fanatics attempts.
-- Credits: 8,515 (Dec 21). daily_status prints CREDIT PACE (max/day to keep 3,000). Caps: halves 16, NFL props 6 (cut Dec 21).
+- Credits: see CREDITS above.
 
 ## Standing permission (user, Dec 15)
 - "Just fix it on your own going forward": clear bugs, INCLUDING pricing-math bugs in the live scanner, are fixed directly (back with
@@ -66,36 +68,24 @@ Dec 21: NBA props have no measurable edge (J1, prop CLV) -> P3 proposed; Pinnacl
 - UNIT = $30 (user, Dec 21; REPLACES $20 in the stored prompt). App default/migration + fp_tab stake. Half bet = $15.
 - N1 PROP PRICE GATE live: fp_tab PRICE_GATE -2% vs US no-vig median (p_market); else WAIT with the reason. On history 8 of 138 logged props would pass
   (~1 a day). Track 'now' rows after Dec 22 separately; read at n >= 30.
-- N2 INJURY-SPEED PAPER TEST: auto/inj_test.mjs + inj-test.yml -> inj_ledger.json (<= 18 credits/day). Rules + kill rule pre-registered in the file header
+- N2 INJURY-SPEED PAPER TEST: auto/inj_test.mjs + inj-test.yml -> inj_ledger.json (<= 9 credits/day since Dec 22). Rules + kill rule pre-registered in the file header
   (R3 primary, dead if mean ev15 <= +1% after 20 events). Each run: count events by source (espn/nba), ev15 by event, still_there %.
-- N3 ODDSPAPI kill-check: auto/oddspapi.mjs (probe). Waiting for the user to add the GitHub secret ODDSPAPI_KEY. 250 requests/month.
+- N3 ODDSPAPI kill-check: auto/oddspapi.mjs (probe). ODDSPAPI_KEY is now set (seen in probe env Dec 22). 250 requests/month.
 - N4 retired college engine removed from index.html (v10.20.0, 4,051 -> 1,971 lines) + cbb-auto.yml, refresh-ratings.yml, run.mjs, refresh_ratings.mjs.
   ledger.json stays on GitHub (archive, no longer read by the app). Undo: git show of the commit before "v10.20.0".
 
 ## PENDING PROPOSALS (need the user's yes)
 - N1-N4 APPROVED Dec 21 night ("Do all 4. Full bet is $30"), all built (see NEW Dec 21 night).
-- SEASON PROP BACKTEST (next): FantasyPros API returns PAST daily projections with &date=YYYY-MM-DD (checked Nov 20, Dec 10). First check they match our saved
-  pre-game copies (their last_updated says Dec 15, so they may have been revised = leak). Missing piece: past prop lines (Odds API history ~30 credits/game, over budget;
-  try OddsPapi free history once the user adds ODDSPAPI_KEY).
-  Dec 21 check: past projections match our last saved pre-game copy on 542 of 681 props (80%), mean change 0.06-0.58; versions are stamped ~11 PM ET, so the rest may be
-  late pre-game updates or post-tip edits (unknown). Usable with that caveat. OddsPapi history: 3 books max per call, 3 s apart, no quota use, settled games, since Jan 2026.
-  ODDSPAPI_KEY was still empty in the probe on Dec 21 (user told; instructions resent).
+- P-CREDITS (Dec 22, needs his yes): make NBA props paper-only to stay above 3,000 credits to the reset (see CREDITS). Same as the Dec 21 11 PM proposal, now backed by S2.
+- S1/S2 DONE (season prop backtest): projection rule = no edge (S1 n=1,039 value vs close -3.2%; S2 not a pass). ODDSPAPI_KEY now set (probe env shows it).
 - GAP PAPER TEST live from Dec 22 (auto/gap_test.mjs -> gap_ledger.json, inside fp_tab scans, 0 extra credits, never alerts): logs every 5%+ off-market prop; judge ONLY ev >= 0.08 (S8). Read at 100
   graded; last_there / last_ev show whether the price was still up at the next look. S2, S4-S7 are closed (FINDINGS Dec 22 overnight).
+- S3 college AGREE replay: reading rule = read ONCE at 6:15 AM ET Dec 22 or when the job ends (cbb_replay_score.py on /tmp/sp/papi_cbb). NOT read by the Dec 22 4:55 run
+  (finished before 6:15). Next run: check FINDINGS for the read; if absent, read it once per the rule and log.
+- POWER NO-VIG (pending since Dec 21 night): D22a says it changes reported dog EV/CLV (~2 pts) but not which picks are better. Still proposed as a measurement fix before AGREE resumes.
 - IN PROGRESS OVERNIGHT Dec 21-22 by the interactive session (do NOT duplicate or start OddsPapi jobs in the 4:55 AM run): S2 Jan-Apr prop confirmation, S3 college AGREE backtest
   on OddsPapi history, S4 injury-speed backtest (archived NBA injury PDFs + prop history). User allowed free overnight work, low API credits, no live strategy changes.
-- S1 DONE (see FINDINGS Dec 21 11 PM): BET NOW rule +1.2% [-3.7,+6.2] n=1,039, value vs close -3.2% -> no proven edge. S2 (Jan-Apr confirmation, rules frozen in
-  EXPLORATION_LOG) collecting via season-props.yml. NEXT STEP: git archive origin/odds-data papi_props to /tmp/sp, run season_bt.py /tmp/sp/papi_props 2026-01-05 2026-04-12 and
-  season_diag.py (change its dates), log and report. Check papi_props/fp/2026-01-*.json holds real projections first (season param 2025).
-  PROPOSED to user Dec 21 11 PM: stop real-money NBA props (paper only) until S2 is read. Awaiting his answer; nothing changed live.
-- N5 WITHDRAWN same night after fp_replay.py (155 props: +4.4% [-8,+17]; never-logged 117: +0.5%; Dec 18+ 40-43). Rerun fp_replay.py weekly with a fresh BOX dump. Original text: (Dec 21 night, asked "is this too restrictive"): loosen the prop gate from -2% to -7% and bet HALF stake ($15) until 100 graded. Reason: N1 was argued from
-  ALL logged FP props (54-53), but the BET NOW-type group (line 3+, 35%+ edge) is 25-12 vs 18.9 expected wins, +25% ROI, by-game 90% [-3,+50]; picks after the
-  rule was set (Dec 18+) 10-5. The -2% gate would have blocked 36 of those 37. Against: price vs same-line close -2.9% (n=10), n small. AGREE under today's rules
-  (no spreads, 2.5%+): 13-4 but CLV -0.9% [-3,+1] n=21 -> leave paused.
-- Dec 19 step 5b: NO strategy change proposed (no group with n >= 30 beat the current rule on holdout CLV). Advice only: attempt
-  bets within ~5 min of the alert (gap survival 80% at 3 min, 43% at 15 min).
-- P1 LIVE Dec 15 (zero-band trim). Follow-ups done: clv_recheck uses it; hb.py rebuilt with it Dec 19 (AGREE at 3 books now mostly MLs).
-- P2 (Dec 14): suppress ½u "small" consensus-only alerts while the Pinnacle feed is failing.
+- Dec 22 step 5b: NO strategy change proposed (no group n >= 30 beats the current rule on holdout CLV). Advice: attempt bets within ~5 min (fill 12/12 vs 25/34 later).
 
 ## Open threads (pick up here)
 0b. ALT-LINE PAPER TEST: auto/alt_test.mjs + alt-test.yml -> alt_ledger.json (<= 6 credits/day). Dec 15 repairs: skips FanDuel/
@@ -107,7 +97,7 @@ Dec 21: NBA props have no measurable edge (J1, prop CLV) -> P3 proposed; Pinnacl
    research/model_study/who_moved.py: for alerts from Dec 18 on it reports 'book moved last' vs 'pinnacle moved last' (US-book line
    timeline from Action Network ticks). Pre-registered: if 'book moved last' alerts have CLV < 0 and 'pinnacle moved last' > 0 at >= 15
    each -> propose an alert-time filter. Dec 19: 1 vs 6 -> wait. Also check real-bet MISSING timelines in ticks (Dec 19: FD moved
-   8/9/15 min after the alert on 3 of 4 misses). Dec 20: 2 vs 11 -> wait.
+   8/9/15 min after the alert on 3 of 4 misses). Dec 20: 2 vs 11; Dec 22: 8 vs 19 (CLV +0.1% vs -0.4%) -> wait.
 1a-. Dec 20: latency_map.py rerun (Dec 14-19) + stale_follow.py (I1/I3, FAIL). Lag exists but does not pay at -110. Rerun
    stale_follow.py ~Dec 28 with 2x data ONLY for the price-insensitive question 'line beats close %' by book; no new variants.
 1a. TICK COLLECTOR (test-only, 0 credits) -> odds-data ticks/. Dec 18: SBR basketball/hockey empty since Dec 16 -> now also records Action
@@ -118,33 +108,33 @@ Dec 21: NBA props have no measurable edge (J1, prop CLV) -> P3 proposed; Pinnacl
    gap_life.py (AGREE gap lifetime by book; Dec 15 first look: 5 gaps, median 3 min) and a first injury -> Pinnacle/US move timing
    study (define before looking: move = Pinnacle spread/total change >= 0.5 within 60 min after an NBA status change to Out/Doubtful
    for a player with >= 20 min/game; compare with matched no-news windows). SBR boards flicker (Fanatics toggles) -> merge re-opens.
-1. EPL soccer paper test / tripwire (new Dec 14): auto/soccer_test.mjs + .github/workflows/soccer-test.yml -> soccer_ledger.json. Scans 10:40 AM and
+1. EPL soccer tripwire: RETIRED EARLY Dec 22 (cap 0, credit budget; 3 picks 0-3). Delete workflow + script on Dec 28 cleanup; keep ledger. Old text: auto/soccer_test.mjs (new Dec 14): auto/soccer_test.mjs + .github/workflows/soccer-test.yml -> soccer_ledger.json. Scans 10:40 AM and
    7:40 PM ET (1 credit each, cap 3/day); 2 picks logged Dec 19 (Liverpool-Spurs draw Fanatics +300, Man U DK +650), grades 4:40 AM ET (ESPN scores + Pinnacle close from our odds-data archive -> pin_clv_ev).
    Logs DK/FD/Fanatics prices >= 2% over Pinnacle no-vig (tag agree = also >= 1% over other US books). First scan: 21 events, 0 logged.
    The idea FAILED its kill-check the same day (same-moment snapshots: 0 of 450 prices >= 2% over Pinnacle), so this is only a cheap
    tripwire for posting-moment openers. Retire it (delete workflow + script, keep ledger) on Dec 28 if < 5 picks logged. Grader verified
    offline with a mocked fetch (WIN/pnl/pin_clv_ev correct).
-2. NFL wind: Dec 20 added led.wind_obs in live_tests.mjs (every checked outdoor game: forecasts per scan + DK total; grade adds
+2. NFL wind: bet #1 (Dec 21 KC U36.5 -106) LOSS, DK close 37.5, Pinnacle 37 at bet and close (~-3% at bet). Dec 22 fix: pin_under_fair now at DK's line.
+   Each wind bet: record DK price/close, Pinnacle close (archive lg NFL), forecast vs observed (wind_obs). Dec 20 added led.wind_obs in live_tests.mjs (every checked outdoor game: forecasts per scan + DK total; grade adds
    observed wind via Open-Meteo past_days, final total, DK close). Verified offline with a mocked fetch. Next: after ~3 NFL weeks,
    forecast-vs-observed error by lead time + total move vs forecast. Pinnacle close: join from odds-data pinnacle/ (lg NFL).
    NFL wind real bets (and queue f): archived-forecast backtest passes overall (63%, n=216) but 2024-26 ~54-55% at close vs 55.6% break-even at -125.
    For every live wind bet record DK price, DK close, Pinnacle close and actual wind (CLV is the early judge). If live CLV <= 0 after ~15
    bets, propose tightening to -115 or better / 12+ mph. Data: research/data/nfl_wind_forecasts_2022_26.jsonl, script t_wind_fc.py.
-3. Halves/team totals test (rewritten Dec 13): 18 graded (10-8). First read at ~50 graded.
+3. Halves/team totals test: PAUSED Dec 22 (cap 0, credits). 19 graded (10-9). Resume after the Jan 13 reset if credits allow.
 4. PROPS (top thread after 1a0): (a) read PROP PRICE lines in daily_status daily, incl. the new Pinnacle close (ticks 'pinp' from Dec 21);
    (b) PRE-REGISTERED: who is the sharper prop judge? log loss of Pinnacle's last pre-tip no-vig vs US median at the same line, >= 200 props graded from
    ESPN; until then treat both as judges; (c) J8 done Dec 21 (675 props from fp_today.json git history, FAIL on holdout). PRE-REGISTERED re-test on games from Dec 21 on: gap 10-35%,
    FP side minus market >= +3 pts, by-game 90% interval above 0, n >= 400 (~Dec 30). Run fp_all_players.py extract + ESPN box dump ('BOX' lines,
    see log for format [date,team,name,PTS,REB,AST,3PT,MIN]) and filter commence_time >= 2026-12-21T12.
-   Superseded: Dec 20 I2 (moved-our-way counts ignore the vig; now 30-17).
    FantasyPros NBA: 61-56 (n=117); big line 22-14 +4.15u (n=36), small 22-22 (n=44); your placed props 29-24 +3.35u (n=53). Haliburton/
    Sengun auto-VOID confirmed. Prop closes: 25 rows have close_line; line moved our way 4, against 1, same 20 -> too few. Re-read big
    vs small at 50 each. BET NOW vs WAIT: 6 rows -> first read ~Jan 1.
 5. Pin-led ledger: CLV +5% but mostly phantom feed prices (live checks). Parked; revisit only with live-verified CLV (user approval).
 6. nhl_goalie live test: 3-4 (n=7), logs DK close_price + clv_ev (vs DK close) but no Pinnacle close; starter_src 'espn/espn'.
    Next: add Pinnacle true-close CLV from the archive (lg NHL) when n >= 15.
-7. Caesars/BetRivers (queue e): lean BetRivers (backtest +13.9% n=110 vs +4.6% n=101; live 5-3 vs 2-5); not significant. Re-read at 30 live each.
-   If BetRivers is opened, the 10u/day cap would bind ~1 day in 7 (backtest) -> revisit the cap then.
+7. Caesars/BetRivers: Dec 22 D22c FAIL for BetRivers (verified + power no-vig: holdout +0.5% [-1.1,+2.0] n=45; Caesars +0.1% n=72). Keep logging (0 extra credits);
+   re-read only at n >= 150 verified each with POWER-ML CLV lines in daily_status.
 7b. Y3 Pinnacle limit as anchor quality: re-read when ~50 AGREE/ev picks carry pin_limit (logging added Dec 14).
 8. Queue still open: (c) slope recheck once ~100 AGREE bets; (d) FP news timing (needs prospective timestamps: FP news `created` vs our
    Pinnacle archive open->close; nothing historical to test) and NBA projection staleness; (g) higher min edge inside AGREE once
@@ -160,10 +150,9 @@ Dec 21: NBA props have no measurable edge (J1, prop CLV) -> P3 proposed; Pinnacl
 - Wind alerts ~24 h early (bet before totals drop 1.65 pts): day-ahead forecasts as accurate, but 2024-26 at-close rates sit near break-even;
   both AIs said wait. Revisit once ~10 live wind bets have CLV.
 
-- Own-line program (Dec 14): score-only ratings add nothing over Pinnacle + US consensus; SBR historical 1H 'current' = IN-GAME.
-- Scanner logging (Dec 14, approved): pin_limit + availability sample (avail, avail_price, avail_at, avail_note; <= 6 credits/day).
 
 ## Ruled out (cumulative; skip unless new evidence; details in EXPLORATION_LOG.md)
+Dec 22: BetRivers as an edge book (D22c), power-vs-proportional as a pick filter (D22a), faster ticks = better CLV (D22b, n<30).
 Dec 21: FP projections as extra info on big-gap props (J1), DK/FD 2+ pt middles NCAAB (J3), US props vs Pinnacle props as a broad edge (J7/J7b).
 Parked: NCAAW (no Pinnacle; AN odds on ~1/3 of games), teammate props after a late scratch (needs speed).
 Dec 20: stale-follow after a sustained Pinnacle move at DK/FD (I1, -1.2%, holdout -3.5%), same with a 2nd US book moved (I1b, -2.2%),
@@ -202,8 +191,8 @@ Dec 15: multi-book AGREE (too rare), favorite-spread -> ML carry-over (too few c
 - research/model_study/gap_life.py: AGREE gap lifetime from ticks (merges SBR flicker).
 - hb.py now applies the zero-band trim by default (TRIM=0 for the old dataset); 8,678 rows, ~40 s.
 - Probe args: prompt file path is relative to auto/ (args="prompt_x.txt ...", not "auto/prompt_x.txt").
-- Running multiple-testing tally: ~148 looks (Dec 21: 22), 0 new bettable
-  edges since the AGREE rule.
+- Running multiple-testing tally: ~222 looks (Dec 22: 7), 0 new bettable edges since the AGREE rule.
+- clv_power.py: true-close CLV with power no-vig for MLs (use this, not proportional, for any moneyline/underdog CLV claim).
 - research/model_study/stale_follow.py: I1/I3 on ticks (EV vs Pinnacle close, 3%/pt spreads, 2.2%/pt totals).
 - day1221.py (props/spreads/real-bet checks), middles.py, pin_props_moment.py. Books' own prop slope is ~0.6x the normal model per point.
 - ai_models.mjs: 'all n=8' tries more labs (top 4 were 429/400 on Dec 20).

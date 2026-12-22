@@ -678,3 +678,6 @@ if locked profit >= 1%, still there at the next snapshot, happens >= 3 times a w
   ticks. 1 look (cut fixed at 5 min before looking).
 - D22c BETRIVERS as a real book (thread 7): verified-offered BetRivers test-book picks, true-close CLV vs Pinnacle, split by date: train = before Dec 19,
   holdout = Dec 19 on. Hypothesis: CLV > 0 in both halves, holdout 90% interval above 0. 1 look (Caesars printed alongside as the comparison, not a test).
+Results (Dec 22): D22a no difference (drop +0.6% vs keep +0.7% power CLV, n=40/45) -> power no-vig is a measurement fix, not a filter. D22b fast ticks CLV -1.2% (n=12) vs
++0.2% at 15-60 min -> hypothesis FAILS on CLV (n<30); fill is better when fast (12/12 vs 25/34). D22c BetRivers FAIL (power + verified: train -0.9%, holdout +0.5% [-1.1,+2.0]).
+AI critiques logged in FINDINGS. Looks today: 3 + 4 split checks. Running tally ~222, 0 new bettable edges since the AGREE rule.
