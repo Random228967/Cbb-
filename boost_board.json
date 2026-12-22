@@ -1,12 +1,12 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-22T21:39:20.374Z",
+ "updated_at": "2026-12-22T22:41:47.065Z",
  "ok": true,
  "stat": {
   "NCAAB": {
-   "us": 63,
-   "pinnacle": 31,
-   "matched": 24
+   "us": 62,
+   "pinnacle": 29,
+   "matched": 23
   },
   "NBA": {
    "us": 18,
@@ -30,18 +30,6 @@
     {
      "kind": "game",
      "lg": "NCAAB",
-     "pick": "Xavier Musketeers to win",
-     "game": "Creighton Bluejays @ Xavier Musketeers",
-     "start": "2026-12-23T01:30:00.000Z",
-     "p": 0.631,
-     "ok_to": -192,
-     "book": "draftkings",
-     "price": -183,
-     "ev": -0.0242
-    },
-    {
-     "kind": "game",
-     "lg": "NCAAB",
      "pick": "Drake Bulldogs to win",
      "game": "Southern Illinois Salukis @ Drake Bulldogs",
      "start": "2026-12-23T00:00:00.000Z",
@@ -53,15 +41,27 @@
     },
     {
      "kind": "game",
+     "lg": "NCAAB",
+     "pick": "Xavier Musketeers to win",
+     "game": "Creighton Bluejays @ Xavier Musketeers",
+     "start": "2026-12-23T01:30:00.000Z",
+     "p": 0.6252,
+     "ok_to": -187,
+     "book": "draftkings",
+     "price": -183,
+     "ev": -0.0331
+    },
+    {
+     "kind": "game",
      "lg": "NHL",
      "pick": "Montreal Canadiens to win",
      "game": "Montreal Canadiens @ Columbus Blue Jackets",
      "start": "2026-12-23T00:00:00.000Z",
-     "p": 0.6002,
-     "ok_to": -167,
+     "p": 0.5955,
+     "ok_to": -163,
      "book": "draftkings",
      "price": -162,
-     "ev": -0.0292
+     "ev": -0.0369
     }
    ],
    "props": []
@@ -94,15 +94,15 @@
     },
     {
      "kind": "game",
-     "lg": "NHL",
-     "pick": "Detroit Red Wings to win",
-     "game": "Toronto Maple Leafs @ Detroit Red Wings",
-     "start": "2026-12-23T00:00:00.000Z",
-     "p": 0.5851,
-     "ok_to": -156,
+     "lg": "NCAAB",
+     "pick": "Xavier Musketeers to win",
+     "game": "Creighton Bluejays @ Xavier Musketeers",
+     "start": "2026-12-23T01:30:00.000Z",
+     "p": 0.6252,
+     "ok_to": -187,
      "book": "fanduel",
-     "price": -152,
-     "ev": -0.03
+     "price": -178,
+     "ev": -0.0235
     }
    ],
    "props": []
@@ -135,8 +135,8 @@
      "pick": "Xavier Musketeers to win",
      "game": "Creighton Bluejays @ Xavier Musketeers",
      "start": "2026-12-23T01:30:00.000Z",
-     "p": 0.631,
-     "ok_to": -192
+     "p": 0.6252,
+     "ok_to": -187
     }
    ]
   }
