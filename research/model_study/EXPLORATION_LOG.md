@@ -753,3 +753,6 @@ T2 PASS on the written rule: 3+ pts off the OPEN: 2025-26 197-145, 2026-27 140-1
 KILL-CHECK, number got: open +10.0% ROI; 0.5 worse +8.4%; 1 worse +5.4%; 1.5 worse +1.6%; 2 worse -2.2%; halfway to close +3.8%; close 0.0%. Favorites at 1.5 worse 55.1% [50.5,59.5]; underdogs 48.7%.
 Nearby parameter settings: 51.4%-56.0% at the open -> the exact 57.6% is likely flattering. Model adds nothing beyond the close (weight 0.09 +-0.12), 0.34 +-0.10 beyond the open.
 AIs: Gemini Pro (open may be unbettable; test the 8 AM line = decisive), Gemma 4 (open timestamps; favorite bias), Nemotron (look-ahead through tuning: checked, WRONG, parameters used only 2023-25). Tally ~265.
+
+### P-TYPE (Dec 22, user: which prop types won for me?). His real props: 103 (59-44, +$221 est.). Found by looking (about 30 cuts): Points Over, line 10-14.5: 8-2; Overs on rebounds/assists 6-12.
+Written BEFORE checking the season data: under the BET NOW rule (season_bt.py bets, Oct 20 - Dec 20), Points Over 10-14.5 has ROI > 0 with its by-game 90% interval above 0, in games he did not bet. Rebound+assist Overs shown as the mirror claim.

@@ -108,6 +108,7 @@ for g, o in zip(UP, OD):
 SITE = 'https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball'
 LU, NW = D.setdefault('lu', {}), D.setdefault('news', {})
 for _t in [t for t, c in NW.items() if 'st' not in c]: del NW[_t]
+if D.get('nv') != 2: NW.clear(); D['nv'] = 2
 def lineup(tid):
     j = J(f'{SITE}/teams/{tid}/schedule'); ev = [(e['date'], e['id']) for e in (j or {}).get('events', []) if (((e.get('competitions') or [{}])[0].get('status') or {}).get('type') or {}).get('completed')]
     ev = sorted(ev)[-6:]

@@ -156,7 +156,7 @@ def discover(name, S):   # which local sites cover this team? learned from Googl
     for i in G or []:
         d = re.sub(r'^www\.', '', urllib.parse.urlsplit(i['src'] or '').netloc)
         if d and not BIG.search(d) and fold(name).lower() in i['t'].lower(): c[d] += 1
-    return G is not None, [d for d, _ in c.most_common(4)]
+    return G is not None, [d for d, n in c.most_common(4) if n >= 2]   # one story = usually an opponent's site
 def feed(d, S):
     F = S['feeds']; order = [F[d]] if F.get(d) in TEMPL else ([] if F.get(d) and F[d].startswith('none') and F[d][4:] > (now() - dt.timedelta(days=5)).strftime('%Y%m%d') else TEMPL)
     for t in order:
@@ -186,7 +186,7 @@ def team(a):
             if r: out[i['u']] = (r[0], r[1], r[2], i['t'][:140], i['u'], d, i['at'].strftime('%b %d').replace(' 0', ' ') if i['at'] else '')
     for m in sorted(miss)[:2]:   # a regular who stopped playing: any story with her name in the headline
         for i in (gnews(f'"{m}" basketball when:30d') or [])[:12]:
-            if m.lower() in i['t'].lower() and i['u'].startswith('https://news.google.com/'):
+            if m.lower() in i['t'].lower() and i['u'].startswith('https://news.google.com/') and (WORD.search(i['t']) or (i['at'] and (now() - i['at']).days <= 8)):
                 d = re.sub(r'^www\.', '', urllib.parse.urlsplit(i['src'] or '').netloc); out[i['u']] = (4 + 2 * bool(WORD.search(i['t'])), m, i['t'][:220], i['t'][:140], i['u'], d, i['at'].strftime('%b %d').replace(' 0', ' ') if i['at'] else '')
         time.sleep(.6)
     items = sorted(out.values(), key=lambda x: -x[0]); seen = set(); keep = []
@@ -197,7 +197,9 @@ def team(a):
 def run(T, cache, path='ncaaw_sources.json', hours=3, budget=330):
     try: S = json.load(open(path))
     except Exception: S = {}
-    S.setdefault('teams', {}); S.setdefault('feeds', {}); t0 = time.time(); iso = now().strftime('%Y-%m-%dT%H:%MZ'); todo = []
+    S.setdefault('teams', {}); S.setdefault('feeds', {})
+    if S.get('v') != 2: S['teams'] = {}; S['v'] = 2
+     t0 = time.time(); iso = now().strftime('%Y-%m-%dT%H:%MZ'); todo = []
     for tid, (name, roster, miss) in T.items():
         c = cache.get(tid)
         if not c or 'st' not in c or sorted(c.get('miss', [])) != sorted(miss) or (now() - dt.datetime.fromisoformat(c['at'].replace('Z', '+00:00'))).total_seconds() > hours * 3600: todo.append((tid, name, roster, miss, S))

@@ -586,7 +586,7 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
 }
 // ---------- bet-slip links (Odds API, 1 credit per sport+market) for picks BOTH methods agree on ----------
 const ODDS_KEY = NOTIFY.odds_api === 'off' ? '' : (env.ODDS_API_KEY || '');   // Dec 22 (user): notify.json odds_api 'off' = no paid calls; without a live check no pick can become a bet
-if (NOTIFY.odds_api === 'off') console.log('Odds API switched off: logging and grading only, no live checks, no bet alerts');
+if (NOTIFY.odds_api === 'off') console.log('Odds API switched off: no live checks; only college totals can alert, from the free feed');
 // Live checks are the only thing that turns a pick into a bet, so they get the Odds API budget: spread what's left evenly over the rest of the month.
 const CREDIT_FLOOR = 3000;   // Dec 21 fix: was 40; the user's standing rule is never below 3,000 credits left
 const linkLog0 = file.data.link_calls || {}, etDay0 = ymd(etNow());
@@ -665,7 +665,7 @@ for (const [k, g] of QUIET ? [] : groups) {
   const opts = [];
   if (c && c.ev >= EV_MIN && c.pin_ev >= EV_MIN) opts.push({ p: c, cons: c.ev, pin: c.pin_ev, kind: 'full' });
   // Dec 18 (user-approved 25-alert rule): notify.json agree_alerts = 'paused' stops AGREE-rule alerts only (picks still logged + graded).
-  else if (c && NOTIFY.agree_alerts !== 'paused' && AGREE_LEAGUES.has(c.league) && c.ev >= AGREE_CONS && c.pin_ev >= AGREE_PIN) opts.push({ p: c, cons: c.ev, pin: c.pin_ev, kind: 'full' });
+  else if (c && (NOTIFY.agree_alerts === 'totals' ? c.mk === 't' : NOTIFY.agree_alerts !== 'paused') && AGREE_LEAGUES.has(c.league) && c.ev >= AGREE_CONS && c.pin_ev >= AGREE_PIN) opts.push({ p: c, cons: c.ev, pin: c.pin_ev, kind: 'full' });
   if (q && q.cons_ev >= EV_MIN && q.ev >= EV_MIN) opts.push({ p: q, cons: q.cons_ev, pin: q.ev, kind: 'full' });
   // Pinnacle-led bets switched OFF Dec 12 after the history test (-5% ROI on 182 bets when the other US books disagreed); still logged as a test.
   if (PIN_LED_ON && !opts.length && q && q.ev >= EV_MIN && q.mk !== 'x' && Number(q.pin?.limit || 0) >= PIN_LED_LIMIT && pinGap(q) <= PIN_LED_GAP)
@@ -749,6 +749,17 @@ if (ODDS_KEY && !DRY && cands.length && NOTIFY.alerts !== 'paused') try {
     live.set(k, { byBook, proxyLine, eventLink });
   }
 } catch (e) { console.log('live check error:', e.message); }
+// Dec 22 (user: no credits, but keep giving men's college totals): with the Odds API off, a college total may alert on THIS pass's free feed price at FanDuel/DraftKings
+// (Dec 16-21 paid checks: FanDuel totals really offered 25 of 34, DraftKings 4 of 8, Fanatics 0 of 18). Marked verified:false; the app says to bet only if the line is there.
+if (NOTIFY.odds_api === 'off' && NOTIFY.free_totals === 'on' && !DRY) for (const { k, p } of cands) {
+  if (p.league !== 'NCAAB' || p.mk !== 't') continue;
+  try {
+    const feed = await anGames(p.sport, p.sbr_day), [h, a] = teamsOf(p); let G = feed.get(p.gid);
+    if (!G) G = [...feed.values()].find((g) => Math.abs(new Date(g.start) - new Date(p.commence_time)) < 3 * 3600e3 && ((nameHit(h, g.hn) && nameHit(a, g.an)) || (nameHit(h, g.an) && nameHit(a, g.hn))));
+    const byBook = {}; if (G) for (const b of ['fanduel', 'draftkings']) { const t = G.books[b]?.t; if (t && Number(t[0]) === Number(p.line)) byBook[b] = { price: t[p.side === 'over' ? 1 : 2], link: null }; }
+    live.set(k, Object.keys(byBook).length ? { byBook, proxyLine: null, eventLink: null, free: true } : { missing: true, byBook: {}, proxyLine: null });
+  } catch (e) { console.log('free total check:', e.message); }
+}
 // Test books: check each new test pick was really on the board at that book, as a real bet would be (1 credit per sport+market, reused 8 min).
 if (ODDS_KEY && !DRY && freshT.length && NOTIFY.alerts !== 'paused') try {
   const tc = new Map();
@@ -839,7 +850,8 @@ for (const { k, g, p, cons, pin, pinP, gap, kind } of cands) {
   if (!lv || lv.missing) { console.log('  waiting for live check:', p.selection); continue; }   // retry next pass
   const need = kind === 'pin' ? PIN_LED_MIN : AGREE_LEAGUES.has(p.league) ? AGREE_PIN : 0.03;
   const pool = Object.entries(lv.byBook).map(([b, x]) => ({ b, price: x.price, link: x.link, ev: pinP * dec(x.price) - 1 })).sort((a, b) => b.ev - a.ev);
-  let pick = pool.find((x) => x.ev >= need) || null; const verified = true;
+  let pick = pool.find((x) => x.ev >= need) || null; const verified = !lv.free;
+  if (!pick && lv.free) continue;   // feed price no longer good enough: look again next pass, no verdict
   if (pick && pick.b === 'fanatics') { const alt = pool.find((x) => x.b !== 'fanatics' && x.ev >= need && x.ev >= pick.ev - 0.01); if (alt) pick = alt; }   // one-tap slip
   if (!pick) {
     const own = lv.byBook[p.book];

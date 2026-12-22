@@ -51,7 +51,10 @@ class App:
         if raw or 'raw' in (r.request.headers.get('accept') or ''): return r.fulfill(status=200,body=t)
         if s.mode=='emptychecks' and path=='bet_checks.json': return r.fulfill(status=200,json={'sha':'x','content':''})
         return r.fulfill(status=200,json={'sha':'x','content':base64.b64encode(t.encode()).decode()})
-    def go(s,w=3500): s.p.goto('http://127.0.0.1:8124/index.html'); s.p.wait_for_timeout(w); return s
+    def go(s,w=3500):   # v10.23: the app opens on the women's tab; most tests are about Picks
+        s.p.goto('http://127.0.0.1:8124/index.html'); s.p.wait_for_timeout(w); s.first=s.p.evaluate("document.querySelector('.nu-view.on').id")
+        if not s.p.evaluate("document.body.classList.contains('nu-open')"): s.p.click('[data-nu="nuVPicks"]'); s.p.wait_for_timeout(200)
+        return s
     def tab(s,v): s.p.click(f'[data-nu="{v}"]'); s.p.wait_for_timeout(400)
     def txt(s,sel): return s.p.inner_text(sel)
     def close(s): s.b.close()
@@ -63,7 +66,7 @@ def fpdata():
     d['rows']=[mk('Fresh Guy'),mk('Stale Guy',priced_at=iso(-200)),mk('Started Guy',commence_time=iso(-15)),mk('Waiting Guy',bet_state='wait',play_now=False,wait_reason='X questionable')]; d['generated_at']=iso(-5); d['alert_error']=None; return d
 with sync_playwright() as pw:
     print('--- normal'); a=App(pw,fp=fpdata()).go(); t=a.txt('#nuPicks'); a.p.screenshot(path='/tmp/t/picks.png',full_page=False)
-    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.22.0')
+    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.23.0')
     cards=a.p.eval_on_selector_all('#nuPicks > article','e=>e.map(x=>x.innerText)')
     c=lambda n: next((x for x in cards if f'Over {140+n}.5' in x),'')
     check('fresh 2.6% college bet is not called moved','moved' not in c(1),c(1)); check('break-even shown','Break-even price: -113' in c(1),c(1))
@@ -86,7 +89,7 @@ with sync_playwright() as pw:
     f=a.txt('#nuFpBody'); check('ticked prop leaves bets to make','Fresh Guy' not in f.split('Waiting for the injury')[0].split('Bets you made')[0],f[:300])
     a.p.evaluate("document.querySelectorAll('#nuFpBody details').forEach(d=>d.open=true)"); a.p.locator('#nuFpBody article',has_text='Fresh Guy').locator('[data-fp-bet]').uncheck(); a.p.wait_for_timeout(300); check('un-tick works right away','Fresh Guy' in a.txt('#nuFpBody').split('Waiting for the injury')[0])
     n=a.p.evaluate("document.querySelectorAll('#nuFpBody details[open]').length"); check('opened sections stay open after redraw',n>=2,n)
-    for v in('nuVResults','nuVBonus','nuVSettings','nuVPicks'): 
+    for v in('nuVWbb','nuVResults','nuVBonus','nuVSettings','nuVPicks'): 
         a.tab(v); w=a.p.evaluate('document.documentElement.scrollWidth'); check(v+' no sideways scroll, has content',w<=391 and len(a.txt('#'+v))>40,w)
     check('still no page errors',not a.err,a.err)
     # offline
@@ -105,12 +108,19 @@ with sync_playwright() as pw:
     pk=a.txt('#nuPicks'); check('voided bet not offered','149.5' not in pk); check('old goalie bet rolls off','Old Goalie' not in pk)
     a.p.evaluate("nuOpenSheet(nuList.filter(x=>x.key=='ev|NCAAB_test1_t_over')[0])") if a.p.evaluate("typeof nuOpenSheet")=='function' else a.p.locator('.nu-card',has_text='Over 141.5').locator('[data-nu-open]').click()
     a.p.wait_for_timeout(400); sh=a.txt('#nuSheet'); check('same-line price on other book','DraftKings -105' in sh,sh); check('other line is labelled','at 143.5' in sh,sh)
-    a.p.evaluate("document.querySelectorAll('[data-ev-book]').forEach(x=>{x.removeAttribute('target');x.href='#'})"); a.p.click('[data-ev-book="draftkings"]'); a.p.reload(); a.p.wait_for_timeout(3500)
+    a.p.evaluate("document.querySelectorAll('[data-ev-book]').forEach(x=>{x.removeAttribute('target');x.href='#'})"); a.p.click('[data-ev-book="draftkings"]'); a.p.reload(); a.p.wait_for_timeout(3500); a.tab('nuVPicks')
     a.p.locator('.nu-card',has_text='Over 141.5').locator('[data-nu-check="placed_at"]').check(); a.p.wait_for_timeout(2500); c=[x[1]['checks'].get('ev|NCAAB_test1_t_over') for x in a.puts if x[0]=='bet_checks.json']; check('tick saves the book tapped, after a reload',c and c[-1]['book']=='draftkings' and c[-1]['price']==-105,c); a.close()
     d=fpdata(); d['rows'][0]['proj']='<img src=x onerror=window.pwn=1>'; a=App(pw,fp=d).go(); a.tab('nuVFp'); a.p.wait_for_timeout(500); check('data file text cannot run as code',not a.p.evaluate('window.pwn')); a.close()
     print('--- v10.20'); a=App(pw,ls="localStorage.setItem('cbb_settings_v8',JSON.stringify({unitSize:25,evMode:1,githubRepo:'Random228967/Cbb-'}));localStorage.setItem('cbb_ledger_v1','[{\"pick_id\":\"x\"}]')"); a.go(); check('unit is $30','$30' in a.txt('#nuSub'),a.txt('#nuSub')); check('old ledger moved out of storage',a.p.evaluate("localStorage.getItem('cbb_ledger_v1')")is None); check('old ledger copy kept',a.p.evaluate("caches.open('deep-edge-data').then(c=>c.match('./kept/old_college.json')).then(r=>r?r.text():'')").find('pick_id')>0); check('old ledger file not downloaded',not [u for u in a.puts if u[0]=='ledger.json'])
     a.tab('nuVResults'); check('results tab draws','300-pick test' in a.txt('#nuResults')); a.tab('nuVSettings'); a.p.click('#nuAdv'); a.p.wait_for_timeout(300); check('token screen opens',a.p.is_visible('#setGhPat') and a.p.is_visible('#btnShowBackups')); a.p.fill('#setGhPat','newtok'); a.p.click('#btnSaveKeys'); check('token saves',a.p.evaluate("JSON.parse(localStorage.getItem('cbb_keys_v1')).githubPat")=='newtok'); a.p.screenshot(path='/tmp/t/set.png'); a.p.click('#nuBack'); a.p.wait_for_timeout(300); check('back to picks',a.p.is_visible('#nuVSettings')); check('v10.20 no errors',not a.err,a.err); a.close()
     print('--- real data, real clock'); a=App(pw); a.files={'ev_ledger.json':open(ROOT+'ev_ledger.json').read(),'ev_pin_ledger.json':open(ROOT+'ev_pin_ledger.json').read()}; a.go(); a.p.screenshot(path='/tmp/t/real.png'); print(a.txt('#nuNote')[:200],'|',a.txt('#nuCount'),'|',a.txt('.nu-rec')[:260].replace('\n',' ')); a.tab('nuVFp'); a.p.screenshot(path='/tmp/t/realfp.png'); print(a.txt('#nuFpRec')[:120].replace('\n',' ')); check('real data no errors',not a.err,a.err)
     ms=a.p.evaluate("(()=>{const t=performance.now();for(let i=0;i<5;i++)document.dispatchEvent(new Event('visibilitychange'));return (performance.now()-t)/5})()"); print('  redraw ms',round(ms,1)); a.close()
+with sync_playwright() as pw:
+    print('--- v10.23 women'); W={'updated_at':iso(-10),'record':{'main':{'w':3,'l':2,'n':5,'move':1.2}},'up':[dict(id='1',t=iso(120),h='Home <b>X</b>',a='Away U',nu=False,fair=-20,open=-15.5,bk={'draftkings':dict(first=-15.5,cur=-16.5,ho=-110,ao=-110),'fanduel':dict(first=-15.5,cur=-15.5,ho=-110,ao=-110)},pick=dict(s=1,line=-15.5,price=-110,b='fanduel',e=4.5),hi=dict(miss=[['Jane Doe',31.2,2]],news=[dict(who='Jane Doe',says='Jane Doe is out',title='t',url='javascript:alert(1)',src='paper.com',at='Dec 20')]),ai=dict(miss=[],news=[]),note=None),
+      dict(id='2',t=iso(-5),h='Started H',a='Started A',nu=False,fair=-3,open=None,bk={},pick=None)],'done':[dict(id='3',t=iso(-2000),h='Hh',a='Aa',nu=False,fair=-5,bk={},pick=dict(s=-1,line=9.5,price=-110,b='draftkings',e=4),score=[70,65],cur=8.5)]}
+    a=App(pw); a.files={'ncaaw_today.json':json.dumps(W)}; a.go(); check('opens on the women tab',a.first=='nuVWbb',a.first); a.tab('nuVWbb'); w=a.txt('#nuWbb'); check('women pick, books, absence shown','−15.5' in w and 'FanDuel' in w and 'Jane Doe (31 min a game) has missed 2 straight' in w and 'was ' in w,w[:900])
+    check('started women game hidden','Started' not in w); check('women result graded','Won' in w,w); check('women text is escaped, no script links','<b>X</b>' in w and 'javascript:' not in a.p.inner_html('#nuWbb')); check('women tab says paper','Paper test' in w); check('first tab in the bar',a.p.evaluate("document.querySelector('.nu-nav button').getAttribute('data-nu')")=='nuVWbb')
+    check('nav labels fit',a.p.evaluate("[...document.querySelectorAll('.nu-nav button')].every(b=>b.scrollWidth<=b.clientWidth+1)")); a.p.locator('[data-wbb-picks]').click(); check('bets button opens Picks',a.p.evaluate("document.querySelector('#nuVPicks').classList.contains('on')")); check('women no page errors',not a.err,a.err); a.close()
+    a=App(pw); a.go(); a.tab('nuVWbb'); a.p.screenshot(path='/tmp/t/women.png',full_page=True); a.close()
 print('\nPASSED',ok,'FAILED',bad)
 sys.exit(1 if bad else 0)
