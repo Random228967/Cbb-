@@ -634,3 +634,8 @@ PASS = C2 ROI 90% by-game interval above 0 and vs close > +2%. Then S6: minute-b
 S5 CONFIRM VOID (Dec 22, 12:50 AM): Jan-Apr "passed" (+22%, claims of 50%) only because the vendor files other FanDuel markets under points/rebounds (Brunson points 45.5 beside 26.5); without
 FanDuel, Fanatics was -13.0% (n=120). Coverage there is also thin (DraftKings in 48 of 703 games). Not evidence either way. Filter added, chosen without looking at results: drop a book when its
 own lines contradict each other (higher line, equal or better Over chance). NEW one-shot holdout, frozen now: Dec 13-20 (all 7 books, never scored for S5), rule C2 unchanged + filter.
+
+S5 HOLDOUT Dec 13-20 (filtered C2): n=153, +4.0% [-4.5,+13.8], vs close +7.5% -> not a pass alone. S6 FIRST LOOK (48 games, 2026-12-02 - Dec 12): prices gone within 1 min +16.2% (n=191); still up
+after 1 min +0.5% (n=258), after 3 min -8.3% (n=198), after 30 min -22.1% (n=111). The S5 profit is prices nobody can bet. Final read when the job ends.
+S7 (hypothesis from that look, frozen 1:00 AM; test ONLY on gap games before 2026-12-02, not yet downloaded): a book that keeps an off-market prop line (5%+ "edge") up for 30+ minutes is right and
+the others are wrong. Bet the OPPOSITE side at that book 30 min after it appears (price = fair two-way at 6.5% hold). PASS = ROI 90% by-game interval above 0. One look.
