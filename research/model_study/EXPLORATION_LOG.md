@@ -740,3 +740,4 @@ Tally ~240.
 W1a: closing-line value of his NCAAW spread bets vs ESPN's closing spread (points; positive = he got a better number). W1b: ALL D1 women's games, favorite's spread, Nov-Dec: 2024-25, 2025-26 and 2026-27.
 Hypothesis: favorites of 15+ points cover > 52.4% at the opening spread. PASS = > 52.4% in each season with n >= 100 and pooled 90% interval above 52.4%. Secondary (reported, not decisive): 7-14.5, 15-29.5, 30+,
 ranked favorites, closing spread. Exclude his own games in a second read (they are why the idea exists).
+W1 RESULT: W1a strong (+2.88 pts vs close, 34 better / 6 same / 0 worse, n=40). W1b FAIL as registered (2024-25 season 49.7%), pooled 55.7% [52.3,59.1] at the open, 50.4% at the close. Tally ~250.

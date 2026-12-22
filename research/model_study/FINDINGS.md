@@ -412,3 +412,14 @@ CREDITS used Dec 21: ~178 normal + 3,990 history pull. This run: 0.
   later half -0.8%. Slow books are not leaving money on the table at this size: the gaps that last are no better than the ones that vanish. Morning FanDuel gaps last longest
   (median 15 min) and did worst (-2.2%, n=21). Evening +2.4% (n=20) is a post-hoc cut -> pre-registered L1b, read at n >= 30 new episodes (~Jan 2-5).
 - CREDITS SWITCHED OFF (user, Dec 22: "No more credits for now"): notify.json odds_api = "off". Tested offline with the scanner mock: on = 1 paid call, 1 bet; off = 0 paid calls, pick logged, 0 bets.
+
+## Dec 22, 2026 (user asked: has anything been profitable?) - REAL MONEY DEEP DIVE (real_money.py, real_money_match.py, ncaaw_fav.py; 0 credits)
+- Export Nov 19 - Dec 20: 115-76, +$898 on $3,951, ROI +22.7% [+8,+38]. Export is incomplete: 28 decided props ticked in the app are not in it (11-17, est -$147), 6 game bets (4-2, est +$50), and later results
+  (3 open bets lost -$83; Dec 21 ticks 7-8 est -$33). Adjusted estimate ~137-106, ~+$685, ~13% ROI. Assumes $20 where no stake is known.
+- NCAAW spreads (the user's OWN picks, no app input): 28-13, +$214. TRUE-CLOSE CHECK: 40 of 41 matched to ESPN closes: better number than the close 34, same 6, worse 0, avg +2.88 pts +-0.51. Losers moved his way too.
+  FIRST real-money group here with clear closing-line value. Rough worth: ~3%/pt (sd 13) x 2.9 = ~+9 pts of win chance = ~+12% ROI at -110 if the close is fair.
+- W1b (blind rule: every 15+ favorite at the OPEN): 317-252 55.7% [52.3,59.1] but by season 49.7 / 55.2 / 60.2 -> FAILS the pre-registered every-season bar. 30+ at the open: 50.0 / 56.6 / 69.4 (n=74/106/144).
+  At the CLOSE the same teams cover 50.4% -> the value is in being EARLY. Lines exist mostly for ranked teams' games (~13%). Caveats: a few ESPN closes are in-game (40-93 pt moves); 2026-27 = DraftKings.
+- NBA props: export +$286 unboosted (38-21), but with the missing ticks and Dec 21 ~54-43, est +$129; price vs close negative (-4%) -> looks like luck.
+- Men's totals 19-5 all sports in the export; NCAAM 14-4: matched totals vs Pinnacle close -0.3% +-2.2 (n=9) -> too few, no price edge shown.
+- Boosts: 13-14, +$190 but two SGP hits (+$141, +$105) are more than all of it.
