@@ -708,3 +708,7 @@ projection filter returns the blend. The NFL blend lists source ids 71, 72, 11, 
 E1a: do those ids return separate yardage projections? E1b: if yes, mean absolute error of each source (and the blend) vs actual yards, 2026 weeks 1-15, QB pass / RB rush / WR+TE rec,
 players the blend projects for 150+/30+/30+ yards who played. Pick the best source on weeks 1-8, score it on weeks 9-15 vs the blend. A real skill gap = the weeks 1-8 winner beats the blend
 on weeks 9-15 with a 90% by-week interval below 0. This tests ACCURACY only, not betting lines (needs lines: separate step).
+E1a RESULT: FAIL, no separate projections. All 5 blend sources and all 13 listed NFL experts return the identical blend (84 of 84 WR rows); 4 NBA experts x 4 parameter names: 111 of 111 identical.
+E1b cannot run (no per-source numbers to score). What IS ranked and separable: NFL weekly RANKINGS, past weeks included (top-10 filter works for weeks 3, 9, 15).
+OPEN (E2, needs lines, not started): top-10 vs rest NFL ranking disagreements (~64/week, 829 in weeks 1-13; right side of the fantasy finish 53.6%) against yardage PROP LINES.
+Break-even at -110 is 52.4%. Lines must come from OddsPapi history (other vendor, free) for weeks 1-15; going forward Pinnacle's free NFL lines are in ticks ('pinp'). About 190 more by week 18 = too few alone.
