@@ -774,3 +774,6 @@ Forking note: the training book minimum was lowered to 2 after a first run (only
 Model: walk-forward team ratings from margins (only earlier games), home edge, season carry-over, margin cap. Tune on seasons through 2022-23 by margin error only.
 Test once on 2023-24, 2024-25, 2025-26, 2026-27 to date: bet model side at the OPENING line when it differs by >= 3 pts. PASS (to paper test) = pooled 90% interval above 52.4%,
 line moves our way on average, and >52.4% in at least 3 of 4 seasons (2026-27 counted only if n>=20). Report vs blind favorite and at 1 pt worse. Totals: same rule, separate look.
+NBL1 RESULT (Dec 22; nbl_model.py): SPREADS FAIL: 3+ off open 107-89, 54.6% [48.7,60.4]; 2024-25 39.7%. TOTALS meet the written rule: 164-116, 58.6% [53.7,63.3], move +2.3,
+1 pt worse 56.1%, at close 52.5%. KILL CHECKS: blind Over at open already 54.4% [51.1,57.7] (openers ~1.4 low vs close); model Overs 112-66 (62.9%), Unders 52-50; 2026-27 model 22-20
+(blind Over 52-43). Openers are bet365/Betr, not his books. Paper test only if his books' early NBL totals can be recorded.
