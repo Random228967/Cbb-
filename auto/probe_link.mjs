@@ -1,3 +1,0 @@
-// Dec 22: 1 Odds API credit (user turned credits back on): slip links for three open college totals.
-const r=await fetch(`https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?apiKey=${process.env.ODDS_API_KEY}&markets=totals&bookmakers=draftkings,fanduel,fanatics&oddsFormat=american&includeLinks=true&includeSids=true`);console.log('XX left',r.headers.get('x-requests-remaining'),'cost',r.headers.get('x-requests-last'));
-for(const g of await r.json())if(/Penn State|VCU|Ohio State|Oklahoma State x/.test(g.home_team))for(const b of g.bookmakers)for(const o of b.markets[0].outcomes)console.log('XX',g.home_team,'|',b.key,o.name,o.point,o.price,o.link||b.markets[0].link||b.link);
