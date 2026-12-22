@@ -1,12 +1,12 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-22T14:02:07.200Z",
+ "updated_at": "2026-12-22T14:53:47.006Z",
  "ok": true,
  "stat": {
   "NCAAB": {
    "us": 87,
-   "pinnacle": 33,
-   "matched": 26
+   "pinnacle": 41,
+   "matched": 35
   },
   "NBA": {
    "us": 18,
@@ -53,15 +53,15 @@
     },
     {
      "kind": "game",
-     "lg": "NHL",
-     "pick": "Minnesota Wild to win",
-     "game": "Los Angeles Kings @ Minnesota Wild",
-     "start": "2026-12-23T01:00:00.000Z",
-     "p": 0.6376,
-     "ok_to": -198,
+     "lg": "NCAAB",
+     "pick": "IU Indianapolis Jaguars to win",
+     "game": "Charleston Southern Buccaneers @ IU Indianapolis Jaguars",
+     "start": "2026-12-22T17:00:00.000Z",
+     "p": 0.6292,
+     "ok_to": -190,
      "book": "draftkings",
-     "price": -192,
-     "ev": -0.0304
+     "price": -181,
+     "ev": -0.0231
     }
    ],
    "props": []
@@ -71,26 +71,14 @@
     {
      "kind": "game",
      "lg": "NCAAB",
-     "pick": "Xavier Musketeers to win",
-     "game": "Creighton Bluejays @ Xavier Musketeers",
-     "start": "2026-12-23T01:30:00.000Z",
-     "p": 0.6252,
-     "ok_to": -187,
+     "pick": "Pennsylvania Quakers to win",
+     "game": "American Eagles @ Pennsylvania Quakers",
+     "start": "2026-12-22T23:00:00.000Z",
+     "p": 0.641,
+     "ok_to": -201,
      "book": "fanduel",
-     "price": -170,
-     "ev": -0.007
-    },
-    {
-     "kind": "game",
-     "lg": "NCAAB",
-     "pick": "Washington State Cougars to win",
-     "game": "Eastern Washington Eagles @ Washington State Cougars",
-     "start": "2026-12-23T03:00:00.000Z",
-     "p": 0.6485,
-     "ok_to": -208,
-     "book": "fanduel",
-     "price": -192,
-     "ev": -0.0138
+     "price": -188,
+     "ev": -0.018
     },
     {
      "kind": "game",
@@ -103,6 +91,18 @@
      "book": "fanduel",
      "price": -172,
      "ev": -0.0229
+    },
+    {
+     "kind": "game",
+     "lg": "NHL",
+     "pick": "New Jersey Devils to win",
+     "game": "New Jersey Devils @ New York Rangers",
+     "start": "2026-12-23T00:00:00.000Z",
+     "p": 0.6002,
+     "ok_to": -167,
+     "book": "fanduel",
+     "price": -160,
+     "ev": -0.0246
     }
    ],
    "props": []
@@ -123,11 +123,11 @@
     {
      "kind": "game",
      "lg": "NCAAB",
-     "pick": "Washington State Cougars to win",
-     "game": "Eastern Washington Eagles @ Washington State Cougars",
-     "start": "2026-12-23T03:00:00.000Z",
-     "p": 0.6485,
-     "ok_to": -208
+     "pick": "Pennsylvania Quakers to win",
+     "game": "American Eagles @ Pennsylvania Quakers",
+     "start": "2026-12-22T23:00:00.000Z",
+     "p": 0.641,
+     "ok_to": -201
     },
     {
      "kind": "game",
