@@ -664,3 +664,4 @@ his tip). Using the S6 episodes (edge 5%+, same line and price up 3 min later), 
   (pooled includes the data it was found on). Scan every 1-120 min: +4% to +7%, all but the fastest two intervals include 0. LEAD, paper only.
 - Independent price check (Odds API scans, Dec 13-20): only 9 overlaps; 4 of 4 same-line prices matched. Too few.
 - Other AIs (Gemini Pro, Nemotron 3 Ultra) predicted the S6 failure (phantom/latency) before it was run. Useful red team.
+S3 reading rule (Dec 22, 2:10 AM, before any result): read ONCE, when the job ends or at 6:15 AM ET, whichever is first, on every game downloaded by then (fixed random order, so any cut is a fair sample).
