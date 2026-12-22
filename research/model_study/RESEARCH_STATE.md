@@ -7,17 +7,9 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
 2026-12-22 daily run (Tuesday, 4:55 AM ET). Previous: Dec 21 night interactive session (S1-S9, X1/X2, boosts).
 Dec 22: credit caps cut (4,356 left); fp-tab save bug fixed (3 runs lost); NFL wind fair-price fix; BetRivers ruled out on power/verified CLV; real-bet CLV ~0.
 
-## CREDITS (read first): ALL PAID USE IS OFF (user, Dec 22: "No more credits for now")
-- auto/notify.json odds_api = "off" (auto/odds_switch.mjs; ev_scan reads it live). DO NOT turn it on, and spend 0 research credits, until the USER says so. This overrides the
-  40/day research allowance in the stored prompt. Never run one-off probe scripts that call the-odds-api.com: old ones do NOT read the switch.
-- Effect: no live checks -> no scanner bet alerts; no prop prices -> no BET NOW props, halves, alt-line, injury or gap-test rows. Still on (free): scanner logging + grading,
-  Pinnacle archive, tick collector, boost board, NFL wind and NHL goalie alerts (DraftKings price via ESPN).
-- MEN'S TOTALS ARE BACK (user, Dec 22: "continue giving men's college total picks"): notify.json agree_alerts = "totals", free_totals = "on". With credits off they alert from the free feed at FanDuel/DraftKings
-  (verified:false; past paid checks: FD offered 25/34, DK 4/8). Each run: report record, CLV and how many he ticks 'wasn't there', separately for verified:false. Moneylines stay paused, spreads paper. This replaces the 25-alert pause for totals:
-  ignore the 'RULE TRIGGERED' print unless he asks. If unverified totals reach n >= 30 with CLV < 0, tell him and propose pausing.
-- FREE FanDuel check while credits are off: ev_scan reads OddsPapi (free, 250 requests/month, resets on the 1st, 56 used Dec 22; max 8/day) for the current line + game page. Its slip links are state 734 (working ones were 42) -> asked
-  the user to test one; if it fills the slip, use q[1] as the link.
-- ODDS_API_KEY must stay set as a secret: it also decrypts the app push keys (push_lib.mjs).
+## CREDITS (read first): BACK ON (user yes, Dec 22 10:10 AM)
+- Switch: auto/notify.json odds_api "on"/"off" (auto/odds_switch.mjs). Goal he agreed to: stay within ~150/day to Jan 1, keep 3,000, test-only jobs stay off/low (deriv 0, fp_timing 0, soccer 0, inj 9, alt 2, closes 10).
+  Research credits: 0 until Jan 1 unless he says otherwise. The free-feed / OddsPapi path for totals below only runs while the switch is "off".
 - RESET = 1st OF EVERY MONTH (Odds API FAQ; the Dec 12-13 jump was a plan upgrade, not a reset). 4,342 left Dec 22 = ~150/day to Jan 1 with the 3,000 floor, ~480/day without it. Every older '~Jan 13' note is WRONG. Caps already cut Dec 22: deriv 0, fp_timing 0, soccer 0, inj 9, alt 2, closes 10.
 - P-CREDITS is moot while the switch is off; ask again (props paper-only or not) when he turns it on.
 

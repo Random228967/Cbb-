@@ -14,8 +14,8 @@
   "college_spreads": "paper",
   "college_spreads_note": "Dec 20, user-approved: college basketball spreads are logged and graded but never sent as bets. Set to \"live\" to bring them back.",
   "ntfy_note": "Dec 20: ntfy text alerts off at the user request; alerts go through the app (web push, auto/push_lib.mjs). Set ntfy to \"on\" to bring them back.",
-  "odds_api": "off",
-  "odds_api_note": "Dec 22, user: \"No more credits for now\". No job spends Odds API credits: no live checks, so no scanner bet alerts, and no prop prices, so no BET NOW props. Set to \"on\" only when he says so.",
+  "odds_api": "on",
+  "odds_api_note": "Dec 22: switched off and back on the same day (user said yes to turning credits back on; they reset on the 1st). \"off\" = no job spends Odds API credits.",
   "free_totals": "on",
   "free_totals_note": "Dec 22: while odds_api is off, college totals alert from the free feed at FanDuel/DraftKings, marked \"not checked live\"."
 }
