@@ -618,3 +618,9 @@ PROPOSAL (needs user's yes): switch scanner moneyline no-vig from proportional t
 ### S2 confirmation, frozen BEFORE any Jan-Apr data was collected (Dec 21, 11 PM)
 Games Jan 5 - Apr 12 2026 (FantasyPros season 2025), same script, no changes. Two looks only: S1a as is, and S1a with price within 5%. PASS = 90% by-game ROI interval above 0 AND value
 vs same-line close not below -1%. Otherwise the projection rule is closed for good. (Tally ~159.)
+
+### S5 price-only prop search (written Dec 21, 11:58 PM, before computing)
+Hypothesis: DK/FD/Fanatics NBA props that are off the other books' prices OR lines (fair value from the other books' implied averages, moved to our line) are +EV when bet at that moment.
+EXPLORE on Oct 20 - Nov 21, CHECK on Nov 22 - Dec 12, CONFIRM once on Jan 5 - Apr 12 (untouched). Grid: min edge 2/3/5/8%, same line vs different line, book, stat, side, hours to tip,
+reference = all others / Pinnacle / each single book. Every cell counts as a look. A cell goes to CONFIRM only if n >= 100, ROI > 0 in BOTH explore and check, and value vs the
+same-line close > 0. At most 3 cells may be taken to CONFIRM.
