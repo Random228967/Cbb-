@@ -1,0 +1,6 @@
+You are a skeptical sports-betting quant. Attack this finding in under 250 words. What is the most likely way it is false, and what single check would show it?
+US women's college basketball point spreads. A scores-only team rating (margin based, updated after each day, carried over from last season, home edge 3) was tuned on 2023-24 and 2024-25 by margin error only.
+Rule fixed in advance: when our predicted margin differs from the OPENING spread (ESPN's stored open: ESPN BET in 2025-26, DraftKings in 2026-27) by 3+ points, bet our side at the open at -110.
+2025-26: 197-145 (57.6%). 2026-27 to Dec 21: 140-103 (57.6%). Pooled 57.6%, 90% interval 54.2-61.0. The line later moved our way 336 times and against 80 (avg +1.8 points). Same games, blindly betting the favorite: 55.9%.
+Favorites we like 60.0% (n=395), underdogs we like 52.6% (n=190). At the CLOSE the edge is mostly gone. Lines exist mainly for ranked teams' games (about 15% of games). A friend's separate model led to 40 real bets
+that beat the close 34 times, tied 6. We do not know what time the open was posted or how long it lasted. The bettor can bet before 8 AM Eastern with stakes of about $30.
