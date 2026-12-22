@@ -351,3 +351,9 @@ clv_recheck.py numbers, not pin_clv_ev, for those.
 - Free sources vetted (pages read, NOT yet tested with a key): OddsPapi (250 req/mo, history not counted), PropLine (1,000 req/day, closing lines paid),
   TheRundown (DK/FD/MGM main lines, 5 min delayed, no props), ParlayAPI (1,000 credits/mo, props 3 credits), NBA official injury reports (15-min PDFs,
   history from 2021-22 through the MIT-licensed nbainjuries package).
+
+## Dec 21, 2026 (late): BET NOW rule replayed on all 95 saved prop scans (fp_replay.py, user's idea)
+- 155 graded props (first qualifying look, 49 games, Dec 13-20): 84-71 vs 76.9 expected by the market, ROI +4.4%, by-game 90% [-8,+17]. The 25-12 ledger group is mostly
+  a lucky subset: the 117 qualifying props that were NEVER logged went 60-57 vs 57.6 expected (+0.5% ROI). Scans after the rule was set (Dec 18+): 40-43, -5.8%.
+- Edge buckets show no clear trend (10-20% +3.5%, 20-35% +4.7%, 35%+ +7.8%, all intervals include 0). Overs -0.5%, Unders +10.7% [-5,+30] (seen after the fact; not a rule).
+- Break-even needs ~4.5% over the market at these prices. N5 (loosen the gate to -7%) is WITHDRAWN as a money-maker. Counts as 1 study, ~10 cuts looked at.
