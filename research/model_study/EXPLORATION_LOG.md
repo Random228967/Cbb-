@@ -719,3 +719,19 @@ E3a (people): every NBA PROP picker listed on the 2025-26 leaderboard; what are 
   Caution: boards list only the top 75 by ROI, so anyone who fell off is invisible = biased UP. If this season's record can't be read for the missing names, E3a cannot pass, only fail or stay open.
 E3b (their model): are threes and blocks also > 0 ROI in 2025-26 (same page, last season)? PASS = both > 0 last season. Star rating 5 only: ROI this season and last season both > 0?
 3 looks. Prices are as published by the site, not verified as available to us.
+E4 (written before pricing it; found by looking = post-hoc): FantasyPros rebounds projection 1.5+ off the line, bet FP's side at the best DK/FD/Fanatics price at first look (season_bt.py line + price logic).
+PASS as a lead = ROI > 0 in both Oct 20-Nov 20 and Nov 21-Dec 20 with pooled 90% by-game interval above 0. Same cut shown for the other 3 stats (4 looks).
+E3 RESULTS (public pages rendered Dec 22, 0 credits):
+- E3a NOT A PASS (cannot pass by design): 0 of last season's top 50 NBA prop pickers (BettingPros, by ROI) are in this season's top 75; Nov top 50 -> Dec top 50: 2 of 50; Oct -> Nov: 5 of 50.
+  Boards show only the top names, so losers are invisible; median listed picker has 49 picks this season. Consistent with luck, does not prove no one has skill.
+- E3b OPEN: last season's model record is not public (calendar starts Sep 15 2026). This season BettingPros' own model: all 52,934 picks -1.1% ROI; 5 star -2.6% [-4.8,-0.4] n=5,295;
+  4 star +1.6% [-0.4,+3.6] n=6,085; 3 star +0.7%; 2 star -1.8%; 1 star -9.9%. Its top picks lose. Markets flip between stars (threes +5.3% at 5 star, -5.5% at 4 star) = noise.
+- FantasyPros help page: NBA daily projections are "created in-house", not an expert blend.
+- FP final projection vs sportsbook main line, same players, 424 games Oct 20 - Dec 20, avg miss: points 5.12 vs 4.91, rebounds 2.03 vs 2.01, assists 1.68 vs 1.66, threes 1.15 vs 1.19
+  (threes: line is .5-rounded and the tie rule picks the higher line, so not evidence of skill).
+- E4 FAIL: rebounds gap 1.5+: n=988, 55.9% vs 52.6% expected, ROI +1.0% [-3.9,+5.8]; points 3+ +0.6% [-5.3,+6.5]; assists -2.2%; threes -3.1%. Points Unders +9.4% (n=294) = post-hoc 1 of 16 cuts;
+  final projections carry hindsight.
+OTHER TRACKERS: DailyOverlay grades NBA DFS sources 2015-16 on (DFS value, NOT stat projections or prop lines): 2025-26 RotoGrinders Core Plays 1st (5 seasons running), FantasyPros 20th of 21 (4.27).
+  Springer study (Feb 2022, 1,658 projections): Daily Fantasy Nerd and free Daily Fantasy Fuel best, RotoGrinders 3rd, FantasyPros 4th of 4 and biased high; paid gains < 10% over a 5-game average.
+  EdgeRanked 2026-27: avg miss 4.7/1.9/1.4/1.0 (P/R/A/3, n=8,035); FantasyPros on its own projected players 4.81/1.92/1.41/0.93 (n=7,571) = about equal, player sets differ.
+Tally ~240.

@@ -88,8 +88,9 @@ Dec 22: credit caps cut (4,356 left); fp-tab save bug fixed (3 runs lost); NFL w
 - Dec 22 step 5b: NO strategy change proposed (no group n >= 30 beats the current rule on holdout CLV). Advice: attempt bets within ~5 min (fill 12/12 vs 25/34 later).
 
 ## Open threads (pick up here)
-000. E2 (user idea, Dec 22): accuracy-ranked FantasyPros experts vs prop lines. S1/S2 tested only the NBA BLEND. The API has no NBA accuracy ranks and no per-expert projections in any sport
-    (E1a). NFL ranked RANKINGS are separable -> test vs past NFL yardage lines (OddsPapi, free; check NFL coverage first). Offered to the user Dec 22. Spend no Odds API credits.
+000. RANKED NBA EXPERTS (user idea, Dec 22) - DONE, see E1/E3/E4 in EXPLORATION_LOG. FantasyPros has no per-expert NBA projections (in-house numbers; ranked 20th of 21 by DailyOverlay 2025-26).
+    No tracked NBA source found that is shown to beat prop lines. NFL version: user said NO ("No nfl"), do not run. Only open step: if he gets RotoGrinders (or other) PAST stat projections, score them
+    against our saved lines with the E4 method (free).
 00. L1b (pre-registered Dec 22): evening (17+ ET) AGREE-size gaps still up at 5 min, episodes from Dec 22 on, power no-vig MLs; read at n >= 30 (~Jan 2-5) with gap_life.py
     (+ the L1 snippet in EXPLORATION_LOG). L1 itself: no latency edge for phone alerts (bettable gaps +0.4% [-1.0,+1.8] n=61).
 0b. ALT-LINE PAPER TEST: auto/alt_test.mjs + alt-test.yml -> alt_ledger.json (<= 6 credits/day). Dec 15 repairs: skips FanDuel/
