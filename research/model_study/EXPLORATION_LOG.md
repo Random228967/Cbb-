@@ -644,3 +644,8 @@ S3 college AGREE replay, frozen Dec 22 1:05 AM before any college history was sc
 to 10 min before tip, 7 AM - 11:45 PM ET only. Rule = live rule: DK/FD/Fanatics main line, 3+ other US books, median of the others >= 1%, Pinnacle no-vig >= 2.5% (moved .033/pt spreads, .026/pt
 totals, max 3 pts), our line <= 2 pts off the others' median, EV <= 25%. One bet per game+market+side, taken 3 min after it appears if the line and price (within 3 cents) are still up.
 PRIMARY: totals + moneylines, value vs Pinnacle's last pre-tip price. PASS = by-game 90% interval above 0 and ROI > 0. Then restart is proposed. Secondary: spreads; delays 0/1/5/10 min; each book.
+
+S6 FINAL (254 games Nov 1 - Dec 12, minute by minute): 5%+ gaps: at once +4.1% [+1.2,+6.8] n=3,014; still up after 1 min +0.8% (n=1,993), 3 min -2.0% [-5.6,+1.6] (n=1,499), 10 min -3.3%.
+Gone within 1 min: +6.9% (n=1,770). -> S5 as a phone-alert strategy FAILS: the profit sits in prices that last under a minute. S7 (bet with the stubborn book): -12.5% [-18.4,-6.5] n=545 -> FAIL.
+S8, frozen Dec 22 1:32 AM (picked out of ~12 cuts of S6: 8%+ at first, alive 3 min = +9.1% [+1.5,+16.5] n=380): edge 8%+ when it appears, same line and price (3 cents) still up 3 min later AND
+edge still 5%+ then. Holdout = replay games NOT yet downloaded: Oct 20-31 and Dec 13-20 (~140 games; seen before only as coarse snapshots). PASS = ROI 90% interval above 0. FAIL if ROI <= 0. Tally ~215.
