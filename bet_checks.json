@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T22:42:18.287Z",
+ "updated_at": "2026-12-22T00:10:32.668Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3686,6 +3686,19 @@
    },
    "stake_u": 0.75,
    "stake_usd": 20
+  },
+  "ev|NCAAB_an301328_t_over": {
+   "placed_at": "2026-12-22T00:10:31.310Z",
+   "updated_at": "2026-12-22T00:10:31.310Z",
+   "missing_at": null,
+   "selection": "Over 143.5",
+   "book": "fanduel",
+   "price": -110,
+   "line": 143.5,
+   "league": "NCAAB",
+   "matchup": "Providence Friars @ Villanova Wildcats",
+   "commence_time": "2026-12-22T23:30:00.000Z",
+   "pick_id": "ev_NCAAB_an301328_t_over"
   }
  }
 }
