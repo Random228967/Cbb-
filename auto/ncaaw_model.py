@@ -1,5 +1,5 @@
 # PAPER TEST (Dec 22 2026, user request): own women's college basketball model vs DraftKings + FanDuel spreads. Never bets, never alerts. 0 Odds API credits.
-# Sources (free): ESPN scores, DraftKings line, box-score minutes; Action Network (FanDuel, and DraftKings for games ESPN has no line for); Google News headlines.
+# News: auto/ncaaw_news.py (student papers + local sites). Sources (free): ESPN scores, DraftKings line, box-score minutes; Action Network (FanDuel, and DraftKings for games ESPN has no line for); Google News headlines.
 # Model: margin ratings, params frozen (tuned on 2023-25 only; research/ncaaw/). fair = r_home - r_away + 3 (0 if neutral). Injuries/news are FLAGS, they do not move our number (untested).
 # PRE-REGISTERED (before any graded game; FanDuel added the same day): PRIMARY = games with a line on ESPN, our side at the best DraftKings/FanDuel number at the first pass from 7:30 AM ET on game day
 # (must be before 10 AM), when that number is >= 3 points better than ours. Read at 100 graded: PASS = > 52.4% wins AND average move toward us (same book, pick -> last pre-tip) > 0 with its 90% interval above 0.
@@ -44,8 +44,7 @@ while d <= last:
     for t, v in up: R[t] = round(R.get(t, 0) + v, 3); n[t] = n.get(t, 0) + 1
     D['through'] = day(d); d += dt.timedelta(days=1)
 # 2) lines for today + the next 2 days
-import re, urllib.parse, os, unicodedata
-import xml.etree.ElementTree as ET
+import re, os, unicodedata
 num = lambda x: None if x in (None, '') else (0.0 if str(x).upper() in ('EVEN', 'PK') else float(str(x).replace('+', '')))
 when = lambda t: dt.datetime.fromisoformat(t.replace('Z', '+00:00'))
 def odds(g):
@@ -108,10 +107,11 @@ for g, o in zip(UP, OD):
 # 3) regulars who stopped playing (box-score minutes) + headlines
 SITE = 'https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball'
 LU, NW = D.setdefault('lu', {}), D.setdefault('news', {})
+for _t in [t for t, c in NW.items() if 'st' not in c]: del NW[_t]
 def lineup(tid):
     j = J(f'{SITE}/teams/{tid}/schedule'); ev = [(e['date'], e['id']) for e in (j or {}).get('events', []) if (((e.get('competitions') or [{}])[0].get('status') or {}).get('type') or {}).get('completed')]
     ev = sorted(ev)[-6:]
-    if not ev or (LU.get(tid) or {}).get('ev') == ev[-1][1]: return tid, LU.get(tid)
+    if not ev or ((LU.get(tid) or {}).get('ev') == ev[-1][1] and 'roster' in LU[tid]): return tid, LU.get(tid)
     seq = []
     for _, eid in ev:
         got = {}
@@ -124,7 +124,7 @@ def lineup(tid):
                     try: got[(a.get('athlete') or {}).get('displayName')] = float(v[k])
                     except (IndexError, ValueError): got[(a.get('athlete') or {}).get('displayName')] = 0.
         if sum(got.values()) > 150: seq.append(got)
-    miss = []
+    miss = []; ros = sorted({q for s in seq for q, v in s.items() if q and v > 0})
     if len(seq) >= 3:
         for nme in {q for s in seq for q in s if q}:
             pl = [s[nme] for s in seq if s.get(nme, 0) > 0]; avg = sum(pl) / len(pl) if pl else 0; out = 0
@@ -132,28 +132,17 @@ def lineup(tid):
                 if s.get(nme, 0) > 0: break
                 out += 1
             if avg >= 20 and len(pl) >= 2 and out: miss.append([nme, round(avg, 1), out])
-    return tid, dict(ev=ev[-1][1], games=len(seq), miss=sorted(miss, key=lambda q: -q[1]))
+    return tid, dict(ev=ev[-1][1], games=len(seq), roster=ros, miss=sorted(miss, key=lambda q: -q[1]))
 SOON = [g for g in LINED if when(g['t']) - now < dt.timedelta(hours=36)]
 IDS = sorted({t for g in SOON for t in (g['h'], g['a'])}); NAME = {g[k]: g[n_] for g in SOON for k, n_ in (('h', 'hn'), ('a', 'an'))}
 with ThreadPoolExecutor(5) as ex:
     for tid, r in ex.map(lineup, IDS):
         if r: LU[tid] = r
-WORDS = re.compile(r"\b(injur\w*|out for|sidelined|suspend\w*|suspension|dismiss\w*|ruled out|surgery|ineligible|illness|torn|acl|knee|ankle|questionable|doubtful|return(s|ed)? (from|to))\b", re.I)
-NOT = re.compile(r"\b(men's|mens|football|baseball|softball|volleyball|soccer|lacrosse|wrestling|nfl|wnba)\b", re.I); bad = 0
 raw_miss = lambda t: bool((LU.get(t) or {}).get('miss'))
-for tid in sorted(IDS, key=lambda t: not raw_miss(t))[:30]:
-    if bad >= 2: break
-    c = NW.get(tid)
-    if c and (now - when(c['at'])).total_seconds() < 4 * 3600: continue
-    q = urllib.parse.quote(f'"{NAME[tid]}" women\'s basketball (injury OR out OR return) when:6d')
-    try:
-        with urllib.request.urlopen(urllib.request.Request('https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=' + q, headers={'User-Agent': 'Mozilla/5.0'}), timeout=15) as r: X = ET.fromstring(r.read())
-    except Exception as e: bad += 1; time.sleep(3); continue
-    it = []; key = NAME[tid].lower()
-    for i in X.iter('item'):
-        t, u = i.findtext('title') or '', i.findtext('link') or ''
-        if key in t.lower() and WORDS.search(t) and not NOT.search(re.sub(r"women.?s", '', t, flags=re.I)) and u.startswith('https://news.google.com/'): it.append([t[:150], u, (i.findtext('pubDate') or '')[5:16]])
-    NW[tid] = dict(at=iso, items=it[:3]); time.sleep(1.2)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import ncaaw_news
+if os.environ.get('NONEWS') != '1':
+    try: ncaaw_news.run({t: (NAME[t], (LU.get(t) or {}).get('roster', []), [q[0] for q in (LU.get(t) or {}).get('miss', []) if q[2] <= 6]) for t in IDS}, NW)
+    except Exception as e: print('news error', type(e).__name__, str(e)[:120])
 for t in list(NW):
     if (now - when(NW[t]['at'])).days > 5: del NW[t]
 # 4) our side at the best number; freeze the morning pick
@@ -190,5 +179,5 @@ up = [card(i, x) for i, x in GM.items() if x.get('bk') and x['t'] > iso]; done =
 out = dict(updated_at=iso, record=D['record'], up=sorted(up, key=lambda c: c['t']), done=sorted(done, key=lambda c: c['t'], reverse=True)[:12])
 for q in [i for i, x in GM.items() if x['t'] < (now - dt.timedelta(days=4)).strftime('%Y-%m-%dT%H:%MZ') and 'score' not in x]: del GM[q]
 D['updated_at'] = iso; json.dump(D, open(F, 'w'), separators=(',', ':')); json.dump(out, open('ncaaw_today.json', 'w'), separators=(',', ':'))
-print('through', D['through'], '| upcoming', len(UP), '| ESPN line', sum(o is not None for o in OD), '| Action games', len(ANL), 'matched', used, '| FanDuel', sum('fanduel' in GM[g['id']]['bk'] for g in LINED), '| teams checked', len(IDS), 'with a missing regular', sum(raw_miss(t) for t in IDS), '| news', sum(len(v['items']) for v in NW.values()), 'blocked', bad, '| record', D['record'])
-for c in out['up']: print('PICK', c['t'], c['a'], '@', c['h'], '| ours', c['fair'], '| open', c['open'], {b: v['cur'] for b, v in c['bk'].items()}, '| pick', c['pick'], '| out', c['ai']['miss'], c['hi']['miss'], '| news', [q[0] for q in c['ai']['news'] + c['hi']['news']])
+print('through', D['through'], '| upcoming', len(UP), '| ESPN line', sum(o is not None for o in OD), '| Action games', len(ANL), 'matched', used, '| FanDuel', sum('fanduel' in GM[g['id']]['bk'] for g in LINED), '| teams checked', len(IDS), 'with a missing regular', sum(raw_miss(t) for t in IDS), '| news', sum(len(v['items']) for v in NW.values()), '| record', D['record'])
+for c in out['up']: print('PICK', c['t'], c['a'], '@', c['h'], '| ours', c['fair'], '| open', c['open'], {b: v['cur'] for b, v in c['bk'].items()}, '| pick', c['pick'], '| out', c['ai']['miss'], c['hi']['miss'], '| news', [q['who'] + ': ' + q['title'] for q in c['ai']['news'] + c['hi']['news']])
