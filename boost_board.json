@@ -1,12 +1,12 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-22T18:52:53.787Z",
+ "updated_at": "2026-12-22T19:52:22.615Z",
  "ok": true,
  "stat": {
   "NCAAB": {
-   "us": 79,
-   "pinnacle": 37,
-   "matched": 30
+   "us": 75,
+   "pinnacle": 33,
+   "matched": 27
   },
   "NBA": {
    "us": 18,
@@ -20,8 +20,8 @@
   },
   "NFL": {
    "us": 16,
-   "pinnacle": 14,
-   "matched": 14
+   "pinnacle": 16,
+   "matched": 16
   }
  },
  "books": {
@@ -29,15 +29,15 @@
    "games": [
     {
      "kind": "game",
-     "lg": "NHL",
-     "pick": "Montreal Canadiens to win",
-     "game": "Montreal Canadiens @ Columbus Blue Jackets",
-     "start": "2026-12-23T00:00:00.000Z",
-     "p": 0.6033,
-     "ok_to": -169,
+     "lg": "NCAAB",
+     "pick": "Xavier Musketeers to win",
+     "game": "Creighton Bluejays @ Xavier Musketeers",
+     "start": "2026-12-23T01:30:00.000Z",
+     "p": 0.6327,
+     "ok_to": -193,
      "book": "draftkings",
-     "price": -162,
-     "ev": -0.0242
+     "price": -183,
+     "ev": -0.0215
     },
     {
      "kind": "game",
@@ -53,15 +53,15 @@
     },
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "Golden State Warriors to win",
-     "game": "Dallas Mavericks @ Golden State Warriors",
-     "start": "2026-12-23T03:30:00.000Z",
-     "p": 0.5683,
-     "ok_to": -145,
+     "lg": "NHL",
+     "pick": "New Jersey Devils to win",
+     "game": "New Jersey Devils @ New York Rangers",
+     "start": "2026-12-23T00:00:00.000Z",
+     "p": 0.5939,
+     "ok_to": -162,
      "book": "draftkings",
-     "price": -142,
-     "ev": -0.0315
+     "price": -162,
+     "ev": -0.0395
     }
    ],
    "props": []
@@ -83,18 +83,6 @@
     {
      "kind": "game",
      "lg": "NHL",
-     "pick": "Montreal Canadiens to win",
-     "game": "Montreal Canadiens @ Columbus Blue Jackets",
-     "start": "2026-12-23T00:00:00.000Z",
-     "p": 0.6033,
-     "ok_to": -169,
-     "book": "fanduel",
-     "price": -162,
-     "ev": -0.0242
-    },
-    {
-     "kind": "game",
-     "lg": "NHL",
      "pick": "Detroit Red Wings to win",
      "game": "Toronto Maple Leafs @ Detroit Red Wings",
      "start": "2026-12-23T00:00:00.000Z",
@@ -103,6 +91,18 @@
      "book": "fanduel",
      "price": -150,
      "ev": -0.0249
+    },
+    {
+     "kind": "game",
+     "lg": "NCAAB",
+     "pick": "Pennsylvania Quakers to win",
+     "game": "American Eagles @ Pennsylvania Quakers",
+     "start": "2026-12-22T23:00:00.000Z",
+     "p": 0.6445,
+     "ok_to": -204,
+     "book": "fanduel",
+     "price": -200,
+     "ev": -0.0333
     }
    ],
    "props": []
@@ -114,20 +114,20 @@
     {
      "kind": "game",
      "lg": "NCAAB",
+     "pick": "Xavier Musketeers to win",
+     "game": "Creighton Bluejays @ Xavier Musketeers",
+     "start": "2026-12-23T01:30:00.000Z",
+     "p": 0.6327,
+     "ok_to": -193
+    },
+    {
+     "kind": "game",
+     "lg": "NCAAB",
      "pick": "Drake Bulldogs to win",
      "game": "Southern Illinois Salukis @ Drake Bulldogs",
      "start": "2026-12-23T00:00:00.000Z",
      "p": 0.6225,
      "ok_to": -184
-    },
-    {
-     "kind": "game",
-     "lg": "NHL",
-     "pick": "Montreal Canadiens to win",
-     "game": "Montreal Canadiens @ Columbus Blue Jackets",
-     "start": "2026-12-23T00:00:00.000Z",
-     "p": 0.6033,
-     "ok_to": -169
     },
     {
      "kind": "game",
