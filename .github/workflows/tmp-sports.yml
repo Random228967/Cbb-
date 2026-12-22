@@ -1,0 +1,13 @@
+# One-off: list in-season Odds API sports (free endpoint). Removed right after.
+name: tmp sports list
+on:
+  push:
+    paths: ['.github/workflows/tmp-sports.yml']
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          node -e 'fetch("https://api.the-odds-api.com/v4/sports?apiKey="+process.env.K).then(async r=>{const s=await r.json();console.log("SPORTLIST used_last="+r.headers.get("x-requests-last")+" n="+s.length);for(const x of s)console.log("SPORT|"+x.group+"|"+x.title+(x.has_outrights?" (futures)":""))})'
+        env: { K: '${{ secrets.ODDS_API_KEY }}' }
