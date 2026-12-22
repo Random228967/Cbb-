@@ -179,3 +179,13 @@ try:
         _q=[p for p in _p if _f(p)]; print(f"{_n}: {sum(p['status']=='WIN' for p in _q)}-{sum(p['status']=='LOSS' for p in _q)} pnl {sum(p['pnl'] for p in _q):+.2f}u | open {sum(_f(p) and p['status']=='OPEN' for p in _g['picks'])} | still up at a later look {sum(bool(p.get('last_there')) for p in _g['picks'] if _f(p))} (read at 100 graded)")
     _a=_g.get('arbs',[]); print(f"TWO-BOOK LOCKS: {len(_a)} logged, {sum('seen_again' in a for a in _a)} seen again, 1%+ {sum(a['lock']>=.01 for a in _a)}")
 except FileNotFoundError: print('gap test: no scan yet')
+# Dec 22: CLV with power no-vig for moneylines (proportional flatters underdogs ~2 pts; D22a/D22c)
+try:
+    if os.path.isdir('/tmp/od/pinnacle'):
+        import clv_power as _CP
+        _ev = json.load(open('ev_ledger.json'))['picks']; _bc = json.load(open('bet_checks.json'))['checks']; _G = ('WIN', 'LOSS', 'PUSH')
+        _ck = lambda p: _bc.get('ev|' + p['pick_id'].replace('ev_', '', 1), {})
+        _CP.show('POWER-ML CLV real bets', [p for p in _ev if p.get('bet') and p.get('status') in _G and not _ck(p).get('missing_at')])
+        _tb = json.load(open('ev_testbooks_ledger.json'))['picks']
+        for _b in ('bet_rivers_co', 'caesars'): _CP.show(f'POWER-ML CLV {_b} verified', [p for p in _tb if p.get('book') == _b and p.get('verified') and p.get('status') in _G])
+except Exception as e: print('power CLV skipped:', e)

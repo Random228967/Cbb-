@@ -669,3 +669,12 @@ S3 reading rule (Dec 22, 2:10 AM, before any result): read ONCE, when the job en
 S9 two-book prop arbs/middles (frozen Dec 22, 3:25 AM, before computing): Over at one of DK/FD/Fanatics at line L1 + Under at another at line L2 >= L1 with 1/over + 1/under < 1 (locked profit, middle if L2 > L1).
 Snapshots Oct 20 - Dec 20 (424 games, 12 h to 15 min before tip, contradictory-line filter on). Report how many per day, average locked %, how many are still there at the next snapshot. Worth proposing only
 if locked profit >= 1%, still there at the next snapshot, happens >= 3 times a week. Also near-arbs (cost <= 1%) with L2 > L1: real ROI from results.
+
+## 2026-12-22 daily run (4:55 AM). Written BEFORE computing. 0 Odds API credits planned (credit pace ~65/day).
+- D22a POWER NO-VIG on the live ev_ledger moneyline picks (C1 follow-up, a math check, not a fitted rule): re-price every graded DK/FD/Fanatics ML pick with
+  Pinnacle's power no-vig at log time. Hypothesis: picks that fall below the 2.5% Pinnacle cut under power no-vig have lower true-close CLV (measured with
+  power no-vig too) than picks that stay above it. 1 look. Supports the pending power-no-vig proposal if 'drop' CLV < 'keep' CLV.
+- D22b EXECUTION DELAY on REAL bets: minutes from alert to the user's tick vs true-close CLV. Hypothesis: ticks within 5 min have higher CLV than later
+  ticks. 1 look (cut fixed at 5 min before looking).
+- D22c BETRIVERS as a real book (thread 7): verified-offered BetRivers test-book picks, true-close CLV vs Pinnacle, split by date: train = before Dec 19,
+  holdout = Dec 19 on. Hypothesis: CLV > 0 in both halves, holdout 90% interval above 0. 1 look (Caesars printed alongside as the comparison, not a test).
