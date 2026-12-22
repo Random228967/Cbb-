@@ -712,3 +712,10 @@ E1a RESULT: FAIL, no separate projections. All 5 blend sources and all 13 listed
 E1b cannot run (no per-source numbers to score). What IS ranked and separable: NFL weekly RANKINGS, past weeks included (top-10 filter works for weeks 3, 9, 15).
 OPEN (E2, needs lines, not started): top-10 vs rest NFL ranking disagreements (~64/week, 829 in weeks 1-13; right side of the fantasy finish 53.6%) against yardage PROP LINES.
 Break-even at -110 is 52.4%. Lines must come from OddsPapi history (other vendor, free) for weeks 1-15; going forward Pinnacle's free NFL lines are in ticks ('pinp'). About 190 more by week 18 = too few alone.
+
+### E3 DO TRACKED NBA PICKERS STAY GOOD? (Dec 22, user: dig into the NBA side of the FantasyPros website). Written BEFORE pulling any of the pages used in the test.
+Seen already: BettingPros (FantasyPros' betting site) own NBA prop model 2026-27: 5,295 picks, 48.9%, -2.6% ROI; best markets threes +5.3% (n=1,001), blocks +14.6% (n=202); NBA GAME-pick leaderboard this season.
+E3a (people): every NBA PROP picker listed on the 2025-26 leaderboard; what are their 2026-27 records? PASS = pooled 2026-27 ROI of last season's top 25 > 0 with n >= 500 picks and 90% interval above 0.
+  Caution: boards list only the top 75 by ROI, so anyone who fell off is invisible = biased UP. If this season's record can't be read for the missing names, E3a cannot pass, only fail or stay open.
+E3b (their model): are threes and blocks also > 0 ROI in 2025-26 (same page, last season)? PASS = both > 0 last season. Star rating 5 only: ROI this season and last season both > 0?
+3 looks. Prices are as published by the site, not verified as available to us.
