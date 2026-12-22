@@ -1,0 +1,27 @@
+# RESEARCH ONLY (Dec 22 2026): archived NBA injury reports -> odds-data inj_hist/. No bets, no alerts, no paid credits.
+name: Injury report history (research)
+on:
+  workflow_dispatch:
+    inputs:
+      from: { description: 'First day', required: true, default: '2026-11-01' }
+      to: { description: 'Last day', required: true, default: '2026-12-20' }
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main, path: app }
+      - uses: actions/checkout@v5
+        with: { ref: odds-data, path: od, fetch-depth: 1 }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - env:
+          FROM: ${{ inputs.from }}
+          TO: ${{ inputs.to }}
+        run: |
+          node app/auto/inj_history.mjs; cd od; git config user.name "inj-history"; git config user.email "actions@users.noreply.github.com"; git add inj_hist; git commit -q -m "injury report history"
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin odds-data && git push -q origin HEAD:odds-data && exit 0; sleep $((i*5)); done; exit 1

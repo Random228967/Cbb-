@@ -649,3 +649,7 @@ S6 FINAL (254 games Nov 1 - Dec 12, minute by minute): 5%+ gaps: at once +4.1% [
 Gone within 1 min: +6.9% (n=1,770). -> S5 as a phone-alert strategy FAILS: the profit sits in prices that last under a minute. S7 (bet with the stubborn book): -12.5% [-18.4,-6.5] n=545 -> FAIL.
 S8, frozen Dec 22 1:32 AM (picked out of ~12 cuts of S6: 8%+ at first, alive 3 min = +9.1% [+1.5,+16.5] n=380): edge 8%+ when it appears, same line and price (3 cents) still up 3 min later AND
 edge still 5%+ then. Holdout = replay games NOT yet downloaded: Oct 20-31 and Dec 13-20 (~140 games; seen before only as coarse snapshots). PASS = ROI 90% interval above 0. FAIL if ROI <= 0. Tally ~215.
+
+S4 injury speed, frozen Dec 22 1:35 AM before any injury data was joined: from archived NBA 15-minute reports take each player's first change to Out on game day (24+ projected minutes, 30 min - 10 h before
+his tip). Using the S6 episodes (edge 5%+, same line and price up 3 min later), compare those on his TEAMMATES that start within 60 min after the report with all others. PASS = teammate group n >= 100 and ROI
+90% interval above 0. Also report how long those prices last.
