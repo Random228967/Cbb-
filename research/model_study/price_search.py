@@ -17,13 +17,15 @@ def build(A,Z,out):
             q=bx.get(p)
             if not q or not q[7]: continue
             x=q[3+S.IX[s]]; snaps=[]
+            def bad(b,i):   # Dec 22 data-quality filter (outcome-blind): one book cannot give a HIGHER line an equal or better Over chance -> mislabeled lines (e.g. PRA filed as points)
+                P=sorted((L,(1/v[0][i])/(1/v[0][i]+1/v[1][i])) for (c,L),v in Q.items() if c==b and v[0][i] and v[1][i]); return any(P[j+1][1]>=P[j][1]-.005 for j in range(len(P)-1))
             for i in range(len(H)):   # each book's main line = the two-sided line closest to 50/50
                 M={}
                 for (b,L),v in Q.items():
                     if v[0][i] and v[1][i]:
                         a,c=1/v[0][i],1/v[1][i]; po=a/(a+c)
                         if b not in M or abs(po-.5)<abs(M[b][1]-.5): M[b]=(L,po,v[0][i],v[1][i])
-                snaps.append(M)
+                snaps.append({b:m for b,m in M.items() if not bad(b,i)})
             def sd(m): return math.sqrt(S.K[s]*max(m,.3)+(.15*m)**2)
             def mu(L,po):   # average implied by a book's line + no-vig price (half-point lines; whole numbers treated at the line)
                 m=L

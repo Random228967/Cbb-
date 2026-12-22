@@ -630,3 +630,7 @@ S5 result on Oct 20 - Dec 12 (38 looks; tally ~197). FROZEN for the one-shot CON
 - C2 PRIMARY: edge 5%+ (explore+check n=976, ROI +8.7% [+4.0,+13.4], vs close +5.1%).  C1: same and our line 1+ better than the median (n=606, +9.5% [+3.8,+15.4], +6.1%).
 - C3: edge 8%+ (n=316, +14.7% [+5.8,+23.4], +10.1%).
 PASS = C2 ROI 90% by-game interval above 0 and vs close > +2%. Then S6: minute-by-minute replay (how long the price lasted; bet 1/3/5/10 min after it appears).
+
+S5 CONFIRM VOID (Dec 22, 12:50 AM): Jan-Apr "passed" (+22%, claims of 50%) only because the vendor files other FanDuel markets under points/rebounds (Brunson points 45.5 beside 26.5); without
+FanDuel, Fanatics was -13.0% (n=120). Coverage there is also thin (DraftKings in 48 of 703 games). Not evidence either way. Filter added, chosen without looking at results: drop a book when its
+own lines contradict each other (higher line, equal or better Over chance). NEW one-shot holdout, frozen now: Dec 13-20 (all 7 books, never scored for S5), rule C2 unchanged + filter.

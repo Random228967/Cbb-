@@ -9,6 +9,8 @@
 // MODE=grade: grades fp_ledger.json from ESPN box scores.
 import fs from 'node:fs';
 import { pinProps, pinCheck } from './pin_props.mjs';   // Dec 21: Pinnacle's own props as a price check (information only)
+import { observe as gapObserve, grade as gapGrade, openDays as gapDays } from './gap_test.mjs';   // Dec 22: off-market price paper test (no extra credits, never alerts)
+const GAPJ = [];
 import { pushSend } from './push_lib.mjs';   // Dec 20: app web-push alongside ntfy
 const env = process.env, EARLY = env.EARLY === '1', MODE = env.MODE || 'scan', FPK = env.FANTASYPROS_API_KEY, OAK = env.ODDS_API_KEY;
 const FP = 'https://api.fantasypros.com/public/v2/json', FH = { 'x-api-key': FPK, accept: 'application/json' };
@@ -128,6 +130,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
       const r = await safeFetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events/${g.id}/odds?apiKey=${OAK}&bookmakers=${BOOKS}&markets=${mkWanted.join(',')}&oddsFormat=american&includeLinks=true&includeSids=true`);   // links: no extra credits (Dec 15, for the app's Make bet button)
       if (r.rem != null) left = r.rem; (useLate ? led.credits_late : isRef ? led.credits_ref : led.credits)[day] += r.last;
       if (!r.ok || !r.j) continue;
+      if (!EARLY) GAPJ.push(r.j);
       if (!EARLY) recordCloses(g, r.j);   // Dec 18: closing-line tracking
       if (EARLY) earlyDone.push(g.id); else if (isRef) { led.fp_refreshed[g.id] = Date.now(); refreshedNow.add(g.id); }
       const j = r.j, rows0 = rows.length;
@@ -202,7 +205,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
   // clear and the re-checked price still passes. Fields per bet-button row: bet_state 'now'|'wait'|'out', wait_reason, bet_now_at, bet_note.
   const nowKeys = [];
   let pinN = null;   // Dec 21 (user): every NBA prop is compared with Pinnacle's current line. Never changes bet_state.
-  try { const PP = await pinProps('NBA', cn); if (PP.ok) { pinN = 0; for (const r of rows) { r.pin = pinCheck(r, PP, cn); if (r.pin) pinN++; } } else for (const r of rows) delete r.pin; console.log(`pinnacle check NBA: ${PP.ok ? `${PP.map.size} props posted, ${pinN} of ${rows.length} rows matched` : 'feed unavailable'}`); } catch (e) { console.log('pinnacle check error', String(e).slice(0, 100)); }
+  try { const PP = await pinProps('NBA', cn); try { gapObserve(GAPJ, PP.ok ? PP : null, cn); } catch (e) { console.log('gap test error', String(e).slice(0, 120)); } if (PP.ok) { pinN = 0; for (const r of rows) { r.pin = pinCheck(r, PP, cn); if (r.pin) pinN++; } } else for (const r of rows) delete r.pin; console.log(`pinnacle check NBA: ${PP.ok ? `${PP.map.size} props posted, ${pinN} of ${rows.length} rows matched` : 'feed unavailable'}`); } catch (e) { console.log('pinnacle check error', String(e).slice(0, 100)); }
   {
     const projTs = proj && proj.last_updated_ts ? proj.last_updated_ts * 1000 : null;
     const teams = new Map(); for (const t of (espnInj && espnInj.injuries) || []) teams.set(tnick(t.displayName), t);
@@ -423,11 +426,11 @@ if (MODE === 'close') {
       if (led.credits_close[day] + mks.length > CLOSE_CAP || (left != null && left < FLOOR)) { console.log('fp close: budget stop'); break; }
       const r = await safeFetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events/${g.id}/odds?apiKey=${OAK}&bookmakers=${BOOKS}&markets=${mks.join(',')}&oddsFormat=american`);
       if (r.rem != null) left = r.rem; led.credits_close[day] += r.last; fetched++;
-      if (r.ok && r.j) recorded += recordCloses(g, r.j);
+      if (r.ok && r.j) { GAPJ.push(r.j); recorded += recordCloses(g, r.j); }
     }
   }
   try {   // Dec 21: Pinnacle's closing prop price, free, for every open NBA pick tipping within 75 min (also when the credit cap stopped the fetch above)
-    const PP = await pinProps('NBA', cn); let k = 0;
+    const PP = await pinProps('NBA', cn); let k = 0; try { gapObserve(GAPJ, PP.ok ? PP : null, cn); } catch (e) { console.log('gap test error', String(e).slice(0, 120)); }
     if (PP.ok) for (const p of led.picks) { const t = new Date(p.commence_time) - Date.now(); if (p.status !== 'OPEN' || (p.sport && p.sport !== 'NBA') || !(t > 0 && t <= 75 * 60e3)) continue; const c = pinCheck(p, PP, cn); if (c) { p.pin_close = c; k++; } }
     console.log(`pinnacle prop closes recorded: ${k}`);
   } catch (e) { console.log('pinnacle close error', String(e).slice(0, 100)); }
@@ -438,6 +441,7 @@ if (MODE === 'grade') {
   const open = led.picks.filter((p) => p.status === 'OPEN' && new Date(p.commence_time).getTime() < Date.now() - (p.sport === 'NFL' ? 3.5 : 2.25) * 3600e3);
   const isNfl = (p) => p.sport === 'NFL';
   const days = [...new Set(open.filter((p) => !isNfl(p)).map((p) => etDay(new Date(p.commence_time)).replace(/-/g, '')))];
+  for (const d of gapDays(etDay)) if (!days.includes(d)) days.push(d);
   const nflDays = [...new Set(open.filter(isNfl).map((p) => etDay(new Date(p.commence_time)).replace(/-/g, '')))];
   const stats = {}, ini = {};
   for (const d of days) {
@@ -457,6 +461,7 @@ if (MODE === 'grade') {
       }
     }
   }
+  try { gapGrade(stats, etDay, cn); } catch (e) { console.log('gap grade error', String(e).slice(0, 120)); }
   const nfl = {};   // day|player -> { passing:{YDS}, rushing:{YDS}, receiving:{REC,YDS} }  (player in the box but not in a group = 0)
   for (const d of nflDays) {
     const sb = await getJson(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${d}`) || {};   // Dec 18 fix: safe
