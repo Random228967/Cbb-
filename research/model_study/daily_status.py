@@ -166,7 +166,7 @@ if d.get('credits_left'): print(f"CREDIT PACE: {d['credits_left']} left, {(_r-no
 # Dec 21 (user yes): WATCH-ONLY ledger for college games Pinnacle does NOT list. The pass ledger (2-5% consensus edge) already logs them (pin_ev null).
 # Never alerted. Decide at n>=100 graded: only if ROI CI is above 0 AND true-close CLV (needs consensus close, not yet logged) is positive.
 try:
-    _W=[p for p in json.load(open('ev_pass_ledger.json'))['picks'] if p['league']=='NCAAB' and p.get('pin_ev') is None and p['status'] in('WIN','LOSS')]
+    _W=[p for p in json.load(open('ev_pass_ledger.json'))['picks'] if p['league']=='NCAAB' and p.get('pin_posted') is False and p['status'] in('WIN','LOSS')]   # Dec 21 fix: pin_ev null also covered games Pinnacle posted later
     if _W:
         _v=[p['pnl'] for p in _W]; _n=len(_v); _m=sum(_v)/_n; _s=(sum((x-_m)**2 for x in _v)/max(1,_n-1))**.5
         print(f"WATCH no-Pinnacle NCAAB (consensus 2-5%, never alerted): {sum(p['status']=='WIN' for p in _W)}-{sum(p['status']=='LOSS' for p in _W)} pnl {sum(_v):+.2f}u ROI {_m*100:+.1f}% +-{1.645*_s/_n**.5*100:.0f} | need 100 graded (have {_n})")

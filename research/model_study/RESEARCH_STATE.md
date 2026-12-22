@@ -180,6 +180,6 @@ Dec 15: multi-book AGREE (too rare), favorite-spread -> ML carry-over (too few c
 - ai_models.mjs: 'all n=8' tries more labs (top 4 were 429/400 on Dec 20).
 - WebSearch/WebFetch work directly in the session (no probe needed) for reading public pages.
 
-WATCH LEDGER (Dec 21, user yes): college games Pinnacle doesn't list. The pass ledger (ev_pass_ledger.json, pin_ev null, NCAAB) already logs them
-(2-5% consensus edge, never alerted). Dec 21: 31-42, -14.2u, ROI -19.5% +-18 (n=73). daily_status.py prints "WATCH no-Pinnacle". At n>=100 decide;
-needs a logged consensus CLOSE for true CLV (not yet stored; add to pass-ledger close step as a bug-free logging change). Past: CLV -3.7%, X24 failed.
+WATCH LEDGER (Dec 21, user yes): college games Pinnacle never lists = ev_pass_ledger.json rows with pin_posted === false (NCAAB). CORRECTED the same
+night: the first read (31-42, -19.5%) used pin_ev null, and 69 of those 78 rows were games Pinnacle posted later. True count: ~5 graded.
+25-ALERT RULE TRIGGERED Dec 21 (25/25, true-close CLV -0.8%): notify.json agree_alerts = paused. Restart only with the user's yes.
