@@ -126,7 +126,7 @@ def news(tid):
     key=SCHOOL[tid].split(' Bison')[0].lower()
     for i in items:
         t=i.findtext('title') or ''; u=i.findtext('link') or ''
-        if re.search(r'\b(over|against|vs\.?|versus|beats?|rout of|hosts?|host|to face|faces?|downs?|past|tops?|win (over|vs))\s+(the\s+)?'+re.escape(key),t,re.I): continue   # a story about the opponent
+        if re.search(r'\b(over|against|vs\.?|versus|beats?|rout(s|ed)?( of)?|blows? out|crush(es|ed)?|hosts?|to face|faces?|downs?|past|tops?|win (over|vs))\s+(the\s+)?'+re.escape(key),t,re.I): continue   # a story about the opponent
         if key in t.lower() and WORDS.search(t) and not NOT.search(t) and u.startswith('https://'): out.append(dict(title=t[:160],url=u,at=(i.findtext('pubDate') or '')[:16]))
     return out[:3]
 
