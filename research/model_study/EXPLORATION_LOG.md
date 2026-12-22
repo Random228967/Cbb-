@@ -701,3 +701,10 @@ but not good either. By half: explore +1.6% (n=32), check -0.8% (n=29). Morning 
 +2.4% [+0.9,+4.0] n=20 (post-hoc, 1 of ~12 cuts; Dec 19 R1 time-of-day cut flipped). ML CLV here is proportional no-vig (flatters dogs). VERDICT: no latency edge for phone alerts at AGREE size.
 PRE-REGISTERED (free, ticks keep collecting): L1b = bettable gaps first seen 17:00 ET or later, episodes from Dec 22 on only, POWER no-vig for MLs. Read at n >= 30 (~Jan 2-5).
 PASS = mean CLV > 0 with 90% interval above 0 -> then a paper alert test. Otherwise time-of-day is closed for good. Tally ~232.
+
+### E1 RANKED PROJECTION SOURCES (user idea, Dec 22; written BEFORE computing; free data)
+Facts first: FantasyPros' NBA API has no accuracy ranks and no per-expert projections (8 experts, preseason rankings only). NFL: accuracy ranks exist for RANKINGS; the ranked experts'
+projection filter returns the blend. The NFL blend lists source ids 71, 72, 11, 7493, 7689.
+E1a: do those ids return separate yardage projections? E1b: if yes, mean absolute error of each source (and the blend) vs actual yards, 2026 weeks 1-15, QB pass / RB rush / WR+TE rec,
+players the blend projects for 150+/30+/30+ yards who played. Pick the best source on weeks 1-8, score it on weeks 9-15 vs the blend. A real skill gap = the weeks 1-8 winner beats the blend
+on weeks 9-15 with a 90% by-week interval below 0. This tests ACCURACY only, not betting lines (needs lines: separate step).
