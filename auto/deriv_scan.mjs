@@ -3,8 +3,10 @@
 // MODE=scan: Odds API event odds for NBA games and the next college basketball games (3 credits per game), logs any price at
 //            DraftKings/FanDuel/Fanatics (and the other US books, for comparison) that beats Pinnacle's no-vig price.
 // MODE=grade: grades open picks from ESPN box scores (1st-half and final scores). Writes deriv_ledger.json in the repo (main).
+import { ODDS_API_KEY, oddsOff } from './odds_switch.mjs';
 import fs from 'node:fs';
-const env = process.env, K = env.ODDS_API_KEY, MODE = env.MODE || 'scan';
+const env = process.env, K = ODDS_API_KEY, MODE = env.MODE || 'scan';
+if (oddsOff && MODE !== 'grade') { console.log('Odds API switched off (auto/notify.json odds_api): nothing fetched'); process.exit(0); }
 const FILE = 'deriv_ledger.json';
 const BOOKS = 'pinnacle,draftkings,fanduel,fanatics,betmgm,williamhill_us,betrivers,espnbet,betonlineag,lowvig';
 const MINE = ['draftkings', 'fanduel', 'fanatics'];

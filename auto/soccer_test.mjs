@@ -7,8 +7,10 @@
 //             no-vig by 2%+ (tag pin2) and, of those, the ones that also beat the other US books' median by 1%+ (agree = true).
 //             Cap SOCCER_DAY_CAP (default 3 credits/day), never below the 3,000-credit floor.
 // MODE=grade: final scores from ESPN (free), Pinnacle closing 3-way from our own archive (odds-data branch, free) -> pin_clv_ev.
+import { ODDS_API_KEY, oddsOff } from './odds_switch.mjs';
 import fs from 'node:fs';
-const env = process.env, K = env.ODDS_API_KEY, MODE = env.MODE || 'scan', FILE = 'soccer_ledger.json';
+const env = process.env, K = ODDS_API_KEY, MODE = env.MODE || 'scan', FILE = 'soccer_ledger.json';
+if (oddsOff && MODE !== 'grade') { console.log('Odds API switched off (auto/notify.json odds_api): nothing fetched'); process.exit(0); }
 const BOOKS = 'pinnacle,draftkings,fanduel,fanatics,betmgm,williamhill_us,betrivers,espnbet,betonlineag,lowvig';
 const OFFSHORE = ['pinnacle', 'betonlineag', 'lowvig'];
 const MINE = ['draftkings', 'fanduel', 'fanatics'];

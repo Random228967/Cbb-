@@ -2,8 +2,10 @@
 // several times (MODE=snap) and keeps every prop that would have passed the FantasyPros bet-button cut at that moment
 // (line>=3, edge>=10%, projection gap>=20%, 20+ min, 4+ books, priced at DK/FD/Fanatics). MODE=grade then settles each snapshot row from
 // ESPN box scores, so we can compare win rate / units / closing-line movement by snapshot time. Cap: TIMING_DAY_CAP credits a day.
+import { ODDS_API_KEY, oddsOff } from './odds_switch.mjs';
 import fs from 'node:fs';
-const env = process.env, MODE = env.MODE || 'snap', OAK = env.ODDS_API_KEY, FPK = env.FANTASYPROS_API_KEY;
+const env = process.env, MODE = env.MODE || 'snap', OAK = ODDS_API_KEY, FPK = env.FANTASYPROS_API_KEY;
+if (oddsOff && MODE !== 'grade') { console.log('Odds API switched off (auto/notify.json odds_api): nothing fetched'); process.exit(0); }
 const BOOKS = 'draftkings,fanduel,fanatics,betmgm,williamhill_us,betrivers,espnbet', MINE = ['draftkings', 'fanduel', 'fanatics'];
 const MK = { player_points: ['points', 'PTS', 2.2], player_rebounds: ['rebounds', 'REB', 1.3], player_assists: ['assists', 'AST', 1.4], player_threes: ['three_points_made', '3PT', 1.3] };
 const DAY_CAP = Number(env.TIMING_DAY_CAP ?? 0)   /* Dec 22: 32 -> 0, credit budget */, GAMES = 2, FLOOR = 3000;

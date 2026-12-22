@@ -1,8 +1,10 @@
 // CFP Round 1 DraftKings Profit Boost Pack (ID PW6EWX): token 1 = 50% boost, single/parlay, odds -200 or longer, max $50;
 // token 2 = 30% boost, 3+ leg parlay, odds +300 or longer, max $50. Finds the best use of each, writes bonus_today.json, alerts by ntfy.
 // Never places bets. DRY=1: print only (no file, no alert). ~40 Odds API credits per run.
+import { ODDS_API_KEY, oddsOff } from './odds_switch.mjs';
 import fs from 'node:fs';
-const env = process.env, KEY = env.ODDS_API_KEY, DRY = env.DRY === '1';
+const env = process.env, KEY = ODDS_API_KEY, DRY = env.DRY === '1';
+if (oddsOff) { console.log('Odds API switched off (auto/notify.json odds_api)'); process.exit(0); }
 const NOTIFY = JSON.parse(fs.readFileSync('auto/notify.json', 'utf8')), NTFY = env.NTFY_TOPIC || NOTIFY.ntfy_topic;
 const CFPJ = JSON.parse(fs.readFileSync('auto/cfp.json', 'utf8')), CFP = CFPJ.teams;
 const OTHERS = 'fanduel,betmgm,williamhill_us,betrivers,espnbet,hardrockbet,pinnacle,bovada';

@@ -411,3 +411,4 @@ CREDITS used Dec 21: ~178 normal + 3,990 history pull. This run: 0.
 - L1 BOOK-SPEED MAP (user's pick, same day): 92 AGREE-size gaps in 8 days of our own ticks. Gaps still up 5 min after appearing (bettable by phone): n=61, CLV +0.4% [-1.0,+1.8];
   later half -0.8%. Slow books are not leaving money on the table at this size: the gaps that last are no better than the ones that vanish. Morning FanDuel gaps last longest
   (median 15 min) and did worst (-2.2%, n=21). Evening +2.4% (n=20) is a post-hoc cut -> pre-registered L1b, read at n >= 30 new episodes (~Jan 2-5).
+- CREDITS SWITCHED OFF (user, Dec 22: "No more credits for now"): notify.json odds_api = "off". Tested offline with the scanner mock: on = 1 paid call, 1 bet; off = 0 paid calls, pick logged, 0 bets.

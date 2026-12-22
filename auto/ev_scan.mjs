@@ -585,7 +585,8 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
  } catch (e) { console.log(`scan error in ${sport} (other sports continue):`, e.message); }
 }
 // ---------- bet-slip links (Odds API, 1 credit per sport+market) for picks BOTH methods agree on ----------
-const ODDS_KEY = env.ODDS_API_KEY || '';
+const ODDS_KEY = NOTIFY.odds_api === 'off' ? '' : (env.ODDS_API_KEY || '');   // Dec 22 (user): notify.json odds_api 'off' = no paid calls; without a live check no pick can become a bet
+if (NOTIFY.odds_api === 'off') console.log('Odds API switched off: logging and grading only, no live checks, no bet alerts');
 // Live checks are the only thing that turns a pick into a bet, so they get the Odds API budget: spread what's left evenly over the rest of the month.
 const CREDIT_FLOOR = 3000;   // Dec 21 fix: was 40; the user's standing rule is never below 3,000 credits left
 const linkLog0 = file.data.link_calls || {}, etDay0 = ymd(etNow());

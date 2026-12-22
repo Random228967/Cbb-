@@ -8,8 +8,10 @@
 // KILL RULE (pre-registered Dec 14, from the Muse critique): after 20 logged picks, if the median edge of the +1.5..+4.5 bought rungs
 // (vs Pinnacle's own alt no-vig where offered, else the model) is < 1% while the main-line edge is >= 2%, the carry-over idea is dead.
 // MODE=grade: grades open rows once the ev ledger has the final score. Writes alt_ledger.json on main.
+import { ODDS_API_KEY, oddsOff } from './odds_switch.mjs';
 import fs from 'node:fs';
-const env = process.env, K = env.ODDS_API_KEY, MODE = env.MODE || 'scan';
+const env = process.env, K = ODDS_API_KEY, MODE = env.MODE || 'scan';
+if (oddsOff && MODE !== 'grade') { console.log('Odds API switched off (auto/notify.json odds_api): nothing fetched'); process.exit(0); }
 const FILE = 'alt_ledger.json', DAY_CAP = Number(env.ALT_DAY_CAP ?? 2)   /* Dec 22: 6 -> 2, credit budget */, FLOOR = Number(env.ALT_FLOOR || 3000);
 const OA = { NCAAB: 'basketball_ncaab', NBA: 'basketball_nba' };
 const BOOK = { draftkings: 'draftkings', fanduel: 'fanduel', fanatics: 'fanatics' };

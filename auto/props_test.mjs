@@ -2,8 +2,10 @@
 // books at the exact same line (FanDuel leads US prop pricing, so its price is noted separately). Logs a price at DraftKings/FanDuel/Fanatics
 // (and other US books, for comparison) that beats that median by 4%+. Graded from ESPN box scores. Writes props_ledger.json.
 // MODE=scan | grade. Cost: 4 credits per game per scan (4 markets, <=10 books = 1 region).
+import { ODDS_API_KEY, oddsOff } from './odds_switch.mjs';
 import fs from 'node:fs';
-const env = process.env, K = env.ODDS_API_KEY, MODE = env.MODE || 'scan';
+const env = process.env, K = ODDS_API_KEY, MODE = env.MODE || 'scan';
+if (oddsOff && MODE !== 'grade') { console.log('Odds API switched off (auto/notify.json odds_api): nothing fetched'); process.exit(0); }
 const FILE = 'props_ledger.json';
 const BOOKS = 'draftkings,fanduel,fanatics,betmgm,williamhill_us,betrivers,espnbet,novig,prophetx,betonlineag';
 const MINE = ['draftkings', 'fanduel', 'fanatics'], US = ['draftkings', 'fanduel', 'fanatics', 'betmgm', 'williamhill_us', 'betrivers', 'espnbet'];

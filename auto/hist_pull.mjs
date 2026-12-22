@@ -2,8 +2,10 @@
 // env: ODDS_API_KEY, SPORT (basketball_ncaab|basketball_nba), DATES (comma list YYYY-MM-DD), TIMES (comma list of ET hours like 10,13,16,18.5),
 //      FLOOR (stop when credits remaining would drop below this), OUT (dir). Writes OUT/<sport>/<date>.json = { snaps: [{at, requested, data}] }.
 // Cost: 10 credits x markets x 1 (bookmakers param, <=10 books = 1 region) = 30 credits per snapshot.
+import { ODDS_API_KEY, oddsOff } from './odds_switch.mjs';
 import fs from 'node:fs';
 const { ODDS_API_KEY: K, SPORT, DATES = '', TIMES = '', FLOOR = '10000', OUT = 'out', MARKETS = 'h2h,spreads,totals' } = process.env;
+if (oddsOff) { console.log('Odds API switched off (auto/notify.json odds_api)'); process.exit(0); }
 const BOOKS = 'pinnacle,draftkings,fanduel,fanatics,betmgm,williamhill_us,betrivers,espnbet,betonlineag,lowvig';
 const floor = Number(FLOOR);
 // ET hour -> UTC ISO for a date (handles DST by checking the ET offset of that date)

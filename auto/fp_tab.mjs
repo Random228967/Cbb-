@@ -7,12 +7,13 @@
 //             log his main yardage prop that way
 //             (QB pass yds, RB rush yds, WR/TE rec yds) as a TEST.
 // MODE=grade: grades fp_ledger.json from ESPN box scores.
+import { ODDS_API_KEY, oddsOff } from './odds_switch.mjs';
 import fs from 'node:fs';
 import { pinProps, pinCheck } from './pin_props.mjs';   // Dec 21: Pinnacle's own props as a price check (information only)
 import { observe as gapObserve, grade as gapGrade, openDays as gapDays } from './gap_test.mjs';   // Dec 22: off-market price paper test (no extra credits, never alerts)
 const GAPJ = [];
 import { pushSend } from './push_lib.mjs';   // Dec 20: app web-push alongside ntfy
-const env = process.env, EARLY = env.EARLY === '1', MODE = env.MODE || 'scan', FPK = env.FANTASYPROS_API_KEY, OAK = env.ODDS_API_KEY;
+const env = process.env, EARLY = env.EARLY === '1', MODE = env.MODE || 'scan', FPK = env.FANTASYPROS_API_KEY, OAK = ODDS_API_KEY;
 const FP = 'https://api.fantasypros.com/public/v2/json', FH = { 'x-api-key': FPK, accept: 'application/json' };
 const BOOKS = 'draftkings,fanduel,fanatics,betmgm,williamhill_us,betrivers,espnbet';
 const MINE = ['draftkings', 'fanduel', 'fanatics'];

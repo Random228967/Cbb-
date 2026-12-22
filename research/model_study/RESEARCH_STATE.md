@@ -7,14 +7,14 @@ where this one stopped. Keep it under ~150 lines: current threads, not history (
 2026-12-22 daily run (Tuesday, 4:55 AM ET). Previous: Dec 21 night interactive session (S1-S9, X1/X2, boosts).
 Dec 22: credit caps cut (4,356 left); fp-tab save bug fixed (3 runs lost); NFL wind fair-price fix; BetRivers ruled out on power/verified CLV; real-bet CLV ~0.
 
-## CREDITS (read first)
-- 4,356 left Dec 22 (3,990 went to the Dec 21 X1/X2 history pull, user-approved). Pace to keep 3,000 to the ~Jan 13 reset = ~65/day.
-- Caps after Dec 22 cuts: deriv 0, fp_timing 0, soccer 0 (retired early), inj 9, alt 2, fp close 10, fp NFL 6; scanner untouched (LINK_CAP ~45/day to month end, then 4/day in Jan
-  because daysLeft resets to 31 -> that undercounts the 13th reset but is on the safe side). Expected ~118/day -> floor ~Jan 2.
-- ASKED THE USER Dec 22: (1) make NBA props paper-only (frees ~55/day; S1/S2 say no edge), or (2) keep them and accept no live checks/prop prices ~Jan 2-13, or (3) allow below 3,000.
-  Until he answers, nothing live changed. Re-read credits each run (daily_status CREDIT PACE).
-
-## Overnight results (Dec 22): S3 AGREE replay not accepted (frozen vendor prices), AGREE stays paused; S8 prop gaps + S9 locks = paper only (gap_ledger.json); only backtest that holds up = BOOSTS (B1/B2).
+## CREDITS (read first): ALL PAID USE IS OFF (user, Dec 22: "No more credits for now")
+- auto/notify.json odds_api = "off" (auto/odds_switch.mjs; ev_scan reads it live). DO NOT turn it on, and spend 0 research credits, until the USER says so. This overrides the
+  40/day research allowance in the stored prompt. Never run one-off probe scripts that call the-odds-api.com: old ones do NOT read the switch.
+- Effect: no live checks -> no scanner bet alerts; no prop prices -> no BET NOW props, halves, alt-line, injury or gap-test rows. Still on (free): scanner logging + grading,
+  Pinnacle archive, tick collector, boost board, NFL wind and NHL goalie alerts (DraftKings price via ESPN).
+- ODDS_API_KEY must stay set as a secret: it also decrypts the app push keys (push_lib.mjs).
+- 4,354 left when switched off; resets ~Jan 13. If he turns it on before then, pace is (left - 3,000) / days. Caps already cut Dec 22: deriv 0, fp_timing 0, soccer 0, inj 9, alt 2, closes 10.
+- P-CREDITS is moot while the switch is off; ask again (props paper-only or not) when he turns it on.
 
 ## Quick start each run
 - `python3 research/model_study/results_breakdown.py` (step 5b: every group n/win/units/true-close CLV ±90% + 9-filter time holdout).
