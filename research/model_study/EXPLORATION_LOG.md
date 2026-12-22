@@ -735,3 +735,8 @@ OTHER TRACKERS: DailyOverlay grades NBA DFS sources 2015-16 on (DFS value, NOT s
   Springer study (Feb 2022, 1,658 projections): Daily Fantasy Nerd and free Daily Fantasy Fuel best, RotoGrinders 3rd, FantasyPros 4th of 4 and biased high; paid gains < 10% over a 5-game average.
   EdgeRanked 2026-27: avg miss 4.7/1.9/1.4/1.0 (P/R/A/3, n=8,035); FantasyPros on its own projected players 4.81/1.92/1.41/0.93 (n=7,571) = about equal, player sets differ.
 Tally ~240.
+
+### W1 WOMEN'S COLLEGE FAVORITES (Dec 22, from the user's real record: 28-13 on NCAAW spreads, nearly all favorites). Written BEFORE pulling any odds or results beyond his own bets.
+W1a: closing-line value of his NCAAW spread bets vs ESPN's closing spread (points; positive = he got a better number). W1b: ALL D1 women's games, favorite's spread, Nov-Dec: 2024-25, 2025-26 and 2026-27.
+Hypothesis: favorites of 15+ points cover > 52.4% at the opening spread. PASS = > 52.4% in each season with n >= 100 and pooled 90% interval above 52.4%. Secondary (reported, not decisive): 7-14.5, 15-29.5, 30+,
+ranked favorites, closing spread. Exclude his own games in a second read (they are why the idea exists).
