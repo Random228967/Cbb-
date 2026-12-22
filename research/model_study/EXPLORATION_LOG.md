@@ -759,3 +759,7 @@ Written BEFORE checking the season data: under the BET NOW rule (season_bt.py be
 P-TYPE RESULT (Dec 22): FAIL. Points Over 10-14.5 in the season data, his games removed: n=155, 50.3%, ROI -2.6% [-14.7,+9.4] (BET NOW rule); any lean n=1,181 -4.5% [-8.8,-0.2]. His 8-2 is luck-sized.
 Mirror claim also fails: Rebound+Assist Overs (his 6-12) were the BEST season cell under BET NOW: 218 bets, 55.5% vs 48.0% expected, +10.9% [+0.1,+22.0], but any-lean n=6,075 -3.3% -> post-hoc lead only, 1 of ~20 cells.
 MEN'S TOTALS: all logged NCAAB totals 54-28, +21.3u, true-close CLV +1.9% [+0.5,+3.2] (n=65); alerted 21-11, +0.7% [-1.3,+2.7] (n=30); user-placed 16-9, +0.2% (n=23). Restarted at his request.
+
+### P-GAP (Dec 22, user: do bigger projection-vs-line gaps do better?). Oct 20 - Dec 20, first look per prop, 4+ books, min 15+. Exploratory, about 40 cuts; FP finals carry hindsight.
+Points by line level x gap: no consistent pattern. Relative gap (all stats): win 51.0 -> 57.9% as gap grows, ROI -4.0 to +0.4 (none clearly > 0).
+One stand-out: points UNDER, projection 3-5 below line: n=165, 63.0%, ROI +19.3 [+8.6,+29.7]; Over at the same gap -6.7. POST-HOC LEAD only; needs forward games (after Dec 20). Gap 5+ Under n=38, +13.9.
