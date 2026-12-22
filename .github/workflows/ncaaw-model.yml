@@ -1,0 +1,25 @@
+# PAPER TEST ONLY (Dec 22 2026, user request): own women's college model vs DraftKings lines (auto/ncaaw_model.py). No bets, no alerts, no Odds API use.
+name: Women's college model (paper)
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: ncaaw-model, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - run: python3 auto/ncaaw_model.py
+      - run: |
+          git config user.name "ncaaw-model" && git config user.email "actions@users.noreply.github.com"
+          cp ncaaw_model.json /tmp/n.json
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/n.json ncaaw_model.json && git add ncaaw_model.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Women's model (paper)" && git push -q origin HEAD:main && exit 0; sleep $((RANDOM % 15 + 4))
+          done
+          echo "::error::ncaaw_model.json not saved"; exit 1
