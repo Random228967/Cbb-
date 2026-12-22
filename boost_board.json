@@ -1,12 +1,12 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-22T19:52:22.615Z",
+ "updated_at": "2026-12-22T20:45:56.516Z",
  "ok": true,
  "stat": {
   "NCAAB": {
-   "us": 75,
-   "pinnacle": 33,
-   "matched": 27
+   "us": 72,
+   "pinnacle": 32,
+   "matched": 26
   },
   "NBA": {
    "us": 18,
@@ -57,17 +57,29 @@
      "pick": "New Jersey Devils to win",
      "game": "New Jersey Devils @ New York Rangers",
      "start": "2026-12-23T00:00:00.000Z",
-     "p": 0.5939,
-     "ok_to": -162,
+     "p": 0.5971,
+     "ok_to": -165,
      "book": "draftkings",
      "price": -162,
-     "ev": -0.0395
+     "ev": -0.0343
     }
    ],
    "props": []
   },
   "fanduel": {
    "games": [
+    {
+     "kind": "game",
+     "lg": "NCAAB",
+     "pick": "Chattanooga Mocs to win",
+     "game": "Samford Bulldogs @ Chattanooga Mocs",
+     "start": "2026-12-23T00:00:00.000Z",
+     "p": 0.6052,
+     "ok_to": -171,
+     "book": "fanduel",
+     "price": -160,
+     "ev": -0.0165
+    },
     {
      "kind": "game",
      "lg": "NCAAB",
@@ -91,18 +103,6 @@
      "book": "fanduel",
      "price": -150,
      "ev": -0.0249
-    },
-    {
-     "kind": "game",
-     "lg": "NCAAB",
-     "pick": "Pennsylvania Quakers to win",
-     "game": "American Eagles @ Pennsylvania Quakers",
-     "start": "2026-12-22T23:00:00.000Z",
-     "p": 0.6445,
-     "ok_to": -204,
-     "book": "fanduel",
-     "price": -200,
-     "ev": -0.0333
     }
    ],
    "props": []
@@ -111,6 +111,15 @@
    "games": [],
    "props": [],
    "any": [
+    {
+     "kind": "game",
+     "lg": "NCAAB",
+     "pick": "Chattanooga Mocs to win",
+     "game": "Samford Bulldogs @ Chattanooga Mocs",
+     "start": "2026-12-23T00:00:00.000Z",
+     "p": 0.6052,
+     "ok_to": -171
+    },
     {
      "kind": "game",
      "lg": "NCAAB",
@@ -128,15 +137,6 @@
      "start": "2026-12-23T00:00:00.000Z",
      "p": 0.6225,
      "ok_to": -184
-    },
-    {
-     "kind": "game",
-     "lg": "NHL",
-     "pick": "Detroit Red Wings to win",
-     "game": "Toronto Maple Leafs @ Detroit Red Wings",
-     "start": "2026-12-23T00:00:00.000Z",
-     "p": 0.5851,
-     "ok_to": -156
     }
    ]
   }
