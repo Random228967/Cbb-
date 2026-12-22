@@ -1,7 +1,7 @@
-// Free probe Dec 22: do free feeds carry FanDuel bet-slip ids? One-off, no Odds API.
-const UA={'user-agent':'Mozilla/5.0','accept':'application/json'};const d='20261222';
-const j=await (await fetch(`https://api.actionnetwork.com/web/v2/scoreboard/ncaab?period=game&division=D1&bookIds=68,1968,69&date=${d}`,{headers:UA})).json();let c={};
-for(const g of j.games||[])for(const [b,m] of Object.entries(g.markets||{}))for(const t of ['total','spread','moneyline'])for(const o of m.event?.[t]||[]){const k=b+' '+t;c[k]=c[k]||[0,0];c[k][0]++;if(o.deeplink_id)c[k][1]++}
-console.log('XX deeplink ids present [all, with id]',JSON.stringify(c));
-for(const g of (j.games||[]).filter(g=>/VCU|Penn State/.test(JSON.stringify(g.teams)))){console.log('XX',g.id,g.teams.map(t=>t.full_name).join(' v '),g.status);for(const b of ['69','1968','68'])console.log('XX',b,JSON.stringify(g.markets?.[b]?.event?.total||null).slice(0,1300))}
-const bk=await (await fetch('https://api.actionnetwork.com/web/v1/books',{headers:UA})).json();for(const b of (bk.books||[]).filter(b=>[68,69,1968].includes(b.id)))console.log('XX book',JSON.stringify(b).slice(0,1800));
+// Dec 22: OddsPapi free plan (250 requests/month, used here: 3) - FanDuel bet-slip ids for college totals? + Odds API quota headers (free call).
+const K=process.env.ODDSPAPI_KEY,B='https://api.oddspapi.io/v4',sl=ms=>new Promise(r=>setTimeout(r,ms));const hide=s=>String(s).split(K).join('***');
+const get=async p=>{await sl(2500);const r=await fetch(`${B}${p}${p.includes('?')?'&':'?'}apiKey=${encodeURIComponent(K)}`);const t=await r.text();console.log('XX',p,r.status,t.length);try{return JSON.parse(t)}catch{console.log('XX',hide(t).slice(0,200));return null}};
+const T=await get('/tournaments?sportId=11'),L=(Array.isArray(T)?T:T?.data||[]).filter(t=>/ncaa/i.test(t.tournamentName||'')&&!/2k/i.test(t.tournamentName));console.log('XX',JSON.stringify(L.map(t=>[t.tournamentId,t.tournamentName,t.upcomingFixtures??t.futureFixtures])).slice(0,600));
+const m=L.find(t=>/^ncaa,? ?(regular season|men)?$/i.test(t.tournamentName))||L.find(t=>!/women/i.test(t.tournamentName));
+if(m){const O=await get(`/odds-by-tournaments?bookmaker=fanduel&tournamentIds=${m.tournamentId}`),F=Array.isArray(O)?O:O?.data||[];console.log('XX games',F.length);const s=hide(JSON.stringify(F));for(const id of ['42.636188625','636188625','7017823'])console.log('XX has',id,s.includes(id),s.includes(id)?s.slice(Math.max(0,s.indexOf(id)-500),s.indexOf(id)+300):'');console.log('XX sample',s.slice(0,1500))}
+const q=await fetch(`https://api.the-odds-api.com/v4/sports/?apiKey=${process.env.ODDS_API_KEY}`);console.log('XX quota',q.status,[...q.headers].filter(([k])=>/request|reset|quota/i.test(k)).map(x=>x.join('=')).join(' '));
