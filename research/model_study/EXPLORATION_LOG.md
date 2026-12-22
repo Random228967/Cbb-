@@ -548,3 +548,20 @@ Data: OddsPapi price history (DK, FD, Fanatics, MGM, Caesars, BetRivers, Pinnacl
 - S1e: which prop judge is sharper at the close, Pinnacle or the US median (log loss)?
 - Any new rule found here must be confirmed on Jan-Apr 2026 (untouched) before it is proposed. Caveats: projections may include late updates (80% matched our saved copies);
   history shows posted prices, not whether a bet would be accepted. 7 looks counted (tally ~157).
+
+## 2026-12-21 (user-requested): CONFERENCE SPECIALIST - which conference is softest for our own line?
+Written BEFORE computing. Data: own_ncaab.pkl (walk-forward ratings), DK/ESPN BET open+close, conference games only, nobs >= 3.
+Conferences = connected components of ESPN conf games per season. SELECT on 2023-24 + 2024-25; HOLDOUT = 2025-26 (never used by conference).
+- CS1 pick rule: conference with the highest select-sample ATS at the OPEN betting our side when |own - open| >= 2 (spreads), shrunk
+  toward the all-conference mean (beta-binomial, prior n=300), requiring >= 100 bets and mean CLV > 0 in both select seasons.
+- CS2 same for totals, |own_t - open_t| >= 3.
+- CS3 persistence: rank correlation across conferences of ATS and CLV, select vs holdout. If ATS rank corr ~0, "soft conference by past
+  record" is noise and the choice must rest on line movement (CLV) + practicality instead.
+- Pass for real money: NOT decided here. Whatever is chosen is a paper test. ~62 looks (31 conf x 2 markets): expect several to "win" by luck.
+RESULT (Dec 21): CS1/CS2 as written picked nothing that held up: no conference passes (select ATS vs holdout ATS rank corr -0.05 spreads,
+-0.20 totals; spread of ATS across conferences = 1.0-1.07x pure noise). Overall 49.8% on 8,555 bets at the open. So past ATS by conference
+is luck and the choice rests on line movement + practicality, as pre-stated in CS3. CLV > 0 in all 6 season x market cells: Big West, CUSA,
+NEC, MEAC, Big Sky, WCC, Patriot, America East (8 of 31; CLV itself persists only weakly, rank corr +0.36 / -0.10).
+CHOICE: BIG WEST = 146-119 (55.1%), CLV + in 6 of 6; but P(at least one conference does this well by luck) = 82%.
+Caveat: 2026-27 membership changed (out Hawaii, UC Davis; in Cal Baptist, Utah Valley, Sacramento State), so 3 of 12 teams have no
+Big West history here. PAPER ONLY. Scripts: research/ownline/conf_specialist.py, bigwest_now.py.
