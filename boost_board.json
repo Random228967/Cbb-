@@ -1,15 +1,15 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-22T03:27:27.765Z",
+ "updated_at": "2026-12-22T04:27:09.628Z",
  "ok": true,
  "stat": {
   "NCAAB": {
    "us": 77,
-   "pinnacle": 31,
-   "matched": 25
+   "pinnacle": 32,
+   "matched": 26
   },
   "NBA": {
-   "us": 4,
+   "us": 3,
    "pinnacle": 1,
    "matched": 1
   },
@@ -59,14 +59,26 @@
     {
      "kind": "game",
      "lg": "NCAAB",
+     "pick": "Xavier Musketeers to win",
+     "game": "Creighton Bluejays @ Xavier Musketeers",
+     "start": "2026-12-23T01:30:00.000Z",
+     "p": 0.6067,
+     "ok_to": -172,
+     "book": "fanduel",
+     "price": -170,
+     "ev": -0.0364
+    },
+    {
+     "kind": "game",
+     "lg": "NCAAB",
      "pick": "Washington State Cougars to win",
      "game": "Eastern Washington Eagles @ Washington State Cougars",
      "start": "2026-12-23T03:00:00.000Z",
-     "p": 0.6327,
+     "p": 0.6323,
      "ok_to": -193,
      "book": "fanduel",
      "price": -192,
-     "ev": -0.0378
+     "ev": -0.0384
     }
    ],
    "props": []
@@ -96,11 +108,11 @@
     {
      "kind": "game",
      "lg": "NCAAB",
-     "pick": "Washington State Cougars to win",
-     "game": "Eastern Washington Eagles @ Washington State Cougars",
-     "start": "2026-12-23T03:00:00.000Z",
-     "p": 0.6327,
-     "ok_to": -193
+     "pick": "Xavier Musketeers to win",
+     "game": "Creighton Bluejays @ Xavier Musketeers",
+     "start": "2026-12-23T01:30:00.000Z",
+     "p": 0.6067,
+     "ok_to": -172
     }
    ]
   }
