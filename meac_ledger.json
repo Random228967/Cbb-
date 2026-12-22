@@ -12,10 +12,10 @@
    "league": false,
    "status": "pre",
    "own": {
-    "margin": 21.9,
-    "total": 135.2
+    "margin": 22.1,
+    "total": 135.1
    },
-   "own_at": "2026-12-22T03:59:26Z",
+   "own_at": "2026-12-22T09:02:25Z",
    "flags": [],
    "open": {
     "spread": -18.5,
@@ -30,9 +30,9 @@
     "hp": -117.0,
     "ap": -103.0,
     "total": 138.5,
-    "op": -114.0,
-    "up": -106.0,
-    "at": "2026-12-22T03:59:26Z"
+    "op": -111.0,
+    "up": -108.0,
+    "at": "2026-12-22T09:02:25Z"
    },
    "first": {
     "spread": -18.5,
@@ -59,10 +59,10 @@
    "league": false,
    "status": "pre",
    "own": {
-    "margin": 25.0,
-    "total": 129.0
+    "margin": 24.8,
+    "total": 128.6
    },
-   "own_at": "2026-12-22T03:59:26Z",
+   "own_at": "2026-12-22T09:02:25Z",
    "flags": [
     "Maryland Eastern Shore: Bobby Gardner (28 min a game) missed the last game"
    ],
@@ -75,13 +75,13 @@
     "up": -107.0
    },
    "now": {
-    "spread": -25.5,
+    "spread": -26.5,
     "hp": -108.0,
     "ap": -112.0,
-    "total": 131.5,
-    "op": -113.0,
-    "up": -107.0,
-    "at": "2026-12-22T03:59:26Z"
+    "total": 130.5,
+    "op": -111.0,
+    "up": -109.0,
+    "at": "2026-12-22T09:02:25Z"
    },
    "first": {
     "spread": -25.5,
@@ -108,10 +108,10 @@
    "league": false,
    "status": "pre",
    "own": {
-    "margin": 25.7,
+    "margin": 25.5,
     "total": 133.1
    },
-   "own_at": "2026-12-22T03:59:26Z",
+   "own_at": "2026-12-22T09:02:25Z",
    "flags": [],
    "open": {
     "spread": -26.5,
@@ -122,13 +122,13 @@
     "up": -109.0
    },
    "now": {
-    "spread": -26.5,
-    "hp": -112.0,
-    "ap": -108.0,
+    "spread": -27.5,
+    "hp": -114.0,
+    "ap": -106.0,
     "total": 135.5,
     "op": -111.0,
     "up": -109.0,
-    "at": "2026-12-22T03:59:26Z"
+    "at": "2026-12-22T09:02:25Z"
    },
    "first": {
     "spread": -26.5,
@@ -155,10 +155,10 @@
    "league": false,
    "status": "pre",
    "own": {
-    "margin": 12.9,
+    "margin": 13.0,
     "total": 138.3
    },
-   "own_at": "2026-12-22T03:59:26Z",
+   "own_at": "2026-12-22T09:02:25Z",
    "flags": [
     "Norfolk State: Jordan Skyers (33 min a game) missed the last game",
     "Norfolk State: Jahki Gupton (22 min a game) missed the last game",
@@ -173,13 +173,13 @@
     "up": -111.0
    },
    "now": {
-    "spread": -8.5,
-    "hp": -108.0,
-    "ap": -112.0,
-    "total": 136.5,
-    "op": -109.0,
-    "up": -111.0,
-    "at": "2026-12-22T03:59:26Z"
+    "spread": -7.5,
+    "hp": -111.0,
+    "ap": -109.0,
+    "total": 137.5,
+    "op": -110.0,
+    "up": -110.0,
+    "at": "2026-12-22T09:02:25Z"
    },
    "first": {
     "spread": -8.5,
@@ -206,10 +206,10 @@
    "league": false,
    "status": "pre",
    "own": {
-    "margin": 35.5,
-    "total": 150.2
+    "margin": 35.6,
+    "total": 150.3
    },
-   "own_at": "2026-12-22T03:59:26Z",
+   "own_at": "2026-12-22T09:02:25Z",
    "flags": [
     "Morgan State: John Awoke (24 min a game) missed the last 4 games"
    ],
@@ -225,10 +225,10 @@
     "spread": -35.5,
     "hp": -106.0,
     "ap": -114.0,
-    "total": 154.5,
-    "op": -107.0,
-    "up": -113.0,
-    "at": "2026-12-22T03:59:26Z"
+    "total": 153.5,
+    "op": -113.0,
+    "up": -107.0,
+    "at": "2026-12-22T09:02:25Z"
    },
    "first": {
     "spread": -35.5,
@@ -249,35 +249,35 @@
  "note": "PAPER TEST: MEAC specialist. Our own line vs DraftKings and Pinnacle. Never bets, never alerts.",
  "lineups": {
   "47": {
-   "games": 5,
-   "last": "2026-12-21T02:30Z",
+   "games": 6,
+   "last": "2026-12-22T00:00Z",
    "missing": [
     {
      "name": "Alex Cotton",
      "mpg": 25.5,
-     "missed": 3
+     "missed": 4
     }
    ],
    "top": [
     {
      "name": "Cedric Taylor III",
-     "mpg": 33.8
+     "mpg": 33.5
     },
     {
      "name": "Cam Gillus",
-     "mpg": 29.4
+     "mpg": 29.7
     },
     {
      "name": "Ose Okojie",
-     "mpg": 22.0
-    },
-    {
-     "name": "James Brown",
-     "mpg": 20.8
+     "mpg": 22.5
     },
     {
      "name": "Josiah Lawson",
-     "mpg": 20.6
+     "mpg": 22.5
+    },
+    {
+     "name": "James Brown",
+     "mpg": 21.8
     }
    ]
   },
@@ -501,49 +501,49 @@
   {
    "id": "47",
    "team": "Howard",
-   "rating": -4.9,
-   "games": 14
+   "rating": -4.3,
+   "games": 15
   },
   {
    "id": "2569",
    "team": "South Carolina State",
-   "rating": -12.5,
-   "games": 13
+   "rating": -11.3,
+   "games": 14
   },
   {
    "id": "2154",
    "team": "Coppin State",
-   "rating": -12.6,
+   "rating": -12.3,
    "games": 15
   },
   {
    "id": "2428",
    "team": "NC Central",
-   "rating": -13.2,
+   "rating": -12.8,
    "games": 14
   },
   {
    "id": "2450",
    "team": "Norfolk State",
-   "rating": -13.5,
+   "rating": -13.2,
    "games": 16
   },
   {
    "id": "2169",
    "team": "Delaware State",
-   "rating": -13.6,
+   "rating": -13.2,
    "games": 14
   },
   {
    "id": "2379",
    "team": "Maryland Eastern Shore",
-   "rating": -18.6,
+   "rating": -18.3,
    "games": 16
   },
   {
    "id": "2415",
    "team": "Morgan State",
-   "rating": -19.7,
+   "rating": -19.4,
    "games": 13
   }
  ],
@@ -554,7 +554,7 @@
   "n_clv": 0,
   "propose": false
  },
- "updated_at": "2026-12-22T03:59:26Z",
- "through": "20261220",
- "n_games": 2657
+ "updated_at": "2026-12-22T09:02:25Z",
+ "through": "20261221",
+ "n_games": 2660
 }
