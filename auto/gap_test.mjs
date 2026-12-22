@@ -14,6 +14,12 @@ export function mains(j, mk, pin, cn) {   // player -> book -> { L, po, o, u } (
     const q = pin && (pin.map.get(cn(pl) + '|' + mk) || []).find((x) => Math.abs(new Date(x.start) - new Date(j.commence_time)) < 6 * 3600e3); if (q) { const o = dec(q.over), u = dec(q.under); r.pinnacle = { L: q.line, po: (1 / o) / (1 / o + 1 / u), o, u }; } }
   return out;
 }
+// S9 (Dec 22): Over at one of your books + Under at another with a locked profit (line on the Under >= line on the Over). Paper log only.
+export function arbs(j) { const out = [];
+  for (const mk of Object.keys(VK)) { const P = {}; for (const B of (j.bookmakers || []).filter((x) => MINE.includes(x.key))) { const m = (B.markets || []).find((x) => x.key === mk); if (!m) continue; for (const o of m.outcomes || []) if (o.point != null) (((P[o.description] ||= {})[B.key] ||= {})[o.point] ||= {})[o.name] = dec(o.price); }
+    for (const [pl, Bk] of Object.entries(P)) { let r = null; for (const [b1, A] of Object.entries(Bk)) for (const [b2, Z] of Object.entries(Bk)) { if (b1 === b2) continue; for (const [L1, x] of Object.entries(A)) for (const [L2, y] of Object.entries(Z)) if (x.Over && y.Under && Number(L2) >= Number(L1)) { const c = 1 / x.Over + 1 / y.Under; if (c < 0.995 && c > 0.8 && (!r || c < r.c)) r = { c, player: pl, mk, over: [b1, Number(L1), x.Over], under: [b2, Number(L2), y.Under] }; } }
+      if (r) out.push({ ...r, lock: Number((1 / r.c - 1).toFixed(4)) }); } }
+  return out; }
 export function find(j, pin, cn) { const F = [];
   for (const [mk, k] of Object.entries(VK)) for (const [pl, B] of Object.entries(mains(j, mk, pin, cn))) for (const b of MINE) { const q = B[b], oth = Object.keys(B).filter((c) => c !== b); if (!q || oth.length < 3) continue;
     const m = med(oth.map((c) => mu(B[c].L, B[c].po, k))), fo = 1 - Phi((q.L - m) / sd(m, k)), ln = med(oth.map((c) => B[c].L));
@@ -24,6 +30,8 @@ export function observe(events, pin, cn) {   // events = Odds API event-odds res
   const led = load(), now = new Date().toISOString(), day = now.slice(0, 10); let n = 0;
   for (const j of events) { const h = (new Date(j.commence_time) - Date.now()) / 3600e3; if (h <= 0) continue;
     for (const p of led.picks.filter((x) => x.event_id === j.id && x.status === 'OPEN')) { const B = mains(j, p.mk, pin, cn)[p.player]; if (!B) continue; const all = Object.values(B); if (all.length < 3) continue; const m = med(all.map((x) => mu(x.L, x.po, VK[p.mk]))), f = 1 - Phi((p.line - m) / sd(m, VK[p.mk])), q = B[p.book]; p.last_at = now; p.last_ev = Number(((p.side === 'Over' ? f : 1 - f) * p.price - 1).toFixed(4)); p.last_there = !!q && q.L === p.line && (p.side === 'Over' ? q.o : q.u) >= p.price - 0.03; }
+    { led.arbs ||= []; const A = arbs(j), k = (a) => `${j.id}|${a.player}|${a.mk}|${a.over[0]}${a.over[1]}|${a.under[0]}${a.under[1]}`; for (const old of led.arbs.filter((x) => x.event_id === j.id)) { const a = A.find((x) => k(x) === old.id); old.looks = (old.looks || 1) + 1; if (a) { old.seen_again = now; old.lock_again = a.lock; } }
+      for (const a of A) if (!led.arbs.some((x) => x.id === k(a))) led.arbs.push({ id: k(a), event_id: j.id, game: `${j.away_team} @ ${j.home_team}`, commence_time: j.commence_time, hours: Number(h.toFixed(1)), ...a, at: now }); }
     if (h < 0.5 || h > 10) continue; led.scans[day] = (led.scans[day] || 0) + 1;
     for (const f of find(j, pin, cn).sort((a, b) => b.ev - a.ev)) { const id = `gap_${j.id}_${cn(f.player).replace(/ /g, '-')}_${f.mk}_${f.side}`; if (led.picks.some((x) => x.pick_id === id)) continue; led.picks.push({ pick_id: id, event_id: j.id, game: `${j.away_team} @ ${j.home_team}`, commence_time: j.commence_time, hours: Number(h.toFixed(1)), ...f, logged_at: now, status: 'OPEN', pnl: 0 }); n++; } }
   fs.writeFileSync(FILE, JSON.stringify(led)); console.log(`gap paper test: ${n} new, ${led.picks.length} total`);

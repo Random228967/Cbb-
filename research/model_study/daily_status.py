@@ -171,3 +171,11 @@ try:
         _v=[p['pnl'] for p in _W]; _n=len(_v); _m=sum(_v)/_n; _s=(sum((x-_m)**2 for x in _v)/max(1,_n-1))**.5
         print(f"WATCH no-Pinnacle NCAAB (consensus 2-5%, never alerted): {sum(p['status']=='WIN' for p in _W)}-{sum(p['status']=='LOSS' for p in _W)} pnl {sum(_v):+.2f}u ROI {_m*100:+.1f}% +-{1.645*_s/_n**.5*100:.0f} | need 100 graded (have {_n})")
 except Exception as _e: print('watch ledger err',_e)
+
+# Dec 22: paper logs from the free gap test (S8 off-market props, S9 two-book locks)
+try:
+    _g=json.load(open('gap_ledger.json')); _p=[p for p in _g['picks'] if p['status'] in('WIN','LOSS')]
+    for _n,_f in (('GAP TEST 8%+ (the lead)',lambda p:p['ev']>=.08),('GAP TEST 5-8%',lambda p:p['ev']<.08)):
+        _q=[p for p in _p if _f(p)]; print(f"{_n}: {sum(p['status']=='WIN' for p in _q)}-{sum(p['status']=='LOSS' for p in _q)} pnl {sum(p['pnl'] for p in _q):+.2f}u | open {sum(_f(p) and p['status']=='OPEN' for p in _g['picks'])} | still up at a later look {sum(bool(p.get('last_there')) for p in _g['picks'] if _f(p))} (read at 100 graded)")
+    _a=_g.get('arbs',[]); print(f"TWO-BOOK LOCKS: {len(_a)} logged, {sum('seen_again' in a for a in _a)} seen again, 1%+ {sum(a['lock']>=.01 for a in _a)}")
+except FileNotFoundError: print('gap test: no scan yet')

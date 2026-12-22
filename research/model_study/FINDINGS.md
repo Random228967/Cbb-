@@ -377,3 +377,6 @@ clv_recheck.py numbers, not pin_clv_ev, for those.
   (pooled includes the data it was found on). Scan every 1-120 min: +4% to +7%, all but the fastest two intervals include 0. LEAD, paper only.
 - Independent price check (Odds API scans, Dec 13-20): only 9 overlaps; 4 of 4 same-line prices matched. Too few.
 - Other AIs (Gemini Pro, Nemotron 3 Ultra) predicted the S6 failure (phantom/latency) before it was run. Useful red team.
+- S9 two-book prop locks at DK/FD/Fanatics (424 games, 58 days): 262 first seen (31.6/week, median lock 2.0%); only 36 (4.3/week) still up at the next snapshot, median lock 1.7%, average result +2.5% of the
+  total stake. Real by construction IF both prices can be bet; 3 of the top pairs involve Fanatics (live availability of its GAME lines was 1 of 49). Logged live from Dec 22 in gap_ledger.json `arbs` (paper).
+  Money is small: $60 across both sides at 2.5% = $1.50 each.
