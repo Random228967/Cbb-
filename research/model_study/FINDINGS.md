@@ -423,3 +423,4 @@ CREDITS used Dec 21: ~178 normal + 3,990 history pull. This run: 0.
 - NBA props: export +$286 unboosted (38-21), but with the missing ticks and Dec 21 ~54-43, est +$129; price vs close negative (-4%) -> looks like luck.
 - Men's totals 19-5 all sports in the export; NCAAM 14-4: matched totals vs Pinnacle close -0.3% +-2.2 (n=9) -> too few, no price edge shown.
 - Boosts: 13-14, +$190 but two SGP hits (+$141, +$105) are more than all of it.
+- Correction, same day: the NCAAW picks are from a friend's own model (user). The closing-line value belongs to that model; which other bets came from it is not known yet.
