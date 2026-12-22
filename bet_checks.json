@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T02:42:30.652Z",
+ "updated_at": "2026-12-22T14:49:30.832Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3725,6 +3725,19 @@
    "matchup": "Cal Poly Mustangs @ UNLV Rebels",
    "commence_time": "2026-12-23T03:00:00.000Z",
    "pick_id": "ev_NCAAB_an298478_t_over"
+  },
+  "ev|NCAAB_an298517_t_over": {
+   "placed_at": "2026-12-22T14:49:29.471Z",
+   "updated_at": "2026-12-22T14:49:29.471Z",
+   "missing_at": null,
+   "selection": "Over 151.5",
+   "book": "fanduel",
+   "price": -115,
+   "line": 151.5,
+   "league": "NCAAB",
+   "matchup": "Morgan State Bears @ VCU Rams",
+   "commence_time": "2026-12-23T00:00:00.000Z",
+   "pick_id": "ev_NCAAB_an298517_t_over"
   }
  }
 }
