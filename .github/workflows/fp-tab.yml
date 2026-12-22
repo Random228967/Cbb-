@@ -35,6 +35,8 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: npm install --no-save web-push@3 --silent || echo "web-push install failed (app alerts off)"
+      - name: Backup bump list
+        run: python3 auto/nba_bump.py || echo "bump list failed; scan uses FantasyPros as is"
       - name: Run
         env:
           FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}

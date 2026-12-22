@@ -1,5 +1,6 @@
 # PAPER TEST (Dec 22 2026, user: "add your own bump"): when a team's regular is newly out, FantasyPros has tended to give role players too little.
-# Writes nba_bump.json only. Never changes picks, buttons or alerts. 0 Odds API credits (ESPN is free).
+# Writes nba_bump.json. Dec 22 (user-approved, same day): auto/fp_tab.mjs applies the bump to LIVE props for players listed in D['today'], at HALF stake.
+# 0 Odds API credits (ESPN is free).
 # FROZEN before any graded game. Bump fitted on Jan-Apr 2026 saved projections: minutes +1.06, pts +0.75, reb +0.18, ast +0.23, threes +0.01.
 # Offline check on Oct 20-Dec 20 2026: squared error slightly better, average miss slightly WORSE for stats. Not proven.
 # Regular = averaged 28+ min (last 8 games played), played the team's last game, now listed Out. Role player = averaged 10-28.
@@ -73,6 +74,18 @@ dec = lambda o: 1 + (o / 100 if o > 0 else 100 / -o)
 try: rows = json.load(open('fp_today.json')).get('rows', [])
 except Exception: rows = []
 INFO, added, seen = {}, 0, set()
+from zoneinfo import ZoneInfo
+et_day = now.astimezone(ZoneInfo('America/New_York')).strftime('%Y%m%d'); TODAY = {}
+for e in (J(f'{API}/scoreboard?dates={et_day}') or {}).get('events', []):
+    for c in e['competitions'][0]['competitors']:
+        tid = str(c['team']['id']); nick = cn(c['team']['displayName']).split()[-1]
+        if tid not in INFO: INFO[tid] = recent(tid)
+        avg, last = INFO[tid]
+        missing = [n for n in OUT.get(nick, []) if avg.get(n, 0) >= 28 and n in last]
+        if missing:
+            for n, a in avg.items():
+                if 10 <= a < 28 and n not in OUT.get(nick, []): TODAY[n] = missing
+D['today'] = dict(at=iso, players=TODAY)
 for r in rows:
     if r.get('sport') != 'NBA' or r.get('mk') not in BUMP or when(r['commence_time']) <= now: continue
     name = cn(r['player'])
@@ -86,16 +99,16 @@ for r in rows:
         if not missing or not 10 <= avg[name] < 28 or name in OUT.get(nick, []): continue
         key = f"{r['event_id']}|{name}|{r['mk']}"
         if key in seen: continue
-        seen.add(key); _, b, k = BUMP[r['mk']]; adj = round(r['proj'] + b, 2); side = 'Over' if adj > r['line'] else 'Under'
+        seen.add(key); _, b, k = BUMP[r['mk']]; base = r.get('proj_fp', r['proj']); adj = round(base + b, 2); side = 'Over' if adj > r['line'] else 'Under'
         price = (r.get('mine') or r.get('best') or {}).get('price') if side == r['side'] else None
-        D['rows'][key] = dict(t=r['commence_time'], at=iso, tid=tid, pn=name, player=r['player'], mk=r['mk'], line=r['line'], proj=r['proj'], adj=adj,
-                              min=r.get('minutes'), adj_min=round((r.get('minutes') or 0) + MIN_BUMP, 1), missing=missing,
-                              base_side='Over' if r['proj'] > r['line'] else 'Under', adj_side=side, side=r['side'], p=round(prob(r['proj'], r['line'], r['side'], k), 3), p_adj=round(prob(adj, r['line'], r['side'], k), 3))
+        D['rows'][key] = dict(t=r['commence_time'], at=iso, tid=tid, pn=name, player=r['player'], mk=r['mk'], line=r['line'], proj=base, adj=adj,
+                              min=r.get('minutes_fp', r.get('minutes')), adj_min=round((r.get('minutes_fp', r.get('minutes')) or 0) + MIN_BUMP, 1), missing=missing,
+                              base_side='Over' if base > r['line'] else 'Under', adj_side=side, side=r['side'], p=round(prob(base, r['line'], r['side'], k), 3), p_adj=round(prob(adj, r['line'], r['side'], k), 3))
         added += 1
 g = [x for x in D['rows'].values() if 'actual' in x]
 def side_rec(s): return [sum((x['actual'] - x['line']) * (1 if x[s] == 'Over' else -1) > 0 for x in g), sum((x['actual'] - x['line']) * (1 if x[s] == 'Over' else -1) < 0 for x in g)]
 D['record'] = dict(graded=len(g), miss_fp=round(sum(abs(x['actual'] - x['proj']) for x in g) / len(g), 3) if g else None,
                    miss_adj=round(sum(abs(x['actual'] - x['adj']) for x in g) / len(g), 3) if g else None, side_fp=side_rec('base_side'), side_adj=side_rec('adj_side'))
 D['updated_at'] = iso; json.dump(D, open(F, 'w'), separators=(',', ':'))
-print('teams', len(TEAMS), '| injury feed', bool(inj), '| teams checked', len(INFO), 'with history', sum(bool(a) for a, _ in INFO.values()), '| rows bumped now', added, '| record', D['record'])
+print('teams', len(TEAMS), '| injury feed', bool(inj), '| teams checked', len(INFO), 'with history', sum(bool(a) for a, _ in INFO.values()), '| rows bumped now', added, '| live players', len(TODAY), '| record', D['record'])
 for x in list(D['rows'].values())[-added:] if added else []: print(x['player'], x['mk'], x['line'], x['proj'], '->', x['adj'], 'out:', x['missing'])

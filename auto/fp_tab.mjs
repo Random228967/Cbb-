@@ -88,6 +88,21 @@ if (MODE === 'scan') {
   const nflNews = await fpGet('/nfl/news?limit=30');
   const P = new Map();
   for (const p of (proj && proj.player) || []) P.set(pn(p.name), p);
+  // Dec 22 (user-approved): backup-minutes bump, LIVE at half stake. auto/nba_bump.py lists role players whose 28+ min teammate is newly out.
+  // Fitted Jan-Apr 2026; offline check was weak, so these are half bets. A list older than 30 min is ignored.
+  const BUMP = { minutes: 1.06, points: 0.75, rebounds: 0.18, assists: 0.23, three_points_made: 0.01 };
+  const bumpToday = read('nba_bump.json', {}).today || {};
+  if (Date.now() - Date.parse(bumpToday.at || 0) < 30 * 60e3) {
+    let n = 0;
+    for (const [name, out] of Object.entries(bumpToday.players || {})) {
+      const p = P.get(name); if (!p || !(Number(p.minutes) > 0)) continue;
+      const q = { ...p, bumped: out, fp_raw: p };
+      for (const [f, b] of Object.entries(BUMP)) if (Number.isFinite(Number(p[f]))) q[f] = Number(p[f]) + b;
+      P.set(name, q); n++;
+    }
+    console.log(`fp: backup bump applied to ${n} projections`);
+  } else console.log('fp: no fresh backup-bump list; using FantasyPros as is');
+  const bumpTags = (r, fp) => { if (fp && fp.bumped) { r.bumped = fp.bumped; r.proj_fp = Number(Number(fp.fp_raw[MK[r.mk][0]]).toFixed(1)); r.minutes_fp = Number(Number(fp.fp_raw.minutes).toFixed(1)); } else { delete r.bumped; delete r.proj_fp; delete r.minutes_fp; } };
   // NBA props, games in the next 10 hours
   const rows = []; let left = null; const fetchedNow = new Set(), refreshedNow = new Set();
   const BB_EDGE = Number(env.FP_BB_EDGE || 0.35);   // Dec 16: Bet-button cut raised to 40% edge at your own book (history: 8-2, +4.6u at 40%+ vs 12-6, +3.7u at 10%+)
@@ -165,6 +180,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
               best: { book: bk, name: BNAME[bk], price: x[side], link: lk[`${player}|${line}|${bk}|${side}`] || null },
               mine: mine ? { book: mine[0], name: BNAME[mine[0]], price: mine[1][side], edge: Number((p * dec(mine[1][side]) - 1).toFixed(3)), link: lk[`${player}|${line}|${mine[0]}|${side}`] || null } : null,
               edge: Number(edge.toFixed(3)), n_books: Object.keys(books).length, books3: B3, priced_at: new Date().toISOString(), ...(EARLY ? { early: true } : {}) });
+            bumpTags(rows[rows.length - 1], fp);
           }
         }
       }
@@ -199,6 +215,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
       if (r.sport !== 'NBA' || !MK[r.mk] || r.proj_at === RUN_START || r.priced_at >= RUN_START) continue;
       const fp = P.get(pn(r.player)), mins = fp ? Number(fp.minutes) : 0, mu = fp ? Number(fp[MK[r.mk][0]]) : NaN;
       if (!Number.isFinite(mins)) continue;
+      bumpTags(r, fp);
       if (!Number.isFinite(mu) || mins < 15) { if (r.minutes !== 0) { r.minutes = 0; r.proj_at = RUN_START; moved++; } continue; }   // projected out or bit part: can't qualify
       if (Number(mu.toFixed(1)) === r.proj && Number(mins.toFixed(1)) === r.minutes) continue;
       const pr = probOver(mu, r.line, MK[r.mk][2]), pm = r.side === 'Over' ? pr.over : pr.under;
@@ -275,6 +292,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
       if (note) r.bet_note = note; else delete r.bet_note;
       if (state === 'now') {
         r.stake = '$30'; r.stake_u = 1;   // Dec 21 (user): a full bet is $30
+        if (r.bumped) { r.stake = '$15'; r.stake_u = 0.5; r.bet_note = `${r.bet_note ? r.bet_note + '. ' : ''}Half bet: my backup bump is in this number (${r.bumped.join(', ')} out)`; }
         r.bet_now_at = (o && o.bet_now_at) || new Date().toISOString();
         if (r.priced_at >= RUN_START) r.checked_live = `${hm} ET: ${BNAME[r.mine.book]} ${r.mine.price > 0 ? '+' : ''}${r.mine.price}`;
         nowKeys.push(r);
