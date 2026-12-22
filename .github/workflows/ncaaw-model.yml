@@ -9,16 +9,16 @@ concurrency: { group: ncaaw-model, cancel-in-progress: false }
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v5
         with: { ref: main }
       - run: python3 auto/ncaaw_model.py
       - run: |
           git config user.name "ncaaw-model" && git config user.email "actions@users.noreply.github.com"
-          cp ncaaw_model.json /tmp/n.json
+          cp ncaaw_model.json /tmp/n.json; cp ncaaw_today.json /tmp/nt.json
           for i in 1 2 3 4 5 6 7 8; do
-            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/n.json ncaaw_model.json && git add ncaaw_model.json
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/n.json ncaaw_model.json && cp /tmp/nt.json ncaaw_today.json && git add ncaaw_model.json ncaaw_today.json
             git diff --cached --quiet && exit 0
             git commit -q -m "Women's model (paper)" && git push -q origin HEAD:main && exit 0; sleep $((RANDOM % 15 + 4))
           done
