@@ -39,6 +39,7 @@
 "jconline.com": "none20261222",
 "kbtx.com": "none20261222",
 "kstatesports.com": "none20261222",
+"lehighsports.com": "none20261222",
 "lionathletics.com": "none20261222",
 "maceandcrown.com": "none20261222",
 "miamiherald.com": "none20261222",
@@ -124,8 +125,7 @@
 "local": [
 "furmanpaladins.com",
 "uncabulldogs.com",
-"gobluehose.com",
-"gseagles.com"
+"gobluehose.com"
 ],
 "name": "Furman"
 },
@@ -165,7 +165,7 @@
 "uhcougars.com",
 "hawkeyesports.com",
 "bleachernation.com",
-"dailyiowan.com"
+"bvmsports.com"
 ],
 "name": "Prairie View A&M"
 },
@@ -173,8 +173,8 @@
 "at": "20261222",
 "local": [
 "purduesports.com",
-"mikecarmin.substack.com",
 "wlfi.com",
+"mikecarmin.substack.com",
 "jconline.com"
 ],
 "name": "Purdue"
@@ -204,8 +204,8 @@
 "local": [
 "stonybrookathletics.com",
 "flohoops.com",
-"bvmsports.com",
-"uvmathletics.com"
+"uvmathletics.com",
+"lehighsports.com"
 ],
 "name": "Stony Brook"
 },
@@ -223,9 +223,7 @@
 "at": "20261222",
 "local": [
 "odusports.com",
-"gocolumbialions.com",
-"gotigersgo.com",
-"fightingillini.com"
+"gocolumbialions.com"
 ],
 "name": "Old Dominion"
 },
@@ -243,9 +241,7 @@
 "at": "20261222",
 "local": [
 "famuathletics.com",
-"bleachernation.com",
-"fgcuathletics.com",
-"floridagators.com"
+"bleachernation.com"
 ],
 "name": "Florida A&M"
 },
@@ -259,5 +255,6 @@
 ],
 "name": "Florida"
 }
-}
+},
+"v": 2
 }
