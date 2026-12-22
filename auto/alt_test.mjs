@@ -10,7 +10,7 @@
 // MODE=grade: grades open rows once the ev ledger has the final score. Writes alt_ledger.json on main.
 import fs from 'node:fs';
 const env = process.env, K = env.ODDS_API_KEY, MODE = env.MODE || 'scan';
-const FILE = 'alt_ledger.json', DAY_CAP = Number(env.ALT_DAY_CAP || 6), FLOOR = Number(env.ALT_FLOOR || 3000);
+const FILE = 'alt_ledger.json', DAY_CAP = Number(env.ALT_DAY_CAP ?? 2)   /* Dec 22: 6 -> 2, credit budget */, FLOOR = Number(env.ALT_FLOOR || 3000);
 const OA = { NCAAB: 'basketball_ncaab', NBA: 'basketball_nba' };
 const BOOK = { draftkings: 'draftkings', fanduel: 'fanduel', fanatics: 'fanatics' };
 // Dec 15 kill-check (markets endpoint, 4 NCAAB games): the Odds API exposes NO alternate_spreads/totals for FanDuel or Fanatics in NCAAB

@@ -414,7 +414,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
 // Dec 18: MODE=close (~6:35 PM and ~9:35 PM ET): for NBA games tipping within 75 min that have OPEN fp picks, fetch the picks' markets and
 // record the closing line/price (recordCloses). Own cap FP_CLOSE_CAP (default 16 credits/day), never below FLOOR.
 if (MODE === 'close') {
-  const day = etDay(), CLOSE_CAP = Number(env.FP_CLOSE_CAP || 16);
+  const day = etDay(), CLOSE_CAP = Number(env.FP_CLOSE_CAP ?? 10)   /* Dec 22: 16 -> 10, credit budget */;
   led.credits_close = led.credits_close || {}; for (const d of Object.keys(led.credits_close)) if (d < day) delete led.credits_close[d]; led.credits_close[day] ||= 0;
   const openBy = new Map(); for (const p of led.picks) if (p.status === 'OPEN' && (!p.sport || p.sport === 'NBA') && MK[p.mk] && p.event_id) (openBy.get(p.event_id) || openBy.set(p.event_id, new Set()).get(p.event_id)).add(p.mk);
   let games = [], left = null, fetched = 0, recorded = 0;

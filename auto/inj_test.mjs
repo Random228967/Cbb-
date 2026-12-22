@@ -7,7 +7,7 @@
 //   the by-event 90% interval is above 0 at 20+ events. MODE=scan one pass (the workflow loops every 60 s) | MODE=grade ESPN box scores.
 import fs from 'node:fs'; import { execFileSync } from 'node:child_process';
 const env = process.env, MODE = env.MODE || 'scan', OAK = env.ODDS_API_KEY, FPK = env.FANTASYPROS_API_KEY, FILE = 'inj_ledger.json', ST = env.ST || '/tmp/inj_state.json';
-const DAY_CAP = Number(env.INJ_DAY_CAP || 18), FLOOR = 3000, MIN_MIN = 24, MATE_MIN = 18, MINE = ['draftkings', 'fanduel', 'fanatics'], BOOKS = [...MINE, 'betmgm', 'williamhill_us', 'betrivers', 'espnbet'];
+const DAY_CAP = Number(env.INJ_DAY_CAP ?? 9)   /* Dec 22: 18 -> 9, credit budget */, FLOOR = 3000, MIN_MIN = 24, MATE_MIN = 18, MINE = ['draftkings', 'fanduel', 'fanatics'], BOOKS = [...MINE, 'betmgm', 'williamhill_us', 'betrivers', 'espnbet'];
 const MK = { player_points: 'PTS', player_rebounds: 'REB', player_assists: 'AST' };
 const TEAM = { ATL: 'Hawks', BOS: 'Celtics', BKN: 'Nets', BRK: 'Nets', CHA: 'Hornets', CHO: 'Hornets', CHI: 'Bulls', CLE: 'Cavaliers', DAL: 'Mavericks', DEN: 'Nuggets', DET: 'Pistons', GSW: 'Warriors', GS: 'Warriors', HOU: 'Rockets', IND: 'Pacers', LAC: 'Clippers', LAL: 'Lakers', MEM: 'Grizzlies', MIA: 'Heat', MIL: 'Bucks', MIN: 'Timberwolves', NOP: 'Pelicans', NOR: 'Pelicans', NO: 'Pelicans', NYK: 'Knicks', NY: 'Knicks', OKC: 'Thunder', ORL: 'Magic', PHI: '76ers', PHX: 'Suns', PHO: 'Suns', POR: 'Blazers', SAC: 'Kings', SAS: 'Spurs', SA: 'Spurs', TOR: 'Raptors', UTA: 'Jazz', UTH: 'Jazz', WAS: 'Wizards' };
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } };

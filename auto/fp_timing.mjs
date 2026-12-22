@@ -6,7 +6,7 @@ import fs from 'node:fs';
 const env = process.env, MODE = env.MODE || 'snap', OAK = env.ODDS_API_KEY, FPK = env.FANTASYPROS_API_KEY;
 const BOOKS = 'draftkings,fanduel,fanatics,betmgm,williamhill_us,betrivers,espnbet', MINE = ['draftkings', 'fanduel', 'fanatics'];
 const MK = { player_points: ['points', 'PTS', 2.2], player_rebounds: ['rebounds', 'REB', 1.3], player_assists: ['assists', 'AST', 1.4], player_threes: ['three_points_made', '3PT', 1.3] };
-const DAY_CAP = Number(env.TIMING_DAY_CAP || 32), GAMES = 2, FLOOR = 3000;
+const DAY_CAP = Number(env.TIMING_DAY_CAP ?? 0)   /* Dec 22: 32 -> 0, credit budget */, GAMES = 2, FLOOR = 3000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const dec = (o) => (o > 0 ? 1 + o / 100 : 1 + 100 / -o), imp = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100));
 const median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };

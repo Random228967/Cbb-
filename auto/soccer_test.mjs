@@ -12,7 +12,7 @@ const env = process.env, K = env.ODDS_API_KEY, MODE = env.MODE || 'scan', FILE =
 const BOOKS = 'pinnacle,draftkings,fanduel,fanatics,betmgm,williamhill_us,betrivers,espnbet,betonlineag,lowvig';
 const OFFSHORE = ['pinnacle', 'betonlineag', 'lowvig'];
 const MINE = ['draftkings', 'fanduel', 'fanatics'];
-const DAY_CAP = Number(env.SOCCER_DAY_CAP || 3), FLOOR = 3000;
+const DAY_CAP = Number(env.SOCCER_DAY_CAP ?? 0)   /* Dec 22: 3 -> 0, credit budget; tripwire retired early (3 picks, 0-3) */, FLOOR = 3000;
 const imp = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100)), dec = (o) => (o > 0 ? 1 + o / 100 : 1 + 100 / -o);
 const median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
 const etDay = (t = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(t);
