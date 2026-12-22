@@ -30,6 +30,7 @@
 "godeacs.com": "none20261222",
 "goduquesne.com": "none20261222",
 "gosycamores.com": "none20261222",
+"goterriers.com": "none20261222",
 "gotigersgo.com": "none20261222",
 "gousfbulls.com": "none20261222",
 "gseagles.com": "none20261222",
@@ -48,12 +49,14 @@
 "mutigers.com": "none20261222",
 "news-gazette.com": "none20261222",
 "newsbreak.com": "none20261222",
+"nhregister.com": "none20261222",
 "odusports.com": "none20261222",
 "omaha.com": "none20261222",
 "pepperdinewaves.com": "none20261222",
 "purdueexponent.org": "none20261222",
 "purduesports.com": "none20261222",
 "pvpanther.com": "none20261222",
+"redstormsports.com": "none20261222",
 "sbstatesman.com": "none20261222",
 "shupirates.com": "none20261222",
 "siusalukis.com": "none20261222",
@@ -64,9 +67,11 @@
 "thebutlercollegian.com": "https://{d}/?s=women%27s+basketball&feed=rss2",
 "thefamuanonline.com": "https://{d}/?s=women%27s+basketball&feed=rss2",
 "themiamihurricane.com": "https://{d}/?s=women%27s+basketball&feed=rss2",
+"torchonline.com": "https://{d}/category/sports/feed/",
 "ucsbgauchos.com": "none20261222",
 "uhcougars.com": "none20261222",
 "uncabulldogs.com": "none20261222",
+"unhwildcats.com": "none20261222",
 "uvmathletics.com": "none20261222",
 "virginiasports.com": "none20261222",
 "wfuogb.com": "https://{d}/category/sports/feed/",
@@ -139,6 +144,16 @@
 ],
 "name": "Miami"
 },
+"2441": {
+"at": "20261222",
+"local": [
+"fubo.tv",
+"unhwildcats.com",
+"goterriers.com",
+"nhregister.com"
+],
+"name": "New Haven"
+},
 "245": {
 "at": "20261222",
 "local": [
@@ -198,6 +213,15 @@
 "wvusports.com"
 ],
 "name": "Virginia"
+},
+"2599": {
+"at": "20261222",
+"local": [
+"redstormsports.com",
+"torchonline.com",
+"bleachernation.com"
+],
+"name": "St. John's"
 },
 "2619": {
 "at": "20261222",
