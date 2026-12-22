@@ -283,7 +283,7 @@
    "price": -106,
    "book": "DraftKings",
    "pin_total": 37,
-   "pin_under_fair": 0.5171,
+   "pin_under_fair": 0.4996,
    "wind": 13.4,
    "gust": 39.1,
    "temp": 55,
@@ -298,7 +298,13 @@
    "result_total": 43,
    "close_total": 37.5,
    "clv_pts": -1,
-   "graded_at": "2026-12-22T08:56:41.776Z"
+   "graded_at": "2026-12-22T08:56:41.776Z",
+   "pin_under_fair_at_pin_line": 0.5171,
+   "pin_close_total": 37,
+   "pin_close_under": -106,
+   "obs_wind": 15.5,
+   "obs_gust": 44.7,
+   "clv_note": "Dec 22 research: DK 36.5 -106; DK close 37.5; Pinnacle 37 -106/-106 at bet AND close -> ~-3% vs Pinnacle at bet time; forecast 13.4 mph, observed 15.5"
   },
   {
    "pick_id": "nhl_goalie_401892979",

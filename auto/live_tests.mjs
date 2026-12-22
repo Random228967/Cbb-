@@ -103,9 +103,12 @@ async function scanWind() {
     if (!(wind >= 10 || gust >= 25)) continue;
     const dk = await dkOdds('football', 'nfl', ev.id); const line = dk?.cur?.total ?? dk?.total_now; if (line == null) continue;
     const P = pinFor(pins, team('home'), team('away'), ev.date);
-    const pinUnder = P?.t ? imp(P.t[2]) / (imp(P.t[1]) + imp(P.t[2])) : null;
+    const pinUnder0 = P?.t ? imp(P.t[2]) / (imp(P.t[1]) + imp(P.t[2])) : null;
+    // Dec 22 fix: the fair Under chance was Pinnacle's at ITS total, shown in the app as the fair chance of DK's line (Dec 21 KC: DK 36.5 vs Pinnacle 37 = +0.5% shown, ~-7% real).
+    // Move it to DK's line at ~3.5% per point (NFL totals; information only, the wind rule itself does not use it).
+    const pinUnder = pinUnder0 == null ? null : Math.min(0.95, Math.max(0.05, pinUnder0 + 0.035 * (Number(line) - Number(P.t[0]))));
     led.picks.push({ pick_id: id, test: 'nfl_wind', sport: 'NFL', event_id: ev.id, game: `${team('away')} @ ${team('home')}`, commence_time: ev.date, selection: `Under ${line}`, side: 'under', line,
-      price: dk?.cur?.under ?? dk?.under_odds ?? -110, book: 'DraftKings', pin_total: P?.t?.[0] ?? null, pin_under_fair: pinUnder == null ? null : Number(pinUnder.toFixed(4)),
+      price: dk?.cur?.under ?? dk?.under_odds ?? -110, book: 'DraftKings', pin_total: P?.t?.[0] ?? null, pin_under_fair_at_pin_line: pinUnder0 == null ? null : Number(pinUnder0.toFixed(4)), pin_under_fair: pinUnder == null ? null : Number(pinUnder.toFixed(4)),
       wind: Number(wind.toFixed(1)), gust: gust == null ? null : Number(gust.toFixed(1)), temp: temp == null ? null : Math.round(temp), venue: c.venue.fullName, logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0 });
     have.add(id); n++;
     // Dec 13: approved as a REAL bet at 1/2 unit, but only on the rule the backtest proved (sustained wind 10+ mph; gust-only stays a test)
