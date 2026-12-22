@@ -62,10 +62,18 @@ Dec 21: NBA props have no measurable edge (J1, prop CLV) -> P3 proposed; Pinnacl
 - LINE-GAP BAND lines print in daily_status each run; revisit when every band has n>=30. Dec 19: the Dec 10 backtest can't be
   rechecked (zero-band trim leaves 6-9 AGREE bets per band). Missouri State +31.5 (FD, only book at 31.5) = classic gap pick.
 
+## NEW Dec 21 night (user-approved)
+- UNIT = $30 (user, Dec 21; REPLACES $20 in the stored prompt). App default/migration + fp_tab stake. Half bet = $15.
+- N1 PROP PRICE GATE live: fp_tab PRICE_GATE -2% vs US no-vig median (p_market); else WAIT with the reason. On history 8 of 138 logged props would pass
+  (~1 a day). Track 'now' rows after Dec 22 separately; read at n >= 30.
+- N2 INJURY-SPEED PAPER TEST: auto/inj_test.mjs + inj-test.yml -> inj_ledger.json (<= 18 credits/day). Rules + kill rule pre-registered in the file header
+  (R3 primary, dead if mean ev15 <= +1% after 20 events). Each run: count events by source (espn/nba), ev15 by event, still_there %.
+- N3 ODDSPAPI kill-check: auto/oddspapi.mjs (probe). Waiting for the user to add the GitHub secret ODDSPAPI_KEY. 250 requests/month.
+- N4 retired college engine removed from index.html (v10.20.0, 4,051 -> 1,971 lines) + cbb-auto.yml, refresh-ratings.yml, run.mjs, refresh_ratings.mjs.
+  ledger.json stays on GitHub (archive, no longer read by the app). Undo: git show of the commit before "v10.20.0".
+
 ## PENDING PROPOSALS (need the user's yes)
-- Dec 21 night (sent, awaiting answer): N1 prop price gate (BET NOW only if our price is no worse than ~2% below the US no-vig market; new data n=46 placed,
-  -4.1% +-1.5); N2 injury-speed prop PAPER test (official NBA report + ESPN -> books that have not moved); N3 free second odds source (OddsPapi first; he must
-  create the key); N4 delete the retired college engine from index.html (~1,400 lines). Also asked: full prop bet = $20 or $25? (feed hard-codes $20, app unit $25)
+- N1-N4 APPROVED Dec 21 night ("Do all 4. Full bet is $30"), all built (see NEW Dec 21 night).
 - Dec 19 step 5b: NO strategy change proposed (no group with n >= 30 beat the current rule on holdout CLV). Advice only: attempt
   bets within ~5 min of the alert (gap survival 80% at 3 min, 43% at 15 min).
 - P1 LIVE Dec 15 (zero-band trim). Follow-ups done: clv_recheck uses it; hb.py rebuilt with it Dec 19 (AGREE at 3 books now mostly MLs).

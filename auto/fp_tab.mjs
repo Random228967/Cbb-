@@ -22,6 +22,7 @@ const LOG_EDGE = 0.10, LOG_GAP = 0.20, LOG_MIN = 20, LOG_PER_DAY = 15, DAY_CAP =
 const NFL_POS = { QB: 'player_pass_yds', RB: 'player_rush_yds', WR: 'player_reception_yds', TE: 'player_reception_yds' };
 const NFL_MKT = { player_pass_yds: ['passing', 'YDS', 'Pass yds'], player_rush_yds: ['rushing', 'YDS', 'Rush yds'], player_reception_yds: ['receiving', 'YDS', 'Rec yds'] };
 const NFL_DEPTH = { QB: 24, RB: 36, WR: 48, TE: 18 };   // only players the analysts rank inside this (starters / real roles)
+const PRICE_GATE = -0.02;   // Dec 21 (user-approved): BET NOW only if our price is no worse than 2% below the US books' no-vig market price
 const NFL_TOP = 10, NFL_MOVE = 3, NFL_REL = 0.15, NFL_PER_DAY = 20, NFL_DAY_CAP = Number(env.FP_NFL_DAY_CAP || 6);   // Dec 21: 15 -> 6 (credit budget; 2 graded NFL props so far)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const dec = (o) => (o > 0 ? 1 + o / 100 : 1 + 100 / -o), imp = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100));
@@ -210,7 +211,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     const hm = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
     const short = (a) => a.slice(0, 3).join(', ') + (a.length > 3 ? ` +${a.length - 3} more` : '');
     for (const r of rows) {
-      const clear = () => { for (const k of ['bet_state', 'wait_reason', 'bet_now_at', 'bet_note', 'play_now', 'stake']) delete r[k]; };
+      const clear = () => { for (const k of ['bet_state', 'wait_reason', 'bet_now_at', 'bet_note', 'play_now', 'stake', 'stake_u']) delete r[k]; };
       const ps = placedSide[`${r.event_id}|${r.player}|${r.mk}`];
       if (r.early || !isBBrow(r) || (ps && ps !== r.side)) { clear(); continue; }
       const o = pkPrior.get(`${r.event_id}|${r.player}|${r.mk}|${r.side}|${r.line}`);
@@ -234,6 +235,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
         if (self === 'out') { state = 'out'; reason = `${r.player} is out`; }
         else if (self === 'question') { state = 'wait'; reason = `${r.player} questionable`; }
         else if (!LATE && flagged(r.player)) { state = 'wait'; reason = `${r.player}: injury news (FantasyPros)`; }   // Dec 18: extra pre-5 PM caution from FP news
+        else if (r.p_market == null || r.p_market * dec(r.mine.price) - 1 < PRICE_GATE - 1e-9) { state = 'wait'; reason = r.p_market == null ? 'No fair market price to compare with' : `Price is ${(-100 * (r.p_market * dec(r.mine.price) - 1)).toFixed(1)}% worse than the market's fair price (limit 2%)`; }
         // Dec 21 fix: a prop only turns into BET NOW on a price checked in the last 60 min (Dec 20: three alerts went out on 3.5-hour-old prices).
         else if (!teamQ && Date.now() - Date.parse(r.priced_at) < 60 * 60e3) state = 'now';   // Dec 21 (2): rows already 'now' must meet the 60-min rule too (they stayed BET NOW on prices up to 8 h old)
         else if (!teamQ) { state = 'wait'; reason = 'Injuries are clear, but the price has not been re-checked in the last hour'; }
@@ -249,11 +251,11 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
       if (reason) r.wait_reason = reason; else delete r.wait_reason;
       if (note) r.bet_note = note; else delete r.bet_note;
       if (state === 'now') {
-        r.stake = '$20';
+        r.stake = '$30'; r.stake_u = 1;   // Dec 21 (user): a full bet is $30
         r.bet_now_at = (o && o.bet_now_at) || new Date().toISOString();
         if (r.priced_at >= RUN_START) r.checked_live = `${hm} ET: ${BNAME[r.mine.book]} ${r.mine.price > 0 ? '+' : ''}${r.mine.price}`;
         nowKeys.push(r);
-      } else { delete r.stake; if (o && o.bet_now_at) r.bet_now_at = o.bet_now_at; else delete r.bet_now_at; }
+      } else { delete r.stake; delete r.stake_u; if (o && o.bet_now_at) r.bet_now_at = o.bet_now_at; else delete r.bet_now_at; }
     }
     console.log(`fp bet-now: ${rows.filter((r) => r.bet_state === 'now').length} now, ${rows.filter((r) => r.bet_state === 'wait').length} wait, ${rows.filter((r) => r.bet_state === 'out').length} out (ESPN injuries ${espnInj ? 'ok' : 'unavailable'}, ${LATE ? 'late update' : 'before 5 PM'})`);
   }

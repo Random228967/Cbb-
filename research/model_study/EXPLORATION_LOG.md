@@ -533,3 +533,8 @@ Day tally: R1 9 + J1 1 + J2 1 + J3 4 + J4 2 + J5 1 + J7 2 = 20 looks. Running ~1
   that includes 0); ~+2.3 is needed to cover the vig. By gap: 10-20% +7.9 ±7.1 (n=132), 20-35% +4.1 ±4.3 (n=368), 35%+ (the kind he bets most)
   +0.6 ±7.3 (n=124). Post-hoc -> needs fresh days: PRE-REGISTERED re-test on Dec 21+ games only, gap 10-35%, PASS = FP side minus market >= +3 pts
   with the by-game 90% interval above 0 at n >= 400. J8 = 2 looks -> day 22, running ~148.
+
+## Dec 21, 2026 (night): N2 hypothesis, written before any data
+After a 24+ minute NBA player is newly ruled OUT, DraftKings/FanDuel/Fanatics teammate props stay behind other books long enough to bet. Primary rule R3 (Over
+at our book when another book's line is 1+ higher at first look), secondary R2 (2%+ better than the median of 3+ books, same line). Measured by ev15 (our
+price vs the market ~15 min later). Dead if mean R3 ev15 <= +1% after 20 events. 2 variants counted (tally ~150).

@@ -1,0 +1,57 @@
+# PAPER TEST ONLY (Dec 21 2026, user-approved): injury-speed NBA props (auto/inj_test.mjs). No bets, no alerts. <= 18 Odds API credits/day.
+name: Injury-speed props paper test
+on:
+  schedule:
+    - cron: '17,47 15-23,0-2 * * *'   # long windows ~11 AM - 10:30 PM ET
+    - cron: '35 8 * * *'              # ~3:25 AM EST / 4:25 AM EDT grade (after the scanner graded the night's games). # Dec 18 fix: 08:xx UTC = before the 4:55 AM ET research run in both EST and EDT
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'scan or grade', required: true, default: 'scan' }
+      minutes: { description: 'Window length for scan (minutes)', required: false, default: '330' }
+permissions:
+  contents: write
+concurrency: { group: inj-test, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }   # Dec 21: a queued run used to start on the commit from when it was queued
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: "which pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils) || echo no-pdftotext-ESPN-only"
+      - name: Run
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
+          MODE: ${{ inputs.mode || (github.event.schedule == '35 8 * * *' && 'grade' || 'scan') }}
+        run: |
+          git config user.name "inj-test" && git config user.email "actions@users.noreply.github.com"
+          save() {
+            [ -f inj_ledger.json ] || return 0
+            cp inj_ledger.json /tmp/a.json
+            for i in 1 2 3 4 5 6 7 8; do   # Dec 18 fix: 8 attempts, then fail loudly
+              git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/a.json inj_ledger.json
+              git add inj_ledger.json && (git commit -q -m "Injury-speed props paper test" || return 0)
+              git push -q origin HEAD:main && return 0; sleep $((RANDOM % 20 + 5))
+            done
+            echo "::error::push to main failed after 8 attempts; inj_ledger.json NOT saved"; return 1
+          }
+          if [ "$MODE" = "grade" ]; then node auto/inj_test.mjs; save || exit 1; exit 0; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            NOW=$(( 10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M) ))
+            { [ $NOW -ge 660 ] && [ $NOW -lt 1420 ]; } || { echo "Outside hours; skipping."; exit 0; }
+          fi
+          END=$(( $(date +%s) + ${{ inputs.minutes || '330' }} * 60 ))
+          MID=$(( $(TZ=America/New_York date -d 'today 22:45' +%s) )); [ $MID -lt $END ] && END=$MID
+          [ -f inj_ledger.json ] && cp inj_ledger.json /tmp/last.json || echo x > /tmp/last.json
+          while [ $(date +%s) -lt $END ]; do
+            # newest code every pass; this window's own ledger is kept (only this job writes it)
+            [ -f inj_ledger.json ] && cp inj_ledger.json /tmp/keep.json
+            { git fetch -q --depth=1 origin main && git reset -q --hard origin/main; } || true
+            [ -f /tmp/keep.json ] && cp /tmp/keep.json inj_ledger.json
+            node auto/inj_test.mjs || true
+            if [ -f inj_ledger.json ] && ! cmp -s inj_ledger.json /tmp/last.json; then save && cp inj_ledger.json /tmp/last.json; fi
+            sleep 60
+          done
