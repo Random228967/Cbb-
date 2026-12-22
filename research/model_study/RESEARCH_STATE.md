@@ -63,6 +63,9 @@ Dec 21: NBA props have no measurable edge (J1, prop CLV) -> P3 proposed; Pinnacl
   rechecked (zero-band trim leaves 6-9 AGREE bets per band). Missouri State +31.5 (FD, only book at 31.5) = classic gap pick.
 
 ## PENDING PROPOSALS (need the user's yes)
+- Dec 21 night (sent, awaiting answer): N1 prop price gate (BET NOW only if our price is no worse than ~2% below the US no-vig market; new data n=46 placed,
+  -4.1% +-1.5); N2 injury-speed prop PAPER test (official NBA report + ESPN -> books that have not moved); N3 free second odds source (OddsPapi first; he must
+  create the key); N4 delete the retired college engine from index.html (~1,400 lines). Also asked: full prop bet = $20 or $25? (feed hard-codes $20, app unit $25)
 - Dec 19 step 5b: NO strategy change proposed (no group with n >= 30 beat the current rule on holdout CLV). Advice only: attempt
   bets within ~5 min of the alert (gap survival 80% at 3 min, 43% at 15 min).
 - P1 LIVE Dec 15 (zero-band trim). Follow-ups done: clv_recheck uses it; hb.py rebuilt with it Dec 19 (AGREE at 3 books now mostly MLs).
