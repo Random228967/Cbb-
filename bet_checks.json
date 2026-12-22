@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T14:50:16.940Z",
+ "updated_at": "2026-12-22T15:02:20.661Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3751,6 +3751,19 @@
    "matchup": "Saint Joseph's (PA) Hawks @ Penn State Nittany Lions",
    "commence_time": "2026-12-23T00:00:00.000Z",
    "pick_id": "ev_NCAAB_an298499_t_under"
+  },
+  "ev|NCAAB_an298510_t_under": {
+   "placed_at": "2026-12-22T15:02:19.223Z",
+   "updated_at": "2026-12-22T15:02:19.223Z",
+   "missing_at": null,
+   "selection": "Under 152.5",
+   "book": "draftkings",
+   "price": -106,
+   "line": 152.5,
+   "league": "NCAAB",
+   "matchup": "Mississippi Valley State Delta Devils @ Ohio State Buckeyes",
+   "commence_time": "2026-12-22T21:00:00.000Z",
+   "pick_id": "ev_NCAAB_an298510_t_under"
   }
  }
 }
