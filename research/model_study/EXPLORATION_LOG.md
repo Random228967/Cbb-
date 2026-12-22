@@ -565,3 +565,6 @@ NEC, MEAC, Big Sky, WCC, Patriot, America East (8 of 31; CLV itself persists onl
 CHOICE: BIG WEST = 146-119 (55.1%), CLV + in 6 of 6; but P(at least one conference does this well by luck) = 82%.
 Caveat: 2026-27 membership changed (out Hawaii, UC Davis; in Cal Baptist, Utah Valley, Sacramento State), so 3 of 12 teams have no
 Big West history here. PAPER ONLY. Scripts: research/ownline/conf_specialist.py, bigwest_now.py.
+UPDATE (Dec 21, user asked for Eastern-time games that finish before bed): choice switched from Big West (21% tip by 7:30 PM ET) to ASUN
+(92% tip by 7:30 PM ET; 159-129 = 55.2% spreads+totals at the open; spreads CLV +0.40 and + in all 3 seasons; totals CLV NEGATIVE -0.47).
+Post-hoc choice, same luck caveat (82%+). 2026-27 ASUN is only 8 teams, so ~45 picks a season: judge on CLV, not record. PAPER ONLY.
