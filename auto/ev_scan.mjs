@@ -587,7 +587,7 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
 // ---------- bet-slip links (Odds API, 1 credit per sport+market) for picks BOTH methods agree on ----------
 const ODDS_KEY = env.ODDS_API_KEY || '';
 // Live checks are the only thing that turns a pick into a bet, so they get the Odds API budget: spread what's left evenly over the rest of the month.
-const CREDIT_FLOOR = 40;
+const CREDIT_FLOOR = 3000;   // Dec 21 fix: was 40; the user's standing rule is never below 3,000 credits left
 const linkLog0 = file.data.link_calls || {}, etDay0 = ymd(etNow());
 const lastLeft = Number(file.data.credits_left);
 const daysLeft = (() => { const d = etNow(); return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate() - d.getDate() + 1; })();

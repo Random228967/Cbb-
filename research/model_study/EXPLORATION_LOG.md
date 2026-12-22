@@ -587,3 +587,15 @@ X1/X2 design (before pulling): folder oddsapi_h5m. NCAAB h2h+totals, 28 days Jan
 Jan-Mar 2025, ET 11:00, 11:06, 17:00, 17:06, 18:48. Signal at the first of a pair; bet at the SECOND snapshot only if same book has the same line at a
 price no worse, Pinnacle's latest price still gives +2.5% (live re-check rule). First qualifying sighting per game/market/side. Close = last pre-tip snapshot.
 X2 = same rule on NHL moneylines. Same pass rule as X1.
+X1 RESULT: primary 22 bets, +14.5% ROI (+-52), CLV +1.96% +-1.59 (n=17) = formal pass BUT not trusted: same rule at 4 other books 68 bets -35%; CLV is
+-1.2% with power no-vig (the picks are moneyline underdogs, where proportional no-vig flatters the price); <1 bet/day. X2: 0 qualifying NHL bets in 30 days.
+Next (written before computing):
+- C1 which no-vig is right for college moneylines: Pinnacle's last pre-tip price vs results, log loss + calibration by bucket, all snapshots on disk.
+- B1 PROFIT BOOSTS as a system. For each day and each of the 3 books: rank that book's prices by EV vs Pinnacle's fair price, using the LOWER of
+  proportional and power no-vig, take the best 1 (single), 2 and 3 (parlay, different games). Odds per leg -250..+200, US-median EV >= -4%, price still there 5 min later
+  (h5m days). Apply 0/20/25/30/50% profit boosts. PASS = boosted ROI > 0 in both data sets (Jan-Dec 2026 snapshots; Jan-Mar 2025) and expected EV > 0.
+C1: power no-vig fits college underdogs (20-30% bucket: actual 23.9%, power 23.6%, proportional 25.2%; n=1,013). Scanner uses proportional -> underdog edges inflated ~5%.
+B1 PASS: singles 423 bets/106 days, unboosted ROI -0.4% (fair), 30% boost +14.1% vs expected +14.5%; positive in both data sets.
+B2 (written before computing): same for NBA PLAYER PROPS (his usual boost type), Oct 20 - Dec 2026 archive. Per day and book, 1-6 h before tip, main
+line per player/stat, 4+ US books, judge = LOWER of US-median no-vig and Pinnacle no-vig (when posted), price -200..+150, minimum listed line 3 for
+points/reb/ast. Best 1 single. Also 'win-often' variant -200..-140. PASS = 30%-boosted ROI > 0 in both halves of the season. DNP = void.

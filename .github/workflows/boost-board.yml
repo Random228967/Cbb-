@@ -1,0 +1,30 @@
+# Fairest bets to use a sportsbook profit boost on. Free sources only, no secrets, 0 Odds API credits. Never bets or alerts.
+name: Boost board
+on:
+  schedule:
+    - cron: '7,37 13-23 * * *'   # ~8 AM to 7 PM EST
+    - cron: '7,37 0-3 * * *'     # ~7 PM to 11 PM EST
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: { group: boost-board, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: node auto/boost_board.mjs
+      - name: Save
+        run: |
+          git config user.name "boost-board" && git config user.email "actions@users.noreply.github.com"
+          ok=0; cp boost_board.json /tmp/b.json
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/b.json boost_board.json
+            git add boost_board.json; git diff --cached --quiet || git commit -q -m "Boost board"
+            git push -q origin HEAD:main && { ok=1; break; }; sleep $((RANDOM % 20 + 5))
+          done
+          [ $ok = 1 ] || { echo "::error::push to main failed"; exit 1; }
