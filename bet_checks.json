@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T15:53:13.976Z",
+ "updated_at": "2026-12-22T19:35:01.127Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3790,6 +3790,19 @@
    "matchup": "American Eagles @ Pennsylvania Quakers",
    "commence_time": "2026-12-22T23:00:00.000Z",
    "pick_id": "ev_NCAAB_an298515_t_under"
+  },
+  "ev|NCAAB_an302301_t_under": {
+   "placed_at": "2026-12-22T19:34:59.760Z",
+   "updated_at": "2026-12-22T19:34:59.760Z",
+   "missing_at": null,
+   "selection": "Under 145.5",
+   "book": "draftkings",
+   "price": -108,
+   "line": 145.5,
+   "league": "NCAAB",
+   "matchup": "Oakland Golden Grizzlies @ Michigan State Spartans",
+   "commence_time": "2026-12-22T23:00:00.000Z",
+   "pick_id": "ev_NCAAB_an302301_t_under"
   }
  }
 }
