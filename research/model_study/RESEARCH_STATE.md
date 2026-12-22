@@ -12,6 +12,9 @@ Dec 22: credit caps cut (4,356 left); fp-tab save bug fixed (3 runs lost); NFL w
   40/day research allowance in the stored prompt. Never run one-off probe scripts that call the-odds-api.com: old ones do NOT read the switch.
 - Effect: no live checks -> no scanner bet alerts; no prop prices -> no BET NOW props, halves, alt-line, injury or gap-test rows. Still on (free): scanner logging + grading,
   Pinnacle archive, tick collector, boost board, NFL wind and NHL goalie alerts (DraftKings price via ESPN).
+- MEN'S TOTALS ARE BACK (user, Dec 22: "continue giving men's college total picks"): notify.json agree_alerts = "totals", free_totals = "on". With credits off they alert from the free feed at FanDuel/DraftKings
+  (verified:false; past paid checks: FD offered 25/34, DK 4/8). Each run: report record, CLV and how many he ticks 'wasn't there', separately for verified:false. Moneylines stay paused, spreads paper. This replaces the 25-alert pause for totals:
+  ignore the 'RULE TRIGGERED' print unless he asks. If unverified totals reach n >= 30 with CLV < 0, tell him and propose pausing.
 - ODDS_API_KEY must stay set as a secret: it also decrypts the app push keys (push_lib.mjs).
 - 4,354 left when switched off; resets ~Jan 13. If he turns it on before then, pace is (left - 3,000) / days. Caps already cut Dec 22: deriv 0, fp_timing 0, soccer 0, inj 9, alt 2, closes 10.
 - P-CREDITS is moot while the switch is off; ask again (props paper-only or not) when he turns it on.
@@ -91,6 +94,8 @@ Dec 22: credit caps cut (4,356 left); fp-tab save bug fixed (3 runs lost); NFL w
 0000a. W2 OUR WOMEN'S MODEL, PAPER TEST LIVE Dec 22 (user asked for it): auto/ncaaw_model.py + ncaaw-model.yml (every 30 min, free) -> ncaaw_model.json. Passed its backtest at the OPEN (57.6%, n=585), worth ~0 at 1.5-2
     pts worse. Decided by the 7:30 AM line. Each run: report record, share of lines unchanged from open at 7:30, average move. Pre-registered read in the file header (stop at 50 if move <= 0; read at 100). Code research/ncaaw/.
     Do not tell him to bet model-only picks before that read. Friend's picks: he bets first, before 8 AM; user pastes them in chat, never publish them before tip.
+    Dec 22 additions: FanDuel (Action Network), missing regulars (box minutes), local/student news (auto/ncaaw_news.py -> ncaaw_sources.json), app tab "Women" (first tab, ncaaw_today.json). EACH MORNING: for paper picks and games
+    with a missing regular, WebSearch the player and write a one-line sourced note to ncaaw_notes.json {game id: text}. Later test: do picks with our side short-handed do worse (record.short vs record.full)?
 0000. TOP LEAD, W1 WOMEN'S COLLEGE SPREADS (Dec 22): user's own NCAAW picks beat the close 34-0-6, +2.9 pts (n=40, 28-12). Blind 15+ favorites at the open failed the every-season bar. SOURCE (user, Dec 22): the picks come from a friend's own model, not the user or the app. NEXT: log every pick with time received, number then, number bet; keep skipped ones too;
     paper test (free, needs his OK): log DraftKings NCAAW opens and moves, big favorites of ranked teams, bet number = open and +1h/+3h, judge on the close, n >= 100. FINDINGS Dec 22 real-money section.
 000. RANKED NBA EXPERTS (user idea, Dec 22) - DONE, see E1/E3/E4 in EXPLORATION_LOG. FantasyPros has no per-expert NBA projections (in-house numbers; ranked 20th of 21 by DailyOverlay 2025-26).

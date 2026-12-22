@@ -199,7 +199,7 @@ def run(T, cache, path='ncaaw_sources.json', hours=3, budget=330):
     except Exception: S = {}
     S.setdefault('teams', {}); S.setdefault('feeds', {})
     if S.get('v') != 2: S['teams'] = {}; S['v'] = 2
-     t0 = time.time(); iso = now().strftime('%Y-%m-%dT%H:%MZ'); todo = []
+    t0 = time.time(); iso = now().strftime('%Y-%m-%dT%H:%MZ'); todo = []
     for tid, (name, roster, miss) in T.items():
         c = cache.get(tid)
         if not c or 'st' not in c or sorted(c.get('miss', [])) != sorted(miss) or (now() - dt.datetime.fromisoformat(c['at'].replace('Z', '+00:00'))).total_seconds() > hours * 3600: todo.append((tid, name, roster, miss, S))

@@ -756,3 +756,6 @@ AIs: Gemini Pro (open may be unbettable; test the 8 AM line = decisive), Gemma 4
 
 ### P-TYPE (Dec 22, user: which prop types won for me?). His real props: 103 (59-44, +$221 est.). Found by looking (about 30 cuts): Points Over, line 10-14.5: 8-2; Overs on rebounds/assists 6-12.
 Written BEFORE checking the season data: under the BET NOW rule (season_bt.py bets, Oct 20 - Dec 20), Points Over 10-14.5 has ROI > 0 with its by-game 90% interval above 0, in games he did not bet. Rebound+assist Overs shown as the mirror claim.
+P-TYPE RESULT (Dec 22): FAIL. Points Over 10-14.5 in the season data, his games removed: n=155, 50.3%, ROI -2.6% [-14.7,+9.4] (BET NOW rule); any lean n=1,181 -4.5% [-8.8,-0.2]. His 8-2 is luck-sized.
+Mirror claim also fails: Rebound+Assist Overs (his 6-12) were the BEST season cell under BET NOW: 218 bets, 55.5% vs 48.0% expected, +10.9% [+0.1,+22.0], but any-lean n=6,075 -3.3% -> post-hoc lead only, 1 of ~20 cells.
+MEN'S TOTALS: all logged NCAAB totals 54-28, +21.3u, true-close CLV +1.9% [+0.5,+3.2] (n=65); alerted 21-11, +0.7% [-1.3,+2.7] (n=30); user-placed 16-9, +0.2% (n=23). Restarted at his request.
