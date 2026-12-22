@@ -741,3 +741,10 @@ W1a: closing-line value of his NCAAW spread bets vs ESPN's closing spread (point
 Hypothesis: favorites of 15+ points cover > 52.4% at the opening spread. PASS = > 52.4% in each season with n >= 100 and pooled 90% interval above 52.4%. Secondary (reported, not decisive): 7-14.5, 15-29.5, 30+,
 ranked favorites, closing spread. Exclude his own games in a second read (they are why the idea exists).
 W1 RESULT: W1a strong (+2.88 pts vs close, 34 better / 6 same / 0 worse, n=40). W1b FAIL as registered (2024-25 season 49.7%), pooled 55.7% [52.3,59.1] at the open, 50.4% at the close. Tally ~250.
+
+### W2 OUR OWN WOMEN'S MODEL (Dec 22, user request; written BEFORE pulling the new data or fitting anything)
+Data: ESPN D1 women's scores + open/close spreads, 2023-24 to 2026-27 (to Dec 21). Model: walk-forward team ratings from margins only (only games before that day), home edge, carry-over from last season, margin damping.
+Tune parameters (carry-over, update speed, margin cap, home edge) ONLY on 2023-24 and 2024-25 by error of predicted margin (not by betting results). CHECK = 2025-26, HOLDOUT = 2026-27 (one look each).
+T1 copy test: on his ~40 picks, does the model (rating line vs the number bet) take his side? Compare with how often it takes the favorite in ALL lined 2026-27 games (base rate), since he mostly bets favorites.
+T2 edge test: bet the model's side at the OPENING spread when it differs by >= 3 points (primary; 5 and 7 also shown). PASS = > 52.4% AND average line move toward us > 0 in BOTH 2025-26 and 2026-27, pooled
+90% interval above 52.4%, AND better than blindly betting the favorite in the same games. Closes that moved > 12 points are dropped as corrupted. Outcomes of 2026-27 big favorites were already seen in W1 -> the baseline matters.
