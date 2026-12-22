@@ -10,7 +10,7 @@
    "away": "Coppin State",
    "neutral": false,
    "league": false,
-   "status": "pre",
+   "status": "live",
    "own": {
     "margin": 22.1,
     "total": 135.1
@@ -62,7 +62,7 @@
    "away": "Maryland Eastern Shore",
    "neutral": false,
    "league": false,
-   "status": "pre",
+   "status": "live",
    "own": {
     "margin": 24.8,
     "total": 128.6
@@ -116,7 +116,7 @@
    "away": "North Carolina Central",
    "neutral": false,
    "league": false,
-   "status": "pre",
+   "status": "live",
    "own": {
     "margin": 25.5,
     "total": 133.1
@@ -173,7 +173,7 @@
     "margin": 13.0,
     "total": 138.3
    },
-   "own_at": "2026-12-22T18:21:43Z",
+   "own_at": "2026-12-22T21:15:16Z",
    "flags": [
     "Norfolk State: Jordan Skyers (33 min a game) missed the last game",
     "Norfolk State: Jahki Gupton (22 min a game) missed the last game",
@@ -188,13 +188,13 @@
     "up": -111.0
    },
    "now": {
-    "spread": -6.5,
-    "hp": -115.0,
-    "ap": -105.0,
-    "total": 138.5,
-    "op": -112.0,
-    "up": -108.0,
-    "at": "2026-12-22T18:21:43Z"
+    "spread": -7.5,
+    "hp": -105.0,
+    "ap": -115.0,
+    "total": 139.5,
+    "op": -111.0,
+    "up": -109.0,
+    "at": "2026-12-22T21:15:16Z"
    },
    "first": {
     "spread": -8.5,
@@ -211,8 +211,8 @@
    },
    "pin": {
     "spread": -7,
-    "total": 138.5,
-    "at": "2026-12-22T18:12:58.282Z"
+    "total": 140,
+    "at": "2026-12-22T20:59:58.156Z"
    }
   },
   "401920208": {
@@ -229,7 +229,7 @@
     "margin": 35.6,
     "total": 150.3
    },
-   "own_at": "2026-12-22T18:21:43Z",
+   "own_at": "2026-12-22T21:15:16Z",
    "flags": [
     "Morgan State: John Awoke (24 min a game) missed the last 4 games"
    ],
@@ -248,7 +248,7 @@
     "total": 153.5,
     "op": -108.0,
     "up": -112.0,
-    "at": "2026-12-22T18:21:43Z"
+    "at": "2026-12-22T21:15:16Z"
    },
    "first": {
     "spread": -35.5,
@@ -579,7 +579,7 @@
   "n_clv": 0,
   "propose": false
  },
- "updated_at": "2026-12-22T18:21:43Z",
+ "updated_at": "2026-12-22T21:15:16Z",
  "through": "20261221",
- "n_games": 2660
+ "n_games": 2676
 }
