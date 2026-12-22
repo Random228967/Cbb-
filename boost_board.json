@@ -1,0 +1,108 @@
+{
+ "schema": "boost_v1",
+ "updated_at": "2026-12-22T03:27:27.765Z",
+ "ok": true,
+ "stat": {
+  "NCAAB": {
+   "us": 77,
+   "pinnacle": 31,
+   "matched": 25
+  },
+  "NBA": {
+   "us": 4,
+   "pinnacle": 1,
+   "matched": 1
+  },
+  "NHL": {
+   "us": 11,
+   "pinnacle": 7,
+   "matched": 7
+  },
+  "NFL": {
+   "us": 0,
+   "pinnacle": 14,
+   "matched": 0
+  }
+ },
+ "books": {
+  "draftkings": {
+   "games": [
+    {
+     "kind": "game",
+     "lg": "NHL",
+     "pick": "Minnesota Wild to win",
+     "game": "Los Angeles Kings @ Minnesota Wild",
+     "start": "2026-12-23T01:00:00.000Z",
+     "p": 0.6367,
+     "ok_to": -197,
+     "book": "draftkings",
+     "price": -192,
+     "ev": -0.0317
+    }
+   ],
+   "props": []
+  },
+  "fanduel": {
+   "games": [
+    {
+     "kind": "game",
+     "lg": "NCAAB",
+     "pick": "Miami (OH) RedHawks to win",
+     "game": "Wright State Raiders @ Miami (OH) RedHawks",
+     "start": "2026-12-23T00:00:00.000Z",
+     "p": 0.615,
+     "ok_to": -178,
+     "book": "fanduel",
+     "price": -172,
+     "ev": -0.0274
+    },
+    {
+     "kind": "game",
+     "lg": "NCAAB",
+     "pick": "Washington State Cougars to win",
+     "game": "Eastern Washington Eagles @ Washington State Cougars",
+     "start": "2026-12-23T03:00:00.000Z",
+     "p": 0.6327,
+     "ok_to": -193,
+     "book": "fanduel",
+     "price": -192,
+     "ev": -0.0378
+    }
+   ],
+   "props": []
+  },
+  "fanatics": {
+   "games": [],
+   "props": [],
+   "any": [
+    {
+     "kind": "game",
+     "lg": "NCAAB",
+     "pick": "Miami (OH) RedHawks to win",
+     "game": "Wright State Raiders @ Miami (OH) RedHawks",
+     "start": "2026-12-23T00:00:00.000Z",
+     "p": 0.615,
+     "ok_to": -178
+    },
+    {
+     "kind": "game",
+     "lg": "NHL",
+     "pick": "Minnesota Wild to win",
+     "game": "Los Angeles Kings @ Minnesota Wild",
+     "start": "2026-12-23T01:00:00.000Z",
+     "p": 0.6367,
+     "ok_to": -197
+    },
+    {
+     "kind": "game",
+     "lg": "NCAAB",
+     "pick": "Washington State Cougars to win",
+     "game": "Eastern Washington Eagles @ Washington State Cougars",
+     "start": "2026-12-23T03:00:00.000Z",
+     "p": 0.6327,
+     "ok_to": -193
+    }
+   ]
+  }
+ }
+}
