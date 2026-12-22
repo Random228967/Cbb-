@@ -10,7 +10,7 @@
    "away": "Coppin State",
    "neutral": false,
    "league": false,
-   "status": "live",
+   "status": "final",
    "own": {
     "margin": 22.1,
     "total": 135.1
@@ -51,6 +51,12 @@
     "spread": -19.5,
     "total": 137.5,
     "at": "2026-12-22T17:57:28.707Z"
+   },
+   "hs": 70,
+   "as": 57,
+   "close": {
+    "spread": -20.5,
+    "total": 137.5
    }
   },
   "401925844": {
@@ -62,7 +68,7 @@
    "away": "Maryland Eastern Shore",
    "neutral": false,
    "league": false,
-   "status": "live",
+   "status": "final",
    "own": {
     "margin": 24.8,
     "total": 128.6
@@ -105,6 +111,12 @@
     "spread": -26.5,
     "total": 130.5,
     "at": "2026-12-22T15:27:08.688Z"
+   },
+   "hs": 97,
+   "as": 50,
+   "close": {
+    "spread": -26.5,
+    "total": 130.5
    }
   },
   "401921823": {
@@ -116,7 +128,7 @@
    "away": "North Carolina Central",
    "neutral": false,
    "league": false,
-   "status": "live",
+   "status": "final",
    "own": {
     "margin": 25.5,
     "total": 133.1
@@ -157,6 +169,12 @@
     "spread": -27,
     "total": 136.5,
     "at": "2026-12-22T15:52:33.575Z"
+   },
+   "hs": 98,
+   "as": 62,
+   "close": {
+    "spread": -27.5,
+    "total": 137.5
    }
   },
   "401925903": {
@@ -168,7 +186,7 @@
    "away": "Norfolk State",
    "neutral": false,
    "league": false,
-   "status": "pre",
+   "status": "live",
    "own": {
     "margin": 13.0,
     "total": 138.3
@@ -229,7 +247,7 @@
     "margin": 35.6,
     "total": 150.3
    },
-   "own_at": "2026-12-22T21:15:16Z",
+   "own_at": "2026-12-22T23:17:09Z",
    "flags": [
     "Morgan State: John Awoke (24 min a game) missed the last 4 games"
    ],
@@ -242,13 +260,13 @@
     "up": -113.0
    },
    "now": {
-    "spread": -34.5,
-    "hp": -108.0,
-    "ap": -112.0,
-    "total": 153.5,
-    "op": -108.0,
-    "up": -112.0,
-    "at": "2026-12-22T21:15:16Z"
+    "spread": -35.5,
+    "hp": -107.0,
+    "ap": -113.0,
+    "total": 155.5,
+    "op": -114.0,
+    "up": -106.0,
+    "at": "2026-12-22T23:17:09Z"
    },
    "first": {
     "spread": -35.5,
@@ -264,9 +282,9 @@
     "total": 150.2
    },
    "pin": {
-    "spread": -34.5,
-    "total": 153.5,
-    "at": "2026-12-22T15:27:08.688Z"
+    "spread": -35.5,
+    "total": 156,
+    "at": "2026-12-22T23:15:30.984Z"
    }
   }
  },
@@ -308,12 +326,12 @@
   },
   "2154": {
    "games": 6,
-   "last": "2026-12-19T19:00Z",
+   "last": "2026-12-22T20:00Z",
    "missing": [],
    "top": [
     {
      "name": "Brendan Johnson",
-     "mpg": 36.7
+     "mpg": 37.2
     },
     {
      "name": "Camaren Sparrow",
@@ -321,19 +339,19 @@
     },
     {
      "name": "Tafara Gapare",
-     "mpg": 28.5
+     "mpg": 29.7
     },
     {
      "name": "Hussain Williams",
-     "mpg": 25.8
+     "mpg": 29.0
     },
     {
      "name": "Baasil Saunders",
-     "mpg": 24.8
+     "mpg": 27.2
     },
     {
      "name": "Jamari Piercy",
-     "mpg": 23.0
+     "mpg": 21.7
     }
    ]
   },
@@ -376,34 +394,32 @@
   },
   "2379": {
    "games": 6,
-   "last": "2026-12-19T19:00Z",
-   "missing": [
-    {
-     "name": "Bobby Gardner",
-     "mpg": 27.5,
-     "missed": 1
-    }
-   ],
+   "last": "2026-12-22T21:00Z",
+   "missing": [],
    "top": [
-    {
-     "name": "Victor Ezeh",
-     "mpg": 28.8
-    },
     {
      "name": "Isaiah Griffin",
      "mpg": 28.0
     },
     {
+     "name": "Bobby Gardner",
+     "mpg": 27.8
+    },
+    {
      "name": "Saadiq Moore",
-     "mpg": 27.7
+     "mpg": 27.5
+    },
+    {
+     "name": "Victor Ezeh",
+     "mpg": 25.7
     },
     {
      "name": "Lucius Gibson-Savadel",
-     "mpg": 23.7
+     "mpg": 23.0
     },
     {
      "name": "Levi Beckwith",
-     "mpg": 20.2
+     "mpg": 21.0
     }
    ]
   },
@@ -471,24 +487,26 @@
   },
   "2428": {
    "games": 6,
-   "last": "2026-12-16T00:00Z",
-   "missing": [],
-   "top": [
-    {
-     "name": "Tyler Mason",
-     "mpg": 30.0
-    },
-    {
-     "name": "Cristian Sanon",
-     "mpg": 28.5
-    },
+   "last": "2026-12-22T21:00Z",
+   "missing": [
     {
      "name": "Duor Duor",
-     "mpg": 27.2
+     "mpg": 28.0,
+     "missed": 1
+    }
+   ],
+   "top": [
+    {
+     "name": "Cristian Sanon",
+     "mpg": 32.2
+    },
+    {
+     "name": "Tyler Mason",
+     "mpg": 29.7
     },
     {
      "name": "Trey Brown",
-     "mpg": 21.5
+     "mpg": 20.7
     }
    ]
   },
@@ -579,7 +597,7 @@
   "n_clv": 0,
   "propose": false
  },
- "updated_at": "2026-12-22T21:15:16Z",
+ "updated_at": "2026-12-22T23:17:09Z",
  "through": "20261221",
- "n_games": 2676
+ "n_games": 2690
 }
