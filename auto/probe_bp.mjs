@@ -1,3 +1,0 @@
-// one-off: does the user's own FantasyPros key open the BettingPros API? (6 requests of a 100/day free tier; prints no headers or key)
-const h={'x-api-key':process.env.FANTASYPROS_API_KEY,accept:'application/json'},B='https://api.bettingpros.com/v3';
-for(const p of['/props?sport=NBA&market_id=156&limit=5','/props?sport=NBA&market_id=156&limit=5&date=2026-12-10','/markets?sport=NBA','/events?sport=NBA&date=2026-12-10','/books','/offers?sport=NBA&market_id=156&limit=2']){try{const r=await fetch(B+p,{headers:h}),t=await r.text();console.log('BP',p,r.status,t.length,t.split(process.env.FANTASYPROS_API_KEY).join('***').slice(0,1500).replace(/\s+/g,' '))}catch(e){console.log('BP',p,String(e).slice(0,80))}await new Promise(z=>setTimeout(z,2500))}

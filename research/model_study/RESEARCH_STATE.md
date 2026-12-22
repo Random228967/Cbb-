@@ -210,3 +210,8 @@ Dec 15: multi-book AGREE (too rare), favorite-spread -> ML carry-over (too few c
 WATCH LEDGER (Dec 21, user yes): college games Pinnacle never lists = ev_pass_ledger.json rows with pin_posted === false (NCAAB). CORRECTED the same
 night: the first read (31-42, -19.5%) used pin_ev null, and 69 of those 78 rows were games Pinnacle posted later. True count: ~5 graded.
 25-ALERT RULE TRIGGERED Dec 21 (25/25, true-close CLV -0.8%): notify.json agree_alerts = paused. Restart only with the user's yes.
+
+BETTINGPROS API (user asked Dec 21, 11:40 PM): GET api.bettingpros.com/v3/props, x-api-key; lines + projections, probability, EV, bet rating. Free/Plus 100 req/day, Elite 1,000;
+free tier hides the picks. Our FantasyPros key gets 403 on all 6 calls tried, so it needs its own BettingPros key. No published track record. Low priority: S1 showed projections add ~nothing
+to the market price; only worth it if he already has a membership (then log its probability next to p_market and test log loss, paper only).
+AI ROLL CALL Dec 21 11:20 PM: Gemini 3.8 Flash OK; OpenRouter free: Nemotron 3 Ultra, Recursive Flint, Liquid LFM (tiny) answered; Gemma 4, GLM 5.3, Intellect 4 rate-limited; ScaleDown is tool-only.
