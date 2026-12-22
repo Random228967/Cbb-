@@ -424,3 +424,5 @@ CREDITS used Dec 21: ~178 normal + 3,990 history pull. This run: 0.
 - Men's totals 19-5 all sports in the export; NCAAM 14-4: matched totals vs Pinnacle close -0.3% +-2.2 (n=9) -> too few, no price edge shown.
 - Boosts: 13-14, +$190 but two SGP hits (+$141, +$105) are more than all of it.
 - Correction, same day: the NCAAW picks are from a friend's own model (user). The closing-line value belongs to that model; which other bets came from it is not known yet.
+- CORRECTION (Dec 22, user asked): Odds API credits reset on the 1st of the month, not ~the 13th. The credit warnings of Dec 13-22 (caps, 'floor reached ~Jan 2') were built on the wrong date.
+- Bet-slip links came with the paid live check; with credits off FanDuel totals now open the game page (OddsPapi, free) and are checked against FanDuel's current line there.

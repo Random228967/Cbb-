@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.23.0">
+<html lang="en" data-build="v10.23.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.23.0</title>
+  <title>CBB Deep Edge Engine — Build v10.23.1</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -311,7 +311,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.23.0</span>
+        <span class="badge-build" id="buildBadge">v10.23.1</span>
       </div>
     </div>
   </header>
@@ -387,7 +387,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.23.0';
+      var BUILD_VERSION = 'v10.23.1';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1220,9 +1220,11 @@
       // but every fanatics.onelink.me link was treated as 'open the app home page'. A link is a slip link when it carries a selection.
       var NU_BOOK_HOSTS = /(^|\.)(draftkings\.com|fanduel\.com|fanatics\.com|onelink\.me|betrivers\.com|betmgm\.com|caesars\.com|thescore\.bet|espnbet\.com|hardrock\.bet)$/i;
       function nuBookUrl(u) { var x = bookLink(u); if (!x) return null; try { return NU_BOOK_HOSTS.test(new URL(x).hostname) ? x : null; } catch (e) { return null; } }
+      function nuIsGame(link) { return /^https:\/\/sportsbook\.fanduel\.com\/basketball\//.test(String(link || '')); }   // v10.23.1: the game's own page, not a filled slip
       function nuIsSlip(book, link) {
         if (!link || !nuBookUrl(link)) return false;
         if (book === 'fanatics' || /fanatics/.test(link)) return /deep_link_value=consume-betslip/.test(link) && /selectionId/.test(decodeURIComponent(link));
+        if (nuIsGame(link)) return false;
         return !/^https?:\/\/[^\/]+\/?$/.test(link) && !/onelink\.me\/[^?]*$/.test(link);
       }
       // v10.17 (user rule, Dec 18): bet now only when nobody on either team has an injury question; questionable players (or whose minutes
@@ -1663,7 +1665,7 @@
           '<div class="nu-meta"><span class="nu-tag ' + (x.tier === 'Bet' ? 'bet' : 'lean') + '">' + (x.tier === 'Bet' ? 'BET' : 'LEAN') + '</span><span>' + esc(x.league + (x.when ? ' · ' + x.when : '')) + '</span></div>' +
           '<div><div style="font-size:32px;font-weight:800;line-height:1.1">' + esc(x.pick) + '</div><div class="nu-game" style="font-size:15px;margin-top:4px">' + esc(x.game) + '</div></div>' +
           '<div class="nu-stats"><div class="nu-stat"><div class="nu-k">Price</div><div class="nu-v">' + fmtOdds(x.price) + '</div></div><div class="nu-stat"><div class="nu-k">Fair</div><div class="nu-v">' + nuAm(x.fair) + '</div></div><div class="nu-stat"><div class="nu-k">Stake</div><div class="nu-v">' + nuMoney(stake) + '</div></div></div>' +
-          '<div class="nu-sub" style="line-height:1.45">' + (slip ? 'Opens ' + esc(bn) + ' with this bet in your slip.' : 'Opens ' + esc(bn) + ' and copies <b>' + esc(pickTeam) + '</b>: paste it into the search in ' + esc(bn) + ', open the game and tap <b>' + esc(x.pick) + '</b>. ' + esc(bn) + ' has no free bet-slip links.') + ' Check the price there before you place it' + (x.est ? '. Scanner edges run about 3x high.' : '.') + '</div>' +
+          '<div class="nu-sub" style="line-height:1.45">' + (slip ? 'Opens ' + esc(bn) + ' with this bet in your slip.' : nuIsGame(x.link) ? 'Opens this game in ' + esc(bn) + '. Tap <b>' + esc(x.pick) + '</b> there to add it to your slip.' : 'Opens ' + esc(bn) + ' and copies <b>' + esc(pickTeam) + '</b>: paste it into the search in ' + esc(bn) + ', open the game and tap <b>' + esc(x.pick) + '</b>. ' + esc(bn) + ' has no free bet-slip links.') + ' Check the price there before you place it' + (x.est ? '. Scanner edges run about 3x high.' : '.') + '</div>' +
           (x.src === 'ev' ? nuBetAdvice(x) : '') + (x.started ? '' : main) + (alts.length ? '<div class="nu-also"><span>Also:</span>' + alts.join('<span aria-hidden="true">·</span>') + '</div>' : '') +
           (x.src === 'ev' && x.key ? (function () {   // same two boxes as on the card; ticking one saves it and closes this sheet
             var ck = nuChecks()[x.key] || {};

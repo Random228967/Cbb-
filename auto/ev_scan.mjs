@@ -751,13 +751,31 @@ if (ODDS_KEY && !DRY && cands.length && NOTIFY.alerts !== 'paused') try {
 } catch (e) { console.log('live check error:', e.message); }
 // Dec 22 (user: no credits, but keep giving men's college totals): with the Odds API off, a college total may alert on THIS pass's free feed price at FanDuel/DraftKings
 // (Dec 16-21 paid checks: FanDuel totals really offered 25 of 34, DraftKings 4 of 8, Fanatics 0 of 18). Marked verified:false; the app says to bet only if the line is there.
+// OddsPapi free plan (250 requests/month, resets on the 1st): FanDuel's own current college lines + game page + slip link. 1 request per call, cached 6 min, max 8/day.
+let papiFD = null;
+if (NOTIFY.odds_api === 'off' && NOTIFY.free_totals === 'on' && !DRY && env.ODDSPAPI_KEY && cands.some((c) => c.p.league === 'NCAAB' && c.p.mk === 't')) try {
+  const cf = '/tmp/papi_fd.json', pk = 'p' + etDay; let j = null; try { j = JSON.parse(fs.readFileSync(cf, 'utf8')); } catch (e) {}
+  if (!(j && Date.now() - j.at < 6 * 60e3) && (linkLog[pk] || 0) < 8) {
+    const PB = 'https://api.oddspapi.io/v4', pq = async (q) => { await sleep(2100); const r = await fetch(`${PB}${q}&apiKey=${encodeURIComponent(env.ODDSPAPI_KEY)}`, { signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error('OddsPapi HTTP ' + r.status); return r.json(); };
+    linkLog[pk] = (linkLog[pk] || 0) + 1;
+    const O = await pq('/odds-by-tournaments?bookmaker=fanduel&tournamentIds=648'), MM = await pq('/markets?sportId=11'), PP = await pq('/participants?sportId=11');
+    const T = {}; for (const m of MM.data || MM) if (m.period === 'result' && !m.playerProp && m.marketType === 'totals' && /^Over Under \(incl/.test(m.marketName)) T[m.marketId] = [m.handicap, String(m.outcomes[0].outcomeId), String(m.outcomes[1].outcomeId)];
+    j = { at: Date.now(), g: (O.data || O).map((f) => { const b = f.bookmakerOdds?.fanduel || {}, t = {}; for (const [id, m] of Object.entries(b.markets || {})) if (T[id] && m.marketActive !== false) { const [L, o, u] = T[id], q = (x) => { const y = m.outcomes?.[x]?.players?.['0']; return y && y.active && y.priceAmerican ? [Number(y.priceAmerican), y.betslip || null, y.mainLine] : null; }; t[L] = { over: q(o), under: q(u) }; } return { a: String(PP[f.participant1Id] || ''), b: String(PP[f.participant2Id] || ''), s: f.startTime, u: b.suspended ? null : b.fixturePath, t }; }) };
+    fs.writeFileSync(cf, JSON.stringify(j)); console.log(`OddsPapi FanDuel college lines: ${j.g.length} games, ${linkLog[pk]}/8 today`);
+  }
+  if (j && Date.now() - j.at < 6 * 60e3) papiFD = j.g;
+} catch (e) { console.log('OddsPapi:', String(e.message).slice(0, 80)); }
 if (NOTIFY.odds_api === 'off' && NOTIFY.free_totals === 'on' && !DRY) for (const { k, p } of cands) {
   if (p.league !== 'NCAAB' || p.mk !== 't') continue;
   try {
     const feed = await anGames(p.sport, p.sbr_day), [h, a] = teamsOf(p); let G = feed.get(p.gid);
     if (!G) G = [...feed.values()].find((g) => Math.abs(new Date(g.start) - new Date(p.commence_time)) < 3 * 3600e3 && ((nameHit(h, g.hn) && nameHit(a, g.an)) || (nameHit(h, g.an) && nameHit(a, g.hn))));
     const byBook = {}; if (G) for (const b of ['fanduel', 'draftkings']) { const t = G.books[b]?.t; if (t && Number(t[0]) === Number(p.line)) byBook[b] = { price: t[p.side === 'over' ? 1 : 2], link: null }; }
-    live.set(k, Object.keys(byBook).length ? { byBook, proxyLine: null, eventLink: null, free: true } : { missing: true, byBook: {}, proxyLine: null });
+    let eventLink = null, checked = false;
+    if (papiFD) { const nr = papiFD.filter((x) => Math.abs(new Date(x.s) - new Date(p.commence_time)) < 20 * 60e3 && (nameHit(h, [x.a, x.b]) || nameHit(a, [x.a, x.b])));   // spelling differs ("Saint Josephs"): one team + same start, unique
+      const f = papiFD.find((x) => Math.abs(new Date(x.s) - new Date(p.commence_time)) < 3 * 3600e3 && ((nameHit(h, [x.a]) && nameHit(a, [x.b])) || (nameHit(h, [x.b]) && nameHit(a, [x.a])))) || (nr.length === 1 ? nr[0] : null);
+      if (f) { eventLink = f.u || null; const q = f.t[p.line]?.[p.side]; if (q) { byBook.fanduel = { price: q[0], link: null }; checked = true; } else delete byBook.fanduel; } }   // FanDuel's own current line decides
+    live.set(k, Object.keys(byBook).length ? { byBook, proxyLine: null, eventLink, free: !checked } : { missing: true, byBook: {}, proxyLine: null });
   } catch (e) { console.log('free total check:', e.message); }
 }
 // Test books: check each new test pick was really on the board at that book, as a real bet would be (1 credit per sport+market, reused 8 min).
@@ -868,7 +886,7 @@ for (const { k, g, p, cons, pin, pinP, gap, kind } of cands) {
     if (Number(x.line) !== Number(p.line) && x.mk !== 'm' && x.mk !== 'x') { Object.assign(x, { alerted_at: ts, bet_elsewhere: pick.b }); g[r][1].set(x.pick_id, x); continue; }
     if (x.book !== pick.b) Object.assign(x, { logged_book: x.book, logged_price: x.price, book: pick.b, book_name: MINE[pick.b], price: pick.price });
     Object.assign(x, { alerted_at: ts, bet: true, both_agree: kind === 'full', bet_kind: kind, stake_u: stake, sizing: st.sizing, verified, line_gap: gap, edge_at_alert: Number(pick.ev.toFixed(4)) });
-    if (pick.link) { x.slip_link = pick.link; x.slip_price = pick.price; } else if (verified) x.slip_price = pick.price; else if (lv.eventLink) x.event_link = lv.eventLink;
+    if (pick.link) { x.slip_link = pick.link; x.slip_price = pick.price; } else { if (verified) x.slip_price = pick.price; if (lv.eventLink && pick.b === 'fanduel') x.event_link = lv.eventLink; }
     g[r][1].set(x.pick_id, x); ids.push(x.pick_id);
   }
   betList.push({ ...p, stake_u: stake, sizing: st.sizing, book: pick.b, book_name: MINE[pick.b], price: pick.price, ev: pick.ev, cons_ev: cons, pin_ev: pin, verified, slip_link: pick.link, bet_kind: kind, both_agree: kind === 'full', ids, ts });

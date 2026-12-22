@@ -15,8 +15,10 @@ Dec 22: credit caps cut (4,356 left); fp-tab save bug fixed (3 runs lost); NFL w
 - MEN'S TOTALS ARE BACK (user, Dec 22: "continue giving men's college total picks"): notify.json agree_alerts = "totals", free_totals = "on". With credits off they alert from the free feed at FanDuel/DraftKings
   (verified:false; past paid checks: FD offered 25/34, DK 4/8). Each run: report record, CLV and how many he ticks 'wasn't there', separately for verified:false. Moneylines stay paused, spreads paper. This replaces the 25-alert pause for totals:
   ignore the 'RULE TRIGGERED' print unless he asks. If unverified totals reach n >= 30 with CLV < 0, tell him and propose pausing.
+- FREE FanDuel check while credits are off: ev_scan reads OddsPapi (free, 250 requests/month, resets on the 1st, 56 used Dec 22; max 8/day) for the current line + game page. Its slip links are state 734 (working ones were 42) -> asked
+  the user to test one; if it fills the slip, use q[1] as the link.
 - ODDS_API_KEY must stay set as a secret: it also decrypts the app push keys (push_lib.mjs).
-- 4,354 left when switched off; resets ~Jan 13. If he turns it on before then, pace is (left - 3,000) / days. Caps already cut Dec 22: deriv 0, fp_timing 0, soccer 0, inj 9, alt 2, closes 10.
+- RESET = 1st OF EVERY MONTH (Odds API FAQ; the Dec 12-13 jump was a plan upgrade, not a reset). 4,342 left Dec 22 = ~150/day to Jan 1 with the 3,000 floor, ~480/day without it. Every older '~Jan 13' note is WRONG. Caps already cut Dec 22: deriv 0, fp_timing 0, soccer 0, inj 9, alt 2, closes 10.
 - P-CREDITS is moot while the switch is off; ask again (props paper-only or not) when he turns it on.
 
 ## Quick start each run

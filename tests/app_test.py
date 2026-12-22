@@ -66,7 +66,7 @@ def fpdata():
     d['rows']=[mk('Fresh Guy'),mk('Stale Guy',priced_at=iso(-200)),mk('Started Guy',commence_time=iso(-15)),mk('Waiting Guy',bet_state='wait',play_now=False,wait_reason='X questionable')]; d['generated_at']=iso(-5); d['alert_error']=None; return d
 with sync_playwright() as pw:
     print('--- normal'); a=App(pw,fp=fpdata()).go(); t=a.txt('#nuPicks'); a.p.screenshot(path='/tmp/t/picks.png',full_page=False)
-    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.23.0')
+    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.23.1')
     cards=a.p.eval_on_selector_all('#nuPicks > article','e=>e.map(x=>x.innerText)')
     c=lambda n: next((x for x in cards if f'Over {140+n}.5' in x),'')
     check('fresh 2.6% college bet is not called moved','moved' not in c(1),c(1)); check('break-even shown','Break-even price: -113' in c(1),c(1))
@@ -121,6 +121,10 @@ with sync_playwright() as pw:
     a=App(pw); a.files={'ncaaw_today.json':json.dumps(W)}; a.go(); check('opens on the women tab',a.first=='nuVWbb',a.first); a.tab('nuVWbb'); w=a.txt('#nuWbb'); check('women pick, books, absence shown','−15.5' in w and 'FanDuel' in w and 'Jane Doe (31 min a game) has missed 2 straight' in w and 'was ' in w,w[:900])
     check('started women game hidden','Started' not in w); check('women result graded','Won' in w,w); check('women text is escaped, no script links','<b>X</b>' in w and 'javascript:' not in a.p.inner_html('#nuWbb')); check('women tab says paper','Paper test' in w); check('first tab in the bar',a.p.evaluate("document.querySelector('.nu-nav button').getAttribute('data-nu')")=='nuVWbb')
     check('nav labels fit',a.p.evaluate("[...document.querySelectorAll('.nu-nav button')].every(b=>b.scrollWidth<=b.clientWidth+1)")); a.p.locator('[data-wbb-picks]').click(); check('bets button opens Picks',a.p.evaluate("document.querySelector('#nuVPicks').classList.contains('on')")); check('women no page errors',not a.err,a.err); a.close()
+    a=App(pw); e=evdata()
+    for x in e['picks']:
+        if x['pick_id']=='ev_NCAAB_test1_t_over': x.pop('slip_link',None); x.update(book='fanduel',event_link='https://sportsbook.fanduel.com/basketball/e/e-v-e-36462643',verified=False)
+    a.files={'ev_ledger.json':json.dumps(e)}; a.go(); c1=a.p.locator('.nu-card',has_text='Over 141.5'); check('unchecked total warns','Not checked live' in c1.inner_text(),c1.inner_text()); c1.locator('[data-nu-open]').click(); a.p.wait_for_timeout(400); sh=a.txt('#nuSheet'); check('game page link is not called a slip','Opens this game in FanDuel' in sh and 'in your slip.' not in sh,sh); check('FanDuel button opens the game page','e-v-e-36462643' in a.p.get_attribute('[data-ev-book="fanduel"]','href')); a.close()
     a=App(pw); a.go(); a.tab('nuVWbb'); a.p.screenshot(path='/tmp/t/women.png',full_page=True); a.close()
 print('\nPASSED',ok,'FAILED',bad)
 sys.exit(1 if bad else 0)

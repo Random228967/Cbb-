@@ -1,9 +1,0 @@
-// Dec 22: FanDuel slip links for tonight's college totals from OddsPapi (1 quota request + free lookups).
-const K=process.env.ODDSPAPI_KEY,B='https://api.oddspapi.io/v4',sl=ms=>new Promise(r=>setTimeout(r,ms));
-const get=async p=>{await sl(2500);const r=await fetch(`${B}${p}${p.includes('?')?'&':'?'}apiKey=${encodeURIComponent(K)}`);const t=await r.text();console.log('XX',p.slice(0,80),r.status,t.length);try{return JSON.parse(t)}catch{return null}};
-const a=await get('/account');console.log('XX acct',JSON.stringify(a||{}).replace(/[^{}",:]*@[^"]*/g,'***').match(/"[a-z_]*(limit|used|count|remaining|request)[a-z_]*":[^,}]*/gi)?.join(' '));
-const M=await get('/markets?sportId=11'),mk=Array.isArray(M)?M:M?.data||[];const tot=new Map();for(const m of mk)if(m.period==='result'&&!m.playerProp&&m.marketType==='totals'&&/^Over Under \(incl/.test(m.marketName))tot.set(String(m.marketId),m);console.log('XX totals',tot.size,JSON.stringify([...tot.values()][0]||null).slice(0,400));
-const P=await get('/participants?sportId=11');const nm=id=>P?.[id]||(Array.isArray(P)?P.find(x=>x.participantId===id)?.participantName:'')||id;
-const O=await get('/odds-by-tournaments?bookmaker=fanduel&tournamentIds=648'),F=Array.isArray(O)?O:O?.data||[];const pre={};for(const x of JSON.stringify(F).matchAll(/marketId=(\d+)\./g))pre[x[1]]=(pre[x[1]]||0)+1;console.log('XX prefixes',JSON.stringify(pre));
-for(const f of F){const n=`${nm(f.participant1Id)} v ${nm(f.participant2Id)}`;if(!/Penn State|Commonwealth|VCU|Villanova|UNLV|Nevada.*Las/i.test(n))continue;const b=f.bookmakerOdds.fanduel;console.log('XX GAME',n,f.startTime,b.fixturePath);
- for(const [id,m] of Object.entries(b.markets)){const t=tot.get(id);if(!t)continue;for(const [oi,o] of Object.entries(m.outcomes)){const q=o.players?.['0'];if(q?.mainLine)console.log('XX  ',t.handicap,t.outcomes?.find(z=>String(z.outcomeId)===oi)?.outcomeName,q.priceAmerican,q.active,q.changedAt,q.betslip)}}}

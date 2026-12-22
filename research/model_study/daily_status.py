@@ -161,7 +161,7 @@ for _l,_fn in (('>= 0',lambda e:e>=0),('-7% to 0',lambda e:-.07<=e<0),('< -7%',l
     _x=[p for p,e in _pb if e is not None and _fn(e)]
     if _x: summ(_x,f'fp pin price {_l}')
 # Dec 21: credit pace vs the ~13th reset (keep 3,000 in reserve)
-_r=dt.datetime(now.year+(now.month==12 and now.day>=13),(now.month%12+1) if now.day>=13 else now.month,13,tzinfo=dt.timezone.utc)
+_r=(now.replace(day=1)+dt.timedelta(days=32)).replace(day=1,hour=0,minute=0,second=0,microsecond=0)   # Dec 22 fix: the Odds API resets on the 1st of the month (its FAQ), not the 13th
 if d.get('credits_left'): print(f"CREDIT PACE: {d['credits_left']} left, {(_r-now).days} days to reset -> max {(d['credits_left']-3000)/max(1,(_r-now).days):.0f}/day to keep 3,000")
 # Dec 21 (user yes): WATCH-ONLY ledger for college games Pinnacle does NOT list. The pass ledger (2-5% consensus edge) already logs them (pin_ev null).
 # Never alerted. Decide at n>=100 graded: only if ROI CI is above 0 AND true-close CLV (needs consensus close, not yet logged) is positive.
