@@ -30,5 +30,6 @@ if (wanted && !(L.remaining !== null && L.remaining <= 3000)) {
   }
   L.last_pull = at;
 }
+if (process.env.GITHUB_EVENT_NAME === 'push') for (const e of await get('/odds?regions=us,au&markets=totals&oddsFormat=american')) console.log('DIAG', e.home_team, 'v', e.away_team, e.commence_time, e.bookmakers.map((b) => b.key + ':' + b.markets[0]?.outcomes[0]?.point).join(' '));
 fs.writeFileSync(F, JSON.stringify(L, null, 1));
 console.log(`events ${events.length}, pulled ${!!wanted}, games stored ${Object.keys(L.games).length}, credits left ${L.remaining}`);
