@@ -763,3 +763,9 @@ MEN'S TOTALS: all logged NCAAB totals 54-28, +21.3u, true-close CLV +1.9% [+0.5,
 ### P-GAP (Dec 22, user: do bigger projection-vs-line gaps do better?). Oct 20 - Dec 20, first look per prop, 4+ books, min 15+. Exploratory, about 40 cuts; FP finals carry hindsight.
 Points by line level x gap: no consistent pattern. Relative gap (all stats): win 51.0 -> 57.9% as gap grows, ROI -4.0 to +0.4 (none clearly > 0).
 One stand-out: points UNDER, projection 3-5 below line: n=165, 63.0%, ROI +19.3 [+8.6,+29.7]; Over at the same gap -6.7. POST-HOC LEAD only; needs forward games (after Dec 20). Gap 5+ Under n=38, +13.9.
+
+### P-BLEND (Dec 22, user: better projections + slices). blend_proj.py: market prob + FP, last5/last20, minutes, missing teammates. Fit on Jan-Apr 2026, tested Oct 20-Dec 20 2026.
+Own projection avg miss vs line: PTS 5.00 vs 4.97, REB 2.03 vs 2.05, AST 1.75 vs 1.76, 3PT 1.20 vs 1.22 (about equal).
+First price (<=10h): test edge>=5% n=1311 ROI +6.1 [+1.7,+10.4]. SAME test at last price >=30 min pre-tip: n=823 ROI +2.5 [-3.4,+8.5]; edge>=8% +10.3 -> +2.7. Gap mostly consistent with FP-final/missing-player hindsight (not isolated). Not proven; not adopted.
+P-GAP lead (pts Under, gap 3-5) at late prices: Oct-Dec +4.1 [-5.4,+13.7], Jan-Apr +5.2 [-8.2,+18.7]. Lead not confirmed.
+Forking note: the training book minimum was lowered to 2 after a first run (only 697 training props at 4).
