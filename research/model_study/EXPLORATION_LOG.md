@@ -568,3 +568,8 @@ Big West history here. PAPER ONLY. Scripts: research/ownline/conf_specialist.py,
 UPDATE (Dec 21, user asked for Eastern-time games that finish before bed): choice switched from Big West (21% tip by 7:30 PM ET) to ASUN
 (92% tip by 7:30 PM ET; 159-129 = 55.2% spreads+totals at the open; spreads CLV +0.40 and + in all 3 seasons; totals CLV NEGATIVE -0.47).
 Post-hoc choice, same luck caveat (82%+). 2026-27 ASUN is only 8 teams, so ~45 picks a season: judge on CLV, not record. PAPER ONLY.
+CORRECTION (Dec 21, same night): ASUN choice withdrawn. Only 7 of its old teams remain and games among them were 41-51 (-13.7u); its record came
+from departed teams (conf_current.py). Re-run on 2026-27 members, Eastern leagues with CLV > 0 in all 6 cells and 80%+ early tips: CUSA (82-73,
++1.5u), MEAC (93-87, -2.5u), Patriot (125-135), America East (79-99). None is a proven edge. NEW CHOICE: MEAC = judgment call: same 8 teams all
+seasons, CLV + in 6 of 6, 87% tip by 7:30 PM ET, and local teams (Morgan St, Coppin St, UMES, Howard) where the user can get information
+first-hand. Runner-up CUSA. PAPER ONLY; judge on CLV (about 60 league games a season is too few to judge by record).

@@ -1,7 +1,7 @@
-# Current ASUN power ratings from ratings.py (score-only). Predicts a fake neutral round robin the day after the last game on file.
+# Current MEAC power ratings from ratings.py (score-only). Predicts a fake neutral round robin the day after the last game on file.
 import pandas as pd, numpy as np, sys
 from ratings import load_games, run
-G=load_games(); BW=['Bellarmine','Florida Gulf Coast','Jacksonville Dolphins','Lipscomb','North Florida','Queens University','Stetson','West Florida']
+G=load_games(); BW=['Howard Bison','Norfolk State','Morgan State','Coppin State','Maryland Eastern','Delaware State','North Carolina Central','South Carolina State']
 nm={}
 for h,n,a,m in zip(G.hid,G.home,G.aid,G.away): nm[h]=n; nm[a]=m
 ids=[(next(i for i,n in nm.items() if n.startswith(b)),b) for b in BW]
