@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T15:02:20.661Z",
+ "updated_at": "2026-12-22T15:19:57.958Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3764,6 +3764,19 @@
    "matchup": "Mississippi Valley State Delta Devils @ Ohio State Buckeyes",
    "commence_time": "2026-12-22T21:00:00.000Z",
    "pick_id": "ev_NCAAB_an298510_t_under"
+  },
+  "ev|NCAAB_an298483_t_under": {
+   "placed_at": "2026-12-22T15:19:56.536Z",
+   "updated_at": "2026-12-22T15:19:56.536Z",
+   "missing_at": null,
+   "selection": "Under 142.5",
+   "book": "fanduel",
+   "price": -106,
+   "line": 142.5,
+   "league": "NCAAB",
+   "matchup": "Binghamton Bearcats @ Syracuse Orange",
+   "commence_time": "2026-12-22T21:00:00.000Z",
+   "pick_id": "ev_NCAAB_an298483_t_under"
   }
  }
 }
