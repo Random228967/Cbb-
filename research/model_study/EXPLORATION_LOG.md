@@ -599,3 +599,9 @@ B1 PASS: singles 423 bets/106 days, unboosted ROI -0.4% (fair), 30% boost +14.1%
 B2 (written before computing): same for NBA PLAYER PROPS (his usual boost type), Oct 20 - Dec 2026 archive. Per day and book, 1-6 h before tip, main
 line per player/stat, 4+ US books, judge = LOWER of US-median no-vig and Pinnacle no-vig (when posted), price -200..+150, minimum listed line 3 for
 points/reb/ast. Best 1 single. Also 'win-often' variant -200..-140. PASS = 30%-boosted ROI > 0 in both halves of the season. DNP = void.
+B2 RESULT: best single = FAIL (30% boost: -11.3% first half, +16.9% second). WIN-OFTEN variant (-200..-140) = PASS: props 174 bets 61.5% win, +13.2% +-12 (exp +9.6%),
++3.8% / +22.6% by half; game moneylines 365 bets 60.5% win, +8.0% +-8.7 (exp +8.6%). Unboosted: -3.0% games, +1.2% props -> boost is the whole edge.
+BUILT: auto/boost_board.mjs + boost-board.yml -> boost_board.json (0 credits), app v10.22.0 Bonuses tab. Not modelled: boost terms (min odds, SGP-only, stake caps).
+Bankroll sim ($25 x 120 boosts at 30%): expected +$281, 5-95% -$110..+$657. $5,000 in 2 months from < $500 is NOT realistic with this.
+CREDITS: 3,990 spent on X1/X2 -> 4,357 left, floor 3,000 now enforced in ev_scan (was 40). Pace to the ~Jan 13 reset = ~60/day.
+PROPOSAL (needs user's yes): switch scanner moneyline no-vig from proportional to power (or the lower of the two) before AGREE alerts ever resume.
