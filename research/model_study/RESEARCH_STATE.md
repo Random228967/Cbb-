@@ -74,6 +74,10 @@ Dec 21: NBA props have no measurable edge (J1, prop CLV) -> P3 proposed; Pinnacl
 
 ## PENDING PROPOSALS (need the user's yes)
 - N1-N4 APPROVED Dec 21 night ("Do all 4. Full bet is $30"), all built (see NEW Dec 21 night).
+- N5 (Dec 21 night, asked "is this too restrictive"): loosen the prop gate from -2% to -7% and bet HALF stake ($15) until 100 graded. Reason: N1 was argued from
+  ALL logged FP props (54-53), but the BET NOW-type group (line 3+, 35%+ edge) is 25-12 vs 18.9 expected wins, +25% ROI, by-game 90% [-3,+50]; picks after the
+  rule was set (Dec 18+) 10-5. The -2% gate would have blocked 36 of those 37. Against: price vs same-line close -2.9% (n=10), n small. AGREE under today's rules
+  (no spreads, 2.5%+): 13-4 but CLV -0.9% [-3,+1] n=21 -> leave paused.
 - Dec 19 step 5b: NO strategy change proposed (no group with n >= 30 beat the current rule on holdout CLV). Advice only: attempt
   bets within ~5 min of the alert (gap survival 80% at 3 min, 43% at 15 min).
 - P1 LIVE Dec 15 (zero-band trim). Follow-ups done: clv_recheck uses it; hb.py rebuilt with it Dec 19 (AGREE at 3 books now mostly MLs).
