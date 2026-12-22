@@ -357,3 +357,12 @@ clv_recheck.py numbers, not pin_clv_ev, for those.
   a lucky subset: the 117 qualifying props that were NEVER logged went 60-57 vs 57.6 expected (+0.5% ROI). Scans after the rule was set (Dec 18+): 40-43, -5.8%.
 - Edge buckets show no clear trend (10-20% +3.5%, 20-35% +4.7%, 35%+ +7.8%, all intervals include 0). Overs -0.5%, Unders +10.7% [-5,+30] (seen after the fact; not a rule).
 - Break-even needs ~4.5% over the market at these prices. N5 (loosen the gate to -7%) is WITHDRAWN as a money-maker. Counts as 1 study, ~10 cuts looked at.
+
+## Dec 21, 2026 (11 PM): S1 season backtest result (363 games Oct 20 - Dec 12, OddsPapi history)
+- S1a PRIMARY, live BET NOW rule: 544-495 (52.4%), +12.1u on 1,039 bets, ROI +1.2%, by-game 90% [-3.7,+6.2] -> NOT A PASS (interval includes 0), not a clear fail either.
+- Value vs the US books' no-vig price just before tip, same line (n=845): -3.2% [-3.5,-2.9]; market moved to our side only +0.34 pts vs ~4% paid. Closing prices say no edge.
+- S1b: within 2% 75-69 +3.3% [-9,+16], close value -0.6% [-1.3,+0.1]; within 5% 380-325 +4.8% [-1.3,+10.7], close value -2.6%; within 7% +1.6% [-3.5,+6.6].
+- S1c: blend weight on projections +0.08, log loss 0.6851 vs 0.6853 market alone (model alone 0.7122): projections add almost nothing.
+- S1d price-only rule: 241-283, -0.9% [-8.7,+6.4] (n=524), Pinnacle EV claimed +4.7% -> FAIL.
+- S1e: Pinnacle 0.6874 vs US median 0.6873 log loss (n=8,289), diff [-0.0005,+0.0007] -> equally sharp. Answers the pre-registered judge question.
+- Hindsight risk: projections are each day's FINAL version; bets 6-10 h out +4.9%, 1-6 h out about -11%, <1 h +26.9% (n=52): no stable pattern. Post-hoc cuts, not rules.

@@ -80,6 +80,10 @@ Dec 21: NBA props have no measurable edge (J1, prop CLV) -> P3 proposed; Pinnacl
   Dec 21 check: past projections match our last saved pre-game copy on 542 of 681 props (80%), mean change 0.06-0.58; versions are stamped ~11 PM ET, so the rest may be
   late pre-game updates or post-tip edits (unknown). Usable with that caveat. OddsPapi history: 3 books max per call, 3 s apart, no quota use, settled games, since Jan 2026.
   ODDSPAPI_KEY was still empty in the probe on Dec 21 (user told; instructions resent).
+- S1 DONE (see FINDINGS Dec 21 11 PM): BET NOW rule +1.2% [-3.7,+6.2] n=1,039, value vs close -3.2% -> no proven edge. S2 (Jan-Apr confirmation, rules frozen in
+  EXPLORATION_LOG) collecting via season-props.yml. NEXT STEP: git archive origin/odds-data papi_props to /tmp/sp, run season_bt.py /tmp/sp/papi_props 2026-01-05 2026-04-12 and
+  season_diag.py (change its dates), log and report. Check papi_props/fp/2026-01-*.json holds real projections first (season param 2025).
+  PROPOSED to user Dec 21 11 PM: stop real-money NBA props (paper only) until S2 is read. Awaiting his answer; nothing changed live.
 - N5 WITHDRAWN same night after fp_replay.py (155 props: +4.4% [-8,+17]; never-logged 117: +0.5%; Dec 18+ 40-43). Rerun fp_replay.py weekly with a fresh BOX dump. Original text: (Dec 21 night, asked "is this too restrictive"): loosen the prop gate from -2% to -7% and bet HALF stake ($15) until 100 graded. Reason: N1 was argued from
   ALL logged FP props (54-53), but the BET NOW-type group (line 3+, 35%+ edge) is 25-12 vs 18.9 expected wins, +25% ROI, by-game 90% [-3,+50]; picks after the
   rule was set (Dec 18+) 10-5. The -2% gate would have blocked 36 of those 37. Against: price vs same-line close -2.9% (n=10), n small. AGREE under today's rules
