@@ -25,6 +25,7 @@ jobs:
           HIST: ${{ github.event.inputs.hist }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          HAS_KEY: "s.ODDSPAPI_KEY=${{ secrets.ODDSPAPI_KEY != '' }} s.ODDSPAPI=${{ secrets.ODDSPAPI != '' }} s.ODDSPAPI_API_KEY=${{ secrets.ODDSPAPI_API_KEY != '' }} s.ODDS_PAPI_KEY=${{ secrets.ODDS_PAPI_KEY != '' }} s.ODDS_PAPI_API_KEY=${{ secrets.ODDS_PAPI_API_KEY != '' }} s.ODDSPAPIKEY=${{ secrets.ODDSPAPIKEY != '' }} s.ODDPAPI_KEY=${{ secrets.ODDPAPI_KEY != '' }} s.ODDSPAI_KEY=${{ secrets.ODDSPAI_KEY != '' }} v.ODDSPAPI_KEY=${{ vars.ODDSPAPI_KEY != '' }} v.ODDSPAPI=${{ vars.ODDSPAPI != '' }} v.ODDSPAPI_API_KEY=${{ vars.ODDSPAPI_API_KEY != '' }} v.ODDS_PAPI_KEY=${{ vars.ODDS_PAPI_KEY != '' }} v.ODDS_PAPI_API_KEY=${{ vars.ODDS_PAPI_API_KEY != '' }} v.ODDSPAPIKEY=${{ vars.ODDSPAPIKEY != '' }} v.ODDPAPI_KEY=${{ vars.ODDPAPI_KEY != '' }} v.ODDSPAI_KEY=${{ vars.ODDSPAI_KEY != '' }}"
           FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
