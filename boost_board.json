@@ -1,12 +1,12 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-22T20:45:56.516Z",
+ "updated_at": "2026-12-22T21:39:20.374Z",
  "ok": true,
  "stat": {
   "NCAAB": {
-   "us": 72,
-   "pinnacle": 32,
-   "matched": 26
+   "us": 63,
+   "pinnacle": 31,
+   "matched": 24
   },
   "NBA": {
    "us": 18,
@@ -33,11 +33,11 @@
      "pick": "Xavier Musketeers to win",
      "game": "Creighton Bluejays @ Xavier Musketeers",
      "start": "2026-12-23T01:30:00.000Z",
-     "p": 0.6327,
-     "ok_to": -193,
+     "p": 0.631,
+     "ok_to": -192,
      "book": "draftkings",
      "price": -183,
-     "ev": -0.0215
+     "ev": -0.0242
     },
     {
      "kind": "game",
@@ -54,20 +54,32 @@
     {
      "kind": "game",
      "lg": "NHL",
-     "pick": "New Jersey Devils to win",
-     "game": "New Jersey Devils @ New York Rangers",
+     "pick": "Montreal Canadiens to win",
+     "game": "Montreal Canadiens @ Columbus Blue Jackets",
      "start": "2026-12-23T00:00:00.000Z",
-     "p": 0.5971,
-     "ok_to": -165,
+     "p": 0.6002,
+     "ok_to": -167,
      "book": "draftkings",
      "price": -162,
-     "ev": -0.0343
+     "ev": -0.0292
     }
    ],
    "props": []
   },
   "fanduel": {
    "games": [
+    {
+     "kind": "game",
+     "lg": "NCAAB",
+     "pick": "Drake Bulldogs to win",
+     "game": "Southern Illinois Salukis @ Drake Bulldogs",
+     "start": "2026-12-23T00:00:00.000Z",
+     "p": 0.6225,
+     "ok_to": -184,
+     "book": "fanduel",
+     "price": -172,
+     "ev": -0.0156
+    },
     {
      "kind": "game",
      "lg": "NCAAB",
@@ -82,18 +94,6 @@
     },
     {
      "kind": "game",
-     "lg": "NCAAB",
-     "pick": "Drake Bulldogs to win",
-     "game": "Southern Illinois Salukis @ Drake Bulldogs",
-     "start": "2026-12-23T00:00:00.000Z",
-     "p": 0.6225,
-     "ok_to": -184,
-     "book": "fanduel",
-     "price": -176,
-     "ev": -0.0238
-    },
-    {
-     "kind": "game",
      "lg": "NHL",
      "pick": "Detroit Red Wings to win",
      "game": "Toronto Maple Leafs @ Detroit Red Wings",
@@ -101,8 +101,8 @@
      "p": 0.5851,
      "ok_to": -156,
      "book": "fanduel",
-     "price": -150,
-     "ev": -0.0249
+     "price": -152,
+     "ev": -0.03
     }
    ],
    "props": []
@@ -111,6 +111,15 @@
    "games": [],
    "props": [],
    "any": [
+    {
+     "kind": "game",
+     "lg": "NCAAB",
+     "pick": "Drake Bulldogs to win",
+     "game": "Southern Illinois Salukis @ Drake Bulldogs",
+     "start": "2026-12-23T00:00:00.000Z",
+     "p": 0.6225,
+     "ok_to": -184
+    },
     {
      "kind": "game",
      "lg": "NCAAB",
@@ -126,17 +135,8 @@
      "pick": "Xavier Musketeers to win",
      "game": "Creighton Bluejays @ Xavier Musketeers",
      "start": "2026-12-23T01:30:00.000Z",
-     "p": 0.6327,
-     "ok_to": -193
-    },
-    {
-     "kind": "game",
-     "lg": "NCAAB",
-     "pick": "Drake Bulldogs to win",
-     "game": "Southern Illinois Salukis @ Drake Bulldogs",
-     "start": "2026-12-23T00:00:00.000Z",
-     "p": 0.6225,
-     "ok_to": -184
+     "p": 0.631,
+     "ok_to": -192
     }
    ]
   }
