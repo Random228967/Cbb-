@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T00:10:32.668Z",
+ "updated_at": "2026-12-22T00:56:55.799Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3699,6 +3699,19 @@
    "matchup": "Providence Friars @ Villanova Wildcats",
    "commence_time": "2026-12-22T23:30:00.000Z",
    "pick_id": "ev_NCAAB_an301328_t_over"
+  },
+  "ev|NCAAB_an301833_t_over": {
+   "placed_at": "2026-12-22T00:56:54.379Z",
+   "updated_at": "2026-12-22T00:56:54.379Z",
+   "missing_at": null,
+   "selection": "Over 144.5",
+   "book": "fanduel",
+   "price": -110,
+   "line": 144.5,
+   "league": "NCAAB",
+   "matchup": "Southern Illinois Salukis @ Drake Bulldogs",
+   "commence_time": "2026-12-23T00:00:00.000Z",
+   "pick_id": "ev_NCAAB_an301833_t_over"
   }
  }
 }
