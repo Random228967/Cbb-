@@ -1,0 +1,37 @@
+// RESEARCH ONLY (Dec 22 2026, S3): minute-by-minute replay of the college AGREE rule on OddsPapi history (no quota cost). -> odds-data papi_cbb/<date>_<id>.json + papi_cbb/scores/<date>.json
+import fs from 'node:fs';
+const { ODDSPAPI_KEY: K, FROM, TO, OUT = 'od' } = process.env, END = Date.now() + Number(process.env.MAX_MIN || 20) * 60e3, D = `${OUT}/papi_cbb`; fs.mkdirSync(`${D}/scores`, { recursive: true });
+const MINE = ['draftkings', 'fanduel', 'fanatics'], SL = { s: 0.033, t: 0.026 }, sl = (ms) => new Promise((r) => setTimeout(r, ms)); let last = 0;
+const papi = async (p) => { for (let a = 0; a < 5; a++) { const w = last + 3300 - Date.now(); if (w > 0) await sl(w); last = Date.now(); try { const r = await fetch(`https://api.oddspapi.io/v4${p}&apiKey=${encodeURIComponent(K)}`, { signal: AbortSignal.timeout(120000) }); if (r.ok) return await r.json(); if (r.status === 404) return null; console.log('HTTP', r.status); } catch (e) { console.log(String(e.name)); } await sl(5000 * (a + 1)); } return undefined; };
+const etf = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }), etDay = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(t)), etMin = (t) => { const [h, m] = etf.format(new Date(t)).split(':').map(Number); return h * 60 + m; };
+const med = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+const cf = `${D}/catalog.json`, C = fs.existsSync(cf) ? JSON.parse(fs.readFileSync(cf)) : { fx: {} };
+if (!C.mk) { C.mk = {}; for (const m of (await papi('/markets?sportId=11')) || []) if (m.period === 'result' && !m.playerProp && ['moneyline', 'totals', 'spreads'].includes(m.marketType) && /^(Winner|Over Under|Handicap) \(incl/.test(m.marketName)) C.mk[m.marketId] = [{ moneyline: 'm', totals: 't', spreads: 's' }[m.marketType], m.handicap, m.outcomes[0].outcomeId, m.outcomes[1].outcomeId]; }
+for (let a = Date.parse(FROM + 'T00:00:00Z'); a <= Date.parse(TO + 'T00:00:00Z'); a += 20 * 864e5) { const k = new Date(a).toISOString().slice(0, 10), b = new Date(Math.min(a + 20 * 864e5, Date.parse(TO + 'T00:00:00Z') + 2 * 864e5)).toISOString().slice(0, 10); if (C.fx[k]) continue; const F = await papi(`/fixtures?tournamentId=648&from=${k}&to=${b}`); if (Array.isArray(F)) C.fx[k] = F.filter((f) => f.externalProviders?.pinnacleId && f.statusId === 2).map((f) => [f.fixtureId, f.startTime, f.participant1Name, f.participant2Name]); }
+fs.writeFileSync(cf, JSON.stringify(C));
+const h = (s) => { let x = 7; for (const c of s) x = (x * 31 + c.charCodeAt(0)) >>> 0; return x; };
+const FX = [...new Map(Object.values(C.fx).flat().map((f) => [f[0], f])).values()].filter((f) => etDay(f[1]) >= FROM && etDay(f[1]) <= TO).sort((a, b) => h(a[0]) - h(b[0]));   // fixed random order
+for (const d of [...new Set(FX.map((f) => etDay(f[1])))]) { const f = `${D}/scores/${d}.json`; if (fs.existsSync(f)) continue; try { const j = await (await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=${d.replace(/-/g, '')}&groups=50&limit=500`)).json(); fs.writeFileSync(f, JSON.stringify((j.events || []).filter((e) => e.competitions?.[0]?.status?.type?.completed).map((e) => e.competitions[0].competitors.map((c) => [c.team.displayName, c.team.location, Number(c.score), c.homeAway])))); } catch (e) { console.log('espn', d, e.message); } }
+let n = 0, left = 0;
+for (const f of FX) {
+  const file = `${D}/${etDay(f[1])}_${f[0]}.json`; if (fs.existsSync(file)) continue; if (Date.now() > END) { left++; continue; }
+  const tip = Date.parse(f[1]), N = 720, T0 = tip - N * 60e3, X = { m: {}, s: {}, t: {} }; let ok = true;
+  for (const bk of ['draftkings,fanduel,fanatics', 'betmgm,caesars,betrivers', 'pinnacle']) { const H = await papi(`/historical-odds?fixtureId=${f[0]}&bookmakers=${bk}`); if (H === undefined) { ok = false; break; }
+    for (const [b, x] of Object.entries(H?.bookmakers || {})) for (const [mid, m] of Object.entries(x.markets || {})) { const c = C.mk[mid]; if (!c) continue; const s2 = [null, null];
+      for (const s of [0, 1]) { const L = m.outcomes?.[c[2 + s]]?.players?.['0']; if (!L) break; const e = L.map((q) => [Date.parse(q.createdAt), q.active && q.price > 1.01 ? q.price : 0]).filter((q) => q[0] <= tip).sort((a, z) => a[0] - z[0]); if (!e.length) break; const v = new Float32Array(N); let i = -1; for (let t = 0; t < N; t++) { while (i + 1 < e.length && e[i + 1][0] <= T0 + t * 60e3) i++; v[t] = i < 0 ? 0 : e[i][1]; } s2[s] = v; }
+      if (s2[0] && s2[1]) (X[c[0]][b] ||= {})[c[1]] = s2; } }
+  if (!ok) continue; const eps = [], info = {};
+  for (const mk of ['m', 't', 's']) { const main = {};   // book -> per minute [line, p(side 1 / over), price1, price2]
+    for (const [b, LS] of Object.entries(X[mk])) { const a = new Array(N).fill(null), A = Object.entries(LS).map(([L, s]) => [Number(L), s]).sort((x, y) => x[0] - y[0]);
+      for (let t = 0; t < N; t++) { let best = null, prev = null, bad = false; for (const [L, s] of A) { const o = s[0][t], u = s[1][t]; if (!o || !u) continue; const p = (1 / o) / (1 / o + 1 / u); if (prev != null && (mk === 't' ? p >= prev + 0.02 : p <= prev - 0.02)) bad = true; prev = p; if (!best || Math.abs(p - 0.5) < Math.abs(best[1] - 0.5)) best = [L, p, o, u]; } a[t] = bad ? null : best; } main[b] = a; }
+    const P = main.pinnacle; if (!P) continue; let ci = N - 1; while (ci > N - 60 && !P[ci]) ci--; const close = P[ci]; if (!close) continue; info[mk] = close.map((x) => Number(x.toFixed(4)));
+    const at = (q, L) => mk === 'm' ? q[1] : mk === 't' ? q[1] - SL.t * (L - q[0]) : (Math.sign(q[0]) * Math.sign(L) < 0 ? null : q[1] + SL.s * (L - q[0]));   // chance of side 1 / over at line L
+    for (const b of MINE) { if (!main[b]) continue; const US = Object.keys(main).filter((c) => c !== b && c !== 'pinnacle'), cur = [null, null];
+      for (let t = 0; t < N - 10; t++) { const q = main[b][t], pq = P[t]; let ep = [-1, -1], ec = [-1, -1], gap = 0;
+        if (q && pq && (mk === 'm' || Math.abs(q[0] - pq[0]) <= 3)) { const O = US.filter((c) => main[c][t] && (mk === 'm' || Math.abs(main[c][t][0] - q[0]) <= 3)); const pp = at(pq, q[0]), v = O.map((c) => at(main[c][t], q[0])).filter((x) => x != null); if (pp != null && v.length >= 3) { const m = med(v); gap = mk === 'm' ? 0 : Math.abs(q[0] - med(O.map((c) => main[c][t][0]))); ep = [pp * q[2] - 1, (1 - pp) * q[3] - 1]; ec = [m * q[2] - 1, (1 - m) * q[3] - 1]; } }
+        const em = etMin(T0 + t * 60e3), hrs = em >= 420 && em < 1425;
+        for (const s of [0, 1]) { const pr = q ? q[2 + s] : 0, c = cur[s]; if (c && !(q && q[0] === c.L && pr >= c.pr - 0.03)) { c.life = t - c.t; cur[s] = null; }
+          if (!cur[s] && hrs && ep[s] >= 0.015 && ec[s] >= 0 && ep[s] <= 0.25 && gap <= 2 && pr >= 1.3 && pr <= 5) { const cp = at(close, q[0]); cur[s] = { mk, b, s, t: N - t, L: q[0], pr: Number(pr.toFixed(3)), ep: Number(ep[s].toFixed(4)), ec: Number(ec[s].toFixed(4)), gap, clv: cp == null || (mk !== 'm' && Math.abs(close[0] - q[0]) > 8) ? null : Number(((s ? 1 - cp : cp) * pr - 1).toFixed(4)), life: N - t }; eps.push(cur[s]); } } } } }
+  fs.writeFileSync(file, JSON.stringify({ id: f[0], tip: f[1], p1: f[2], p2: f[3], close: info, eps })); n++; if (n % 5 === 0) console.log(n, etDay(f[1]), f[2], '-', f[3], eps.length);
+}
+console.log(`cbb games ${n}, left ${left} of ${FX.length}`); fs.writeFileSync('/tmp/left', String(left));

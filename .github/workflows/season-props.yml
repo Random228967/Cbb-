@@ -35,7 +35,7 @@ jobs:
           END=$(( $(date +%s) + 335 * 60 )); bad=0
           while [ $(date +%s) -lt $END ]; do
             echo 1 > /tmp/left; node "app/auto/${{ inputs.script || 'season_props.mjs' }}" || bad=$((bad+1))
-            ( cd od; git add papi_props; git commit -q -m "season props: $(ls papi_props/*.gz 2>/dev/null | wc -l) games" || true
+            ( cd od; git add papi_props papi_cbb 2>/dev/null || git add papi_props; git commit -q -m "season props: $(ls papi_props/*.gz 2>/dev/null | wc -l) games" || true
               for i in 1 2 3 4 5 6; do git pull -q --rebase origin odds-data && git push -q origin HEAD:odds-data && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done )
             [ "$(cat /tmp/left)" = 0 ] && break; [ $bad -ge 4 ] && exit 1
           done

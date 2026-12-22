@@ -639,3 +639,8 @@ S5 HOLDOUT Dec 13-20 (filtered C2): n=153, +4.0% [-4.5,+13.8], vs close +7.5% ->
 after 1 min +0.5% (n=258), after 3 min -8.3% (n=198), after 30 min -22.1% (n=111). The S5 profit is prices nobody can bet. Final read when the job ends.
 S7 (hypothesis from that look, frozen 1:00 AM; test ONLY on gap games before 2026-12-02, not yet downloaded): a book that keeps an off-market prop line (5%+ "edge") up for 30+ minutes is right and
 the others are wrong. Bet the OPPOSITE side at that book 30 min after it appears (price = fair two-way at 6.5% hold). PASS = ROI 90% by-game interval above 0. One look.
+
+S3 college AGREE replay, frozen Dec 22 1:05 AM before any college history was scored. Games Nov 2 - Dec 20 2026 with a Pinnacle line (random half first, by fixture id), minute by minute from 12 h
+to 10 min before tip, 7 AM - 11:45 PM ET only. Rule = live rule: DK/FD/Fanatics main line, 3+ other US books, median of the others >= 1%, Pinnacle no-vig >= 2.5% (moved .033/pt spreads, .026/pt
+totals, max 3 pts), our line <= 2 pts off the others' median, EV <= 25%. One bet per game+market+side, taken 3 min after it appears if the line and price (within 3 cents) are still up.
+PRIMARY: totals + moneylines, value vs Pinnacle's last pre-tip price. PASS = by-game 90% interval above 0 and ROI > 0. Then restart is proposed. Secondary: spreads; delays 0/1/5/10 min; each book.
