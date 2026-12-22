@@ -775,7 +775,7 @@ if (NOTIFY.odds_api === 'off' && NOTIFY.free_totals === 'on' && !DRY) for (const
     if (papiFD) { const nr = papiFD.filter((x) => Math.abs(new Date(x.s) - new Date(p.commence_time)) < 20 * 60e3 && (nameHit(h, [x.a, x.b]) || nameHit(a, [x.a, x.b])));   // spelling differs ("Saint Josephs"): one team + same start, unique
       const f = papiFD.find((x) => Math.abs(new Date(x.s) - new Date(p.commence_time)) < 3 * 3600e3 && ((nameHit(h, [x.a]) && nameHit(a, [x.b])) || (nameHit(h, [x.b]) && nameHit(a, [x.a])))) || (nr.length === 1 ? nr[0] : null);
       if (f) { eventLink = f.u || null; const q = f.t[p.line]?.[p.side]; if (q) { byBook.fanduel = { price: q[0], link: null }; checked = true; } else delete byBook.fanduel; } }   // FanDuel's own current line decides
-    live.set(k, Object.keys(byBook).length ? { byBook, proxyLine: null, eventLink, free: !checked } : { missing: true, byBook: {}, proxyLine: null });
+    live.set(k, Object.keys(byBook).length ? { byBook, proxyLine: null, eventLink, free: true, checked: checked ? 'fanduel' : null } : { missing: true, byBook: {}, proxyLine: null });
   } catch (e) { console.log('free total check:', e.message); }
 }
 // Test books: check each new test pick was really on the board at that book, as a real bet would be (1 credit per sport+market, reused 8 min).
@@ -868,7 +868,9 @@ for (const { k, g, p, cons, pin, pinP, gap, kind } of cands) {
   if (!lv || lv.missing) { console.log('  waiting for live check:', p.selection); continue; }   // retry next pass
   const need = kind === 'pin' ? PIN_LED_MIN : AGREE_LEAGUES.has(p.league) ? AGREE_PIN : 0.03;
   const pool = Object.entries(lv.byBook).map(([b, x]) => ({ b, price: x.price, link: x.link, ev: pinP * dec(x.price) - 1 })).sort((a, b) => b.ev - a.ev);
-  let pick = pool.find((x) => x.ev >= need) || null; const verified = !lv.free;
+  let pick = pool.find((x) => x.ev >= need) || null; 
+  if (lv.checked) { const fd = pool.find((x) => x.b === lv.checked && x.ev >= need); if (fd) pick = fd; }   // the book whose own line was just checked goes first
+  const verified = !lv.free || (!!pick && pick.b === lv.checked);
   if (!pick && lv.free) continue;   // feed price no longer good enough: look again next pass, no verdict
   if (pick && pick.b === 'fanatics') { const alt = pool.find((x) => x.b !== 'fanatics' && x.ev >= need && x.ev >= pick.ev - 0.01); if (alt) pick = alt; }   // one-tap slip
   if (!pick) {

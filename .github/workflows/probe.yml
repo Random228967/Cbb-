@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm install --no-save web-push@3 --silent || echo "web-push install failed (app alerts off)"
-      - run: node auto/${{ github.event.inputs.script || 'probe_sources.mjs' }}
+      - run: node auto/${{ github.event.inputs.script || 'probe_sources.mjs' }} || echo "::warning::one-off research script crashed (nothing in the app uses it)"   # Dec 22: no failure e-mails for test scripts
         env:
           HIST: ${{ github.event.inputs.hist }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
