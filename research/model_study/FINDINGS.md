@@ -426,3 +426,4 @@ CREDITS used Dec 21: ~178 normal + 3,990 history pull. This run: 0.
 - Correction, same day: the NCAAW picks are from a friend's own model (user). The closing-line value belongs to that model; which other bets came from it is not known yet.
 - CORRECTION (Dec 22, user asked): Odds API credits reset on the 1st of the month, not ~the 13th. The credit warnings of Dec 13-22 (caps, 'floor reached ~Jan 2') were built on the wrong date.
 - Bet-slip links came with the paid live check; with credits off FanDuel totals now open the game page (OddsPapi, free) and are checked against FanDuel's current line there.
+- BOOST (Dec 22, user: DK 50% NBA SGP(x), 3+ legs, +100 or longer, max $50): suggested SGPx Sarr U1.5 threes -212 + TOR@WAS U238.5 -526 (same game) + DET@OKC U231.5 -346 = about +126, win 40-45%, EV +16% (proportional no-vig) to +30% (power). 21 credits. Placement and result not known yet.
