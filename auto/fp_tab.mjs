@@ -191,6 +191,25 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
       if (reMk.has(r.event_id) && !reMk.get(r.event_id).has(r.mk)) rows.push(r);   // markets not re-priced this run stay as they were
     }
   }
+  // Dec 22 fix: rows carried from an earlier scan kept the projection they were priced with, so injury updates never reached them.
+  // Re-apply the latest FantasyPros projection (free, no credits). The price stays as old as priced_at, so BET NOW still needs a fresh price check.
+  if (PROJ_OK) {
+    let moved = 0;
+    for (const r of rows) {
+      if (r.sport !== 'NBA' || !MK[r.mk] || r.proj_at === RUN_START || r.priced_at >= RUN_START) continue;
+      const fp = P.get(pn(r.player)), mins = fp ? Number(fp.minutes) : 0, mu = fp ? Number(fp[MK[r.mk][0]]) : NaN;
+      if (!Number.isFinite(mins)) continue;
+      if (!Number.isFinite(mu) || mins < 15) { if (r.minutes !== 0) { r.minutes = 0; r.proj_at = RUN_START; moved++; } continue; }   // projected out or bit part: can't qualify
+      if (Number(mu.toFixed(1)) === r.proj && Number(mins.toFixed(1)) === r.minutes) continue;
+      const pr = probOver(mu, r.line, MK[r.mk][2]), pm = r.side === 'Over' ? pr.over : pr.under;
+      r.proj = Number(mu.toFixed(1)); r.minutes = Number(mins.toFixed(1)); r.proj_at = RUN_START;
+      r.gap = Number(((mu - r.line) / Math.max(r.line, 0.5) * (r.side === 'Over' ? 1 : -1)).toFixed(3));
+      r.p_model = Number(pm.toFixed(3)); r.edge = Number((pm * dec(r.best.price) - 1).toFixed(3));
+      if (r.mine) r.mine.edge = Number((pm * dec(r.mine.price) - 1).toFixed(3));
+      moved++;
+    }
+    console.log(`fp: ${moved} carried rows updated to the latest projection`);
+  }
   rows.sort((a, b) => b.edge - a.edge);
   {   // Dec 17: stamp when a prop first became a bet-button prop (the app shows "Recommended 10:46 AM ET"); kept while it stays one
     const isBtn = (r) => r.line >= 3 && r.mine && r.mine.edge >= 0.35 && r.gap >= LOG_GAP && r.minutes >= LOG_MIN && r.n_books >= 4;
@@ -351,6 +370,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
   for (const r of [...rows].sort((a, b) => b.gap - a.gap)) {
     if (today >= LOG_PER_DAY) break;
     if (r.early) continue;   // preview-scan rows are not logged
+    if (r.proj_at && Date.now() - Date.parse(r.priced_at) > 60 * 60e3) continue;   // Dec 22: new projection on an old price is not a test pick
     if (r.edge < LOG_EDGE || r.gap < LOG_GAP || r.minutes < LOG_MIN || r.n_books < 4) continue;
     const id = `fp_${day}_${pn(r.player).replace(/ /g, '_')}_${r.mk}_${r.side}`;
     if (have.has(id)) continue; have.add(id);
@@ -361,7 +381,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
   let paperToday = led.picks.filter((p) => p.pick_id.startsWith(`fp3_${day}_`)).length;
   for (const r of [...rows].sort((a, b) => b.gap - a.gap)) {
     if (paperToday >= 10) break;
-    if (r.early || r.n_books !== 3 || !r.mine || r.line < 3 || r.mine.edge < 0.35 || r.gap < LOG_GAP || r.minutes < LOG_MIN) continue;
+    if (r.early || (r.proj_at && Date.now() - Date.parse(r.priced_at) > 60 * 60e3) || r.n_books !== 3 || !r.mine || r.line < 3 || r.mine.edge < 0.35 || r.gap < LOG_GAP || r.minutes < LOG_MIN) continue;
     const id = `fp3_${day}_${pn(r.player).replace(/ /g, '_')}_${r.mk}_${r.side}`;
     if (have.has(id)) continue; have.add(id);
     led.picks.push({ pick_id: id, ...r, logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0, paper: '3-book' }); paperToday++;
