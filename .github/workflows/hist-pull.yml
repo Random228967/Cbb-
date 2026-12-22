@@ -7,6 +7,8 @@ on:
       dates: { description: 'comma list of YYYY-MM-DD', required: true }
       times: { description: 'comma list of ET hours, e.g. 10,13,16,18.5', required: true, default: '10,13,16,18.5,21' }
       floor: { description: 'stop when credits left would fall below this', required: true, default: '10000' }
+      markets: { description: 'h2h,spreads,totals (10 credits each per snapshot)', required: false, default: 'h2h,spreads,totals' }
+      folder: { description: 'folder on odds-data', required: false, default: 'oddsapi_hist' }
 permissions:
   contents: write
 concurrency: { group: hist-pull, cancel-in-progress: false }
@@ -20,13 +22,13 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - name: Pull
-        env: { ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}', SPORT: '${{ inputs.sport }}', DATES: '${{ inputs.dates }}', TIMES: '${{ inputs.times }}', FLOOR: '${{ inputs.floor }}', OUT: '${{ github.workspace }}/out' }
+        env: { ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}', SPORT: '${{ inputs.sport }}', DATES: '${{ inputs.dates }}', TIMES: '${{ inputs.times }}', FLOOR: '${{ inputs.floor }}', MARKETS: '${{ inputs.markets }}', OUT: '${{ github.workspace }}/out' }
         run: mkdir -p out && node app/auto/hist_pull.mjs
       - name: Commit to odds-data
         run: |
           for i in 1 2 3 4 5 6; do
             rm -rf data && git clone -q --depth 1 --branch odds-data "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" data
-            mkdir -p data/oddsapi_hist && cp -r out/. data/oddsapi_hist/
+            mkdir -p "data/${{ inputs.folder }}" && cp -r out/. "data/${{ inputs.folder }}/"
             cd data && git config user.name "odds-collector" && git config user.email "actions@users.noreply.github.com"
             git add -A && (git commit -q -m "oddsapi history ${{ inputs.sport }}" || true)
             git push -q origin HEAD:odds-data && break

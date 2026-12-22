@@ -573,3 +573,17 @@ from departed teams (conf_current.py). Re-run on 2026-27 members, Eastern league
 +1.5u), MEAC (93-87, -2.5u), Patriot (125-135), America East (79-99). None is a proven edge. NEW CHOICE: MEAC = judgment call: same 8 teams all
 seasons, CLV + in 6 of 6, 87% tip by 7:30 PM ET, and local teams (Morgan St, Coppin St, UMES, Howard) where the user can get information
 first-hand. Runner-up CUSA. PAPER ONLY; judge on CLV (about 60 league games a season is too few to judge by record).
+
+## 2026-12-21 night (user-requested): FIND A SYSTEM FOR REAL BETS TOMORROW. Written BEFORE computing.
+User: 3 books only (DK/FD/Fanatics), can bet within 5 min, bankroll < $500, prefers winning often, up to 4,000 extra credits.
+- F1 favorite-longshot: moneyline favorites at DK's price (ESPN data), by price bucket (-200/-300/-500/-1000/-2000), NCAAB/NBA/NHL/NFL/CFB, open and
+  close. Train = seasons before 2025-26, holdout = 2025-26 on. PASS = ROI > 0 in train AND holdout with train 90% interval above 0.
+- F2 same buckets with the best of DK/FD/Fanatics at one moment (Odds API snapshots on disk).
+- X1 (credits) AGREE as the scanner runs it (Pinnacle no-vig +2.5%, US median +1%; moneylines and totals; no spreads), on NEW days of 2024-25 never
+  used before, price must STILL be there 5 minutes later. Judge = CLV vs Pinnacle's last pre-tip snapshot + results. PASS = mean CLV > 0 with
+  the 90% interval above 0. FAIL otherwise -> stays paused.
+F1 FAIL (favorites lose 1-7% in nearly every bucket, 5 sports). F2: only NCAAB -2000 and shorter is >= 0 in both halves, at ~+1% (15c per $20) -> useless.
+X1/X2 design (before pulling): folder oddsapi_h5m. NCAAB h2h+totals, 28 days Jan 4-Mar 8 2025, ET 10:00, 10:06, 16:00, 16:06, 18:48. NHL h2h, ~32 days
+Jan-Mar 2025, ET 11:00, 11:06, 17:00, 17:06, 18:48. Signal at the first of a pair; bet at the SECOND snapshot only if same book has the same line at a
+price no worse, Pinnacle's latest price still gives +2.5% (live re-check rule). First qualifying sighting per game/market/side. Close = last pre-tip snapshot.
+X2 = same rule on NHL moneylines. Same pass rule as X1.
