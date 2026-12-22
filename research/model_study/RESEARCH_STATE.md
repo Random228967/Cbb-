@@ -77,6 +77,9 @@ Dec 21: NBA props have no measurable edge (J1, prop CLV) -> P3 proposed; Pinnacl
 - SEASON PROP BACKTEST (next): FantasyPros API returns PAST daily projections with &date=YYYY-MM-DD (checked Nov 20, Dec 10). First check they match our saved
   pre-game copies (their last_updated says Dec 15, so they may have been revised = leak). Missing piece: past prop lines (Odds API history ~30 credits/game, over budget;
   try OddsPapi free history once the user adds ODDSPAPI_KEY).
+  Dec 21 check: past projections match our last saved pre-game copy on 542 of 681 props (80%), mean change 0.06-0.58; versions are stamped ~11 PM ET, so the rest may be
+  late pre-game updates or post-tip edits (unknown). Usable with that caveat. OddsPapi history: 3 books max per call, 3 s apart, no quota use, settled games, since Jan 2026.
+  ODDSPAPI_KEY was still empty in the probe on Dec 21 (user told; instructions resent).
 - N5 WITHDRAWN same night after fp_replay.py (155 props: +4.4% [-8,+17]; never-logged 117: +0.5%; Dec 18+ 40-43). Rerun fp_replay.py weekly with a fresh BOX dump. Original text: (Dec 21 night, asked "is this too restrictive"): loosen the prop gate from -2% to -7% and bet HALF stake ($15) until 100 graded. Reason: N1 was argued from
   ALL logged FP props (54-53), but the BET NOW-type group (line 3+, 35%+ edge) is 25-12 vs 18.9 expected wins, +25% ROI, by-game 90% [-3,+50]; picks after the
   rule was set (Dec 18+) 10-5. The -2% gate would have blocked 36 of those 37. Against: price vs same-line close -2.9% (n=10), n small. AGREE under today's rules

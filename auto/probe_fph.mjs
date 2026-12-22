@@ -1,3 +1,0 @@
-const H={'x-api-key':process.env.FANTASYPROS_API_KEY};
-for(const d of['2026-10-25','2026-11-10','2026-12-13','2026-12-14','2026-12-15','2026-12-16','2026-12-17','2026-12-18','2026-12-19','2026-12-20']){await new Promise(r=>setTimeout(r,2500));const j=await(await fetch(`https://api.fantasypros.com/public/v2/json/nba/2026/projections?type=daily&date=${d}`,{headers:H})).json().catch(()=>null);
-console.log('FPD '+JSON.stringify([d,j?.date,j?.last_updated_ts,(j?.player||[]).filter(p=>Number(p.minutes)>=15).map(p=>[p.name,Number(p.points),Number(p.rebounds),Number(p.assists),Number(p.three_points_made),Number(p.minutes)])]))}
