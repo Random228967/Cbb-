@@ -4,7 +4,7 @@
 const K = process.env.ODDSPAPI_KEY; if (!K) { console.log('ODDSPAPI_KEY is not set: add it in GitHub (Settings > Secrets and variables > Actions).'); process.exit(0); }
 const B = 'https://api.oddspapi.io/v4', sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const get = async (p) => { await sleep(2500); const r = await fetch(`${B}${p}${p.includes('?') ? '&' : '?'}apiKey=${encodeURIComponent(K)}`, { signal: AbortSignal.timeout(30000) }); const t = await r.text(); console.log(p, 'HTTP', r.status, t.length, 'chars'); try { return JSON.parse(t); } catch (e) { console.log(t.slice(0, 200).split(K).join('***')); return null; } };
-const acct = await get('/account'); console.log('account', JSON.stringify(acct || {}).split(K).join('***').slice(0, 1500));   // not counted against the quota
+const acct = await get('/account'), sub = (acct?.subscriptions || []).find((x) => x.is_active); console.log('plan active', !!sub, 'books', Object.keys(sub?.bookmakers || {}).length);   // never print the account itself: public logs
 const T = await get('/tournaments?sportId=11'), L = Array.isArray(T) ? T : T?.data || [];
 const want = L.filter((t) => /^(nba|ncaa.*|.*ncaa)/i.test(t.tournamentName || '') && !/women|2k|summer/i.test(t.tournamentName)); console.log('tournaments', JSON.stringify(want.slice(0, 8)));
 const nba = L.find((t) => /^nba$/i.test(t.tournamentName || '')) || want[0];
