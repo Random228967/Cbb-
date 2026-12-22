@@ -769,3 +769,8 @@ Own projection avg miss vs line: PTS 5.00 vs 4.97, REB 2.03 vs 2.05, AST 1.75 vs
 First price (<=10h): test edge>=5% n=1311 ROI +6.1 [+1.7,+10.4]. SAME test at last price >=30 min pre-tip: n=823 ROI +2.5 [-3.4,+8.5]; edge>=8% +10.3 -> +2.7. Gap mostly consistent with FP-final/missing-player hindsight (not isolated). Not proven; not adopted.
 P-GAP lead (pts Under, gap 3-5) at late prices: Oct-Dec +4.1 [-5.4,+13.7], Jan-Apr +5.2 [-8.2,+18.7]. Lead not confirmed.
 Forking note: the training book minimum was lowered to 2 after a first run (only 697 training props at 4).
+
+### NBL1 (Dec 22, user: test Australia NBL). Written BEFORE any NBL data was seen. Source: aussportsbetting.com nbl.xlsx (personal use only: NEVER commit the file).
+Model: walk-forward team ratings from margins (only earlier games), home edge, season carry-over, margin cap. Tune on seasons through 2022-23 by margin error only.
+Test once on 2023-24, 2024-25, 2025-26, 2026-27 to date: bet model side at the OPENING line when it differs by >= 3 pts. PASS (to paper test) = pooled 90% interval above 52.4%,
+line moves our way on average, and >52.4% in at least 3 of 4 seasons (2026-27 counted only if n>=20). Report vs blind favorite and at 1 pt worse. Totals: same rule, separate look.
