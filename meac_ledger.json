@@ -15,7 +15,7 @@
     "margin": 21.9,
     "total": 135.2
    },
-   "own_at": "2026-12-22T03:03:23Z",
+   "own_at": "2026-12-22T03:06:10Z",
    "flags": []
   },
   "401925844": {
@@ -32,7 +32,7 @@
     "margin": 25.0,
     "total": 129.0
    },
-   "own_at": "2026-12-22T03:03:23Z",
+   "own_at": "2026-12-22T03:06:10Z",
    "flags": [
     "Maryland Eastern Shore: Bobby Gardner (28 min a game) missed the last game"
    ]
@@ -51,7 +51,7 @@
     "margin": 25.7,
     "total": 133.1
    },
-   "own_at": "2026-12-22T03:03:23Z",
+   "own_at": "2026-12-22T03:06:10Z",
    "flags": []
   },
   "401925903": {
@@ -68,7 +68,7 @@
     "margin": 12.9,
     "total": 138.3
    },
-   "own_at": "2026-12-22T03:03:23Z",
+   "own_at": "2026-12-22T03:06:10Z",
    "flags": [
     "Norfolk State: Jordan Skyers (33 min a game) missed the last game",
     "Norfolk State: Jahki Gupton (22 min a game) missed the last game",
@@ -89,7 +89,7 @@
     "margin": 35.5,
     "total": 150.2
    },
-   "own_at": "2026-12-22T03:03:23Z",
+   "own_at": "2026-12-22T03:06:10Z",
    "flags": [
     "Morgan State: John Awoke (24 min a game) missed the last 4 games"
    ]
@@ -118,11 +118,11 @@
      "mpg": 29.7
     },
     {
-     "name": "Ose Okojie",
+     "name": "Josiah Lawson",
      "mpg": 22.5
     },
     {
-     "name": "Josiah Lawson",
+     "name": "Ose Okojie",
      "mpg": 22.5
     },
     {
@@ -344,30 +344,19 @@
   "2379": [],
   "2169": [
    {
-    "title": "Men\u2019s Basketball Returns to Host Delaware State on December 29 - Rutgers University Athletics",
-    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPLVFuUVpZejhBMzRWN09id1lMS0dpd3otRlp6QmVrcjQySjFjUi1NOXBheEg3S3prMEFETkhiRVdNY3MxeFpWZ1Y4TGU5NW82YVhaQXphVjNmY3N4d2RvcklTY0dCUmNBeHh0UVZVQ0JqemwyUkxuNXRBU3ZhMXdpTXExVDlSU09aMU5DWGFhcVdHN1hFQkFybm9UaGY1a1cwMXNyQmhXSkJJbG85QWpCSEJMT0JhX0dOd2pOdg?oc=5",
-    "at": "Mon, 21 Dec 2026"
+    "title": "UConn men\u2019s basketball blows out Delaware State, but loses center Na\u2019jai Hines to injury - Yahoo Sports",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPa2VQcFR1TTRYb3JMN29xb0NwRDF5bnpBSkJGUFl5MlhHR1VpQzZxMDdYaFV0RldwQnM4eXl1S2x6c1pGMnJhenQ1S1IwUEcxS1Qyc3I5Z2dzRFQxSFhUc1RXRVQ3Z3NlaUdvWGZ5OTlRdUdyaVM5S0NkTDBSSi12Tm55aE92X2xTMkp3NXpxcElkS1QyRkRiVm1hbDNqZE1hOFVpbUdnRXBqQQ?oc=5",
+    "at": "Tue, 15 Dec 2026"
    },
    {
-    "title": "UConn men\u2019s basketball sees another starter injured in 97-54 rout of Delaware State - Hartford Courant",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZU5VVDUtbUd0TmdkcXpqZ3F1YWhHWGJNRWtpSG92RTNQaXlhbk1rSUFiWTJ3VHZZQlp1NFhnMnNUbmJhVUlSM0ZEcUJyZWxVbTNlMkJPcFdKR0xUZ0syQUNrbDdDVzZhdUktWkUzNHdTaXhaOS1EUWZFMEoyVmsycmFSN2k0d01TbmVFZkxFVFRhNHFaVExObjYyc29tS3B5bENrYzFkVzlpRndPUmJxSlljMzBlcl9STGc?oc=5",
-    "at": "Wed, 16 Dec 2026"
-   },
-   {
-    "title": "Men\u2019s Basketball: UConn center Na\u2019jai Hines injures right leg in win over Delaware State - UConn Daily Campus",
-    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOHNXSnJVUjRrSFZkM2JOYVZYdGZxQ3RtUDNVRUd4U0VGdVRxX0ZoV1ZmMlYxNklJblhRSXMyZFdPeGxBZEo1REdYTTJqenJtRUJnYkthV3pvN3dPUm1heXhuNjJNZVhxNTdjcWE1UWxCYy13cjBETWVVLUJNaDU3eV85Z21qY19yVDd2NkRNMEY1UlBSUkhBMlRuUkU4LWJGWlA2WDU2eHJPUjNJa25VTTJYc2stUXJNcDVrM1lR?oc=5",
+    "title": "Na\u2019jai Hines suffers ankle injury as No. 16 UConn men rout Delaware State 97\u201354 - fox61.com",
+    "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPM3RXclJ5LVZYY0tsV3dHU3VhZUxfYzR0c1hoRTVVR0lTMkZ4MUx3U3V0WlY4S0dPNnlKQWdZMGN5WUYwQk82OGx4ZUN1YlB4czdoekQyd3NHVDlucElmdkpQUUtOcmNPUl9ycEhDS1dFQlUtY2pjZEctU21DeEh1UnFCTktNam54R1dualBDVGNiRVJyeERYQVRvMmR4TUxoWFBWQUxtOXN1QXBHR1lPR1VQQWRQSnVwUk93bFRCOGQzZUdVSWlpVEI3OXpvc0lKektGNDQ3aU9MUktKQk9wRTVlcG5KSDZwT3h1emY3YlcwWjY2RkZGTVRyRThYZDc2dHBCRE1zN3h3elpkQ1lNNW1n?oc=5",
     "at": "Wed, 16 Dec 2026"
    }
   ],
   "2450": [],
   "2428": [],
-  "2569": [
-   {
-    "title": "Erik Martin returns to Hope Coliseum as South Carolina State head coach - The Dominion Post",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQWERzZURya2hIM1R3MDNlOHJ1OFlhVXhHaW90WnBIalJORXUwY0pYbVVSMlViY0dmNy1qei1DV1lVeDV1LU5VNTQzZFZLMkpmRUZiTnlDeVJKOFY0UHdzTVAzWW1JNVNtTFdHTVNVR25CTURXZXFkcHRLbDhzVFVONTBYazVDeU05X1JpYjJGR18ycXA1cTM0RmFOaXR1YlB1ZVk2NHdHNXZYQ2JzQjVRVEV3?oc=5",
-    "at": "Sun, 20 Dec 2026"
-   }
-  ]
+  "2569": []
  },
  "ratings": [
   {
@@ -426,7 +415,7 @@
   "n_clv": 0,
   "propose": false
  },
- "updated_at": "2026-12-22T03:03:23Z",
+ "updated_at": "2026-12-22T03:06:10Z",
  "through": "20261220",
- "n_games": 2650
+ "n_games": 2651
 }
