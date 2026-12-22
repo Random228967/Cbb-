@@ -335,3 +335,19 @@ alerts, alerts off, stale prices, stopped scanner; opens offline; checkmark file
 props; update check asks the live site; problem report in Settings; redraws only on change (open sections stay open).
 CLV records before Dec 21 for late West Coast games and feed-switch picks (e.g. Campbell +34.5, Pacific U136.5) used frozen Pinnacle closes; use
 clv_recheck.py numbers, not pin_clv_ev, for those.
+
+## Dec 21, 2026 (night): full review (two independent code reviews) + settings change
+- 25-ALERT RULE TRIGGERED: 25/25 verified DK/FD AGREE alerts, true-close CLV -0.8% -> agree_alerts paused (approved Dec 18). Offered prices are the
+  problem: AGREE picks NOT offered at the book show +2.4% CLV (n=42), the ones really offered -0.6% (n=27).
+- Fixed (all proven first): scan windows ran old code up to 5.5 h (Dec 20: West Virginia -34.5 alerted 2 h after spreads went paper-only; user bet it);
+  goalie test could label another book's price DraftKings; delayed goalie alerts used the old price and skipped the -2% Pinnacle guard; props already
+  BET NOW skipped the 60-minute price rule; repeat alerts for a prop already bet when only the line moved; Pinnacle archive lost 59 of 1,966 closes when a
+  market was suspended; pin_posted missing on pass/test-book picks; UMBC alias; queued workflows started on old commits.
+- App v10.19.0: open sheet follows the edge, tapped book survives a reload and is saved for game bets too, other-book prices shown (same line only),
+  voided bets not offered, wind/goalie bets roll off and count in the record, stale-props warning, one less 1.3 MB download per open, data-file text can't run as code. 49 tests.
+- Props, bigger sample: placed price vs US no-vig close -4.1% +-1.5 (n=46); vs Pinnacle close -5.7% +-5.4 (n=9). At logging the average pick pays 5.2% over the
+  no-vig market; 0 of 108 were priced better than market. Model claimed 73.5%, market 51.5%, actual 50.9%.
+- ERRORS CORRECTED: watch-ledger first read (see RESEARCH_STATE); Pinnacle archive arrays are [home, away] (Duke/Texas Tech boost advice had the sides swapped).
+- Free sources vetted (pages read, NOT yet tested with a key): OddsPapi (250 req/mo, history not counted), PropLine (1,000 req/day, closing lines paid),
+  TheRundown (DK/FD/MGM main lines, 5 min delayed, no props), ParlayAPI (1,000 credits/mo, props 3 credits), NBA official injury reports (15-min PDFs,
+  history from 2021-22 through the MIT-licensed nbainjuries package).

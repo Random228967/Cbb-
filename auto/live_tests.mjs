@@ -175,7 +175,7 @@ async function scanGoalies() {
     const other = backup === 'home' ? 'away' : 'home';
     console.log(`  ${side.away.abbr} ${side.away.goalie} (${side.away.share == null ? '?' : Math.round(100 * side.away.share) + '%'}) @ ${side.home.abbr} ${side.home.goalie} (${side.home.share == null ? '?' : Math.round(100 * side.home.share) + '%'})`);
     if (!backup || !(side[other].share >= 0.5)) continue;
-    const dk = await dkOdds('hockey', 'nhl', ev.id); const price = other === 'home' ? dk?.ml_home : dk?.ml_away; if (price == null) continue;
+    const dk = await dkOdds('hockey', 'nhl', ev.id); const price = dk?.provider === 'DraftKings' ? (other === 'home' ? dk.ml_home : dk.ml_away) : null; if (price == null) continue;   // Dec 21 fix: ESPN sometimes falls back to another book; that price was labelled DraftKings
     const P = pinFor(pins, side.home.name, side.away.name, ev.date);
     const pinP = P?.m ? (() => { const ph = imp(P.m[0]) / (imp(P.m[0]) + imp(P.m[1])); return other === 'home' ? ph : 1 - ph; })() : null;
     led.picks.push({ pick_id: id, test: 'nhl_goalie', sport: 'NHL', event_id: ev.id, game: `${side.away.name} @ ${side.home.name}`, commence_time: ev.date, selection: `${side[other].name} ML`, side: other,
@@ -239,7 +239,10 @@ async function retrySuppressed() {
     // Dec 21 fix: a delayed alert goes out only if DraftKings still has the same bet at a price the rule allows
     const dk = p.test === 'nhl_goalie' ? await dkOdds('hockey', 'nhl', p.event_id) : await dkOdds('football', 'nfl', p.event_id);
     if (p.test === 'nfl_wind') { if (dk?.provider !== 'DraftKings' || Number(dk.cur?.total ?? dk.total_now) !== Number(p.line) || dk.under_real == null || !(dk.under_real >= -125)) { console.log('delayed alert held: line or price changed', p.game); continue; } p.price = dk.under_real; }
-    else { const ml = dk?.provider === 'DraftKings' ? (p.side === 'home' ? dk.ml_home : dk.ml_away) : null; if (ml == null || dec(ml) < dec(p.price) - 0.05) { console.log('delayed alert held: price changed', p.game); continue; } }
+    else { const ml = dk?.provider === 'DraftKings' ? (p.side === 'home' ? dk.ml_home : dk.ml_away) : null; if (ml == null || dec(ml) < dec(p.price) - 0.05) { console.log('delayed alert held: price changed', p.game); continue; }
+      // Dec 21 fix: use today's price (alert + grading) and re-check the -2% Pinnacle guard at it
+      if (p.pin_fair == null || p.pin_fair * dec(ml) - 1 < -0.02) { console.log('delayed alert held: worse than Pinnacle allows', p.game); continue; }
+      p.price = ml; p.pin_ev = Number((p.pin_fair * dec(ml) - 1).toFixed(4)); }
     const why = await windAlert(p);
     if (why == null) { p.bet = true; p.stake_u = 0.5; delete p.bet_suppressed; } else p.bet_suppressed = why;
   }

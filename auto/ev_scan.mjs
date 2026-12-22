@@ -189,7 +189,7 @@ async function pinGames(sport) {
   return [...games.values()];
 }
 // Team-name canon so the same school matches across feeds (SBR, Pinnacle, The Odds API, Kalshi). Aliases found by comparing the feeds' names, Dec 12.
-const ALIAS = [[/^uc (riverside|irvine|davis|san diego|santa barbara)\b/, 'cal $1'], [/^(csu|cal st|cs) (fullerton|northridge|bakersfield|sacramento)\b/, 'cs $2'],
+const ALIAS = [[/^(md|maryland) baltimore county\b/, 'umbc'], [/^uc (riverside|irvine|davis|san diego|santa barbara)\b/, 'cal $1'], [/^(csu|cal st|cs) (fullerton|northridge|bakersfield|sacramento)\b/, 'cs $2'],
   [/^(wisc|wisconsin) (milwaukee|green bay)\b/, '$2'], [/^east tenn st\b/, 'east tennessee st'], [/^nc (wilmington|greensboro|asheville)\b/, 'unc $1'],
   [/^arkansas little rock\b/, 'little rock'], [/^iu indianapolis\b/, 'iu indy'], [/^long island( university)?\b/, 'liu'], [/^illinois chicago\b/, 'uic'],
   [/^miami florida\b/, 'miami fl'], [/^miami ohio\b/, 'miami oh'], [/^loyola (md|maryland)\b/, 'loyola maryland'], [/^umkc\b/, 'kansas city']];
@@ -535,7 +535,7 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
             const sel = mk === 'm' ? `${team} ML` : mk === 's' ? `${team} ${x.line > 0 ? '+' : ''}${x.line}` : `${side === 'over' ? 'Over' : 'Under'} ${x.line}`;
             freshT.push({ pick_id: tid, sport, league: cfg.label, gid: G.gid, sbr_day: day, mk, side, commence_time: G.start, matchup: `${G.away} @ ${G.home}`, home: G.home, away: G.away, selection: sel, line: x.line,
               book: tb, book_name: T.name, oa_key: T.oa, price: x.price, fair_p: Number(x.p.toFixed(4)), ev: Number(x.ev.toFixed(4)), pin_ev: Number(pe.toFixed(4)), line_gap: gap, pin_limit: P?.lim?.[mk] ?? null,
-              status: 'OPEN', pnl: 0, logged_at: new Date().toISOString(), is_shadow: true, engine: 'test-books' });
+              pin_posted: !!P, status: 'OPEN', pnl: 0, logged_at: new Date().toISOString(), is_shadow: true, engine: 'test-books' });
             have.add(tid);
           }
           if (have.has(pick_id) || crossDup(pick_id, G, mk, side)) continue;
@@ -556,7 +556,7 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
               const pq = P ? pinFair(cfg, mk, P, side, xx.line) : null;
               freshX.push({ pick_id: xid, sport, league: cfg.label, gid: G.gid, sbr_day: day, mk, side, commence_time: G.start, matchup: `${G.away} @ ${G.home}`, selection: sel, line: xx.line,
                 book: xb, book_name: MINE[xb], price: xx.price, fair_p: Number(xx.p.toFixed(4)), ev: Number(xx.ev.toFixed(4)), pin_ev: pq == null ? null : Number((pq * dec(xx.price) - 1).toFixed(4)), pin_limit: P?.lim?.[mk] ?? null,
-                status: 'OPEN', pnl: 0, logged_at: new Date().toISOString(), is_shadow: true, engine: 'ev-pass' });
+                pin_posted: !!P, status: 'OPEN', pnl: 0, logged_at: new Date().toISOString(), is_shadow: true, engine: 'ev-pass' });
               have.add(xid);
             }
           }
@@ -1068,6 +1068,8 @@ if (!DRY && pinArchive.length) {
           const snap = { at: nowIso, m: g.m || null, s: g.s || null, t: g.t || null, x: g.x || null, lim: g.lim || {} };
           const e = data.games[g.id];
           if (!e) { data.games[g.id] = { lg: g.lg, home: g.home, away: g.away, start: g.start, open: snap, close: snap, n: 1 }; changed = true; continue; }
+          // Dec 21 fix: a market Pinnacle briefly suspends must not erase its last real line (59 closes were lost this way)
+          if (e.start === g.start && e.close) for (const k of ['m', 's', 't', 'x']) if (!snap[k] && e.close[k]) { snap[k] = e.close[k]; if (snap.lim[k] == null && e.close.lim?.[k] != null) snap.lim = { ...snap.lim, [k]: e.close.lim[k] }; }
           if (e.start !== g.start || !e.close || !same(e.close, snap)) { e.start = g.start; e.close = snap; e.n = (e.n || 0) + 1; changed = true; }
         }
         if (!changed) break;

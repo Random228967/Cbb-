@@ -63,7 +63,7 @@ def fpdata():
     d['rows']=[mk('Fresh Guy'),mk('Stale Guy',priced_at=iso(-200)),mk('Started Guy',commence_time=iso(-15)),mk('Waiting Guy',bet_state='wait',play_now=False,wait_reason='X questionable')]; d['generated_at']=iso(-5); d['alert_error']=None; return d
 with sync_playwright() as pw:
     print('--- normal'); a=App(pw,fp=fpdata()).go(); t=a.txt('#nuPicks'); a.p.screenshot(path='/tmp/t/picks.png',full_page=False)
-    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.18.1')
+    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.19.0')
     cards=a.p.eval_on_selector_all('#nuPicks > article','e=>e.map(x=>x.innerText)')
     c=lambda n: next((x for x in cards if f'Over {140+n}.5' in x),'')
     check('fresh 2.6% college bet is not called moved','moved' not in c(1),c(1)); check('break-even shown','Break-even price: -113' in c(1),c(1))
@@ -98,6 +98,16 @@ with sync_playwright() as pw:
     print('--- +EV off'); a=App(pw,ls="localStorage.setItem('cbb_settings_v8',JSON.stringify({evMode:0,githubRepo:'Random228967/Cbb-'}))",fp=fpdata()).go(); a.tab('nuVFp'); check('props load with +EV off','Fresh Guy' in a.txt('#nuFpBody'),a.txt('#nuFpBody')[:100]); a.close()
     print('--- alert link'); a=App(pw); d=dict(s='Over 142.5',g='A @ B',l='NCAAB',t=iso(300),p=-110,b='fanduel',f=.53,e=2.6,su=1,k='NCAAB_test2_t_over',u='https://evil.example.com/x',ln=142.5,a=[]); h=base64.b64encode(json.dumps(d).encode()).decode().replace('+','-').replace('/','_').rstrip('=')
     a.p.goto('http://127.0.0.1:8124/index.html#nupick='+h); a.p.wait_for_timeout(3500); t=a.txt('#nuSheet'); check('alert sheet updates to skip when line moved','Skip it' in t,t); check('no foreign link',"evil" not in a.p.inner_html('#nuSheet')); a.close()
+    print('--- v10.19 fixes'); a=App(pw); e=evdata(); vo=copy.deepcopy(e['picks'][-6]); vo.update(pick_id='ev_NCAAB_test9_t_over',gid='test9',selection='Over 149.5',status='VOID'); e['picks'].append(vo)
+    for x in e['picks']:
+        if x['pick_id']=='ev_NCAAB_test1_t_over': x['alt']={'draftkings':{'price':-105,'line':141.5,'ev':0},'fanatics':{'price':-120,'line':143.5,'ev':0}}
+    a.files={'ev_ledger.json':json.dumps(e),'live_tests_ledger.json':json.dumps({'picks':[dict(pick_id='nhl_goalie_old',test='nhl_goalie',sport='NHL',selection='Old Goalie ML',game='A @ B',price=-120,bet=True,stake_u=.5,status='WIN',pnl=.8333,commence_time=iso(-9*1440),logged_at=iso(-9*1440))]})}; a.go()
+    pk=a.txt('#nuPicks'); check('voided bet not offered','149.5' not in pk); check('old goalie bet rolls off','Old Goalie' not in pk)
+    a.p.evaluate("nuOpenSheet(nuList.filter(x=>x.key=='ev|NCAAB_test1_t_over')[0])") if a.p.evaluate("typeof nuOpenSheet")=='function' else a.p.locator('.nu-card',has_text='Over 141.5').locator('[data-nu-open]').click()
+    a.p.wait_for_timeout(400); sh=a.txt('#nuSheet'); check('same-line price on other book','DraftKings -105' in sh,sh); check('other line is labelled','at 143.5' in sh,sh)
+    a.p.evaluate("document.querySelectorAll('[data-ev-book]').forEach(x=>{x.removeAttribute('target');x.href='#'})"); a.p.click('[data-ev-book="draftkings"]'); a.p.reload(); a.p.wait_for_timeout(3500)
+    a.p.locator('.nu-card',has_text='Over 141.5').locator('[data-nu-check="placed_at"]').check(); a.p.wait_for_timeout(2500); c=[x[1]['checks'].get('ev|NCAAB_test1_t_over') for x in a.puts if x[0]=='bet_checks.json']; check('tick saves the book tapped, after a reload',c and c[-1]['book']=='draftkings' and c[-1]['price']==-105,c); a.close()
+    d=fpdata(); d['rows'][0]['proj']='<img src=x onerror=window.pwn=1>'; a=App(pw,fp=d).go(); a.tab('nuVFp'); a.p.wait_for_timeout(500); check('data file text cannot run as code',not a.p.evaluate('window.pwn')); a.close()
     print('--- real data, real clock'); a=App(pw); a.files={'ev_ledger.json':open(ROOT+'ev_ledger.json').read(),'ev_pin_ledger.json':open(ROOT+'ev_pin_ledger.json').read()}; a.go(); a.p.screenshot(path='/tmp/t/real.png'); print(a.txt('#nuNote')[:200],'|',a.txt('#nuCount'),'|',a.txt('.nu-rec')[:260].replace('\n',' ')); a.tab('nuVFp'); a.p.screenshot(path='/tmp/t/realfp.png'); print(a.txt('#nuFpRec')[:120].replace('\n',' ')); check('real data no errors',not a.err,a.err)
     ms=a.p.evaluate("(()=>{const t=performance.now();for(let i=0;i<5;i++)document.dispatchEvent(new Event('visibilitychange'));return (performance.now()-t)/5})()"); print('  redraw ms',round(ms,1)); a.close()
 print('\nPASSED',ok,'FAILED',bad)

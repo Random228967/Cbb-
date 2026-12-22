@@ -22,6 +22,7 @@ jobs:
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v5
+        with: { ref: main }   # Dec 21: a queued run used to start on the commit from when it was queued
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: npm install --no-save web-push@3 --silent || echo "web-push install failed (app alerts off)"
@@ -48,6 +49,8 @@ jobs:
           i=0
           while [ $(date +%s) -lt $END ]; do
             if [ $((i % 10)) -eq 0 ]; then F=1; else F=0; fi
+            # Dec 21 fix: run the newest code every pass (Dec 20: a window on 2-hour-old code sent a college spread bet after spreads went paper-only)
+            { git fetch -q --depth=1 origin main && O=$(git rev-parse HEAD) && git reset -q --hard origin/main && { node --check auto/ev_scan.mjs || git reset -q --hard $O; }; } || echo "code refresh failed, using current copy"
             FULL=$F node auto/ev_scan.mjs || echo "pass $i failed, continuing"
             i=$((i+1)); sleep 120
           done

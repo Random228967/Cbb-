@@ -113,7 +113,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     for (const d of Object.keys(led.credits_ref)) if (d < day) delete led.credits_ref[d];
     // Dec 18: from 5 PM ET, games with 'wait' rows can be re-priced from their own allowance even when the other caps are used up
     const LATE_CAP = Number(env.FP_LATE_CAP || 20); led.credits_late = led.credits_late || {}; for (const d of Object.keys(led.credits_late)) if (d < day) delete led.credits_late[d]; led.credits_late[day] ||= 0;
-    const waitGames = new Set(prior.filter((r) => r.bet_state === 'wait').map((r) => r.event_id));
+    const waitGames = new Set(prior.filter((r) => r.bet_state === 'wait' || r.bet_state === 'now').map((r) => r.event_id));
     for (const g of games) {
       const isRef = !EARLY && done.includes(g.id) && refreshedKeep.has(g.id) && Date.now() - (led.fp_refreshed[g.id] || 0) > 20 * 60e3;
       if ((done.includes(g.id) && !isRef) || (EARLY && earlyDone.includes(g.id))) continue;
@@ -235,7 +235,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
         else if (self === 'question') { state = 'wait'; reason = `${r.player} questionable`; }
         else if (!LATE && flagged(r.player)) { state = 'wait'; reason = `${r.player}: injury news (FantasyPros)`; }   // Dec 18: extra pre-5 PM caution from FP news
         // Dec 21 fix: a prop only turns into BET NOW on a price checked in the last 60 min (Dec 20: three alerts went out on 3.5-hour-old prices).
-        else if (!teamQ && (Date.now() - Date.parse(r.priced_at) < 60 * 60e3 || (o && o.bet_state === 'now'))) state = 'now';
+        else if (!teamQ && Date.now() - Date.parse(r.priced_at) < 60 * 60e3) state = 'now';   // Dec 21 (2): rows already 'now' must meet the 60-min rule too (they stayed BET NOW on prices up to 8 h old)
         else if (!teamQ) { state = 'wait'; reason = 'Injuries are clear, but the price has not been re-checked in the last hour'; }
         else if (LATE && r.priced_at >= RUN_START) { state = 'now'; note = `still questionable at 5 PM: ${teamQ}`; }
         else { state = 'wait'; reason = teamQ + (LATE ? ' (price not re-checked this run)' : ''); }
@@ -368,7 +368,8 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     const NOTIFY = read('auto/notify.json', {}), NTFY = env.NTFY_TOPIC || NOTIFY.ntfy_topic;
     led.fp_alerted = led.fp_alerted || {}; for (const d of Object.keys(led.fp_alerted)) if (d < day) delete led.fp_alerted[d];
     const sent = (led.fp_alerted[day] ||= []);
-    const fresh = nowKeys.filter((r) => new Date(r.commence_time) - Date.now() > 10 * 60e3 && !sent.includes(`${r.player}|${r.mk}|${r.side}|${r.line}`) && !sent.includes(`${r.player}|${r.mk}|${r.side}`));
+    const fresh = nowKeys.filter((r) => new Date(r.commence_time) - Date.now() > 10 * 60e3 && !sent.includes(`${r.player}|${r.mk}|${r.side}|${r.line}`) && !sent.includes(`${r.player}|${r.mk}|${r.side}`)
+      && !led.picks.some((p) => p.user_placed && p.event_id === r.event_id && cn(p.player) === cn(r.player) && p.mk === r.mk && p.side === r.side));   // Dec 21 fix: no second alert for a prop already bet when only the line moved
     const hm = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
     let pushed = false;
     const worse = fresh.filter((r) => r.pin && r.pin.ev != null && r.pin.ev < -0.07).length, pinNote = worse ? `, ${worse} priced worse than Pinnacle` : '';

@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+        with: { ref: main }   # Dec 21: a queued run used to start on the commit from when it was queued
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - name: Run
