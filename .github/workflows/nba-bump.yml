@@ -1,0 +1,30 @@
+# Paper only: backup-minutes bump next to FantasyPros. No secrets, no Odds API credits.
+name: NBA bump paper test
+on:
+  schedule:
+    - cron: '55 16,17,20,21,22,23 * * *'
+    - cron: '20 8 * * *'
+  push:
+    paths: ['auto/nba_bump.py', '.github/workflows/nba-bump.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: nba-bump, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - run: python3 auto/nba_bump.py
+      - name: Save
+        run: |
+          git config user.name "nba-bump" && git config user.email "actions@users.noreply.github.com"
+          cp nba_bump.json /tmp/b.json
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/b.json nba_bump.json && git add nba_bump.json
+            git commit -q -m "NBA bump paper test" || exit 0
+            git push -q origin HEAD:main && exit 0; sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
