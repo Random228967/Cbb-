@@ -2068,6 +2068,199 @@
     }
    ],
    "status": "OPEN"
+  },
+  {
+   "pick_id": "ev_NCAAB_an302301_t_under",
+   "league": "NCAAB",
+   "mk": "t",
+   "side": "under",
+   "book": "draftkings",
+   "home": "Michigan State Spartans",
+   "away": "Oakland Golden Grizzlies",
+   "commence_time": "2026-12-22T23:00:00.000Z",
+   "pick_line": 145.5,
+   "pick_price": -108,
+   "logged_at": "2026-12-22T19:34:05.206Z",
+   "alerted_at": "2026-12-22T19:34:24.390Z",
+   "fetched_at": "2026-12-22T19:35:12.299Z",
+   "lag_min": 1,
+   "pin_main": [
+    {
+     "name": "Over",
+     "price": -113,
+     "point": 144
+    },
+    {
+     "name": "Under",
+     "price": -107,
+     "point": 144
+    }
+   ],
+   "pin_ladder": [
+    [
+     "Over",
+     144,
+     -113
+    ],
+    [
+     "Under",
+     144,
+     -107
+    ],
+    [
+     "Over",
+     144,
+     -113
+    ],
+    [
+     "Over",
+     143,
+     -126
+    ],
+    [
+     "Over",
+     143.5,
+     -120
+    ],
+    [
+     "Over",
+     144.5,
+     -109
+    ],
+    [
+     "Over",
+     145,
+     -104
+    ],
+    [
+     "Under",
+     144,
+     -107
+    ],
+    [
+     "Under",
+     143,
+     102
+    ],
+    [
+     "Under",
+     143.5,
+     -103
+    ],
+    [
+     "Under",
+     144.5,
+     -113
+    ],
+    [
+     "Under",
+     145,
+     -119
+    ]
+   ],
+   "fair_mu": 144.28,
+   "ladder": [
+    {
+     "L": 145.5,
+     "price": -108,
+     "bought": 0,
+     "fair_p": 0.5287,
+     "ev": 0.0182,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 146.5,
+     "price": -125,
+     "bought": 1,
+     "fair_p": 0.552,
+     "ev": -0.0064,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 147.5,
+     "price": -135,
+     "bought": 2,
+     "fair_p": 0.5752,
+     "ev": 0.0013,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 148.5,
+     "price": -154,
+     "bought": 3,
+     "fair_p": 0.5981,
+     "ev": -0.0135,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 149.5,
+     "price": -166,
+     "bought": 4,
+     "fair_p": 0.6207,
+     "ev": -0.0054,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 150.5,
+     "price": -188,
+     "bought": 5,
+     "fair_p": 0.6428,
+     "ev": -0.0152,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 151.5,
+     "price": -210,
+     "bought": 6,
+     "fair_p": 0.6645,
+     "ev": -0.019,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 152.5,
+     "price": -230,
+     "bought": 7,
+     "fair_p": 0.6857,
+     "ev": -0.0162,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 153.5,
+     "price": -260,
+     "bought": 8,
+     "fair_p": 0.7063,
+     "ev": -0.0221,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 154.5,
+     "price": -280,
+     "bought": 9,
+     "fair_p": 0.7262,
+     "ev": -0.0144,
+     "pin_p": null,
+     "pin_ev": null
+    },
+    {
+     "L": 155.5,
+     "price": -330,
+     "bought": 10,
+     "fair_p": 0.7454,
+     "ev": -0.0287,
+     "pin_p": null,
+     "pin_ev": null
+    }
+   ],
+   "status": "OPEN"
   }
  ],
  "credits": {
@@ -2076,7 +2269,8 @@
   "2026-12-18": 2,
   "2026-12-19": 2,
   "2026-12-20": 2,
-  "2026-12-21": 2
+  "2026-12-21": 2,
+  "2026-12-22": 2
  },
- "last_run": "2026-12-22T09:11:44.110Z"
+ "last_run": "2026-12-22T19:35:12.299Z"
 }
