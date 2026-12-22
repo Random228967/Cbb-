@@ -80,6 +80,8 @@ Dec 21: NBA props have no measurable edge (J1, prop CLV) -> P3 proposed; Pinnacl
   Dec 21 check: past projections match our last saved pre-game copy on 542 of 681 props (80%), mean change 0.06-0.58; versions are stamped ~11 PM ET, so the rest may be
   late pre-game updates or post-tip edits (unknown). Usable with that caveat. OddsPapi history: 3 books max per call, 3 s apart, no quota use, settled games, since Jan 2026.
   ODDSPAPI_KEY was still empty in the probe on Dec 21 (user told; instructions resent).
+- GAP PAPER TEST live from Dec 22 (auto/gap_test.mjs -> gap_ledger.json, inside fp_tab scans, 0 extra credits, never alerts): logs every 5%+ off-market prop; judge ONLY ev >= 0.08 (S8). Read at 100
+  graded; last_there / last_ev show whether the price was still up at the next look. S2, S4-S7 are closed (FINDINGS Dec 22 overnight).
 - IN PROGRESS OVERNIGHT Dec 21-22 by the interactive session (do NOT duplicate or start OddsPapi jobs in the 4:55 AM run): S2 Jan-Apr prop confirmation, S3 college AGREE backtest
   on OddsPapi history, S4 injury-speed backtest (archived NBA injury PDFs + prop history). User allowed free overnight work, low API credits, no live strategy changes.
 - S1 DONE (see FINDINGS Dec 21 11 PM): BET NOW rule +1.2% [-3.7,+6.2] n=1,039, value vs close -3.2% -> no proven edge. S2 (Jan-Apr confirmation, rules frozen in

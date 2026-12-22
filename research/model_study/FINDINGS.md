@@ -366,3 +366,14 @@ clv_recheck.py numbers, not pin_clv_ev, for those.
 - S1d price-only rule: 241-283, -0.9% [-8.7,+6.4] (n=524), Pinnacle EV claimed +4.7% -> FAIL.
 - S1e: Pinnacle 0.6874 vs US median 0.6873 log loss (n=8,289), diff [-0.0005,+0.0007] -> equally sharp. Answers the pre-registered judge question.
 - Hindsight risk: projections are each day's FINAL version; bets 6-10 h out +4.9%, 1-6 h out about -11%, <1 h +26.9% (n=52): no stable pattern. Post-hoc cuts, not rules.
+
+## Dec 22, 2026 (overnight): S2, S4-S8 (props on OddsPapi history)
+- S2 (Jan-Apr confirmation of BET NOW): n=56, +1.3% [-18,+21]; within 5% n=28, -0.3% -> NOT A PASS; but only DraftKings 48 / FanDuel 144 of 703 games are in the vendor's data, so it is close to no test.
+  By the frozen rule the projection rule is closed as a real-money strategy (S1: n=1,039, value vs close -3.2%).
+- S5 off-market price rule (5%+ vs the other books): snapshots n=968 +9.4% [+4.7,+14.1]; holdout Dec 13-20 n=153 +4.0% [-4.5,+13.8]. Jan-Apr "pass" thrown out (mislabeled FanDuel lines).
+- S6 minute replay (254 games): profit sits in prices that last under a minute (+6.9%); still up after 3 min -2.0% [-5.6,+1.6] n=1,499 -> not bettable by phone alert. FAIL.
+- S7 follow the stubborn book: -12.5% n=545 -> FAIL.  S4 after a teammate is ruled out: n=288, +0.6% [-7.7,+9.1] -> FAIL; half those prices were gone within a minute.
+- S8 big gaps (8%+, same price up 3 min later, edge still 5%+): found n=306 +8.0%; holdout n=167 +6.9% [-5.8,+19.0] -> NOT A PASS (interval includes 0) but same direction; pooled n=473 +7.6% [+0.9,+14.0]
+  (pooled includes the data it was found on). Scan every 1-120 min: +4% to +7%, all but the fastest two intervals include 0. LEAD, paper only.
+- Independent price check (Odds API scans, Dec 13-20): only 9 overlaps; 4 of 4 same-line prices matched. Too few.
+- Other AIs (Gemini Pro, Nemotron 3 Ultra) predicted the S6 failure (phantom/latency) before it was run. Useful red team.
