@@ -53,7 +53,7 @@ jobs:
           for i in 1 2 3 4 5 6 7 8; do
             cp fp_ledger.json /tmp/l.json; [ -f fp_today.json ] && cp fp_today.json /tmp/t.json; [ -f gap_ledger.json ] && cp gap_ledger.json /tmp/g.json
             git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/l.json fp_ledger.json && ([ -f /tmp/t.json ] && cp /tmp/t.json fp_today.json || true) && ([ -f /tmp/g.json ] && cp /tmp/g.json gap_ledger.json || true)
-            git add fp_ledger.json fp_today.json 2>/dev/null; git add gap_ledger.json 2>/dev/null; (git commit -q -m "FantasyPros tab" || exit 0)
+            git add fp_ledger.json; ([ -f fp_today.json ] && git add fp_today.json || true); ([ -f gap_ledger.json ] && git add gap_ledger.json || true); (git commit -q -m "FantasyPros tab" || exit 0)
             git push -q origin HEAD:main && { ok=1; break; }; sleep $((RANDOM % 20 + 5))
           done
           [ $ok = 1 ] || { echo "::error::push to main failed after 8 attempts; this run's results were NOT saved"; exit 1; }
