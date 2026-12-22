@@ -1,0 +1,40 @@
+# RESEARCH ONLY (Dec 21 2026): season-long NBA prop price history (auto/season_props.mjs) -> odds-data branch papi_props/. No bets, no alerts, no Odds API credits.
+name: Season prop history (research)
+on:
+  workflow_dispatch:
+    inputs:
+      from: { description: 'First game day (YYYY-MM-DD)', required: true, default: '2026-10-20' }
+      to: { description: 'Last game day', required: true, default: '2026-12-20' }
+      season: { description: 'FantasyPros season year', required: false, default: '2026' }
+permissions:
+  contents: write
+concurrency: { group: season-props, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main, path: app }
+      - uses: actions/checkout@v5
+        with: { ref: odds-data, path: od, fetch-depth: 1 }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Collect
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
+          FROM: ${{ inputs.from }}
+          TO: ${{ inputs.to }}
+          SEASON: ${{ inputs.season }}
+          MAX_MIN: '10'
+          NODE_OPTIONS: --max-old-space-size=11000
+        run: |
+          cd od; git config user.name "season-props"; git config user.email "actions@users.noreply.github.com"; cd ..
+          END=$(( $(date +%s) + 335 * 60 )); bad=0
+          while [ $(date +%s) -lt $END ]; do
+            echo 1 > /tmp/left; node app/auto/season_props.mjs || bad=$((bad+1))
+            ( cd od; git add papi_props; git commit -q -m "season props: $(ls papi_props/*.gz 2>/dev/null | wc -l) games" || true
+              for i in 1 2 3 4 5 6; do git pull -q --rebase origin odds-data && git push -q origin HEAD:odds-data && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done )
+            [ "$(cat /tmp/left)" = 0 ] && break; [ $bad -ge 4 ] && exit 1
+          done

@@ -538,3 +538,13 @@ Day tally: R1 9 + J1 1 + J2 1 + J3 4 + J4 2 + J5 1 + J7 2 = 20 looks. Running ~1
 After a 24+ minute NBA player is newly ruled OUT, DraftKings/FanDuel/Fanatics teammate props stay behind other books long enough to bet. Primary rule R3 (Over
 at our book when another book's line is 1+ higher at first look), secondary R2 (2%+ better than the median of 3+ books, same line). Measured by ev15 (our
 price vs the market ~15 min later). Dead if mean R3 ev15 <= +1% after 20 events. 2 variants counted (tally ~150).
+
+## Dec 21, 2026 (night): S1 season-long BET NOW backtest, rules written BEFORE any season prices were scored
+Data: OddsPapi price history (DK, FD, Fanatics, MGM, Caesars, BetRivers, Pinnacle), FantasyPros past daily projections, ESPN box scores. auto/season_props.mjs.
+- S1a PRIMARY: the live rule as is (line 3+, 35%+ model edge at DK/FD/Fanatics, 20%+ gap, 20+ min, 4+ books), first qualifying look from 10 h to 30 min before tip, one bet per
+  player+stat+side, games Oct 20 - Dec 12 only (Dec 13+ was already used to pick the rule). PASS = ROI 90% interval by game above 0. FAIL = ROI <= 0 or fewer wins than break-even.
+- S1b: same with our price within 2% / 5% / 7% of the market's fair price. S1c: does the projection add anything to the market price (blend weight w, log loss)?
+- S1d: price-only rule, no projections: our price 2%+ better than the no-vig median of 3+ other books at the same line and time, and 2%+ better than Pinnacle.
+- S1e: which prop judge is sharper at the close, Pinnacle or the US median (log loss)?
+- Any new rule found here must be confirmed on Jan-Apr 2026 (untouched) before it is proposed. Caveats: projections may include late updates (80% matched our saved copies);
+  history shows posted prices, not whether a bet would be accepted. 7 looks counted (tally ~157).
