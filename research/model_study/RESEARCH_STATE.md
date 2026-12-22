@@ -88,6 +88,8 @@ Dec 22: credit caps cut (4,356 left); fp-tab save bug fixed (3 runs lost); NFL w
 - Dec 22 step 5b: NO strategy change proposed (no group n >= 30 beats the current rule on holdout CLV). Advice: attempt bets within ~5 min (fill 12/12 vs 25/34 later).
 
 ## Open threads (pick up here)
+00. L1b (pre-registered Dec 22): evening (17+ ET) AGREE-size gaps still up at 5 min, episodes from Dec 22 on, power no-vig MLs; read at n >= 30 (~Jan 2-5) with gap_life.py
+    (+ the L1 snippet in EXPLORATION_LOG). L1 itself: no latency edge for phone alerts (bettable gaps +0.4% [-1.0,+1.8] n=61).
 0b. ALT-LINE PAPER TEST: auto/alt_test.mjs + alt-test.yml -> alt_ledger.json (<= 6 credits/day). Dec 15 repairs: skips FanDuel/
    Fanatics NCAAB (Odds API has no alt markets there; DK only), polls ev_ledger every 3 min in long windows (was fetched 45-80 min
    late), logs lag_min. KILL RULE (pre-registered): after 20 picks WITH lag_min <= 10 and main-rung edge >= 2% at fetch, median

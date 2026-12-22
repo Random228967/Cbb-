@@ -408,3 +408,6 @@ CREDITS used Dec 21: ~178 normal + 3,990 history pull. This run: 0.
   through its life only 26 of 62. Confirmed ones under the live rule: n=10, +1.1% [-2.6,+4.8]. Moneylines also use proportional no-vig, which flatters underdogs ~2 pts.
 - Real alerts are the better evidence: 27 verified, true-close CLV -1.5%. AGREE stays paused. OddsPapi college history must not be used for price availability.
 - The same frozen-price risk applies to the S8 prop lead (vendor data too): judge it only on the live gap test.
+- L1 BOOK-SPEED MAP (user's pick, same day): 92 AGREE-size gaps in 8 days of our own ticks. Gaps still up 5 min after appearing (bettable by phone): n=61, CLV +0.4% [-1.0,+1.8];
+  later half -0.8%. Slow books are not leaving money on the table at this size: the gaps that last are no better than the ones that vanish. Morning FanDuel gaps last longest
+  (median 15 min) and did worst (-2.2%, n=21). Evening +2.4% (n=20) is a post-hoc cut -> pre-registered L1b, read at n >= 30 new episodes (~Jan 2-5).

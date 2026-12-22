@@ -688,3 +688,16 @@ AI critiques logged in FINDINGS. Looks today: 3 + 4 split checks. Running tally 
   through its life only 26 of 62. Confirmed ones under the live rule: n=10, +1.1% [-2.6,+4.8]. Moneylines also use proportional no-vig, which flatters underdogs ~2 pts.
 - Real alerts are the better evidence: 27 verified, true-close CLV -1.5%. AGREE stays paused. OddsPapi college history must not be used for price availability.
 - The same frozen-price risk applies to the S8 prop lead (vendor data too): judge it only on the live gap test.
+
+### L1 BOOK-SPEED MAP (Dec 22, user chose it; written BEFORE computing). Data: our tick collector (odds-data ticks/, SBR Dec 14-15 + Action Network Dec 18 on), 0 credits.
+Question: where do AGREE-size gaps (book >= 2% vs Pinnacle no-vig, >= 1% vs other US median, gap_life.py definitions) stay up long enough to bet by phone, and are THOSE
+prices still good vs Pinnacle's last pre-tip price? Bettable = the gap is still open 5 minutes after it first appears (delay fixed now, 3 min shown for reference).
+Cells = book (DK/FD/Fanatics) x league x market (m/s/t) x ET hour band (<12, 12-17, 17+). Explore = games before Dec 20, check = Dec 20 on.
+A cell is a LEAD only if: n >= 30 bettable episodes in each half, mean CLV of bettable episodes > 0 in both, and the check-half 90% interval above 0. Expect noise:
+~54 cells. Report the whole map (survival at 3/5/10 min, median life) regardless. Fanatics prices on SBR flicker and were 1/49 really offered: Fanatics cells are flagged, not leads.
+L1 RESULT (Dec 22): only 92 AGREE-size gaps Dec 14-21 (FanDuel 71, DK 16, Fanatics 5) -> no cell reaches n >= 30 per half; the pre-registered cell test CANNOT be judged.
+Coarse map: 79% still up at 3 min, 58% at 6, 32% at 15 (median 6.5 min). Bettable (up at 5 min) n=61 CLV +0.4% [-1.0,+1.8]; gone within 5 min +0.4% (n=31): surviving gaps are NOT worse,
+but not good either. By half: explore +1.6% (n=32), check -0.8% (n=29). Morning (<12 ET) gaps last longest at FanDuel (median 15 min) and are the worst (-2.2%, n=21); evening 17+
++2.4% [+0.9,+4.0] n=20 (post-hoc, 1 of ~12 cuts; Dec 19 R1 time-of-day cut flipped). ML CLV here is proportional no-vig (flatters dogs). VERDICT: no latency edge for phone alerts at AGREE size.
+PRE-REGISTERED (free, ticks keep collecting): L1b = bettable gaps first seen 17:00 ET or later, episodes from Dec 22 on only, POWER no-vig for MLs. Read at n >= 30 (~Jan 2-5).
+PASS = mean CLV > 0 with 90% interval above 0 -> then a paper alert test. Otherwise time-of-day is closed for good. Tally ~232.
