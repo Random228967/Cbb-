@@ -289,11 +289,16 @@
    "temp": 55,
    "venue": "Arrowhead Stadium",
    "logged_at": "2026-12-21T19:15:39.947Z",
-   "status": "OPEN",
-   "pnl": 0,
+   "status": "LOSS",
+   "pnl": -1,
    "stake_u": 0.5,
    "alerted_at": "2026-12-21T19:15:40.575Z",
-   "bet": true
+   "bet": true,
+   "score": "23-20",
+   "result_total": 43,
+   "close_total": 37.5,
+   "clv_pts": -1,
+   "graded_at": "2026-12-22T08:56:41.776Z"
   },
   {
    "pick_id": "nhl_goalie_401892979",
@@ -312,14 +317,18 @@
    "backup_goalie": "Jordan Binnington (10 of 37 starts)",
    "other_goalie": "Jacob Markstrom (22 of 36 starts)",
    "logged_at": "2026-12-21T19:15:41.211Z",
-   "status": "OPEN",
-   "pnl": 0,
+   "status": "LOSS",
+   "pnl": -1,
    "stake_u": 0.5,
    "alerted_at": "2026-12-21T19:15:41.349Z",
-   "bet": true
+   "bet": true,
+   "score": "7-5",
+   "close_price": -225,
+   "clv_ev": -0.0319,
+   "graded_at": "2026-12-22T08:56:41.844Z"
   }
  ],
- "updated_at": "2026-12-22T02:16:07.602Z",
+ "updated_at": "2026-12-22T08:56:42.004Z",
  "wind_obs": {
   "401873127": {
    "game": "Atlanta Falcons @ Washington Commanders",
@@ -542,7 +551,16 @@
      "temp": 55,
      "dk_total": null
     }
-   ]
+   ],
+   "obs": {
+    "src": "open-meteo past_days",
+    "wind": 15.5,
+    "gust": 44.7,
+    "temp": 55.7,
+    "at": "2026-12-22T08:56:42.004Z"
+   },
+   "final_total": 43,
+   "dk_close_total": 37.5
   }
  }
 }
