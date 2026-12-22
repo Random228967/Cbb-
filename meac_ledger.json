@@ -1,0 +1,432 @@
+{
+ "schema": "meac_v1",
+ "games": {
+  "401925635": {
+   "id": "401925635",
+   "date": "2026-12-22T20:00Z",
+   "hid": "256",
+   "aid": "2154",
+   "home": "James Madison",
+   "away": "Coppin State",
+   "neutral": false,
+   "league": false,
+   "status": "pre",
+   "own": {
+    "margin": 21.9,
+    "total": 135.2
+   },
+   "own_at": "2026-12-22T03:03:23Z",
+   "flags": []
+  },
+  "401925844": {
+   "id": "401925844",
+   "date": "2026-12-22T21:00Z",
+   "hid": "2335",
+   "aid": "2379",
+   "home": "Liberty",
+   "away": "Maryland Eastern Shore",
+   "neutral": false,
+   "league": false,
+   "status": "pre",
+   "own": {
+    "margin": 25.0,
+    "total": 129.0
+   },
+   "own_at": "2026-12-22T03:03:23Z",
+   "flags": [
+    "Maryland Eastern Shore: Bobby Gardner (28 min a game) missed the last game"
+   ]
+  },
+  "401921823": {
+   "id": "401921823",
+   "date": "2026-12-22T21:00Z",
+   "hid": "2579",
+   "aid": "2428",
+   "home": "South Carolina",
+   "away": "North Carolina Central",
+   "neutral": false,
+   "league": false,
+   "status": "pre",
+   "own": {
+    "margin": 25.7,
+    "total": 133.1
+   },
+   "own_at": "2026-12-22T03:03:23Z",
+   "flags": []
+  },
+  "401925903": {
+   "id": "401925903",
+   "date": "2026-12-22T23:00Z",
+   "hid": "2182",
+   "aid": "2450",
+   "home": "Drexel",
+   "away": "Norfolk State",
+   "neutral": false,
+   "league": false,
+   "status": "pre",
+   "own": {
+    "margin": 12.9,
+    "total": 138.3
+   },
+   "own_at": "2026-12-22T03:03:23Z",
+   "flags": [
+    "Norfolk State: Jordan Skyers (33 min a game) missed the last game",
+    "Norfolk State: Jahki Gupton (22 min a game) missed the last game",
+    "Norfolk State: Dramane Camara (21 min a game) missed the last game"
+   ]
+  },
+  "401920208": {
+   "id": "401920208",
+   "date": "2026-12-23T00:00Z",
+   "hid": "2670",
+   "aid": "2415",
+   "home": "VCU",
+   "away": "Morgan State",
+   "neutral": false,
+   "league": false,
+   "status": "pre",
+   "own": {
+    "margin": 35.5,
+    "total": 150.2
+   },
+   "own_at": "2026-12-22T03:03:23Z",
+   "flags": [
+    "Morgan State: John Awoke (24 min a game) missed the last 4 games"
+   ]
+  }
+ },
+ "picks": [],
+ "note": "PAPER TEST: MEAC specialist. Our own line vs DraftKings and Pinnacle. Never bets, never alerts.",
+ "lineups": {
+  "47": {
+   "games": 6,
+   "last": "2026-12-22T00:00Z",
+   "missing": [
+    {
+     "name": "Alex Cotton",
+     "mpg": 25.5,
+     "missed": 4
+    }
+   ],
+   "top": [
+    {
+     "name": "Cedric Taylor III",
+     "mpg": 33.5
+    },
+    {
+     "name": "Cam Gillus",
+     "mpg": 29.7
+    },
+    {
+     "name": "Ose Okojie",
+     "mpg": 22.5
+    },
+    {
+     "name": "Josiah Lawson",
+     "mpg": 22.5
+    },
+    {
+     "name": "James Brown",
+     "mpg": 21.8
+    }
+   ]
+  },
+  "2154": {
+   "games": 6,
+   "last": "2026-12-19T19:00Z",
+   "missing": [],
+   "top": [
+    {
+     "name": "Brendan Johnson",
+     "mpg": 36.7
+    },
+    {
+     "name": "Camaren Sparrow",
+     "mpg": 30.0
+    },
+    {
+     "name": "Tafara Gapare",
+     "mpg": 28.5
+    },
+    {
+     "name": "Hussain Williams",
+     "mpg": 25.8
+    },
+    {
+     "name": "Baasil Saunders",
+     "mpg": 24.8
+    },
+    {
+     "name": "Jamari Piercy",
+     "mpg": 23.0
+    }
+   ]
+  },
+  "2415": {
+   "games": 6,
+   "last": "2026-12-19T20:00Z",
+   "missing": [
+    {
+     "name": "John Awoke",
+     "mpg": 23.5,
+     "missed": 4
+    }
+   ],
+   "top": [
+    {
+     "name": "Keith Richard",
+     "mpg": 32.8
+    },
+    {
+     "name": "Trent Edwards",
+     "mpg": 31.8
+    },
+    {
+     "name": "Alfred Worrell Jr.",
+     "mpg": 27.8
+    },
+    {
+     "name": "Jeremiah Kwarteng",
+     "mpg": 23.3
+    },
+    {
+     "name": "Ibrahima Traore",
+     "mpg": 22.8
+    },
+    {
+     "name": "Khali Horton",
+     "mpg": 22.0
+    }
+   ]
+  },
+  "2379": {
+   "games": 6,
+   "last": "2026-12-19T19:00Z",
+   "missing": [
+    {
+     "name": "Bobby Gardner",
+     "mpg": 27.5,
+     "missed": 1
+    }
+   ],
+   "top": [
+    {
+     "name": "Victor Ezeh",
+     "mpg": 28.8
+    },
+    {
+     "name": "Isaiah Griffin",
+     "mpg": 28.0
+    },
+    {
+     "name": "Saadiq Moore",
+     "mpg": 27.7
+    },
+    {
+     "name": "Lucius Gibson-Savadel",
+     "mpg": 23.7
+    },
+    {
+     "name": "Levi Beckwith",
+     "mpg": 20.2
+    }
+   ]
+  },
+  "2169": {
+   "games": 6,
+   "last": "2026-12-19T18:00Z",
+   "missing": [],
+   "top": [
+    {
+     "name": "Joshua Obiora",
+     "mpg": 32.8
+    },
+    {
+     "name": "Anthony Parker",
+     "mpg": 31.8
+    },
+    {
+     "name": "Nasir Muhammad",
+     "mpg": 29.7
+    },
+    {
+     "name": "Isaiah Sullivan",
+     "mpg": 26.0
+    },
+    {
+     "name": "Perry Smith Jr.",
+     "mpg": 24.0
+    }
+   ]
+  },
+  "2450": {
+   "games": 6,
+   "last": "2026-12-19T00:00Z",
+   "missing": [
+    {
+     "name": "Jordan Skyers",
+     "mpg": 33.2,
+     "missed": 1
+    },
+    {
+     "name": "Jahki Gupton",
+     "mpg": 21.6,
+     "missed": 1
+    },
+    {
+     "name": "Dramane Camara",
+     "mpg": 20.8,
+     "missed": 1
+    }
+   ],
+   "top": [
+    {
+     "name": "Bahsil Laster",
+     "mpg": 32.2
+    },
+    {
+     "name": "Chris Walker",
+     "mpg": 30.2
+    },
+    {
+     "name": "Justin Jones",
+     "mpg": 23.8
+    }
+   ]
+  },
+  "2428": {
+   "games": 6,
+   "last": "2026-12-16T00:00Z",
+   "missing": [],
+   "top": [
+    {
+     "name": "Tyler Mason",
+     "mpg": 30.0
+    },
+    {
+     "name": "Cristian Sanon",
+     "mpg": 28.5
+    },
+    {
+     "name": "Duor Duor",
+     "mpg": 27.2
+    },
+    {
+     "name": "Trey Brown",
+     "mpg": 21.5
+    }
+   ]
+  },
+  "2569": {
+   "games": 6,
+   "last": "2026-12-22T00:00Z",
+   "missing": [],
+   "top": [
+    {
+     "name": "Mitchell Taylor",
+     "mpg": 24.8
+    },
+    {
+     "name": "DeShaun Jackson Jr.",
+     "mpg": 22.7
+    },
+    {
+     "name": "Noah Treadwell",
+     "mpg": 21.8
+    }
+   ]
+  }
+ },
+ "news": {
+  "47": [],
+  "2154": [],
+  "2415": [],
+  "2379": [],
+  "2169": [
+   {
+    "title": "Men\u2019s Basketball Returns to Host Delaware State on December 29 - Rutgers University Athletics",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPLVFuUVpZejhBMzRWN09id1lMS0dpd3otRlp6QmVrcjQySjFjUi1NOXBheEg3S3prMEFETkhiRVdNY3MxeFpWZ1Y4TGU5NW82YVhaQXphVjNmY3N4d2RvcklTY0dCUmNBeHh0UVZVQ0JqemwyUkxuNXRBU3ZhMXdpTXExVDlSU09aMU5DWGFhcVdHN1hFQkFybm9UaGY1a1cwMXNyQmhXSkJJbG85QWpCSEJMT0JhX0dOd2pOdg?oc=5",
+    "at": "Mon, 21 Dec 2026"
+   },
+   {
+    "title": "UConn men\u2019s basketball sees another starter injured in 97-54 rout of Delaware State - Hartford Courant",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZU5VVDUtbUd0TmdkcXpqZ3F1YWhHWGJNRWtpSG92RTNQaXlhbk1rSUFiWTJ3VHZZQlp1NFhnMnNUbmJhVUlSM0ZEcUJyZWxVbTNlMkJPcFdKR0xUZ0syQUNrbDdDVzZhdUktWkUzNHdTaXhaOS1EUWZFMEoyVmsycmFSN2k0d01TbmVFZkxFVFRhNHFaVExObjYyc29tS3B5bENrYzFkVzlpRndPUmJxSlljMzBlcl9STGc?oc=5",
+    "at": "Wed, 16 Dec 2026"
+   },
+   {
+    "title": "Men\u2019s Basketball: UConn center Na\u2019jai Hines injures right leg in win over Delaware State - UConn Daily Campus",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOHNXSnJVUjRrSFZkM2JOYVZYdGZxQ3RtUDNVRUd4U0VGdVRxX0ZoV1ZmMlYxNklJblhRSXMyZFdPeGxBZEo1REdYTTJqenJtRUJnYkthV3pvN3dPUm1heXhuNjJNZVhxNTdjcWE1UWxCYy13cjBETWVVLUJNaDU3eV85Z21qY19yVDd2NkRNMEY1UlBSUkhBMlRuUkU4LWJGWlA2WDU2eHJPUjNJa25VTTJYc2stUXJNcDVrM1lR?oc=5",
+    "at": "Wed, 16 Dec 2026"
+   }
+  ],
+  "2450": [],
+  "2428": [],
+  "2569": [
+   {
+    "title": "Erik Martin returns to Hope Coliseum as South Carolina State head coach - The Dominion Post",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQWERzZURya2hIM1R3MDNlOHJ1OFlhVXhHaW90WnBIalJORXUwY0pYbVVSMlViY0dmNy1qei1DV1lVeDV1LU5VNTQzZFZLMkpmRUZiTnlDeVJKOFY0UHdzTVAzWW1JNVNtTFdHTVNVR25CTURXZXFkcHRLbDhzVFVONTBYazVDeU05X1JpYjJGR18ycXA1cTM0RmFOaXR1YlB1ZVk2NHdHNXZYQ2JzQjVRVEV3?oc=5",
+    "at": "Sun, 20 Dec 2026"
+   }
+  ]
+ },
+ "ratings": [
+  {
+   "id": "47",
+   "team": "Howard",
+   "rating": -4.9,
+   "games": 14
+  },
+  {
+   "id": "2569",
+   "team": "South Carolina State",
+   "rating": -12.5,
+   "games": 13
+  },
+  {
+   "id": "2154",
+   "team": "Coppin State",
+   "rating": -12.6,
+   "games": 15
+  },
+  {
+   "id": "2428",
+   "team": "NC Central",
+   "rating": -13.2,
+   "games": 14
+  },
+  {
+   "id": "2450",
+   "team": "Norfolk State",
+   "rating": -13.5,
+   "games": 16
+  },
+  {
+   "id": "2169",
+   "team": "Delaware State",
+   "rating": -13.6,
+   "games": 14
+  },
+  {
+   "id": "2379",
+   "team": "Maryland Eastern Shore",
+   "rating": -18.6,
+   "games": 16
+  },
+  {
+   "id": "2415",
+   "team": "Morgan State",
+   "rating": -19.7,
+   "games": 13
+  }
+ ],
+ "record": {
+  "w": 0,
+  "l": 0,
+  "units": 0,
+  "n_clv": 0,
+  "propose": false
+ },
+ "updated_at": "2026-12-22T03:03:23Z",
+ "through": "20261220",
+ "n_games": 2650
+}
