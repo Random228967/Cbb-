@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T15:19:57.958Z",
+ "updated_at": "2026-12-22T15:53:13.976Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3777,6 +3777,19 @@
    "matchup": "Binghamton Bearcats @ Syracuse Orange",
    "commence_time": "2026-12-22T21:00:00.000Z",
    "pick_id": "ev_NCAAB_an298483_t_under"
+  },
+  "ev|NCAAB_an298515_t_under": {
+   "placed_at": "2026-12-22T15:53:12.524Z",
+   "updated_at": "2026-12-22T15:53:12.524Z",
+   "missing_at": null,
+   "selection": "Under 150.5",
+   "book": "fanduel",
+   "price": -110,
+   "line": 150.5,
+   "league": "NCAAB",
+   "matchup": "American Eagles @ Pennsylvania Quakers",
+   "commence_time": "2026-12-22T23:00:00.000Z",
+   "pick_id": "ev_NCAAB_an298515_t_under"
   }
  }
 }
