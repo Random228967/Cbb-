@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T19:35:01.127Z",
+ "updated_at": "2026-12-22T20:09:40.962Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3803,6 +3803,19 @@
    "matchup": "Oakland Golden Grizzlies @ Michigan State Spartans",
    "commence_time": "2026-12-22T23:00:00.000Z",
    "pick_id": "ev_NCAAB_an302301_t_under"
+  },
+  "ev|NCAAB_an298473_t_over": {
+   "placed_at": "2026-12-22T20:09:39.581Z",
+   "updated_at": "2026-12-22T20:09:39.581Z",
+   "missing_at": null,
+   "selection": "Over 146.5",
+   "book": "fanduel",
+   "price": -110,
+   "line": 146.5,
+   "league": "NCAAB",
+   "matchup": "Presbyterian Blue Hose @ Wake Forest Demon Deacons",
+   "commence_time": "2026-12-22T21:00:00.000Z",
+   "pick_id": "ev_NCAAB_an298473_t_over"
   }
  }
 }
