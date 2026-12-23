@@ -1,0 +1,28 @@
+# Watchdog (user yes, Dec 23 2026): one alert when a job stops or an alert was not delivered. Rules in auto/health.mjs. 0 Odds API credits.
+name: Watchdog
+on:
+  schedule:
+    - cron: '6,36 * * * *'
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: health, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm install --no-save web-push@3 --silent || echo "web-push install failed (app alerts off)"
+      - env: { ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}", GITHUB_TOKEN: "${{ github.token }}" }
+        run: node auto/health.mjs
+      - if: always()
+        run: |
+          [ -f health.json ] || exit 0; git config user.name "watchdog" && git config user.email "actions@users.noreply.github.com"; cp health.json /tmp/h.json
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/h.json health.json && git add health.json; git diff --cached --quiet && exit 0
+            git commit -q -m "Watchdog" && git push -q origin HEAD:main && exit 0; sleep $((RANDOM % 10 + 3))
+          done
+          exit 1

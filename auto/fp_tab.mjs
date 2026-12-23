@@ -25,6 +25,7 @@ const LOG_EDGE = 0.10, LOG_GAP = 0.20, LOG_MIN = 20, LOG_PER_DAY = 15, DAY_CAP =
 const NFL_POS = { QB: 'player_pass_yds', RB: 'player_rush_yds', WR: 'player_reception_yds', TE: 'player_reception_yds' };
 const NFL_MKT = { player_pass_yds: ['passing', 'YDS', 'Pass yds'], player_rush_yds: ['rushing', 'YDS', 'Rush yds'], player_reception_yds: ['receiving', 'YDS', 'Rec yds'] };
 const NFL_DEPTH = { QB: 24, RB: 36, WR: 48, TE: 18 };   // only players the analysts rank inside this (starters / real roles)
+const PROPS_HALF = (() => { try { return JSON.parse(fs.readFileSync('auto/notify.json', 'utf8')).nba_props_stake !== 'full'; } catch (e) { return true; } })();
 const PRICE_GATE = -0.02;   // Dec 21 (user-approved): BET NOW only if our price is no worse than 2% below the US books' no-vig market price
 const NFL_TOP = 10, NFL_MOVE = 3, NFL_REL = 0.15, NFL_PER_DAY = 20, NFL_DAY_CAP = Number(env.FP_NFL_DAY_CAP || 6);   // Dec 21: 15 -> 6 (credit budget; 2 graded NFL props so far)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -291,7 +292,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
       if (reason) r.wait_reason = reason; else delete r.wait_reason;
       if (note) r.bet_note = note; else delete r.bet_note;
       if (state === 'now') {
-        r.stake = '$30'; r.stake_u = 1;   // Dec 21 (user): a full bet is $30
+        r.stake = PROPS_HALF ? '$15' : '$30'; r.stake_u = PROPS_HALF ? 0.5 : 1;   // Dec 21 (user): a full bet is $30. Dec 23 (user yes): NBA props are half bets until they beat the closing line
         if (r.bumped) { r.stake = '$15'; r.stake_u = 0.5; r.bet_note = `${r.bet_note ? r.bet_note + '. ' : ''}Half bet: my backup bump is in this number (${r.bumped.join(', ')} out)`; }
         r.bet_now_at = (o && o.bet_now_at) || new Date().toISOString();
         if (r.priced_at >= RUN_START) r.checked_live = `${hm} ET: ${BNAME[r.mine.book]} ${r.mine.price > 0 ? '+' : ''}${r.mine.price}`;
