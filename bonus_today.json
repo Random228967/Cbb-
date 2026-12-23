@@ -1,7 +1,7 @@
 {
  "day": "2026-12-23",
  "until": "2026-12-23",
- "note": "Turn the boost on before placing. DraftKings prices checked about 5:05 PM ET; FanDuel price seen 2:02 PM ET.",
+ "note": "NBA parlay rechecked 5:50 PM ET: still a bet. FanDuel price seen 2:02 PM ET. Turn the boost on before placing.",
  "footer": "St. John's: skip at -8.5 or worse than -115. NBA parlay: skip if DraftKings shows less than +105 before the boost.",
  "tokens": [
   {
@@ -27,7 +27,7 @@
   {
    "id": "dknba50-1223",
    "order": 2,
-   "title": "DraftKings NBA 50% SGP(x) Boost",
+   "title": "DraftKings NBA 50% SGP(x) Boost: BET, rechecked 5:50 PM",
    "status": "open",
    "type": "parlay",
    "stake": "$30 ($50 max)",
@@ -46,11 +46,11 @@
     },
     {
      "text": "Bucks +19.5",
-     "price": "-265",
+     "price": "-260",
      "link": "https://sportsbook.draftkings.com/?outcomes=0HC87796494P1950_1"
     }
    ],
-   "est_odds": "about +122 or a little lower",
+   "est_odds": "about +123 or a little lower",
    "win": "about 46%",
    "why": "",
    "steps": []
