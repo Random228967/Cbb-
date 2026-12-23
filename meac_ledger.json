@@ -186,7 +186,7 @@
    "away": "Norfolk State",
    "neutral": false,
    "league": false,
-   "status": "live",
+   "status": "final",
    "own": {
     "margin": 13.0,
     "total": 138.3
@@ -231,6 +231,12 @@
     "spread": -7,
     "total": 140,
     "at": "2026-12-22T20:59:58.156Z"
+   },
+   "hs": 77,
+   "as": 73,
+   "close": {
+    "spread": -6.5,
+    "total": 140.5
    }
   },
   "401920208": {
@@ -242,7 +248,7 @@
    "away": "Morgan State",
    "neutral": false,
    "league": false,
-   "status": "live",
+   "status": "final",
    "own": {
     "margin": 35.6,
     "total": 150.3
@@ -285,6 +291,12 @@
     "spread": -35.5,
     "total": 156,
     "at": "2026-12-22T23:15:30.984Z"
+   },
+   "hs": 100,
+   "as": 71,
+   "close": {
+    "spread": -35.5,
+    "total": 158.5
    }
   }
  },
@@ -311,11 +323,11 @@
      "mpg": 29.7
     },
     {
-     "name": "Josiah Lawson",
+     "name": "Ose Okojie",
      "mpg": 22.5
     },
     {
-     "name": "Ose Okojie",
+     "name": "Josiah Lawson",
      "mpg": 22.5
     },
     {
@@ -357,38 +369,30 @@
   },
   "2415": {
    "games": 6,
-   "last": "2026-12-19T20:00Z",
+   "last": "2026-12-23T00:00Z",
    "missing": [
     {
-     "name": "John Awoke",
-     "mpg": 23.5,
-     "missed": 4
+     "name": "Ibrahima Traore",
+     "mpg": 24.8,
+     "missed": 1
     }
    ],
    "top": [
     {
      "name": "Keith Richard",
-     "mpg": 32.8
+     "mpg": 32.3
     },
     {
      "name": "Trent Edwards",
-     "mpg": 31.8
+     "mpg": 30.0
     },
     {
      "name": "Alfred Worrell Jr.",
-     "mpg": 27.8
+     "mpg": 29.5
     },
     {
      "name": "Jeremiah Kwarteng",
-     "mpg": 23.3
-    },
-    {
-     "name": "Ibrahima Traore",
-     "mpg": 22.8
-    },
-    {
-     "name": "Khali Horton",
-     "mpg": 22.0
+     "mpg": 24.3
     }
    ]
   },
@@ -452,36 +456,28 @@
   },
   "2450": {
    "games": 6,
-   "last": "2026-12-19T00:00Z",
-   "missing": [
-    {
-     "name": "Jordan Skyers",
-     "mpg": 33.2,
-     "missed": 1
-    },
-    {
-     "name": "Jahki Gupton",
-     "mpg": 21.6,
-     "missed": 1
-    },
-    {
-     "name": "Dramane Camara",
-     "mpg": 20.8,
-     "missed": 1
-    }
-   ],
+   "last": "2026-12-22T23:00Z",
+   "missing": [],
    "top": [
     {
+     "name": "Jordan Skyers",
+     "mpg": 34.0
+    },
+    {
      "name": "Bahsil Laster",
-     "mpg": 32.2
+     "mpg": 32.3
     },
     {
      "name": "Chris Walker",
-     "mpg": 30.2
+     "mpg": 29.5
+    },
+    {
+     "name": "Jahki Gupton",
+     "mpg": 24.0
     },
     {
      "name": "Justin Jones",
-     "mpg": 23.8
+     "mpg": 23.5
     }
    ]
   },
@@ -597,7 +593,7 @@
   "n_clv": 0,
   "propose": false
  },
- "updated_at": "2026-12-23T00:19:08Z",
+ "updated_at": "2026-12-23T04:00:27Z",
  "through": "20261221",
- "n_games": 2693
+ "n_games": 2738
 }
