@@ -1,10 +1,9 @@
 # Paper tests
 
-Updates itself. Last update 2026-12-23T19:06Z. No test here places a bet. Contest ideas are private and not listed.
+Updates itself. Last update 2026-12-23T19:49Z. No test here places a bet. Contest ideas are private and not listed.
 
 ## Running
 
-- **College totals committee** (since Dec 23): Several of our own numbers vote on men's totals about 10 AM on game day. Private: ask Claude for the record.
 - **Women's model** (since Dec 22): Our number against DraftKings and FanDuel, locked the morning of the game, 3+ points off. 2-2, line moved +0.2 pts our way. 4 of 100 graded.
 - **Women's opening lines** (since Dec 23): Same model at the first number posted, if it lasts 5 minutes. No results yet. 0 of 100 graded.
 - **Women's stars sitting out** (since Dec 23): Bet against a team when news says a star is out before tip. No results yet. 0 of 100 graded.
@@ -18,6 +17,7 @@ Updates itself. Last update 2026-12-23T19:06Z. No test here places a bet. Contes
 
 ## Real money, still being judged
 
+- **Morning totals** (since Dec 23): Men's college totals, $15, checked 9:30 to 11:30 AM ET. No results yet. 0 of 100 graded.
 - **ARGON** (since Dec 22): Your uploaded method, its own tab and stakes. No results yet. 0 of 100 graded.
 - **NBA backup bump** (since Dec 22): Role players when a regular is out, half stake. 2 graded. 2 of 100 graded.
 - **NFL wind unders** (since Dec 13): Half bets at 10+ mph wind. 0-1.

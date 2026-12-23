@@ -1,18 +1,10 @@
 {
  "schema": "paper_tests_v1",
- "updated_at": "2026-12-23T19:06Z",
+ "updated_at": "2026-12-23T19:49Z",
  "groups": [
   {
    "title": "Running",
    "tests": [
-    {
-     "name": "College totals committee",
-     "what": "Several of our own numbers vote on men's totals about 10 AM on game day. Private: ask Claude for the record",
-     "now": "",
-     "since": "Dec 23",
-     "n": null,
-     "need": null
-    },
     {
      "name": "Women's model",
      "what": "Our number against DraftKings and FanDuel, locked the morning of the game, 3+ points off",
@@ -98,6 +90,14 @@
   {
    "title": "Real money, still being judged",
    "tests": [
+    {
+     "name": "Morning totals",
+     "what": "Men's college totals, $15, checked 9:30 to 11:30 AM ET",
+     "now": "No results yet",
+     "since": "Dec 23",
+     "n": 0,
+     "need": 100
+    },
     {
      "name": "ARGON",
      "what": "Your uploaded method, its own tab and stakes",

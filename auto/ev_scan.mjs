@@ -642,7 +642,13 @@ for (const [ck, e] of Object.entries(placedChecks)) {
   const m = e && e.placed_at && ck.match(/^ev\|([A-Z0-9]+)_([^_]+)_(s|m|t|x)_(home|away|draw|over|under)$/);
   if (m) takeSide({ league: m[1], gid: m[2], mk: m[3], side: m[4] });
 }
-const otherSideTaken = (x) => { const t = taken.get(gameKey(x)); return !!t && [...t].some((sd) => sd !== x.side); };
+// Dec 23: a Morning totals bet (morning_ledger.json) also counts, so this scanner can never alert the other side of it. Nothing else here reads that file.
+let morningBets = [];
+if (!DRY) try { morningBets = ((await readFile('morning_ledger.json')).data.picks || []).filter((m) => m.bet && m.status === 'OPEN' && (placedChecks['morning|' + m.id]?.placed_at || !placedChecks['morning|' + m.id]?.missing_at)); } catch (e) { /* no file yet */ }
+const mTok = (n) => new Set(String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/'/g, '').replace(/\b(state|saint)\b/g, 'st').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean));
+const mSame = (a, b) => { const A = mTok(a), B = mTok(b), n = [...A].filter((w) => B.has(w)).length; return n / Math.max(1, new Set([...A, ...B]).size) >= 0.5; };
+const morningOther = (x) => x.league === 'NCAAB' && x.mk === 't' && morningBets.some((m) => { if (m.side === x.side || Math.abs(new Date(m.commence_time) - new Date(x.commence_time)) > 3 * 3600e3) return false; const [aw, hm] = String(x.matchup || '').split(' @ '), h = x.home || hm, v = x.away || aw; return (mSame(m.home, h) && mSame(m.away, v)) || (mSame(m.home, v) && mSame(m.away, h)); });
+const otherSideTaken = (x) => { const t = taken.get(gameKey(x)); return (!!t && [...t].some((sd) => sd !== x.side)) || morningOther(x); };
 // PINNACLE-LED bets (added Dec 12, from the results so far): Pinnacle says 5%+ but the other US books haven't moved yet. That is the classic
 // stale line. Of the Pinnacle picks graded so far, 5 of 6 beat the US books' closing line (avg +5%), and on Dec 12 the US books moved to
 // Pinnacle's number on 20 of 22 such picks within hours. Extra guards because only one method agrees: DraftKings/FanDuel only (checked live,

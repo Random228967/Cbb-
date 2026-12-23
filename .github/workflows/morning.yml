@@ -1,0 +1,31 @@
+# Morning college totals (user yes, Dec 23 2026): live half bets, alerts to the app. Never places a bet. Rules are at the top of auto/morning.mjs.
+name: Morning totals
+on:
+  schedule:
+    - cron: '32,41,50,59 13 * 3,4 *'            # daylight time
+    - cron: '8,20,32,41,50,59 14 * 11,12,1-4 *' # 9:32 AM ET on, several tries because GitHub runs late
+    - cron: '8,20 15 * 11,12,1-4 *'
+    - cron: '47 4,9 * 11,12,1-4 *'              # grade
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: morning, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm install --no-save web-push@3 --silent || echo "web-push install failed (app alerts off)"
+      - env: { ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}", GITHUB_TOKEN: "${{ github.token }}" }
+        run: node auto/morning.mjs
+      - if: always()
+        run: |
+          git config user.name "morning" && git config user.email "actions@users.noreply.github.com"; cp morning_ledger.json /tmp/m.json || exit 0
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/m.json morning_ledger.json && git add morning_ledger.json; git diff --cached --quiet && exit 0
+            git commit -q -m "Morning totals" && git push -q origin HEAD:main && exit 0; sleep $((RANDOM % 12 + 4))
+          done
+          echo "::error::morning totals not saved"; exit 1
