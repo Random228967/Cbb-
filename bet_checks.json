@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-23T18:29:05.363Z",
+ "updated_at": "2026-12-23T23:15:57.983Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3850,6 +3850,40 @@
    },
    "stake_u": 1,
    "stake_usd": 30
+  },
+  "fp|27f9cdb61e3a6efa81053e42f017fbf4|Nickeil Alexander-Walker|Under|23.5|player_points": {
+   "placed_at": "2026-12-23T23:15:56.567Z",
+   "updated_at": "2026-12-23T23:15:56.567Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "27f9cdb61e3a6efa81053e42f017fbf4",
+    "game": "Detroit Pistons @ Atlanta Hawks",
+    "commence_time": "2026-12-24T00:10:00Z",
+    "player": "Nickeil Alexander-Walker",
+    "team": "ATL",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 23.5,
+    "side": "Under",
+    "proj": 18,
+    "edge": 0.487,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -113,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399640994%232414919507_13L42648Q1-246698947Q20",
+     "edge": 0.487
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -113,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399640994%232414919507_13L42648Q1-246698947Q20"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 15
   }
  }
 }
