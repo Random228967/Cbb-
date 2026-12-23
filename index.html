@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.23.2">
+<html lang="en" data-build="v10.24.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.23.2</title>
+  <title>CBB Deep Edge Engine — Build v10.24.0</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -152,20 +152,21 @@
     body.nu-on #nu { display: flex; }
     #nu { min-height: 100vh; flex-direction: column; background: #0E1116; color: #E9EDF2; font-family: Inter, -apple-system, system-ui, sans-serif; max-width: 560px; margin: 0 auto; }
     #nu * { box-sizing: border-box; }
-    .nu-hd { padding: calc(16px + env(safe-area-inset-top)) 20px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .nu-brand { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+    .nu-hd { padding: calc(14px + env(safe-area-inset-top)) 16px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .nu-brand { white-space: nowrap; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
     small { font-size: 16.33px; }   /* browser default <small> (13.33px) +3 points */
     button { font-size: 16.33px; }   /* browser default button text (13.33px) +3 points; class rules still win */
     .nu-sub { font-size: 16px; color: #9AA4B2; }
-    .nu-btn { height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #2A313C; background: #171B22; color: #E9EDF2; font-weight: 600; font-size: 14px; font-family: inherit; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+    .nu-btn { height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #2A313C; background: #171B22; color: #E9EDF2; font-weight: 600; font-size: 14px; font-family: inherit; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; flex: none; white-space: nowrap; }
     .nu-btn:disabled { opacity: .6; }
-    .nu-rec { margin: 0 20px; padding: 14px 16px; border-radius: 16px; background: #171B22; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .nu-rec { margin: 0 16px; padding: 14px 16px; border-radius: 16px; background: #171B22; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .nu-k { font-size: 15px; color: #9AA4B2; }
     .nu-v { font-size: 22px; font-weight: 700; }
     .nu-pos { color: #3DDC84; } .nu-neg { color: #FF7A6B; }
-    .nu-sec { padding: 20px 20px 8px; display: flex; align-items: baseline; justify-content: space-between; }
-    .nu-sec h2 { margin: 0; font-size: 18px; font-weight: 700; }
-    .nu-list { padding: 0 20px 100px; display: flex; flex-direction: column; gap: 10px; }
+    .nu-sec { padding: 8px 16px 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .nu-sec .nu-sub { font-size: 15px; text-align: right; }
+    .nu-sec h2 { margin: 0; white-space: nowrap; font-size: 20px; letter-spacing: -0.01em; font-weight: 700; }
+    .nu-list { padding: 0 16px 24px; display: flex; flex-direction: column; gap: 10px; }
     .nu-card { background: #171B22; border-radius: 16px; padding: 14px 16px; border: 1px solid #2A313C; }
     .nu-card.bet { border-color: #23413A; }
     .nu-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 15px; color: #9AA4B2; }
@@ -173,8 +174,8 @@
     .nu-tag.bet { background: #173A2B; color: #3DDC84; } .nu-tag.lean { background: #1E2A3A; color: #7DB8FF; }
     .nu-pick { margin-top: 6px; font-size: 20px; font-weight: 700; }
     .nu-game { font-size: 16px; color: #9AA4B2; }
-    .nu-row { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .nu-price { font-size: 14px; } .nu-price b { color: #E9EDF2; } .nu-price span { color: #9AA4B2; }
+    .nu-row { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .nu-price { flex: 1 0 116px; font-size: 14px; line-height: 1.35; color: #9AA4B2; } .nu-price b { color: #E9EDF2; font-size: 19px; } .nu-price i { display: block; font-style: normal; }
     .nu-go { height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #3DDC84; color: #08140D; font-weight: 700; font-size: 15px; font-family: inherit; cursor: pointer; white-space: nowrap; }
     .nu-go.soft { background: #232A35; color: #E9EDF2; font-weight: 600; }
     .nu-placed { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: #AEB6C2; cursor: pointer; user-select: none; }
@@ -184,21 +185,24 @@
     /* v10.18: cards with one box (props) only make room beside the heading; the rest uses the full width. Headings wrap instead of squeezing to one word per line. */
     .nu-card:has(.nu-corner) > .nu-meta { flex-wrap: wrap; justify-content: flex-start; }
     .nu-card:has(.nu-corner) { padding-right: 16px; }
-    .nu-card:has(.nu-corner2) > .nu-meta, .nu-card:has(.nu-corner2) > .nu-pick, .nu-card:has(.nu-corner2) > .nu-game { margin-right: 136px; }
+    .nu-card:has(.nu-corner2) > .nu-meta, .nu-card:has(.nu-corner2) > .nu-pick, .nu-card:has(.nu-corner2) > .nu-game { margin-right: 148px; }
     .nu-card:has(.nu-corner2) > .nu-meta { min-height: 34px; align-content: flex-start; }
     .nu-card:has(.nu-corner2) > .nu-game { min-height: 26px; }
-    .nu-card:has(.nu-corner):not(:has(.nu-corner2)) > .nu-meta { margin-right: 134px; min-height: 44px; align-content: flex-start; }
-    .nu-corner { position: absolute !important; top: 10px !important; right: 12px !important; width: 128px; margin: 0 !important; padding: 6px 8px; border-radius: 10px; background: #0E1116; border: 1px solid #2A313C; font-size: 12px !important; line-height: 1.25; z-index: 2; }
-    .nu-corner input { width: 16px; height: 16px; }
-    .nu-corner.nu-corner2 { top: 58px !important; }
+    .nu-card:has(.nu-corner):not(:has(.nu-corner2)) > .nu-meta { margin-right: 148px; min-height: 42px; align-content: flex-start; }
+    .nu-corner { position: absolute !important; top: 10px !important; right: 12px !important; width: 142px; min-height: 40px; margin: 0 !important; padding: 6px 8px; border-radius: 10px; background: #0E1116; border: 1px solid #2A313C; font-size: 12px !important; line-height: 1.25; z-index: 2; }
+    .nu-corner input { width: 18px; height: 18px; flex: none; }
+    .nu-corner.nu-corner2 { top: 56px !important; }
     .nu-card.done { border-color: #2A313C; }
     .nu-empty { text-align: center; color: #9AA4B2; padding: 36px 12px; font-size: 14px; line-height: 1.5; }
     .nu-card.nu-checked { opacity: .45; filter: grayscale(1); }      /* ticked "placed" or "line wasn't there": whole bet grayed out */
-    .nu-nav { position: fixed; left: 0; right: 0; bottom: 0; height: calc(68px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: #0E1116; border-top: 1px solid #1F252E; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); z-index: 20; }
-    .nu-nav button { background: none; border: 0; padding: 0; color: #9AA4B2; font-weight: 500; font-size: 14px; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
+    .nu-nav { position: fixed; left: 0; right: 0; bottom: 0; height: calc(68px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: #0E1116; border-top: 1px solid #1F252E; padding-left: max(4px, calc((100% - 560px) / 2)); padding-right: max(4px, calc((100% - 560px) / 2)); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); z-index: 20; }
+    .nu-nav button { background: none; border: 0; padding: 0; color: #9AA4B2; font-weight: 500; font-size: 13px; letter-spacing: -0.01em; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
     .nu-nav button.on { color: #3DDC84; font-weight: 700; }
+    .nu-nav svg { box-sizing: content-box !important; padding: 3px 13px; border-radius: 14px; }
+    .nu-nav button.on svg { background: #173A2B; }
     .nu-view { display: none; } .nu-view.on { display: block; }
-    .nu-group { margin: 0 20px 18px; }
+    .nu-group { margin: 0 16px 24px; }
+    .nu-box + h3 { margin-top: 20px !important; }
     .nu-group h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: #9AA4B2; }
     .nu-box { background: #171B22; border-radius: 16px; overflow: hidden; }
     .nu-li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; min-height: 52px; border-bottom: 1px solid #222832; font-size: 15px; width: 100%; background: none; border-left: 0; border-right: 0; border-top: 0; color: #E9EDF2; font-family: inherit; text-align: left; }
@@ -210,7 +214,8 @@
     .nu-chip { height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid #2A313C; background: #0E1116; color: #9AA4B2; font-weight: 600; font-size: 16px; font-family: inherit; cursor: pointer; }
     .nu-chip.on { border-color: #3DDC84; background: #173A2B; color: #3DDC84; }
     .nu-shade { position: fixed; inset: 0; background: rgba(5, 7, 10, .6); z-index: 40; display: none; }
-    .nu-sheet { position: fixed; left: 0; right: 0; bottom: 0; max-width: 560px; margin: 0 auto; background: #171B22; border-radius: 24px 24px 0 0; padding: 12px 20px calc(24px + env(safe-area-inset-bottom)); z-index: 41; display: none; flex-direction: column; gap: 14px; }
+    .nu-sheet { position: fixed; left: 0; right: 0; bottom: 0; max-width: 560px; margin: 0 auto; background: #171B22; border-radius: 24px 24px 0 0; padding: 12px 20px calc(24px + env(safe-area-inset-bottom)); z-index: 41; display: none; flex-direction: column; gap: 14px; max-height: calc(100vh - 24px - env(safe-area-inset-top)); overflow-y: auto; overscroll-behavior: contain; }
+    .nu-sheet > * { flex-shrink: 0; }
     .nu-open .nu-shade { display: block; } .nu-open .nu-sheet { display: flex; }
     .nu-grab { align-self: center; width: 40px; height: 5px; border-radius: 3px; background: #3A4250; }
     .nu-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -220,6 +225,31 @@
     .nu-also { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; font-size: 16px; color: #9AA4B2; }
     .nu-also a { color: #7DB8FF; text-decoration: none; }
     .nu-fine { font-size: 14px; color: #7C8796; text-align: center; line-height: 1.4; }
+    /* v10.24: shared pieces */
+    .nu-tag.gold { background: #3A3214; color: #FFD166; } .nu-tag.wait { background: #3A2A18; color: #FFB86B; } .nu-tag.bad { background: #3A1C1C; color: #FF8A8A; }
+    .nu-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; font-size: 15px; color: #9AA4B2; }
+    .nu-warn { margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: #2B2218; color: #FFB86B; font-size: 15px; line-height: 1.4; }
+    .nu-h { margin: 20px 0 8px; font-size: 17px; font-weight: 700; }
+    .nu-facts { margin: 10px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; font-size: 15px; line-height: 1.4; }
+    .nu-facts dt { color: #9AA4B2; } .nu-facts dd { margin: 0; text-align: right; }
+    .nu-big.alt { background: #232A35; color: #E9EDF2; }
+    .nu-seg { display: grid; grid-template-columns: repeat(4, auto); gap: 4px; margin: 0 16px 4px; padding: 4px; border-radius: 14px; background: #171B22; }
+    .nu-seg button { min-height: 40px; padding: 0 4px; border: 0; border-radius: 10px; background: none; color: #9AA4B2; font-size: 15px; font-weight: 600; font-family: inherit; white-space: nowrap; }
+    .nu-seg button.on { background: #173A2B; color: #3DDC84; }
+    .nu-res > span { min-width: 0; } .nu-res small { display: block; font-size: 15px; font-weight: 400; margin-top: 2px; }
+    .nu-res > b { flex: none; text-align: right; white-space: nowrap; font-size: 16px; }
+    .nu-tog { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 50px; height: 30px; margin: 0; border-radius: 15px; background: #3A4250; cursor: pointer; transition: background .18s ease; }
+    .nu-tog::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .18s ease; }
+    .nu-tog:checked { background: #2BB86A; } .nu-tog:checked::after { transform: translateX(20px); }
+    #nu summary { display: flex; align-items: center; gap: 10px; min-height: 44px; list-style: none; }
+    #nu summary::-webkit-details-marker { display: none; }
+    #nu summary::before { content: ''; flex: none; width: 7px; height: 7px; margin: 0 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s ease; }
+    #nu details[open] > summary::before { transform: rotate(45deg); }
+    #nu :focus-visible { outline: 2px solid #7DB8FF; outline-offset: 2px; }
+    @media (max-width: 359px) { .nu-sec { flex-wrap: wrap; gap: 0 12px; } .nu-btn { padding: 0 12px; } .nu-nav button { font-size: 11.5px; } .nu-row .nu-go { flex: 1 0 auto; } .nu-seg button { font-size: 13.5px; } }
+    .nu-open .nu-sheet { animation: nuUp .22s cubic-bezier(.2, .8, .2, 1); }
+    @keyframes nuUp { from { transform: translateY(40px); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { #nu *, #nu *::before, #nu *::after { animation: none !important; transition: none !important; } }
     #nuBack { display: inline-flex; position: fixed; right: 12px; bottom: 12px; z-index: 50; }
     body.nu-on #nuBack { display: none !important; }
   </style>
@@ -232,9 +262,9 @@
       <button type="button" class="nu-btn" id="nuRefresh" aria-label="Scan now"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><span id="nuRefLbl">Scan now</span></button>
       <button type="button" class="nu-btn" id="nuUpdTop" aria-label="Update app" style="padding:0 12px;display:none"><span id="nuUpdTopLbl">Update</span></button>
     </header>
-    <button type="button" id="nuUpdBar" style="display:none;margin:0 20px 12px;width:calc(100% - 40px);height:44px;border-radius:12px;border:1px solid #23413A;background:#173A2B;color:#3DDC84;font:600 14px Inter,sans-serif;cursor:pointer">New version ready · tap to update</button>
-    <div id="nuNote" role="status" aria-live="polite" style="display:none;margin:0 20px 12px;padding:10px 12px;border-radius:12px;border:1px solid #5A4A22;background:#2A2312;color:#FFC857;font-size:15px;line-height:1.4"></div>
-    <div id="nuErrBar" role="alert" style="display:none;margin:0 20px 12px;padding:10px 12px;border-radius:12px;border:1px solid #5A2A2A;background:#2A1515;color:#FF8A8A;font-size:15px;line-height:1.35"></div>
+    <button type="button" id="nuUpdBar" style="display:none;margin:0 16px 12px;width:calc(100% - 32px);height:44px;border-radius:12px;border:1px solid #23413A;background:#173A2B;color:#3DDC84;font:600 14px Inter,sans-serif;cursor:pointer">New version ready · tap to update</button>
+    <div id="nuNote" role="status" aria-live="polite" style="display:none;margin:0 16px 12px;padding:10px 12px;border-radius:12px;border:1px solid #5A4A22;background:#2A2312;color:#FFC857;font-size:15px;line-height:1.4"></div>
+    <div id="nuErrBar" role="alert" style="display:none;margin:0 16px 12px;padding:10px 12px;border-radius:12px;border:1px solid #5A2A2A;background:#2A1515;color:#FF8A8A;font-size:15px;line-height:1.35"></div>
     <section class="nu-view on" id="nuVWbb">
       <div class="nu-sec"><h2>Women's basketball</h2><span class="nu-sub" id="nuWbbUpd"></span></div>
       <div id="nuWbb" style="padding:0 16px"><div class="nu-sub" style="font-size:15px">Loading…</div></div>
@@ -249,29 +279,30 @@
         <div><div class="nu-k">Beat close</div><div class="nu-v" id="nuClv">—</div></div>
         <div class="nu-sub" id="nuTestLine" style="grid-column:1/-1;font-size:15px">300-pick test</div>
       </div>
-      <div id="nuMeac" style="margin:18px 20px 100px"></div>
+      <div id="nuMeac" style="margin:18px 16px 100px"></div>
     </section>
     <section class="nu-view" id="nuVResults">
-      <div class="nu-sec" style="padding-top:4px"><h2>Results</h2></div>
+      <div class="nu-sec"><h2>Results</h2></div>
       <div id="nuResults"></div>
     </section>
     <section class="nu-view" id="nuVFp">
-      <div class="nu-sec" style="padding-top:4px"><h2>FantasyPros</h2></div>
-      <div class="nu-sub" style="padding:0 20px 10px;font-size:15px">FantasyPros projections next to the books' prop lines. NBA props marked BET NOW alert your phone; WAIT means an injury question is still open, or the price is more than 2% worse than the market's fair price. NFL props are a test: never a bet, never an alert. No edge is proven yet on these props.</div>
+      <div class="nu-sec"><h2>FantasyPros</h2></div>
+      <div class="nu-sub" style="padding:0 16px 10px;font-size:15px">No edge is proven yet on these props.
+        <details><summary>What the labels mean</summary>FantasyPros projections next to the books' prop lines. NBA props marked BET NOW alert your phone; WAIT means an injury question is still open, or the price is more than 2% worse than the market's fair price. NFL props are a test: never a bet, never an alert.</details></div>
       <div class="nu-card" style="margin:0 16px 12px"><div class="nu-meta"><span>Props record</span><span id="nuFpUpd"></span></div><div id="nuFpRec" class="nu-sub" style="margin-top:6px">Loading…</div></div>
-      <div class="nu-chips" id="nuFpTabs" style="padding:0 16px 8px"><button type="button" class="nu-chip on" data-fp="gaps">NBA props</button><button type="button" class="nu-chip" data-fp="nfl">NFL props</button><button type="button" class="nu-chip" data-fp="news">News</button><button type="button" class="nu-chip" data-fp="inj">Injuries</button></div>
+      <div class="nu-seg" id="nuFpTabs"><button type="button" class="on" data-fp="gaps">NBA props</button><button type="button" data-fp="nfl">NFL props</button><button type="button" data-fp="news">News</button><button type="button" data-fp="inj">Injuries</button></div>
       <div id="nuFpBody" style="padding:0 16px"></div>
       <div style="height:90px"></div>
     </section>
     <section class="nu-view" id="nuVBonus">
-      <div class="nu-sec" style="padding-top:4px"><h2>Bonuses</h2><span class="nu-sub" id="nuBonusDay"></span></div>
+      <div class="nu-sec"><h2>Bonuses</h2><span class="nu-sub" id="nuBonusDay"></span></div>
       <div id="nuBoost" style="padding:0 16px"></div>
-      <div class="nu-sub" style="padding:0 20px 10px;font-size:15px" id="nuBonusNote">Loading…</div>
+      <div class="nu-sub" style="padding:0 16px 10px;font-size:15px" id="nuBonusNote">Loading…</div>
       <div id="nuBonusBody" style="padding:0 16px"></div>
       <div style="height:90px"></div>
     </section>
     <section class="nu-view" id="nuVSettings">
-      <div class="nu-sec" style="padding-top:4px"><h2>Settings</h2></div>
+      <div class="nu-sec"><h2>Settings</h2></div>
       <div class="nu-group"><h3>App alerts</h3><div class="nu-box">
         <div class="nu-li" style="display:block"><div>Alerts that open this app</div><div class="nu-sub" id="nuPushState" style="margin-top:6px;font-size:15px">Tap the button, allow notifications, then copy the code and send it to Claude.</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn btn-primary" id="nuPushOn">Turn on app alerts</button><button type="button" class="btn btn-ghost" id="nuPushCopy" style="display:none">Copy code</button></div>
@@ -279,8 +310,8 @@
       </div></div>
       <div class="nu-group"><h3>Betting</h3><div class="nu-box">
         <label class="nu-li">Unit size<span style="display:flex;align-items:center;gap:4px;color:#9AA4B2">$<input class="nu-in" id="nuUnit" inputmode="decimal" aria-label="Unit size in dollars"></span></label>
-        <label class="nu-li">All-sports +EV picks<input type="checkbox" id="nuEv" style="width:22px;height:22px;accent-color:#3DDC84"></label>
-        <label class="nu-li">Pop up new bets<input type="checkbox" id="nuPop" style="width:22px;height:22px;accent-color:#3DDC84"></label>
+        <label class="nu-li">All-sports +EV picks<input type="checkbox" id="nuEv" class="nu-tog"></label>
+        <label class="nu-li">Pop up new bets<input type="checkbox" id="nuPop" class="nu-tog"></label>
       </div></div>
       <div class="nu-group"><h3>Connections</h3><div class="nu-box" id="nuConn"></div></div>
       <div class="nu-group"><h3>App</h3><div class="nu-box">
@@ -311,7 +342,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.23.2</span>
+        <span class="badge-build" id="buildBadge">v10.24.0</span>
       </div>
     </div>
   </header>
@@ -387,7 +418,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.23.2';
+      var BUILD_VERSION = 'v10.24.0';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1019,10 +1050,10 @@
       function nuBetAdvice(x) {
         if (x.started) return '<div class="nu-sub" style="margin-top:4px;color:#FF8A8A;font-weight:600">This game has started. Don\'t bet it.</div>';
         var h = '';
-        if (x.moved) h = '<div class="nu-sub" style="margin-top:4px;color:#FFB86B">' + (x.edgeNow == null || x.edgeNow < 0.01 ? '<b>Skip it.</b> The market moved against this bet, so the edge is gone' + (x.edgeNow == null || x.edgeNow <= -0.1 ? '' : ' (now ' + (x.edgeNow * 100).toFixed(1) + '%)') + '. It stays logged and graded at the signal price.' : 'The line moved; edge is down to about ' + (x.edgeNow * 100).toFixed(1) + '%.') + '</div>';
+        if (x.moved) h = '<div class="nu-warn">' + (x.edgeNow == null || x.edgeNow < 0.01 ? '<b>Skip it.</b> The market moved against this bet, so the edge is gone' + (x.edgeNow == null || x.edgeNow <= -0.1 ? '' : ' (now ' + (x.edgeNow * 100).toFixed(1) + '%)') + '. It stays logged and graded at the signal price.' : 'The line moved; edge is down to about ' + (x.edgeNow * 100).toFixed(1) + '%.') + '</div>';
         if (x.beP > 0 && x.beP < 1 && !(x.moved && (x.edgeNow == null || x.edgeNow < 0.01))) h += '<div class="nu-sub" style="margin-top:4px">Break-even price: <b style="color:#E9EDF2">' + nuAm(x.beP) + '</b>. Skip it if your book shows that or worse, or a different line.</div>';
         var t = new Date(x.betAt || 0).getTime(), m = isFinite(t) && t > 0 ? Math.round((Date.now() - t) / 60000) : null;
-        if (m != null && m >= 15 && !x.moved) h += '<div class="nu-sub" style="margin-top:4px;color:#FFB86B">Sent ' + (m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min') + ' ago. Fewer than half of these lines last 15 minutes, so check the number first.</div>';
+        if (m != null && m >= 15 && !x.moved) h += '<div class="nu-warn">Sent ' + (m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min') + ' ago. Fewer than half of these lines last 15 minutes, so check the number first.</div>';
         return h;
       }
       // v10.18: things that can cost a bet are said out loud at the top of the app instead of failing silently.
@@ -1143,15 +1174,15 @@
             '<div class="nu-pick">' + esc(x.pick) + '</div><div class="nu-game">' + esc(x.game) + '</div>' +
             (x.found ? '<div class="nu-sub" style="margin-top:4px">' + (x.betAt && x.betAt !== x.found ? 'Bet signal ' + esc(nuAgo(x.betAt)) + ' · first found ' + clock(x.found) : 'Found ' + esc(nuAgo(x.found))) +
               (x.verified ? ' · line confirmed live at ' + esc(nuBookName(x.book)) : '') + '</div>' : '') +
-            (live && x.unchecked ? '<div class="nu-sub" style="margin-top:4px;color:#FFB86B">Not checked live. Bet only if ' + esc(nuBookName(x.book)) + ' still shows this line.</div>' : '') +
-            (x.gapWarn ? '<div class="nu-sub" style="margin-top:4px;color:#FFB86B">' + esc(x.gapWarn) + '.</div>' : '') +
+            (live && x.unchecked ? '<div class="nu-warn">Not checked live. Bet only if ' + esc(nuBookName(x.book)) + ' still shows this line.</div>' : '') +
+            (x.gapWarn ? '<div class="nu-warn">' + esc(x.gapWarn) + '.</div>' : '') +
             (!live && x.clvPin !== null && x.clvPin !== undefined ? '<div class="nu-sub" style="margin-top:4px">vs Pinnacle\'s closing price: <b class="' + (x.clvPin > 0 ? 'nu-pos' : 'nu-neg') + '">' + fmtSigned(x.clvPin * 100, '%', 1) + '</b> ' + (x.clvPin > 0 ? '(you beat the close)' : '(the close was better)') + '</div>' : '') +
             (x.pending ? '<div class="nu-sub" style="margin-top:4px">From your alert · syncing the full details…</div>' : '') +
             (x.small ? '<div class="nu-sub" style="margin-top:4px;color:#FFD166">' + (x.note ? 'Small bet (½ unit): ' + esc(x.note) + '. A tracked rule, not a scanner edge.' : 'Small bet (½ unit): Pinnacle hasn\'t posted this game, so only the other books priced it. Tracked separately.') + '</div>' : '') +
             (x.pinLed ? '<div class="nu-sub" style="margin-top:4px">Pinnacle-led: Pinnacle moved and the other US books haven\'t caught up yet. Checked live at the book. Tracked separately.</div>' : '') +
             (live && !placedAt && !missingAt ? nuBetAdvice(x) : '') +
             (live && x.moved && placedAt ? '<div class="nu-sub" style="margin-top:4px">The line moved after you bet. That\'s normal: don\'t hedge or bet the other side.</div>' : '') +
-            '<div class="nu-row"><div class="nu-price"><b>' + fmtOdds(x.price) + '</b> <span>' + esc(nuBookName(x.book)) + ' · ' + (x.est ? 'est. ' : '') + 'edge ' + Number(x.edge).toFixed(1) + '%</span></div>' +
+            '<div class="nu-row"><div class="nu-price"><b>' + fmtOdds(x.price) + '</b> <span>' + esc(nuBookName(x.book)) + '<i>' + (x.est ? 'est. ' : '') + 'edge ' + Number(x.edge).toFixed(1) + '%</i></span></div>' +
             (live ? '<button type="button" class="nu-go' + (placedAt || missingAt || x.moved ? ' soft' : '') + '" data-nu-open="' + list + ':' + i + '">' + (placedAt ? 'Bet more' : 'Make ' + nuBetWord(x.stakeU)) + (x.small && Math.abs(nuStakeU(x.stakeU) - 0.5) > 1e-9 ? ' <span style="background:#FFD166;color:#1A1300;border-radius:999px;padding:1px 7px;font-size:14px;font-weight:700;margin-left:4px;vertical-align:1px">½u</span>' : '') + '</button>' : '') + '</div>' +
             (list === 'ev' ? '<label class="nu-placed nu-corner"><input type="checkbox" data-nu-check="placed_at" data-nu-key="' + esc(x.key) + '"' + (placedAt ? ' checked' : '') + '> ' + (placedAt ? 'Placed ' + clock(placedAt) : 'I placed this bet') + '</label>' +
               '<label class="nu-placed nu-corner nu-corner2" style="margin-top:6px"><input type="checkbox" data-nu-check="missing_at" data-nu-key="' + esc(x.key) + '"' + (missingAt ? ' checked' : '') + '> ' + (missingAt ? 'Line wasn\'t there · ' + clock(missingAt) + (nuNoLine(ck, x.betAt) ? ' · not counted' : '') : 'Line wasn\'t there') + '</label>' : '') + '</article>';
@@ -1270,7 +1301,7 @@
       function nuFpAge(r) {
         var t = new Date(r.priced_at).getTime(); if (!isFinite(t)) return '';
         var m = Math.max(0, Math.round((Date.now() - t) / 60000)), old = m >= 60;
-        return '<div class="nu-sub" style="margin-top:4px' + (old ? ';color:#FFB86B;font-weight:600' : '') + '">' + (old ? '⚠ Price is ' : 'Price checked ') + (m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min old') + (old ? '. Check it at the book before betting.' : '') + '</div>';
+        return '<div class="' + (old ? 'nu-warn" style="font-weight:600' : 'nu-sub" style="margin-top:4px') + '">' + (old ? '⚠ Price is ' : 'Price checked ') + (m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min old') + (old ? '. Check it at the book before betting.' : '') + '</div>';
       }
       // v10.19: taps survive a reload (iPhone can close the app while you are in the sportsbook). Kept 24 h on this phone.
       var nuTaps = {}; try { nuTaps = JSON.parse(localStorage.getItem('nu_taps') || '{}') || {}; } catch (e) {}
@@ -1307,7 +1338,7 @@
           var href = x.link || NU_HOME[k] || '#';
           out += '<a class="nu-big" style="flex:1;margin:0;min-height:48px;height:auto;padding:8px 4px;font-size:15px;text-align:center" data-fp-book="' + k + '" data-fp-k="' + esc(nuFpKey(r)) + '" href="' + esc(safeHref(href)) + '" target="_blank" rel="noopener noreferrer">' + esc(nuBookName(k)) + ' ' + fmtOdds(x.price) + '</a>';
         });
-        return out ? '<div style="display:flex;gap:8px">' + out + '</div>' : '';
+        return out ? '<div style="display:flex;gap:8px;margin-top:8px">' + out + '</div>' : '';
       }
       // FantasyPros stake: stake_u from the feed, else the card's "$10" text divided by the unit, else 1 unit
       function nuFpStakeU(r) {
@@ -1459,19 +1490,23 @@
             var t = nuFpWhen(r.commence_time);
             var placedNow = nuFpUserPlaced(r, true), st = nuFpState(r);
             var live = String(r.checked_live || '').replace(/^[^:]*:\d\d [AP]M ET: /, '');
-            var lbl = st === 'now' ? ' · <b style="color:#FFD166">BET NOW' + (r.stake ? ' · ' + esc(r.stake) : '') + (r.bet_now_at ? ' · since ' + esc(nuFpEtClock(r.bet_now_at)) : '') + (live ? ' · live ' + esc(live) : '') + '</b>'
-              : st === 'wait' ? ' · <b style="color:#FFB86B">WAIT</b>'
-              : st === 'out' ? (r.manual_skip ? ' · <b style="color:#FF8A8A">SKIP' + (r.wait_reason ? ' · ' + esc(r.wait_reason) : '') + '</b>' : ' · <b style="color:#FF8A8A">Player out</b>')
-              : st === 'bb' ? ' · <b style="color:#3DDC84">BET BUTTON</b>' + (r.priced_at ? ' · priced ' + new Date(r.priced_at).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) : '') : '';
-            var bg = placedNow ? 'opacity:0.4;' : st === 'now' ? 'background:#3A3410;border-color:#FFD166;' : st === 'wait' ? 'background:#20252E;border-color:#8A6A3A;' : st === 'out' ? 'opacity:0.55;' : '';
-            var why = (st === 'wait' && r.wait_reason ? '<div class="nu-sub" style="margin-top:6px;color:#FFB86B">' + esc(r.wait_reason) + '. No bet yet: you\'ll get an alert if it turns into BET NOW.</div>' : '') +
+            var lbl = st === 'now' ? '<span class="nu-tag gold">BET NOW' + (r.stake ? ' · ' + esc(r.stake) : '') + '</span>'
+              : st === 'wait' ? '<span class="nu-tag wait">WAIT</span>'
+              : st === 'out' ? '<span class="nu-tag bad">' + (r.manual_skip ? 'SKIP' : 'Player out') + '</span>'
+              : st === 'bb' ? '<span class="nu-tag bet">BET BUTTON</span>' : '';
+            var since = st === 'now' ? [r.bet_now_at ? 'since ' + esc(nuFpEtClock(r.bet_now_at)) : '', live ? 'live ' + esc(live) : ''].filter(Boolean).join(' · ') : '';
+            var fact = function (k, v) { return '<dt>' + k + '</dt><dd>' + v + '</dd>'; };
+            var bg = placedNow ? 'opacity:0.4;' : st === 'now' ? 'border-color:#8F7532;' : st === 'wait' ? 'border-color:#5A4630;' : st === 'out' ? 'opacity:0.55;' : '';
+            var why = (st === 'wait' && r.wait_reason ? '<div class="nu-warn">' + esc(r.wait_reason) + '. No bet yet: you\'ll get an alert if it turns into BET NOW.</div>' : '') +
               (st === 'out' ? '<div class="nu-sub" style="margin-top:6px;color:#FF8A8A">' + esc(r.wait_reason || 'Ruled out') + '. Don\'t bet.</div>' : '') +
-              (r.bet_note ? '<div class="nu-sub" style="margin-top:6px;color:#FFB86B;font-weight:700">⚠ ' + esc(r.bet_note) + '. Check before betting.</div>' : '') + (r.note ? '<div class="nu-sub" style="margin-top:4px">' + esc(r.note) + '</div>' : '');
-            return '<article class="nu-card done" style="margin-bottom:10px;' + bg + '"><div class="nu-meta"><span>NBA · ' + esc(t) + ' · ' + esc(r.team || '') + lbl + '</span>' + nuFpEdgeTag(r.mine ? r.mine.edge : r.edge) + '</div>' +
+              (r.bet_note ? '<div class="nu-warn" style="font-weight:700">⚠ ' + esc(r.bet_note) + '. Check before betting.</div>' : '') + (r.note ? '<div class="nu-sub" style="margin-top:4px">' + esc(r.note) + '</div>' : '');
+            return '<article class="nu-card done" style="margin-bottom:10px;' + bg + '"><div class="nu-meta"><span>NBA · ' + esc(t) + ' · ' + esc(r.team || '') + '</span></div>' +
+              '<div class="nu-tags">' + lbl + nuFpEdgeTag(r.mine ? r.mine.edge : r.edge) + (since ? '<span>' + since + '</span>' : '') + '</div>' +
               '<div class="nu-pick" style="font-size:19px">' + esc(r.player) + ' ' + esc(r.side) + ' ' + r.line + ' ' + esc(FP_STAT[r.stat] || r.stat) + '</div>' +
               '<div class="nu-game">' + esc(r.game) + '</div>' + why +
-              '<div class="nu-sub" style="margin-top:6px">FantasyPros projects <b>' + r.proj + '</b> (' + (r.gap * 100).toFixed(0) + '% ' + (r.side === 'Over' ? 'above' : 'below') + ' the line) in ' + r.minutes + ' min · books\' fair chance ' + (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%') + ' vs FantasyPros-based ' + Math.round(r.p_model * 100) + '%</div>' +
-              '<div class="nu-sub" style="margin-top:4px">Best: ' + fmtOdds((r.best || {}).price) + ' ' + esc((r.best || {}).name || '') + (r.mine ? ' · your books: ' + fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : ' · not at your books') + '</div>' + nuFpPin(r) + (st === 'now' || st === 'bb' ? nuFpAge(r) : '') + (placedNow ? '<div style="margin-top:6px;font-weight:700;color:#3DDC84">✓ YOU ALREADY BET THIS — don\'t bet again</div>' : '') + (nuFpMakeBet(r) ? '<div class="nu-sub" style="margin-top:6px">Recommended <b>' + nuFpRecAt(r.rec_at || r.priced_at) + '</b></div>' : '') + nuFpMakeBet(r) + nuFpBetBox(r) + '</article>';
+              '<dl class="nu-facts">' + fact('Projection', '<b>' + esc(r.proj) + '</b> (' + (r.gap * 100).toFixed(0) + '% ' + (r.side === 'Over' ? 'above' : 'below') + ' the line)') + fact('Minutes', esc(r.minutes)) +
+              fact('Books\' fair chance', (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%')) + fact('FantasyPros chance', Math.round(r.p_model * 100) + '%') +
+              fact('Best price', fmtOdds((r.best || {}).price) + ' ' + esc((r.best || {}).name || '')) + fact('Your books', r.mine ? fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : 'not offered') + '</dl>' + nuFpPin(r) + (st === 'now' || st === 'bb' ? nuFpAge(r) : '') + (placedNow ? '<div style="margin-top:6px;font-weight:700;color:#3DDC84">✓ YOU ALREADY BET THIS — don\'t bet again</div>' : '') + (nuFpMakeBet(r) ? '<div class="nu-sub" style="margin-top:6px">Recommended <b>' + nuFpRecAt(r.rec_at || r.priced_at) + '</b></div>' : '') + nuFpMakeBet(r) + nuFpBetBox(r) + '</article>';
           };
           // Dec 17 order: 1) bets to make  2) bets you made (collapsed)  3) found but not recommended  4) logged test picks (collapsed)
           // v10.17: 1) BET NOW (and older rows with the button)  2) WAIT for the injury update (no button)  3) bets you made  4) the rest (incl. player out)
@@ -1484,11 +1519,11 @@
           var madeR = recR.filter(function (r) { return nuFpUserPlaced(r, true); });
           recR = recR.filter(function (r) { return !nuFpUserPlaced(r, true); });   // Dec 18: bets you already made are hidden here (they stay under "Bets you made")
           nDone = 0;
-          html = '<div style="font-weight:700;font-size:15px;margin-bottom:8px">Bets to make · ' + (recR.length - nDone) + (nDone ? ' <span style="color:#8B95A3;font-weight:400">(+ ' + nDone + ' you already bet, grayed out)</span>' : '') + '</div>' + (recR.length ? recR.map(safeCard).join('') : '<div class="nu-empty" style="margin-bottom:10px">No props meet the bet cut right now.</div>');
-          if (waitR.length) html += '<div style="font-weight:700;font-size:15px;margin:14px 0 8px">Waiting (injury news or a better price) · ' + waitR.length + '</div><div class="nu-sub" style="font-size:15px;margin-bottom:8px">Someone in this game is questionable. Checked again at every scan and after the late-afternoon injury report (~5:40 PM ET). You\'ll get an alert when one turns into BET NOW.</div>' + waitR.map(safeCard).join('');
+          html = '<div class="nu-h">Bets to make · ' + (recR.length - nDone) + (nDone ? ' <span style="color:#8B95A3;font-weight:400">(+ ' + nDone + ' you already bet, grayed out)</span>' : '') + '</div>' + (recR.length ? recR.map(safeCard).join('') : '<div class="nu-empty" style="margin-bottom:10px">No props meet the bet cut right now.</div>');
+          if (waitR.length) html += '<div class="nu-h">Waiting (injury news or a better price) · ' + waitR.length + '</div><div class="nu-sub" style="font-size:15px;margin-bottom:8px">Someone in this game is questionable. Checked again at every scan and after the late-afternoon injury report (~5:40 PM ET). You\'ll get an alert when one turns into BET NOW.</div>' + waitR.map(safeCard).join('');
           html += (MN.open || MN.done ? '<details style="margin:12px 0"><summary style="cursor:pointer;color:#8B95A3;font-weight:600">Bets you made</summary>' + MN.open + (MN.done ? '<div style="margin-top:8px">' + MN.done + '</div>' : '') + '</details>' : '');
           if (madeR.length) html += '<details style="margin:12px 0"><summary style="cursor:pointer;color:#8B95A3;font-weight:600">Recommended bets you already made · ' + madeR.length + '</summary><div style="margin-top:8px">' + madeR.map(safeCard).join('') + '</div></details>';
-          html += '<div style="font-weight:700;font-size:15px;margin:14px 0 8px">Found, not recommended · ' + restR.length + '</div><div class="nu-sub" style="font-size:15px;margin-bottom:8px">FantasyPros disagrees with the line, but the edge is too small or the line too short to bet.</div>' + (restR.length ? restR.map(safeCard).join('') : '<div class="nu-empty">None.</div>');
+          html += '<div class="nu-h">Found, not recommended · ' + restR.length + '</div><div class="nu-sub" style="font-size:15px;margin-bottom:8px">FantasyPros disagrees with the line, but the edge is too small or the line too short to bet.</div>' + (restR.length ? restR.map(safeCard).join('') : '<div class="nu-empty">None.</div>');
           html += '<details style="margin-top:12px"><summary style="cursor:pointer;color:#8B95A3;font-weight:600">Logged test picks and results</summary>' + nuFpResults(L, 'NBA') + '</details>';
         } else {
           var items = (d.news || []).filter(function (n) { return nuFpView === 'news' || n.injury; });
@@ -1523,7 +1558,7 @@
         else if (st.beat !== null && st.beat >= 52 && st.avg > 0) { verdict = st.n >= NU_TEST_N ? 'Passed: beat the close' : 'On track: beating the close'; col = '#3DDC84'; }
         else { verdict = st.n >= NU_TEST_N ? 'Failed: not beating the close' : 'Struggling: not beating the close'; col = '#FF7A6B'; }
         return '<div class="nu-li" style="display:block">' +
-          '<div style="display:flex;justify-content:space-between;gap:8px"><span>' + esc(name) + '</span><small style="color:' + col + ';font-weight:600">' + verdict + '</small></div>' +
+          '<div>' + esc(name) + '</div><small style="display:block;color:' + col + ';font-weight:600">' + verdict + '</small>' +
           '<div style="margin:8px 0 6px;height:8px;border-radius:4px;background:#0E1116;overflow:hidden"><div style="height:100%;width:' + (pct * 100).toFixed(1) + '%;background:' + (st.n >= NU_TEST_N ? '#3DDC84' : '#7DB8FF') + '"></div></div>' +
           '<small>' + st.n + ' / ' + NU_TEST_N + ' graded' + (st.n ? ' · ' + st.w + '–' + st.l + ' · ROI ' + fmtSigned(st.roi, '%', 1) : '') +
           (st.cn ? ' · beat close ' + Math.round(st.beat) + '% · avg ' + clvLabel + ' ' + fmt(st.avg) : '') + '</small></div>';
@@ -1603,18 +1638,21 @@
         nuTestPicks().forEach(function (x) { lines.push([x.logged, x.start, x.strat, x.sport, x.pick, x.game, x.book, x.price, x.edge === null ? '' : x.edge.toFixed(2), x.edgeNote, x.status, x.status === 'OPEN' ? '' : x.units.toFixed(3), x.clvTxt, x.score].map(q).join(',')); });
         copyClipboard(lines.join('\n')).then(function (ok) { toast(ok ? 'Copied ' + (lines.length - 1) + ' picks as CSV.' : 'Copy failed.', ok ? '' : 'err'); });
       }
+      function nuDay(d) { var t = new Date(String(d) + 'T12:00:00Z'); return isNaN(t) ? String(d) : t.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' }); }   // '2026-12-22' -> 'Dec 22'
       function nuRealHtml() {
         var B = (state.nuReal && state.nuReal.bets) || []; if (!B.length) return '';
-        var line = function (name, g) {
+        var line = function (name, g, top) {
           var w = 0, l = 0, o = 0, st = 0, n = 0; g.forEach(function (b) { if (b.detail === 'Open') return; if (b.result === 'W') w++; else if (b.result === 'L') l++; else o++; if (b.result === 'W' || b.result === 'L') st += Number(b.wager) || 0; n += Number(b.net) || 0; });   // v10.17.6: ROI on settled W/L stakes only
           var d = w + l ? Math.round(100 * w / (w + l)) : 0, roi = st ? (100 * n / st) : 0;
-          return '<div class="nu-li"><span>' + esc(name) + ' <small>' + w + '-' + l + (o ? '-' + o : '') + ' · ' + d + '% · $' + Math.round(st) + ' staked</small></span><b class="' + (n > 0 ? 'nu-pos' : n < 0 ? 'nu-neg' : '') + '">' + (n >= 0 ? '+$' : '-$') + Math.abs(Math.round(n)) + ' <small>' + (roi >= 0 ? '+' : '') + roi.toFixed(0) + '%</small></b></div>';
+          var net = (n >= 0 ? '+$' : '-$') + Math.abs(Math.round(n)).toLocaleString('en-US'), rec = w + '–' + l + (o ? '–' + o : ''), pn = n > 0 ? 'nu-pos' : n < 0 ? 'nu-neg' : '', roiT = (roi >= 0 ? '+' : '') + roi.toFixed(0) + '%', stT = '$' + Math.round(st).toLocaleString('en-US') + ' staked';
+          if (top) return '<div class="nu-rec" style="margin:0"><div><div class="nu-k">Profit</div><div class="nu-v ' + pn + '">' + net + '</div></div><div><div class="nu-k">ROI</div><div class="nu-v ' + pn + '">' + roiT + '</div></div><div><div class="nu-k">Won</div><div class="nu-v">' + d + '%</div></div><div class="nu-sub" style="grid-column:1/-1;font-size:15px">All bets ' + rec + ' · ' + stT + '</div></div>';
+          return '<div class="nu-li nu-res"><span>' + esc(name) + '<small>' + rec + ' · ' + d + '% · ' + stT + '</small></span><b class="' + pn + '">' + net + '<small>' + roiT + '</small></b></div>';
         };
         var OPENB = B.filter(function (b) { return b.detail === 'Open'; }); B = B.filter(function (b) { return b.detail !== 'Open'; }); if (!B.length) return '';
         var by = function (k) { var m = {}; B.forEach(function (b) { (m[b[k]] = m[b[k]] || []).push(b); }); return Object.keys(m).sort(function (a, b) { return m[b].length - m[a].length; }).map(function (x) { return line(x, m[x]); }).join(''); };
         var since = B.reduce(function (a, b) { return b.date < a ? b.date : a; }, '9999');
-        return '<div class="nu-group"><h3>Your real record (since ' + esc(since) + ')</h3><div class="nu-box">' + line('All bets', B) + '</div>' +
-          '<h3>By bet type</h3><div class="nu-box">' + by('type') + '</div><h3>By sportsbook</h3><div class="nu-box">' + by('book') + '</div><h3>By sport</h3><div class="nu-box">' + by('sport') + '</div>' +
+        return '<div class="nu-group"><h3>Your real record since ' + esc(nuDay(since)) + '</h3>' + line('All bets', B, true) +
+          '<h3 style="margin-top:20px">By bet type</h3><div class="nu-box">' + by('type') + '</div><h3>By sportsbook</h3><div class="nu-box">' + by('book') + '</div><h3>By sport</h3><div class="nu-box">' + by('sport') + '</div>' +
           '<div class="nu-sub" style="padding:6px 4px;font-size:13px">Settled bets from your sportsbook histories. A cash-out that pays more than you bet counts as a win; pushes, voids and other cash-outs are the third number. ROI uses won and lost stakes only.' + (OPENB.length ? ' Pending: ' + OPENB.length + ' open ($' + Math.round(OPENB.reduce(function (t, b) { return t + (Number(b.wager) || 0); }, 0)) + ').' : '') + '</div></div>';
       }
       function nuRenderResults() {
@@ -1637,7 +1675,8 @@
           var same = !alt || !isNum(alt.line) || !isNum(x.baseLine) ? !!alt && x.mk === 'm' : Math.abs(alt.line - x.baseLine) < 0.01;
           var price = k === x.book ? x.price : (alt && same && alt.odds != null ? alt.odds : null), other = k !== x.book && alt && !same && isNum(alt.line) ? ' at ' + (x.mk === 's' && alt.line > 0 ? '+' : '') + alt.line : '';
           var href = (k === x.book && x.link) ? x.link : (NU_HOME[k] || '#');
-          out += '<a class="nu-big" style="flex:1;margin:0;min-height:48px;height:auto;padding:8px 4px;font-size:15px;text-align:center" data-ev-k="' + esc(x.key || '') + '" data-ev-book="' + k + '" data-ev-price="' + (price == null ? '' : Number(price)) + '" data-copy="' + esc(pickTeam) + '" href="' + esc(safeHref(href)) + '" target="_blank" rel="noopener noreferrer">' + esc(nuBookName(k)) + ' ' + (other ? '<small>' + esc(fmtOdds(alt.odds) + other) + '</small>' : fmtOdds(price)) + '</a>';
+          var gone = x.moved && (x.edgeNow == null || x.edgeNow < 0.01);   // v10.24: green only where this exact bet has a price, and never on a bet marked Skip it
+          out += '<a class="nu-big' + (gone || price == null ? ' alt' : '') + '" style="flex:1;margin:0;min-height:48px;height:auto;padding:8px 4px;font-size:15px;text-align:center" data-ev-k="' + esc(x.key || '') + '" data-ev-book="' + k + '" data-ev-price="' + (price == null ? '' : Number(price)) + '" data-copy="' + esc(pickTeam) + '" href="' + esc(safeHref(href)) + '" target="_blank" rel="noopener noreferrer">' + esc(nuBookName(k)) + ' ' + (other ? '<small>' + esc(fmtOdds(alt.odds) + other) + '</small>' : fmtOdds(price)) + '</a>';
         });
         return out ? '<div style="display:flex;gap:8px">' + out + '</div>' : '';
       }
@@ -1952,7 +1991,7 @@
         var d = state.nuBonus; if (!d || !$('nuBonusBody')) return;
         var todayET = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
         if (d.day && (todayET < d.day || todayET > (d.until || d.day))) { $('nuBonusDay').textContent = ''; $('nuBonusNote').textContent = ''; $('nuBonusBody').innerHTML = '<div class="nu-sub" style="padding:12px">No boost picks for today yet. Yesterday\'s are hidden. Send me a boost screenshot and I will add picks.</div>'; return; }
-        $('nuBonusDay').textContent = d.day || ''; $('nuBonusNote').textContent = d.note || '';
+        $('nuBonusDay').textContent = d.day ? nuDay(d.day) : ''; $('nuBonusNote').textContent = d.note || '';
         $('nuBonusBody').innerHTML = (d.tokens || []).map(function (t) {
           var legs = (t.legs || []).map(function (l) { return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #232A35"><span style="font-size:17px">' + esc(l.text) + '</span><span style="display:flex;align-items:center;gap:10px"><b style="font-size:17px;white-space:nowrap">' + esc(l.price) + '</b>' + (l.link ? '<a class="nu-big" style="height:40px;min-width:92px;font-size:15px;margin:0;padding:0 12px" href="' + esc(safeHref(l.link)) + '" target="_blank" rel="noopener noreferrer">Make bet</a>' : '') + '</span></div>'; }).join('');
           var steps = (t.steps || []).map(function (x) { return '<li style="margin:4px 0">' + esc(x) + '</li>'; }).join('');
