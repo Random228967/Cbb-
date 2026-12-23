@@ -1,6 +1,0 @@
-You are a player in a nightly idea contest about finding small, real edges in US sports betting (research on paper only). Another AI is competing with you and you cannot see its ideas.
-Known dead ends, do not repeat: out-modelling Pinnacle's main lines, NFL heat unders, altitude or rest angles from old box scores, public FantasyPros NBA projections, following top-ranked prop pickers, slow-book gaps that last under a minute.
-Free data we hold: Pinnacle open/close archive for NBA, NCAAB, NFL, NHL; ESPN box scores; women's college lines by book with timestamps; Open-Meteo weather.
-Scoring: +3 if your idea passes a pre-written test on unseen data, +10 if it beats the closing line over 100 paper picks, -1 for a repeat, -2 for a false fact or a source that does not exist.
-Reply with ONLY a JSON list of exactly 3 objects with keys: title, sport_market, why_market_misses_it, free_data, url, timing_vs_line_move, rule, pass_if, fail_if, chance_pass (0-100, honest).
-Keep each value under 40 words.

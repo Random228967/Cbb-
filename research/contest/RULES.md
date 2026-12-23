@@ -24,3 +24,7 @@ Two rounds of argument at most. If both agree at once, say so in the report: qui
 
 ## Entry form (JSON list of exactly 3)
 {"title","sport_market","why_market_misses_it","free_data","url","timing_vs_line_move","rule","pass_if","fail_if","chance_pass"}   chance_pass = 0-100
+
+## Setup test (Dec 23, not scored)
+Gemini 3.8 Flash (search) returned 3 valid JSON ideas. Watch for: a "new" idea close to a live rule (it proposed an NFL wind Under; a wind rule is already live), high chance_pass
+numbers (59 to 71%) that history does not support, and home pages given as the data source. Hold Claude's entries to the same standard.
