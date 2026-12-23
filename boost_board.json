@@ -1,17 +1,17 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-23T03:53:01.994Z",
+ "updated_at": "2026-12-23T14:00:07.464Z",
  "ok": true,
  "stat": {
   "NCAAB": {
-   "us": 11,
-   "pinnacle": 3,
-   "matched": 3
+   "us": 10,
+   "pinnacle": 6,
+   "matched": 6
   },
   "NBA": {
    "us": 15,
-   "pinnacle": 10,
-   "matched": 9
+   "pinnacle": 15,
+   "matched": 15
   },
   "NHL": {
    "us": 0,
@@ -26,62 +26,17 @@
  },
  "books": {
   "draftkings": {
-   "games": [
-    {
-     "kind": "game",
-     "lg": "NBA",
-     "pick": "Orlando Magic to win",
-     "game": "Charlotte Hornets @ Orlando Magic",
-     "start": "2026-12-24T00:00:00.000Z",
-     "p": 0.5761,
-     "ok_to": -150,
-     "book": "draftkings",
-     "price": -148,
-     "ev": -0.0346
-    }
-   ],
+   "games": [],
    "props": []
   },
   "fanduel": {
-   "games": [
-    {
-     "kind": "game",
-     "lg": "NBA",
-     "pick": "Los Angeles Lakers to win",
-     "game": "Denver Nuggets @ Los Angeles Lakers",
-     "start": "2026-12-24T03:00:00.000Z",
-     "p": 0.6315,
-     "ok_to": -192,
-     "book": "fanduel",
-     "price": -166,
-     "ev": 0.0119
-    }
-   ],
+   "games": [],
    "props": []
   },
   "fanatics": {
    "games": [],
    "props": [],
-   "any": [
-    {
-     "kind": "game",
-     "lg": "NBA",
-     "pick": "Los Angeles Lakers to win",
-     "game": "Denver Nuggets @ Los Angeles Lakers",
-     "start": "2026-12-24T03:00:00.000Z",
-     "p": 0.6315,
-     "ok_to": -192
-    },
-    {
-     "kind": "game",
-     "lg": "NBA",
-     "pick": "Orlando Magic to win",
-     "game": "Charlotte Hornets @ Orlando Magic",
-     "start": "2026-12-24T00:00:00.000Z",
-     "p": 0.5761,
-     "ok_to": -150
-    }
-   ]
+   "any": []
   }
  }
 }
