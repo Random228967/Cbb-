@@ -1,0 +1,33 @@
+{
+ "homes": [
+  "Philadelphia 76ers",
+  "New York Knicks",
+  "Boston Celtics",
+  "Milwaukee Bucks",
+  "Washington Wizards"
+ ],
+ "context": "Now: Wed Dec 23, 2026, about 5:10 PM ET. All games are NBA, tonight. DraftKings offers a 50% PROFIT BOOST on one SGPx (same-game parlay plus other legs): 3+ legs, total odds +100 or longer before the boost. Boosted payout = 1 + 1.5 x (decimal odds - 1). The bettor prefers a higher win rate when expected value (EV) is similar. No player props. Passing is allowed.\nCANDIDATES (DraftKings price per leg; \"market\" = median fair chance at other US books; \"history\" = how often a team/total that far from the closing line covered in 2,844 NBA games since Oct 2024):\nA: 76ers +16.5 (-418; market 82.6%, history 80.4%), Rockets-76ers Over 214.5 (-291; 75.4%, 72.9%), Jazz +14.5 at Knicks (-298; 76.8%, 74.7%). About +122.\nB: Trail Blazers +18.5 at Celtics (-284; 74.9%, 74.9%), Blazers-Celtics Over 200.5 (-516; market 82.5%), Bucks +19.5 vs Timberwolves (-265; 73.7%, 73.9%). About +122.\nC: Trail Blazers +20.5 (-355; 79.3%, 79.3%), Blazers-Celtics Over 211.5 (-165; market 61.9%), Bucks +21.5 (-334; 78.0%, 78.5%). About +167.\nD: Bucks +19.5 (-265; 73.7%), Wolves-Bucks Under 241.5 (-425; 79.1%), Wizards +18.5 vs Cavaliers (-319; market 78.9%, history 77.5%). About +123.\nMain lines: Rockets -5.5, total 225.5. Knicks -6.5, 224.5. Celtics about -10, 217. Wolves about -11.5, 227. Cavaliers about -9, 226.\nKnown injuries (verify): 76ers LeBron James and Joel Embiid out. Rockets Jabari Smith Jr. out; Smart, Eason questionable. Knicks Brunson questionable; McBride, Shamet, Clarkson out. Blazers Lillard, Sharpe out; Ja Morant doubtful. Bucks Herro, Turner, LeVert, Jaquez out; Ament questionable. Wolves Edwards, DiVincenzo out. Wizards Anthony Davis questionable.\nRULES: Never invent a fact, price or injury. Say \"not verified\" when you could not check it. Injuries already in the line are not an edge. Keep it under 300 words.",
+ "judges": [
+  {
+   "name": "CONTRARIAN",
+   "job": "You argue against the bettor. For each candidate give the strongest specific reason it loses, then name the one that survives best, or PASS. Ignore popularity and storylines unless they change the numbers.",
+   "search": false
+  },
+  {
+   "name": "NEWS",
+   "job": "Search the latest news, official NBA injury report and beat writers for these games (Rockets-76ers, Jazz-Knicks, Blazers-Celtics, Wolves-Bucks, Cavaliers-Wizards). List only status changes from today with source and time. Flag which candidate leg each one hurts. Do not pick unless news clearly breaks a leg.",
+   "search": true
+  },
+  {
+   "name": "BLIND NUMBERS",
+   "job": "Estimate your own win chance for every leg from the main line, using NBA margin standard deviation near 13.8 and total standard deviation near 18, and noting fat tails. Multiply per candidate, compute boosted EV with 3% taken off the decimal odds for same-game pricing, and rank them. Show the arithmetic briefly.",
+   "search": false
+  },
+  {
+   "name": "BLOWOUT RISK",
+   "job": "Focus only on blowout and tail risk: depleted rosters, back-to-backs, garbage time, pace, and whether a big margin and the total move together. Search for rest and schedule facts. Rank the candidates from safest to riskiest and say which leg is weakest.",
+   "search": true
+  }
+ ],
+ "chair": "You are the chair. Weigh the reports, discard any claim that is not verified or is already in the price, and check their arithmetic. Give one line per candidate, then FINAL: A, B, C, D or PASS, your win chance, the lowest pre-boost odds you would accept, and the main way it loses."
+}
