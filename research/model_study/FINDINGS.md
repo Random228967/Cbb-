@@ -448,4 +448,5 @@ NEW (1 idea, 0 credits): D23a NEWS-LATENCY MAP. ESPN's NBA injury feed is ~1 hou
   and that shape already failed on price (I1, -1.2% EV). Verdict: no edge from the ESPN feed; an injury edge needs a faster source we timestamp ourselves.
 SCOUTING: Talisman Red (talismanred.com) publishes free predicted margins + totals for every D1 women's game 3 days ahead, credit-only terms. Sample pulled; collector built
   (auto/ncaaw_talisman.py in ncaaw-model.yml, ~4x a day, test-only) -> research/ncaaw/talisman.json. Gives the W2 paper test an independent second rating.
-AI red team: Gemini 3.8 Flash (search) on D23a; OpenRouter free models (see SCOUTING_LOG).
+AI red team: Gemini 3.8 Flash (search) on D23a (agrees: ESPN is a batched aggregator; stale DK/FD numbers partly phantom). OpenRouter free models: none answered (timeouts / 429).
+  Talisman collector first fetch due 18:11 UTC Dec 23 (runs only at hours divisible by 6): next run, confirm research/ncaaw/talisman.json exists.
