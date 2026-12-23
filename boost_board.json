@@ -1,12 +1,12 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-23T18:52:32.447Z",
+ "updated_at": "2026-12-23T19:48:39.144Z",
  "ok": true,
  "stat": {
   "NCAAB": {
-   "us": 9,
-   "pinnacle": 7,
-   "matched": 6
+   "us": 8,
+   "pinnacle": 6,
+   "matched": 5
   },
   "NBA": {
    "us": 15,
@@ -29,27 +29,15 @@
    "games": [
     {
      "kind": "game",
-     "lg": "NCAAB",
-     "pick": "Oregon State Beavers to win",
-     "game": "Santa Clara Broncos @ Oregon State Beavers",
-     "start": "2026-12-23T23:00:00.000Z",
-     "p": 0.5845,
-     "ok_to": -156,
-     "book": "draftkings",
-     "price": -149,
-     "ev": -0.0233
-    },
-    {
-     "kind": "game",
      "lg": "NBA",
-     "pick": "Orlando Magic to win",
-     "game": "Charlotte Hornets @ Orlando Magic",
+     "pick": "Atlanta Hawks to win",
+     "game": "Detroit Pistons @ Atlanta Hawks",
      "start": "2026-12-24T00:00:00.000Z",
-     "p": 0.6008,
-     "ok_to": -167,
+     "p": 0.5661,
+     "ok_to": -144,
      "book": "draftkings",
-     "price": -166,
-     "ev": -0.0372
+     "price": -142,
+     "ev": -0.0353
     }
    ],
    "props": []
@@ -58,15 +46,27 @@
    "games": [
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "Orlando Magic to win",
-     "game": "Charlotte Hornets @ Orlando Magic",
-     "start": "2026-12-24T00:00:00.000Z",
-     "p": 0.6008,
-     "ok_to": -167,
+     "lg": "NCAAB",
+     "pick": "Oregon State Beavers to win",
+     "game": "Santa Clara Broncos @ Oregon State Beavers",
+     "start": "2026-12-23T23:00:00.000Z",
+     "p": 0.5845,
+     "ok_to": -156,
      "book": "fanduel",
-     "price": -166,
-     "ev": -0.0372
+     "price": -150,
+     "ev": -0.0259
+    },
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "Atlanta Hawks to win",
+     "game": "Detroit Pistons @ Atlanta Hawks",
+     "start": "2026-12-24T00:00:00.000Z",
+     "p": 0.5661,
+     "ok_to": -144,
+     "book": "fanduel",
+     "price": -142,
+     "ev": -0.0353
     }
    ],
    "props": []
@@ -87,11 +87,11 @@
     {
      "kind": "game",
      "lg": "NBA",
-     "pick": "Orlando Magic to win",
-     "game": "Charlotte Hornets @ Orlando Magic",
+     "pick": "Atlanta Hawks to win",
+     "game": "Detroit Pistons @ Atlanta Hawks",
      "start": "2026-12-24T00:00:00.000Z",
-     "p": 0.6008,
-     "ok_to": -167
+     "p": 0.5661,
+     "ok_to": -144
     }
    ]
   }
