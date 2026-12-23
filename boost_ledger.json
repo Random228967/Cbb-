@@ -237,6 +237,27 @@
    "placed": null,
    "result": null,
    "close": null
+  },
+  {
+   "key": "2026-12-23|fd50-1223|St. John's -7.5",
+   "day": "2026-12-23",
+   "token": "fd50-1223",
+   "title": "FanDuel 50% Profit Boost",
+   "rule": "Any bet, -200 or longer, $25 max. Expires 12/25.",
+   "boost": "1223",
+   "legs": [
+    {
+     "text": "St. John's -7.5",
+     "price": "-105",
+     "link": null
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-23T19:30:39.390Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
   }
  ]
 }

@@ -1,89 +1,26 @@
 {
- "day": "2026-12-22",
- "until": "2026-12-22",
- "note": "Tonight's promo picks. Prices checked about 6:45 PM ET. Turn the boost on before placing.",
- "footer": "Skip a parlay if the price has moved below the minimum, a player sits, or its game has started.",
+ "day": "2026-12-23",
+ "until": "2026-12-23",
+ "note": "FanDuel price seen 2:02 PM ET, Pinnacle 2:22 PM ET. Turn the boost on before placing.",
+ "footer": "Skip it if FanDuel moves to -8.5 or the price is worse than -115.",
  "tokens": [
   {
-   "id": "nba50-1222",
+   "id": "fd50-1223",
    "order": 1,
-   "title": "NBA 50% SGP(x) Boost",
-   "status": "open",
-   "type": "parlay",
-   "stake": "$50 max",
-   "game": "Raptors @ Wizards 7:10 PM + Pistons @ Thunder",
-   "rule": "3+ legs, +100 or longer. Take only at +130 or better before boost.",
-   "legs": [
-    {
-     "text": "Raptors-Wizards Under 238.5",
-     "price": "-569",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87788073U23850_3"
-    },
-    {
-     "text": "Wizards +3.5",
-     "price": "-144",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87788073P350_1"
-    },
-    {
-     "text": "Pistons-Thunder Under 231.5",
-     "price": "-422",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87788076U23150_3"
-    }
-   ],
-   "est_odds": "about +146",
-   "win": "about 38%",
-   "why": "",
-   "steps": []
-  },
-  {
-   "id": "torwas50-1222",
-   "order": 2,
-   "title": "Raptors vs Wizards 50% SGP Boost",
-   "status": "open",
-   "type": "parlay",
-   "stake": "$20 max",
-   "game": "Raptors @ Wizards 7:10 PM",
-   "rule": "3+ legs, must be +300 or longer.",
-   "legs": [
-    {
-     "text": "Raptors-Wizards Under 236.5",
-     "price": "-464",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87788073U23650_3"
-    },
-    {
-     "text": "RJ Barrett Under 23.5 points",
-     "price": "-114",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399409089%232413571961_13L42648Q1-246698947Q20"
-    },
-    {
-     "text": "Anthony Davis Over 23.5 points",
-     "price": "-102",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399408975%232413984031_13L42648Q1716010109Q20"
-    }
-   ],
-   "est_odds": "about +352",
-   "win": "about 22%",
-   "why": "",
-   "steps": []
-  },
-  {
-   "id": "kotc-1222",
-   "order": 3,
-   "title": "King of the Court",
+   "title": "FanDuel 50% Profit Boost",
    "status": "open",
    "type": "single",
-   "stake": "$5",
-   "game": "Dallas @ Golden State 10:40 PM",
-   "rule": "Place before 10:40 PM. $5.",
+   "stake": "$25 max",
+   "game": "St. John's @ Seton Hall 8:00 PM",
+   "rule": "Any bet, -200 or longer, $25 max. Expires 12/25.",
    "legs": [
     {
-     "text": "Cooper Flagg Under 1.5 threes",
-     "price": "-101",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399418133%232413642143_13L42648Q1-1691304831Q20"
+     "text": "St. John's -7.5",
+     "price": "-105"
     }
    ],
-   "est_odds": "-101",
-   "win": "see DraftKings",
+   "est_odds": "-105, about +143 boosted",
+   "win": "about 51%",
    "why": "",
    "steps": []
   }
