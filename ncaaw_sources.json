@@ -12,7 +12,9 @@
 "byucougars.com": "none20261222",
 "calbears.com": "none20261222",
 "cavalierdaily.com": "none20261222",
+"collegian.com": "https://{d}/?s=women%27s+basketball&feed=rss2",
 "creightonian.com": "none20261222",
+"csurams.com": "none20261223",
 "ctinsider.com": "none20261223",
 "dailycal.org": "none20261222",
 "dailycampus.com": "https://{d}/?s=women%27s+basketball&feed=rss2",
@@ -40,6 +42,7 @@
 "goterriers.com": "none20261222",
 "gotigersgo.com": "none20261222",
 "gousfbulls.com": "none20261222",
+"gowyo.com": "none20261223",
 "goxavier.com": "none20261223",
 "gseagles.com": "none20261222",
 "guhoyas.com": "none20261223",
@@ -48,11 +51,13 @@
 "hokiesports.com": "none20261222",
 "idsnews.com": "https://{d}/plugin/feeds/sports.xml",
 "inquirer.com": "none20261223",
+"insidenu.com": "none20261223",
 "jconline.com": "none20261222",
 "kbtx.com": "none20261222",
 "kstatesports.com": "none20261222",
 "lehighsports.com": "none20261222",
 "lionathletics.com": "none20261222",
+"loyolaramblers.com": "none20261223",
 "maceandcrown.com": "none20261222",
 "miamiherald.com": "none20261222",
 "miamihurricanes.com": "none20261222",
@@ -62,6 +67,7 @@
 "newsbreak.com": "none20261222",
 "nhregister.com": "none20261222",
 "norwichbulletin.com": "none20261223",
+"nusports.com": "none20261223",
 "odusports.com": "none20261222",
 "omaha.com": "none20261222",
 "pepperdinewaves.com": "none20261222",
@@ -71,6 +77,7 @@
 "purduesports.com": "none20261222",
 "pvpanther.com": "none20261222",
 "redstormsports.com": "none20261222",
+"richmondspiders.com": "none20261223",
 "roundtable.io": "none20261223",
 "sbstatesman.com": "none20261222",
 "scarletknights.com": "none20261223",
@@ -89,6 +96,7 @@
 "themiamihurricane.com": "https://{d}/?s=women%27s+basketball&feed=rss2",
 "thesetonian.com": "none20261223",
 "torchonline.com": "https://{d}/category/sports/feed/",
+"uclabruins.com": "none20261223",
 "uconnhuskies.com": "none20261223",
 "ucsbgauchos.com": "none20261222",
 "uhcougars.com": "none20261222",
@@ -178,6 +186,16 @@
 "gobluehose.com"
 ],
 "name": "Furman"
+},
+"2350": {
+"at": "20261223",
+"local": [
+"nusports.com",
+"loyolaramblers.com",
+"richmondspiders.com",
+"insidenu.com"
+],
+"name": "Loyola Chicago"
 },
 "2390": {
 "at": "20261222",
@@ -362,6 +380,16 @@
 "news-gazette.com"
 ],
 "name": "Illinois"
+},
+"36": {
+"at": "20261223",
+"local": [
+"csurams.com",
+"bleachernation.com",
+"gowyo.com",
+"uclabruins.com"
+],
+"name": "Colorado State"
 },
 "41": {
 "at": "20261223",
