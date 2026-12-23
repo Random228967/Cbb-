@@ -1,6 +1,6 @@
-// One-off recheck (Dec 23): latest injury statuses, 0 Odds API credits.
-import fs from 'node:fs'; import { execSync } from 'node:child_process';
-try { const inj = await (await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries')).json(); for (const t of inj.injuries || []) for (const p of t.injuries || []) console.log('II', t.displayName, '|', p.athlete?.displayName, '|', p.status, '|', p.date, '|', (p.shortComment || '').slice(0, 160)); } catch (e) { console.log('INJERR', e.message); }
-try { execSync('npm install --no-save pdf-parse@1.1.1 --silent'); } catch (e) { console.log('NPMERR'); }
-for (const s of ['06_00PM', '05_45PM', '05_30PM', '05_15PM', '05_00PM']) { const r = await fetch(`https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_${s}.pdf`); console.log('PDF', s, r.status); if (!r.ok) continue;
-  const { createRequire } = await import('node:module'); const pdf = createRequire(process.cwd() + '/x.js')('pdf-parse/lib/pdf-parse.js'); const t = (await pdf(Buffer.from(await r.arrayBuffer()))).text; console.log('PDFTEXT_START\n' + t + '\nPDFTEXT_END'); break; }
+// One-off (Dec 23): main lines for the FanDuel boost, ~12 Odds API credits. Never bets.
+const O = process.env.ODDS_API_KEY, BK = 'draftkings,fanduel,pinnacle,betmgm,williamhill_us,betrivers,fanatics,hardrockbet,espnbet';
+for (const s of ['basketball_ncaab', 'basketball_nba', 'americanfootball_nfl', 'americanfootball_ncaaf']) {
+  const r = await fetch(`https://api.the-odds-api.com/v4/sports/${s}/odds?apiKey=${O}&markets=h2h,spreads,totals&bookmakers=${BK}&oddsFormat=american&commenceTimeTo=2026-12-26T05:00:00Z`), j = await r.json();
+  console.log('LEFT', s, r.headers.get('x-requests-remaining')); for (const g of Array.isArray(j) ? j : []) console.log('GX ' + JSON.stringify({ s, t: g.commence_time, h: g.home_team, a: g.away_team, b: Object.fromEntries(g.bookmakers.map((b) => [b.key, Object.fromEntries(b.markets.map((m) => [m.key, m.outcomes.map((o) => [o.name, o.point ?? null, o.price])]))])) }));
+}
