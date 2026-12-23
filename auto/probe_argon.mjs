@@ -1,8 +1,8 @@
-// Read-only: Dimers prediction page text and Polymarket's college tag (ARGON sources).
-const UA={'user-agent':'Mozilla/5.0 (compatible; DeepEdgeResearch/1.0; personal project)'};
-const T=async(u)=>(await fetch(u,{headers:UA})).text();const strip=(h)=>h.replace(/<script.*?<\/script>|<style.*?<\/style>|<svg.*?<\/svg>/gs,'').replace(/<!--.*?-->/gs,'').replace(/<[^>]+>/g,'|').replace(/(\s*\|\s*)+/g,'|');
-const l=await T('https://www.dimers.com/cbb/predictions');const i=l.indexOf('href="/cbb/predictions/2026_52_sjsu_ucsd"');console.log('LISTHTML',l.slice(Math.max(0,i-300),i+5000).replace(/\s+/g,' '));
-const s=strip(l);const k=s.indexOf('San Jose');console.log('\nLISTTEXT',s.slice(Math.max(0,k-700),k+900));
-const g=await T('https://www.dimers.com/cbb/predictions/2026_52_wsu_ewu');const st=strip(g);console.log('\nGAMELEN',g.length,'TEXT',st.slice(0,5500));
-const j=[...g.matchAll(/"?(?:home_?win|homeWin|win_?prob|probabilit)[^{}]{0,300}/gi)].slice(0,6).map(x=>x[0]);console.log('\nJSONISH',j);
-const sp=await(await fetch('https://gamma-api.polymarket.com/sports')).json();console.log('\nSPORTS',JSON.stringify((sp||[]).filter(x=>/cbb|ncaa|college/i.test(JSON.stringify(x)))).slice(0,900));
+// ARGON live dry run on real feeds: no alerts, nothing saved (this workflow never commits). ARGS = YYYY-MM-DDTHH:MM (UTC) to pretend it is that time.
+import fs from 'node:fs'; import { execSync } from 'node:child_process';
+const env={...process.env,DRY:'1',DUMP:'1'};if(process.env.ARGS)env.NOW_MS=String(Date.parse(process.env.ARGS+':00Z'));
+fs.writeFileSync('argon_ledger.json',JSON.stringify({schema:'argon_v1',picks:[],days:{}}));try{fs.unlinkSync('argon_sources.json')}catch(e){}
+console.log(execSync('node auto/argon.mjs',{env,encoding:'utf8'}));console.log(execSync('python3 tests/argon_verify.py argon_dump.json',{encoding:'utf8'}));
+const d=JSON.parse(fs.readFileSync('argon_dump.json')),s=new Map();for(const x of d)if(!s.has(x.matchup))s.set(x.matchup,x);
+for(const x of s.values())console.log('GAME',x.matchup,x.neutral?'(N)':'','| pin',JSON.stringify(x.pin?.s?.[0]),JSON.stringify(x.pin?.t?.[0]),'| dim',JSON.stringify(x.dim),'| bpi',JSON.stringify(x.bpi),'| mac',x.mac?x.mac.margin.toFixed(1)+' / '+(x.mac.total+x.off).toFixed(1):null);
+for(const x of d.slice(0,14))console.log('TOP',(x.edge*100).toFixed(1),x.selection,x.price,x.matchup,'sharp',x.p_sharp,'model',x.p_model,JSON.stringify(x.src));
