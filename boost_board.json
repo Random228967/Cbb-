@@ -1,12 +1,12 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-23T16:51:25.286Z",
+ "updated_at": "2026-12-23T17:46:51.964Z",
  "ok": true,
  "stat": {
   "NCAAB": {
    "us": 10,
-   "pinnacle": 6,
-   "matched": 6
+   "pinnacle": 7,
+   "matched": 7
   },
   "NBA": {
    "us": 15,
@@ -27,18 +27,6 @@
  "books": {
   "draftkings": {
    "games": [
-    {
-     "kind": "game",
-     "lg": "NCAAB",
-     "pick": "New Mexico Lobos to win",
-     "game": "Boise State Broncos @ New Mexico Lobos",
-     "start": "2026-12-23T20:30:00.000Z",
-     "p": 0.6145,
-     "ok_to": -178,
-     "book": "draftkings",
-     "price": -158,
-     "ev": 0.0035
-    },
     {
      "kind": "game",
      "lg": "NBA",
@@ -62,11 +50,11 @@
      "pick": "Los Angeles Lakers to win",
      "game": "Denver Nuggets @ Los Angeles Lakers",
      "start": "2026-12-24T03:00:00.000Z",
-     "p": 0.6018,
-     "ok_to": -168,
+     "p": 0.6008,
+     "ok_to": -167,
      "book": "fanduel",
-     "price": -162,
-     "ev": -0.0267
+     "price": -166,
+     "ev": -0.0372
     }
    ],
    "props": []
@@ -77,12 +65,12 @@
    "any": [
     {
      "kind": "game",
-     "lg": "NCAAB",
-     "pick": "New Mexico Lobos to win",
-     "game": "Boise State Broncos @ New Mexico Lobos",
-     "start": "2026-12-23T20:30:00.000Z",
-     "p": 0.6145,
-     "ok_to": -178
+     "lg": "NBA",
+     "pick": "Orlando Magic to win",
+     "game": "Charlotte Hornets @ Orlando Magic",
+     "start": "2026-12-24T00:00:00.000Z",
+     "p": 0.5949,
+     "ok_to": -163
     },
     {
      "kind": "game",
@@ -90,17 +78,8 @@
      "pick": "Los Angeles Lakers to win",
      "game": "Denver Nuggets @ Los Angeles Lakers",
      "start": "2026-12-24T03:00:00.000Z",
-     "p": 0.6018,
-     "ok_to": -168
-    },
-    {
-     "kind": "game",
-     "lg": "NBA",
-     "pick": "Orlando Magic to win",
-     "game": "Charlotte Hornets @ Orlando Magic",
-     "start": "2026-12-24T00:00:00.000Z",
-     "p": 0.5949,
-     "ok_to": -163
+     "p": 0.6008,
+     "ok_to": -167
     }
    ]
   }
