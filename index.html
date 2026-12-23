@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.28.1">
+<html lang="en" data-build="v10.29.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.28.1</title>
+  <title>CBB Deep Edge Engine — Build v10.29.0</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -350,7 +350,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.28.1</span>
+        <span class="badge-build" id="buildBadge">v10.29.0</span>
       </div>
     </div>
   </header>
@@ -426,7 +426,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.28.1';
+      var BUILD_VERSION = 'v10.29.0';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -2210,11 +2210,14 @@
         $('nuBonusBody').innerHTML = (d.tokens || []).map(function (t) {
           var legs = (t.legs || []).map(function (l) { return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #232A35"><span style="font-size:17px">' + esc(l.text) + '</span><span style="display:flex;align-items:center;gap:10px"><b style="font-size:17px;white-space:nowrap">' + esc(l.price) + '</b>' + (l.link ? '<a class="nu-big" style="height:40px;min-width:92px;font-size:15px;margin:0;padding:0 12px" href="' + esc(safeHref(l.link)) + '" target="_blank" rel="noopener noreferrer">Make bet</a>' : '') + '</span></div>'; }).join('');
           var steps = (t.steps || []).map(function (x) { return '<li style="margin:4px 0">' + esc(x) + '</li>'; }).join('');
+          var key = 'bonus|' + d.day + '|' + t.id, ck = nuChecksRO()[key] || {}, tick = function (f, x) { return '<label class="nu-placed" style="margin:0;min-height:44px"><input type="checkbox" data-bonus-key="' + esc(key) + '" data-bonus-check="' + f + '"' + (ck[f] ? ' checked' : '') + '> ' + x + '</label>'; };   // v10.29: record only, never in the Picks, Props or ARGON records
+          nuCheckInfo[key] = { selection: (t.legs || []).map(function (l) { return l.text; }).join(' + '), price: t.est_odds, title: t.title, game: t.game, stake: t.stake, bonus_id: t.id };
+          var box = '<div style="display:grid;gap:4px;margin-top:10px">' + tick('placed_at', 'I placed this bet') + tick('missing_at', 'Line wasn\'t there') + '</div>';
           return '<article class="nu-card" style="margin-bottom:12px"><div class="nu-meta"><span>' + esc(t.order) + ' · ' + esc(t.type) + ' · ' + esc(t.status) + '</span><span style="color:#3DDC84">Stake ' + esc(t.stake) + '</span></div>' +
             '<div class="nu-pick" style="font-size:20px">' + esc(t.title) + '</div><div class="nu-game">' + esc(t.game) + '</div>' +
             '<div class="nu-sub" style="margin:6px 0 2px">' + esc(t.rule) + '</div>' + legs +
             '<div class="nu-sub" style="margin-top:8px"><b>Estimated odds:</b> ' + esc(t.est_odds) + ' · <b>Win chance:</b> ' + esc(t.win) + '</div>' +
-            '<div class="nu-sub" style="margin-top:6px">' + esc(t.why) + '</div><ul class="nu-sub" style="margin:6px 0 0;padding-left:20px">' + steps + '</ul></article>';
+            '<div class="nu-sub" style="margin-top:6px">' + esc(t.why) + '</div><ul class="nu-sub" style="margin:6px 0 0;padding-left:20px">' + steps + '</ul>' + box + '</article>';
         }).join('') + '<div class="nu-sub" style="padding:4px 4px 12px">' + esc(d.footer || '') + '</div>';
       }
       function nuInit() {
@@ -2237,6 +2240,7 @@
         $('nuToday').addEventListener('click', function (e) { var g = e.target.closest('[data-today-go]'), d = e.target.closest('[data-today-edit]'); if (d) return nuAskGot(d.getAttribute('data-today-edit'), true); if (g) { var v = g.getAttribute('data-today-go'); if (v === 'nuVPicks') { var pk = $('nuPicks'); if (pk) pk.scrollIntoView({ behavior: 'smooth' }); } else document.querySelector('[data-nu="' + v + '"]').click(); } });
         $('nuMorning').addEventListener('click', function (e) { var b = e.target.closest('[data-morning-open]'); if (b) { var p = nuTotPicks().filter(function (x) { return x.id === b.getAttribute('data-morning-open'); })[0]; if (p) nuOpenSheet(nuMorningSheet(p)); } });
         $('nuMorning').addEventListener('change', function (e) { var c = e.target.closest('[data-morning-check]'); if (!c) return; nuSetCheck(c.getAttribute('data-morning-key'), c.getAttribute('data-morning-check'), c.checked); nuRenderMorning(); });
+        $('nuBonusBody').addEventListener('change', function (e) { var c = e.target.closest('[data-bonus-check]'); if (!c) return; nuSetCheck(c.getAttribute('data-bonus-key'), c.getAttribute('data-bonus-check'), c.checked); nuRenderBonus(); });
         $('nuShade').addEventListener('click', nuCloseSheet);
         $('nuResults').addEventListener('click', function (e) {
           var f = e.target.closest('[data-nu-logf]'); if (f) { state.nuLogF = f.getAttribute('data-nu-logf'); state.nuLogN = 40; nuRenderResults(); return; }
