@@ -285,6 +285,38 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-23T22:02:05.966Z",
+   "status": "WITHDRAWN",
+   "placed": null,
+   "result": null,
+   "close": null,
+   "note": "Replaced before tip after the Dec 23 committee review"
+  },
+  {
+   "key": "2026-12-23|dknba50-1223|Trail Blazers +18.5|Blazers-Celtics Over 200.5|Bucks +19.5",
+   "day": "2026-12-23",
+   "token": "dknba50-1223",
+   "title": "DraftKings NBA 50% SGP(x) Boost",
+   "rule": "Pick the 50% SGP(x) option. 3+ legs, +100 or longer. Take only at +105 or better before boost.",
+   "boost": "1223",
+   "legs": [
+    {
+     "text": "Trail Blazers +18.5",
+     "price": "-284",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87796476P1850_3"
+    },
+    {
+     "text": "Blazers-Celtics Over 200.5",
+     "price": "-516",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87796476O20050_1"
+    },
+    {
+     "text": "Bucks +19.5",
+     "price": "-265",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87796494P1950_1"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-23T22:07:19.851Z",
    "status": "PENDING",
    "placed": null,
    "result": null,

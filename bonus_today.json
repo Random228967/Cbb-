@@ -1,7 +1,7 @@
 {
  "day": "2026-12-23",
  "until": "2026-12-23",
- "note": "Turn the boost on before placing. DraftKings prices checked 5:01 PM ET; FanDuel price seen 2:02 PM ET.",
+ "note": "Turn the boost on before placing. DraftKings prices checked about 5:05 PM ET; FanDuel price seen 2:02 PM ET.",
  "footer": "St. John's: skip at -8.5 or worse than -115. NBA parlay: skip if DraftKings shows less than +105 before the boost.",
  "tokens": [
   {
@@ -31,27 +31,27 @@
    "status": "open",
    "type": "parlay",
    "stake": "$30 ($50 max)",
-   "game": "Rockets @ 76ers + Jazz @ Knicks, 7:40 PM",
+   "game": "Blazers @ Celtics 7:40 PM + Wolves @ Bucks 8:10 PM",
    "rule": "Pick the 50% SGP(x) option. 3+ legs, +100 or longer. Take only at +105 or better before boost.",
    "legs": [
     {
-     "text": "76ers +16.5",
-     "price": "-418",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87796479P1650_1"
+     "text": "Trail Blazers +18.5",
+     "price": "-284",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87796476P1850_3"
     },
     {
-     "text": "Rockets-76ers Over 214.5",
-     "price": "-291",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87796479O21450_1"
+     "text": "Blazers-Celtics Over 200.5",
+     "price": "-516",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87796476O20050_1"
     },
     {
-     "text": "Jazz +14.5",
-     "price": "-298",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87796497P1450_3"
+     "text": "Bucks +19.5",
+     "price": "-265",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87796494P1950_1"
     }
    ],
    "est_odds": "about +122 or a little lower",
-   "win": "about 48%",
+   "win": "about 46%",
    "why": "",
    "steps": []
   }
