@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.25.1">
+<html lang="en" data-build="v10.25.2">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.25.1</title>
+  <title>CBB Deep Edge Engine — Build v10.25.2</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -348,7 +348,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.25.1</span>
+        <span class="badge-build" id="buildBadge">v10.25.2</span>
       </div>
     </div>
   </header>
@@ -424,7 +424,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.25.1';
+      var BUILD_VERSION = 'v10.25.2';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1991,7 +1991,7 @@
       function nuRenderArgon() {
         var d = state.nuArgon, el = $('nuArgon'); if (!el) return;
         if (!d || !Array.isArray(d.picks)) { nuHTML(el, '<div class="nu-sub" style="font-size:15px">ARGON has not run yet. The first scan is at 9:30 AM ET.</div>'); return; }
-        var now = Date.now(), day0 = nuDayStart(), CK = nuChecks(), B = d.board || {}, sub = 'color:#9AA4B2;font-size:15px;line-height:1.45', bst = state.argonBoost || 30;
+        var now = Date.now(), day0 = nuDayStart(), CK = nuChecks(), B = d.board || {}, sub = 'color:#9AA4B2;font-size:15px;line-height:1.45', bst = 30;
         var pc = function (v) { return isNum(v) ? (100 * Number(v)).toFixed(1) + '%' : '—'; }, row = function (k, v) { return '<tr><td style="padding:4px 8px 4px 0;color:#9AA4B2">' + k + '</td><td style="padding:4px 0;text-align:right">' + v + '</td></tr>'; };
         var h3 = function (t) { return '<div style="font-weight:700;font-size:17px;margin:20px 0 8px">' + t + '</div>'; };
         var teams = function (p) { return String(p.matchup || '').split(' @ '); };
@@ -2032,7 +2032,7 @@
         nuHTML(el, '<div class="nu-card" style="margin:0 0 12px"><div class="nu-k">Today\'s budget left</div><div style="font-size:24px;font-weight:700;margin-top:2px">' + nuMoney(left) + ' <span style="font-size:15px;font-weight:400;color:#9AA4B2">of $25</span></div><table style="width:100%;border-collapse:collapse;font-size:15px;margin-top:6px">' + wv('w1', 'Wave 1, 9:30 AM ET') + wv('w2', 'Wave 2, 3:00 PM ET') + '</table>' + (late ? '<div style="margin-top:6px;color:#FFB86B;font-size:15px">ARGON last updated ' + esc(nuAgo(B.at)) + '. Check prices before betting.</div>' : '') + '</div>' +
           (today.length ? today.map(card).join('') : '<div class="nu-card" style="margin:0 0 12px;font-size:17px;font-weight:600">No picks' + (W.w2 || W.w1 ? ' <span style="font-weight:400;color:#9AA4B2;font-size:15px">as of ' + esc(nuFpEtClock((W.w2 || W.w1).at)) + '</span>' : '') + '</div>') +
           h3('Record') + '<div class="nu-card" style="margin:0 0 12px"><table style="width:100%;border-collapse:collapse;font-size:15px">' + row('All ARGON picks', '<b>' + A.w + '–' + A.l + '</b> ' + money(A.u)) + row('Bets you placed', '<b>' + M.w + '–' + M.l + '</b> ' + money(M.u)) + row('Beat the closing price', A.c ? A.b + ' of ' + A.c : '—') + '</table><div style="margin-top:8px;' + sub + '">In a past check with one ratings source, 226 picks went 111–115 (−5.9%). This version is untested. Kept separate from your other records.</div></div>' +
-          h3('Boost spots') + '<div class="nu-chips" style="padding:0 0 8px">' + [25, 30, 50].map(function (v) { return '<button type="button" class="nu-chip' + (v === bst ? ' on' : '') + '" data-argon-boost="' + v + '">' + v + '% boost</button>'; }).join('') + '</div><div class="nu-box">' + (boost || '<div class="nu-li" style="color:#9AA4B2">No games to come</div>') + '</div><div style="margin-top:8px;' + sub + '">Expected value with the boost, from the sharp price only. Bet these only with a DraftKings boost, and check the boost\'s own rules.</div>' +
+          h3('Boost spots (30% boost)') + '<div class="nu-box">' + (boost || '<div class="nu-li" style="color:#9AA4B2">No games to come</div>') + '</div><div style="margin-top:8px;' + sub + '">Expected value with the boost, from the sharp price only. Bet these only with a DraftKings boost, and check the boost\'s own rules.</div>' +
           h3('Monitored, not bets') + '<div class="nu-box">' + (watch || '<div class="nu-li" style="color:#9AA4B2">Nothing to show</div>') + '</div>' +
           (past.length ? '<details style="margin-top:16px"><summary style="cursor:pointer;color:#9AA4B2;font-size:15px;padding:8px 0">Earlier picks (' + past.length + ')</summary>' + past.slice(0, 40).map(card).join('') + '</details>' : '') +
           '<details style="margin-top:8px"><summary style="cursor:pointer;color:#9AA4B2;font-size:15px;padding:8px 0">How ARGON picks</summary><div style="' + sub + '">Win chance = 40% sharp price + 60% average of Dimers, ESPN BPI and MacFax. A pick needs Dimers and at least one other (BPI has no totals). A pick needs more than a 4.6% edge over DraftKings. Games with a favorite of 20 or more are skipped. Stakes are half-Kelly on $100, up to $15 in wave 1 and $25 for the day. Dimers says it counts player availability; the other two do not. Missing regulars and news are shown as flags.<br><br>MacFax ratings from ' + esc(B.ratings || '—') + (B.ratings_err ? ' (today\'s update failed)' : '') + ' · ' + (Number(B.games) || 0) + ' games to come · ' + (Number(B.blocked) || 0) + ' skipped for a 20+ spread · ' + (Number(B.norate) || 0) + ' without enough projections.</div></details>');
