@@ -1,0 +1,37 @@
+# ARGON v7.4.0 (user request, Dec 22 2026): the uploaded college methodology in its own tab. Never places a bet. Free feeds only, 0 Odds API credits.
+# auto/argon.mjs reads the ET clock: wave 1 from 9:30 AM, wave 2 from 3:00 PM, pre-tip checks about an hour before games, then grading.
+name: ARGON
+on:
+  schedule:
+    - cron: '1,16,31,46 13-23 * 1-4,11,12 *'
+    - cron: '1,16,31,46 0-4 * 1-4,11,12 *'
+    - cron: '37 8 * 1-4,11,12 *'   # grade late games
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: argon, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm install --no-save web-push@3 --silent || echo "web-push install failed (app alerts off)"
+      - name: Run
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # only decrypts the web-push keys; no Odds API calls here
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node auto/argon.mjs
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "argon" && git config user.email "actions@users.noreply.github.com"
+          cp argon_ledger.json /tmp/a.json || exit 0; cp argon_ratings.json /tmp/r.json
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/a.json argon_ledger.json && cp /tmp/r.json argon_ratings.json
+            git add argon_ledger.json argon_ratings.json; git diff --cached --quiet && exit 0
+            git commit -q -m "ARGON" && git push -q origin HEAD:main && exit 0; sleep $((RANDOM % 15 + 4))
+          done
+          echo "::error::ARGON results not saved"; exit 1

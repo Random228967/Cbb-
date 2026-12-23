@@ -13,6 +13,8 @@
   "ntfy": "off",
   "college_spreads": "paper",
   "college_spreads_note": "Dec 20, user-approved: college basketball spreads are logged and graded but never sent as bets. Set to \"live\" to bring them back.",
+  "argon_alerts": "on",
+  "argon_note": "Dec 22, user request: ARGON v7.4.0 tab (auto/argon.mjs). Set argon_alerts to \"paused\" to stop its alerts; picks are still logged.",
   "ntfy_note": "Dec 20: ntfy text alerts off at the user request; alerts go through the app (web push, auto/push_lib.mjs). Set ntfy to \"on\" to bring them back.",
   "odds_api": "on",
   "odds_api_note": "Dec 22: switched off and back on the same day (user said yes to turning credits back on; they reset on the 1st). \"off\" = no job spends Odds API credits.",
