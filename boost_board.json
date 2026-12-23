@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-23T14:54:59.332Z",
+ "updated_at": "2026-12-23T15:51:02.256Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -33,11 +33,11 @@
      "pick": "Wagner Seahawks to win",
      "game": "N.J.I.T. Highlanders @ Wagner Seahawks",
      "start": "2026-12-23T18:00:00.000Z",
-     "p": 0.6352,
-     "ok_to": -196,
+     "p": 0.6404,
+     "ok_to": -200,
      "book": "draftkings",
-     "price": -173,
-     "ev": 0.0024
+     "price": -179,
+     "ev": -0.0019
     },
     {
      "kind": "game",
@@ -50,24 +50,24 @@
      "book": "draftkings",
      "price": -161,
      "ev": -0.032
-    },
-    {
-     "kind": "game",
-     "lg": "NBA",
-     "pick": "Los Angeles Lakers to win",
-     "game": "Denver Nuggets @ Los Angeles Lakers",
-     "start": "2026-12-24T03:00:00.000Z",
-     "p": 0.6279,
-     "ok_to": -189,
-     "book": "draftkings",
-     "price": -185,
-     "ev": -0.0327
     }
    ],
    "props": []
   },
   "fanduel": {
    "games": [
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "Los Angeles Lakers to win",
+     "game": "Denver Nuggets @ Los Angeles Lakers",
+     "start": "2026-12-24T03:00:00.000Z",
+     "p": 0.6018,
+     "ok_to": -168,
+     "book": "fanduel",
+     "price": -158,
+     "ev": -0.0173
+    },
     {
      "kind": "game",
      "lg": "NBA",
@@ -105,8 +105,17 @@
      "pick": "Wagner Seahawks to win",
      "game": "N.J.I.T. Highlanders @ Wagner Seahawks",
      "start": "2026-12-23T18:00:00.000Z",
-     "p": 0.6352,
-     "ok_to": -196
+     "p": 0.6404,
+     "ok_to": -200
+    },
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "Los Angeles Lakers to win",
+     "game": "Denver Nuggets @ Los Angeles Lakers",
+     "start": "2026-12-24T03:00:00.000Z",
+     "p": 0.6018,
+     "ok_to": -168
     },
     {
      "kind": "game",
@@ -116,15 +125,6 @@
      "start": "2026-12-24T03:30:00.000Z",
      "p": 0.627,
      "ok_to": -188
-    },
-    {
-     "kind": "game",
-     "lg": "NCAAB",
-     "pick": "Oregon State Beavers to win",
-     "game": "Santa Clara Broncos @ Oregon State Beavers",
-     "start": "2026-12-23T23:00:00.000Z",
-     "p": 0.5657,
-     "ok_to": -143
     }
    ]
   }
