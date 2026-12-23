@@ -74,15 +74,16 @@
    "type": "single",
    "stake": "$5",
    "game": "Dallas @ Golden State 10:40 PM",
-   "rule": "Place 10:00-10:35 PM, only if Cooper Flagg is playing.",
+   "rule": "Place before 10:40 PM. $5.",
    "legs": [
     {
      "text": "Cooper Flagg Under 1.5 threes",
-     "price": "+105"
+     "price": "-101",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399418133%232413642143_13L42648Q1-1691304831Q20"
     }
    ],
-   "est_odds": "+105",
-   "win": "check price at 10 PM",
+   "est_odds": "-101",
+   "win": "see DraftKings",
    "why": "",
    "steps": []
   }
