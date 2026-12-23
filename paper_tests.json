@@ -1,6 +1,6 @@
 {
  "schema": "paper_tests_v1",
- "updated_at": "2026-12-23T20:29Z",
+ "updated_at": "2026-12-23T23:17Z",
  "groups": [
   {
    "title": "Running",
@@ -88,9 +88,9 @@
     {
      "name": "Caesars and BetRivers prices",
      "what": "Would our rule find better prices there",
-     "now": "112-133",
+     "now": "112-136",
      "since": "Dec",
-     "n": 245,
+     "n": 248,
      "need": null
     }
    ]
