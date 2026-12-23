@@ -66,7 +66,7 @@ def fpdata():
     d['rows']=[mk('Fresh Guy'),mk('Stale Guy',priced_at=iso(-200)),mk('Started Guy',commence_time=iso(-15)),mk('Waiting Guy',bet_state='wait',play_now=False,wait_reason='X questionable')]; d['generated_at']=iso(-5); d['alert_error']=None; return d
 with sync_playwright() as pw:
     print('--- normal'); a=App(pw,fp=fpdata()).go(); t=a.txt('#nuPicks'); a.p.screenshot(path='/tmp/t/picks.png',full_page=False)
-    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.24.1')
+    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.25.0')
     cards=a.p.eval_on_selector_all('#nuPicks > article','e=>e.map(x=>x.innerText)')
     c=lambda n: next((x for x in cards if f'Over {140+n}.5' in x),'')
     check('fresh 2.6% college bet is not called moved','moved' not in c(1),c(1)); check('break-even shown','Break-even price: -113' in c(1),c(1))
