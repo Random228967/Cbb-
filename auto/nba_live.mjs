@@ -1,0 +1,6 @@
+// Tonight's NBA scores + top points+rebounds+assists (ESPN, free). ARGS = YYYYMMDD
+const J=async u=>(await fetch(u)).json(),S='https://site.api.espn.com/apis/site/v2/sports/basketball/nba/';const d=process.env.ARGS;const all=[];
+for(const e of (await J(S+'scoreboard?dates='+d)).events||[]){const c=e.competitions[0];console.log('XX',e.shortName,e.date,c.status.type.detail,c.competitors.map(x=>x.team.abbreviation+' '+x.score).join(' '),'id',e.id);const s=await J(S+'summary?event='+e.id);
+ for(const t of s.boxscore?.players||[])for(const g of t.statistics||[]){const L=g.labels||[],i=k=>L.indexOf(k);for(const a of g.athletes||[]){if(!a.stats?.length)continue;const v=k=>Number(a.stats[i(k)]);all.push([v('PTS')+v('REB')+v('AST'),a.athlete.displayName,v('PTS'),v('REB'),v('AST'),a.stats[i('MIN')],e.shortName])}}
+ if(/GS|DAL/.test(e.shortName)){for(const t of s.injuries||[])for(const p of t.injuries||[])console.log('XX inj',t.team?.abbreviation,p.athlete?.displayName,p.status);for(const r of s.rosters||[])console.log('XX starters',r.team?.abbreviation,(r.roster||[]).filter(x=>x.starter).map(x=>x.athlete.displayName).join(', '))}}
+all.sort((a,b)=>b[0]-a[0]);for(const a of all.slice(0,8))console.log('XX PRA',a.join(' | '));for(const a of all)if(/Barrett|Anthony Davis/.test(a[1]))console.log('XX leg',a.join(' | '));
