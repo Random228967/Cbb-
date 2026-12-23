@@ -779,3 +779,24 @@ NBL1 RESULT (Dec 22; nbl_model.py): SPREADS FAIL: 3+ off open 107-89, 54.6% [48.
 (blind Over 52-43). Openers are bet365/Betr, not his books. Paper test only if his books' early NBL totals can be recorded.
 NBL1 paper, DraftKings screenshot Tue Dec 22 4:01 PM ET (not necessarily openers). Totals / model: Melbourne v Cairns 198.5 (-108 O/-112 U) / 194.7 -> Under by rule (3+), weak side;
 Adelaide v Perth 190.5 / 188.5 no pick; Sydney v Illawarra 189.5 / 192.2 no pick (under 3). No money.
+
+### D23a NEWS-LATENCY MAP (Dec 23 daily run; written BEFORE computing; 0 credits; our own ticks Dec 14-22). Counts as 1 look (tally ~266).
+Question: when ESPN posts an NBA player as Out/Doubtful, who moves first (Pinnacle vs DK/FD), and how often is there a window where Pinnacle has
+moved but DK/FD still show the old number >= 5 min after the ESPN post (a phone-bettable window)?
+Events: 'inj' ticks, lg NBA, new status Out or Doubtful, the player's PREVIOUS logged status exists and was something else (no first-sightings =
+no collector-restart artifacts); player's max FantasyPros projected minutes (fp_today.json history) >= 20; his team's game tips 10 min - 12 h later.
+Move: Pinnacle spread (home number) or total changes by >= 0.5 vs the last Pinnacle tick before the ESPN tick. Window: -120 to +60 min around it.
+Control: the same games, 60-min windows with no qualifying event for either team within 90 min, same hours-to-tip band (0-3, 3-6, 6-12 h).
+Report: P(move within 60 min) news vs control; Pinnacle move time vs ESPN tick (median, share before); DK/FD time to reach Pinnacle's new number;
+share of events with the bettable window. Decision rule: bettable-window share >= 20% with n >= 15 events -> design a paper test next run
+(not this run). Otherwise log as a map only. Spread direction (towards the team that lost the player) is reported, not tested.
+D23a RESULT (news_latency.py): 80 qualifying ESPN Out/Doubtful changes (28 with a Pinnacle Points prop >= 9.5; FP minutes history is not kept, so the 20-min filter was
+replaced by that proxy, logged in the script). Pinnacle moved >= 0.5 in -120..+60 min on 67/80, and moved BEFORE the ESPN post on 60/67 (median 55 min earlier).
+News windows move more than control windows (0-3 h to tip 59% vs 24%; 6-12 h 54% vs 25%) -> the feed reports real news, but late.
+Stale check (measurement fix in the same run, not a new variant: book still at Pinnacle's OLD number 5 min after Pinnacle's move): news-linked 13/52 (25%) vs all other
+Pinnacle moves 137/581 (24%) -> books are NOT slower on news moves. Stale numbers beat Pinnacle's close by ~+1 pt in points, but I1 (Dec 20) already showed that this
+shape loses ~1.2% EV after price shading. Decision rule (bettable window >= 20% with n >= 15) was met only on the loose first measure (44%), which counted normal
+0.5-pt disagreements; on the refined measure the window is no different from any Pinnacle move = I1 again. VERDICT: map only, no paper test. ESPN's injury feed is
+~1 h behind Pinnacle; any injury edge needs a faster source (official NBA report, beat writers) timestamped by us. Note for N2 (inj_test): its 'nba' source events
+are the ones worth judging; 'espn' events are late by construction. Tally ~266. Red team: Gemini 3.8 Flash (ESPN is a batched aggregator; 3-min ticks alias; stale
+DK/FD numbers are partly phantom; official report drops at :15/:45 past (claim, unverified)).

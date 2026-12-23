@@ -429,3 +429,23 @@ CREDITS used Dec 21: ~178 normal + 3,990 history pull. This run: 0.
 - BOOST (Dec 22, user: DK 50% NBA SGP(x), 3+ legs, +100 or longer, max $50): suggested SGPx Sarr U1.5 threes -212 + TOR@WAS U238.5 -526 (same game) + DET@OKC U231.5 -346 = about +126, win 40-45%, EV +16% (proportional no-vig) to +30% (power). 21 credits. Placement and result not known yet.
 - BOOST FINAL (Dec 22, 6:45 PM alert): P1 TOR-WAS U238.5 (-569) + WAS +3.5 (-144) + DET-OKC U231.5 (-422) = ~+146, ~38%, EV ~+23%. P2 TOR-WAS U236.5 (-464) + Barrett U23.5 pts (-114) + Davis O23.5 pts (-102) = ~+352, ~22% (legs treated as independent). Swaps: Thunder +2.5 fell to -4.1% vs other books; Quickley assists moved 6.5 -> 7.5 and Over is -10.7%. 15 credits.
 - RESULTS (Dec 22, 10:09 PM): TOR 102 WAS 109. Boost P2 LOST (Davis 15 pts, needed 24; other two legs won). Boost P1: both TOR-WAS legs won, DET-OKC at 199 after 3 quarters vs Under 231.5 = very likely lost, not final. King of the Court pick: Flagg U8.5 assists -104 ($5); P+R+A to beat 49 (Quickley). Not known if the user placed any of them. 9 credits.
+
+## Dec 23, 2026 — daily run (7:30 AM ET)
+PROTECT: no failed workflow runs since Dec 22 9 AM UTC; scanner heartbeat fresh (12:25 UTC). No ledger stuck OPEN > 2 days. audit_ledgers: 0 grading errors
+  (6 BetRivers test-book rows graded at the live-checked price, by design). fp_ledger REVIEW x2 (his bets): Wiggins O6.5 pts Dec 20 (not in the Kings-Heat box score
+  per FantasyData = did not play -> should be VOID at the book) and Duren O6.5 reb Dec 20 -> check both by hand. No bugs found; no live-scanner math changes.
+  NOTE: daily_status still prints '25-ALERT RULE TRIGGERED' because the rule counts all AGREE; the user re-opened college TOTALS on Dec 22 (agree_alerts="totals"). Not a bug in the bets.
+CREDITS: 4,202 left (4,342 on Dec 22 = ~140 used incl. ~45 on boost checks). Pace to keep 3,000 by Jan 1: 150/day. At ~140/day the 1st arrives with ~3,080.
+  Research spend this run: 0 of the 15 allowed (no kill-check needed credits; margin kept for the floor).
+RESULTS (step 5b): real bets 31-16 +11.5u (n=47), true-close CLV +0.6% (proportional) / -0.5% [-2.0,+1.0] power-ML (n=41) -> still no measurable edge.
+  Executable picks n=260; holdout (train to Dec 20, n=72): no filter beats 'all' (+0.7%) by more than noise (best 'drop FD' +1.1% n=48). NO PROPOSAL.
+  Props: FP 'big' 32-26 +0.7u vs 'small' 33-41 -10.5u (both n >= 50 now, the pre-set read point): gap 15 pts ROI, 90% interval of the gap about +-28 -> too close to call;
+  price vs close is negative for both (big -2.3% n=23). BET NOW 2-4 (n=6) / WAIT 5-4 (n=9): too few. Pinnacle prop price groups n <= 18: too few.
+  NCAAW paper model 2-2 (n=4), avg move +0.25 pts; no games until after Christmas. Injury-speed test: 2 events (kill read at 20).
+  who_moved: AGREE 'book moved last' 13 (CLV 0.0%) vs 'Pinnacle moved last' 25 (-0.6%) -> below 15 each, wait.
+NEW (1 idea, 0 credits): D23a NEWS-LATENCY MAP. ESPN's NBA injury feed is ~1 hour behind Pinnacle: of 67 Out/Doubtful changes with a Pinnacle move, 60 came AFTER
+  Pinnacle had moved (median 55 min). DK/FD are no slower on news moves (still at Pinnacle's old number 5 min later 25%, n=52) than on any other move (24%, n=581),
+  and that shape already failed on price (I1, -1.2% EV). Verdict: no edge from the ESPN feed; an injury edge needs a faster source we timestamp ourselves.
+SCOUTING: Talisman Red (talismanred.com) publishes free predicted margins + totals for every D1 women's game 3 days ahead, credit-only terms. Sample pulled; collector built
+  (auto/ncaaw_talisman.py in ncaaw-model.yml, ~4x a day, test-only) -> research/ncaaw/talisman.json. Gives the W2 paper test an independent second rating.
+AI red team: Gemini 3.8 Flash (search) on D23a; OpenRouter free models (see SCOUTING_LOG).
