@@ -340,9 +340,10 @@
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-23T23:44:50.768Z",
    "status": "PENDING",
-   "placed": null,
+   "placed": true,
    "result": null,
-   "close": null
+   "close": null,
+   "note": "User said placed, 6:53 PM ET Dec 23. $25 max; final odds and stake to be confirmed from his video"
   },
   {
    "key": "2026-12-23|fd10up2-1223|Chicago Bulls to win",
@@ -361,9 +362,10 @@
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-23T23:44:50.771Z",
    "status": "PENDING",
-   "placed": null,
+   "placed": true,
    "result": null,
-   "close": null
+   "close": null,
+   "note": "User said placed, 6:53 PM ET Dec 23. $25 max; final odds and stake to be confirmed from his video"
   }
  ]
 }
