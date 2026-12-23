@@ -322,6 +322,48 @@
    "placed": null,
    "result": null,
    "close": null
+  },
+  {
+   "key": "2026-12-23|fd10up1-1223|Utah Jazz to win",
+   "day": "2026-12-23",
+   "token": "fd10up1-1223",
+   "title": "FanDuel 10 Up token 1",
+   "rule": "Moneyline only. Cashes if they lead by 10 at any point or win. Take +240 or better.",
+   "boost": "1223",
+   "legs": [
+    {
+     "text": "Utah Jazz to win",
+     "price": "+270",
+     "link": null
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-23T23:44:50.768Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
+  },
+  {
+   "key": "2026-12-23|fd10up2-1223|Chicago Bulls to win",
+   "day": "2026-12-23",
+   "token": "fd10up2-1223",
+   "title": "FanDuel 10 Up token 2",
+   "rule": "Moneyline only. Cashes if they lead by 10 at any point or win. Take +255 or better.",
+   "boost": "1223",
+   "legs": [
+    {
+     "text": "Chicago Bulls to win",
+     "price": "+285",
+     "link": null
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-23T23:44:50.771Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
   }
  ]
 }
