@@ -1,12 +1,12 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-23T15:51:02.256Z",
+ "updated_at": "2026-12-23T16:51:25.286Z",
  "ok": true,
  "stat": {
   "NCAAB": {
    "us": 10,
-   "pinnacle": 7,
-   "matched": 7
+   "pinnacle": 6,
+   "matched": 6
   },
   "NBA": {
    "us": 15,
@@ -30,14 +30,14 @@
     {
      "kind": "game",
      "lg": "NCAAB",
-     "pick": "Wagner Seahawks to win",
-     "game": "N.J.I.T. Highlanders @ Wagner Seahawks",
-     "start": "2026-12-23T18:00:00.000Z",
-     "p": 0.6404,
-     "ok_to": -200,
+     "pick": "New Mexico Lobos to win",
+     "game": "Boise State Broncos @ New Mexico Lobos",
+     "start": "2026-12-23T20:30:00.000Z",
+     "p": 0.6145,
+     "ok_to": -178,
      "book": "draftkings",
-     "price": -179,
-     "ev": -0.0019
+     "price": -158,
+     "ev": 0.0035
     },
     {
      "kind": "game",
@@ -45,11 +45,11 @@
      "pick": "Orlando Magic to win",
      "game": "Charlotte Hornets @ Orlando Magic",
      "start": "2026-12-24T00:00:00.000Z",
-     "p": 0.5971,
-     "ok_to": -165,
+     "p": 0.5949,
+     "ok_to": -163,
      "book": "draftkings",
      "price": -161,
-     "ev": -0.032
+     "ev": -0.0356
     }
    ],
    "props": []
@@ -65,32 +65,8 @@
      "p": 0.6018,
      "ok_to": -168,
      "book": "fanduel",
-     "price": -158,
-     "ev": -0.0173
-    },
-    {
-     "kind": "game",
-     "lg": "NBA",
-     "pick": "Golden State Warriors to win",
-     "game": "Golden State Warriors @ Los Angeles Clippers",
-     "start": "2026-12-24T03:30:00.000Z",
-     "p": 0.627,
-     "ok_to": -188,
-     "book": "fanduel",
-     "price": -180,
-     "ev": -0.0246
-    },
-    {
-     "kind": "game",
-     "lg": "NCAAB",
-     "pick": "Oregon State Beavers to win",
-     "game": "Santa Clara Broncos @ Oregon State Beavers",
-     "start": "2026-12-23T23:00:00.000Z",
-     "p": 0.5657,
-     "ok_to": -143,
-     "book": "fanduel",
-     "price": -140,
-     "ev": -0.0302
+     "price": -162,
+     "ev": -0.0267
     }
    ],
    "props": []
@@ -102,11 +78,11 @@
     {
      "kind": "game",
      "lg": "NCAAB",
-     "pick": "Wagner Seahawks to win",
-     "game": "N.J.I.T. Highlanders @ Wagner Seahawks",
-     "start": "2026-12-23T18:00:00.000Z",
-     "p": 0.6404,
-     "ok_to": -200
+     "pick": "New Mexico Lobos to win",
+     "game": "Boise State Broncos @ New Mexico Lobos",
+     "start": "2026-12-23T20:30:00.000Z",
+     "p": 0.6145,
+     "ok_to": -178
     },
     {
      "kind": "game",
@@ -120,11 +96,11 @@
     {
      "kind": "game",
      "lg": "NBA",
-     "pick": "Golden State Warriors to win",
-     "game": "Golden State Warriors @ Los Angeles Clippers",
-     "start": "2026-12-24T03:30:00.000Z",
-     "p": 0.627,
-     "ok_to": -188
+     "pick": "Orlando Magic to win",
+     "game": "Charlotte Hornets @ Orlando Magic",
+     "start": "2026-12-24T00:00:00.000Z",
+     "p": 0.5949,
+     "ok_to": -163
     }
    ]
   }
