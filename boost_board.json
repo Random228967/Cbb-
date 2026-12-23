@@ -1,11 +1,11 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-23T21:40:44.301Z",
+ "updated_at": "2026-12-23T22:42:35.638Z",
  "ok": true,
  "stat": {
   "NCAAB": {
    "us": 6,
-   "pinnacle": 4,
+   "pinnacle": 3,
    "matched": 3
   },
   "NBA": {
@@ -43,32 +43,7 @@
    "props": []
   },
   "fanduel": {
-   "games": [
-    {
-     "kind": "game",
-     "lg": "NBA",
-     "pick": "Golden State Warriors to win",
-     "game": "Golden State Warriors @ Los Angeles Clippers",
-     "start": "2026-12-24T03:30:00.000Z",
-     "p": 0.6169,
-     "ok_to": -180,
-     "book": "fanduel",
-     "price": -172,
-     "ev": -0.0245
-    },
-    {
-     "kind": "game",
-     "lg": "NCAAB",
-     "pick": "Oregon State Beavers to win",
-     "game": "Santa Clara Broncos @ Oregon State Beavers",
-     "start": "2026-12-23T23:00:00.000Z",
-     "p": 0.5845,
-     "ok_to": -156,
-     "book": "fanduel",
-     "price": -150,
-     "ev": -0.0259
-    }
-   ],
+   "games": [],
    "props": []
   },
   "fanatics": {
@@ -83,15 +58,6 @@
      "start": "2026-12-24T03:30:00.000Z",
      "p": 0.6169,
      "ok_to": -180
-    },
-    {
-     "kind": "game",
-     "lg": "NCAAB",
-     "pick": "Oregon State Beavers to win",
-     "game": "Santa Clara Broncos @ Oregon State Beavers",
-     "start": "2026-12-23T23:00:00.000Z",
-     "p": 0.5845,
-     "ok_to": -156
     }
    ]
   }
