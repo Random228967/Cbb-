@@ -844,3 +844,5 @@ Private college totals study (ras/ in the private repo), Dec 23: 1 idea, tally ~
 Private college totals study, Dec 23: night-before openers retested with results through two days before; passed; live at $15 with his yes (details private).
 
 Private NBA totals study (nba/ in the private repo), Dec 23: 1 idea, FAILED at book openers and at 1 PM prices. Tally ~273.
+
+Private college first-half totals study, Dec 23: 2 ideas, both FAILED (full-game bet is better in the same games). Tally ~275.
