@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.25.3">
+<html lang="en" data-build="v10.25.4">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.25.3</title>
+  <title>CBB Deep Edge Engine — Build v10.25.4</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -195,7 +195,7 @@
     .nu-card.done { border-color: #2A313C; }
     .nu-empty { text-align: center; color: #9AA4B2; padding: 36px 12px; font-size: 14px; line-height: 1.5; }
     .nu-card.nu-checked { opacity: .45; filter: grayscale(1); }      /* ticked "placed" or "line wasn't there": whole bet grayed out */
-    .nu-nav { position: fixed; left: 0; right: 0; bottom: 0; height: calc(68px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: #0E1116; border-top: 1px solid #1F252E; padding-left: max(2px, calc((100% - 560px) / 2)); padding-right: max(2px, calc((100% - 560px) / 2)); display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); z-index: 20; }
+    .nu-nav { position: fixed; left: 0; right: 0; bottom: 0; height: calc(68px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: #0E1116; border-top: 1px solid #1F252E; padding-left: max(2px, calc((100% - 560px) / 2)); padding-right: max(2px, calc((100% - 560px) / 2)); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); z-index: 20; }
     .nu-nav button { background: none; border: 0; padding: 0; color: #9AA4B2; font-weight: 500; min-width: 0; font-size: 12.5px; letter-spacing: -0.01em; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
     .nu-nav button.on { color: #3DDC84; font-weight: 700; }
     .nu-nav svg { box-sizing: content-box !important; padding: 3px 13px; border-radius: 14px; }
@@ -343,7 +343,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.25.3</span>
+        <span class="badge-build" id="buildBadge">v10.25.4</span>
       </div>
     </div>
   </header>
@@ -419,7 +419,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.25.3';
+      var BUILD_VERSION = 'v10.25.4';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1984,7 +1984,7 @@
       function nuRenderArgon() {
         var d = state.nuArgon, el = $('nuArgon'); if (!el) return;
         if (!d || !Array.isArray(d.picks)) { nuHTML(el, '<div class="nu-sub" style="font-size:15px">ARGON has not run yet. The first scan is at 9:30 AM ET.</div>'); return; }
-        var now = Date.now(), day0 = nuDayStart(), CK = nuChecks(), B = d.board || {}, sub = 'color:#9AA4B2;font-size:15px;line-height:1.45', bst = 30;
+        var now = Date.now(), day0 = nuDayStart(), CK = nuChecks(), B = d.board || {}, sub = 'color:#9AA4B2;font-size:15px;line-height:1.45';
         var pc = function (v) { return isNum(v) ? (100 * Number(v)).toFixed(1) + '%' : '—'; }, row = function (k, v) { return '<tr><td style="padding:4px 8px 4px 0;color:#9AA4B2">' + k + '</td><td style="padding:4px 0;text-align:right">' + v + '</td></tr>'; };
         var h3 = function (t) { return '<div style="font-weight:700;font-size:17px;margin:20px 0 8px">' + t + '</div>'; };
         var teams = function (p) { return String(p.matchup || '').split(' @ '); };
@@ -2019,13 +2019,10 @@
         var left = Math.max(0, 25 - (fresh ? Number(W.used) || 0 : 0)), late = B.at && now - new Date(B.at).getTime() > 2 * 3600e3 && nuEtMin() > 10 * 60 && nuEtMin() < 23 * 60;
         var upc = function (x) { return new Date(x.t).getTime() > now; };
         var watch = (fresh && B.watch || []).filter(upc).map(function (x) { return '<div class="nu-li" style="align-items:flex-start"><span>' + esc(x.selection) + ' ' + fmtOdds(x.price) + '<br><span style="color:#9AA4B2">' + esc(x.matchup) + '</span><br><span style="color:#9AA4B2">Sharp ' + pc(x.p_sharp) + ' · projections ' + pc(x.p_model) + '</span><br><span style="color:#9AA4B2">' + esc(x.why) + '</span></span><b style="white-space:nowrap">' + pc(x.edge) + '</b></div>'; }).join('');
-        var bev = function (x) { var b = americanToDecimal(x.price) - 1; return Number(x.p_sharp) * (1 + b * (1 + bst / 100)) - 1; };
-        var boost = (fresh && B.boost || []).filter(upc).sort(function (a, b) { return bev(b) - bev(a); }).map(function (x) { var e = bev(x); return '<div class="nu-li" style="align-items:flex-start"><span>' + esc(x.selection) + ' ' + fmtOdds(x.price) + '<br><span style="color:#9AA4B2">' + esc(x.matchup) + ' · ' + esc(etTime(x.t)) + ' ET</span><br><span style="color:#9AA4B2">Wins about ' + pc(x.p_sharp) + ' · ' + pc(x.raw_ev) + ' without the boost</span></span><b class="' + (e > 0 ? 'nu-pos' : 'nu-neg') + '" style="white-space:nowrap">' + (e > 0 ? '+' : '') + pc(e) + '</b></div>'; }).join('');
         $('nuArgonUpd').textContent = B.at ? 'Updated ' + nuFpEtClock(B.at) : '';
         nuHTML(el, '<div class="nu-card" style="margin:0 0 12px"><div class="nu-k">Today\'s budget left</div><div style="font-size:24px;font-weight:700;margin-top:2px">' + nuMoney(left) + ' <span style="font-size:15px;font-weight:400;color:#9AA4B2">of $25</span></div><table style="width:100%;border-collapse:collapse;font-size:15px;margin-top:6px">' + wv('w1', 'Wave 1, 9:30 AM ET') + wv('w2', 'Wave 2, 3:00 PM ET') + '</table>' + (late ? '<div style="margin-top:6px;color:#FFB86B;font-size:15px">ARGON last updated ' + esc(nuAgo(B.at)) + '. Check prices before betting.</div>' : '') + '</div>' +
           (today.length ? today.map(card).join('') : '<div class="nu-card" style="margin:0 0 12px;font-size:17px;font-weight:600">No picks' + (W.w2 || W.w1 ? ' <span style="font-weight:400;color:#9AA4B2;font-size:15px">as of ' + esc(nuFpEtClock((W.w2 || W.w1).at)) + '</span>' : '') + '</div>') +
           h3('Record') + '<div class="nu-card" style="margin:0 0 12px"><table style="width:100%;border-collapse:collapse;font-size:15px">' + row('All ARGON picks', '<b>' + A.w + '–' + A.l + '</b> ' + money(A.u)) + row('Bets you placed', '<b>' + M.w + '–' + M.l + '</b> ' + money(M.u)) + row('Beat the closing price', A.c ? A.b + ' of ' + A.c : '—') + '</table><div style="margin-top:8px;' + sub + '">In a past check with one ratings source, 226 picks went 111–115 (−5.9%). This version is untested. Kept separate from your other records.</div></div>' +
-          h3('Boost spots (30% boost)') + '<div class="nu-box">' + (boost || '<div class="nu-li" style="color:#9AA4B2">No games to come</div>') + '</div><div style="margin-top:8px;' + sub + '">Expected value with the boost, from the sharp price only. Bet these only with a DraftKings boost, and check the boost\'s own rules.</div>' +
           h3('Monitored, not bets') + '<div class="nu-box">' + (watch || '<div class="nu-li" style="color:#9AA4B2">Nothing to show</div>') + '</div>' +
           (past.length ? '<details style="margin-top:16px"><summary style="cursor:pointer;color:#9AA4B2;font-size:15px;padding:8px 0">Earlier picks (' + past.length + ')</summary>' + past.slice(0, 40).map(card).join('') + '</details>' : '') +
           '<details style="margin-top:8px"><summary style="cursor:pointer;color:#9AA4B2;font-size:15px;padding:8px 0">How ARGON picks</summary><div style="' + sub + '">Win chance = 40% sharp price + 60% average of Dimers, ESPN BPI and MacFax. A pick needs Dimers and at least one other (BPI has no totals). A pick needs more than a 4.6% edge over DraftKings. Games with a favorite of 20 or more are skipped. Stakes are half-Kelly on $100, up to $15 in wave 1 and $25 for the day. Dimers says it counts player availability; the other two do not. Missing regulars and news are shown as flags.<br><br>MacFax ratings from ' + esc(B.ratings || '—') + (B.ratings_err ? ' (today\'s update failed)' : '') + ' · ' + (Number(B.games) || 0) + ' games to come · ' + (Number(B.blocked) || 0) + ' skipped for a 20+ spread · ' + (Number(B.norate) || 0) + ' without enough projections.</div></details>');
@@ -2096,7 +2093,6 @@
         $('nuPicks').addEventListener('change', function (e) { var c = e.target.closest('[data-nu-check]'); if (!c) return; nuSetCheck(c.getAttribute('data-nu-key'), c.getAttribute('data-nu-check'), c.checked); nuRenderSafe(); });
         $('nuArgon').addEventListener('click', function (e) {
           var b = e.target.closest('[data-argon-open]'); if (b) { nuOpenArgon(b.getAttribute('data-argon-open')); return; }
-          var c = e.target.closest('[data-argon-boost]'); if (c) { state.argonBoost = Number(c.getAttribute('data-argon-boost')); nuRenderArgon(); }
         });
         $('nuArgon').addEventListener('change', function (e) { var c = e.target.closest('[data-argon-check]'); if (!c) return; nuSetCheck(c.getAttribute('data-argon-key'), c.getAttribute('data-argon-check'), c.checked); nuRenderArgon(); });
         $('nuShade').addEventListener('click', nuCloseSheet);
