@@ -242,7 +242,7 @@
    "away": "Morgan State",
    "neutral": false,
    "league": false,
-   "status": "pre",
+   "status": "live",
    "own": {
     "margin": 35.6,
     "total": 150.3
@@ -311,11 +311,11 @@
      "mpg": 29.7
     },
     {
-     "name": "Ose Okojie",
+     "name": "Josiah Lawson",
      "mpg": 22.5
     },
     {
-     "name": "Josiah Lawson",
+     "name": "Ose Okojie",
      "mpg": 22.5
     },
     {
@@ -331,7 +331,7 @@
    "top": [
     {
      "name": "Brendan Johnson",
-     "mpg": 37.2
+     "mpg": 37.3
     },
     {
      "name": "Camaren Sparrow",
@@ -339,7 +339,7 @@
     },
     {
      "name": "Tafara Gapare",
-     "mpg": 29.7
+     "mpg": 29.8
     },
     {
      "name": "Hussain Williams",
@@ -351,7 +351,7 @@
     },
     {
      "name": "Jamari Piercy",
-     "mpg": 21.7
+     "mpg": 21.8
     }
    ]
   },
@@ -597,7 +597,7 @@
   "n_clv": 0,
   "propose": false
  },
- "updated_at": "2026-12-22T23:17:09Z",
+ "updated_at": "2026-12-23T00:19:08Z",
  "through": "20261221",
- "n_games": 2690
+ "n_games": 2693
 }
