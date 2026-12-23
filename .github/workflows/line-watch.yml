@@ -1,0 +1,23 @@
+# PAPER ONLY (Dec 23 2026, user request): watches for the first college basketball lines. Never bets or alerts; no secrets, 0 Odds API credits.
+name: Early-line watcher (paper)
+on:
+  schedule:
+    - cron: '9,39 11-23,0-4 * 11,12,1-4 *'   # one long window at a time, 6:40 AM - 11:55 PM ET
+  workflow_dispatch:
+    inputs:
+      minutes: { description: 'How long to watch (minutes)', required: false, default: '330' }
+permissions: { contents: write }
+concurrency: { group: line-watch, cancel-in-progress: false }
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - run: |
+          git config user.name "line-watch" && git config user.email "actions@users.noreply.github.com"
+          NOW=$(( 10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M) ))
+          [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ $NOW -ge 395 ] && [ $NOW -lt 1425 ]; } || { echo "Outside watch hours."; exit 0; }
+          M=${{ inputs.minutes || '330' }}; LEFT=$(( 1435 - NOW )); [ $LEFT -lt $M ] && M=$LEFT
+          python3 -u auto/line_watch.py $M save

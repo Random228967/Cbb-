@@ -1,0 +1,202 @@
+{
+ "schema": "paper_tests_v1",
+ "updated_at": "2026-12-23T16:23Z",
+ "groups": [
+  {
+   "title": "Running",
+   "tests": [
+    {
+     "name": "Women's model",
+     "what": "Our number against DraftKings and FanDuel, locked the morning of the game, 3+ points off",
+     "now": "2-2, line moved +0.2 pts our way",
+     "since": "Dec 22",
+     "n": 4,
+     "need": 100
+    },
+    {
+     "name": "Women's opening lines",
+     "what": "Same model at the first number posted, if it lasts 5 minutes",
+     "now": "No results yet",
+     "since": "Dec 23",
+     "n": 0,
+     "need": 100
+    },
+    {
+     "name": "Women's stars sitting out",
+     "what": "Bet against a team when news says a star is out before tip",
+     "now": "No results yet",
+     "since": "Dec 23",
+     "n": 0,
+     "need": 100
+    },
+    {
+     "name": "Small-conference totals (MEAC included)",
+     "what": "Our total at the first DraftKings number, 3+ points off",
+     "now": "No results yet",
+     "since": "Dec 23",
+     "n": 0,
+     "need": 100
+    },
+    {
+     "name": "MEAC ratings, first version",
+     "what": "Older MEAC number from scores only",
+     "now": "No results yet",
+     "since": "Dec 21",
+     "n": 0,
+     "need": 100
+    },
+    {
+     "name": "Men's college spreads",
+     "what": "Same price rule as totals, no bets",
+     "now": "29-38",
+     "since": "Dec 20",
+     "n": 67,
+     "need": null
+    },
+    {
+     "name": "Alternate lines",
+     "what": "Whether another line at the same book is a better price on our picks",
+     "now": "11 picks checked",
+     "since": "Dec",
+     "n": 11,
+     "need": null
+    },
+    {
+     "name": "NBA teammate props after an injury",
+     "what": "Props right after a rotation player is ruled out",
+     "now": "2 of 20 injuries; props 4-11",
+     "since": "Dec",
+     "n": 15,
+     "need": null
+    },
+    {
+     "name": "Off-market NBA props",
+     "what": "Props priced far from the other books (8%+ edge)",
+     "now": "No results yet",
+     "since": "Dec",
+     "n": 0,
+     "need": 100
+    },
+    {
+     "name": "Caesars and BetRivers prices",
+     "what": "Would our rule find better prices there",
+     "now": "112-133",
+     "since": "Dec",
+     "n": 245,
+     "need": null
+    }
+   ]
+  },
+  {
+   "title": "Real money, still being judged",
+   "tests": [
+    {
+     "name": "ARGON",
+     "what": "Your uploaded method, its own tab and stakes",
+     "now": "No results yet",
+     "since": "Dec 22",
+     "n": 0,
+     "need": 100
+    },
+    {
+     "name": "NBA backup bump",
+     "what": "Role players when a regular is out, half stake",
+     "now": "2 graded",
+     "since": "Dec 22",
+     "n": 2,
+     "need": 100
+    },
+    {
+     "name": "NFL wind unders",
+     "what": "Half bets at 10+ mph wind",
+     "now": "0-1",
+     "since": "Dec 13",
+     "n": 1,
+     "need": null
+    },
+    {
+     "name": "NHL backup goalies",
+     "what": "Half bets against a backup goalie",
+     "now": "3-9",
+     "since": "Dec 13",
+     "n": 12,
+     "need": null
+    }
+   ]
+  },
+  {
+   "title": "Collecting data only",
+   "tests": [
+    {
+     "name": "First-line timing",
+     "what": "When DraftKings and FanDuel post college lines and how long the first number lasts",
+     "now": "",
+     "since": "Dec 23",
+     "n": null,
+     "need": null
+    },
+    {
+     "name": "Price speed",
+     "what": "How fast each book follows Pinnacle",
+     "now": "",
+     "since": "Dec 14",
+     "n": null,
+     "need": null
+    },
+    {
+     "name": "Talisman Red women's predictions",
+     "what": "A free model to compare with ours",
+     "now": "",
+     "since": "Dec 23",
+     "n": null,
+     "need": null
+    },
+    {
+     "name": "Australia NBL totals",
+     "what": "Early lines, to see if they can be bet",
+     "now": "",
+     "since": "Dec",
+     "n": null,
+     "need": null
+    }
+   ]
+  },
+  {
+   "title": "Paused",
+   "tests": [
+    {
+     "name": "NBA prop timing",
+     "what": "Best time of day to bet a prop",
+     "now": "160 graded",
+     "since": "Dec 16",
+     "n": 160,
+     "need": null
+    },
+    {
+     "name": "Halves and team totals",
+     "what": "Off to save credits",
+     "now": "10-9",
+     "since": "Dec",
+     "n": 19,
+     "need": null
+    },
+    {
+     "name": "NBA props against other books",
+     "what": "Off to save credits",
+     "now": "5-8",
+     "since": "Dec",
+     "n": 13,
+     "need": null
+    },
+    {
+     "name": "English soccer",
+     "what": "Off to save credits",
+     "now": "0-3",
+     "since": "Dec 14",
+     "n": 3,
+     "need": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.25.0">
+<html lang="en" data-build="v10.25.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.25.0</title>
+  <title>CBB Deep Edge Engine — Build v10.25.1</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -348,7 +348,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.25.0</span>
+        <span class="badge-build" id="buildBadge">v10.25.1</span>
       </div>
     </div>
   </header>
@@ -424,7 +424,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.25.0';
+      var BUILD_VERSION = 'v10.25.1';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1661,8 +1661,17 @@
           '<h3 style="margin-top:20px">By bet type</h3><div class="nu-box">' + by('type') + '</div><h3>By sportsbook</h3><div class="nu-box">' + by('book') + '</div><h3>By sport</h3><div class="nu-box">' + by('sport') + '</div>' +
           '<div class="nu-sub" style="padding:6px 4px;font-size:13px">Settled bets from your sportsbook histories. A cash-out that pays more than you bet counts as a win; pushes, voids and other cash-outs are the third number. ROI uses won and lost stakes only.' + (OPENB.length ? ' Pending: ' + OPENB.length + ' open ($' + Math.round(OPENB.reduce(function (t, b) { return t + (Number(b.wager) || 0); }, 0)) + ').' : '') + '</div></div>';
       }
+      // Dec 23 (user request): running list of every paper test -> paper_tests.json (auto/paper_tests.py). Information only.
+      function nuPaperHtml() {
+        var d = state.nuTests; if (!d || !Array.isArray(d.groups)) return '';
+        var run = ((d.groups[0] || {}).tests || []).length;
+        return '<details id="nuPaperList" style="margin:0 16px 16px"' + (state.nuPaperOpen ? ' open' : '') + '><summary style="cursor:pointer;color:#8AB4F8;font-weight:600;padding:10px 0;font-size:16px">All tests · ' + run + ' paper tests running</summary>' + d.groups.map(function (g) {
+          return '<div style="font-weight:700;font-size:17px;margin:14px 0 8px">' + esc(g.title) + '</div><div class="nu-box">' + (g.tests || []).map(function (t) {
+            return '<div class="nu-li" style="display:block"><div style="font-weight:600">' + esc(t.name) + '</div><div style="color:#9AA4B2;font-size:15px;line-height:1.4;margin-top:4px">' + esc(t.what) + '</div>' + (t.now || t.need ? '<div style="font-size:15px;line-height:1.4;margin-top:4px">' + esc(t.now) + (t.need ? (t.now ? ' · ' : '') + (Number(t.n) || 0) + ' of ' + Number(t.need) + ' graded' : '') + '</div>' : '') + '</div>'; }).join('') + '</div>'; }).join('') + '</details>';
+      }
       function nuRenderResults() {
-        nuHTML($('nuResults'), nuRealHtml() + nuTestHtml() + nuLogHtml() + '<div style="height:90px"></div>');
+        var pl = $('nuPaperList'); if (pl) state.nuPaperOpen = pl.open;
+        nuHTML($('nuResults'), nuPaperHtml() + nuRealHtml() + nuTestHtml() + nuLogHtml() + '<div style="height:90px"></div>');
       }
       function nuRenderSettings() {
         if (document.activeElement !== $('nuUnit')) $('nuUnit').value = nuUnit();
@@ -1806,7 +1815,7 @@
         [d && d.rows, d && d.nfl_rows, d && d.picks].forEach(function (L) { if (Array.isArray(L)) L.forEach(function (r) { if (!r) return; F.forEach(function (f) { if (typeof r[f] === 'string') { var n = Number(r[f]); r[f] = r[f].trim() !== '' && isFinite(n) ? n : null; } }); if (r.one_off) r.one_off.stake = Number(r.one_off.stake) || 0; }); });
         return d;
       }
-      var NU_KEEP = { 'fp_today.json': 'nuFp', 'fp_ledger.json': 'nuFpLed', 'live_tests_ledger.json': 'nuLive', 'bonus_today.json': 'nuBonus', 'real_bets.json': 'nuReal', 'deriv_ledger.json': 'nuDeriv', 'props_ledger.json': 'nuProps', 'meac_ledger.json': 'nuMeac', 'smallconf_ledger.json': 'nuSmall', 'boost_board.json': 'nuBoost', 'ncaaw_today.json': 'nuWbb', 'argon_ledger.json': 'nuArgon' };
+      var NU_KEEP = { 'fp_today.json': 'nuFp', 'fp_ledger.json': 'nuFpLed', 'live_tests_ledger.json': 'nuLive', 'bonus_today.json': 'nuBonus', 'real_bets.json': 'nuReal', 'deriv_ledger.json': 'nuDeriv', 'props_ledger.json': 'nuProps', 'meac_ledger.json': 'nuMeac', 'smallconf_ledger.json': 'nuSmall', 'boost_board.json': 'nuBoost', 'ncaaw_today.json': 'nuWbb', 'argon_ledger.json': 'nuArgon', 'paper_tests.json': 'nuTests' };
       function nuKeep(name, obj) { try { if (window.caches && NU_KEEP[name]) caches.open('deep-edge-data').then(function (c) { return c.put('./kept/' + name, new Response(JSON.stringify(obj), { headers: { 'content-type': 'application/json' } })); }).catch(function () {}); } catch (e) {} }
       async function nuKeepLoad() {   // v10.18: props, bonuses and results show right away (and offline); fresh data replaces them
         if (!window.caches) return; var got = 0;
@@ -1831,7 +1840,7 @@
           var errs = [];   // v10.17.6: a failed GitHub read is shown on screen (it used to look like '0-0, no bets today')
           var get = function (f, ref) { return ghRaw(f, ref).then(function (x) { if (!x.same) { fresh++; if (x.data) nuKeep(f, x.data); } return x.data; }).catch(function (e) { console.log('nu ' + f, e.message); errs.push(f + ': ' + e.message); errLog('load', f + ': ' + e.message); return undefined; }); };
           var hb = get('status/ev_scan.json', 'odds-data');
-          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json'), Promise.resolve(null), get('fp_today.json'), get('fp_ledger.json'), get('live_tests_ledger.json'), get('bonus_today.json'), get('real_bets.json'), get('meac_ledger.json'), get('boost_board.json'), get('ncaaw_today.json'), get('argon_ledger.json'), get('smallconf_ledger.json')]);
+          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json'), Promise.resolve(null), get('fp_today.json'), get('fp_ledger.json'), get('live_tests_ledger.json'), get('bonus_today.json'), get('real_bets.json'), get('meac_ledger.json'), get('boost_board.json'), get('ncaaw_today.json'), get('argon_ledger.json'), get('smallconf_ledger.json'), get('paper_tests.json')]);
           try { var eb = $('nuErrBar'); if (eb) { var core = res[0] === undefined || res[7] === undefined; var have = state.nuEv && state.nuEv.picks && state.nuEv.picks.length;
             if (core) { eb.textContent = 'Can\'t reach GitHub right now (' + String(errs[0] || '').replace(/^[^:]*: /, '').slice(0, 80) + '). ' + (have ? 'Showing the last data saved on this phone; check prices in your book.' : 'Picks and records are NOT loaded: this does not mean there are no bets. Try again in a few minutes.'); eb.style.display = 'block'; }
             else eb.style.display = 'none'; }
@@ -1843,6 +1852,7 @@
           try { nuRenderWbb(); } catch (e) { console.log('nu wbb', e); }
           if (res[13]) { state.nuBoost = res[13]; try { nuRenderBoost(); } catch (e) { console.log('nu boost', e); } }
           if (res[16]) state.nuSmall = res[16];
+          if (res[17]) state.nuTests = res[17];
           if (res[12]) { state.nuMeac = res[12]; try { nuRenderMeac(); } catch (e) { console.log('nu meac', e); } }
           if (res[4]) state.nuDeriv = res[4];
           if (res[5]) state.nuProps = res[5];

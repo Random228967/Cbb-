@@ -14,14 +14,15 @@ jobs:
       - uses: actions/checkout@v5
         with: { ref: main }
       - run: python3 auto/ncaaw_model.py
+      - run: python3 auto/ncaaw_absence.py || true   # Dec 23: star-absence paper test (uses the lines and news just saved; never fails the job)
       - run: |   # Dec 23: free Talisman Red predictions collector, ~4x a day (test-only; never fails the job)
           if [ "$(date -u +%M)" -lt 30 ] && [ $(( 10#$(date -u +%H) % 6 )) -eq 0 ]; then python3 auto/ncaaw_talisman.py || true; fi
           cp research/ncaaw/talisman.json /tmp/tr.json 2>/dev/null || true
       - run: |
           git config user.name "ncaaw-model" && git config user.email "actions@users.noreply.github.com"
-          cp ncaaw_model.json /tmp/n.json; cp ncaaw_today.json /tmp/nt.json; cp ncaaw_sources.json /tmp/ns.json 2>/dev/null || true
+          cp ncaaw_model.json /tmp/n.json; cp ncaaw_today.json /tmp/nt.json; cp ncaaw_sources.json /tmp/ns.json 2>/dev/null || true; cp ncaaw_absence.json /tmp/na.json 2>/dev/null || true
           for i in 1 2 3 4 5 6 7 8; do
-            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/n.json ncaaw_model.json && cp /tmp/nt.json ncaaw_today.json && ([ -f /tmp/ns.json ] && cp /tmp/ns.json ncaaw_sources.json || true) && ([ -f /tmp/tr.json ] && cp /tmp/tr.json research/ncaaw/talisman.json && git add research/ncaaw/talisman.json || true) && git add ncaaw_model.json ncaaw_today.json && ([ -f ncaaw_sources.json ] && git add ncaaw_sources.json || true)
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/n.json ncaaw_model.json && cp /tmp/nt.json ncaaw_today.json && ([ -f /tmp/ns.json ] && cp /tmp/ns.json ncaaw_sources.json || true) && ([ -f /tmp/tr.json ] && cp /tmp/tr.json research/ncaaw/talisman.json && git add research/ncaaw/talisman.json || true) && ([ -f /tmp/na.json ] && cp /tmp/na.json ncaaw_absence.json && git add ncaaw_absence.json || true) && git add ncaaw_model.json ncaaw_today.json && ([ -f ncaaw_sources.json ] && git add ncaaw_sources.json || true)
             git diff --cached --quiet && exit 0
             git commit -q -m "Women's model (paper)" && git push -q origin HEAD:main && exit 0; sleep $((RANDOM % 15 + 4))
           done

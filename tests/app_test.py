@@ -66,7 +66,7 @@ def fpdata():
     d['rows']=[mk('Fresh Guy'),mk('Stale Guy',priced_at=iso(-200)),mk('Started Guy',commence_time=iso(-15)),mk('Waiting Guy',bet_state='wait',play_now=False,wait_reason='X questionable')]; d['generated_at']=iso(-5); d['alert_error']=None; return d
 with sync_playwright() as pw:
     print('--- normal'); a=App(pw,fp=fpdata()).go(); t=a.txt('#nuPicks'); a.p.screenshot(path='/tmp/t/picks.png',full_page=False)
-    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.25.0')
+    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.25.1')
     cards=a.p.eval_on_selector_all('#nuPicks > article','e=>e.map(x=>x.innerText)')
     c=lambda n: next((x for x in cards if f'Over {140+n}.5' in x),'')
     check('fresh 2.6% college bet is not called moved','moved' not in c(1),c(1)); check('break-even shown','Break-even price: -113' in c(1),c(1))
@@ -126,5 +126,8 @@ with sync_playwright() as pw:
         if x['pick_id']=='ev_NCAAB_test1_t_over': x.pop('slip_link',None); x.update(book='fanduel',event_link='https://sportsbook.fanduel.com/basketball/e/e-v-e-36462643',verified=False)
     a.files={'ev_ledger.json':json.dumps(e)}; a.go(); c1=a.p.locator('.nu-card',has_text='Over 141.5'); check('unchecked total warns','Not checked live' in c1.inner_text(),c1.inner_text()); c1.locator('[data-nu-open]').click(); a.p.wait_for_timeout(400); sh=a.txt('#nuSheet'); check('game page link is not called a slip','Opens this game in FanDuel' in sh and 'in your slip.' not in sh,sh); check('FanDuel button opens the game page','e-v-e-36462643' in a.p.get_attribute('[data-ev-book="fanduel"]','href')); a.close()
     a=App(pw); a.go(); a.tab('nuVWbb'); a.p.screenshot(path='/tmp/t/women.png',full_page=True); a.close()
+with sync_playwright() as pw:
+    print('--- paper test list'); a=App(pw); a.files={'paper_tests.json':json.dumps({'groups':[{'title':'Running','tests':[dict(name='Test <b>A</b>',what='What it does',now='3-2',n=5,need=100)]}]})}; a.go(); a.tab('nuVResults')
+    a.p.locator('#nuPaperList summary').click(); a.p.wait_for_timeout(200); t=a.txt('#nuPaperList'); check('paper tests listed and escaped','1 paper tests running' in t and 'Test <b>A</b>' in t and '5 of 100 graded' in t,t); a.p.evaluate("nuRenderResults()") if a.p.evaluate("typeof nuRenderResults")=='function' else None; check('list stays open',a.p.evaluate("document.querySelector('#nuPaperList').open")); a.close()
 print('\nPASSED',ok,'FAILED',bad)
 sys.exit(1 if bad else 0)

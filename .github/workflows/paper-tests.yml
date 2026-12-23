@@ -1,0 +1,25 @@
+# Refreshes the running list of paper tests (paper_tests.json for the app, PAPER_TESTS.md). Reads saved records only.
+name: Paper test list
+on:
+  schedule:
+    - cron: '40 10,16,22,2 * * *'
+  push:
+    branches: [main]
+    paths: ['auto/paper_tests.py']
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: paper-tests, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - run: |
+          git config user.name "paper-tests" && git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main && python3 auto/paper_tests.py > /dev/null && git add paper_tests.json PAPER_TESTS.md
+            git commit -q -m "Paper test list" && git push -q origin HEAD:main && exit 0; sleep $((RANDOM % 10 + 4))
+          done
+          echo "::warning::paper test list not saved this time"

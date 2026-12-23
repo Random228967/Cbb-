@@ -1,0 +1,52 @@
+# Running list of every paper test (Dec 23 2026, user: "keep a running list of all the paper tests you are doing somewhere").
+# Reads the saved records and writes paper_tests.json (app, Results tab) + PAPER_TESTS.md. To add, pause or close a test, edit LIST below. Contest ideas and his friend's picks are private and never listed here.
+import json, datetime as dt
+def L(f):
+    try: return json.load(open(f))
+    except Exception: return {}
+def wl(P): return sum(p.get('status') == 'WIN' for p in P), sum(p.get('status') == 'LOSS' for p in P)
+def txt(w, l, extra=''): return f'{w}-{l}' + (f', {extra}' if extra else '') if w + l else 'No results yet'
+def mv(r): return '' if not r or r.get('move') is None else f"line moved {r['move']:+.1f} pts our way" if r['move'] >= 0 else f"line moved {abs(r['move']):.1f} pts against us"
+def rows():
+    W = (L('ncaaw_model.json').get('record') or {}).get('main') or {}; A = L('ncaaw_absence.json'); AR, H = A.get('record') or {}, A.get('hindsight') or {}; O = L('line_watch.json').get('record') or {}
+    S = (L('smallconf_ledger.json').get('record') or {}).get('all') or {}; M = L('meac_ledger.json').get('record') or {}; E = [p for p in L('ev_ledger.json').get('picks', []) if p.get('league') == 'NCAAB']
+    sp, ml = wl([p for p in E if p.get('mk') == 's']), wl([p for p in E if p.get('mk') == 'm']); alt = [r for r in L('alt_ledger.json').get('rows', []) if r.get('status') == 'GRADED']
+    I = L('inj_ledger.json'); inj = wl(I.get('picks', [])); gap = wl([p for p in L('gap_ledger.json').get('picks', []) if (p.get('ev') or 0) >= .08]); T = wl(L('ev_testbooks_ledger.json').get('picks', []))
+    ft = [r for r in L('fp_timing.json').get('rows', []) if r.get('status') in ('WIN', 'LOSS')]; dv, pr, so = (wl(L(f).get('picks', [])) for f in ('deriv_ledger.json', 'props_ledger.json', 'soccer_ledger.json'))
+    lt = L('live_tests_ledger.json').get('picks', []); wind, goal = (wl([p for p in lt if p.get('test') == k]) for k in ('nfl_wind', 'nhl_goalie')); bump = (L('nba_bump.json').get('record') or {}).get('graded', 0)
+    ag = wl([p for p in L('argon_ledger.json').get('picks', []) if not p.get('old')]); R = lambda n, need: dict(n=n, need=need)
+    return [
+     ('Running', [
+      dict(name="Women's model", what='Our number against DraftKings and FanDuel, locked the morning of the game, 3+ points off', now=txt(W.get('w', 0), W.get('l', 0), mv(W)), since='Dec 22', **R(W.get('n') or 0, 100)),
+      dict(name="Women's opening lines", what='Same model at the first number posted, if it lasts 5 minutes', now=txt(O.get('w', 0), O.get('l', 0), mv(O)), since='Dec 23', **R(O.get('n') or 0, 100)),
+      dict(name="Women's stars sitting out", what='Bet against a team when news says a star is out before tip', now=txt(AR.get('w', 0), AR.get('l', 0), mv(AR)) + (f". Stars who sat out: {H['stars_out']}, news reached us first on {H['flagged_before_tip']}" if H.get('stars_out') else ''), since='Dec 23', **R(AR.get('n') or 0, 100)),
+      dict(name='Small-conference totals (MEAC included)', what='Our total at the first DraftKings number, 3+ points off', now=txt(S.get('w', 0), S.get('l', 0)), since='Dec 23', **R(S.get('n') or 0, 100)),
+      dict(name='MEAC ratings, first version', what='Older MEAC number from scores only', now=txt(M.get('w', 0), M.get('l', 0)), since='Dec 21', **R(M.get('w', 0) + M.get('l', 0), 100)),
+      dict(name="Men's college spreads", what='Same price rule as totals, no bets', now=txt(*sp), since='Dec 20', **R(sum(sp), None)),
+      dict(name='Alternate lines', what='Whether another line at the same book is a better price on our picks', now=f'{len(alt)} picks checked', since='Dec', **R(len(alt), None)),
+      dict(name='NBA teammate props after an injury', what='Props right after a rotation player is ruled out', now=f"{I.get('events') if isinstance(I.get('events'), int) else len(I.get('events') or [])} of 20 injuries; props {txt(*inj)}", since='Dec', **R(sum(inj), None)),
+      dict(name='Off-market NBA props', what='Props priced far from the other books (8%+ edge)', now=txt(*gap), since='Dec', **R(sum(gap), 100)),
+      dict(name='Caesars and BetRivers prices', what='Would our rule find better prices there', now=txt(*T), since='Dec', **R(sum(T), None))]),
+     ('Real money, still being judged', [
+      dict(name='ARGON', what='Your uploaded method, its own tab and stakes', now=txt(*ag), since='Dec 22', **R(sum(ag), 100)),
+      dict(name='NBA backup bump', what='Role players when a regular is out, half stake', now=f'{bump} graded', since='Dec 22', **R(bump, 100)),
+      dict(name='NFL wind unders', what='Half bets at 10+ mph wind', now=txt(*wind), since='Dec 13', **R(sum(wind), None)),
+      dict(name='NHL backup goalies', what='Half bets against a backup goalie', now=txt(*goal), since='Dec 13', **R(sum(goal), None))]),
+     ('Collecting data only', [
+      dict(name='First-line timing', what="When DraftKings and FanDuel post college lines and how long the first number lasts", now='', since='Dec 23', n=None, need=None),
+      dict(name='Price speed', what='How fast each book follows Pinnacle', now='', since='Dec 14', n=None, need=None),
+      dict(name="Talisman Red women's predictions", what="A free model to compare with ours", now='', since='Dec 23', n=None, need=None),
+      dict(name='Australia NBL totals', what='Early lines, to see if they can be bet', now='', since='Dec', n=None, need=None)]),
+     ('Paused', [
+      dict(name='NBA prop timing', what='Best time of day to bet a prop', now=f'{len(ft)} graded', since='Dec 16', n=len(ft), need=None),
+      dict(name='Halves and team totals', what='Off to save credits', now=txt(*dv), since='Dec', n=sum(dv), need=None),
+      dict(name='NBA props against other books', what='Off to save credits', now=txt(*pr), since='Dec', n=sum(pr), need=None),
+      dict(name='English soccer', what='Off to save credits', now=txt(*so), since='Dec 14', n=sum(so), need=None)])], ml
+if __name__ == '__main__':
+    G, ml = rows(); now = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'); out = dict(schema='paper_tests_v1', updated_at=now, groups=[dict(title=t, tests=x) for t, x in G]); json.dump(out, open('paper_tests.json', 'w'), indent=1)
+    md = ['# Paper tests', '', f'Updates itself. Last update {now}. No test here places a bet. Contest ideas are private and not listed.', '']
+    for t, x in G:
+        md += [f'## {t}', '']
+        for r in x: md.append(f"- **{r['name']}** (since {r['since']}): {r['what']}." + (f" {r['now']}." if r['now'] else '') + (f" {r['n']} of {r['need']} graded." if r['need'] else ''))
+        md.append('')
+    open('PAPER_TESTS.md', 'w').write('\n'.join(md)); print('\n'.join(md))

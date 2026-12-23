@@ -830,3 +830,11 @@ Blind small dogs 50.5%. At the CLOSE 406-379 51.7% [49.0,54.6]. So the line move
 Their own record after it was publicized at 38-10 (Feb 2026): 38-24. Scripts: s1_angle.py, research/ncaaw/w3_missing.py, w3b_close.py. Fair price used: none (opening and closing spreads only; not Pinnacle).
 SERVICES CHECKED (published, self-reported): RAS college football 1999-2026 1185-918-21 56.3%, avg CLV +2.19 pts, beat close 87.4%; plays whose line did NOT move their way 94-88; CLV by season 2.84 (2022), 2.10, 2.20, 1.58, 1.30 (2026: 52.4%, -0.45u).
 GODDS (books vs Pinnacle no-vig, favorites -150 to -300, the same idea as ours): 1357-1194, -0.4% ROI; college basketball 50-75. RAS terms forbid copying their material: only totals noted, no pick log saved.
+
+### PAPER TESTS STARTED Dec 23 (user yes): rules are in the file headers, written before any game. 0 credits. Tally ~271.
+OP1 women's OPENING LINES (auto/line_watch.py, line_watch.json, every ~75 s): W2 number at the first DK/FD spread truly caught, 3+ off, still there 5 min later. W3b women's STARS OUT (auto/ncaaw_absence.py, ncaaw_absence.json).
+All tests are listed in paper_tests.json / PAPER_TESTS.md (auto/paper_tests.py: edit its list whenever a test starts, pauses or ends).
+ABSENCE SOURCES: SEC, Big Ten, ACC, Big 12, Big East and Mountain West publish availability reports for conference games (night before or game morning, update ~90 min before tip). SEC and Big 12 pages load through HD Intelligence, MW through faktorsports;
+no permission for automated reading found -> NOT collected by script. ncaaw_out.json ({"out":[{"player","status":"out","seen","src","url"}]}) takes names found by hand or by web search.
+OPENER TIMING (ticks Dec 15-23, men's college; the collector looks at tomorrow only from 5 PM ET, so earlier openers were cut off). DraftKings first totals truly caught: 199 of 286; same number after 15/30/60 min: 88/76/67%.
+FanDuel 90 of 286: 84/82/79%. Women's job really ran about hourly, not every 30 min (GitHub delays), so first women's numbers were often missed.
