@@ -36,7 +36,7 @@ with sync_playwright() as pw:
     check('record','1–1' in t and '+$0.68' in t); check('text escaped',not p.evaluate('window.HACK') and p.evaluate("document.querySelectorAll('#nuArgon a[href^=\"javascript\"]').length")==0)
     tx=p.locator('#nuArgon').inner_text(); check('no boost section or buttons','oost' not in tx,tx[-600:])
     p.locator('[data-argon-open="a_g"]').click(); p.wait_for_timeout(300); h=p.inner_text('#nuSheet'); p.screenshot(path='/tmp/t/argon_sheet.png'); check('sheet: stake, DraftKings only','$6.25' in h and 'DraftKings' in h and 'Fanatics' not in h and 'FanDuel' not in h,h); check('sheet does not claim a filled slip','in your slip' not in h,h); check('sheet: price limit','-116 or better' in h)
-    p.locator('#nuSheet [data-nu-sheet-check="placed_at"]').check(); p.wait_for_timeout(2600); p.click('#nuGotNo'); p.wait_for_timeout(200); check('tick saved under its own key',any('argon|a_g' in x[1].get('checks',{}) for x in s['puts'] if 'bet_checks' in x[0]),[x[0] for x in s['puts']])
+    p.locator('#nuSheet [data-nu-sheet-check="placed_at"]').check(); p.wait_for_timeout(2600); p.wait_for_timeout(200); check('tick saved under its own key',any('argon|a_g' in x[1].get('checks',{}) for x in s['puts'] if 'bet_checks' in x[0]),[x[0] for x in s['puts']])
     check('tick shows on the card',p.locator('[data-argon-key="argon|a_g"][data-argon-check="placed_at"]').is_checked())
     p.click('[data-nu="nuVPicks"]'); p.wait_for_timeout(300); check('ARGON stays out of Picks','Moved Team' not in p.inner_text('#nuVPicks')); check('no page errors',not s['err'],s['err'])
     for w in (390,360):

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.28.0">
+<html lang="en" data-build="v10.28.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.28.0</title>
+  <title>CBB Deep Edge Engine — Build v10.28.1</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -350,7 +350,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.28.0</span>
+        <span class="badge-build" id="buildBadge">v10.28.1</span>
       </div>
     </div>
   </header>
@@ -426,7 +426,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.28.0';
+      var BUILD_VERSION = 'v10.28.1';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -925,7 +925,7 @@
         if (field === 'placed_at' && !on || field === 'missing_at' && on) delete e.got;   // v10.28: your own number goes away with the tick
         var info = nuCheckInfo[key]; if (info) Object.keys(info).forEach(function (f) { e[f] = info[f]; });
         if (on && field === 'placed_at' && key.indexOf('ev|') === 0) { var tp = nuTapGet(key); if (tp && tp.book !== e.book) { e.signal_book = e.book; e.signal_price = e.price; e.book = tp.book; e.price = tp.price; } }   // v10.19: the book you actually opened (price blank if we don't have that book's price for this line)
-        m[key] = e; nuSaveChecks(m); if (on && field === 'placed_at') setTimeout(function () { nuAskGot(key); }, 420);
+        m[key] = e; nuSaveChecks(m);
         nuSetCheck.gen = (nuSetCheck.gen || 0) + 1; nuDirty(true);   // stays "dirty" until GitHub has it (retried on every load / return to the app)
         if (!S.githubPat || String(S.githubRepo || '').indexOf('/') === -1) {
           if (!nuSetCheck.warnedRO) { nuSetCheck.warnedRO = 1; try { toast('Saved in this browser only (no GitHub token here). Open the home-screen app to sync it.', 'warn'); } catch (er) {} }
@@ -1008,7 +1008,7 @@
       function nuOwnHtml() {   // Results: bets where you entered your own number
         var B = nuMyBets().filter(function (x) { return x.own && !x.late; }), G = B.filter(function (x) { return x.status === 'WIN' || x.status === 'LOSS'; }), rec = function (L) { var n = L.reduce(function (a, x) { return a + (x.pnl || 0); }, 0); return '<b>' + L.filter(function (x) { return x.status === 'WIN'; }).length + '–' + L.filter(function (x) { return x.status === 'LOSS'; }).length + '</b> ' + (n < 0 ? '−' : '+') + '$' + Math.abs(n).toFixed(2); };
         var bt = B.filter(function (x) { return x.better != null; }), av = bt.length ? bt.reduce(function (a, x) { return a + x.better; }, 0) / bt.length : null, row = function (a, b) { return '<div class="nu-li"><span>' + esc(a) + '</span><span>' + b + '</span></div>'; };
-        return '<div class="nu-group"><h3>At the numbers you got</h3><div class="nu-box">' + (B.length ? row('All', rec(G)) + Object.keys(NU_TAB).map(function (k) { var L = G.filter(function (x) { return x.src === k; }); return L.length ? row(NU_TAB[k][0], rec(L)) : ''; }).join('') + row('Your line against the alert', av == null ? '—' : av === 0 ? 'same' : Math.abs(av).toFixed(1) + ' pts ' + (av > 0 ? 'better' : 'worse')) : '<div class="nu-li"><small>Tick "I placed this bet", then enter the line and odds you got.</small></div>') + '</div></div>';
+        return '<div class="nu-group"><h3>At the numbers you got</h3><div class="nu-box">' + (B.length ? row('All', rec(G)) + Object.keys(NU_TAB).map(function (k) { var L = G.filter(function (x) { return x.src === k; }); return L.length ? row(NU_TAB[k][0], rec(L)) : ''; }).join('') + row('Your line against the alert', av == null ? '—' : av === 0 ? 'same' : Math.abs(av).toFixed(1) + ' pts ' + (av > 0 ? 'better' : 'worse')) : '<div class="nu-li"><small>No numbers yet. They are filled in from the results you upload.</small></div>') + '</div></div>';
       }
       async function nuPushChecks() {
         if (!S.githubPat || String(S.githubRepo || '').indexOf('/') === -1) return;
