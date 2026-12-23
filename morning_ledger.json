@@ -1,0 +1,22 @@
+{
+ "schema": "morning_v1",
+ "note": "Morning college totals. The app never places a bet.",
+ "picks": [],
+ "credits": {},
+ "today": {
+  "day": "20261223",
+  "checks": 0,
+  "numbers": 8
+ },
+ "record": {
+  "w": 0,
+  "l": 0,
+  "usd": 0,
+  "n": 0,
+  "value": null,
+  "lo": null,
+  "hi": null,
+  "stop": false
+ },
+ "updated_at": "2026-12-23T19:50:33.996Z"
+}
