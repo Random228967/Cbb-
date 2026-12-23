@@ -258,6 +258,37 @@
    "placed": null,
    "result": null,
    "close": null
+  },
+  {
+   "key": "2026-12-23|dknba50-1223|76ers +16.5|Rockets-76ers Over 214.5|Jazz +14.5",
+   "day": "2026-12-23",
+   "token": "dknba50-1223",
+   "title": "DraftKings NBA 50% SGP(x) Boost",
+   "rule": "Pick the 50% SGP(x) option. 3+ legs, +100 or longer. Take only at +105 or better before boost.",
+   "boost": "1223",
+   "legs": [
+    {
+     "text": "76ers +16.5",
+     "price": "-418",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87796479P1650_1"
+    },
+    {
+     "text": "Rockets-76ers Over 214.5",
+     "price": "-291",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87796479O21450_1"
+    },
+    {
+     "text": "Jazz +14.5",
+     "price": "-298",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87796497P1450_3"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-23T22:02:05.966Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
   }
  ]
 }

@@ -1,8 +1,8 @@
 {
  "day": "2026-12-23",
  "until": "2026-12-23",
- "note": "FanDuel price seen 2:02 PM ET, Pinnacle 2:22 PM ET. Turn the boost on before placing.",
- "footer": "Skip it if FanDuel moves to -8.5 or the price is worse than -115.",
+ "note": "Turn the boost on before placing. DraftKings prices checked 5:01 PM ET; FanDuel price seen 2:02 PM ET.",
+ "footer": "St. John's: skip at -8.5 or worse than -115. NBA parlay: skip if DraftKings shows less than +105 before the boost.",
  "tokens": [
   {
    "id": "fd50-1223",
@@ -21,6 +21,37 @@
    ],
    "est_odds": "-105, about +143 boosted",
    "win": "about 51%",
+   "why": "",
+   "steps": []
+  },
+  {
+   "id": "dknba50-1223",
+   "order": 2,
+   "title": "DraftKings NBA 50% SGP(x) Boost",
+   "status": "open",
+   "type": "parlay",
+   "stake": "$30 ($50 max)",
+   "game": "Rockets @ 76ers + Jazz @ Knicks, 7:40 PM",
+   "rule": "Pick the 50% SGP(x) option. 3+ legs, +100 or longer. Take only at +105 or better before boost.",
+   "legs": [
+    {
+     "text": "76ers +16.5",
+     "price": "-418",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87796479P1650_1"
+    },
+    {
+     "text": "Rockets-76ers Over 214.5",
+     "price": "-291",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87796479O21450_1"
+    },
+    {
+     "text": "Jazz +14.5",
+     "price": "-298",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87796497P1450_3"
+    }
+   ],
+   "est_odds": "about +122 or a little lower",
+   "win": "about 48%",
    "why": "",
    "steps": []
   }
