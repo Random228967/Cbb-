@@ -1,5 +1,5 @@
 # EARLY-LINE WATCHER, PAPER ONLY (Dec 23 2026, user: "get the lines as early as possible ... implement asap"). Never bets, never alerts, 0 Odds API credits.
-# Reads one free feed (Action Network: DraftKings, FanDuel) about every 75 s for today + tomorrow, men's and women's college basketball. Saves when each book's first spread/total
+# Reads one free feed (Action Network: DraftKings, FanDuel) about every 75 s for today + tomorrow, men's and women's college basketball and the NBA. Saves when each book's first spread/total
 # appeared, whether we truly caught it (we had looked in the 6 minutes before), and how long the first number lasted.
 # PRE-REGISTERED OP1 (before any game): women's model (ncaaw_model.json, frozen settings) at the FIRST number we truly caught at either book. Paper pick = our side when that number is >= 3 points
 #   better than ours. Counts only if the same number (or better for us) was still there at the first look 5+ minutes later (time to get a bet down). READ at 100 graded: PASS = > 52.4% wins AND average move
@@ -80,7 +80,7 @@ def summary(D, t):
     n = len(mv); m = sum(mv) / n if n else None; se = (sum((v - m) ** 2 for v in mv) / (n - 1)) ** .5 / n ** .5 if n > 1 else None
     D['record'] = dict(w=w, l=l, n=n, move=None if m is None else round(m, 2), lo=None if se is None else round(m - 1.645 * se, 2), hi=None if se is None else round(m + 1.645 * se, 2), open=sum(1 for x in D['games'].values() if x.get('pick') and 'score' not in x))
     D['stats'] = {}
-    for lg in ('M', 'W'):
+    for lg in ('M', 'W', 'B'):
         for b in ('draftkings', 'fanduel'):
             for k in ('s', 't'):
                 Y = [(x['bk'][b][k], x['t']) for x in D['games'].values() if x['lg'] == lg and k in x['bk'].get(b, {}) and x['bk'][b][k]['caught']]
@@ -120,7 +120,7 @@ def main(minutes, save):
             try: M, fair = fairs()
             except Exception as e: print('fair error', type(e).__name__, str(e)[:100])
             tf = s0
-        for lg, k in (('M', 'ncaab'), ('W', 'ncaaw')):
+        for lg, k in (('M', 'ncaab'), ('W', 'ncaaw'), ('B', 'nba')):   # B = NBA, added Dec 23 for the NBA opening-totals paper test (his yes)
             for d in (0, 1):
                 day = (t.astimezone(NY) + dt.timedelta(days=d)).strftime('%Y%m%d'); j = J(f'https://api.actionnetwork.com/web/v2/scoreboard/{k}?period=game&bookIds=68,69,1968&date={day}' + ('&division=D1' if lg == 'M' else ''))
                 if j is None: continue

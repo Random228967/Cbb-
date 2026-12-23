@@ -1,6 +1,6 @@
 {
  "schema": "paper_tests_v1",
- "updated_at": "2026-12-23T19:50Z",
+ "updated_at": "2026-12-23T20:28Z",
  "groups": [
   {
    "title": "Running",
@@ -62,6 +62,14 @@
      "need": null
     },
     {
+     "name": "NBA opening totals",
+     "what": "College totals method on NBA first lines. Past test: 133-115, no proven edge",
+     "now": "No results yet",
+     "since": "Dec 23",
+     "n": 0,
+     "need": 100
+    },
+    {
      "name": "NBA teammate props after an injury",
      "what": "Props right after a rotation player is ruled out",
      "now": "4 of 20 injuries; props 4-11",
@@ -93,6 +101,14 @@
     {
      "name": "Morning totals",
      "what": "Men's college totals, $15, checked 9:30 to 11:30 AM ET",
+     "now": "No results yet",
+     "since": "Dec 23",
+     "n": 0,
+     "need": 100
+    },
+    {
+     "name": "Night-before totals",
+     "what": "Men's college totals, $15, at the opening number the day before",
      "now": "No results yet",
      "since": "Dec 23",
      "n": 0,

@@ -1,6 +1,6 @@
 # Paper tests
 
-Updates itself. Last update 2026-12-23T19:50Z. No test here places a bet. Contest ideas are private and not listed.
+Updates itself. Last update 2026-12-23T20:28Z. No test here places a bet. Contest ideas are private and not listed.
 
 ## Running
 
@@ -11,6 +11,7 @@ Updates itself. Last update 2026-12-23T19:50Z. No test here places a bet. Contes
 - **MEAC ratings, first version** (since Dec 21): Older MEAC number from scores only. No results yet. 0 of 100 graded.
 - **Men's college spreads** (since Dec 20): Same price rule as totals, no bets. 29-38.
 - **Alternate lines** (since Dec): Whether another line at the same book is a better price on our picks. 11 picks checked.
+- **NBA opening totals** (since Dec 23): College totals method on NBA first lines. Past test: 133-115, no proven edge. No results yet. 0 of 100 graded.
 - **NBA teammate props after an injury** (since Dec): Props right after a rotation player is ruled out. 4 of 20 injuries; props 4-11.
 - **Off-market NBA props** (since Dec): Props priced far from the other books (8%+ edge). No results yet. 0 of 100 graded.
 - **Caesars and BetRivers prices** (since Dec): Would our rule find better prices there. 112-133.
@@ -18,6 +19,7 @@ Updates itself. Last update 2026-12-23T19:50Z. No test here places a bet. Contes
 ## Real money, still being judged
 
 - **Morning totals** (since Dec 23): Men's college totals, $15, checked 9:30 to 11:30 AM ET. No results yet. 0 of 100 graded.
+- **Night-before totals** (since Dec 23): Men's college totals, $15, at the opening number the day before. No results yet. 0 of 100 graded.
 - **ARGON** (since Dec 22): Your uploaded method, its own tab and stakes. No results yet. 0 of 100 graded.
 - **NBA backup bump** (since Dec 22): Role players when a regular is out, half stake. 2 graded. 2 of 100 graded.
 - **NFL wind unders** (since Dec 13): Half bets at 10+ mph wind. 0-1.
