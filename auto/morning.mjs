@@ -29,7 +29,7 @@ export function record(P) {
   const G = P.filter((p) => p.bet && ['WIN', 'LOSS', 'PUSH'].includes(p.status)), v = G.map((p) => p.clv).filter(Number.isFinite), n = v.length, m = n ? v.reduce((a, b) => a + b, 0) / n : null, se = n > 1 ? Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / (n - 1) / n) : null, r2 = (x) => x == null ? null : Math.round(x * 100) / 100;
   return { w: G.filter((p) => p.status === 'WIN').length, l: G.filter((p) => p.status === 'LOSS').length, usd: r2(G.reduce((a, p) => a + p.pnl * STAKE, 0)), n: G.length, value: r2(m), lo: r2(se == null ? null : m - 1.645 * se), hi: r2(se == null ? null : m + 1.645 * se), stop: G.length >= 30 && m != null && m <= 0 };
 }
-const J = async (u) => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0', accept: 'application/json' }, signal: AbortSignal.timeout(20000) }); if (r.ok) return r.json(); } catch (e) { /* retry */ } await new Promise((z) => setTimeout(z, 1200)); } return null; };
+export const J = async (u) => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0', accept: 'application/json' }, signal: AbortSignal.timeout(20000) }); if (r.ok) return r.json(); } catch (e) { /* retry */ } await new Promise((z) => setTimeout(z, 1200)); } return null; };
 async function free() {   // free feed: DraftKings and FanDuel totals now
   const j = await J(`https://api.actionnetwork.com/web/v2/scoreboard/ncaab?period=game&division=D1&bookIds=68,69,1968&date=${day}`); if (!j) return null;
   return (j.games || []).filter((g) => g.status == null || g.status === 'scheduled').map((g) => { const T = Object.fromEntries((g.teams || []).map((t) => [t.id, t.full_name])), Q = [];
@@ -43,7 +43,7 @@ async function live(led) {   // Odds API: one call covers every game
     return { games: (await r.json()).map((g) => ({ home: g.home_team, away: g.away_team, t: g.commence_time, Q: (g.bookmakers || []).filter((b) => BOOKS.includes(b.key)).map((b) => { const m = (b.markets || []).find((x) => x.key === 'totals') || {}, o = (n) => (m.outcomes || []).find((x) => x.name === n) || {}, a = o('Over'), u = o('Under'); return { book: b.key, line: Number(a.point), over: a.price, under: u.point === a.point ? u.price : NaN, ol: a.link || m.link || b.link, ul: u.link || m.link || b.link }; }).filter((q) => Number.isFinite(q.line)) })) };
   } catch (e) { return { err: 'price check failed' }; }
 }
-async function grade(led) {
+export async function grade(led) {
   const LW = Object.values(read('line_watch.json', { games: {} }).games || {}).filter((x) => x.lg === 'M'), D = {};
   for (const p of led.picks) if (p.status === 'OPEN' && NOW - new Date(p.commence_time) > 2 * 3600e3) {
     const w = find({ t: p.commence_time, home: p.home, away: p.away }, LW, (x) => x.h, (x) => x.a, (x) => x.t), c = w?.bk?.[p.book]?.t?.cur?.[0] ?? w?.bk?.draftkings?.t?.cur?.[0]; if (Number.isFinite(c)) { p.close = c; p.clv = (p.side === 'over' ? 1 : -1) * (c - p.line); }
@@ -56,7 +56,8 @@ export async function main() {
   const led = read(F, { schema: 'morning_v1', note: 'Morning college totals. The app never places a bet.', picks: [], credits: {}, today: {} }), N = read('morning_numbers.json', {}); await grade(led); led.record = record(led.picks);
   const fresh = N.day === day && etp(N.made_at).year + etp(N.made_at).month + etp(N.made_at).day === day; if (led.today.day !== day) led.today = { day, checks: 0 }; const T = led.today; T.numbers = fresh ? N.games.length : null; T.stopped = led.record.stop || undefined;
   if (min >= 570 && min <= 690 && fresh && !led.record.stop) {
-    const up = N.games.filter((g) => new Date(g.t) - NOW > 15 * 60e3 && !led.picks.some((p) => p.gid === g.id && p.bet)), fr = await free();
+    const NC = read('bet_checks.json', {}).checks || {}, night = (read('night_ledger.json', {}).picks || []).filter((p) => p.bet && (NC['night|' + p.id]?.placed_at || !NC['night|' + p.id]?.missing_at));   // Dec 23: one bet per game, so a night-before bet blocks the morning one
+    const up = N.games.filter((g) => new Date(g.t) - NOW > 15 * 60e3 && !night.some((p) => p.gid === g.id) && !led.picks.some((p) => p.gid === g.id && p.bet)), fr = await free();
     if (!fr) T.err = 'free price feed did not answer'; else {
       delete T.err; T.checks++; T.at = iso(); const near = up.map((g) => { const x = find(g, fr, (z) => z.home, (z) => z.away, (z) => z.t); return x && choose(g, x.Q) ? g : null; }).filter(Boolean); T.priced = up.filter((g) => find(g, fr, (z) => z.home, (z) => z.away, (z) => z.t)?.Q.length).length; T.near = near.length;
       if (near.length) { const lv = await live(led); if (lv.err) T.err = lv.err; else { const made = [], ctx = { ev: read('ev_ledger.json', {}).picks, argon: read('argon_ledger.json', {}).picks, checks: read('bet_checks.json', {}).checks };
@@ -68,4 +69,4 @@ export async function main() {
   } else if (min >= 570 && min <= 690 && !fresh) { T.err = "today's numbers are not ready"; console.log('::warning::no fresh numbers for', day); }
   led.updated_at = iso(); fs.writeFileSync(F, JSON.stringify(led, null, 1)); console.log('morning', JSON.stringify(led.today), 'record', JSON.stringify(led.record), 'open', led.picks.filter((p) => p.status === 'OPEN').map((p) => p.matchup + ' ' + p.selection + ' ' + p.price + ' ' + p.book + (p.bet ? '' : ' [no bet: ' + p.block + ']')));
 }
-if (!env.TEST) await main();
+if (!env.TEST && /morning\.mjs$/.test(process.argv[1] || '')) await main();

@@ -17,6 +17,8 @@
   "argon_note": "Dec 22, user request: ARGON v7.4.0 tab (auto/argon.mjs). Set argon_alerts to \"paused\" to stop its alerts; picks are still logged.",
   "morning_alerts": "on",
   "morning_note": "Dec 23, user yes: Morning totals tab (auto/morning.mjs), $15 half bets, live-checked. Set morning_alerts to \"paused\" to stop its alerts.",
+  "night_alerts": "on",
+  "night_note": "Dec 23, user yes: night-before college totals (auto/night.mjs), $15 half bets at the opening number, live-checked. Set night_alerts to \"paused\" to stop its alerts.",
   "ntfy_note": "Dec 20: ntfy text alerts off at the user request; alerts go through the app (web push, auto/push_lib.mjs). Set ntfy to \"on\" to bring them back.",
   "odds_api": "on",
   "odds_api_note": "Dec 22: switched off and back on the same day (user said yes to turning credits back on; they reset on the 1st). \"off\" = no job spends Odds API credits.",
