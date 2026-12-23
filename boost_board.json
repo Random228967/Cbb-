@@ -1,12 +1,12 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-23T17:46:51.964Z",
+ "updated_at": "2026-12-23T18:52:32.447Z",
  "ok": true,
  "stat": {
   "NCAAB": {
-   "us": 10,
+   "us": 9,
    "pinnacle": 7,
-   "matched": 7
+   "matched": 6
   },
   "NBA": {
    "us": 15,
@@ -29,15 +29,27 @@
    "games": [
     {
      "kind": "game",
+     "lg": "NCAAB",
+     "pick": "Oregon State Beavers to win",
+     "game": "Santa Clara Broncos @ Oregon State Beavers",
+     "start": "2026-12-23T23:00:00.000Z",
+     "p": 0.5845,
+     "ok_to": -156,
+     "book": "draftkings",
+     "price": -149,
+     "ev": -0.0233
+    },
+    {
+     "kind": "game",
      "lg": "NBA",
      "pick": "Orlando Magic to win",
      "game": "Charlotte Hornets @ Orlando Magic",
      "start": "2026-12-24T00:00:00.000Z",
-     "p": 0.5949,
-     "ok_to": -163,
+     "p": 0.6008,
+     "ok_to": -167,
      "book": "draftkings",
-     "price": -161,
-     "ev": -0.0356
+     "price": -166,
+     "ev": -0.0372
     }
    ],
    "props": []
@@ -47,9 +59,9 @@
     {
      "kind": "game",
      "lg": "NBA",
-     "pick": "Los Angeles Lakers to win",
-     "game": "Denver Nuggets @ Los Angeles Lakers",
-     "start": "2026-12-24T03:00:00.000Z",
+     "pick": "Orlando Magic to win",
+     "game": "Charlotte Hornets @ Orlando Magic",
+     "start": "2026-12-24T00:00:00.000Z",
      "p": 0.6008,
      "ok_to": -167,
      "book": "fanduel",
@@ -65,19 +77,19 @@
    "any": [
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "Orlando Magic to win",
-     "game": "Charlotte Hornets @ Orlando Magic",
-     "start": "2026-12-24T00:00:00.000Z",
-     "p": 0.5949,
-     "ok_to": -163
+     "lg": "NCAAB",
+     "pick": "Oregon State Beavers to win",
+     "game": "Santa Clara Broncos @ Oregon State Beavers",
+     "start": "2026-12-23T23:00:00.000Z",
+     "p": 0.5845,
+     "ok_to": -156
     },
     {
      "kind": "game",
      "lg": "NBA",
-     "pick": "Los Angeles Lakers to win",
-     "game": "Denver Nuggets @ Los Angeles Lakers",
-     "start": "2026-12-24T03:00:00.000Z",
+     "pick": "Orlando Magic to win",
+     "game": "Charlotte Hornets @ Orlando Magic",
+     "start": "2026-12-24T00:00:00.000Z",
      "p": 0.6008,
      "ok_to": -167
     }
