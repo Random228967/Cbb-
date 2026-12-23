@@ -842,3 +842,5 @@ FanDuel 90 of 286: 84/82/79%. Women's job really ran about hourly, not every 30 
 Private college totals study (ras/ in the private repo), Dec 23: 1 idea, tally ~272.
 
 Private college totals study, Dec 23: night-before openers retested with results through two days before; passed; live at $15 with his yes (details private).
+
+Private NBA totals study (nba/ in the private repo), Dec 23: 1 idea, FAILED at book openers and at 1 PM prices. Tally ~273.
