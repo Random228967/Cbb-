@@ -800,3 +800,9 @@ shape loses ~1.2% EV after price shading. Decision rule (bettable window >= 20% 
 ~1 h behind Pinnacle; any injury edge needs a faster source (official NBA report, beat writers) timestamped by us. Note for N2 (inj_test): its 'nba' source events
 are the ones worth judging; 'espn' events are late by construction. Tally ~266. Red team: Gemini 3.8 Flash (ESPN is a batched aggregator; 3-min ticks alias; stale
 DK/FD numbers are partly phantom; official report drops at :15/:45 past (claim, unverified)).
+
+### D23a-2 NEWS-LATENCY RERUN WITH THE OFFICIAL NBA REPORT (Dec 23, chat session; same pre-written D23a rule, new source; 0 credits). Tally ~267.
+Source: github.com/hardy0109/nba-injury-reports (official report every 15 min; median 1.0 min from report time to saved). First listing for a game is not counted as a change.
+RESULT: 71 changes to Out/Doubtful, Dec 14-23. Pinnacle moved >= 0.5 in -120..+60 min on 53; first move came BEFORE the report on 41/53 (median 50 min earlier). Within 60 min after the
+report it moved on 49/71 (control windows ~22-25%), so the report is real news but the first move is usually gone. DK/FD still at the old number 5 min after a news-linked Pinnacle move:
+20/62 (32%) vs 146/611 (24%) for all other moves: not clearly different, 13 games. VERDICT: dead for sides and totals, same as D23a. Props not tested.
