@@ -1,11 +1,11 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-23T20:43:30.571Z",
+ "updated_at": "2026-12-23T21:40:44.301Z",
  "ok": true,
  "stat": {
   "NCAAB": {
    "us": 6,
-   "pinnacle": 3,
+   "pinnacle": 4,
    "matched": 3
   },
   "NBA": {
@@ -26,11 +26,36 @@
  },
  "books": {
   "draftkings": {
-   "games": [],
+   "games": [
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "Golden State Warriors to win",
+     "game": "Golden State Warriors @ Los Angeles Clippers",
+     "start": "2026-12-24T03:30:00.000Z",
+     "p": 0.6169,
+     "ok_to": -180,
+     "book": "draftkings",
+     "price": -174,
+     "ev": -0.0286
+    }
+   ],
    "props": []
   },
   "fanduel": {
    "games": [
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "Golden State Warriors to win",
+     "game": "Golden State Warriors @ Los Angeles Clippers",
+     "start": "2026-12-24T03:30:00.000Z",
+     "p": 0.6169,
+     "ok_to": -180,
+     "book": "fanduel",
+     "price": -172,
+     "ev": -0.0245
+    },
     {
      "kind": "game",
      "lg": "NCAAB",
@@ -50,6 +75,15 @@
    "games": [],
    "props": [],
    "any": [
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "Golden State Warriors to win",
+     "game": "Golden State Warriors @ Los Angeles Clippers",
+     "start": "2026-12-24T03:30:00.000Z",
+     "p": 0.6169,
+     "ok_to": -180
+    },
     {
      "kind": "game",
      "lg": "NCAAB",
