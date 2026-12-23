@@ -806,3 +806,13 @@ Source: github.com/hardy0109/nba-injury-reports (official report every 15 min; m
 RESULT: 71 changes to Out/Doubtful, Dec 14-23. Pinnacle moved >= 0.5 in -120..+60 min on 53; first move came BEFORE the report on 41/53 (median 50 min earlier). Within 60 min after the
 report it moved on 49/71 (control windows ~22-25%), so the report is real news but the first move is usually gone. DK/FD still at the old number 5 min after a news-linked Pinnacle move:
 20/62 (32%) vs 146/611 (24%) for all other moves: not clearly different, 13 games. VERDICT: dead for sides and totals, same as D23a. Props not tested.
+
+### W3 WOMEN'S MODEL + MISSING REGULARS (Dec 23, user request; written BEFORE pulling the box scores or fitting anything)
+Data: W2 games and ESPN open/close spreads (2023-24 to 2026-27, to Dec 21) + box scores from github.com/sportsdataverse/wehoop-wbb-data (CC-BY-4.0). Base model = W2 with its frozen parameters.
+Regular = averages 15+ min over games she played this season (3+ played) and played within the team's last 8 games. KNOWN-OUT = a regular who did not play in the team's LAST game (known before today's game;
+today's box score is never used for the main test). Value = one of two: (a) her average minutes / 40, (b) her average box value per game (points, rebounds, assists, steals, blocks, less misses and turnovers) scaled to points.
+The rating already absorbs long absences, so the input is M = value out now minus its recency-weighted average over past games (weight tuned). Adjusted fair = fair - B * (M_home - M_away).
+Tune value type, weight and B ONLY on 2023-24 + 2024-25, by error of the predicted margin (not by betting results). Test 2025-26 and 2026-27 once (both seasons were already used once for W2: not fully fresh).
+PASS = all of: (1) smaller average miss than the base model in games with |adjustment| >= 1 point, 2025-26 on; (2) in those games, betting the side the adjustment points to at the OPENING spread wins > 52.4% and
+the line moves toward it on average, 90% by-day interval of the line move above 0; (3) W2's 3+ point bets at the open do no worse with the adjustment than without. Also shown: hindsight version (today's actual absences)
+as the ceiling, to separate "injuries do not matter" from "we cannot know them in time". Fail any = not added to the paper model. Counts as 1 idea (tuning grid reported). Tally ~268.
