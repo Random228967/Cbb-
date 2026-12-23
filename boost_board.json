@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-23T02:03:45.965Z",
+ "updated_at": "2026-12-23T02:53:27.817Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -10,13 +10,13 @@
   },
   "NBA": {
    "us": 16,
-   "pinnacle": 7,
-   "matched": 7
+   "pinnacle": 10,
+   "matched": 10
   },
   "NHL": {
-   "us": 2,
-   "pinnacle": 2,
-   "matched": 2
+   "us": 0,
+   "pinnacle": 0,
+   "matched": 0
   },
   "NFL": {
    "us": 16,
@@ -38,6 +38,18 @@
      "book": "draftkings",
      "price": -148,
      "ev": -0.0346
+    },
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "Dallas Mavericks to win",
+     "game": "Dallas Mavericks @ Golden State Warriors",
+     "start": "2026-12-23T03:30:00.000Z",
+     "p": 0.5814,
+     "ok_to": -154,
+     "book": "draftkings",
+     "price": -153,
+     "ev": -0.0386
     }
    ],
    "props": []
@@ -53,8 +65,8 @@
      "p": 0.5814,
      "ok_to": -154,
      "book": "fanduel",
-     "price": -146,
-     "ev": -0.0204
+     "price": -152,
+     "ev": -0.0361
     }
    ],
    "props": []
@@ -66,20 +78,20 @@
     {
      "kind": "game",
      "lg": "NBA",
-     "pick": "Dallas Mavericks to win",
-     "game": "Dallas Mavericks @ Golden State Warriors",
-     "start": "2026-12-23T03:30:00.000Z",
-     "p": 0.5814,
-     "ok_to": -154
-    },
-    {
-     "kind": "game",
-     "lg": "NBA",
      "pick": "Orlando Magic to win",
      "game": "Charlotte Hornets @ Orlando Magic",
      "start": "2026-12-24T00:00:00.000Z",
      "p": 0.5761,
      "ok_to": -150
+    },
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "Dallas Mavericks to win",
+     "game": "Dallas Mavericks @ Golden State Warriors",
+     "start": "2026-12-23T03:30:00.000Z",
+     "p": 0.5814,
+     "ok_to": -154
     }
    ]
   }
