@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T20:09:40.962Z",
+ "updated_at": "2026-12-23T18:29:05.363Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3816,6 +3816,40 @@
    "matchup": "Presbyterian Blue Hose @ Wake Forest Demon Deacons",
    "commence_time": "2026-12-22T21:00:00.000Z",
    "pick_id": "ev_NCAAB_an298473_t_over"
+  },
+  "fp|338167cb668384462a7a143b13009b8f|Dennis Schroder|Over|5.5|player_points": {
+   "placed_at": "2026-12-23T18:29:03.954Z",
+   "updated_at": "2026-12-23T18:29:03.954Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "338167cb668384462a7a143b13009b8f",
+    "game": "Charlotte Hornets @ Orlando Magic",
+    "commence_time": "2026-12-24T00:10:00Z",
+    "player": "Dennis Schroder",
+    "team": "CHA",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 5.5,
+    "side": "Over",
+    "proj": 10,
+    "edge": 0.647,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 101,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399586074%232414552119_13L42648Q1-624800362Q20",
+     "edge": 0.648
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 101,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399586074%232414552119_13L42648Q1-624800362Q20"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 30
   }
  }
 }
