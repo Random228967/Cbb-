@@ -1,12 +1,12 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-23T19:48:39.144Z",
+ "updated_at": "2026-12-23T20:43:30.571Z",
  "ok": true,
  "stat": {
   "NCAAB": {
-   "us": 8,
-   "pinnacle": 6,
-   "matched": 5
+   "us": 6,
+   "pinnacle": 3,
+   "matched": 3
   },
   "NBA": {
    "us": 15,
@@ -26,20 +26,7 @@
  },
  "books": {
   "draftkings": {
-   "games": [
-    {
-     "kind": "game",
-     "lg": "NBA",
-     "pick": "Atlanta Hawks to win",
-     "game": "Detroit Pistons @ Atlanta Hawks",
-     "start": "2026-12-24T00:00:00.000Z",
-     "p": 0.5661,
-     "ok_to": -144,
-     "book": "draftkings",
-     "price": -142,
-     "ev": -0.0353
-    }
-   ],
+   "games": [],
    "props": []
   },
   "fanduel": {
@@ -55,18 +42,6 @@
      "book": "fanduel",
      "price": -150,
      "ev": -0.0259
-    },
-    {
-     "kind": "game",
-     "lg": "NBA",
-     "pick": "Atlanta Hawks to win",
-     "game": "Detroit Pistons @ Atlanta Hawks",
-     "start": "2026-12-24T00:00:00.000Z",
-     "p": 0.5661,
-     "ok_to": -144,
-     "book": "fanduel",
-     "price": -142,
-     "ev": -0.0353
     }
    ],
    "props": []
@@ -83,15 +58,6 @@
      "start": "2026-12-23T23:00:00.000Z",
      "p": 0.5845,
      "ok_to": -156
-    },
-    {
-     "kind": "game",
-     "lg": "NBA",
-     "pick": "Atlanta Hawks to win",
-     "game": "Detroit Pistons @ Atlanta Hawks",
-     "start": "2026-12-24T00:00:00.000Z",
-     "p": 0.5661,
-     "ok_to": -144
     }
    ]
   }
