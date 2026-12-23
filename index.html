@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.23.2">
+<html lang="en" data-build="v10.24.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -194,8 +194,8 @@
     .nu-card.done { border-color: #2A313C; }
     .nu-empty { text-align: center; color: #9AA4B2; padding: 36px 12px; font-size: 14px; line-height: 1.5; }
     .nu-card.nu-checked { opacity: .45; filter: grayscale(1); }      /* ticked "placed" or "line wasn't there": whole bet grayed out */
-    .nu-nav { position: fixed; left: 0; right: 0; bottom: 0; height: calc(68px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: #0E1116; border-top: 1px solid #1F252E; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); z-index: 20; }
-    .nu-nav button { background: none; border: 0; padding: 0; color: #9AA4B2; font-weight: 500; font-size: 14px; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
+    .nu-nav { position: fixed; left: 0; right: 0; bottom: 0; height: calc(68px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: #0E1116; border-top: 1px solid #1F252E; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); z-index: 20; }
+    .nu-nav button { background: none; border: 0; padding: 0; color: #9AA4B2; font-weight: 500; font-size: 12.5px; font-family: inherit; display: flex; flex-direction: column; min-width: 0; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
     .nu-nav button.on { color: #3DDC84; font-weight: 700; }
     .nu-view { display: none; } .nu-view.on { display: block; }
     .nu-group { margin: 0 20px 18px; }
@@ -263,6 +263,11 @@
       <div id="nuFpBody" style="padding:0 16px"></div>
       <div style="height:90px"></div>
     </section>
+    <section class="nu-view" id="nuVArgon">
+      <div class="nu-sec" style="padding-top:4px"><h2>ARGON</h2><span class="nu-sub" id="nuArgonUpd"></span></div>
+      <div id="nuArgon" style="padding:0 16px"><div class="nu-sub" style="font-size:15px">Loading…</div></div>
+      <div style="height:90px"></div>
+    </section>
     <section class="nu-view" id="nuVBonus">
       <div class="nu-sec" style="padding-top:4px"><h2>Bonuses</h2><span class="nu-sub" id="nuBonusDay"></span></div>
       <div id="nuBoost" style="padding:0 16px"></div>
@@ -293,6 +298,7 @@
     <nav class="nu-nav" aria-label="Main">
       <button type="button" class="on" data-nu="nuVWbb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.6 3.6 3.6 9.2 0 12.8M18.4 5.6c-3.6 3.6-3.6 9.2 0 12.8"/></svg>Women</button>
       <button type="button" data-nu="nuVPicks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>Picks</button>
+      <button type="button" data-nu="nuVArgon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L12 4l8 16M7.5 14h9"/></svg>ARGON</button>
       <button type="button" data-nu="nuVResults"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Results</button>
       <button type="button" data-nu="nuVFp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V4h11l5 5v11z"/><path d="M8 14l3-3 2 2 4-4"/></svg>FP</button>
       <button type="button" data-nu="nuVBonus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2 0-4-1-4-3s3-2 4 1c1-3 4-3 4-1s-2 3-4 3z"/></svg>Bonuses</button>
@@ -387,7 +393,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.23.2';
+      var BUILD_VERSION = 'v10.24.0';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -849,7 +855,7 @@
         return (Math.abs(su - 0.5) < 1e-9 ? '½ bet' : Math.abs(su - 1) < 1e-9 ? 'full bet' : (Math.round(su * 100) / 100) + 'u bet') + ' (' + nuMoney(amt) + ')';
       }
       function nuBookName(k) { return NU_BOOKS[k] || BOOK_NAMES[k] || k; }
-      function nuRenderSafe() { try { if (document.getElementById('nu')) nuRender(); } catch (e) { console.log('nu render', e); } }
+      function nuRenderSafe() { try { if (document.getElementById('nu')) nuRender(); } catch (e) { console.log('nu render', e); } try { if (nuShown('nuVArgon')) nuRenderArgon(); } catch (e2) { console.log('nu argon', e2); } }
       // "I placed this" checkmarks for BET picks (kept on this phone)
       // Bet checkmarks: "I placed this bet" and "Line wasn't there", each with the time you ticked it.
       // Kept on the phone and copied to bet_checks.json in the repo (so false lines can be reviewed later).
@@ -1644,11 +1650,11 @@
       function nuOpenSheet(i) {
         var x = typeof i === 'object' ? i : nuList[i]; if (!x) return; nuSheetIdx = typeof i === 'object' ? -1 : i;
         // Dec 18 (user request): the button says the size to bet, e.g. "Make ½ bet ($10) on DraftKings".
-        var su = nuStakeU(Number(x.stakeU) > 0 ? x.stakeU : (x.tier === 'Bet' ? 1 : 0.5)), stake = nuUnit() * su, bn = nuBookName(x.book), betWord = nuBetWord(su);
+        var su = nuStakeU(Number(x.stakeU) > 0 ? x.stakeU : (x.tier === 'Bet' ? 1 : 0.5)), stake = nuUnit() * su, bn = nuBookName(x.book), betWord = x.dkOnly ? 'bet ' + nuMoney(stake) : nuBetWord(su);
         // Slip links (DraftKings, FanDuel, and Fanatics consume-betslip links) put the bet in the slip; a home-page link just opens the app.
-        var slip = nuIsSlip(x.book, x.link);
+        var slip = !x.dkOnly && nuIsSlip(x.book, x.link);   // v10.24: ARGON opens DraftKings' college page, not a filled slip
         var teams = String(x.game || '').split(' @ '), pickTeam = /^(Over|Under) /.test(x.pick) ? (teams[1] || x.game) : String(x.pick).replace(/ ML$| to win$| [+-]\d+(\.\d+)?$/, '');
-        var three = nuPickBookRow(x, pickTeam);   // Dec 21 (user request): one button for each of DraftKings, FanDuel, Fanatics
+        var three = x.dkOnly ? '' : nuPickBookRow(x, pickTeam);   // Dec 21 (user request): one button for each of DraftKings, FanDuel, Fanatics
         var main = three ? three : slip
           ? '<a class="nu-big" href="' + esc(safeHref(x.link)) + '" target="_blank" rel="noopener noreferrer">Make ' + betWord + ' on ' + esc(bn) + ' <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>'
           : '<a class="nu-big" id="nuGoBook" data-copy="' + esc(pickTeam) + '" href="' + esc(safeHref(x.link || NU_HOME[x.book] || '#')) + '" target="_blank" rel="noopener noreferrer">Open ' + esc(bn) + ' · ' + betWord + ' · copies "' + esc(pickTeam) + '"</a>';
@@ -1666,8 +1672,8 @@
           '<div><div style="font-size:32px;font-weight:800;line-height:1.1">' + esc(x.pick) + '</div><div class="nu-game" style="font-size:15px;margin-top:4px">' + esc(x.game) + '</div></div>' +
           '<div class="nu-stats"><div class="nu-stat"><div class="nu-k">Price</div><div class="nu-v">' + fmtOdds(x.price) + '</div></div><div class="nu-stat"><div class="nu-k">Fair</div><div class="nu-v">' + nuAm(x.fair) + '</div></div><div class="nu-stat"><div class="nu-k">Stake</div><div class="nu-v">' + nuMoney(stake) + '</div></div></div>' +
           '<div class="nu-sub" style="line-height:1.45">' + (slip ? 'Opens ' + esc(bn) + ' with this bet in your slip.' : nuIsGame(x.link) ? 'Opens this game in ' + esc(bn) + '. Tap <b>' + esc(x.pick) + '</b> there to add it to your slip.' : 'Opens ' + esc(bn) + ' and copies <b>' + esc(pickTeam) + '</b>: paste it into the search in ' + esc(bn) + ', open the game and tap <b>' + esc(x.pick) + '</b>. ' + esc(bn) + ' has no free bet-slip links.') + ' Check the price there before you place it' + (x.est ? '. Scanner edges run about 3x high.' : '.') + '</div>' +
-          (x.src === 'ev' ? nuBetAdvice(x) : '') + (x.started ? '' : main) + (alts.length ? '<div class="nu-also"><span>Also:</span>' + alts.join('<span aria-hidden="true">·</span>') + '</div>' : '') +
-          (x.src === 'ev' && x.key ? (function () {   // same two boxes as on the card; ticking one saves it and closes this sheet
+          (x.src === 'ev' ? nuBetAdvice(x) : x.advice || '') + (x.started ? '' : main) + (alts.length ? '<div class="nu-also"><span>Also:</span>' + alts.join('<span aria-hidden="true">·</span>') + '</div>' : '') +
+          ((x.src === 'ev' || x.src === 'argon') && x.key ? (function () {   // same two boxes as on the card; ticking one saves it and closes this sheet
             var ck = nuChecks()[x.key] || {};
             return '<div style="display:grid;gap:8px;margin-top:2px">' +
               '<label class="nu-placed"><input type="checkbox" data-nu-sheet-check="placed_at"' + (ck.placed_at ? ' checked' : '') + '> I placed this bet</label>' +
@@ -1711,7 +1717,13 @@
         if (idx !== -1) nuOpenSheet(idx);
       }
       function nuFromHash() {
-        var h = String(location.hash || ''); if (h.indexOf('#nupick=') !== 0) return false;
+        var h = String(location.hash || '');
+        if (h.indexOf('#argon') === 0) {   // v10.24: an ARGON alert opens its own tab
+          try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+          if (!nuOn()) { document.body.classList.remove('classic-from-nu'); document.body.classList.add('nu-on'); }
+          nuCloseSheet(); document.querySelector('[data-nu="nuVArgon"]').click(); setTimeout(function () { nuLoadEv(true); }, 1500); setTimeout(function () { nuLoadEv(true); }, 25000); return true;
+        }
+        if (h.indexOf('#nupick=') !== 0) return false;
         var d = null;
         try { var b = h.slice(8).replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '='; d = JSON.parse(fromBase64Utf8(b)); } catch (e) { d = null; }
         try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
@@ -1754,12 +1766,12 @@
         [d && d.rows, d && d.nfl_rows, d && d.picks].forEach(function (L) { if (Array.isArray(L)) L.forEach(function (r) { if (!r) return; F.forEach(function (f) { if (typeof r[f] === 'string') { var n = Number(r[f]); r[f] = r[f].trim() !== '' && isFinite(n) ? n : null; } }); if (r.one_off) r.one_off.stake = Number(r.one_off.stake) || 0; }); });
         return d;
       }
-      var NU_KEEP = { 'fp_today.json': 'nuFp', 'fp_ledger.json': 'nuFpLed', 'live_tests_ledger.json': 'nuLive', 'bonus_today.json': 'nuBonus', 'real_bets.json': 'nuReal', 'deriv_ledger.json': 'nuDeriv', 'props_ledger.json': 'nuProps', 'meac_ledger.json': 'nuMeac', 'boost_board.json': 'nuBoost', 'ncaaw_today.json': 'nuWbb' };
+      var NU_KEEP = { 'fp_today.json': 'nuFp', 'fp_ledger.json': 'nuFpLed', 'live_tests_ledger.json': 'nuLive', 'bonus_today.json': 'nuBonus', 'real_bets.json': 'nuReal', 'deriv_ledger.json': 'nuDeriv', 'props_ledger.json': 'nuProps', 'meac_ledger.json': 'nuMeac', 'boost_board.json': 'nuBoost', 'ncaaw_today.json': 'nuWbb', 'argon_ledger.json': 'nuArgon' };
       function nuKeep(name, obj) { try { if (window.caches && NU_KEEP[name]) caches.open('deep-edge-data').then(function (c) { return c.put('./kept/' + name, new Response(JSON.stringify(obj), { headers: { 'content-type': 'application/json' } })); }).catch(function () {}); } catch (e) {} }
       async function nuKeepLoad() {   // v10.18: props, bonuses and results show right away (and offline); fresh data replaces them
         if (!window.caches) return; var got = 0;
         try { var c = await caches.open('deep-edge-data'); await Promise.all(Object.keys(NU_KEEP).map(async function (n) { var r = await c.match('./kept/' + n); if (r && !state[NU_KEEP[n]]) { var j = await r.json(); if (!state[NU_KEEP[n]]) { state[NU_KEEP[n]] = nuNums(j); got++; } } })); } catch (e) { console.log('nu keep', e.message); }
-        if (got) { nuRenderSafe(); try { nuRenderFp(); nuRenderBonus(); nuRenderMeac(); nuRenderBoost(); } catch (e) {} } try { nuRenderWbb(); } catch (e) { console.log('nu wbb', e); }
+        if (got) { nuRenderSafe(); try { nuRenderFp(); nuRenderBonus(); nuRenderMeac(); nuRenderBoost(); } catch (e) {} } try { nuRenderWbb(); nuRenderArgon(); } catch (e) { console.log('nu wbb', e); }
       }
       function nuCacheLoad() {
         try { var c = JSON.parse(localStorage.getItem('nu_ev_cache') || 'null'); if (c) { state.nuEv = c.ev; state.nuPin = c.pin; state.nuPass = c.pass; state.nuHb = c.hb; } } catch (e) {}
@@ -1779,13 +1791,15 @@
           var errs = [];   // v10.17.6: a failed GitHub read is shown on screen (it used to look like '0-0, no bets today')
           var get = function (f, ref) { return ghRaw(f, ref).then(function (x) { if (!x.same) { fresh++; if (x.data) nuKeep(f, x.data); } return x.data; }).catch(function (e) { console.log('nu ' + f, e.message); errs.push(f + ': ' + e.message); errLog('load', f + ': ' + e.message); return undefined; }); };
           var hb = get('status/ev_scan.json', 'odds-data');
-          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json'), Promise.resolve(null), get('fp_today.json'), get('fp_ledger.json'), get('live_tests_ledger.json'), get('bonus_today.json'), get('real_bets.json'), get('meac_ledger.json'), get('boost_board.json'), get('ncaaw_today.json')]);
+          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json'), Promise.resolve(null), get('fp_today.json'), get('fp_ledger.json'), get('live_tests_ledger.json'), get('bonus_today.json'), get('real_bets.json'), get('meac_ledger.json'), get('boost_board.json'), get('ncaaw_today.json'), get('argon_ledger.json')]);
           try { var eb = $('nuErrBar'); if (eb) { var core = res[0] === undefined || res[7] === undefined; var have = state.nuEv && state.nuEv.picks && state.nuEv.picks.length;
             if (core) { eb.textContent = 'Can\'t reach GitHub right now (' + String(errs[0] || '').replace(/^[^:]*: /, '').slice(0, 80) + '). ' + (have ? 'Showing the last data saved on this phone; check prices in your book.' : 'Picks and records are NOT loaded: this does not mean there are no bets. Try again in a few minutes.'); eb.style.display = 'block'; }
             else eb.style.display = 'none'; }
             if (!core) nuLoadEv.okAt = Date.now(); } catch (e) {}
           if (res[11]) state.nuReal = res[11];
           if (res[14]) state.nuWbb = res[14];
+          if (res[15]) state.nuArgon = res[15];
+          try { nuRenderArgon(); } catch (e) { console.log('nu argon', e); }
           try { nuRenderWbb(); } catch (e) { console.log('nu wbb', e); }
           if (res[13]) { state.nuBoost = res[13]; try { nuRenderBoost(); } catch (e) { console.log('nu boost', e); } }
           if (res[12]) { state.nuMeac = res[12]; try { nuRenderMeac(); } catch (e) { console.log('nu meac', e); } }
@@ -1916,6 +1930,58 @@
         Array.prototype.forEach.call(el.querySelectorAll('details'), function (x, i) { if (wasOpen[i]) x.open = true; });
       }
       // Dec 21: MEAC specialist PAPER test -> meac_ledger.json (auto/meac.py). Shown at the bottom of Picks, never as a bet; no bet buttons on purpose.
+      // v10.24 (Dec 22, user request): ARGON v7.4.0, the uploaded college methodology, run as written by auto/argon.mjs. Own tab, own record; nothing here changes the other picks.
+      function nuArgonSheet(p) {
+        var u = nuUnit(), st = new Date(p.commence_time).getTime() <= Date.now(), n = p.now || {}, moved = p.pretip && p.pretip.gone || (isNum(n.edge) && !(n.edge > 0.046));
+        return { src: 'argon', key: 'argon|' + p.id, tier: 'Bet', dkOnly: true, stakeU: Number(p.stake) / u, league: 'NCAAB · ARGON', when: etTime(p.commence_time), start: p.commence_time, started: st, pick: p.selection, game: p.matchup, price: Number(p.price), book: 'draftkings', fair: Number(p.p_blend), link: nuBookUrl(p.link), alts: [], baseLine: isNum(p.line) ? Number(p.line) : null, mk: p.mk,
+          advice: st ? '<div class="nu-sub" style="margin-top:4px;color:#FF8A8A;font-weight:600">This game has started. Don\'t bet it.</div>' : (moved ? '<div class="nu-sub" style="margin-top:4px;color:#FFB86B"><b>Pass now.</b> DraftKings moved and the edge is at or below 4.6%.</div>' : '') + '<div class="nu-sub" style="margin-top:4px">Play <b style="color:#E9EDF2">' + esc(p.selection) + '</b> at <b style="color:#E9EDF2">' + fmtOdds(p.limit) + '</b> or better. Pass on a worse price or a worse line.</div>' };
+      }
+      function nuOpenArgon(id) { var p = ((state.nuArgon && state.nuArgon.picks) || []).filter(function (x) { return x.id === id; })[0]; if (p) nuOpenSheet(nuArgonSheet(p)); }
+      function nuRenderArgon() {
+        var d = state.nuArgon, el = $('nuArgon'); if (!el) return;
+        if (!d || !Array.isArray(d.picks)) { nuHTML(el, '<div class="nu-sub" style="font-size:15px">ARGON has not run yet. The first scan is at 9:30 AM ET.</div>'); return; }
+        var now = Date.now(), day0 = nuDayStart(), CK = nuChecks(), B = d.board || {}, sub = 'color:#9AA4B2;font-size:15px;line-height:1.45', bst = state.argonBoost || 30;
+        var pc = function (v) { return isNum(v) ? (100 * Number(v)).toFixed(1) + '%' : '—'; }, row = function (k, v) { return '<tr><td style="padding:4px 8px 4px 0;color:#9AA4B2">' + k + '</td><td style="padding:4px 0;text-align:right">' + v + '</td></tr>'; };
+        var h3 = function (t) { return '<div style="font-weight:700;font-size:17px;margin:20px 0 8px">' + t + '</div>'; };
+        var teams = function (p) { return String(p.matchup || '').split(' @ '); };
+        var flags = function (p) {
+          var F = p.flags || {}, tm = teams(p), h = '';
+          [['away', tm[0]], ['home', tm[1]]].forEach(function (z) { var f = F[z[0]] || {};
+            (f.miss || []).forEach(function (m) { h += '<div style="margin-top:6px;color:#FFB86B;font-size:15px;line-height:1.4">' + esc(z[1]) + ': ' + esc(m[0]) + ' (' + (Number(m[1]) || 0) + ' min a game) ' + (Number(m[2]) === 1 ? 'missed the last game' : 'has missed ' + (Number(m[2]) || 0) + ' straight') + '</div>'; });
+            (f.news || []).forEach(function (n) { h += '<a href="' + esc(safeHref(n.url)) + '" target="_blank" rel="noopener noreferrer" style="display:block;color:#8AB4F8;font-size:15px;line-height:1.4;padding:6px 0 0">' + esc(n.title) + '</a>'; }); });
+          return h || '<div style="margin-top:6px;' + sub + '">No missing regular or injury headline found. That is not proof everyone is playing.</div>';
+        };
+        var card = function (p) {
+          var key = 'argon|' + p.id, ck = CK[key] || {}, st = new Date(p.commence_time).getTime() <= now, n = p.now || {}, off = !st && p.status === 'OPEN' && (p.pretip && p.pretip.gone || (isNum(n.edge) && !(n.edge > 0.046)));
+          nuCheckInfo[key] = { selection: p.selection, book: 'draftkings', price: Number(p.price), line: p.line, league: 'NCAAB', matchup: p.matchup, commence_time: p.commence_time, pick_id: p.id, stake_usd: Number(p.stake) };
+          var tag = p.status === 'WIN' ? 'WON' : p.status === 'LOSS' ? 'LOST' : p.status === 'PUSH' ? 'PUSH' : p.status === 'VOID' ? 'VOID' : st ? 'STARTED' : off ? 'PASS NOW' : 'BET';
+          return '<article class="nu-card" style="margin:0 0 12px"><div class="nu-meta"><span>' + esc(etTime(p.commence_time)) + ' ET</span><span class="nu-tag ' + (tag === 'BET' || tag === 'WON' ? 'bet' : 'lean') + '">' + tag + '</span></div>' +
+            '<div class="nu-pick">' + esc(p.selection) + ' <span style="font-weight:600;font-size:18px;color:#9AA4B2">' + fmtOdds(p.price) + '</span></div><div class="nu-game">' + esc(p.matchup) + (p.neutral ? ' · neutral court' : '') + '</div>' +
+            '<table style="width:100%;border-collapse:collapse;font-size:15px;margin-top:8px">' + row('Stake', '<b>' + nuMoney(Number(p.stake)) + '</b>') + row('Play at', '<b>' + fmtOdds(p.limit) + ' or better</b>') + row('Edge', pc(p.edge)) + row('Win chance (blend)', pc(p.p_blend)) + row('Sharp price says', pc(p.p_sharp) + ' <span style="color:#9AA4B2">(' + esc(p.sharp_src) + ')</span>') + row('Ratings model says', pc(p.p_model)) + (p.status === 'OPEN' && !st && n.price != null ? row('DraftKings now', esc(p.mk === 'm' ? '' : p.mk === 't' ? Number(n.line) + ' ' : (n.line > 0 ? '+' : '') + Number(n.line) + ' ') + fmtOdds(n.price)) : '') + (p.score ? row('Final', esc(p.score)) : '') + '</table>' +
+            (off ? '<div style="margin-top:6px;color:#FFB86B;font-size:15px;line-height:1.4">DraftKings moved. The edge is now ' + pc(n.edge) + ', at or below the 4.6% floor.</div>' : '') + (p.also ? '<div style="margin-top:6px;' + sub + '">This side is also a bet in Picks. Betting both doubles up on one game.</div>' : '') + (p.alert_failed ? '<div style="margin-top:6px;color:#FFB86B;font-size:15px">The alert for this pick did not reach your phone.</div>' : '') +
+            (p.status === 'OPEN' ? flags(p) : '') +
+            (p.status === 'OPEN' && !st ? '<button type="button" class="nu-big" style="width:100%;margin-top:12px' + (off ? ';background:#1E2A3A;color:#E9EDF2' : '') + '" data-argon-open="' + esc(p.id) + '">Make bet (' + nuMoney(Number(p.stake)) + ')</button>' : '') +
+            (p.status === 'VOID' ? '' : '<div style="display:grid;gap:8px;margin-top:10px"><label class="nu-placed"><input type="checkbox" data-argon-key="' + esc(key) + '" data-argon-check="placed_at"' + (ck.placed_at ? ' checked' : '') + '> I placed this bet</label><label class="nu-placed"><input type="checkbox" data-argon-key="' + esc(key) + '" data-argon-check="missing_at"' + (ck.missing_at ? ' checked' : '') + '> Line wasn\'t there</label></div>') + '</article>';
+        };
+        var isToday = function (p) { return new Date(p.commence_time).getTime() >= day0; }, today = d.picks.filter(isToday).sort(function (a, b) { return new Date(a.commence_time) - new Date(b.commence_time); }), past = d.picks.filter(function (p) { return !isToday(p); }).sort(function (a, b) { return new Date(b.commence_time) - new Date(a.commence_time); });
+        var tot = function (L) { var o = { w: 0, l: 0, u: 0, c: 0, b: 0 }; L.forEach(function (p) { if (p.status === 'WIN') o.w++; else if (p.status === 'LOSS') o.l++; else if (p.status !== 'PUSH') return; o.u += Number(p.pnl) || 0; if (isNum(p.clv)) { o.c++; if (p.clv > 0) o.b++; } }); return o; };
+        var valid = d.picks.filter(function (p) { return !(CK['argon|' + p.id] || {}).missing_at; }), A = tot(valid), M = tot(d.picks.filter(function (p) { return (CK['argon|' + p.id] || {}).placed_at; }));
+        var money = function (v) { return (v < 0 ? '−' : '+') + '$' + Math.abs(v).toFixed(2); };
+        var fresh = B.at && new Date(B.at).getTime() >= day0, W = fresh && d.days && d.days[B.day] || {}, wv = function (k, name, cap) { var w = W[k]; return row(name, w ? (Number(w.picks) ? Number(w.picks) + (Number(w.picks) === 1 ? ' pick' : ' picks') : 'No picks') + ' <span style="color:#9AA4B2">(' + esc(nuFpEtClock(w.at)) + ')</span>' : '<span style="color:#9AA4B2">Not run yet</span>'); };
+        var left = Math.max(0, 25 - (fresh ? Number(W.used) || 0 : 0)), late = B.at && now - new Date(B.at).getTime() > 2 * 3600e3 && nuEtMin() > 10 * 60 && nuEtMin() < 23 * 60;
+        var upc = function (x) { return new Date(x.t).getTime() > now; };
+        var watch = (fresh && B.watch || []).filter(upc).map(function (x) { return '<div class="nu-li" style="align-items:flex-start"><span>' + esc(x.selection) + ' ' + fmtOdds(x.price) + '<br><span style="color:#9AA4B2">' + esc(x.matchup) + '</span><br><span style="color:#9AA4B2">Sharp ' + pc(x.p_sharp) + ' · model ' + pc(x.p_model) + '</span><br><span style="color:#9AA4B2">' + esc(x.why) + '</span></span><b style="white-space:nowrap">' + pc(x.edge) + '</b></div>'; }).join('');
+        var bev = function (x) { var b = americanToDecimal(x.price) - 1; return Number(x.p_sharp) * (1 + b * (1 + bst / 100)) - 1; };
+        var boost = (fresh && B.boost || []).filter(upc).sort(function (a, b) { return bev(b) - bev(a); }).map(function (x) { var e = bev(x); return '<div class="nu-li" style="align-items:flex-start"><span>' + esc(x.selection) + ' ' + fmtOdds(x.price) + '<br><span style="color:#9AA4B2">' + esc(x.matchup) + ' · ' + esc(etTime(x.t)) + ' ET</span><br><span style="color:#9AA4B2">Wins about ' + pc(x.p_sharp) + ' · ' + pc(x.raw_ev) + ' without the boost</span></span><b class="' + (e > 0 ? 'nu-pos' : 'nu-neg') + '" style="white-space:nowrap">' + (e > 0 ? '+' : '') + pc(e) + '</b></div>'; }).join('');
+        $('nuArgonUpd').textContent = B.at ? 'Updated ' + nuFpEtClock(B.at) : '';
+        nuHTML(el, '<div class="nu-card" style="margin:0 0 12px"><div class="nu-k">Today\'s budget left</div><div style="font-size:24px;font-weight:700;margin-top:2px">' + nuMoney(left) + ' <span style="font-size:15px;font-weight:400;color:#9AA4B2">of $25</span></div><table style="width:100%;border-collapse:collapse;font-size:15px;margin-top:6px">' + wv('w1', 'Wave 1, 9:30 AM ET') + wv('w2', 'Wave 2, 3:00 PM ET') + '</table>' + (late ? '<div style="margin-top:6px;color:#FFB86B;font-size:15px">ARGON last updated ' + esc(nuAgo(B.at)) + '. Check prices before betting.</div>' : '') + '</div>' +
+          (today.length ? today.map(card).join('') : '<div class="nu-card" style="margin:0 0 12px;font-size:17px;font-weight:600">No picks' + (W.w2 || W.w1 ? ' <span style="font-weight:400;color:#9AA4B2;font-size:15px">as of ' + esc(nuFpEtClock((W.w2 || W.w1).at)) + '</span>' : '') + '</div>') +
+          h3('Record') + '<div class="nu-card" style="margin:0 0 12px"><table style="width:100%;border-collapse:collapse;font-size:15px">' + row('All ARGON picks', '<b>' + A.w + '–' + A.l + '</b> ' + money(A.u)) + row('Bets you placed', '<b>' + M.w + '–' + M.l + '</b> ' + money(M.u)) + row('Beat the closing price', A.c ? A.b + ' of ' + A.c : '—') + '</table><div style="margin-top:8px;' + sub + '">In a past check, close to these rules, 226 picks went 111–115 (−5.9%). Kept separate from your other records.</div></div>' +
+          h3('Boost spots') + '<div class="nu-chips" style="padding:0 0 8px">' + [25, 30, 50].map(function (v) { return '<button type="button" class="nu-chip' + (v === bst ? ' on' : '') + '" data-argon-boost="' + v + '">' + v + '% boost</button>'; }).join('') + '</div><div class="nu-box">' + (boost || '<div class="nu-li" style="color:#9AA4B2">No games to come</div>') + '</div><div style="margin-top:8px;' + sub + '">Expected value with the boost, from the sharp price only. Bet these only with a DraftKings boost, and check the boost\'s own rules.</div>' +
+          h3('Monitored, not bets') + '<div class="nu-box">' + (watch || '<div class="nu-li" style="color:#9AA4B2">Nothing to show</div>') + '</div>' +
+          (past.length ? '<details style="margin-top:16px"><summary style="cursor:pointer;color:#9AA4B2;font-size:15px;padding:8px 0">Earlier picks (' + past.length + ')</summary>' + past.slice(0, 40).map(card).join('') + '</details>' : '') +
+          '<details style="margin-top:8px"><summary style="cursor:pointer;color:#9AA4B2;font-size:15px;padding:8px 0">How ARGON picks</summary><div style="' + sub + '">Win chance = 40% sharp price + 60% ratings model. A pick needs more than a 4.6% edge over DraftKings. Games with a favorite of 20 or more are skipped. Stakes are half-Kelly on $100, up to $15 in wave 1 and $25 for the day. Injuries are shown as flags and are not in the win chance.<br><br>Ratings from ' + esc(B.ratings || '—') + (B.ratings_err ? ' (today\'s update failed)' : '') + ' · ' + (Number(B.games) || 0) + ' games to come · ' + (Number(B.blocked) || 0) + ' skipped for a 20+ spread · ' + (Number(B.norate) || 0) + ' with no rating.</div></details>');
+      }
       function nuRenderMeac() {
         var d = state.nuMeac, el = $('nuMeac'); if (!d || !el) return;
         var wasOpen = !!(el.querySelector('details') || {}).open, now = Date.now();
@@ -1969,7 +2035,7 @@
           b.addEventListener('click', function () {
             document.querySelectorAll('[data-nu]').forEach(function (o) { o.classList.toggle('on', o === b); });
             document.querySelectorAll('.nu-view').forEach(function (v) { v.classList.toggle('on', v.id === b.getAttribute('data-nu')); });
-            window.scrollTo(0, 0); nuRenderSafe(); try { nuRenderFp(); nuRenderBonus(); nuRenderBoost(); nuRenderWbb(); } catch (e) { console.log('nu tab', e); }
+            window.scrollTo(0, 0); nuRenderSafe(); try { nuRenderFp(); nuRenderBonus(); nuRenderBoost(); nuRenderWbb(); nuRenderArgon(); } catch (e) { console.log('nu tab', e); }
           });
         });
         $('nuWbb').addEventListener('click', function (e) { if (e.target.closest('[data-wbb-picks]')) document.querySelector('[data-nu="nuVPicks"]').click(); });
@@ -1977,6 +2043,11 @@
         $('nuPicks').addEventListener('click', function (e) { openFrom(e); });
         $('nuPicks').addEventListener('toggle', function (e) { if (e.target && e.target.id === 'nuTestDetails') nuTestOpen = e.target.open; }, true);
         $('nuPicks').addEventListener('change', function (e) { var c = e.target.closest('[data-nu-check]'); if (!c) return; nuSetCheck(c.getAttribute('data-nu-key'), c.getAttribute('data-nu-check'), c.checked); nuRenderSafe(); });
+        $('nuArgon').addEventListener('click', function (e) {
+          var b = e.target.closest('[data-argon-open]'); if (b) { nuOpenArgon(b.getAttribute('data-argon-open')); return; }
+          var c = e.target.closest('[data-argon-boost]'); if (c) { state.argonBoost = Number(c.getAttribute('data-argon-boost')); nuRenderArgon(); }
+        });
+        $('nuArgon').addEventListener('change', function (e) { var c = e.target.closest('[data-argon-check]'); if (!c) return; nuSetCheck(c.getAttribute('data-argon-key'), c.getAttribute('data-argon-check'), c.checked); nuRenderArgon(); });
         $('nuShade').addEventListener('click', nuCloseSheet);
         $('nuResults').addEventListener('click', function (e) {
           var f = e.target.closest('[data-nu-logf]'); if (f) { state.nuLogF = f.getAttribute('data-nu-logf'); state.nuLogN = 40; nuRenderResults(); return; }
