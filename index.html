@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.25.2">
+<html lang="en" data-build="v10.25.3">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.25.2</title>
+  <title>CBB Deep Edge Engine — Build v10.25.3</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -265,12 +265,7 @@
     <button type="button" id="nuUpdBar" style="display:none;margin:0 16px 12px;width:calc(100% - 32px);height:44px;border-radius:12px;border:1px solid #23413A;background:#173A2B;color:#3DDC84;font:600 14px Inter,sans-serif;cursor:pointer">New version ready · tap to update</button>
     <div id="nuNote" role="status" aria-live="polite" style="display:none;margin:0 16px 12px;padding:10px 12px;border-radius:12px;border:1px solid #5A4A22;background:#2A2312;color:#FFC857;font-size:15px;line-height:1.4"></div>
     <div id="nuErrBar" role="alert" style="display:none;margin:0 16px 12px;padding:10px 12px;border-radius:12px;border:1px solid #5A2A2A;background:#2A1515;color:#FF8A8A;font-size:15px;line-height:1.35"></div>
-    <section class="nu-view on" id="nuVWbb">
-      <div class="nu-sec"><h2>Women's basketball</h2><span class="nu-sub" id="nuWbbUpd"></span></div>
-      <div id="nuWbb" style="padding:0 16px"><div class="nu-sub" style="font-size:15px">Loading…</div></div>
-      <div style="height:90px"></div>
-    </section>
-    <section class="nu-view" id="nuVPicks">
+    <section class="nu-view on" id="nuVPicks">
       <div class="nu-sec"><h2>Today's picks</h2><span class="nu-sub" id="nuCount"></span></div>
       <div class="nu-list" id="nuPicks"></div>
       <div class="nu-rec" style="margin-top:18px" aria-label="Record">
@@ -283,6 +278,7 @@
     </section>
     <section class="nu-view" id="nuVResults">
       <div class="nu-sec"><h2>Results</h2></div>
+      <details id="nuWbbBox" style="margin:0 16px 8px"><summary style="cursor:pointer;color:#8AB4F8;font-weight:600;padding:10px 0;font-size:16px">Women's paper test <span class="nu-sub" id="nuWbbUpd"></span></summary><div id="nuWbb"><div class="nu-sub" style="font-size:15px">Loading…</div></div></details>
       <div id="nuResults"></div>
     </section>
     <section class="nu-view" id="nuVFp">
@@ -327,11 +323,10 @@
       <div style="height:90px"></div>
     </section>
     <nav class="nu-nav" aria-label="Main">
-      <button type="button" class="on" data-nu="nuVWbb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.6 3.6 3.6 9.2 0 12.8M18.4 5.6c-3.6 3.6-3.6 9.2 0 12.8"/></svg>Women</button>
-      <button type="button" data-nu="nuVPicks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>Picks</button>
+      <button type="button" class="on" data-nu="nuVPicks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>Picks</button>
+      <button type="button" data-nu="nuVFp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V4h11l5 5v11z"/><path d="M8 14l3-3 2 2 4-4"/></svg>FP</button>
       <button type="button" data-nu="nuVArgon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L12 4l8 16M7.5 14h9"/></svg>ARGON</button>
       <button type="button" data-nu="nuVResults"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Results</button>
-      <button type="button" data-nu="nuVFp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V4h11l5 5v11z"/><path d="M8 14l3-3 2 2 4-4"/></svg>FP</button>
       <button type="button" data-nu="nuVBonus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2 0-4-1-4-3s3-2 4 1c1-3 4-3 4-1s-2 3-4 3z"/></svg>Bonuses</button>
       <button type="button" data-nu="nuVSettings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</button>
     </nav>
@@ -348,7 +343,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.25.2</span>
+        <span class="badge-build" id="buildBadge">v10.25.3</span>
       </div>
     </div>
   </header>
@@ -424,7 +419,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.25.2';
+      var BUILD_VERSION = 'v10.25.3';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1756,7 +1751,7 @@
         else if (!y && isFinite(st) && st > 0 && st <= Date.now() && !x.started) nuOpenSheet(Object.assign({}, x, { started: true }));
       }
       function nuAutoPop() {
-        if (!S.autoPop || !nuOn() || document.body.classList.contains('nu-open') || !(nuShown('nuVPicks') || nuShown('nuVWbb'))) return;
+        if (!S.autoPop || !nuOn() || document.body.classList.contains('nu-open') || !nuShown('nuVPicks')) return;
         var seen = {}; try { seen = JSON.parse(localStorage.getItem('nu_seen') || '{}') || {}; } catch (e) {}
         var today = 'd' + Math.round(nuDayStart() / 3600e3); if (seen.d !== today || !seen.k) seen = { d: today, k: (seen.d === todayEst() && seen.k) || {} };   // betting day starts 1:00 AM ET (v10.16); old date-keyed list carried over once
         var idx = -1;
@@ -1967,11 +1962,9 @@
             outs(g.a, g.ai) + outs(g.h, g.hi) + (g.note ? '<div style="margin-top:6px;font-size:15px;line-height:1.4">' + esc(g.note) + '</div>' : '') + news(g.ai) + news(g.hi) + '</article>';
         };
         var r = (d.record || {}).main || {}, need = 100, h3 = function (t) { return '<div style="font-weight:700;font-size:17px;margin:18px 0 8px">' + t + '</div>'; };
-        var bets = nuList.filter(function (x) { return x.tier === 'Bet' && !x.started; }).length;
         var done = (d.done || []).map(function (g) { var p = g.pick; if (!p || !g.score) return ''; var c = p.s * (g.score[0] - g.score[1]) + Number(p.line); return '<div class="nu-li"><span>' + pickTxt(g, p) + '<br><span style="color:#9AA4B2">' + esc(g.a) + ' ' + Number(g.score[1]) + ', ' + esc(g.h) + ' ' + Number(g.score[0]) + '</span></span><b class="' + (c > 0 ? 'nu-pos' : c < 0 ? 'nu-neg' : '') + '">' + (c > 0 ? 'Won' : c < 0 ? 'Lost' : 'Push') + '</b></div>'; }).join('');
         var age = now - new Date(d.updated_at).getTime();
-        el.innerHTML = (bets ? '<button type="button" class="nu-li" data-wbb-picks="1" style="border:1px solid #23413A;border-radius:12px;background:#173A2B;color:#3DDC84;margin-bottom:12px">' + bets + (bets === 1 ? ' bet' : ' bets') + ' in Picks<small aria-hidden="true">›</small></button>' : '') +
-          '<div class="nu-card" style="margin:0 0 12px"><div class="nu-k">Paper test, not for real money yet</div><div style="font-size:20px;font-weight:700;margin-top:4px">' + (Number(r.w) || 0) + '–' + (Number(r.l) || 0) + ' <span style="font-size:15px;font-weight:400;color:#9AA4B2">' + (Number(r.n) || 0) + ' of ' + need + ' games' + (r.move == null ? '' : ' · line moved ' + fmtSigned(r.move, ' pts', 1) + ' our way') + '</span></div></div>' +
+        el.innerHTML = '<div class="nu-card" style="margin:0 0 12px"><div class="nu-k">Paper test, not for real money yet</div><div style="font-size:20px;font-weight:700;margin-top:4px">' + (Number(r.w) || 0) + '–' + (Number(r.l) || 0) + ' <span style="font-size:15px;font-weight:400;color:#9AA4B2">' + (Number(r.n) || 0) + ' of ' + need + ' games' + (r.move == null ? '' : ' · line moved ' + fmtSigned(r.move, ' pts', 1) + ' our way') + '</span></div></div>' +
           (age > 3 * 3600e3 ? '<div style="color:#FFB86B;font-size:15px;margin-bottom:12px">These lines are ' + Math.round(age / 3600e3) + ' hours old. Check the book.</div>' : '') +
           (picks.length ? h3('Paper picks') + picks.map(card).join('') : '<div style="' + sub + ';margin:4px 0 12px">No paper picks right now. We need to be 3 or more points off the book.</div>') +
           (rest.length ? h3('Other games with lines') + rest.map(card).join('') : '') +
@@ -2097,7 +2090,6 @@
             window.scrollTo(0, 0); nuRenderSafe(); try { nuRenderFp(); nuRenderBonus(); nuRenderBoost(); nuRenderWbb(); nuRenderArgon(); } catch (e) { console.log('nu tab', e); }
           });
         });
-        $('nuWbb').addEventListener('click', function (e) { if (e.target.closest('[data-wbb-picks]')) document.querySelector('[data-nu="nuVPicks"]').click(); });
         var openFrom = function (e) { var b = e.target.closest('[data-nu-open]'); if (!b) return; var v = b.getAttribute('data-nu-open').split(':'); var x = nuList[Number(v[1])]; if (x) nuOpenSheet(x); };
         $('nuPicks').addEventListener('click', function (e) { openFrom(e); });
         $('nuPicks').addEventListener('toggle', function (e) { if (e.target && e.target.id === 'nuTestDetails') nuTestOpen = e.target.open; }, true);
