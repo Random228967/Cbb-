@@ -28,10 +28,10 @@ jobs:
         if: always()
         run: |
           git config user.name "argon" && git config user.email "actions@users.noreply.github.com"
-          cp argon_ledger.json /tmp/a.json || exit 0; cp argon_ratings.json /tmp/r.json
+          cp argon_ledger.json /tmp/a.json || exit 0; cp argon_ratings.json /tmp/r.json; cp argon_sources.json /tmp/s.json 2>/dev/null || true
           for i in 1 2 3 4 5 6 7 8; do
-            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/a.json argon_ledger.json && cp /tmp/r.json argon_ratings.json
-            git add argon_ledger.json argon_ratings.json; git diff --cached --quiet && exit 0
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/a.json argon_ledger.json && cp /tmp/r.json argon_ratings.json && { [ -f /tmp/s.json ] && cp /tmp/s.json argon_sources.json || true; }
+            git add argon_*.json; git diff --cached --quiet && exit 0
             git commit -q -m "ARGON" && git push -q origin HEAD:main && exit 0; sleep $((RANDOM % 15 + 4))
           done
           echo "::error::ARGON results not saved"; exit 1
