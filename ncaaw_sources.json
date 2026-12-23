@@ -44,6 +44,7 @@
 "gseagles.com": "none20261222",
 "guhoyas.com": "none20261223",
 "hawkeyesports.com": "none20261222",
+"highpointpanthers.com": "none20261223",
 "hokiesports.com": "none20261222",
 "idsnews.com": "https://{d}/plugin/feeds/sports.xml",
 "inquirer.com": "none20261223",
@@ -159,6 +160,16 @@
 ],
 "name": "Villanova"
 },
+"2272": {
+"at": "20261223",
+"local": [
+"highpointpanthers.com",
+"bleachernation.com",
+"bvmsports.com",
+"flohoops.com"
+],
+"name": "High Point"
+},
 "231": {
 "at": "20261222",
 "local": [
@@ -197,6 +208,16 @@
 "kbtx.com"
 ],
 "name": "Texas A&M"
+},
+"2450": {
+"at": "20261223",
+"local": [
+"bvmsports.com",
+"bleachernation.com",
+"roundtable.io",
+"newsbreak.com"
+],
+"name": "Norfolk State"
 },
 "25": {
 "at": "20261222",
