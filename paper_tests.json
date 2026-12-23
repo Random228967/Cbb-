@@ -1,10 +1,18 @@
 {
  "schema": "paper_tests_v1",
- "updated_at": "2026-12-23T17:27Z",
+ "updated_at": "2026-12-23T19:05Z",
  "groups": [
   {
    "title": "Running",
    "tests": [
+    {
+     "name": "College totals committee",
+     "what": "Several of our own numbers vote on men's totals about 10 AM on game day. Private: ask Claude for the record",
+     "now": "",
+     "since": "Dec 23",
+     "n": null,
+     "need": null
+    },
     {
      "name": "Women's model",
      "what": "Our number against DraftKings and FanDuel, locked the morning of the game, 3+ points off",
@@ -64,7 +72,7 @@
     {
      "name": "NBA teammate props after an injury",
      "what": "Props right after a rotation player is ruled out",
-     "now": "3 of 20 injuries; props 4-11",
+     "now": "4 of 20 injuries; props 4-11",
      "since": "Dec",
      "n": 15,
      "need": null

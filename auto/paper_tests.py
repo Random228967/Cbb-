@@ -18,6 +18,7 @@ def rows():
     ag = wl([p for p in L('argon_ledger.json').get('picks', []) if not p.get('old')]); R = lambda n, need: dict(n=n, need=need)
     return [
      ('Running', [
+      dict(name='College totals committee', what='Several of our own numbers vote on men\'s totals about 10 AM on game day. Private: ask Claude for the record', now='', since='Dec 23', n=None, need=None),
       dict(name="Women's model", what='Our number against DraftKings and FanDuel, locked the morning of the game, 3+ points off', now=txt(W.get('w', 0), W.get('l', 0), mv(W)), since='Dec 22', **R(W.get('n') or 0, 100)),
       dict(name="Women's opening lines", what='Same model at the first number posted, if it lasts 5 minutes', now=txt(O.get('w', 0), O.get('l', 0), mv(O)) + (f'. {len(Q)} opened 3+ points off, {sum(bool(q.get("held")) for q in Q)} lasted 5 minutes' if Q else ''), since='Dec 23', **R(O.get('n') or 0, 100)),
       dict(name="Women's stars sitting out", what='Bet against a team when news says a star is out before tip', now=txt(AR.get('w', 0), AR.get('l', 0), mv(AR)) + (f". Stars who sat out: {H['stars_out']}, news reached us first on {H['flagged_before_tip']}" if H.get('stars_out') else ''), since='Dec 23', **R(AR.get('n') or 0, 100)),

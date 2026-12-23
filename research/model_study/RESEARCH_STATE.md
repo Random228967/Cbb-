@@ -54,6 +54,7 @@ Dec 23: no bugs found; D23a news-latency map (ESPN injury feed ~1 h behind Pinna
    (stop at 50 if move <= 0; read at 100). Each morning with games: WebSearch players missing for paper picks -> one-line sourced note in ncaaw_notes.json.
    Do not tell him to bet model-only picks before the read. NEW Dec 23: research/ncaaw/talisman.json (Talisman Red first/last predictions; first fetch 18:11 UTC Dec 23 - CONFIRM it exists and parses, else fix auto/ncaaw_talisman.py). When 100+ games have
    DK open+close: PRE-REGISTER then test "TR and W2 both >= 3 pts off the DK open, same side" vs the close.
+0. COLLEGE TOTALS COMMITTEE (private repo deep-edge-research, folder ras/; read ras/README.md first; user request Dec 23). Every run: check ras.yml ran, report the record from ras/ledger.json, keep the method private. No setting changes before the read at 100.
 1b. NEW PAPER TESTS (user yes, Dec 23): women's OPENING LINES (auto/line_watch.py -> line_watch.json) and women's STARS OUT (auto/ncaaw_absence.py -> ncaaw_absence.json). Rules in the file headers; read at 100, dead at 50 if
    average move <= 0. On mornings with women's games: WebSearch the stars in ncaaw_absence.json 'watch'; anyone reported OUT since her last game goes in ncaaw_out.json {"out":[{"player","status":"out","seen":ISO time,"src","url"}]}.
    Check the watcher ran all day (gaps = missed openers). ~Dec 30: from line_watch.json report true opening hours and how long first numbers last, by book, men and women.

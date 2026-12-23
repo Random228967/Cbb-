@@ -838,3 +838,5 @@ ABSENCE SOURCES: SEC, Big Ten, ACC, Big 12, Big East and Mountain West publish a
 no permission for automated reading found -> NOT collected by script. ncaaw_out.json ({"out":[{"player","status":"out","seen","src","url"}]}) takes names found by hand or by web search.
 OPENER TIMING (ticks Dec 15-23, men's college; the collector looks at tomorrow only from 5 PM ET, so earlier openers were cut off). DraftKings first totals truly caught: 199 of 286; same number after 15/30/60 min: 88/76/67%.
 FanDuel 90 of 286: 84/82/79%. Women's job really ran about hourly, not every 30 min (GitHub delays), so first women's numbers were often missed.
+
+Private college totals study (ras/ in the private repo), Dec 23: 1 idea, tally ~272.
