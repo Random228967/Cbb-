@@ -9,6 +9,7 @@ def txt(w, l, extra=''): return f'{w}-{l}' + (f', {extra}' if extra else '') if 
 def mv(r): return '' if not r or r.get('move') is None else f"line moved {r['move']:+.1f} pts our way" if r['move'] >= 0 else f"line moved {abs(r['move']):.1f} pts against us"
 def rows():
     W = (L('ncaaw_model.json').get('record') or {}).get('main') or {}; A = L('ncaaw_absence.json'); AR, H = A.get('record') or {}, A.get('hindsight') or {}; O = L('line_watch.json').get('record') or {}
+    Q = L('line_watch.json').get('openers') or []
     S = (L('smallconf_ledger.json').get('record') or {}).get('all') or {}; M = L('meac_ledger.json').get('record') or {}; E = [p for p in L('ev_ledger.json').get('picks', []) if p.get('league') == 'NCAAB']
     sp, ml = wl([p for p in E if p.get('mk') == 's']), wl([p for p in E if p.get('mk') == 'm']); alt = [r for r in L('alt_ledger.json').get('rows', []) if r.get('status') == 'GRADED']
     I = L('inj_ledger.json'); inj = wl(I.get('picks', [])); gap = wl([p for p in L('gap_ledger.json').get('picks', []) if (p.get('ev') or 0) >= .08]); T = wl(L('ev_testbooks_ledger.json').get('picks', []))
@@ -18,7 +19,7 @@ def rows():
     return [
      ('Running', [
       dict(name="Women's model", what='Our number against DraftKings and FanDuel, locked the morning of the game, 3+ points off', now=txt(W.get('w', 0), W.get('l', 0), mv(W)), since='Dec 22', **R(W.get('n') or 0, 100)),
-      dict(name="Women's opening lines", what='Same model at the first number posted, if it lasts 5 minutes', now=txt(O.get('w', 0), O.get('l', 0), mv(O)), since='Dec 23', **R(O.get('n') or 0, 100)),
+      dict(name="Women's opening lines", what='Same model at the first number posted, if it lasts 5 minutes', now=txt(O.get('w', 0), O.get('l', 0), mv(O)) + (f'. {len(Q)} opened 3+ points off, {sum(bool(q.get("held")) for q in Q)} lasted 5 minutes' if Q else ''), since='Dec 23', **R(O.get('n') or 0, 100)),
       dict(name="Women's stars sitting out", what='Bet against a team when news says a star is out before tip', now=txt(AR.get('w', 0), AR.get('l', 0), mv(AR)) + (f". Stars who sat out: {H['stars_out']}, news reached us first on {H['flagged_before_tip']}" if H.get('stars_out') else ''), since='Dec 23', **R(AR.get('n') or 0, 100)),
       dict(name='Small-conference totals (MEAC included)', what='Our total at the first DraftKings number, 3+ points off', now=txt(S.get('w', 0), S.get('l', 0)), since='Dec 23', **R(S.get('n') or 0, 100)),
       dict(name='MEAC ratings, first version', what='Older MEAC number from scores only', now=txt(M.get('w', 0), M.get('l', 0)), since='Dec 21', **R(M.get('w', 0) + M.get('l', 0), 100)),

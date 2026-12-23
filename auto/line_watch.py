@@ -43,6 +43,19 @@ def step(D, lg, games, t, prev):
                 if y['l5'] is None and (t - when(y['t0'])).total_seconds() >= 300: y['l5'] = v
                 y['cur'] = v; y['at'] = iso(t)
     return new
+def opened(D):   # Dec 23, user: log every women's line that OPENS 3+ points off our number, also the ones gone within 5 minutes. Log only: the OP1 pick rule is unchanged.
+    for i, x in D['games'].items():
+        if x['lg'] != 'W' or x.get('fair') is None: continue
+        for b, m in x['bk'].items():
+            y = m.get('s')
+            if not y or not y['caught']: continue
+            s = 1 if y['first'][0] >= x['fair'] else -1; line = s * y['first'][0]; e = round(line - s * x['fair'], 1)
+            if e < 3: continue
+            o = next((q for q in D.setdefault('openers', []) if q['id'] == i and q['b'] == b), None)
+            if o is None: o = dict(id=i, t=x['t'], h=x['h'], a=x['a'], b=b, s=s, line=line, price=y['first'][1 if s == 1 else 2], fair=x['fair'], e=e, at=y['t0'], held=None); D['openers'].append(o)
+            if y['l5'] is not None: o['held'] = s * y['l5'][0] >= line
+            o['last'] = s * y['cur'][0]; o['moved_min'] = y['ch']
+            if 'score' in x: o['score'] = x['score']
 def picks(D, fair):
     for i, x in D['games'].items():
         if x['lg'] != 'W' or x.get('pick') is not None: continue
@@ -117,9 +130,9 @@ def main(minutes, save):
                     if g.get('status') in (None, 'scheduled') and g.get('home_team_id') in T and g.get('away_team_id') in T: G.append((g['id'], g['start_time'], T[g['home_team_id']], T[g['away_team_id']], lines(g)))
                 t = utc(); new = step(D, lg, G, t, seen.get((lg, day))); seen[(lg, day)] = t; dirty |= new > 0; n += new
                 if new: print(t.astimezone(NY).strftime('%H:%M:%S'), lg, day, 'new first lines', new)
-        picks(D, fair); last = time.time() + 80 >= end
+        picks(D, fair); opened(D); last = time.time() + 80 >= end
         if last or time.time() - ts > 1200 and dirty or time.time() - ts > 3600:
-            grade(D, M); summary(D, utc()); D['updated_at'] = iso(utc()); json.dump(D, open(F, 'w'), separators=(',', ':')); ts = time.time(); dirty = False
+            grade(D, M); opened(D); summary(D, utc()); D['updated_at'] = iso(utc()); json.dump(D, open(F, 'w'), separators=(',', ':')); ts = time.time(); dirty = False
             if save: os.system('bash auto/line_watch_save.sh')
         if last: break
         time.sleep(max(5, 75 - (time.time() - s0)))
