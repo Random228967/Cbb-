@@ -323,11 +323,11 @@
      "mpg": 29.7
     },
     {
-     "name": "Ose Okojie",
+     "name": "Josiah Lawson",
      "mpg": 22.5
     },
     {
-     "name": "Josiah Lawson",
+     "name": "Ose Okojie",
      "mpg": 22.5
     },
     {
@@ -540,50 +540,50 @@
   {
    "id": "47",
    "team": "Howard",
-   "rating": -4.3,
+   "rating": -4.4,
    "games": 15
   },
   {
    "id": "2569",
    "team": "South Carolina State",
-   "rating": -11.3,
+   "rating": -11.4,
    "games": 14
   },
   {
    "id": "2154",
    "team": "Coppin State",
-   "rating": -12.3,
-   "games": 15
-  },
-  {
-   "id": "2428",
-   "team": "NC Central",
-   "rating": -12.8,
-   "games": 14
+   "rating": -11.5,
+   "games": 16
   },
   {
    "id": "2450",
    "team": "Norfolk State",
-   "rating": -13.2,
-   "games": 16
+   "rating": -12.1,
+   "games": 17
+  },
+  {
+   "id": "2428",
+   "team": "NC Central",
+   "rating": -13.4,
+   "games": 15
   },
   {
    "id": "2169",
    "team": "Delaware State",
-   "rating": -13.2,
+   "rating": -13.4,
+   "games": 14
+  },
+  {
+   "id": "2415",
+   "team": "Morgan State",
+   "rating": -19.0,
    "games": 14
   },
   {
    "id": "2379",
    "team": "Maryland Eastern Shore",
-   "rating": -18.3,
-   "games": 16
-  },
-  {
-   "id": "2415",
-   "team": "Morgan State",
-   "rating": -19.4,
-   "games": 13
+   "rating": -19.7,
+   "games": 17
   }
  ],
  "record": {
@@ -593,7 +593,7 @@
   "n_clv": 0,
   "propose": false
  },
- "updated_at": "2026-12-23T04:00:27Z",
- "through": "20261221",
- "n_games": 2738
+ "updated_at": "2026-12-23T09:03:19Z",
+ "through": "20261222",
+ "n_games": 2747
 }
