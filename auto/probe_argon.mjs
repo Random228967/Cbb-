@@ -1,14 +1,8 @@
-// Read-only check of which public projection sources ARGON can read (no logins, no bot-check workarounds; robots.txt printed).
-const UA={'user-agent':'Mozilla/5.0 (compatible; DeepEdgeResearch/1.0; personal project)'};
-const get=async(u,n=500,f)=>{try{const r=await fetch(u,{headers:UA,signal:AbortSignal.timeout(20000)});const t=await r.text();console.log('\n###',r.status,u,r.headers.get('content-type'),t.length,r.url!==u?'-> '+r.url:'');console.log((f?f(t):t.slice(0,n)).replace(/\s+/g,' '));return t;}catch(e){console.log('\n###',u,'ERR',e.message);return '';}};
-for(const h of ['https://barttorvik.com','https://www.dimers.com','https://kenpom.com','https://macfax.usu.edu','https://haslametrics.com'])await get(h+'/robots.txt',900);
-await get('https://barttorvik.com/2027_team_results.json',900);
-await get('https://barttorvik.com/schedule.php?date=20261222',900,(t)=>t.slice(0,500)+' ... '+(t.match(/.{200}T-Rank.{500}/s)||[''])[0]);
-await get('https://haslametrics.com/ratings.php',600);
-const d=await get('https://www.dimers.com/bet-hub/cbb/schedule',400);
-console.log('dimers hints',[...new Set(d.match(/https?:\/\/[^"' ]*api[^"' ]*/g)||[])].slice(0,20),(d.match(/.{100}(predicted|probab).{200}/gi)||[]).slice(0,4));
-await get('https://gamma-api.polymarket.com/events?tag_slug=cbb&closed=false&limit=3',1500);
-await get('https://gamma-api.polymarket.com/events?tag_slug=ncaa-basketball&closed=false&limit=2',900);
-const sb=await (await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261222&groups=50&limit=500')).json();
-let n=0,k=0;for(const e of sb.events.slice(0,30)){const r=await fetch(`https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/events/${e.id}/competitions/${e.id}/predictor`);n++;if(r.ok){k++;if(k<3){const t=await r.text();console.log('\nESPN predictor',e.name,t.slice(0,2500));}}}console.log('espn predictor',k,'of',n);
-await get('https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/powerindex?limit=2',1200);
+// ARGON live dry run on real feeds: no alerts, nothing saved (this workflow never commits). ARGS = YYYY-MM-DDTHH:MM (UTC) to pretend it is that time.
+import fs from 'node:fs'; import { execSync } from 'node:child_process';
+const env={...process.env,DRY:'1',DUMP:'1'};if(process.env.ARGS)env.NOW_MS=String(Date.parse(process.env.ARGS+':00Z'));
+fs.writeFileSync('argon_ledger.json',JSON.stringify({schema:'argon_v1',picks:[],days:{}}));try{fs.unlinkSync('argon_sources.json')}catch(e){}
+console.log(execSync('node auto/argon.mjs',{env,encoding:'utf8'}));console.log(execSync('python3 tests/argon_verify.py argon_dump.json',{encoding:'utf8'}));
+const d=JSON.parse(fs.readFileSync('argon_dump.json')),s=new Map();for(const x of d)if(!s.has(x.matchup))s.set(x.matchup,x);
+for(const x of s.values())console.log('GAME',x.matchup,x.neutral?'(N)':'','| pin',JSON.stringify(x.pin?.s?.[0]),JSON.stringify(x.pin?.t?.[0]),'| dim',JSON.stringify(x.dim),'| bpi',JSON.stringify(x.bpi),'| mac',x.mac?x.mac.margin.toFixed(1)+' / '+(x.mac.total+x.off).toFixed(1):null);
+for(const x of d.slice(0,14))console.log('TOP',(x.edge*100).toFixed(1),x.selection,x.price,x.matchup,'sharp',x.p_sharp,'model',x.p_model,JSON.stringify(x.src));
