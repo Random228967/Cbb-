@@ -4,7 +4,7 @@
 # PRE-REGISTERED (before any result): a paper pick is logged ONCE per market for a MEAC-vs-MEAC game, the first time this script sees a DraftKings
 #   line with |our spread - DK spread| >= 2 or |our total - DK total| >= 3, at that line and price. Non-league games show our line but log no picks.
 #   Measure: points gained vs the DraftKings close (clv_pts). Win-loss is secondary (about 60 league games a season is too few).
-#   Real money is only PROPOSED if there are 40+ graded picks and the 90% interval of mean clv_pts is above 0. Otherwise it stays paper.
+#   Real money is only PROPOSED if there are 100+ graded picks (user, Dec 23; was 40+) and the 90% interval of mean clv_pts is above 0. Otherwise it stays paper.
 #   Secondary, descriptive only: picks made when a rotation player was flagged as missing.
 import datetime as dt, json, re, sys, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
@@ -189,7 +189,7 @@ def main():
                 elif g['status']=='off': p['status']='VOID'
     G=[p for p in L['picks'] if p['status'] in('WIN','LOSS','PUSH')]; c=[p['clv_pts'] for p in G if p.get('clv_pts') is not None]; s=dict(w=sum(p['status']=='WIN' for p in G),l=sum(p['status']=='LOSS' for p in G),units=round(sum(p['pnl'] for p in G),2),n_clv=len(c))
     if c: m=float(np.mean(c)); s['clv']=round(m,2); s['clv_lo']=round(m-1.645*float(np.std(c,ddof=1))/len(c)**.5,2) if len(c)>1 else None
-    s['propose']=bool(len(c)>=40 and (s.get('clv_lo') or 0)>0); L['record']=s; L['updated_at']=iso(now); L['through']=max(g[0] for g in done if g[0]<tday); L['n_games']=len(done)
+    s['propose']=bool(len(c)>=100 and (s.get('clv_lo') or 0)>0); L['record']=s; L['updated_at']=iso(now); L['through']=max(g[0] for g in done if g[0]<tday); L['n_games']=len(done)
     old=iso(now-dt.timedelta(days=10)); keep={p['game_id'] for p in L['picks']}; L['games']={i:g for i,g in L['games'].items() if g['date']>old or i in keep}
     json.dump(L,open(FILE,'w'),indent=1); print(f"MEAC: {len(done)} finished games, {len(up)} upcoming, {sum(1 for r in up if L['games'][r['id']].get('now'))} with a DraftKings line, {sum(1 for r in up if L['games'][r['id']].get('pin'))} with Pinnacle, {len(L['picks'])} paper picks, record {s}")
     for r in up: g=L['games'][r['id']]; print(' ',r['date'],r['away'],'@',r['home'],'LEAGUE' if r['league'] else '','own',g['own'],'dk',{k:(g.get('now') or {}).get(k) for k in('spread','total')},'pin',g.get('pin'),g['flags'])

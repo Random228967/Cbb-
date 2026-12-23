@@ -1,0 +1,36 @@
+# Small-conference totals PAPER test, MEAC included (user yes, Dec 23 2026). Never bets or alerts. Free sources only (ESPN); no secrets, 0 credits.
+name: Small conference totals (paper)
+on:
+  schedule:
+    - cron: '37 9 * 11,12,1-3 *'                  # 4:37 AM EST: full (refit, grade)
+    - cron: '7 15 * 11,12,1-3 *'                  # 10:07 AM EST: full
+    - cron: '4,24,44 0-4,21-23 * 11,12,1-3 *'     # 4 PM to midnight EST: watch for new lines
+    - cron: '14 12-20 * 11,12,1-3 *'              # hourly 7 AM to 3 PM EST: watch
+  workflow_dispatch:
+    inputs: { mode: { description: 'full or watch', default: 'full' } }
+permissions:
+  contents: write
+concurrency: { group: smallconf, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MODE: ${{ github.event_name == 'schedule' && (startsWith(github.event.schedule, '37 9') || startsWith(github.event.schedule, '7 15')) && 'full' || github.event_name == 'schedule' && 'watch' || inputs.mode }}
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - run: pip install -q numpy
+      - run: python auto/smallconf.py "$MODE"
+      - name: Save
+        run: |
+          git config user.name "smallconf" && git config user.email "actions@users.noreply.github.com"
+          F="smallconf_ledger.json smallconf_lines.json"; mkdir -p /tmp/s; cp $F /tmp/s/ 2>/dev/null || true; ok=0
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/s/*.json .
+            git add $F; git diff --cached --quiet && { ok=1; break; }; git commit -q -m "Small conference totals (paper)"
+            git push -q origin HEAD:main && { ok=1; break; }; sleep $((RANDOM % 20 + 5))
+          done
+          [ $ok = 1 ] || { echo "::error::push failed; this run was NOT saved"; exit 1; }
