@@ -1,12 +1,5 @@
 {
- "problems": [
-  {
-   "id": "morning",
-   "text": "The morning Totals check did not finish today.",
-   "since": "2026-12-23T21:23:15.905Z",
-   "alerted_at": "2026-12-23T21:23:15.905Z"
-  }
- ],
+ "problems": [],
  "waiting": {},
- "updated_at": "2026-12-23T21:23:15.905Z"
+ "updated_at": "2026-12-23T21:24:43.054Z"
 }
