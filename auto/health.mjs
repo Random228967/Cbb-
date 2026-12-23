@@ -12,7 +12,8 @@ export function find(D, now) {   // D = the saved files -> [{id, text, twice}]
   if (min >= 840 && min < 1380 && age(D.fp.generated_at) > 420) add('props', `NBA props have not updated for ${hrs(D.fp.generated_at)}.`, true);
   if (college) {
     if (min >= 555 && min < 720 && !(D.nums.day === day && ymd(D.nums.made_at) === day)) add('numbers', "This morning's college totals numbers were not published, so there are no Totals bets today.");
-    if (min >= 640 && min < 1380 && D.nums.day === day && (D.nums.games || []).length && !(D.morn.today?.day === day && D.morn.today.checks > 0)) add('morning', `The morning Totals check did not finish today${D.morn.today?.day === day && D.morn.today.err ? ': ' + D.morn.today.err : ''}.`);
+    const mk = etp(D.nums.made_at || 0), early = +mk.hour * 60 + +mk.minute < 670;   // numbers made after ~11:10 AM leave no morning window to check (false alarm on Dec 23, the launch day)
+    if (min >= 700 && min < 1380 && early && D.nums.day === day && (D.nums.games || []).some((g) => !g.t || new Date(g.t) - new Date(D.nums.made_at) > 3600e3) && !(D.morn.today?.day === day && D.morn.today.checks > 0)) add('morning', `The morning Totals check did not finish today${D.morn.today?.day === day && D.morn.today.err ? ': ' + D.morn.today.err : ''}.`);
     if (min >= 570 && min < 1430 && age(D.night.updated_at) > 150) add('night', `The night-before Totals watcher has not saved for ${hrs(D.night.updated_at)}.`, true);
     if (min >= 690 && min < 1380 && age(D.argon.updated_at) > 180) add('argon', `ARGON has not run for ${hrs(D.argon.updated_at)}.`, true);
   }
