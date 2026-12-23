@@ -1,7 +1,7 @@
 {
  "day": "2026-12-23",
  "until": "2026-12-23",
- "note": "NBA parlay rechecked 5:50 PM ET. 10 Up prices checked 6:44 PM ET. Turn each bonus on before placing. FanDuel 50% boost: hold, good through 12/25.",
+ "note": "NBA parlay rechecked 5:50 PM ET. 10 Up prices checked 6:50 PM ET. Turn each bonus on before placing. FanDuel 50% boost: hold, good through 12/25.",
  "footer": "NBA parlay: skip if DraftKings shows less than +105 before the boost.",
  "tokens": [
   {
@@ -47,7 +47,8 @@
    "legs": [
     {
      "text": "Utah Jazz to win",
-     "price": "+270"
+     "price": "+270",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636036525&selectionId=237484"
     }
    ],
    "est_odds": "+270",
@@ -69,7 +70,8 @@
    "legs": [
     {
      "text": "Chicago Bulls to win",
-     "price": "+285"
+     "price": "+285",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636036503&selectionId=237494"
     }
    ],
    "est_odds": "+285",
