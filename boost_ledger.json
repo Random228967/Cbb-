@@ -254,10 +254,11 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-23T19:30:39.390Z",
-   "status": "PENDING",
+   "status": "WITHDRAWN",
    "placed": null,
    "result": null,
-   "close": null
+   "close": null,
+   "note": "User skipped it before tip"
   },
   {
    "key": "2026-12-23|dknba50-1223|76ers +16.5|Rockets-76ers Over 214.5|Jazz +14.5",
