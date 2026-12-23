@@ -2,6 +2,7 @@
 "feeds": {
 "12thman.com": "none20261222",
 "alligator.org": "none20261222",
+"anonymouseagle.com": "none20261223",
 "arkansasrazorbacks.com": "none20261222",
 "bceagles.com": "none20261222",
 "bcgavel.com": "none20261222",
@@ -12,31 +13,40 @@
 "calbears.com": "none20261222",
 "cavalierdaily.com": "none20261222",
 "creightonian.com": "none20261222",
+"ctinsider.com": "none20261223",
 "dailycal.org": "none20261222",
+"dailycampus.com": "https://{d}/?s=women%27s+basketball&feed=rss2",
 "dailyillini.com": "https://{d}/?s=women%27s+basketball&feed=rss2",
 "dailyiowan.com": "https://{d}/category/sports/feed/",
+"dallasnews.com": "none20261223",
 "famuathletics.com": "none20261222",
 "fgcuathletics.com": "none20261222",
 "fightinggobbler.com": "https://{d}/feed/",
 "fightingillini.com": "none20261222",
 "flohoops.com": "none20261222",
 "floridagators.com": "none20261222",
+"friars.com": "none20261223",
 "fubo.tv": "none20261222",
 "furmanpaladins.com": "none20261222",
+"goairforcefalcons.com": "none20261223",
 "gobluehose.com": "none20261222",
 "gobuffsgo.com": "none20261222",
 "gocolumbialions.com": "none20261222",
 "gocreighton.com": "none20261222",
 "godeacs.com": "none20261222",
 "goduquesne.com": "none20261222",
+"gomason.com": "none20261223",
 "gosycamores.com": "none20261222",
 "goterriers.com": "none20261222",
 "gotigersgo.com": "none20261222",
 "gousfbulls.com": "none20261222",
+"goxavier.com": "none20261223",
 "gseagles.com": "none20261222",
+"guhoyas.com": "none20261223",
 "hawkeyesports.com": "none20261222",
 "hokiesports.com": "none20261222",
 "idsnews.com": "https://{d}/plugin/feeds/sports.xml",
+"inquirer.com": "none20261223",
 "jconline.com": "none20261222",
 "kbtx.com": "none20261222",
 "kstatesports.com": "none20261222",
@@ -50,29 +60,42 @@
 "news-gazette.com": "none20261222",
 "newsbreak.com": "none20261222",
 "nhregister.com": "none20261222",
+"norwichbulletin.com": "none20261223",
 "odusports.com": "none20261222",
 "omaha.com": "none20261222",
 "pepperdinewaves.com": "none20261222",
+"phlsportsnow.com": "https://{d}/?s=women%27s+basketball&feed=rss2",
+"providencejournal.com": "none20261223",
 "purdueexponent.org": "none20261222",
 "purduesports.com": "none20261222",
 "pvpanther.com": "none20261222",
 "redstormsports.com": "none20261222",
+"roundtable.io": "none20261223",
 "sbstatesman.com": "none20261222",
+"scarletknights.com": "none20261223",
 "shupirates.com": "none20261222",
 "siusalukis.com": "none20261222",
 "sltrib.com": "none20261222",
+"smudailycampus.com": "none20261223",
+"smumustangs.com": "none20261223",
 "stonybrookathletics.com": "none20261222",
 "suunews.net": "https://{d}/?s=women%27s+basketball&feed=rss2",
 "thebatt.com": "https://{d}/?s=women%27s+basketball&feed=rss2",
 "thebutlercollegian.com": "https://{d}/?s=women%27s+basketball&feed=rss2",
+"thecowl.com": "https://{d}/?s=women%27s+basketball&feed=rss2",
 "thefamuanonline.com": "https://{d}/?s=women%27s+basketball&feed=rss2",
+"thehoya.com": "https://{d}/?s=women%27s+basketball&feed=rss2",
 "themiamihurricane.com": "https://{d}/?s=women%27s+basketball&feed=rss2",
+"thesetonian.com": "none20261223",
 "torchonline.com": "https://{d}/category/sports/feed/",
+"uconnhuskies.com": "none20261223",
 "ucsbgauchos.com": "none20261222",
 "uhcougars.com": "none20261222",
 "uncabulldogs.com": "none20261222",
 "unhwildcats.com": "none20261222",
 "uvmathletics.com": "none20261222",
+"villanova.com": "none20261223",
+"villanovan.com": "https://{d}/category/sports/feed/",
 "virginiasports.com": "none20261222",
 "wfuogb.com": "https://{d}/category/sports/feed/",
 "wholehogsports.com": "none20261222",
@@ -82,7 +105,8 @@
 "writeforcalifornia.com": "https://{d}/feed/",
 "wruf.com": "https://{d}/?s=women%27s+basketball&feed=rss2",
 "wthr.com": "none20261222",
-"wvusports.com": "none20261222"
+"wvusports.com": "none20261222",
+"xaviernewswire.com": "https://{d}/?s=women%27s+basketball&feed=rss2"
 },
 "teams": {
 "103": {
@@ -124,6 +148,16 @@
 "shupirates.com"
 ],
 "name": "Butler"
+},
+"222": {
+"at": "20261223",
+"local": [
+"villanova.com",
+"phlsportsnow.com",
+"inquirer.com",
+"villanovan.com"
+],
+"name": "Villanova"
 },
 "231": {
 "at": "20261222",
@@ -184,6 +218,16 @@
 ],
 "name": "Prairie View A&M"
 },
+"2507": {
+"at": "20261223",
+"local": [
+"friars.com",
+"providencejournal.com",
+"gomason.com",
+"bleachernation.com"
+],
+"name": "Providence"
+},
 "2509": {
 "at": "20261222",
 "local": [
@@ -203,6 +247,26 @@
 "fubo.tv"
 ],
 "name": "Southern Utah"
+},
+"2550": {
+"at": "20261223",
+"local": [
+"shupirates.com",
+"thesetonian.com",
+"scarletknights.com",
+"gousfbulls.com"
+],
+"name": "Seton Hall"
+},
+"2567": {
+"at": "20261223",
+"local": [
+"smumustangs.com",
+"bvmsports.com",
+"dallasnews.com",
+"roundtable.io"
+],
+"name": "SMU"
 },
 "258": {
 "at": "20261222",
@@ -243,6 +307,23 @@
 ],
 "name": "Western Michigan"
 },
+"2752": {
+"at": "20261223",
+"local": [
+"goxavier.com",
+"anonymouseagle.com",
+"goairforcefalcons.com",
+"guhoyas.com"
+],
+"name": "Xavier"
+},
+"2916": {
+"at": "20261223",
+"local": [
+"smumustangs.com"
+],
+"name": "Incarnate Word"
+},
 "295": {
 "at": "20261222",
 "local": [
@@ -260,6 +341,26 @@
 "news-gazette.com"
 ],
 "name": "Illinois"
+},
+"41": {
+"at": "20261223",
+"local": [
+"ctinsider.com",
+"uconnhuskies.com",
+"dailycampus.com",
+"norwichbulletin.com"
+],
+"name": "UConn"
+},
+"46": {
+"at": "20261223",
+"local": [
+"guhoyas.com",
+"bleachernation.com",
+"scarletknights.com",
+"goxavier.com"
+],
+"name": "Georgetown"
 },
 "50": {
 "at": "20261222",
