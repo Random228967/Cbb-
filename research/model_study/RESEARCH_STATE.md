@@ -7,6 +7,15 @@ not history; history goes in FINDINGS.md / EXPLORATION_LOG.md). The stored daily
 2026-12-23 daily run (Wed 7:30 AM ET). Previous: Dec 22 daily run + Dec 22 interactive sessions (NCAAW, boosts, real-money deep dive, credits).
 Dec 23: no bugs found; D23a news-latency map (ESPN injury feed ~1 h behind Pinnacle, no edge); Talisman Red NCAAW collector built; 0 research credits.
 
+## RULES CHANGED Dec 23 (user, via the 7:32 AM one-off run note)
+- EVIDENCE BAR for going live = 100 graded picks (was 200), still with better out-of-sample log loss or Brier score, positive average CLV, and his yes.
+  (Pre-registered study sizes, e.g. the 200-prop judge test in thread 9b, are separate study designs and are unchanged.)
+- Another session owns the small-conference men's totals paper test (MEAC included): do NOT create/edit auto/meac.py, auto/smallconf*, smallconf_*.json,
+  .github/workflows/smallconf.yml or nuRenderMeac in index.html, and no small-conference ratings study. Its results are in Betting Lab claude/lessons_learned.md.
+- Pull + rebase before every push (other sessions commit to main). Men's totals review is done (unders not a confirmed weakness; DK totals weaker than FD =
+  lead waiting on his yes): don't redo.
+- The Projects tool (Betting Lab) was not available in the Dec 23 runs, so the scouting entry is in the repo only.
+
 ## CREDITS
 - odds_api switch: auto/notify.json "on" (user turned it back on Dec 22). "off" = no job spends credits.
 - RESET = 1st OF EVERY MONTH. 4,202 left Dec 23 12:25 UTC; ~140/day used (Dec 22, incl. ~45 boost checks) -> ~3,080 on Jan 1. Floor 3,000.
