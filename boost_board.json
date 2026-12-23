@@ -1,22 +1,22 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-22T23:38:57.748Z",
+ "updated_at": "2026-12-23T01:03:20.859Z",
  "ok": true,
  "stat": {
   "NCAAB": {
-   "us": 49,
-   "pinnacle": 24,
-   "matched": 17
+   "us": 24,
+   "pinnacle": 12,
+   "matched": 6
   },
   "NBA": {
-   "us": 18,
-   "pinnacle": 3,
-   "matched": 3
+   "us": 16,
+   "pinnacle": 2,
+   "matched": 1
   },
   "NHL": {
-   "us": 11,
-   "pinnacle": 11,
-   "matched": 11
+   "us": 2,
+   "pinnacle": 5,
+   "matched": 2
   },
   "NFL": {
    "us": 16,
@@ -26,83 +26,34 @@
  },
  "books": {
   "draftkings": {
-   "games": [
-    {
-     "kind": "game",
-     "lg": "NCAAB",
-     "pick": "Chattanooga Mocs to win",
-     "game": "Samford Bulldogs @ Chattanooga Mocs",
-     "start": "2026-12-23T00:00:00.000Z",
-     "p": 0.6052,
-     "ok_to": -171,
-     "book": "draftkings",
-     "price": -163,
-     "ev": -0.0235
-    },
-    {
-     "kind": "game",
-     "lg": "NCAAB",
-     "pick": "Drake Bulldogs to win",
-     "game": "Southern Illinois Salukis @ Drake Bulldogs",
-     "start": "2026-12-23T00:00:00.000Z",
-     "p": 0.6234,
-     "ok_to": -185,
-     "book": "draftkings",
-     "price": -178,
-     "ev": -0.0264
-    },
-    {
-     "kind": "game",
-     "lg": "NHL",
-     "pick": "Montreal Canadiens to win",
-     "game": "Montreal Canadiens @ Columbus Blue Jackets",
-     "start": "2026-12-23T00:00:00.000Z",
-     "p": 0.5987,
-     "ok_to": -166,
-     "book": "draftkings",
-     "price": -162,
-     "ev": -0.0318
-    }
-   ],
+   "games": [],
    "props": []
   },
   "fanduel": {
    "games": [
     {
      "kind": "game",
-     "lg": "NCAAB",
-     "pick": "Drake Bulldogs to win",
-     "game": "Southern Illinois Salukis @ Drake Bulldogs",
-     "start": "2026-12-23T00:00:00.000Z",
-     "p": 0.6234,
-     "ok_to": -185,
-     "book": "fanduel",
-     "price": -172,
-     "ev": -0.0141
-    },
-    {
-     "kind": "game",
-     "lg": "NCAAB",
-     "pick": "Chattanooga Mocs to win",
-     "game": "Samford Bulldogs @ Chattanooga Mocs",
-     "start": "2026-12-23T00:00:00.000Z",
-     "p": 0.6052,
-     "ok_to": -171,
-     "book": "fanduel",
-     "price": -160,
-     "ev": -0.0165
-    },
-    {
-     "kind": "game",
      "lg": "NBA",
      "pick": "Dallas Mavericks to win",
      "game": "Dallas Mavericks @ Golden State Warriors",
      "start": "2026-12-23T03:30:00.000Z",
-     "p": 0.5807,
-     "ok_to": -153,
+     "p": 0.5865,
+     "ok_to": -157,
      "book": "fanduel",
      "price": -146,
-     "ev": -0.0216
+     "ev": -0.0118
+    },
+    {
+     "kind": "game",
+     "lg": "NCAAB",
+     "pick": "Xavier Musketeers to win",
+     "game": "Creighton Bluejays @ Xavier Musketeers",
+     "start": "2026-12-23T01:30:00.000Z",
+     "p": 0.6297,
+     "ok_to": -191,
+     "book": "fanduel",
+     "price": -182,
+     "ev": -0.0243
     }
    ],
    "props": []
@@ -113,30 +64,21 @@
    "any": [
     {
      "kind": "game",
-     "lg": "NCAAB",
-     "pick": "Drake Bulldogs to win",
-     "game": "Southern Illinois Salukis @ Drake Bulldogs",
-     "start": "2026-12-23T00:00:00.000Z",
-     "p": 0.6234,
-     "ok_to": -185
-    },
-    {
-     "kind": "game",
-     "lg": "NCAAB",
-     "pick": "Chattanooga Mocs to win",
-     "game": "Samford Bulldogs @ Chattanooga Mocs",
-     "start": "2026-12-23T00:00:00.000Z",
-     "p": 0.6052,
-     "ok_to": -171
-    },
-    {
-     "kind": "game",
      "lg": "NBA",
      "pick": "Dallas Mavericks to win",
      "game": "Dallas Mavericks @ Golden State Warriors",
      "start": "2026-12-23T03:30:00.000Z",
-     "p": 0.5807,
-     "ok_to": -153
+     "p": 0.5865,
+     "ok_to": -157
+    },
+    {
+     "kind": "game",
+     "lg": "NCAAB",
+     "pick": "Xavier Musketeers to win",
+     "game": "Creighton Bluejays @ Xavier Musketeers",
+     "start": "2026-12-23T01:30:00.000Z",
+     "p": 0.6297,
+     "ok_to": -191
     }
    ]
   }
