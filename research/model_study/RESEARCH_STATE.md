@@ -43,7 +43,7 @@ Dec 23: no bugs found; D23a news-latency map (ESPN injury feed ~1 h behind Pinna
 1. W2 NCAAW MODEL PAPER TEST (auto/ncaaw_model.py, ncaaw-model.yml every 30 min, free) -> ncaaw_model.json / ncaaw_today.json (app tab "Women").
    2-2 (n=4), avg move +0.25. No games until ~Dec 28. Each run: record, share of lines unchanged at 7:30, avg move; pre-registered read in the file header
    (stop at 50 if move <= 0; read at 100). Each morning with games: WebSearch players missing for paper picks -> one-line sourced note in ncaaw_notes.json.
-   Do not tell him to bet model-only picks before the read. NEW Dec 23: research/ncaaw/talisman.json (Talisman Red first/last predictions). When 100+ games have
+   Do not tell him to bet model-only picks before the read. NEW Dec 23: research/ncaaw/talisman.json (Talisman Red first/last predictions; first fetch 18:11 UTC Dec 23 - CONFIRM it exists and parses, else fix auto/ncaaw_talisman.py). When 100+ games have
    DK open+close: PRE-REGISTER then test "TR and W2 both >= 3 pts off the DK open, same side" vs the close.
 2. W1 FRIEND'S NCAAW PICKS (top lead: 34-0-6 vs close, +2.9 pts, n=40). He pastes them; never publish before tip; never commit them. Log time received,
    number then, number bet, skipped ones too. Free paper test of DK NCAAW opens/moves needs his OK (not asked yet in a run; ask in the summary only once).
