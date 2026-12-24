@@ -298,6 +298,25 @@
     "spread": -35.5,
     "total": 158.5
    }
+  },
+  "401927356": {
+   "id": "401927356",
+   "date": "2026-12-28T19:00Z",
+   "hid": "2428",
+   "aid": "3245",
+   "home": "North Carolina Central",
+   "away": "Truett McConnell",
+   "neutral": false,
+   "league": false,
+   "status": "pre",
+   "own": {
+    "margin": 20.8,
+    "total": 156.6
+   },
+   "own_at": "2026-12-24T09:04:46Z",
+   "flags": [
+    "NC Central: Duor Duor (28 min a game) missed the last game"
+   ]
   }
  },
  "picks": [],
@@ -552,7 +571,7 @@
   {
    "id": "2154",
    "team": "Coppin State",
-   "rating": -11.5,
+   "rating": -11.6,
    "games": 16
   },
   {
@@ -582,7 +601,7 @@
   {
    "id": "2379",
    "team": "Maryland Eastern Shore",
-   "rating": -19.7,
+   "rating": -19.8,
    "games": 17
   }
  ],
@@ -593,7 +612,7 @@
   "n_clv": 0,
   "propose": false
  },
- "updated_at": "2026-12-24T04:00:40Z",
- "through": "20261222",
+ "updated_at": "2026-12-24T09:04:46Z",
+ "through": "20261223",
  "n_games": 2757
 }
