@@ -52,24 +52,24 @@
    "steps": []
   },
   {
-   "id": "fan50x4-1224",
+   "id": "fan50x4b-1224",
    "order": 3,
-   "title": "Fanatics NFL Holiday 50% Boost, 4 legs: bet now",
+   "title": "Fanatics NFL Holiday 50% Boost, 4 legs: only at +400",
    "status": "open",
    "type": "parlay",
    "stake": "$5 max",
    "game": "Texans @ Eagles, today 8:15 PM",
-   "rule": "4-leg Same Game Parlay. The slip must show +400 or longer before the boost. If Under 29.5 also shows +400 or longer, use that instead. If Under 28.5 is still under +400: skip.",
+   "rule": "4-leg Same Game Parlay. The slip must show +400 or longer before the boost. If it's shorter, change Under 40.5 to Under 38.5. Still under +400: skip this boost.",
    "legs": [
     {
-     "text": "Philadelphia Eagles +12.5",
-     "price": "-250",
-     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22825909727%22%2C%22selectionId%22%3A%222028748976%22%7D%5D%7D"
+     "text": "Philadelphia Eagles +6.5",
+     "price": "-110",
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22825909864%22%2C%22selectionId%22%3A%222028749252%22%7D%5D%7D"
     },
     {
-     "text": "Texans-Eagles Under 28.5",
-     "price": "+235",
-     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22825909840%22%2C%22selectionId%22%3A%222028749206%22%7D%5D%7D"
+     "text": "Texans-Eagles Under 40.5",
+     "price": "-250",
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22825909927%22%2C%22selectionId%22%3A%222028749382%22%7D%5D%7D"
     },
     {
      "text": "Houston Texans team total Under 20.5",
@@ -77,13 +77,13 @@
      "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22834855860%22%2C%22selectionId%22%3A%222049332117%22%7D%5D%7D"
     },
     {
-     "text": "Philadelphia Eagles team total Under 14.5",
-     "price": "-135",
-     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22834855906%22%2C%22selectionId%22%3A%222049332269%22%7D%5D%7D"
+     "text": "Philadelphia Eagles team total Over 14.5",
+     "price": "+100",
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22834855906%22%2C%22selectionId%22%3A%222049332264%22%7D%5D%7D"
     }
    ],
    "est_odds": "see your slip, +400 or better before the boost",
-   "win": "about 16%",
+   "win": "about 18%",
    "why": "",
    "steps": []
   }

@@ -613,6 +613,42 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-24T17:42:31.904Z",
+   "status": "WITHDRAWN",
+   "placed": false,
+   "result": null,
+   "close": null
+  },
+  {
+   "key": "2026-12-24|fan50x4b-1224|Philadelphia Eagles +6.5|Texans-Eagles Under 40.5|Houston Texans team total Under 20.5|Philadelphia Eagles team total Over 14.5",
+   "day": "2026-12-24",
+   "token": "fan50x4b-1224",
+   "title": "Fanatics NFL Holiday 50% Boost, 4 legs: only at +400",
+   "rule": "4-leg Same Game Parlay. The slip must show +400 or longer before the boost. If it's shorter, change Under 40.5 to Under 38.5. Still under +400: skip this boost.",
+   "boost": "1224",
+   "legs": [
+    {
+     "text": "Philadelphia Eagles +6.5",
+     "price": "-110",
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22825909864%22%2C%22selectionId%22%3A%222028749252%22%7D%5D%7D"
+    },
+    {
+     "text": "Texans-Eagles Under 40.5",
+     "price": "-250",
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22825909927%22%2C%22selectionId%22%3A%222028749382%22%7D%5D%7D"
+    },
+    {
+     "text": "Houston Texans team total Under 20.5",
+     "price": "-115",
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22834855860%22%2C%22selectionId%22%3A%222049332117%22%7D%5D%7D"
+    },
+    {
+     "text": "Philadelphia Eagles team total Over 14.5",
+     "price": "+100",
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22834855906%22%2C%22selectionId%22%3A%222049332264%22%7D%5D%7D"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-24T17:44:08.158Z",
    "status": "PENDING",
    "placed": null,
    "result": null,
