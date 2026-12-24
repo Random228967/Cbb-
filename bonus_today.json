@@ -93,7 +93,7 @@
    "title": "Fanatics Odds Boost: bet before 8:15 PM",
    "status": "open",
    "type": "single",
-   "stake": "$25 max",
+   "stake": "$30, or $25 if the slip caps it",
    "game": "Texans @ Eagles, today 8:15 PM",
    "rule": "Take it at +100 only, from Rewards, Fanatics Odds Boosts. Skip it if the boosted price is gone.",
    "legs": [
