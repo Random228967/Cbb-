@@ -851,3 +851,12 @@ Private college first-half totals study, Dec 23: 2 ideas, both FAILED (full-game
 0 new ideas (contest skipped: private repo not attached to the scheduled run). Tally stays ~275. Re-reads only, no new variants: step 5b filters, gap_life (n=129, CLV 0.0%), who_moved (13 vs 25, unchanged).
 NOT PURSUED: NHL "visitors must fly on game day after the holiday break". The labor deal bars travel Dec 24-26, but not when Dec 26 is a Saturday, as this year (11 games on Dec 26), so the setup is absent in 2026;
 in other years it is ~10-14 games a season, too few to ever test.
+
+## Dec 24, 2026: NFL PROP UNDERS (his yes). Rules written BEFORE any NFL prop price was pulled
+Data: OddsPapi price history (DK, FD, Fanatics + MGM, Caesars, BetRivers + Pinnacle), 2026 weeks 1-16 (and 2025 if the free history reaches it); results and snaps from nflverse. Paper only.
+Look: the last price 3 hours before kickoff. Line = each book's line whose two sides are closest to even; bet the Under at the best of DK/FD/Fanatics (highest line, then best price), price -125 to +130, one bet per player+stat.
+Player must have played a snap (otherwise void); played with no stat = 0. Nothing is tuned, so all of it is a test (ideas come from published 2020-22 work, PFF and 4for4).
+- N1 PRIMARY: every Under on receiving yards, receptions, rushing yards, passing yards.
+- N2: running backs' receiving-yards Unders. N3: receiving-yards Unders with a line of 19.5 or less.
+PASS = ROI 90% range (by game) above 0 AND 100+ bets AND average value vs the no-vig median of the other books at the last pre-kickoff look, same line, above 0. N2/N3 are second looks: judged at a 95% range.
+Context, not rules: each stat, position, book, week half, ROI of the mirror Overs, how often Unders beat the no-vig price (is the market biased at all?). Even a pass is only a paper-test proposal for 2027. Injuries: only what is in the price. Tally +3.
