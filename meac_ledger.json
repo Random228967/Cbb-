@@ -313,7 +313,7 @@
     "margin": 20.8,
     "total": 156.6
    },
-   "own_at": "2026-12-24T15:29:04Z",
+   "own_at": "2026-12-24T18:17:38Z",
    "flags": [
     "NC Central: Duor Duor (28 min a game) missed the last game"
    ]
@@ -342,11 +342,11 @@
      "mpg": 29.7
     },
     {
-     "name": "Josiah Lawson",
+     "name": "Ose Okojie",
      "mpg": 22.5
     },
     {
-     "name": "Ose Okojie",
+     "name": "Josiah Lawson",
      "mpg": 22.5
     },
     {
@@ -612,7 +612,7 @@
   "n_clv": 0,
   "propose": false
  },
- "updated_at": "2026-12-24T15:29:04Z",
+ "updated_at": "2026-12-24T18:17:38Z",
  "through": "20261223",
  "n_games": 2757
 }
