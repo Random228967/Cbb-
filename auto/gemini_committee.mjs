@@ -1,6 +1,7 @@
-// One-off (Dec 24, user request): NFL points by quarter from ESPN scoreboards, 2016-2026. Free. Never bets.
-const jobs = []; for (let y = 2016; y <= 2026; y++) for (let w = 1; w <= 18; w++) jobs.push([y, w]);
-const run = async ([y, w]) => { for (let k = 0; k < 3; k++) try { const j = await (await fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${y}&seasontype=2&week=${w}&limit=50`, { signal: AbortSignal.timeout(20000) })).json();
-  for (const e of j.events || []) { const c = e.competitions[0]; if (!e.status?.type?.completed) continue; const h = c.competitors.find((x) => x.homeAway === 'home'), a = c.competitors.find((x) => x.homeAway === 'away'); const L = (t) => (t.linescores || []).map((q) => q.value ?? +q.displayValue).join(',');
-    console.log('QQ', e.date.slice(0, 16), a.team.displayName + '|' + h.team.displayName, L(a) + '|' + L(h), a.score + '|' + h.score); } return; } catch (x) { if (k === 2) console.log('ERR', y, w, x.message); } };
-while (jobs.length) await Promise.all(jobs.splice(0, 12).map(run));
+// One-off (Dec 24, user request): tonight's football prices, game lines and main props. Never bets.
+const O = process.env.ODDS_API_KEY, BK = 'draftkings,fanduel,pinnacle,betmgm,williamhill_us,betrivers,fanatics,hardrockbet,espnbet,novig', H = 'https://api.the-odds-api.com/v4/sports';
+const J = async (u) => { const r = await fetch(u); return [await r.json(), r.headers.get('x-requests-remaining')]; };
+const G = 'h2h,spreads,totals,alternate_spreads,alternate_totals,team_totals,h2h_h1,spreads_h1,totals_h1', P = ',player_receptions,player_reception_yds,player_rush_yds,player_rush_attempts,player_pass_yds,player_pass_attempts,player_pass_completions,player_pass_tds,player_pass_interceptions';
+for (const [s, x] of [['americanfootball_nfl', G + P], ['americanfootball_ncaaf', G]]) { const [ev] = await J(`${H}/${s}/events?apiKey=${O}&commenceTimeTo=2026-12-25T08:00:00Z`);
+  for (const e of ev) { if (new Date(e.commence_time) < Date.now()) continue; const [g, l] = await J(`${H}/${s}/events/${e.id}/odds?apiKey=${O}&bookmakers=${BK}&oddsFormat=american&markets=${x}`); console.log('LEFT', l, e.away_team, '@', e.home_team, e.commence_time, g.message || '');
+    for (const b of g.bookmakers || []) for (const m of b.markets) for (const o of m.outcomes) console.log('PX ' + JSON.stringify([e.away_team + ' @ ' + e.home_team, m.key, b.key, o.description || '', o.name, o.point ?? null, o.price])); } }
