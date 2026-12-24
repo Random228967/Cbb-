@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T03:40:35.000Z",
+ "updated_at": "2026-12-24T14:52:31.674Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3970,6 +3970,17 @@
     "book": "fanduel",
     "at": "2026-12-24T03:40:35.000Z"
    }
+  },
+  "bonus|2026-12-24|fd50-1224": {
+   "placed_at": "2026-12-24T14:52:30.233Z",
+   "updated_at": "2026-12-24T14:52:30.233Z",
+   "missing_at": null,
+   "selection": "SDSU-UNLV Over 50.5",
+   "price": "-110, about +136 boosted",
+   "title": "FanDuel 50% Profit Boost: bet now",
+   "game": "San Diego State vs. UNLV, today 7:00 PM",
+   "stake": "$25 max",
+   "bonus_id": "fd50-1224"
   }
  }
 }
