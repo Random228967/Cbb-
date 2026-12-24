@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-24T16:49:21.374Z",
+ "updated_at": "2026-12-24T17:43:08.229Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -20,23 +20,59 @@
   },
   "NFL": {
    "us": 16,
-   "pinnacle": 16,
-   "matched": 16
+   "pinnacle": 15,
+   "matched": 15
   }
  },
  "books": {
   "draftkings": {
-   "games": [],
+   "games": [
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "San Antonio Spurs to win",
+     "game": "San Antonio Spurs @ New York Knicks",
+     "start": "2026-12-25T17:00:00.000Z",
+     "p": 0.6371,
+     "ok_to": -197,
+     "book": "draftkings",
+     "price": -181,
+     "ev": -0.0109
+    }
+   ],
    "props": []
   },
   "fanduel": {
-   "games": [],
+   "games": [
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "San Antonio Spurs to win",
+     "game": "San Antonio Spurs @ New York Knicks",
+     "start": "2026-12-25T17:00:00.000Z",
+     "p": 0.6371,
+     "ok_to": -197,
+     "book": "fanduel",
+     "price": -180,
+     "ev": -0.0089
+    }
+   ],
    "props": []
   },
   "fanatics": {
    "games": [],
    "props": [],
-   "any": []
+   "any": [
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "San Antonio Spurs to win",
+     "game": "San Antonio Spurs @ New York Knicks",
+     "start": "2026-12-25T17:00:00.000Z",
+     "p": 0.6371,
+     "ok_to": -197
+    }
+   ]
   }
  }
 }
