@@ -4,14 +4,13 @@
  "picks": [],
  "credits": {},
  "today": {
-  "day": "20261224",
-  "looks": 281,
+  "day": "20261225",
+  "looks": 1,
   "openers": 0,
   "checks": 0,
-  "numbers": 0,
-  "at": "2026-12-24T04:53:32.213Z",
-  "games": 0,
-  "tries": {}
+  "numbers": null,
+  "at": "2026-12-24T11:54:02.157Z",
+  "games": 0
  },
  "record": {
   "w": 0,
@@ -23,5 +22,5 @@
   "hi": null,
   "stop": false
  },
- "updated_at": "2026-12-24T04:53:33.563Z"
+ "updated_at": "2026-12-24T11:54:02.583Z"
 }
