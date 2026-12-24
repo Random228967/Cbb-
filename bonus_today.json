@@ -52,14 +52,50 @@
    "steps": []
   },
   {
-   "id": "fan50x3-1224",
+   "id": "fan50x4-1224",
    "order": 3,
-   "title": "Fanatics NFL Holiday 50% Boost: bet now",
+   "title": "Fanatics NFL Holiday 50% Boost, 4 legs: bet now",
    "status": "open",
    "type": "parlay",
    "stake": "$5 max",
    "game": "Texans @ Eagles, today 8:15 PM",
-   "rule": "3-leg Same Game Parlay. Opt in and turn the boost on. Take +125 or better before the boost, skip if lower.",
+   "rule": "4-leg Same Game Parlay. The slip must show +400 or longer before the boost. If it's shorter, change Under 30.5 to Under 28.5. Still under +400: skip.",
+   "legs": [
+    {
+     "text": "Philadelphia Eagles +12.5",
+     "price": "-250",
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22825909727%22%2C%22selectionId%22%3A%222028748976%22%7D%5D%7D"
+    },
+    {
+     "text": "Texans-Eagles Under 30.5",
+     "price": "+170",
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22825909951%22%2C%22selectionId%22%3A%222028749428%22%7D%5D%7D"
+    },
+    {
+     "text": "Houston Texans team total Under 20.5",
+     "price": "-115",
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22834855860%22%2C%22selectionId%22%3A%222049332117%22%7D%5D%7D"
+    },
+    {
+     "text": "Philadelphia Eagles team total Under 14.5",
+     "price": "-135",
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22834855906%22%2C%22selectionId%22%3A%222049332269%22%7D%5D%7D"
+    }
+   ],
+   "est_odds": "see your slip, +400 or better before the boost",
+   "win": "about 18%",
+   "why": "",
+   "steps": []
+  },
+  {
+   "id": "fan50x3-1224",
+   "order": 4,
+   "title": "Fanatics 3-leg parlay (50% boost does not apply)",
+   "status": "open",
+   "type": "parlay",
+   "stake": "$5 max",
+   "game": "Texans @ Eagles, today 8:15 PM",
+   "rule": "The boost needs 4+ legs at +400 or longer, so don't add this one if it isn't placed. Use the 4-leg below.",
    "legs": [
     {
      "text": "Philadelphia Eagles +12.5",
