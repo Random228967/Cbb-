@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-24T02:03:35.397Z",
+ "updated_at": "2026-12-24T02:54:43.232Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -10,7 +10,7 @@
   },
   "NBA": {
    "us": 3,
-   "pinnacle": 4,
+   "pinnacle": 3,
    "matched": 3
   },
   "NHL": {
@@ -34,14 +34,14 @@
     {
      "kind": "game",
      "lg": "NBA",
-     "pick": "Los Angeles Lakers to win",
-     "game": "Denver Nuggets @ Los Angeles Lakers",
-     "start": "2026-12-24T03:00:00.000Z",
-     "p": 0.59,
-     "ok_to": -159,
+     "pick": "Golden State Warriors to win",
+     "game": "Golden State Warriors @ Los Angeles Clippers",
+     "start": "2026-12-24T03:30:00.000Z",
+     "p": 0.6601,
+     "ok_to": -220,
      "book": "fanduel",
-     "price": -156,
-     "ev": -0.0317
+     "price": -200,
+     "ev": -0.0098
     }
    ],
    "props": []
@@ -53,11 +53,11 @@
     {
      "kind": "game",
      "lg": "NBA",
-     "pick": "Los Angeles Lakers to win",
-     "game": "Denver Nuggets @ Los Angeles Lakers",
-     "start": "2026-12-24T03:00:00.000Z",
-     "p": 0.59,
-     "ok_to": -159
+     "pick": "Golden State Warriors to win",
+     "game": "Golden State Warriors @ Los Angeles Clippers",
+     "start": "2026-12-24T03:30:00.000Z",
+     "p": 0.6601,
+     "ok_to": -220
     }
    ]
   }
