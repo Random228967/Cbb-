@@ -1,6 +1,6 @@
 # Scouting log (new sources, AIs/agents, angles). One dated entry per run. Every 7th run: review, drop search methods that find nothing.
 Format per source: link | covers | history | update speed | terms for automated use | before the line moves? | sample pulled? | verdict.
-Search-method tally (method: runs tried / useful finds): web search 'open-source model + tracked record': 1/1 | ask Gemini for sources: 1/0 (leads only) | OpenRouter free models: 1/0 (Dec 23 all failed)
+Search-method tally (method: runs tried / useful finds): web search 'open-source model + tracked record': 2/1 | ask Gemini for sources: 2/1 | OpenRouter free models: 2/0 (failed Dec 23 and 24)
 
 ## 2026-12-23 (run 1 of this log; earlier scouting lives in FINDINGS.md / EXPLORATION_LOG.md, e.g. E1-E4 NBA experts, Dec 22 NCAAW local news)
 NEW FREE SOURCE (usable): Talisman Red women's college ratings + game predictions | talismanred.com/ratings/whoops/predictions.shtml (+ wbb_rankings.txt) |
@@ -19,3 +19,16 @@ TONIGHT'S ANGLE (epidemiology "reporting delay"): how late is the public injury 
   Market does not miss it. The angle only pays with a faster, self-timestamped source.
 WHAT FAILED: ESPN injury feed as a timing signal (D23a).
 NEXT ANGLES (rotate): NHL travel/back-to-back goalie (have DailyFaceoff), NCAAW SID game notes timing, college officials (NCAAB), arena altitude for NCAAW.
+
+## 2026-12-24 (run 2)
+AI PROJECTS: psyduck-model | codeberg.org/mck10/psyduck-model | men's college model on Torvik + ESPN | its own walk-forward test, 11,507 games of 2025-26: average miss 9.05 vs 8.87 for the closing line and 8.94 for the
+  opener; 50.4% at edge 2+ | no licence stated | verdict: honest and does not beat the line; nothing to borrow except its month-by-month home edge.
+  WagerLab model-aggregator | github.com/agileai/model-aggregator | averages 50+ public models from ThePredictionTracker against the line (NFL, CFB, NBA, NCAAB) | no dated record -> not usable as evidence.
+LEADS FROM GEMINI (not opened, NOT verified): thepredictiontracker.com basketball results (many public models graded vs the line, large samples); deephayer.com/projects/chalkiq (1,672 college games, says it logs closing-line value).
+  Next run: find both through web search (direct links need his approval in a scheduled run), pull a sample, read the terms.
+FREE DATA (working): official NBA injury reports, a PDF every 15 minutes, now archived daily to odds-data inj_hist/ (Nov 1 on). nbainjuries (PyPI, MIT) reads the same reports from 2021-22 on, if a longer history is ever needed.
+COLLEGE AVAILABILITY REPORTS: Gemini lists Big Ten, SEC, Big 12, ACC, A-10 (night before + ~90-165 min before tip) and says all bar automated reading -> matches Dec 23; by hand only.
+AIs: Gemini 3.8 Flash answered (1 call). On news timing it repeats our D23a result: the price is gone within minutes. OpenRouter: none answered (404, two rate-limited, one timeout), second day running -> try once more, then drop.
+TONIGHT'S ANGLE (schedule quirk): NHL holiday-break travel ban. Gemini said visitors may only fly on game day (Dec 27); a schedule check shows play resumes Dec 26 this year. Too few games -> dropped untested.
+WHAT FAILED: contest and GitHub sweep (private repo not attached); OpenRouter.
+NEXT ANGLES: arena altitude for women's college, college officials, NHL backup goalies.

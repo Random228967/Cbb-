@@ -97,14 +97,15 @@ try:
             _out.setdefault(k, []).append(f * _C.dec(_C.gprice(p)) - 1)
         for k, v in _out.items(): print(f"AGREE true-close CLV, {k:22s}: n={len(v):3d} mean {sum(v)/len(v):+.3f} beat close {sum(x > 0 for x in v)/len(v):.0%}")
         # 25-alert rule (user-approved Dec 18): verified DraftKings/FanDuel AGREE alerts, graded or open, with a true close
-        _r = []
+        _r = []; _rm = {}
         for p in _ev:
             if p.get('agree_rule') and p.get('alerted_at') and p.get('book') in ('draftkings', 'fanduel'):
                 g, sw = _C.find(p); f = _C.fair_close(p, g, sw) if g else None
-                if f is not None: _r.append(f * _C.dec(_C.gprice(p)) - 1)
+                if f is not None: _r.append(f * _C.dec(_C.gprice(p)) - 1); _rm.setdefault({'t': 'totals (LIVE)', 'm': 'moneylines (paper since Dec 22)', 's': 'spreads (paper since Dec 20)'}.get(p.get('mk'), str(p.get('mk'))), []).append(_r[-1])
         if _r:
             m = sum(_r) / len(_r)
-            print(f"25-ALERT RULE: {len(_r)}/25 verified DK/FD AGREE alerts, true-close CLV {m:+.3f}" + ("  -> RULE TRIGGERED: set auto/notify.json agree_alerts='paused' and tell the user" if len(_r) >= 25 and m < 0 else ""))
+            print(f"25-ALERT RULE (Dec 18; acted on Dec 21-22, totals re-opened by the user Dec 22): {len(_r)} verified DK/FD AGREE alerts, true-close CLV {m:+.3f}")
+            for k, v in sorted(_rm.items()): print(f"   {k}: n={len(v)} mean {sum(v)/len(v):+.3f}")
 except Exception as e:
     print('true-close CLV check skipped:', e)
 

@@ -1,6 +1,8 @@
 # RESEARCH ONLY (Dec 22 2026): archived NBA injury reports -> odds-data inj_hist/. No bets, no alerts, no paid credits.
 name: Injury report history (research)
 on:
+  schedule:
+    - cron: '25 8 * * *'   # Dec 24: daily, fills any missing day of the last 3 (free, no credits)
   workflow_dispatch:
     inputs:
       from: { description: 'First day', required: true, default: '2026-11-01' }
@@ -23,6 +25,7 @@ jobs:
           FROM: ${{ inputs.from }}
           TO: ${{ inputs.to }}
         run: |
+          FROM=${FROM:-$(TZ=America/New_York date -d '3 days ago' +%F)}; TO=${TO:-$(TZ=America/New_York date -d yesterday +%F)}; export FROM TO
           cd app; OUT=../od node auto/inj_history.mjs; cd ../od;   # Dec 24 fix: run inside app/, or the on/off switch file is not found and nothing is fetched
-          git config user.name "inj-history"; git config user.email "actions@users.noreply.github.com"; git add inj_hist; git commit -q -m "injury report history"
+          git config user.name "inj-history"; git config user.email "actions@users.noreply.github.com"; git add inj_hist; git diff --cached --quiet && { echo "nothing new"; exit 0; }; git commit -q -m "injury report history"
           for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin odds-data && git push -q origin HEAD:odds-data && exit 0; sleep $((i*5)); done; exit 1

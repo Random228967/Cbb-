@@ -450,3 +450,22 @@ SCOUTING: Talisman Red (talismanred.com) publishes free predicted margins + tota
   (auto/ncaaw_talisman.py in ncaaw-model.yml, ~4x a day, test-only) -> research/ncaaw/talisman.json. Gives the W2 paper test an independent second rating.
 AI red team: Gemini 3.8 Flash (search) on D23a (agrees: ESPN is a batched aggregator; stale DK/FD numbers partly phantom). OpenRouter free models: none answered (timeouts / 429).
   Talisman collector first fetch due 18:11 UTC Dec 23 (runs only at hours divisible by 6): next run, confirm research/ncaaw/talisman.json exists.
+
+## Dec 24, 2026 — daily run (4:55 AM ET)
+PROTECT: watchdog lists no problems; no failed jobs in the last ~600 runs ("cancelled" ones are queued copies replaced by a newer one). audit_ledgers: 0 real grading errors
+  (the same 6 BetRivers test-book rows, by design). Yesterday's bets cleared from the card. Still open: tonight-graded NBA games of Dec 23 only.
+  His two REVIEW props (Dec 20) are settled facts now: Andrew Wiggins was ruled out vs the Kings (back; NBC Sports) and Jalen Duren was ruled out at Boston (Roundtable; not in ESPN's box
+  score). Neither played, so both should show as refunded at the book. Ledger left as REVIEW until he confirms.
+FIXED (none touch the live scanner's prices): (1) halves/team-total grading did not match ESPN's "LSU New Orleans" to the Odds API's "New Orleans": Under 71.5 of Dec 21 was stuck, now WIN (62 pts).
+  The live scanner matched that game correctly. (2) Talisman Red collector fired once in its first day because it needed a run in the first half of every sixth hour and GitHub starts late; now it fetches when the
+  last fetch is 5.5 h old (checked: fetched 09:58 UTC). (3) Injury-report archive workflow read no switch file and fetched nothing; fixed, Dec 21-23 added, and it now runs daily (free).
+  (4) daily_status no longer prints 'RULE TRIGGERED: pause' for a rule already acted on; it splits the alerts by market.
+CREDITS: 3,933 left. Dec 23 used ~270; the scheduled jobs' own logs explain roughly 115-130, the rest was same-day boost and promo checks in other sessions. Limit to keep 3,000 by Jan 1: 133 a day.
+  Research spend this run: 0.
+RESULTS (step 5b): real scanner bets 31-16, +11.5u, true-close CLV -0.5% [-2.0,+1.0] (n=41): unchanged, no measurable edge. Live college/NBA TOTALS alerts (verified DK/FD): n=26, true-close CLV -1.3% (too few to judge at 30).
+  Holdout (73 executable picks): no filter beats the current rule beyond noise with n >= 30 (best 'drop FD' +1.1% vs +0.7%, n=49). NO PROPOSAL. Morning/night totals: 0 bets so far.
+  His export (all bets, incl. boosts and his friend's picks): 145-95, +$1,472 on $5,479; Dec 23 7-0, +$322, mostly boosts and underdog tokens = one day, not evidence.
+  FP props: big 38-28 +3.9u, small 37-44 -10.8u (re-read at 100 each). Price vs US no-vig close -3.8% (n=100): still paying too much.
+  L1 update: 129 AGREE-size gaps in 10 days of ticks, average CLV 0.0%; median life 6 min (DK 3, FD 9). Same answer with 40% more data.
+  Injury-speed paper test: 4 events, 9 priced rows, all 9 negative (-3% to -10%). Too few (kill read at 20 events) but pointing to dead.
+CONTEST: SKIPPED. Scheduled runs cannot attach the private repo deep-edge-research (HTTP 403 from the session's GitHub access). No idea tested, no score change. Same for the weekly GitHub sweep (next due Sunday Dec 27).

@@ -846,3 +846,8 @@ Private college totals study, Dec 23: night-before openers retested with results
 Private NBA totals study (nba/ in the private repo), Dec 23: 1 idea, FAILED at book openers and at 1 PM prices. Tally ~273.
 
 Private college first-half totals study, Dec 23: 2 ideas, both FAILED (full-game bet is better in the same games). Tally ~275.
+
+### Dec 24, 2026 daily run
+0 new ideas (contest skipped: private repo not attached to the scheduled run). Tally stays ~275. Re-reads only, no new variants: step 5b filters, gap_life (n=129, CLV 0.0%), who_moved (13 vs 25, unchanged).
+NOT PURSUED: NHL "visitors must fly on game day after the holiday break". The labor deal bars travel Dec 24-26, but not when Dec 26 is a Saturday, as this year (11 games on Dec 26), so the setup is absent in 2026;
+in other years it is ~10-14 games a season, too few to ever test.
