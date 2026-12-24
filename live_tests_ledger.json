@@ -427,7 +427,9 @@
    "logged_at": "2026-12-24T19:14:41.521Z",
    "status": "OPEN",
    "pnl": 0,
-   "price_note": "no real DraftKings under price (provider Draft Kings); test only"
+   "price_note": "ESPN wrote the book as 'Draft Kings', so the app sent no alert. Price confirmed at DraftKings (-104) at 6:14 PM ET; user told in chat.",
+   "stake_u": 0.5,
+   "bet": true
   }
  ],
  "updated_at": "2026-12-24T22:08:30.637Z",

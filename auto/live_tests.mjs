@@ -46,11 +46,13 @@ async function windAlert(p) {
 // DraftKings line from ESPN's odds feed: current (pre-game) or close (graded)
 async function dkOdds(sp, lg, id) {
   const o = await J(`https://sports.core.api.espn.com/v2/sports/${sp}/leagues/${lg}/events/${id}/competitions/${id}/odds?limit=50`);
-  const items = o?.items || []; const it = items.find((i) => i.provider?.name === 'DraftKings') || items.find((i) => i.provider?.name === 'ESPN BET') || items[0];
+  const items = o?.items || [];
+  // Dec 24 fix: ESPN now also writes the book as 'Draft Kings'; the real DraftKings price was treated as another book and the Dec 24 wind bet got no alert
+  const isDK = (i) => /^draft\s*kings$/i.test(i.provider?.name || ''); const it = items.find(isDK) || items.find((i) => i.provider?.name === 'ESPN BET') || items[0];
   if (!it) return null;
   const pick = (side, k) => { const t = it[side] || {}; return am(t[k]?.moneyLine?.american ?? (k === 'current' ? t.moneyLine : null)); };
   const tot = (k) => { const t = it[k] || {}; return { total: am(t.total?.american ?? t.total?.alternateDisplayValue), over: am(t.over?.american), under: am(t.under?.american) }; };
-  return { provider: it.provider?.name, under_real: am(it.current?.under?.american) ?? am(it.underOdds), ml_home: pick('homeTeamOdds', 'current'), ml_away: pick('awayTeamOdds', 'current'), cur: tot('current'), close: tot('close'),
+  return { provider: isDK(it) ? 'DraftKings' : it.provider?.name, under_real: am(it.current?.under?.american) ?? am(it.underOdds), ml_home: pick('homeTeamOdds', 'current'), ml_away: pick('awayTeamOdds', 'current'), cur: tot('current'), close: tot('close'),
     spread_home: it.spread != null ? Number(it.spread) : null,
     ml_home_close: pick('homeTeamOdds', 'close'), ml_away_close: pick('awayTeamOdds', 'close'), total_now: it.overUnder != null ? Number(it.overUnder) : null, under_odds: am(it.underOdds) };
 }

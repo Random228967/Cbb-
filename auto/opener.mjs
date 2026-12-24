@@ -55,7 +55,7 @@ function gameInfo(ev) {
 // Prefer DraftKings, then ESPN BET. Returns home-side spread + both prices for open / close / current.
 async function lines(id) {
   const j = await getJson(ODDS(id)); const items = (j && j.items) || [];
-  const it = items.find((x) => x.provider?.name === 'DraftKings') || items.find((x) => x.provider?.name === 'ESPN BET') || items.find((x) => x.homeTeamOdds);
+  const it = items.find((x) => /^draft\s*kings$/i.test(x.provider?.name || '')) || items.find((x) => x.provider?.name === 'ESPN BET') || items.find((x) => x.homeTeamOdds);
   if (!it) return null;
   const pick = (k) => {
     const h = it.homeTeamOdds?.[k], a = it.awayTeamOdds?.[k]; if (!h || !a) return null;
@@ -63,7 +63,7 @@ async function lines(id) {
     return { spread: sp, hp: amer(h.spread?.american), ap: amer(a.spread?.american) };
   };
   const cur = pick('current') || (Number.isFinite(Number(it.spread)) ? { spread: Number(it.spread), hp: amer(it.homeTeamOdds?.spreadOdds), ap: amer(it.awayTeamOdds?.spreadOdds) } : null);
-  return { book: it.provider?.name, open: pick('open'), close: pick('close'), current: cur };
+  return { book: /^draft\s*kings$/i.test(it.provider?.name || '') ? 'DraftKings' : it.provider?.name, open: pick('open'), close: pick('close'), current: cur };
 }
 
 // ---------- GitHub contents (or local files when DRY_RUN) ----------
