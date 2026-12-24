@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       mode: { description: 'scan, close or grade', required: true, default: 'scan' }
-      cap: { description: 'one-off props credit cap for today (blank = 35)', required: false, default: '' }
+      cap: { description: 'one-off props credit cap for today (blank = 64)', required: false, default: '' }
       early: { description: '1 = morning preview, looks 18h ahead (rows are not logged as test picks)', required: false, default: '' }
 permissions:
   contents: write
