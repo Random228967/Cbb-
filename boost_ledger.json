@@ -414,10 +414,11 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-24T01:58:50.462Z",
-   "status": "PENDING",
+   "status": "WITHDRAWN",
    "placed": null,
    "result": null,
-   "close": null
+   "close": null,
+   "note": "User skipped it"
   }
  ]
 }
