@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-24T20:42:08.963Z",
+ "updated_at": "2026-12-24T21:39:45.710Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -36,8 +36,8 @@
      "p": 0.6297,
      "ok_to": -191,
      "book": "draftkings",
-     "price": -172,
-     "ev": -0.0042
+     "price": -170,
+     "ev": 0.0002
     }
    ],
    "props": []
@@ -46,15 +46,15 @@
    "games": [
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "San Antonio Spurs to win",
-     "game": "San Antonio Spurs @ New York Knicks",
-     "start": "2026-12-25T17:00:00.000Z",
-     "p": 0.6396,
-     "ok_to": -200,
+     "lg": "NFL",
+     "pick": "Buffalo Bills to win",
+     "game": "Buffalo Bills @ Denver Broncos",
+     "start": "2026-12-25T21:30:00.000Z",
+     "p": 0.6183,
+     "ok_to": -181,
      "book": "fanduel",
-     "price": -198,
-     "ev": -0.0373
+     "price": -168,
+     "ev": -0.0137
     }
    ],
    "props": []
@@ -74,12 +74,12 @@
     },
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "San Antonio Spurs to win",
-     "game": "San Antonio Spurs @ New York Knicks",
-     "start": "2026-12-25T17:00:00.000Z",
-     "p": 0.6396,
-     "ok_to": -200
+     "lg": "NFL",
+     "pick": "Buffalo Bills to win",
+     "game": "Buffalo Bills @ Denver Broncos",
+     "start": "2026-12-25T21:30:00.000Z",
+     "p": 0.6183,
+     "ok_to": -181
     }
    ]
   }
