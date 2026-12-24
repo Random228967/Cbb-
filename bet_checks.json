@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T01:48:35.908Z",
+ "updated_at": "2026-12-24T01:48:38.368Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3895,6 +3895,17 @@
    "game": "Mavericks @ Kings, 10:00 PM",
    "stake": "$25 max",
    "bonus_id": "dkdark30-1223"
+  },
+  "bonus|2026-12-23|dknba50-1223": {
+   "placed_at": "2026-12-24T01:48:36.948Z",
+   "updated_at": "2026-12-24T01:48:36.948Z",
+   "missing_at": null,
+   "selection": "Trail Blazers +18.5 + Blazers-Celtics Over 200.5 + Bucks +19.5",
+   "price": "about +123 or a little lower",
+   "title": "DraftKings NBA 50% SGP(x) Boost: BET, rechecked 5:50 PM",
+   "game": "Blazers @ Celtics 7:40 PM + Wolves @ Bucks 8:10 PM",
+   "stake": "$30 ($50 max)",
+   "bonus_id": "dknba50-1223"
   }
  }
 }
