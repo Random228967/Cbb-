@@ -1,108 +1,50 @@
 {
- "day": "2026-12-23",
- "until": "2026-12-23",
- "note": "All of tonight's bonus picks are placed. FanDuel 50% boost: hold, good through 12/25.",
- "footer": "Kings: skip if the price is worse than -180 or the spread is under +10.5.",
+ "day": "2026-12-24",
+ "until": "2026-12-25",
+ "note": "Prices checked 9:33 AM ET Dec 24. Turn the boost on before placing. FanDuel 25% boost: hold for Sunday, Dec 27.",
+ "footer": "The FanDuel 50% boost runs out about 2 AM ET tonight.",
  "tokens": [
   {
-   "id": "dkdark30-1223",
+   "id": "fd50-1224",
    "order": 1,
-   "title": "DraftKings NBA After Dark 30% Boost",
+   "title": "FanDuel 50% Profit Boost: bet now",
    "status": "open",
    "type": "single",
    "stake": "$25 max",
-   "game": "Mavericks @ Kings, 10:00 PM",
-   "rule": "Use the alternate spread. Take -180 or better.",
+   "game": "San Diego State vs. UNLV, today 7:00 PM",
+   "rule": "Take Over 50.5 at -120 or better. Skip if the total is 51.5 or higher.",
    "legs": [
     {
-     "text": "Sacramento Kings +10.5",
-     "price": "-167",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87796506P1050_1"
+     "text": "SDSU-UNLV Over 50.5",
+     "price": "-110",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.631809545&selectionId=7017916"
     }
    ],
-   "est_odds": "-167, about -128 boosted",
-   "win": "about 61%",
-   "why": "",
-   "steps": [
-    "Turn the 30% boost on before placing."
-   ]
-  },
-  {
-   "id": "dknba50-1223",
-   "order": 2,
-   "title": "DraftKings NBA 50% SGP(x) Boost: BET, rechecked 5:50 PM",
-   "status": "open",
-   "type": "parlay",
-   "stake": "$30 ($50 max)",
-   "game": "Blazers @ Celtics 7:40 PM + Wolves @ Bucks 8:10 PM",
-   "rule": "Pick the 50% SGP(x) option. 3+ legs, +100 or longer. Take only at +105 or better before boost.",
-   "legs": [
-    {
-     "text": "Trail Blazers +18.5",
-     "price": "-284",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87796476P1850_3"
-    },
-    {
-     "text": "Blazers-Celtics Over 200.5",
-     "price": "-516",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87796476O20050_1"
-    },
-    {
-     "text": "Bucks +19.5",
-     "price": "-260",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87796494P1950_1"
-    }
-   ],
-   "est_odds": "about +123 or a little lower",
-   "win": "about 46%",
+   "est_odds": "-110, about +136 boosted",
+   "win": "about 51%",
    "why": "",
    "steps": []
   },
   {
-   "id": "fd10up1-1223",
-   "order": 3,
-   "title": "FanDuel 10 Up token 1",
+   "id": "dk50xmas-1225",
+   "order": 2,
+   "title": "DraftKings Christmas 50% Boost: bet now",
    "status": "open",
    "type": "single",
-   "stake": "$25 max",
-   "game": "Jazz @ Knicks 7:40 PM",
-   "rule": "Moneyline only. Cashes if they lead by 10 at any point or win. Take +240 or better.",
+   "stake": "$20 max",
+   "game": "Nuggets @ Warriors, Fri Dec 25 10:30 PM",
+   "rule": "Moneyline. Take -150 or better. If the slip won't take the boost yet, wait for the Christmas check.",
    "legs": [
     {
-     "text": "Utah Jazz to win",
-     "price": "+270",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636036525&selectionId=237484"
+     "text": "Denver Nuggets to win",
+     "price": "-137",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0ML85841559_3"
     }
    ],
-   "est_odds": "+270",
-   "win": "about 44% to cash",
+   "est_odds": "-137, about +109 boosted",
+   "win": "about 57%",
    "why": "",
-   "steps": [
-    "Turn the Early Win token on before placing."
-   ]
-  },
-  {
-   "id": "fd10up2-1223",
-   "order": 4,
-   "title": "FanDuel 10 Up token 2",
-   "status": "open",
-   "type": "single",
-   "stake": "$25 max",
-   "game": "Bulls @ Heat 7:40 PM",
-   "rule": "Moneyline only. Cashes if they lead by 10 at any point or win. Take +255 or better.",
-   "legs": [
-    {
-     "text": "Chicago Bulls to win",
-     "price": "+285",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636036503&selectionId=237494"
-    }
-   ],
-   "est_odds": "+285",
-   "win": "about 43% to cash",
-   "why": "",
-   "steps": [
-    "Turn the Early Win token on before placing."
-   ]
+   "steps": []
   }
  ]
 }

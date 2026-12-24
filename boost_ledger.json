@@ -419,6 +419,48 @@
    "result": null,
    "close": null,
    "note": "User skipped it"
+  },
+  {
+   "key": "2026-12-24|fd50-1224|SDSU-UNLV Over 50.5",
+   "day": "2026-12-24",
+   "token": "fd50-1224",
+   "title": "FanDuel 50% Profit Boost: bet now",
+   "rule": "Take Over 50.5 at -120 or better. Skip if the total is 51.5 or higher.",
+   "boost": "1224",
+   "legs": [
+    {
+     "text": "SDSU-UNLV Over 50.5",
+     "price": "-110",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.631809545&selectionId=7017916"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-24T14:37:17.597Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
+  },
+  {
+   "key": "2026-12-24|dk50xmas-1225|Denver Nuggets to win",
+   "day": "2026-12-24",
+   "token": "dk50xmas-1225",
+   "title": "DraftKings Christmas 50% Boost: bet now",
+   "rule": "Moneyline. Take -150 or better. If the slip won't take the boost yet, wait for the Christmas check.",
+   "boost": "1225",
+   "legs": [
+    {
+     "text": "Denver Nuggets to win",
+     "price": "-137",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0ML85841559_3"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-24T14:37:17.600Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
   }
  ]
 }
