@@ -7,9 +7,9 @@ const papi = async (p) => { for (let a = 0; a < 4; a++) { const w = lastCall + 3
 const etDay = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(t));
 for (const y of [...new Set([FROM, TO].map((x) => Number(x.slice(0, 4)) - (Number(x.slice(5, 7)) < 6 ? 1 : 0)))]) for (const [t, f] of [['stats_player', `stats_player_week_${y}`], ['snap_counts', `snap_counts_${y}`]]) try { const r = await fetch(`https://github.com/nflverse/nflverse-data/releases/download/${t}/${f}.csv`); console.log(f, r.status); if (r.ok) fs.writeFileSync(`${D}/${f}.csv.gz`, zlib.gzipSync(Buffer.from(await r.arrayBuffer()))); } catch (e) { console.log(f, e.message); }
 const cat = `${D}/catalog.json`, C = fs.existsSync(cat) ? JSON.parse(fs.readFileSync(cat)) : { fx: {} };
-const W = [[/Player Passing Yards/i, 'PY'], [/Player Rushing Yards/i, 'RY'], [/Player Receiving Yards/i, 'CY'], [/Player Receptions/i, 'RC'], [/Player Rush(ing)? Attempts/i, 'RA'], [/Player (Passing|Pass) Attempts/i, 'PA'], [/Player (Passing |Pass )?Completions/i, 'PC']];
-if (!C.mk) { const M = await papi('/markets?sportId=14'); C.mk = {}; const nm = {};
-  for (const m of M || []) { const n = m.marketName || ''; if (m.sportId != null && m.sportId !== 14) continue; if (/^Over Under Player/.test(n)) nm[n + ' / ' + m.period] = (nm[n + ' / ' + m.period] || 0) + 1; if (!/^Over Under Player/.test(n) || m.period !== 'result') continue; const w = W.find(([r]) => r.test(n)); if (!w || /\+|Longest|and|&/i.test(n.replace('Over Under Player', '').replace('Rushing', ''))) continue; C.mk[m.marketId] = [w[1], m.handicap, m.outcomes.find((o) => o.outcomeName === 'Over')?.outcomeId, m.outcomes.find((o) => o.outcomeName === 'Under')?.outcomeId, n]; }
+const W = [[/Player Pass(ing)? Yards/i, 'PY'], [/Player Rush(ing)? Yards/i, 'RY'], [/Player Receiving Yards/i, 'CY'], [/Player Receptions/i, 'RC'], [/Player Rush(ing)? Attempts/i, 'RA'], [/Player (Passing|Pass) Attempts/i, 'PA'], [/Player (Passing |Pass )?Completions/i, 'PC']];
+if (!C.mk || !Object.values(C.mk).some((v) => v[0] === 'PY')) { const M = await papi('/markets?sportId=14'); C.mk = {}; const nm = {};
+  for (const m of M || []) { const n = m.marketName || ''; if (m.sportId != null && m.sportId !== 14) continue; if (/^Over Under Player/.test(n)) nm[n + ' / ' + m.period] = (nm[n + ' / ' + m.period] || 0) + 1; if (!/^Over Under Player/.test(n) || m.period !== 'result') continue; const w = W.find(([r]) => r.test(n)); if (!w || /\+|Longest/i.test(n)) continue; C.mk[m.marketId] = [w[1], m.handicap, m.outcomes.find((o) => o.outcomeName === 'Over')?.outcomeId, m.outcomes.find((o) => o.outcomeName === 'Under')?.outcomeId, n]; }
   console.log('market names', JSON.stringify(nm)); const u = {}; for (const v of Object.values(C.mk)) (u[v[0]] ||= new Set()).add(v[4]); for (const k in u) console.log(k, [...u[k]]); }
 const P = await papi('/participants?sportId=14'); C.names = { ...(C.names || {}), ...Object.fromEntries(Object.entries(P || {}).map(([k, v]) => [k, v])) };
 const days = []; for (let t = Date.parse(FROM + 'T17:00:00Z'); t <= Date.parse(TO + 'T17:00:00Z'); t += 864e5) days.push(new Date(t).toISOString().slice(0, 10));
@@ -18,7 +18,7 @@ fs.writeFileSync(cat, JSON.stringify(C));
 const FX = [...new Map(Object.values(C.fx).flat().map((f) => [f[0], f])).values()].filter((f) => f[5] === 2 && days.includes(etDay(f[1]))).sort((a, b) => (a[1] < b[1] ? 1 : -1)); console.log('finished games', FX.length);
 const HRS = [96, 48, 24, 12, 6, 3, 1.5, 0.75, 0.25, 0.03]; let n = 0, left = 0;
 for (const f of FX) {
-  const file = `${D}/${etDay(f[1])}_${f[0]}.json.gz`; if (fs.existsSync(file)) continue; if (Date.now() > END) { left++; continue; }
+  const file = `${D}/${etDay(f[1])}_${f[0]}.json.gz`; if (fs.existsSync(file) && JSON.parse(zlib.gunzipSync(fs.readFileSync(file))).v === 2) continue; if (Date.now() > END) { left++; continue; }
   const T = HRS.map((h) => Date.parse(f[1]) - h * 36e5), rows = {}, pn = {}; let ok = true;
   for (const bk of ['draftkings,fanduel,fanatics', 'betmgm,caesars,betrivers', 'pinnacle']) {
     const H = await papi(`/historical-odds?fixtureId=${f[0]}&bookmakers=${bk}`); if (H === undefined) { ok = false; break; }
@@ -29,6 +29,6 @@ for (const f of FX) {
   }
   if (!ok) { left++; continue; }
   const names = {}; for (const k of Object.keys(rows)) { const p = k.split('|')[0]; names[p] = pn[p] || C.names[p] || C.names[String(1e12 + Number(p))] || null; }
-  fs.writeFileSync(file, zlib.gzipSync(JSON.stringify({ id: f[0], tip: f[1], home: f[4], away: f[3], hrs: HRS, names, rows }))); n++; console.log(etDay(f[1]), f[3], '-', f[4], Object.keys(rows).length, 'price rows', Object.values(names).filter(Boolean).length + '/' + Object.keys(names).length, 'names');
+  fs.writeFileSync(file, zlib.gzipSync(JSON.stringify({ v: 2, id: f[0], tip: f[1], home: f[4], away: f[3], hrs: HRS, names, rows }))); n++; console.log(etDay(f[1]), f[3], '-', f[4], Object.keys(rows).length, 'price rows', Object.values(names).filter(Boolean).length + '/' + Object.keys(names).length, 'names');
 }
 console.log(`games saved ${n}, still to do ${left}, total ${FX.length}`); fs.writeFileSync('/tmp/left', String(left));
