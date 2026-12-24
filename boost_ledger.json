@@ -653,6 +653,27 @@
    "placed": null,
    "result": null,
    "close": null
+  },
+  {
+   "key": "2026-12-24|fanob-1224|DeVonta Smith 5+ receptions",
+   "day": "2026-12-24",
+   "token": "fanob-1224",
+   "title": "Fanatics Odds Boost: bet before 8:15 PM",
+   "rule": "Take it at +100 only, from Rewards, Fanatics Odds Boosts. Skip it if the boosted price is gone.",
+   "boost": "1224",
+   "legs": [
+    {
+     "text": "DeVonta Smith 5+ receptions",
+     "price": "+100",
+     "link": "https://sportsbook.fanatics.com/"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-24T23:03:56.185Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
   }
  ]
 }
