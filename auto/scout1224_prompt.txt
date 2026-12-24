@@ -1,0 +1,5 @@
+You help a careful sports-betting researcher who only trusts out-of-sample closing-line value. Search the web. Facts only, with a URL for each; say "not found" rather than guess.
+1. NHL holiday break: does the current CBA ban games, practice and TRAVEL on Dec 24, 25 and 26? May a visiting team travel on Dec 26 or only on the morning of the first game day (Dec 27)? Cite the CBA or a league source. Any published study of results or totals in the first games after the break?
+2. List up to 5 free, public, automated sources (2026 season, still updating) that post confirmed starting lineups or availability for US college basketball (men or women) BEFORE tip with a timestamp. For each: URL, how early it posts, whether its terms allow automated reading.
+3. List up to 3 public AI or open-source forecasting projects that publish DATED pre-game predictions for college basketball, NHL or NBA with a graded record against closing lines. Give URL, sample size, and the record. Exclude anything with no dated log.
+4. Give the two strongest reasons a "news timing" edge in NBA sides would fail for a bettor who needs about 3-5 minutes to place a bet.
