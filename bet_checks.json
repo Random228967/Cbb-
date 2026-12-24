@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T01:48:40.926Z",
+ "updated_at": "2026-12-24T01:48:43.471Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3917,6 +3917,17 @@
    "game": "Jazz @ Knicks 7:40 PM",
    "stake": "$25 max",
    "bonus_id": "fd10up1-1223"
+  },
+  "bonus|2026-12-23|fd10up2-1223": {
+   "placed_at": "2026-12-24T01:48:42.636Z",
+   "updated_at": "2026-12-24T01:48:42.636Z",
+   "missing_at": null,
+   "selection": "Chicago Bulls to win",
+   "price": "+285",
+   "title": "FanDuel 10 Up token 2",
+   "game": "Bulls @ Heat 7:40 PM",
+   "stake": "$25 max",
+   "bonus_id": "fd10up2-1223"
   }
  }
 }
