@@ -1,7 +1,3 @@
-// One-off (Dec 24, user request): tonight's football prices, game lines and main props. Never bets.
-const O = process.env.ODDS_API_KEY, BK = 'draftkings,fanduel,pinnacle,betmgm,williamhill_us,betrivers,fanatics,hardrockbet,espnbet,novig', H = 'https://api.the-odds-api.com/v4/sports';
-const J = async (u) => { const r = await fetch(u); return [await r.json(), r.headers.get('x-requests-remaining')]; };
-const G = 'h2h,spreads,totals,alternate_spreads,alternate_totals,team_totals,h2h_h1,spreads_h1,totals_h1', P = ',player_receptions,player_reception_yds,player_rush_yds,player_rush_attempts,player_pass_yds,player_pass_attempts,player_pass_completions,player_pass_tds,player_pass_interceptions';
-for (const [s, x] of [['americanfootball_nfl', G + P], ['americanfootball_ncaaf', G]]) { const [ev] = await J(`${H}/${s}/events?apiKey=${O}&commenceTimeTo=2026-12-25T08:00:00Z`);
-  for (const e of ev) { if (new Date(e.commence_time) < Date.now()) continue; const [g, l] = await J(`${H}/${s}/events/${e.id}/odds?apiKey=${O}&bookmakers=${BK}&oddsFormat=american&markets=${x}`); console.log('LEFT', l, e.away_team, '@', e.home_team, e.commence_time, g.message || '');
-    for (const b of g.bookmakers || []) for (const m of b.markets) for (const o of m.outcomes) console.log('PX ' + JSON.stringify([e.away_team + ' @ ' + e.home_team, m.key, b.key, o.description || '', o.name, o.point ?? null, o.price])); } }
+// One-off (Dec 24, user request): opening total, Texans-Eagles. Free. Never bets.
+const r = await (await fetch('https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/401873140/competitions/401873140/odds?limit=50')).json();
+for (const i of r.items || []) console.log('OO', i.provider?.name, 'open', JSON.stringify(i.open?.total || null), JSON.stringify(i.open?.under || null).slice(0, 200), 'now', i.overUnder, i.underOdds);
