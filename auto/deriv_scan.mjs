@@ -18,7 +18,7 @@ const imp = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100)), dec = (o) => (o 
 const median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
 const etDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
 const norm = (x) => String(x || '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/['’.]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9 ]/g, ' ')
-  .replace(/\buniv\b/g, 'university').replace(/\b(saint|state|st)\b/g, 'st').replace(/\s+/g, ' ').trim();
+  .replace(/\buniv\b/g, 'university').replace(/\b(saint|state|st)\b/g, 'st').replace(/\s+/g, ' ').trim().replace(/^lsu new orleans\b/, 'new orleans');   // Dec 24 fix: ESPN says "LSU New Orleans", the Odds API "New Orleans"
 const hit = (a, b) => { const x = norm(a), y = norm(b); return x.length >= 3 && y.length >= 3 && (x === y || x.startsWith(y + ' ') || y.startsWith(x + ' ')); };
 // Dec 18 fix: network/JSON errors no longer abort the run (credits already spent would go unrecorded and caps re-spent)
 const safeFetch = async (u) => { try { const r = await fetch(u); const rem = r.headers.get('x-requests-remaining'); let j = null; try { j = await r.json(); } catch (e) { /* not JSON */ } return { ok: r.ok, status: r.status, j, rem: rem == null ? null : Number(rem), last: Number(r.headers.get('x-requests-last') || 0) }; } catch (e) { console.log('fetch failed', u.split('?')[0], String(e).slice(0, 80)); return { ok: false, status: 0, j: null, rem: null, last: 0 }; } };

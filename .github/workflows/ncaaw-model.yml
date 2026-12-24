@@ -16,7 +16,7 @@ jobs:
       - run: python3 auto/ncaaw_model.py
       - run: python3 auto/ncaaw_absence.py || true   # Dec 23: star-absence paper test (uses the lines and news just saved; never fails the job)
       - run: |   # Dec 23: free Talisman Red predictions collector, ~4x a day (test-only; never fails the job)
-          if [ "$(date -u +%M)" -lt 30 ] && [ $(( 10#$(date -u +%H) % 6 )) -eq 0 ]; then python3 auto/ncaaw_talisman.py || true; fi
+          python3 auto/ncaaw_talisman.py || true   # Dec 24: the script itself waits 5.5 h between fetches
           cp research/ncaaw/talisman.json /tmp/tr.json 2>/dev/null || true
       - run: |
           git config user.name "ncaaw-model" && git config user.email "actions@users.noreply.github.com"

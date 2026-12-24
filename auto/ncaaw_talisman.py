@@ -4,6 +4,10 @@
 import json, re, os, urllib.request, datetime as dt, html
 OUT = 'research/ncaaw/talisman.json'
 now = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
+if os.path.exists(OUT):   # Dec 24 fix: the workflow calls this every run; fetch only when the last good fetch is 5.5+ h old (the old "minute < 30 of every 6th hour" test missed most slots because GitHub starts jobs late)
+    try: last = json.load(open(OUT)).get('fetched')
+    except Exception: last = None
+    if last and (dt.datetime.now(dt.timezone.utc) - dt.datetime.strptime(last, '%Y-%m-%dT%H:%MZ').replace(tzinfo=dt.timezone.utc)).total_seconds() < 5.5 * 3600: print('talisman: last fetch', last, '-> not due'); raise SystemExit(0)
 try:
     req = urllib.request.Request('https://talismanred.com/ratings/whoops/predictions.shtml', headers={'User-Agent': 'Mozilla/5.0 (research; credit: Talisman Red)'})
     txt = html.unescape(re.sub(r'<[^>]+>', ' ', urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')))
@@ -17,5 +21,6 @@ for m in re.finditer(r'(\d{2}-[A-Z][a-z]{2}-\d{2})\s+(.+?)\s{2,}(.+?)\s{2,}(\d+\
     k = f'{dt.datetime.strptime(d, "%d-%b-%y").strftime("%Y%m%d")}|{a.strip()}|{h.strip()}'
     g = D['games'].setdefault(k, {'first': [now, float(tot), mg]})
     g['last'] = [now, float(tot), mg]; n += 1
+D['fetched'] = now
 json.dump(D, open(OUT, 'w'), separators=(',', ':'))
 print('talisman rows', n, 'stored games', len(D['games']))
