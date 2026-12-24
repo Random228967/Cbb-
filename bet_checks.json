@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T15:32:54.181Z",
+ "updated_at": "2026-12-24T17:30:42.125Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3992,6 +3992,17 @@
    "game": "Packers @ Bears 1:00 PM + Nuggets @ Warriors 10:30 PM, Fri Dec 25",
    "stake": "$20 max",
    "bonus_id": "dk50par-1225"
+  },
+  "bonus|2026-12-24|fan50x3-1224": {
+   "placed_at": "2026-12-24T17:30:40.695Z",
+   "updated_at": "2026-12-24T17:30:40.695Z",
+   "missing_at": null,
+   "selection": "Philadelphia Eagles +12.5 + Texans-Eagles Under 38.5 + Houston Texans team total Under 20.5",
+   "price": "see your slip, +125 or better before the boost",
+   "title": "Fanatics NFL Holiday 50% Boost: bet now",
+   "game": "Texans @ Eagles, today 8:15 PM",
+   "stake": "$5 max",
+   "bonus_id": "fan50x3-1224"
   }
  }
 }
