@@ -1,3 +1,9 @@
-// One-off (Dec 23): FanDuel bet-slip links for the 10 Up picks, 1 Odds API credit. Never bets.
-const r = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/odds?apiKey=${process.env.ODDS_API_KEY}&markets=h2h&bookmakers=fanduel&oddsFormat=american&includeLinks=true&includeSids=true&commenceTimeTo=2026-12-24T09:00:00Z`);
-console.log('LEFT', r.headers.get('x-requests-remaining')); for (const g of await r.json()) for (const b of g.bookmakers) for (const m of b.markets) for (const o of m.outcomes) if (/Jazz|Bulls/.test(o.name)) console.log('LK ' + JSON.stringify([g.commence_time, o.name, o.price, o.link, m.link, b.link, o.sid, m.sid]));
+// One-off (Dec 23, user request): late NBA prices for the DraftKings 30% After Dark boost, ~11 Odds API credits. Never bets.
+import { execSync } from 'node:child_process'; import { createRequire } from 'node:module';
+const O = process.env.ODDS_API_KEY, BK = 'draftkings,fanduel,pinnacle,betmgm,williamhill_us,betrivers,fanatics,hardrockbet,espnbet', H = 'https://api.the-odds-api.com/v4/sports/basketball_nba';
+const pack = (g) => ({ s: 'basketball_nba', t: g.commence_time, h: g.home_team, a: g.away_team, b: Object.fromEntries((g.bookmakers || []).map((b) => [b.key, Object.fromEntries(b.markets.map((m) => [m.key, m.outcomes.map((o) => b.key === 'draftkings' ? [o.name, o.point ?? null, o.price, o.link] : [o.name, o.point ?? null, o.price])]))])) });
+const now = new Date(Date.now() + 5 * 60e3).toISOString().slice(0, 19) + 'Z', q = `apiKey=${O}&bookmakers=${BK}&oddsFormat=american&includeLinks=true`;
+const j = await (await fetch(`${H}/odds?${q}&markets=h2h,spreads,totals&commenceTimeFrom=${now}&commenceTimeTo=2026-12-24T09:00:00Z`)).json(); for (const g of j) console.log('GX ' + JSON.stringify(pack(g)));
+for (const g of j) { const r = await fetch(`${H}/events/${g.id}/odds?${q}&markets=alternate_spreads,alternate_totals`); console.log('AX ' + JSON.stringify(pack(await r.json()))); console.log('LEFT', r.headers.get('x-requests-remaining')); }
+try { execSync('npm install --no-save pdf-parse@1.1.1 --silent'); const pdf = createRequire(process.cwd() + '/x.js')('pdf-parse/lib/pdf-parse.js');
+  for (const t of ['08_45PM', '08_30PM', '08_15PM', '08_00PM', '07_30PM']) { const r = await fetch(`https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_${t}.pdf`); if (!r.ok) continue; console.log('PDF', t); console.log('PDFTEXT_START\n' + (await pdf(Buffer.from(await r.arrayBuffer()))).text + '\nPDFTEXT_END'); break; } } catch (e) { console.log('PDFERR', e.message); }
