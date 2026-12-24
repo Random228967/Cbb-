@@ -404,9 +404,33 @@
    "close_price": -115,
    "clv_ev": -0.045,
    "graded_at": "2026-12-23T08:57:01.940Z"
+  },
+  {
+   "pick_id": "nfl_wind_401873140",
+   "test": "nfl_wind",
+   "sport": "NFL",
+   "event_id": "401873140",
+   "game": "Houston Texans @ Philadelphia Eagles",
+   "commence_time": "2026-12-25T01:15Z",
+   "selection": "Under 35.5",
+   "side": "under",
+   "line": 35.5,
+   "price": -104,
+   "book": "DraftKings",
+   "pin_total": 36,
+   "pin_under_fair_at_pin_line": 0.5069,
+   "pin_under_fair": 0.4894,
+   "wind": 10.3,
+   "gust": 19.7,
+   "temp": 58,
+   "venue": "Lincoln Financial Field",
+   "logged_at": "2026-12-24T19:14:41.521Z",
+   "status": "OPEN",
+   "pnl": 0,
+   "price_note": "no real DraftKings under price (provider Draft Kings); test only"
   }
  ],
- "updated_at": "2026-12-24T16:09:47.646Z",
+ "updated_at": "2026-12-24T19:14:41.919Z",
  "wind_obs": {
   "401873127": {
    "game": "Atlanta Falcons @ Washington Commanders",
@@ -639,6 +663,22 @@
    },
    "final_total": 43,
    "dk_close_total": 37.5
+  },
+  "401873140": {
+   "game": "Houston Texans @ Philadelphia Eagles",
+   "commence_time": "2026-12-25T01:15Z",
+   "venue": "Lincoln Financial Field",
+   "lat": 39.95238,
+   "lon": -75.16362,
+   "fc": [
+    {
+     "at": "2026-12-24T19:14:41.300Z",
+     "wind": 10.3,
+     "gust": 19.7,
+     "temp": 58,
+     "dk_total": null
+    }
+   ]
   }
  }
 }
