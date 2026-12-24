@@ -1,7 +1,7 @@
 {
  "day": "2026-12-24",
  "until": "2026-12-25",
- "note": "Prices checked 9:33 AM ET Dec 24. Turn the boost on before placing. FanDuel 25% boost: hold for Sunday, Dec 27.",
+ "note": "Turn the boost on before placing. Fanatics prices checked 12:10 PM ET Dec 24. FanDuel 25% boost: hold for Sunday, Dec 27.",
  "footer": "The FanDuel 50% boost runs out about 2 AM ET tonight.",
  "tokens": [
   {
@@ -48,6 +48,32 @@
    ],
    "est_odds": "about +173, +259 boosted",
    "win": "about 36%",
+   "why": "",
+   "steps": []
+  },
+  {
+   "id": "fan50-1224",
+   "order": 3,
+   "title": "Fanatics NFL Holiday 50% Boost: bet now",
+   "status": "open",
+   "type": "parlay",
+   "stake": "$5 max",
+   "game": "Texans @ Eagles, today 8:15 PM",
+   "rule": "Same Game Parlay. Opt in and turn the boost on. Take +125 or better before the boost, skip if lower. If it needs 3 legs: Eagles +12.5, Under 38.5, Texans team total Under 20.5, also +125 or better.",
+   "legs": [
+    {
+     "text": "Philadelphia Eagles +12.5",
+     "price": "-250",
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22825909727%22%2C%22selectionId%22%3A%222028748976%22%7D%5D%7D"
+    },
+    {
+     "text": "Texans-Eagles Under 36.5",
+     "price": "-135",
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22825909938%22%2C%22selectionId%22%3A%222028749404%22%7D%5D%7D"
+    }
+   ],
+   "est_odds": "about +144, about +216 boosted",
+   "win": "about 37%",
    "why": "",
    "steps": []
   }

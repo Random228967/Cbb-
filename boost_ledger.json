@@ -488,6 +488,32 @@
    "placed": null,
    "result": null,
    "close": null
+  },
+  {
+   "key": "2026-12-24|fan50-1224|Philadelphia Eagles +12.5|Texans-Eagles Under 36.5",
+   "day": "2026-12-24",
+   "token": "fan50-1224",
+   "title": "Fanatics NFL Holiday 50% Boost: bet now",
+   "rule": "Same Game Parlay. Opt in and turn the boost on. Take +125 or better before the boost, skip if lower. If it needs 3 legs: Eagles +12.5, Under 38.5, Texans team total Under 20.5, also +125 or better.",
+   "boost": "1224",
+   "legs": [
+    {
+     "text": "Philadelphia Eagles +12.5",
+     "price": "-250",
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22825909727%22%2C%22selectionId%22%3A%222028748976%22%7D%5D%7D"
+    },
+    {
+     "text": "Texans-Eagles Under 36.5",
+     "price": "-135",
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22825909938%22%2C%22selectionId%22%3A%222028749404%22%7D%5D%7D"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-24T17:12:08.392Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
   }
  ]
 }
