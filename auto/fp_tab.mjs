@@ -20,7 +20,9 @@ const MINE = ['draftkings', 'fanduel', 'fanatics'];
 const BNAME = { draftkings: 'DraftKings', fanduel: 'FanDuel', fanatics: 'Fanatics', betmgm: 'BetMGM', williamhill_us: 'Caesars', betrivers: 'BetRivers', espnbet: 'ESPN Bet' };
 // market -> [FantasyPros field, ESPN box label, variance factor (stat variance ~ k x mean)]
 const MK = { player_points: ['points', 'PTS', 2.2], player_rebounds: ['rebounds', 'REB', 1.3], player_assists: ['assists', 'AST', 1.4], player_threes: ['three_points_made', '3PT', 1.3] };
-const LOG_EDGE = 0.10, LOG_GAP = 0.20, LOG_MIN = 20, LOG_PER_DAY = 15, DAY_CAP = Number(env.FP_DAY_CAP || 35), FLOOR = 3000;
+const LOG_EDGE = 0.10, LOG_GAP = 0.20, LOG_MIN = 20, LOG_PER_DAY = 15, DAY_CAP = Number(env.FP_DAY_CAP || 64), BASE_CAP = 35, FLOOR = 3000;   // Dec 23 (user: "increase the limit to not miss games"): 35 -> 64 = 16 games, a full night. See moreOk
+// Games past the old 35-credit cap are bought only while the balance leaves 40 credits a day for the live bet checks until the reset on the 1st.
+const daysToReset = () => { const d = new Date(), n = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); return Math.max(1, Math.ceil((n - d) / 864e5)); }, moreOk = (used, left) => used + 4 <= BASE_CAP || (left != null && left > FLOOR + 40 * daysToReset());
 // NFL: position -> prop market; market -> [ESPN box group, ESPN label]
 const NFL_POS = { QB: 'player_pass_yds', RB: 'player_rush_yds', WR: 'player_reception_yds', TE: 'player_reception_yds' };
 const NFL_MKT = { player_pass_yds: ['passing', 'YDS', 'Pass yds'], player_rush_yds: ['rushing', 'YDS', 'Rush yds'], player_reception_yds: ['receiving', 'YDS', 'Rec yds'] };
@@ -133,16 +135,18 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     for (const d of Object.keys(led.credits_ref)) if (d < day) delete led.credits_ref[d];
     // Dec 18: from 5 PM ET, games with 'wait' rows can be re-priced from their own allowance even when the other caps are used up
     const LATE_CAP = Number(env.FP_LATE_CAP || 20); led.credits_late = led.credits_late || {}; for (const d of Object.keys(led.credits_late)) if (d < day) delete led.credits_late[d]; led.credits_late[day] ||= 0;
+    const etMinOf = (t) => { const [h, m] = new Date(t).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', hour: '2-digit', minute: '2-digit' }).split(':').map(Number); return h * 60 + m; };
     const waitGames = new Set(prior.filter((r) => r.bet_state === 'wait' || r.bet_state === 'now').map((r) => r.event_id));
     for (const g of games) {
       const isRef = !EARLY && done.includes(g.id) && refreshedKeep.has(g.id) && Date.now() - (led.fp_refreshed[g.id] || 0) > 20 * 60e3;
       if ((done.includes(g.id) && !isRef) || (EARLY && earlyDone.includes(g.id))) continue;
       let useLate = false;
       if (isRef && LATE && waitGames.has(g.id) && led.credits_ref[day] + 3 > REF_CAP) {   // Dec 18: late re-check allowance
-        if (led.credits_late[day] + refreshedKeep.get(g.id).mks.size > LATE_CAP || (left != null && left < FLOOR)) { console.log('fp: late re-check budget stop'); continue; }
+        const lateTip = etMinOf(g.commence_time) >= 1245;   // Dec 23: 12 more re-check credits held for games tipping 8:45 PM ET or later
+        if (led.credits_late[day] + refreshedKeep.get(g.id).mks.size > LATE_CAP + (lateTip ? 12 : 0) || (left != null && left < FLOOR)) { console.log('fp: late re-check budget stop'); continue; }
         useLate = true;
       } else if (isRef) { if (led.credits_ref[day] + 3 > REF_CAP || (left != null && left < FLOOR)) { console.log('fp: refresh budget stop'); continue; } }
-      else if (led.credits[day] + 4 > DAY_CAP || (left != null && left < FLOOR)) { console.log('fp: props budget stop'); break; }
+      else if (led.credits[day] + 4 > DAY_CAP || (left != null && left < FLOOR) || !moreOk(led.credits[day], left)) { console.log('fp: props budget stop'); break; }
       const mkWanted = isRef ? [...refreshedKeep.get(g.id).mks] : Object.keys(MK);
       const r = await safeFetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events/${g.id}/odds?apiKey=${OAK}&bookmakers=${BOOKS}&markets=${mkWanted.join(',')}&oddsFormat=american&includeLinks=true&includeSids=true`);   // links: no extra credits (Dec 15, for the app's Make bet button)
       if (r.rem != null) left = r.rem; (useLate ? led.credits_late : isRef ? led.credits_ref : led.credits)[day] += r.last;

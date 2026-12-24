@@ -12,6 +12,7 @@ on:
     - cron: '15 22 * * *'   # Dec 20: ~5:15 PM ET, catches the 6:10 PM tips' injury updates
     - cron: '40 22 * * *'   # ~5:40 PM ET (before the 7 PM tips)
     - cron: '35 23 * * *'   # Dec 18: ~6:35 PM ET closing lines (MODE=close: NBA games tipping within 75 min with open picks)
+    - cron: '55 0 * * *'    # Dec 23 (user yes): 7:55 PM EST, usually starts about 8:30 PM: last bet scan, for the 9 PM and later tips
     - cron: '35 2 * * *'    # Dec 18: ~9:35 PM ET closing lines (late tips)
     - cron: '50 3 * * *'    # ~10:50 PM ET grade (early games final)
     - cron: '30 5 * * *'    # ~12:30 AM ET grade
