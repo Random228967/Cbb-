@@ -1,20 +1,10 @@
-import fs from 'node:fs';
-const K = process.env.GEMINI_API_KEY, B = 'https://generativelanguage.googleapis.com/v1beta';
-const cfg = JSON.parse(fs.readFileSync('auto/committee_1223.json', 'utf8')); const wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
-const ms = ((await (await fetch(`${B}/models?pageSize=200&key=${K}`)).json()).models || []).map((m) => m.name.replace('models/', ''));
-const v = (m) => parseFloat(m.split('-')[1]) || 0, flash = ms.filter((m) => /^gemini-[\d.]+-flash(-preview)?$/.test(m)).sort((a, b) => v(b) - v(a)), pro = ms.filter((m) => /^gemini-[\d.]+-pro(-preview)?$/.test(m)).sort((a, b) => v(b) - v(a));
-const order = [...pro.slice(0, 1), ...flash.slice(0, 3)]; console.log('MODELS', order.join(', ')); const dead = new Set();
-async function ask(name, prompt, search) {
-  for (const model of order) { if (dead.has(model)) continue;
-    for (let i = 0; i < 2; i++) {
-      const body = { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.4, maxOutputTokens: 12000 } }; if (search) body.tools = [{ google_search: {} }];
-      let r, t; try { r = await fetch(`${B}/models/${model}:generateContent?key=${K}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(110000) }); t = await r.text(); } catch (e) { console.log('ERR', name, model, e.name); break; }
-      if (r.status === 429 || r.status === 503) { console.log('BUSY', name, model, r.status); if (i) { if (r.status === 429) dead.add(model); } else await wait(12); continue; }
-      if (!r.ok) { console.log('HTTP', name, model, r.status, t.slice(0, 160)); dead.add(model); break; }
-      const c = JSON.parse(t).candidates?.[0], x = (c?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('').trim(); if (!x) { console.log('EMPTY', name, model, c?.finishReason); continue; }
-      const s = c?.groundingMetadata?.groundingChunks || [];
-      console.log(`=== ${name} | ${model} | search ${!!search} | sources ${s.length}: ${s.slice(0, 8).map((q) => q.web?.title).join(', ')}\n${x}\n=== END ${name}`); return x;
-    } } console.log('NOANSWER', name); return null;
-}
-const all = await Promise.all(cfg.judges.map(async (j, i) => { await wait(i * 4); return [j.name, await ask(j.name, cfg.context + '\n\nYOUR JOB: ' + j.job, j.search)]; }));
-await ask('CHAIR', cfg.context + '\n\nCOMMITTEE REPORTS:\n' + all.filter((x) => x[1]).map(([n, x]) => `--- ${n}\n${x}`).join('\n') + '\n\nYOUR JOB: ' + cfg.chair, false);
+// One-off (Dec 24, user request): prices for the FanDuel and DraftKings boosts, today and Christmas. ~9 credits plus alternates for football. Never bets.
+const O = process.env.ODDS_API_KEY, BK = 'draftkings,fanduel,pinnacle,betmgm,williamhill_us,betrivers,fanatics,hardrockbet,espnbet', H = 'https://api.the-odds-api.com/v4/sports';
+const J = async (u) => { try { const r = await fetch(u, { signal: AbortSignal.timeout(25000) }); return [await r.json(), r.headers.get('x-requests-remaining')]; } catch (e) { return [null, e.message]; } };
+const pack = (g, s) => ({ s, t: g.commence_time, h: g.home_team, a: g.away_team, b: Object.fromEntries((g.bookmakers || []).map((b) => [b.key, Object.fromEntries(b.markets.map((m) => [m.key, m.outcomes.map((o) => /fanduel|draftkings/.test(b.key) ? [o.name, o.point ?? null, o.price, o.link] : [o.name, o.point ?? null, o.price])]))])) });
+const q = `apiKey=${O}&bookmakers=${BK}&oddsFormat=american&includeLinks=true`;
+for (const s of ['americanfootball_nfl', 'americanfootball_ncaaf', 'basketball_nba']) { const [j, l] = await J(`${H}/${s}/odds?${q}&markets=h2h,spreads,totals&commenceTimeTo=2026-12-26T05:30:00Z`); console.log('LEFT', s, l); for (const g of Array.isArray(j) ? j : []) { console.log('GX ' + JSON.stringify(pack(g, s))); if (s !== 'basketball_nba' && g.commence_time < '2026-12-25T08') { const [e, m] = await J(`${H}/${s}/events/${g.id}/odds?${q}&markets=alternate_spreads,alternate_totals`); if (e) console.log('AX ' + JSON.stringify(pack(e, s))); console.log('LEFT', m); } } }
+const E = 'https://site.api.espn.com/apis/site/v2/sports';
+for (const l of ['football/nfl', 'basketball/nba']) { const [j] = await J(`${E}/${l}/injuries`); for (const t of j?.injuries || []) for (const p of t.injuries || []) if (!/Injured Reserve/i.test(p.status)) console.log('II', l.split('/')[1], '|', t.displayName, '|', p.athlete?.displayName, p.athlete?.position?.abbreviation, '|', p.status, '|', (p.shortComment || '').slice(0, 170)); }
+for (const [n, la, lo, t] of [['HOU@PHI', 39.9, -75.17, '2026-12-25T01'], ['NMBowl Albuquerque', 35.07, -106.63, '2026-12-24T19'], ['Hawaii Bowl Honolulu', 21.29, -157.82, '2026-12-25T00'], ['GB@CHI', 41.86, -87.62, '2026-12-25T18'], ['DEN', 39.74, -105.02, '2026-12-25T21']]) { const [j] = await J(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&hourly=temperature_2m,precipitation,wind_speed_10m,wind_gusts_10m&wind_speed_unit=mph&temperature_unit=fahrenheit&timezone=UTC&forecast_days=3`); const i = j?.hourly?.time?.findIndex((x) => x.startsWith(t)); if (i >= 0) console.log('WX', n, [0, 1, 2, 3].map((k) => `${j.hourly.temperature_2m[i + k]}F w${j.hourly.wind_speed_10m[i + k]} g${j.hourly.wind_gusts_10m[i + k]} p${j.hourly.precipitation[i + k]}`).join(' ; ')); }
+for (const d of ['20261223']) { const [j] = await J(`${E}/basketball/nba/scoreboard?dates=${d}&limit=50`); for (const e of j?.events || []) console.log('SC', e.shortName, e.status?.type?.shortDetail, e.competitions[0].competitors.map((c) => c.team.abbreviation + ' ' + c.score).join(' ')); }
