@@ -457,6 +457,33 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-24T14:37:17.600Z",
+   "status": "WITHDRAWN",
+   "placed": null,
+   "result": null,
+   "close": null,
+   "note": "Replaced by a two-leg parlay before he bet"
+  },
+  {
+   "key": "2026-12-24|dk50par-1225|Chicago Bears to win|Denver Nuggets to win",
+   "day": "2026-12-24",
+   "token": "dk50par-1225",
+   "title": "DraftKings Christmas 50% Boost: bet now",
+   "rule": "Two-leg parlay, both moneylines. Take +155 or better before the boost. If the slip won't take the boost yet, wait for the Christmas check.",
+   "boost": "1225",
+   "legs": [
+    {
+     "text": "Chicago Bears to win",
+     "price": "-173",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0ML84695452_1"
+    },
+    {
+     "text": "Denver Nuggets to win",
+     "price": "-137",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0ML85841559_3"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-24T14:41:24.088Z",
    "status": "PENDING",
    "placed": null,
    "result": null,

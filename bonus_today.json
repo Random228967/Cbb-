@@ -26,23 +26,28 @@
    "steps": []
   },
   {
-   "id": "dk50xmas-1225",
+   "id": "dk50par-1225",
    "order": 2,
    "title": "DraftKings Christmas 50% Boost: bet now",
    "status": "open",
-   "type": "single",
+   "type": "parlay",
    "stake": "$20 max",
-   "game": "Nuggets @ Warriors, Fri Dec 25 10:30 PM",
-   "rule": "Moneyline. Take -150 or better. If the slip won't take the boost yet, wait for the Christmas check.",
+   "game": "Packers @ Bears 1:00 PM + Nuggets @ Warriors 10:30 PM, Fri Dec 25",
+   "rule": "Two-leg parlay, both moneylines. Take +155 or better before the boost. If the slip won't take the boost yet, wait for the Christmas check.",
    "legs": [
+    {
+     "text": "Chicago Bears to win",
+     "price": "-173",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0ML84695452_1"
+    },
     {
      "text": "Denver Nuggets to win",
      "price": "-137",
      "link": "https://sportsbook.draftkings.com/?outcomes=0ML85841559_3"
     }
    ],
-   "est_odds": "-137, about +109 boosted",
-   "win": "about 57%",
+   "est_odds": "about +173, +259 boosted",
+   "win": "about 36%",
    "why": "",
    "steps": []
   }
