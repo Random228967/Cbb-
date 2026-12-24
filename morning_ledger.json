@@ -4,9 +4,9 @@
  "picks": [],
  "credits": {},
  "today": {
-  "day": "20261223",
+  "day": "20261224",
   "checks": 0,
-  "numbers": 8
+  "numbers": null
  },
  "record": {
   "w": 0,
@@ -18,5 +18,5 @@
   "hi": null,
   "stop": false
  },
- "updated_at": "2026-12-23T19:50:33.996Z"
+ "updated_at": "2026-12-24T05:33:33.108Z"
 }
