@@ -1,12 +1,35 @@
 {
  "day": "2026-12-23",
  "until": "2026-12-23",
- "note": "NBA parlay rechecked 5:50 PM ET. 10 Up prices checked 6:50 PM ET. Turn each bonus on before placing. FanDuel 50% boost: hold, good through 12/25.",
- "footer": "NBA parlay: skip if DraftKings shows less than +105 before the boost.",
+ "note": "After Dark price checked 8:39 PM ET. Turn the boost on before placing. Earlier picks below have started. FanDuel 50% boost: hold, good through 12/25.",
+ "footer": "Kings: skip if the price is worse than -180 or the spread is under +10.5.",
  "tokens": [
   {
-   "id": "dknba50-1223",
+   "id": "dkdark30-1223",
    "order": 1,
+   "title": "DraftKings NBA After Dark 30% Boost",
+   "status": "open",
+   "type": "single",
+   "stake": "$25 max",
+   "game": "Mavericks @ Kings, 10:00 PM",
+   "rule": "Use the alternate spread. Take -180 or better.",
+   "legs": [
+    {
+     "text": "Sacramento Kings +10.5",
+     "price": "-167",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87796506P1050_1"
+    }
+   ],
+   "est_odds": "-167, about -128 boosted",
+   "win": "about 61%",
+   "why": "",
+   "steps": [
+    "Turn the 30% boost on before placing."
+   ]
+  },
+  {
+   "id": "dknba50-1223",
+   "order": 2,
    "title": "DraftKings NBA 50% SGP(x) Boost: BET, rechecked 5:50 PM",
    "status": "open",
    "type": "parlay",
@@ -37,7 +60,7 @@
   },
   {
    "id": "fd10up1-1223",
-   "order": 2,
+   "order": 3,
    "title": "FanDuel 10 Up token 1",
    "status": "open",
    "type": "single",
@@ -60,7 +83,7 @@
   },
   {
    "id": "fd10up2-1223",
-   "order": 3,
+   "order": 4,
    "title": "FanDuel 10 Up token 2",
    "status": "open",
    "type": "single",

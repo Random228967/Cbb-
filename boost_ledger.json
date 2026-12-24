@@ -366,6 +366,27 @@
    "result": null,
    "close": null,
    "note": "User said placed, 6:53 PM ET Dec 23. $25 max; final odds and stake to be confirmed from his video"
+  },
+  {
+   "key": "2026-12-23|dkdark30-1223|Sacramento Kings +10.5",
+   "day": "2026-12-23",
+   "token": "dkdark30-1223",
+   "title": "DraftKings NBA After Dark 30% Boost",
+   "rule": "Use the alternate spread. Take -180 or better.",
+   "boost": "1223",
+   "legs": [
+    {
+     "text": "Sacramento Kings +10.5",
+     "price": "-167",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87796506P1050_1"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-24T01:42:11.649Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
   }
  ]
 }
