@@ -510,8 +510,8 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-24T17:12:08.392Z",
-   "status": "PENDING",
-   "placed": null,
+   "status": "WITHDRAWN",
+   "placed": false,
    "result": null,
    "close": null
   },
@@ -541,8 +541,8 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-24T17:29:39.342Z",
-   "status": "PENDING",
-   "placed": null,
+   "status": "WITHDRAWN",
+   "placed": false,
    "result": null,
    "close": null
   },

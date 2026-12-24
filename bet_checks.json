@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T17:30:42.125Z",
+ "updated_at": "2026-12-24T17:41:04.000Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3994,8 +3994,8 @@
    "bonus_id": "dk50par-1225"
   },
   "bonus|2026-12-24|fan50x3-1224": {
-   "placed_at": "2026-12-24T17:30:40.695Z",
-   "updated_at": "2026-12-24T17:30:40.695Z",
+   "placed_at": null,
+   "updated_at": "2026-12-24T17:41:04.000Z",
    "missing_at": null,
    "selection": "Philadelphia Eagles +12.5 + Texans-Eagles Under 38.5 + Houston Texans team total Under 20.5",
    "price": "see your slip, +125 or better before the boost",
