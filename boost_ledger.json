@@ -319,7 +319,7 @@
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-23T22:07:19.851Z",
    "status": "PENDING",
-   "placed": null,
+   "placed": true,
    "result": null,
    "close": null
   },
@@ -383,6 +383,37 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-24T01:42:11.649Z",
+   "status": "PENDING",
+   "placed": true,
+   "result": null,
+   "close": null
+  },
+  {
+   "key": "2026-12-23|fdsgp30-1223|Mavericks-Kings Under 241.5|Lakers +4.5|Warriors +5.5",
+   "day": "2026-12-23",
+   "token": "fdsgp30-1223",
+   "title": "FanDuel NBA 30% Parlay Boost",
+   "rule": "3+ legs, +100 or longer. Take +125 or better before the boost. Skip if Stephen Curry is ruled out before you bet.",
+   "boost": "1223",
+   "legs": [
+    {
+     "text": "Mavericks-Kings Under 241.5",
+     "price": "-460",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636471721&selectionId=7747629"
+    },
+    {
+     "text": "Lakers +4.5",
+     "price": "-225",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636472081&selectionId=1441497"
+    },
+    {
+     "text": "Warriors +5.5",
+     "price": "-310",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636472205&selectionId=7889131"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-24T01:58:50.462Z",
    "status": "PENDING",
    "placed": null,
    "result": null,

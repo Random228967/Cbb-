@@ -1,12 +1,45 @@
 {
  "day": "2026-12-23",
  "until": "2026-12-23",
- "note": "After Dark price checked 8:39 PM ET. Turn the boost on before placing. Earlier picks below have started. FanDuel 50% boost: hold, good through 12/25.",
+ "note": "FanDuel parlay prices checked 8:55 PM ET. Turn the boost on before placing. FanDuel 50% boost: hold, good through 12/25.",
  "footer": "Kings: skip if the price is worse than -180 or the spread is under +10.5.",
  "tokens": [
   {
-   "id": "dkdark30-1223",
+   "id": "fdsgp30-1223",
    "order": 1,
+   "title": "FanDuel NBA 30% Parlay Boost",
+   "status": "open",
+   "type": "parlay",
+   "stake": "$10 max",
+   "game": "Three late games, first tip 10:00 PM",
+   "rule": "3+ legs, +100 or longer. Take +125 or better before the boost. Skip if Stephen Curry is ruled out before you bet.",
+   "legs": [
+    {
+     "text": "Mavericks-Kings Under 241.5",
+     "price": "-460",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636471721&selectionId=7747629"
+    },
+    {
+     "text": "Lakers +4.5",
+     "price": "-225",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636472081&selectionId=1441497"
+    },
+    {
+     "text": "Warriors +5.5",
+     "price": "-310",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636472205&selectionId=7889131"
+    }
+   ],
+   "est_odds": "+133, about +173 boosted",
+   "win": "about 40%",
+   "why": "",
+   "steps": [
+    "Claim the token, add all three legs, then turn the boost on."
+   ]
+  },
+  {
+   "id": "dkdark30-1223",
+   "order": 2,
    "title": "DraftKings NBA After Dark 30% Boost",
    "status": "open",
    "type": "single",
@@ -29,7 +62,7 @@
   },
   {
    "id": "dknba50-1223",
-   "order": 2,
+   "order": 3,
    "title": "DraftKings NBA 50% SGP(x) Boost: BET, rechecked 5:50 PM",
    "status": "open",
    "type": "parlay",
@@ -60,7 +93,7 @@
   },
   {
    "id": "fd10up1-1223",
-   "order": 3,
+   "order": 4,
    "title": "FanDuel 10 Up token 1",
    "status": "open",
    "type": "single",
@@ -83,7 +116,7 @@
   },
   {
    "id": "fd10up2-1223",
-   "order": 4,
+   "order": 5,
    "title": "FanDuel 10 Up token 2",
    "status": "open",
    "type": "single",
