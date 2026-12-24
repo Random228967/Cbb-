@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-24T21:39:45.710Z",
+ "updated_at": "2026-12-24T22:45:20.896Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -29,6 +29,18 @@
    "games": [
     {
      "kind": "game",
+     "lg": "NBA",
+     "pick": "Los Angeles Lakers to win",
+     "game": "Philadelphia 76ers @ Los Angeles Lakers",
+     "start": "2026-12-25T22:00:00.000Z",
+     "p": 0.5957,
+     "ok_to": -164,
+     "book": "draftkings",
+     "price": -149,
+     "ev": -0.0045
+    },
+    {
+     "kind": "game",
      "lg": "NFL",
      "pick": "Chicago Bears to win",
      "game": "Green Bay Packers @ Chicago Bears",
@@ -36,14 +48,26 @@
      "p": 0.6297,
      "ok_to": -191,
      "book": "draftkings",
-     "price": -170,
-     "ev": 0.0002
+     "price": -173,
+     "ev": -0.0063
     }
    ],
    "props": []
   },
   "fanduel": {
    "games": [
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "San Antonio Spurs to win",
+     "game": "San Antonio Spurs @ New York Knicks",
+     "start": "2026-12-25T17:00:00.000Z",
+     "p": 0.6601,
+     "ok_to": -220,
+     "book": "fanduel",
+     "price": -200,
+     "ev": -0.0098
+    },
     {
      "kind": "game",
      "lg": "NFL",
@@ -65,6 +89,15 @@
    "any": [
     {
      "kind": "game",
+     "lg": "NBA",
+     "pick": "Los Angeles Lakers to win",
+     "game": "Philadelphia 76ers @ Los Angeles Lakers",
+     "start": "2026-12-25T22:00:00.000Z",
+     "p": 0.5957,
+     "ok_to": -164
+    },
+    {
+     "kind": "game",
      "lg": "NFL",
      "pick": "Chicago Bears to win",
      "game": "Green Bay Packers @ Chicago Bears",
@@ -74,12 +107,12 @@
     },
     {
      "kind": "game",
-     "lg": "NFL",
-     "pick": "Buffalo Bills to win",
-     "game": "Buffalo Bills @ Denver Broncos",
-     "start": "2026-12-25T21:30:00.000Z",
-     "p": 0.6183,
-     "ok_to": -181
+     "lg": "NBA",
+     "pick": "San Antonio Spurs to win",
+     "game": "San Antonio Spurs @ New York Knicks",
+     "start": "2026-12-25T17:00:00.000Z",
+     "p": 0.6601,
+     "ok_to": -220
     }
    ]
   }
