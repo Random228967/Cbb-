@@ -1,7 +1,3 @@
-// one-off: OddsPapi player id -> name for the NFL prop study (research only)
-const K = process.env.ODDSPAPI_KEY, sl = (ms) => new Promise((r) => setTimeout(r, ms)), g = async (p) => { await sl(3300); const r = await fetch(`https://api.oddspapi.io/v4${p}&apiKey=${encodeURIComponent(K)}`, { signal: AbortSignal.timeout(90000) }); console.log(p.slice(0, 90), 'HTTP', r.status); return r.ok ? r.json() : null; };
-const P = await g('/players?sportId=14'), k = Object.keys(P || {}); console.log('SHAPE', Array.isArray(P), k.length, JSON.stringify(P).slice(0, 500));
-const N = {}; if (k.length < 3000) { const F = (await g('/fixtures?sportId=14&tournamentId=31&from=2026-12-24&to=2026-12-30')).filter((f) => f.statusId === 0 && f.hasOdds); console.log('games', F.length);
-  for (const f of F.slice(0, 17)) { const o = await g(`/odds?fixtureId=${f.fixtureId}`); for (const b of Object.values(o?.bookmakerOdds || {})) for (const m of Object.values(b.markets || {})) for (const oc of Object.values(m.outcomes || {})) for (const [pid, q] of Object.entries(oc.players || {})) if (pid !== '0' && q.playerName) N[pid] = q.playerName; } }
-else for (const [i, v] of Object.entries(P)) N[v?.playerId ?? i] = typeof v === 'string' ? v : v?.playerName || v?.name;
-const E = Object.entries(N); console.log('NAMES', E.length); for (let i = 0; i < E.length; i += 60) console.log('NN ' + JSON.stringify(E.slice(i, i + 60)));
+// one-off: full OddsPapi NFL player list (id -> name), one request (research only)
+const K = process.env.ODDSPAPI_KEY; const r = await fetch(`https://api.oddspapi.io/v4/players?sportId=14&apiKey=${encodeURIComponent(K)}`, { signal: AbortSignal.timeout(90000) }); console.log('HTTP', r.status); const P = await r.json(), N = {};
+for (const t of Object.values(P.participants || {})) for (const p of t.players || []) N[p.playerId] = p.playerName; const E = Object.entries(N); console.log('NAMES', E.length); for (let i = 0; i < E.length; i += 80) console.log('NN ' + JSON.stringify(E.slice(i, i + 80)));
