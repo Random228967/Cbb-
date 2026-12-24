@@ -1,6 +1,6 @@
 # Paper tests
 
-Updates itself. Last update 2026-12-23T23:17Z. No test here places a bet. Contest ideas are private and not listed.
+Updates itself. Last update 2026-12-24T03:29Z. No test here places a bet. Contest ideas are private and not listed.
 
 ## Running
 
@@ -14,7 +14,7 @@ Updates itself. Last update 2026-12-23T23:17Z. No test here places a bet. Contes
 - **NBA opening totals** (since Dec 23): College totals method on NBA first lines. Past test: 133-115, no proven edge. No results yet. 0 of 100 graded.
 - **NBA teammate props after an injury** (since Dec): Props right after a rotation player is ruled out. 4 of 20 injuries; props 4-11.
 - **Off-market NBA props** (since Dec): Props priced far from the other books (8%+ edge). No results yet. 0 of 100 graded.
-- **Caesars and BetRivers prices** (since Dec): Would our rule find better prices there. 112-136.
+- **Caesars and BetRivers prices** (since Dec): Would our rule find better prices there. 113-136.
 
 ## Real money, still being judged
 
