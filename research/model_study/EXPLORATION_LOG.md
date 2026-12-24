@@ -860,3 +860,8 @@ Player must have played a snap (otherwise void); played with no stat = 0. Nothin
 - N2: running backs' receiving-yards Unders. N3: receiving-yards Unders with a line of 19.5 or less.
 PASS = ROI 90% range (by game) above 0 AND 100+ bets AND average value vs the no-vig median of the other books at the last pre-kickoff look, same line, above 0. N2/N3 are second looks: judged at a 95% range.
 Context, not rules: each stat, position, book, week half, ROI of the mirror Overs, how often Unders beat the no-vig price (is the market biased at all?). Even a pass is only a paper-test proposal for 2027. Injuries: only what is in the price. Tally +3.
+RESULT (Dec 24): N1, N2, N3 ALL FAIL. 224 games, weeks 1-15, 356 players, price 3 h before kickoff at the best of DK/FD/Fanatics.
+- N1 all Unders 2686-2639 (50.4%), avg 1.921, ROI -3.5% [-6.2,-0.8]; value vs the other books' no-vig close -4.7% [-4.8,-4.6] (n=2,904). N2 RB rec yds 314-286, -1.3% [95%: -7.6,+5.7], value -4.9%. N3 lines <=19.5 534-499, -2.7% [95%: -8.3,+2.8], value -5.0%.
+- Unders won 48.8% where the no-vig price said 49.1% (n=3,028): no Under bias left in the price. Overs 2720-2876, -6.3%. The cost is the vig, about 4 to 5%.
+- By time: weeks 1-12 about even, weeks 13-15 520-633. Lead found by looking (NOT a rule, 7 stats looked at): rushing-yards Unders 537-439, +3.6% [-1.2,+8.4], but value vs close -5.2% and -6% in weeks 11-15.
+- Gaps: 66 players had no name (724 player-stats, hurt or benched players likely among them); they would have to win about 70% to lift N1 to break-even. Data: odds-data papi_props/nfl; script research/model_study/nfl_unders.py; name map from OddsPapi /players. About 27 OddsPapi requests used, 0 Odds API credits.
