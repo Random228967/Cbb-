@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-24T18:48:53.181Z",
+ "updated_at": "2026-12-24T19:45:26.858Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -36,27 +36,26 @@
      "p": 0.6297,
      "ok_to": -191,
      "book": "draftkings",
-     "price": -173,
-     "ev": -0.0063
-    }
-   ],
-   "props": []
-  },
-  "fanduel": {
-   "games": [
+     "price": -172,
+     "ev": -0.0042
+    },
     {
      "kind": "game",
      "lg": "NBA",
      "pick": "San Antonio Spurs to win",
      "game": "San Antonio Spurs @ New York Knicks",
      "start": "2026-12-25T17:00:00.000Z",
-     "p": 0.6358,
-     "ok_to": -196,
-     "book": "fanduel",
-     "price": -180,
-     "ev": -0.0109
+     "p": 0.6409,
+     "ok_to": -201,
+     "book": "draftkings",
+     "price": -196,
+     "ev": -0.0321
     }
    ],
+   "props": []
+  },
+  "fanduel": {
+   "games": [],
    "props": []
   },
   "fanatics": {
@@ -78,8 +77,8 @@
      "pick": "San Antonio Spurs to win",
      "game": "San Antonio Spurs @ New York Knicks",
      "start": "2026-12-25T17:00:00.000Z",
-     "p": 0.6358,
-     "ok_to": -196
+     "p": 0.6409,
+     "ok_to": -201
     }
    ]
   }
