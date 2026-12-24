@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T01:48:45.983Z",
+ "updated_at": "2026-12-24T03:40:35.000Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -3819,7 +3819,7 @@
   },
   "fp|338167cb668384462a7a143b13009b8f|Dennis Schroder|Over|5.5|player_points": {
    "placed_at": "2026-12-23T18:29:03.954Z",
-   "updated_at": "2026-12-23T18:29:03.954Z",
+   "updated_at": "2026-12-24T03:40:35.000Z",
    "missing_at": null,
    "row": {
     "event_id": "338167cb668384462a7a143b13009b8f",
@@ -3849,11 +3849,18 @@
     }
    },
    "stake_u": 1,
-   "stake_usd": 30
+   "stake_usd": 30,
+   "got": {
+    "line": 5.5,
+    "price": 101,
+    "stake": 30,
+    "book": "draftkings",
+    "at": "2026-12-24T03:40:35.000Z"
+   }
   },
   "fp|27f9cdb61e3a6efa81053e42f017fbf4|Nickeil Alexander-Walker|Under|23.5|player_points": {
    "placed_at": "2026-12-23T23:15:56.567Z",
-   "updated_at": "2026-12-23T23:15:56.567Z",
+   "updated_at": "2026-12-24T03:40:35.000Z",
    "missing_at": null,
    "row": {
     "event_id": "27f9cdb61e3a6efa81053e42f017fbf4",
@@ -3883,51 +3890,86 @@
     }
    },
    "stake_u": 0.5,
-   "stake_usd": 15
+   "stake_usd": 15,
+   "got": {
+    "line": 23.5,
+    "price": -109,
+    "stake": 30,
+    "book": "draftkings",
+    "at": "2026-12-24T03:40:35.000Z"
+   }
   },
   "bonus|2026-12-23|dkdark30-1223": {
    "placed_at": "2026-12-24T01:48:34.514Z",
-   "updated_at": "2026-12-24T01:48:34.514Z",
+   "updated_at": "2026-12-24T03:40:35.000Z",
    "missing_at": null,
    "selection": "Sacramento Kings +10.5",
    "price": "-167, about -128 boosted",
    "title": "DraftKings NBA After Dark 30% Boost",
    "game": "Mavericks @ Kings, 10:00 PM",
    "stake": "$25 max",
-   "bonus_id": "dkdark30-1223"
+   "bonus_id": "dkdark30-1223",
+   "got": {
+    "line": 10.5,
+    "price": -128,
+    "stake": 25,
+    "book": "draftkings",
+    "at": "2026-12-24T03:40:35.000Z"
+   }
   },
   "bonus|2026-12-23|dknba50-1223": {
    "placed_at": "2026-12-24T01:48:36.948Z",
-   "updated_at": "2026-12-24T01:48:36.948Z",
+   "updated_at": "2026-12-24T03:40:35.000Z",
    "missing_at": null,
    "selection": "Trail Blazers +18.5 + Blazers-Celtics Over 200.5 + Bucks +19.5",
    "price": "about +123 or a little lower",
    "title": "DraftKings NBA 50% SGP(x) Boost: BET, rechecked 5:50 PM",
    "game": "Blazers @ Celtics 7:40 PM + Wolves @ Bucks 8:10 PM",
    "stake": "$30 ($50 max)",
-   "bonus_id": "dknba50-1223"
+   "bonus_id": "dknba50-1223",
+   "got": {
+    "line": null,
+    "price": 175,
+    "stake": 50,
+    "book": "draftkings",
+    "at": "2026-12-24T03:40:35.000Z"
+   }
   },
   "bonus|2026-12-23|fd10up1-1223": {
    "placed_at": "2026-12-24T01:48:40.667Z",
-   "updated_at": "2026-12-24T01:48:40.667Z",
+   "updated_at": "2026-12-24T03:40:35.000Z",
    "missing_at": null,
    "selection": "Utah Jazz to win",
    "price": "+270",
    "title": "FanDuel 10 Up token 1",
    "game": "Jazz @ Knicks 7:40 PM",
    "stake": "$25 max",
-   "bonus_id": "fd10up1-1223"
+   "bonus_id": "fd10up1-1223",
+   "got": {
+    "line": null,
+    "price": 270,
+    "stake": 25,
+    "book": "fanduel",
+    "at": "2026-12-24T03:40:35.000Z"
+   }
   },
   "bonus|2026-12-23|fd10up2-1223": {
    "placed_at": "2026-12-24T01:48:42.636Z",
-   "updated_at": "2026-12-24T01:48:42.636Z",
+   "updated_at": "2026-12-24T03:40:35.000Z",
    "missing_at": null,
    "selection": "Chicago Bulls to win",
    "price": "+285",
    "title": "FanDuel 10 Up token 2",
    "game": "Bulls @ Heat 7:40 PM",
    "stake": "$25 max",
-   "bonus_id": "fd10up2-1223"
+   "bonus_id": "fd10up2-1223",
+   "got": {
+    "line": null,
+    "price": 285,
+    "stake": 25,
+    "book": "fanduel",
+    "at": "2026-12-24T03:40:35.000Z"
+   }
   }
  }
 }
