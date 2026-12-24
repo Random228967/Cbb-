@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T17:41:04.000Z",
+ "updated_at": "2026-12-24T23:21:08.129Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4003,6 +4003,19 @@
    "game": "Texans @ Eagles, today 8:15 PM",
    "stake": "$5 max",
    "bonus_id": "fan50x3-1224"
+  },
+  "ev|nfl_wind_401873140": {
+   "placed_at": "2026-12-24T23:21:06.680Z",
+   "updated_at": "2026-12-24T23:21:06.680Z",
+   "missing_at": null,
+   "selection": "Under 35.5",
+   "book": "draftkings",
+   "price": -104,
+   "line": 35.5,
+   "league": "NFL",
+   "matchup": "Houston Texans @ Philadelphia Eagles",
+   "commence_time": "2026-12-25T01:15Z",
+   "pick_id": "nfl_wind_401873140"
   }
  }
 }
