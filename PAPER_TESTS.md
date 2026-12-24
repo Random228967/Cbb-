@@ -1,27 +1,27 @@
 # Paper tests
 
-Updates itself. Last update 2026-12-24T03:29Z. No test here places a bet. Contest ideas are private and not listed.
+Updates itself. Last update 2026-12-24T11:26Z. No test here places a bet. Contest ideas are private and not listed.
 
 ## Running
 
 - **Women's model** (since Dec 22): Our number against DraftKings and FanDuel, locked the morning of the game, 3+ points off. 2-2, line moved +0.2 pts our way. 4 of 100 graded.
 - **Women's opening lines** (since Dec 23): Same model at the first number posted, if it lasts 5 minutes. No results yet. 0 of 100 graded.
-- **Women's stars sitting out** (since Dec 23): Bet against a team when news says a star is out before tip. No results yet. 0 of 100 graded.
+- **Women's stars sitting out** (since Dec 23): Bet against a team when news says a star is out before tip. No results yet. Stars who sat out: 1, news reached us first on 0. 0 of 100 graded.
 - **Small-conference totals (MEAC included)** (since Dec 23): Our total at the first DraftKings number, 3+ points off. No results yet. 0 of 100 graded.
 - **MEAC ratings, first version** (since Dec 21): Older MEAC number from scores only. No results yet. 0 of 100 graded.
 - **Men's college spreads** (since Dec 20): Same price rule as totals, no bets. 29-38.
 - **Alternate lines** (since Dec): Whether another line at the same book is a better price on our picks. 11 picks checked.
 - **NBA opening totals** (since Dec 23): College totals method on NBA first lines. Past test: 133-115, no proven edge. No results yet. 0 of 100 graded.
-- **NBA teammate props after an injury** (since Dec): Props right after a rotation player is ruled out. 4 of 20 injuries; props 4-11.
-- **Off-market NBA props** (since Dec): Props priced far from the other books (8%+ edge). No results yet. 0 of 100 graded.
-- **Caesars and BetRivers prices** (since Dec): Would our rule find better prices there. 113-136.
+- **NBA teammate props after an injury** (since Dec): Props right after a rotation player is ruled out. 4 of 20 injuries; props 8-14.
+- **Off-market NBA props** (since Dec): Props priced far from the other books (8%+ edge). 1-2. 3 of 100 graded.
+- **Caesars and BetRivers prices** (since Dec): Would our rule find better prices there. 114-137.
 
 ## Real money, still being judged
 
 - **Morning totals** (since Dec 23): Men's college totals, $15, checked 9:30 to 11:30 AM ET. No results yet. 0 of 100 graded.
 - **Night-before totals** (since Dec 23): Men's college totals, $15, at the opening number the day before. No results yet. 0 of 100 graded.
 - **ARGON** (since Dec 22): Your uploaded method, its own tab and stakes. No results yet. 0 of 100 graded.
-- **NBA backup bump** (since Dec 22): Role players when a regular is out, half stake. 2 graded. 2 of 100 graded.
+- **NBA backup bump** (since Dec 22): Role players when a regular is out, half stake. 6 graded. 6 of 100 graded.
 - **NFL wind unders** (since Dec 13): Half bets at 10+ mph wind. 0-1.
 - **NHL backup goalies** (since Dec 13): Half bets against a backup goalie. 3-9.
 
@@ -35,6 +35,6 @@ Updates itself. Last update 2026-12-24T03:29Z. No test here places a bet. Contes
 ## Paused
 
 - **NBA prop timing** (since Dec 16): Best time of day to bet a prop. 160 graded.
-- **Halves and team totals** (since Dec): Off to save credits. 10-9.
+- **Halves and team totals** (since Dec): Off to save credits. 11-9.
 - **NBA props against other books** (since Dec): Off to save credits. 5-8.
 - **English soccer** (since Dec 14): Off to save credits. 0-3.

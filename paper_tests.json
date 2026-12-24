@@ -1,6 +1,6 @@
 {
  "schema": "paper_tests_v1",
- "updated_at": "2026-12-24T03:29Z",
+ "updated_at": "2026-12-24T11:26Z",
  "groups": [
   {
    "title": "Running",
@@ -24,7 +24,7 @@
     {
      "name": "Women's stars sitting out",
      "what": "Bet against a team when news says a star is out before tip",
-     "now": "No results yet",
+     "now": "No results yet. Stars who sat out: 1, news reached us first on 0",
      "since": "Dec 23",
      "n": 0,
      "need": 100
@@ -72,25 +72,25 @@
     {
      "name": "NBA teammate props after an injury",
      "what": "Props right after a rotation player is ruled out",
-     "now": "4 of 20 injuries; props 4-11",
+     "now": "4 of 20 injuries; props 8-14",
      "since": "Dec",
-     "n": 15,
+     "n": 22,
      "need": null
     },
     {
      "name": "Off-market NBA props",
      "what": "Props priced far from the other books (8%+ edge)",
-     "now": "No results yet",
+     "now": "1-2",
      "since": "Dec",
-     "n": 0,
+     "n": 3,
      "need": 100
     },
     {
      "name": "Caesars and BetRivers prices",
      "what": "Would our rule find better prices there",
-     "now": "113-136",
+     "now": "114-137",
      "since": "Dec",
-     "n": 249,
+     "n": 251,
      "need": null
     }
    ]
@@ -125,9 +125,9 @@
     {
      "name": "NBA backup bump",
      "what": "Role players when a regular is out, half stake",
-     "now": "2 graded",
+     "now": "6 graded",
      "since": "Dec 22",
-     "n": 2,
+     "n": 6,
      "need": 100
     },
     {
@@ -199,9 +199,9 @@
     {
      "name": "Halves and team totals",
      "what": "Off to save credits",
-     "now": "10-9",
+     "now": "11-9",
      "since": "Dec",
-     "n": 19,
+     "n": 20,
      "need": null
     },
     {
