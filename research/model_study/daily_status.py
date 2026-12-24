@@ -189,3 +189,7 @@ try:
         _tb = json.load(open('ev_testbooks_ledger.json'))['picks']
         for _b in ('bet_rivers_co', 'caesars'): _CP.show(f'POWER-ML CLV {_b} verified', [p for p in _tb if p.get('book') == _b and p.get('verified') and p.get('status') in _G])
 except Exception as e: print('power CLV skipped:', e)
+# Dec 23 (user request): the nightly run clears yesterday's finished bets off the app's Your bets card (your_bets.json); it saves itself
+try:
+    import subprocess; print(subprocess.run(['python3','auto/clear_bets.py','push'],capture_output=True,text=True).stdout.strip())
+except Exception as e: print('YOUR BETS NOT CLEARED:',e)

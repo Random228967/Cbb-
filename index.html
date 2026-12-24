@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.30.0">
+<html lang="en" data-build="v10.31.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.30.0</title>
+  <title>CBB Deep Edge Engine — Build v10.31.0</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -350,7 +350,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.30.0</span>
+        <span class="badge-build" id="buildBadge">v10.31.0</span>
       </div>
     </div>
   </header>
@@ -426,7 +426,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.30.0';
+      var BUILD_VERSION = 'v10.31.0';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -995,15 +995,44 @@
         ((state.nuArgon && state.nuArgon.picks) || []).forEach(function (p) { if (!p.old && p.status === 'OPEN' && up(p.commence_time) && !(p.pretip && p.pretip.gone || p.now && isNum(p.now.edge) && !(p.now.edge > 0.046)) && free('argon|' + p.id)) out.push({ src: 'argon', sel: p.selection, start: p.commence_time }); });
         return out;
       }
+      // v10.31 (user request, Dec 23): every bet of the day with its result. Ticked bets (Bonuses too) + bets from the uploaded results (real_bets.json), each shown once; the upload wins when both know a bet.
+      var NU_WORDS = /^(over|under|the|win|points|pts|point|total|totals|live|rebounds|assists|threes|sgp|sgpx|parlay|and|moneyline|to|vs)$/;
+      function nuTok(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9.]+/g, ' ').split(' ').filter(function (w) { return w.length > 2 && /[a-z]/.test(w) && !NU_WORDS.test(w); }); }
+      function nuSameBet(x, b) {   // x = ticked bet, b = uploaded row
+        if (x.book && nuBookName(x.book).toLowerCase() !== String(b.book).toLowerCase()) return 0;
+        var ou = function (t) { return (String(t).match(/\b(Over|Under)\b/g) || []).join(); }, num = function (t) { return (String(t).match(/\d+(\.\d+)?/g) || []).map(Number); }, sh = function (a, c) { var A = nuTok(a), C = nuTok(c); return A.length && C.length ? A.filter(function (w) { return C.indexOf(w) >= 0; }).length / Math.min(A.length, C.length) : null; };
+        if (ou(x.sel) !== ou(b.selection)) return 0;
+        var A = num(x.sel), C = num(b.selection); if (A.length && C.length && !A.some(function (v) { return C.some(function (w) { return Math.abs(v - w) <= 3; }); })) return 0;
+        var own = sh(x.sel, b.selection), all = sh(x.sel + ' ' + x.game, b.selection + ' ' + b.matchup); if (own === 0 || !(all >= 0.5)) return 0;
+        return all + (A.join() === C.join() ? 1 : 0) + (Number(x.stake) === Number(b.wager) ? 0.5 : 0);
+      }
+      function nuDayBets() {
+        var ck = nuChecks(), etd = function (t) { return new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }, cl = state.nuClear || {}, now = Date.now(), old = etd(now - 3 * 864e5), out = nuMyBets().map(function (x) { x.day = etd(x.start); x.from = NU_TAB[x.src][0]; return x; });
+        Object.keys(ck).forEach(function (k) {
+          var c = ck[k], p = k.split('|'), g = c && c.got || {}; if (p[0] !== 'bonus' || !c.placed_at) return; var m = String(c.stake || '').match(/\$(\d+(\.\d+)?)/);
+          out.push({ key: k, src: 'bonus', from: 'Bonus', sel: c.selection || c.title || 'Bonus bet', game: c.game || '', start: null, day: p[1], book: g.book || c.book || '', price: g.price != null ? g.price : null, stake: Number(g.stake || (m && m[1]) || 0), status: 'OPEN', pnl: 0, own: !!c.got });
+        });
+        out = out.filter(function (x) { return x.day >= old; });
+        ((state.nuReal && state.nuReal.bets) || []).forEach(function (b) {
+          if (!b.date || b.date < old) return; var best = null, sc = 0; out.forEach(function (x) { if (x.real || x.day < b.date || new Date(x.day) - new Date(b.date) > 2 * 864e5) return; var v = nuSameBet(x, b); if (v > sc) { sc = v; best = x; } });
+          var open = b.detail === 'Open', R = { real: 'real|' + b.date + '|' + b.book + '|' + b.selection, sel: b.selection, game: b.matchup, book: b.book, price: b.odds, stake: Number(b.wager) || 0 };
+          if (!best) { best = { key: R.real, src: 'real', from: 'Your upload', day: b.date, start: null, status: 'OPEN', pnl: 0 }; out.push(best); }
+          if (!open) { R.status = b.result === 'W' ? 'WIN' : b.result === 'L' ? 'LOSS' : 'PUSH'; R.word = b.result === 'O' ? b.detail : ''; R.pnl = Number(b.net) || 0; }
+          Object.assign(best, R);
+        });
+        var keep = cl.keep || [], thr = cl.through || etd(now - 864e5);
+        return out.filter(function (x) { return x.day > thr || x.status === 'OPEN' || keep.indexOf(x.real || x.key) >= 0; }).filter(function (x) { return x.status !== 'OPEN' || x.day >= etd(now - 36 * 3600e3); });
+      }
       function nuRenderToday() {
-        var el = $('nuToday'); if (!el || !state.nuEv) return; var B = nuMyBets(), day0 = nuDayStart(), t = function (x) { return new Date(x.start).getTime(); }, open = B.filter(function (x) { return x.status === 'OPEN' && t(x) > Date.now() - 36 * 3600e3; }).sort(function (a, b) { return t(a) - t(b); }), done = B.filter(function (x) { return x.status !== 'OPEN' && x.status !== 'VOID' && t(x) >= day0 && t(x) <= Date.now(); }), W = nuWaiting();
+        var el = $('nuToday'); if (!el || !state.nuEv) return; var B = nuDayBets(), t = function (x) { return x.start ? new Date(x.start).getTime() : new Date(x.day + 'T23:59:00Z').getTime(); }, open = B.filter(function (x) { return x.status === 'OPEN'; }).sort(function (a, b) { return t(a) - t(b); }), done = B.filter(function (x) { return x.status !== 'OPEN'; }).sort(function (a, b) { return t(b) - t(a); }), W = nuWaiting(), shut = state.nuTodayOpen != null ? !state.nuTodayOpen : W.length > 0 || !(open.length || done.length);   // opens by itself only when no pick is waiting, so live picks stay at the top; his own tap wins
         var risk = open.reduce(function (a, x) { return a + x.stake; }, 0), sub = 'color:#9AA4B2;font-size:15px;line-height:1.4', net = done.reduce(function (a, x) { return a + (x.pnl || 0); }, 0), cnt = function (s) { return done.filter(function (x) { return x.status === s; }).length; };
-        var h = '<details class="nu-card" id="nuTodayBox" style="margin:0 0 12px;padding-top:0;padding-bottom:0"><summary style="cursor:pointer;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none;font-size:16px"><span><b>Your bets</b>' + (W.length ? ' <span style="color:#3DDC84;font-weight:600">· ' + W.length + ' not bet yet</span>' : '') + '</span><span style="flex:none"><b>' + nuMoney(risk) + '</b> <span style="color:#9AA4B2">at risk</span></span></summary><div style="padding-bottom:14px">';
+        var h = '<details class="nu-card" id="nuTodayBox"' + (shut ? '' : ' open') + ' style="margin:0 0 12px;padding-top:0;padding-bottom:0"><summary style="cursor:pointer;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none;font-size:16px"><span style="margin-right:auto"><b>Your bets</b>' + (done.length ? ' <b>' + cnt('WIN') + '–' + cnt('LOSS') + (cnt('PUSH') ? '–' + cnt('PUSH') : '') + '</b>' : '') + (W.length ? ' <span style="color:#3DDC84;font-weight:600">· ' + W.length + ' to bet</span>' : '') + '</span><span style="flex:none"><b>' + nuMoney(risk) + '</b> <span style="color:#9AA4B2">at risk</span></span></summary><div style="padding-bottom:14px">';
         if (W.length) { var g = {}; W.forEach(function (x) { (g[x.src] = g[x.src] || []).push(x); }); h += '<div style="margin-top:12px;color:#3DDC84;font-weight:600;font-size:15px">Not bet yet</div>' + Object.keys(g).map(function (k) { return '<button type="button" data-today-go="' + NU_TAB[k][1] + '" style="display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:48px;padding:6px 0;border:0;background:none;color:#E9EDF2;font:inherit;font-size:16px;text-align:left"><span style="min-width:0">' + esc(g[k].slice(0, 3).map(function (x) { return x.sel; }).join(', ')) + (g[k].length > 3 ? ' and ' + (g[k].length - 3) + ' more' : '') + '</span><span style="flex:none;color:#8AB4F8;font-size:15px">' + esc(NU_TAB[k][0]) + '</span></button>'; }).join(''); }
-        if (open.length) h += '<div style="margin-top:12px;font-weight:600;font-size:15px">Open bets (' + open.length + ')</div>' + open.map(function (x) { return '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0"><div style="min-width:0"><div style="font-weight:600;font-size:16px">' + esc(x.sel) + (isNum(x.price) ? ' ' + fmtOdds(x.price) : '') + ' · ' + nuMoney(x.stake) + '</div><div style="' + sub + '">' + esc(x.game) + '<br>' + esc([NU_TAB[x.src][0], nuBookName(x.book), t(x) <= Date.now() ? 'started' : etTime(x.start) + ' ET'].filter(Boolean).join(' · ')) + '</div></div><button type="button" data-today-edit="' + esc(x.key) + '" aria-label="Edit ' + esc(x.sel) + '" style="flex:none;min-width:56px;min-height:44px;border:0;background:none;color:#8AB4F8;font:600 15px Inter,sans-serif">' + (x.own ? 'Edit' : 'Add my number') + '</button></div>'; }).join('');
-        if (!W.length && !open.length) h += '<div style="margin-top:8px;' + sub + '">Nothing open and nothing waiting for you.</div>';
-        if (done.length) h += '<div style="margin-top:12px;font-size:15px">Finished today: <b>' + cnt('WIN') + '–' + cnt('LOSS') + (cnt('PUSH') ? '–' + cnt('PUSH') : '') + '</b>, ' + (net < 0 ? '−' : '+') + '$' + Math.abs(net).toFixed(2) + '</div>';
-        nuHTML(el, h + '</div></details>');
+        var item = function (x) { var op = x.status === 'OPEN', res = { WIN: ['Won', '#3DDC84'], LOSS: ['Lost', '#FF8A8A'], PUSH: [x.word || 'Push', '#9AA4B2'], VOID: ['Void', '#9AA4B2'] }[x.status], ed = op && !x.real && NU_TAB[x.src]; return '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0"><div style="min-width:0"><div style="font-weight:600;font-size:16px">' + esc(x.sel) + (isNum(x.price) ? ' ' + fmtOdds(x.price) : '') + ' · ' + nuMoney(x.stake) + '</div><div style="' + sub + '">' + esc(x.game) + '<br>' + esc([x.from, nuBookName(x.book), !op ? '' : !x.start ? 'waiting for the result' : t(x) <= Date.now() ? 'started, waiting for the result' : etTime(x.start) + ' ET'].filter(Boolean).join(' · ')) + '</div></div>' + (!op ? '<div style="flex:none;text-align:right;font-weight:700;font-size:16px;color:' + res[1] + '">' + esc(res[0]) + (x.pnl ? '<div style="font-size:15px;font-weight:600">' + (x.pnl < 0 ? '−' : '+') + '$' + Math.abs(x.pnl).toFixed(2) + '</div>' : '') + '</div>' : ed ? '<button type="button" data-today-edit="' + esc(x.key) + '" aria-label="Edit ' + esc(x.sel) + '" style="flex:none;min-width:56px;min-height:44px;border:0;background:none;color:#8AB4F8;font:600 15px Inter,sans-serif">' + (x.own ? 'Edit' : 'Add my number') + '</button>' : '') + '</div>'; };
+        if (open.length) h += '<div style="margin-top:12px;font-weight:600;font-size:15px">Open bets (' + open.length + ')</div>' + open.map(item).join('');
+        if (!W.length && !open.length && !done.length) h += '<div style="margin-top:8px;' + sub + '">Nothing open and nothing waiting for you.</div>';
+        if (done.length) h += '<div style="margin-top:12px;font-weight:600;font-size:15px">Finished: ' + cnt('WIN') + '–' + cnt('LOSS') + (cnt('PUSH') ? '–' + cnt('PUSH') : '') + ', ' + (net < 0 ? '−' : '+') + '$' + Math.abs(net).toFixed(2) + '</div>' + done.map(item).join('');
+        nuHTML(el, h + '</div></details>'); var bx = $('nuTodayBox'); if (bx) bx.open = !shut;
       }
       function nuOwnHtml() {   // Results: bets where you entered your own number
         var B = nuMyBets().filter(function (x) { return x.own && !x.late; }), G = B.filter(function (x) { return x.status === 'WIN' || x.status === 'LOSS'; }), rec = function (L) { var n = L.reduce(function (a, x) { return a + (x.pnl || 0); }, 0); return '<b>' + L.filter(function (x) { return x.status === 'WIN'; }).length + '–' + L.filter(function (x) { return x.status === 'LOSS'; }).length + '</b> ' + (n < 0 ? '−' : '+') + '$' + Math.abs(n).toFixed(2); };
@@ -1281,7 +1310,7 @@
         $('nuCount').textContent = open + ' to bet' + (nPl ? ' · ' + nPl + ' placed' : '') + (nSt ? ' · ' + nSt + ' started' : '');
         nuHTML($('nuPicks'), (nuList.length ? nuList.map(function (x, i) { try { return card(x, i, 'ev'); } catch (e) { console.log('nu card', e); return '<article class="nu-card bet"><div class="nu-pick">' + esc(String(x && x.pick || '')) + '</div><div class="nu-game">' + esc(String(x && x.game || '')) + '</div><button type="button" class="nu-go" data-nu-open="ev:' + i + '">Open bet</button></article>'; } }).join('') +
           '<div class="nu-fine">Full bets: both pricing methods agree. ½ bets rest on one method or a special rule. Real edge is about 2-3%, less than shown. Check the price in the sportsbook before betting.</div>'
-          : '<div class="nu-empty">No bets yet today.<br>You\'ll get an app alert the moment a bet qualifies. The scanner checks every couple of minutes, 7:15 AM to midnight ET; most bets show up in the morning.</div>') +
+          : '<div class="nu-empty">No picks from the scanner yet today.<br>You\'ll get an app alert the moment a bet qualifies. The scanner checks every couple of minutes, 7:15 AM to midnight ET; most bets show up in the morning.</div>') +
           (testList.length ? '<details id="nuTestDetails" style="margin-top:14px"' + (nuTestOpen ? ' open' : '') + '><summary class="nu-sub" style="cursor:pointer;padding:6px 0">Logged for the test only (' + testList.length + ') · don\'t bet these</summary><div style="display:grid;gap:10px;margin-top:8px">' +
             testList.map(function (x, i) { try { return card(x, i, 'test'); } catch (e) { return ''; } }).join('') + '</div></details>' : ''));
         try { nuSheetRefresh(); nuNotice(); } catch (e) { console.log('nu notice', e); }
@@ -1901,7 +1930,7 @@
         [d && d.rows, d && d.nfl_rows, d && d.picks].forEach(function (L) { if (Array.isArray(L)) L.forEach(function (r) { if (!r) return; F.forEach(function (f) { if (typeof r[f] === 'string') { var n = Number(r[f]); r[f] = r[f].trim() !== '' && isFinite(n) ? n : null; } }); if (r.one_off) r.one_off.stake = Number(r.one_off.stake) || 0; }); });
         return d;
       }
-      var NU_KEEP = { 'fp_today.json': 'nuFp', 'fp_ledger.json': 'nuFpLed', 'live_tests_ledger.json': 'nuLive', 'bonus_today.json': 'nuBonus', 'real_bets.json': 'nuReal', 'deriv_ledger.json': 'nuDeriv', 'props_ledger.json': 'nuProps', 'meac_ledger.json': 'nuMeac', 'smallconf_ledger.json': 'nuSmall', 'boost_board.json': 'nuBoost', 'ncaaw_today.json': 'nuWbb', 'argon_ledger.json': 'nuArgon', 'paper_tests.json': 'nuTests', 'morning_ledger.json': 'nuMorn', 'night_ledger.json': 'nuNight', 'health.json': 'nuHealth' };
+      var NU_KEEP = { 'fp_today.json': 'nuFp', 'fp_ledger.json': 'nuFpLed', 'live_tests_ledger.json': 'nuLive', 'bonus_today.json': 'nuBonus', 'real_bets.json': 'nuReal', 'deriv_ledger.json': 'nuDeriv', 'props_ledger.json': 'nuProps', 'meac_ledger.json': 'nuMeac', 'smallconf_ledger.json': 'nuSmall', 'boost_board.json': 'nuBoost', 'ncaaw_today.json': 'nuWbb', 'argon_ledger.json': 'nuArgon', 'paper_tests.json': 'nuTests', 'morning_ledger.json': 'nuMorn', 'night_ledger.json': 'nuNight', 'health.json': 'nuHealth', 'your_bets.json': 'nuClear' };
       function nuKeep(name, obj) { try { if (window.caches && NU_KEEP[name]) caches.open('deep-edge-data').then(function (c) { return c.put('./kept/' + name, new Response(JSON.stringify(obj), { headers: { 'content-type': 'application/json' } })); }).catch(function () {}); } catch (e) {} }
       async function nuKeepLoad() {   // v10.18: props, bonuses and results show right away (and offline); fresh data replaces them
         if (!window.caches) return; var got = 0;
@@ -1926,7 +1955,7 @@
           var errs = [];   // v10.17.6: a failed GitHub read is shown on screen (it used to look like '0-0, no bets today')
           var get = function (f, ref) { return ghRaw(f, ref).then(function (x) { if (!x.same) { fresh++; if (x.data) nuKeep(f, x.data); } return x.data; }).catch(function (e) { console.log('nu ' + f, e.message); errs.push(f + ': ' + e.message); errLog('load', f + ': ' + e.message); return undefined; }); };
           var hb = get('status/ev_scan.json', 'odds-data');
-          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json'), Promise.resolve(null), get('fp_today.json'), get('fp_ledger.json'), get('live_tests_ledger.json'), get('bonus_today.json'), get('real_bets.json'), get('meac_ledger.json'), get('boost_board.json'), get('ncaaw_today.json'), get('argon_ledger.json'), get('smallconf_ledger.json'), get('paper_tests.json'), get('morning_ledger.json'), get('night_ledger.json'), get('health.json')]);
+          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json'), Promise.resolve(null), get('fp_today.json'), get('fp_ledger.json'), get('live_tests_ledger.json'), get('bonus_today.json'), get('real_bets.json'), get('meac_ledger.json'), get('boost_board.json'), get('ncaaw_today.json'), get('argon_ledger.json'), get('smallconf_ledger.json'), get('paper_tests.json'), get('morning_ledger.json'), get('night_ledger.json'), get('health.json'), get('your_bets.json')]);
           try { var eb = $('nuErrBar'); if (eb) { var core = res[0] === undefined || res[7] === undefined; var have = state.nuEv && state.nuEv.picks && state.nuEv.picks.length;
             if (core) { eb.textContent = 'Can\'t reach GitHub right now (' + String(errs[0] || '').replace(/^[^:]*: /, '').slice(0, 80) + '). ' + (have ? 'Showing the last data saved on this phone; check prices in your book.' : 'Picks and records are NOT loaded: this does not mean there are no bets. Try again in a few minutes.'); eb.style.display = 'block'; }
             else eb.style.display = 'none'; }
@@ -1942,6 +1971,7 @@
           if (res[18]) state.nuMorn = res[18];
           if (res[19]) state.nuNight = res[19];
           if (res[20]) state.nuHealth = res[20];
+          if (res[21]) state.nuClear = res[21];
           try { nuRenderMorning(); } catch (e) { console.log('nu morning', e); }
           if (res[12]) { state.nuMeac = res[12]; try { nuRenderMeac(); } catch (e) { console.log('nu meac', e); } }
           if (res[4]) state.nuDeriv = res[4];
@@ -2237,7 +2267,7 @@
           var b = e.target.closest('[data-argon-open]'); if (b) { nuOpenArgon(b.getAttribute('data-argon-open')); return; }
         });
         $('nuArgon').addEventListener('change', function (e) { var c = e.target.closest('[data-argon-check]'); if (!c) return; nuSetCheck(c.getAttribute('data-argon-key'), c.getAttribute('data-argon-check'), c.checked); nuRenderArgon(); });
-        $('nuToday').addEventListener('click', function (e) { var g = e.target.closest('[data-today-go]'), d = e.target.closest('[data-today-edit]'); if (d) return nuAskGot(d.getAttribute('data-today-edit'), true); if (g) { var v = g.getAttribute('data-today-go'); if (v === 'nuVPicks') { var pk = $('nuPicks'); if (pk) pk.scrollIntoView({ behavior: 'smooth' }); } else document.querySelector('[data-nu="' + v + '"]').click(); } });
+        $('nuToday').addEventListener('click', function (e) { if (e.target.closest('#nuTodayBox > summary')) { state.nuTodayOpen = !$('nuTodayBox').open; return; } var g = e.target.closest('[data-today-go]'), d = e.target.closest('[data-today-edit]'); if (d) return nuAskGot(d.getAttribute('data-today-edit'), true); if (g) { var v = g.getAttribute('data-today-go'); if (v === 'nuVPicks') { var pk = $('nuPicks'); if (pk) pk.scrollIntoView({ behavior: 'smooth' }); } else document.querySelector('[data-nu="' + v + '"]').click(); } });
         $('nuMorning').addEventListener('click', function (e) { var b = e.target.closest('[data-morning-open]'); if (b) { var p = nuTotPicks().filter(function (x) { return x.id === b.getAttribute('data-morning-open'); })[0]; if (p) nuOpenSheet(nuMorningSheet(p)); } });
         $('nuMorning').addEventListener('change', function (e) { var c = e.target.closest('[data-morning-check]'); if (!c) return; nuSetCheck(c.getAttribute('data-morning-key'), c.getAttribute('data-morning-check'), c.checked); nuRenderMorning(); });
         $('nuBonusBody').addEventListener('change', function (e) { var c = e.target.closest('[data-bonus-check]'); if (!c) return; nuSetCheck(c.getAttribute('data-bonus-key'), c.getAttribute('data-bonus-check'), c.checked); nuRenderBonus(); });

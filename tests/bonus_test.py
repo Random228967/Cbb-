@@ -11,6 +11,6 @@ with sync_playwright() as pw:
     bx('placed_at').check(); p.wait_for_timeout(2600); check('tick stays, no popup',bx('placed_at').is_checked() and not p.evaluate("document.body.classList.contains('nu-open')"))
     g=[x[1]['checks'][key] for x in s['puts'] if 'bet_checks' in x[0] and key in x[1].get('checks',{})]; check('saved to GitHub',bool(g) and g[-1].get('placed_at') and g[-1].get('selection')=='Team a',g)
     bx('missing_at').check(); p.wait_for_timeout(300); check('never both',bx('missing_at').is_checked() and not bx('placed_at').is_checked()); bx('missing_at').uncheck(); bx('placed_at').check(); p.wait_for_timeout(200)
-    p.click('[data-nu="nuVPicks"]'); p.wait_for_timeout(300); check('stays out of Your bets','Team a' not in p.inner_text('#nuToday')); p.click('[data-nu="nuVBonus"]'); p.wait_for_timeout(200); p.screenshot(path='/tmp/t/bonus.png',full_page=True)
+    p.click('[data-nu="nuVPicks"]'); p.wait_for_timeout(300); check('shows in Your bets (Dec 23 request)','Team a' in p.text_content('#nuToday')); p.click('[data-nu="nuVBonus"]'); p.wait_for_timeout(200); p.screenshot(path='/tmp/t/bonus.png',full_page=True)
     check('phone width fits',p.evaluate("document.documentElement.scrollWidth<=window.innerWidth+1")); check('no page errors',not s.get('err'),s.get('err')); s['b'].close()
 print('FAILED',bad); sys.exit(1 if bad else 0)
