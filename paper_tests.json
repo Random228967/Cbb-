@@ -1,6 +1,6 @@
 {
  "schema": "paper_tests_v1",
- "updated_at": "2026-12-25T13:59Z",
+ "updated_at": "2026-12-25T15:57Z",
  "groups": [
   {
    "title": "Running",
@@ -143,6 +143,14 @@
      "what": "Your uploaded method, its own tab and stakes",
      "now": "No results yet",
      "since": "Dec 22",
+     "n": 0,
+     "need": 100
+    },
+    {
+     "name": "NBA props, new injury rule",
+     "what": "Props the old injury rule would have held, half stake",
+     "now": "No results yet",
+     "since": "Dec 25",
      "n": 0,
      "need": 100
     },

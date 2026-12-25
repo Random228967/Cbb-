@@ -10,6 +10,7 @@
 import { ODDS_API_KEY, oddsOff } from './odds_switch.mjs';
 import fs from 'node:fs';
 import { pinProps, pinCheck } from './pin_props.mjs';   // Dec 21: Pinnacle's own props as a price check (information only)
+import { split as injSplit, nickKey, tipSoon, SETTLE_MIN } from './prop_injury.mjs';   // Dec 25 (user yes): narrower injury hold
 import { observe as gapObserve, grade as gapGrade, openDays as gapDays } from './gap_test.mjs';   // Dec 22: off-market price paper test (no extra credits, never alerts)
 const GAPJ = [];
 import { pushSend } from './push_lib.mjs';   // Dec 20: app web-push alongside ntfy
@@ -30,6 +31,7 @@ const NFL_DEPTH = { QB: 24, RB: 36, WR: 48, TE: 18 };   // only players the anal
 const PROPS_HALF = (() => { try { return JSON.parse(fs.readFileSync('auto/notify.json', 'utf8')).nba_props_stake !== 'full'; } catch (e) { return true; } })();
 const PRICE_GATE = -0.02;   // Dec 21 (user-approved): BET NOW only if our price is no worse than 2% below the US books' no-vig market price
 const NFL_TOP = 10, NFL_MOVE = 3, NFL_REL = 0.15, NFL_PER_DAY = 20, NFL_DAY_CAP = Number(env.FP_NFL_DAY_CAP || 6);   // Dec 21: 15 -> 6 (credit budget; 2 graded NFL props so far)
+const SETTLE = env.FP_SETTLE === '1';   // Dec 25: half-hourly run that only re-checks held props of games about to tip
 const TOMORROW = env.EARLY === 'tomorrow';   // Dec 24 (user request): evening preview of all of tomorrow's games, with tomorrow's projections. Preview rows never alert, count or become bets
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const dec = (o) => (o > 0 ? 1 + o / 100 : 1 + 100 / -o), imp = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100));
@@ -96,7 +98,7 @@ if (MODE === 'scan') {
   // Dec 22 (user-approved): backup-minutes bump, LIVE at half stake. auto/nba_bump.py lists role players whose 28+ min teammate is newly out.
   // Fitted Jan-Apr 2026; offline check was weak, so these are half bets. A list older than 30 min is ignored.
   const BUMP = { minutes: 1.06, points: 0.75, rebounds: 0.18, assists: 0.23, three_points_made: 0.01 };
-  const bumpToday = read('nba_bump.json', {}).today || {};
+  const bumpToday = read('nba_bump.json', {}).today || {}, AVG = Date.now() - Date.parse(bumpToday.at || 0) < 6 * 3600e3 ? bumpToday.avg || null : null;
   if (Date.now() - Date.parse(bumpToday.at || 0) < 30 * 60e3) {
     let n = 0;
     for (const [name, out] of Object.entries(bumpToday.players || {})) {
@@ -140,10 +142,11 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     const etMinOf = (t) => { const [h, m] = new Date(t).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', hour: '2-digit', minute: '2-digit' }).split(':').map(Number); return h * 60 + m; };
     const waitGames = new Set(prior.filter((r) => r.bet_state === 'wait' || r.bet_state === 'now').map((r) => r.event_id));
     for (const g of games) {
+      if (SETTLE && !(waitGames.has(g.id) && tipSoon(g.commence_time))) continue;
       const isRef = !EARLY && done.includes(g.id) && refreshedKeep.has(g.id) && Date.now() - (led.fp_refreshed[g.id] || 0) > 20 * 60e3;
       if ((done.includes(g.id) && !isRef) || (EARLY && earlyDone.includes(g.id))) continue;
       let useLate = false;
-      if (isRef && LATE && waitGames.has(g.id) && led.credits_ref[day] + 3 > REF_CAP) {   // Dec 18: late re-check allowance
+      if (isRef && (LATE || tipSoon(g.commence_time)) && waitGames.has(g.id) && led.credits_ref[day] + 3 > REF_CAP) {   // Dec 18: late re-check allowance
         const lateTip = etMinOf(g.commence_time) >= 1245;   // Dec 23: 12 more re-check credits held for games tipping 8:45 PM ET or later
         if (led.credits_late[day] + refreshedKeep.get(g.id).mks.size > LATE_CAP + (lateTip ? 12 : 0) || (left != null && left < FLOOR)) { console.log('fp: late re-check budget stop'); continue; }
         useLate = true;
@@ -245,6 +248,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
       r.rec_at = (o && o.rec_at) || (o && isBtn(o) && o.priced_at) || r.priced_at || new Date().toISOString();
     }
   }
+  // Dec 25: the injury hold is now in auto/prop_injury.mjs (own regulars only, settled within 75 min of tip). Older notes:
   // Dec 18 (user-approved): BET NOW only for bet-button props with no injury questions on either team. Questionable players, or teammates
   // whose status could change his minutes, wait for the late-afternoon update (5 PM ET+); then the row becomes 'now' if the player himself is
   // clear and the re-checked price still passes. Fields per bet-button row: bet_state 'now'|'wait'|'out', wait_reason, bet_now_at, bet_note.
@@ -259,7 +263,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     const hm = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
     const short = (a) => a.slice(0, 3).join(', ') + (a.length > 3 ? ` +${a.length - 3} more` : '');
     for (const r of rows) {
-      const clear = () => { for (const k of ['bet_state', 'wait_reason', 'bet_now_at', 'bet_note', 'play_now', 'stake', 'stake_u']) delete r[k]; };
+      const clear = () => { for (const k of ['bet_state', 'wait_reason', 'bet_now_at', 'bet_note', 'play_now', 'stake', 'stake_u', 'old_rule_hold']) delete r[k]; };
       const ps = placedSide[`${r.event_id}|${r.player}|${r.mk}`];
       if (r.early && isBBrow(r) && !(ps && ps !== r.side)) { clear(); r.bet_state = 'wait'; r.play_now = false; r.wait_reason = 'Preview only: price and injuries get re-checked on game day'; continue; }   // Dec 24 fix: without a state the app showed a plain Bet button on previews
       if (r.early || !isBBrow(r) || (ps && ps !== r.side)) { clear(); continue; }
@@ -267,29 +271,32 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
       let state, reason = null, note = null;
       if (!espnInj) { state = 'wait'; reason = 'ESPN injury report unavailable this run'; }
       else {
-        const [aw, hmT] = String(r.game).split(' @ '), me = cn(r.player), q = [], fresh = [];
+        const [aw, hmT] = String(r.game).split(' @ '), me = cn(r.player), list = {}, late = tipSoon(r.commence_time);
         let self = null;
-        for (const [tn, abbr] of [[aw, aw], [hmT, hmT]]) {
-          const t = teams.get(tnick(tn)); if (!t) continue;
+        for (const tn of [aw, hmT]) {
+          const L = (list[nickKey(tn)] = []), t = teams.get(tnick(tn)); if (!t) continue;
           const ab = t.abbreviation || String(tn).split(' ').pop();
           for (const e of t.injuries || []) {
             const who = e.athlete && e.athlete.displayName; if (!who) continue;
-            const c = injClass(e);
-            if (cn(who) === me) { self = c; continue; }
-            if (c === 'question') q.push(`${who} (${ab})`);
-            else if (c === 'out') { const dt = Date.parse(e.date); if (Number.isFinite(dt) && (projTs ? dt > projTs : Date.now() - dt < 18 * 3600e3)) fresh.push(`${who} (${ab})`); }
+            const c = injClass(e), name = cn(who), label = `${who} (${ab})`;
+            if (name === me) { self = c; continue; }
+            if (c === 'question') L.push({ name, label, kind: 'question' });
+            else if (c === 'out') { const dt = Date.parse(e.date); if (Number.isFinite(dt) && (projTs ? dt > projTs : Date.now() - dt < 18 * 3600e3)) L.push({ name, label, kind: 'fresh' }); }
           }
         }
-        const teamQ = [...(q.length ? [`Questionable: ${short(q)}`] : []), ...(fresh.length ? [`new absence: ${short(fresh)}`] : [])].join('; ');
+        const X = injSplit({ me, teams: list, avgs: AVG, projMin: (n) => { const p = P.get(pn(n)); return p ? Number(p.minutes) : null; } });
+        const teamQ = [...(X.hold.q.length ? [`Questionable: ${short(X.hold.q)}`] : []), ...(X.hold.fresh.length ? [`new absence: ${short(X.hold.fresh)}`] : [])].join('; ');
+        r.old_rule_hold = X.all.length > 0 && !LATE;   // would the old rule still be holding this? (for the separate record)
         if (self === 'out') { state = 'out'; reason = `${r.player} is out`; }
         else if (self === 'question') { state = 'wait'; reason = `${r.player} questionable`; }
-        else if (!LATE && flagged(r.player)) { state = 'wait'; reason = `${r.player}: injury news (FantasyPros)`; }   // Dec 18: extra pre-5 PM caution from FP news
+        else if (!late && flagged(r.player)) { state = 'wait'; reason = `${r.player}: injury news (FantasyPros)`; }   // Dec 18: extra pre-5 PM caution from FP news
         else if (r.p_market == null || r.p_market * dec(r.mine.price) - 1 < PRICE_GATE - 1e-9) { state = 'wait'; reason = r.p_market == null ? 'No fair market price to compare with' : `Price is ${(-100 * (r.p_market * dec(r.mine.price) - 1)).toFixed(1)}% worse than the market's fair price (limit 2%)`; }
         // Dec 21 fix: a prop only turns into BET NOW on a price checked in the last 60 min (Dec 20: three alerts went out on 3.5-hour-old prices).
         else if (!teamQ && Date.now() - Date.parse(r.priced_at) < 60 * 60e3) state = 'now';   // Dec 21 (2): rows already 'now' must meet the 60-min rule too (they stayed BET NOW on prices up to 8 h old)
         else if (!teamQ) { state = 'wait'; reason = 'Injuries are clear, but the price has not been re-checked in the last hour'; }
-        else if (LATE && r.priced_at >= RUN_START) { state = 'now'; note = `still questionable at 5 PM: ${teamQ}`; }
-        else { state = 'wait'; reason = teamQ + (LATE ? ' (price not re-checked this run)' : ''); }
+        else if (late && Date.now() - Date.parse(r.priced_at) < 60 * 60e3) { state = 'now'; note = `still questionable close to tip: ${teamQ}`; }
+        else { state = 'wait'; reason = teamQ + (late ? ' (price not re-checked in the last hour)' : ''); }
+        if (state === 'now' && X.note.length) note = `${note ? note + '. ' : ''}Not holding it: ${short(X.note)}`;
       }
       try {   // Dec 20: picks the user told Claude to skip (fp_manual_skip.json) stay 'out' for that day
         const etDay = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
@@ -307,14 +314,14 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
         nowKeys.push(r);
       } else { delete r.stake; delete r.stake_u; if (o && o.bet_now_at) r.bet_now_at = o.bet_now_at; else delete r.bet_now_at; }
     }
-    console.log(`fp bet-now: ${rows.filter((r) => r.bet_state === 'now').length} now, ${rows.filter((r) => r.bet_state === 'wait').length} wait, ${rows.filter((r) => r.bet_state === 'out').length} out (ESPN injuries ${espnInj ? 'ok' : 'unavailable'}, ${LATE ? 'late update' : 'before 5 PM'})`);
+    console.log(`fp bet-now: ${rows.filter((r) => r.bet_state === 'now').length} now, ${rows.filter((r) => r.bet_state === 'wait').length} wait, ${rows.filter((r) => r.bet_state === 'out').length} out (ESPN injuries ${espnInj ? 'ok' : 'unavailable'}, ${SETTLE ? 'settle run' : 'scan'}, usual minutes ${AVG ? Object.keys(AVG).length + ' teams' : 'missing'})`);
   }
   // ---- NFL: most accurate analysts vs the props (games in the next 9 hours) ----
   const nflRows = []; let nflInfo = null;
   led.credits_nfl = led.credits_nfl || {}; led.credits_nfl[day] = led.credits_nfl[day] || 0;
   const nflR = OAK ? await safeFetch(`https://api.the-odds-api.com/v4/sports/americanfootball_nfl/events?apiKey=${OAK}`) : { j: [] };   // Dec 18 fix: safe + seeds left
   const nflEv = nflR.j; if (nflR.rem != null) left = nflR.rem;
-  const nflGames = (Array.isArray(nflEv) ? nflEv : []).filter((g) => { const t = new Date(g.commence_time).getTime(); return t > Date.now() + 15 * 60e3 && t < Date.now() + Number(env.FP_NFL_HOURS || 9) * 3600e3; });   // Dec 18: morning run passes 16
+  const nflGames = (!SETTLE && Array.isArray(nflEv) ? nflEv : []).filter((g) => { const t = new Date(g.commence_time).getTime(); return t > Date.now() + 15 * 60e3 && t < Date.now() + Number(env.FP_NFL_HOURS || 9) * 3600e3; });   // Dec 18: morning run passes 16
   if (nflGames.length) {
     const yr = new Date().getFullYear() - (new Date().getMonth() >= 6 ? 0 : 1);
     await sleep(2000); const ex = await fpGet(`/nfl/${yr}/rankings/experts?type=weekly`);
@@ -402,6 +409,12 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     const id = `fp_${day}_${pn(r.player).replace(/ /g, '_')}_${r.mk}_${r.side}`;
     if (have.has(id)) continue; have.add(id);
     led.picks.push({ pick_id: id, ...r, logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0 }); today++;
+  }
+  // Dec 25: props the old injury rule would have held get their own record (new_rule: true). Reviewed at 100 graded.
+  for (const r of nowKeys) if (r.old_rule_hold) {
+    const id = `fp_${day}_${pn(r.player).replace(/ /g, '_')}_${r.mk}_${r.side}`; let p = led.picks.find((x) => x.pick_id === id);
+    if (!p) { have.add(id); led.picks.push(p = { pick_id: id, ...r, logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0 }); }
+    if (p.status === 'OPEN' && !p.new_rule) Object.assign(p, { new_rule: true, new_rule_at: new Date().toISOString(), new_rule_price: r.mine.price, new_rule_line: r.line });
   }
   // Dec 20 PAPER TEST: 3-book props that pass every other recommendation rule. Not a bet recommendation; graded separately (paper:'3-book')
   // so we can decide whether the 4-book minimum should drop to 3. Capped at 10 per day.
