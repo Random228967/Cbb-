@@ -1,0 +1,21 @@
+# Starts the NBA props checks by the day's real tip times (user request, Dec 25 2026). Rules are at the top of auto/tip_watch.mjs. Never places a bet.
+name: NBA tip watch
+on:
+  schedule:
+    - cron: '9,39 14-23,0-3 * 10-12,1-6 *'   # one long window at a time, about 10 AM to midnight ET; the next one waits its turn
+  workflow_dispatch:
+    inputs:
+      minutes: { description: 'How long to watch (minutes)', required: false, default: '330' }
+permissions: { contents: read, actions: write }
+concurrency: { group: tip-watch, cancel-in-progress: false }
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - env: { GH_TOKEN: "${{ github.token }}", MINS: "${{ inputs.minutes || '330' }}" }
+        run: node auto/tip_watch.mjs $MINS

@@ -1,5 +1,6 @@
 # FantasyPros research tab: projections vs NBA prop lines + NBA/NFL news. Separate from the betting tabs; never alerts or bets.
 name: FantasyPros research tab
+run-name: ${{ inputs.tip && format('NBA props {0}', inputs.tip) || 'FantasyPros research tab' }}
 on:
   schedule:
     - cron: '30 16 * * *'   # ~11:30 AM ET scan (re-prices; picks up games whose props posted after the morning run)
@@ -25,6 +26,7 @@ on:
       mode: { description: 'scan, close or grade', required: true, default: 'scan' }
       cap: { description: 'one-off props credit cap for today (blank = 64)', required: false, default: '' }
       early: { description: '1 = morning preview, looks 18h ahead; tomorrow = all of tomorrow''s games (rows are not logged as test picks)', required: false, default: '' }
+      tip: { description: 'set by auto/tip_watch.mjs only: re-check held bets of games about to tip', required: false, default: '' }
 permissions:
   contents: write
 concurrency: { group: fp-tab, cancel-in-progress: false }
@@ -57,7 +59,8 @@ jobs:
       - name: Run
         if: steps.sel.outputs.go == 'yes'
         env:
-          FP_SETTLE: ${{ steps.sel.outputs.settle }}
+          FP_SETTLE: ${{ inputs.tip && inputs.mode == 'scan' && '1' || steps.sel.outputs.settle }}   # Dec 25: runs started by the tip watch re-check only games about to tip
+          FP_CLOSE_CAP: ${{ inputs.tip && '0' || '10' }}   # tip-watch closes use Pinnacle's free price only; the two timed closes keep their 10 credits
           FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
