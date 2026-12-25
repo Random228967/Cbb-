@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-25T21:38:53.280Z",
+ "updated_at": "2026-12-25T22:41:49.830Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -9,9 +9,9 @@
    "matched": 0
   },
   "NBA": {
-   "us": 11,
-   "pinnacle": 3,
-   "matched": 3
+   "us": 10,
+   "pinnacle": 2,
+   "matched": 2
   },
   "NHL": {
    "us": 11,
@@ -20,7 +20,7 @@
   },
   "NFL": {
    "us": 13,
-   "pinnacle": 14,
+   "pinnacle": 13,
    "matched": 13
   }
  },
@@ -40,8 +40,8 @@
      "p": 0.6455,
      "ok_to": -205,
      "book": "fanduel",
-     "price": -198,
-     "ev": -0.0285
+     "price": -200,
+     "ev": -0.0317
     }
    ],
    "props": []
