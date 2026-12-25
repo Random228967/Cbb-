@@ -880,3 +880,6 @@ in the same games, and win rate above blind favorites in the same games. Also sh
 ADJUSTMENTS (second step): candidates fixed now: (A) average with W2; (B) separate scale for big mismatches; (C) scale and home edge refitted by month; (D) average with the opening line (weight fitted). Choose by margin error on 2024-25 ONLY, then one look at 2025-26 and 2026-27.
 An adjustment is kept only if it lowers the margin error on both later seasons. Caveat: W2's results on these seasons' lines are already known, so they are not fully fresh. Tally +5 (~288).
 TR1 RESULT (Dec 25): PASS on the written rule (line-move part is a tie: +1.74 vs +1.72 blind favorites). Pooled 246-179 57.9% [53.8,61.9]. Adjustment C (scale by month) kept: 253-164 60.7% on the same two seasons. Needs new games. Tally ~288.
+
+### TR2 WOMEN'S MODEL 2 PAPER TEST (started Dec 25, user yes). Rules in auto/ncaaw_trank.py, written before any graded game; the favorite-drift comparison was corrected the same day before any game (all caught openers, not only the picked games).
+Elo scale frozen: 0.07866 points per Elo point, home 3.97, fitted on 2,067 games to Dec 23. No new look at past results. Tally unchanged (~288).

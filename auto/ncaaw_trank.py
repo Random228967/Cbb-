@@ -4,7 +4,8 @@
 # Lines come from the saved files of the two running jobs (line_watch.json, ncaaw_model.json), so both models are judged on the same games and prices.
 # PRE-REGISTERED Dec 25, before any graded game:
 #  MAIN 'open'   : the first DraftKings/FanDuel spread the watcher truly caught, 3+ points better than our number, same number (or better) still there 5+ minutes later. Our number must be SAVED BEFORE that line appeared.
-#                  READ at 100 graded: PASS = > 52.4% wins AND average move toward us > the average move toward the favorite in the same games (difference: 90% range above 0). DEAD at 50 if that difference is <= 0.
+#                  READ at 100 graded: PASS = > 52.4% wins AND average move toward us > the average move toward the favorite in ALL games whose first line was caught (difference: 90% range above 0).
+#                  DEAD at 50 if that difference is <= 0. (Corrected Dec 25 before any game: 'same games' would compare favorite picks with themselves.)
 #  'blend'       : same rule, number = plain average of this rating, Warren Nolan Elo (points per Elo point fitted once on games to Dec 23, then frozen) and Talisman Red; all three needed. Second look only.
 #  'morning'     : same moment and prices as W2's main record (game-day morning, best of DraftKings/FanDuel, 3+ points). Second look only, for a side-by-side with W2.
 #  No changes before the reads. Warren Nolan's page is read at most once a day; only each game's converted margin is saved, never his table.
@@ -62,11 +63,12 @@ def margin(h, a, nu, date):
 def nm(x):
     x = unicodedata.normalize('NFD', html.unescape(x or '')).encode('ascii', 'ignore').decode().lower().replace('&', ' and ').replace("'", ''); x = re.sub(r'\bst\.?$|\bstate\b', 'state', x); x = re.sub(r'^st\.? |^saint ', 'saint ', x); return re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9 ]', ' ', x)).strip()
 AL = {'uconn': 'connecticut', 'ole miss': 'mississippi', 'uic': 'illinois chicago', 'umass': 'massachusetts', 'app state': 'appalachian state', 'sam houston': 'sam houston state', 'seattle u': 'seattle', 'american university': 'american', 'ualbany': 'albany', 'iu indianapolis': 'iu indy', 'omaha': 'nebraska omaha', 'south carolina upstate': 'usc upstate', 'florida international': 'fiu', 'long island university': 'liu', 'ul monroe': 'louisiana monroe', 'se louisiana': 'southeastern louisiana', 'grambling': 'grambling state', 'mcneese': 'mcneese state', 'nicholls': 'nicholls state', 'pennsylvania': 'penn', 'queens university': 'queens', 'california baptist': 'cal baptist', 'ut martin': 'tennessee martin', 'kansas city': 'umkc', 'lsu new orleans': 'new orleans', 'southern miss': 'southern mississippi', 'hawaii': 'hawaii', 'miami': 'miami fl', 'miami oh': 'miami ohio', 'central connecticut': 'central connecticut state', 'presbyterian': 'presbyterian college', 'saint marys': 'saint marys college', 'north carolina state': 'nc state', 'brigham young': 'byu', 'southern california': 'usc', 'louisiana state': 'lsu', 'texas christian': 'tcu', 'central florida': 'ucf', 'virginia commonwealth': 'vcu', 'nevada las vegas': 'unlv', 'southern methodist': 'smu', 'alabama birmingham': 'uab', 'texas san antonio': 'utsa', 'texas el paso': 'utep', 'loyola md': 'loyola maryland', 'loyola il': 'loyola chicago'}
+MORE = {'fgcu': 'florida gulf coast', 'fau': 'florida atlantic', 'siue': 'siu edwardsville', 'uncw': 'unc wilmington', 'utrgv': 'ut rio grande valley', 'ulm': 'ul monroe', 'uncg': 'unc greensboro', 'uta': 'ut arlington', 'southeast missouri': 'southeast missouri state', 'detroit': 'detroit mercy', 'mount saint marys': 'mount st marys', 'seattle university': 'seattle u', 'long island': 'long island university'}   # Warren Nolan's short names -> ESPN's
 def keys(x): k = nm(x); return {k, AL.get(k, k)} | {q for q, v in AL.items() if v == k}
 NAMES = {}
 for t, x in P['names'].items():
     for k in keys(x): NAMES.setdefault(k, t)
-def tid(x): return next((NAMES[k] for k in keys(x) if k in NAMES), None)
+def tid(x): return next((NAMES[k] for k in keys(x) if k in NAMES), None) or next((NAMES[k] for k in keys(MORE.get(nm(x), '')) if k and k in NAMES), None)
 ELO = {}
 if D.get('through') and (D.get('elo_day') != day(et.date())) and et.hour >= 5:
     b = get('https://www.warrennolan.com/basketballw/2027/elo', n=1); D['elo_day'] = day(et.date())   # one read a day
@@ -106,7 +108,7 @@ def best(c): c = [q for q in c if q['e'] >= 3]; return max(c, key=lambda q: q['e
 for i, x in GM.items():
     lw = LW.get(i)
     if lw:
-        S = {b: m['s'] for b, m in lw['bk'].items() if m.get('s')}; x['last'] = {**x.get('last', {}), **{b: y['cur'][0] for b, y in S.items()}}
+        S = {b: m['s'] for b, m in lw['bk'].items() if m.get('s')}; x['last'] = {**x.get('last', {}), **{b: y['cur'][0] for b, y in S.items()}}; c = [(1 if y['first'][0] > 0 else -1) * (y['cur'][0] - y['first'][0]) for y in S.values() if y.get('caught') and y['first'][0]]; x['last_fav'] = c[0] if c else None
         for nme, j in (('open', 1), ('blend', 4)):
             if nme in x: continue
             C = []
@@ -120,7 +122,11 @@ for i, x in GM.items():
             if p: x[nme] = p
     w = W2.get(i)
     if w and w.get('pickt') and w.get('ontime') and w.get('espn'):
-        x['last_m'] = {b: v['cur'] for b, v in w['bk'].items() if 'cur' in v}; x['w2'] = w.get('fair')
+        x['last_m'] = {b: v['cur'] for b, v in w['bk'].items() if 'cur' in v}; x['w2'] = w.get('fair'); c = []
+        for v in w['bk'].values():
+            h = [q for q in v.get('hist', []) if q[0] <= w['pickt']]
+            if h and h[-1][1] and 'cur' in v: c.append((1 if h[-1][1] > 0 else -1) * (v['cur'] - h[-1][1]))
+        x['last_m_fav'] = c[0] if c else None
         if 'morning' not in x and (f := numat(x, w['pickt'], 1)) is not None:
             C = []
             for b, v in w['bk'].items():
@@ -134,16 +140,17 @@ for d in sorted({x['d'] for x in GM.values() if 'score' not in x and (now - when
     for g in board(d) or []:
         if g['done'] and g['id'] in GM and g['hs'] + g['as_'] > 0: GM[g['id']]['score'] = [g['hs'], g['as_']]
 def rec(k):
-    R = [x for x in list(GM.values()) + D['old'] if k in x and 'score' in x]; w = l = 0; mv = []; df = []; last = 'last_m' if k == 'morning' else 'last'
+    R = [x for x in list(GM.values()) + D['old'] if k in x and 'score' in x]; w = l = 0; mv = []; last = 'last_m' if k == 'morning' else 'last'
     for x in R:
         p = x[k]; c = p['s'] * (x['score'][0] - x['score'][1]) + p['line']; w += c > 0; l += c < 0; z = x.get(last, {}).get(p['b'])
-        if z is not None: v = p['line'] - p['s'] * z; mv.append(v); df.append(v - (v if p['fav'] else -v))   # minus the same game's move toward the favorite
-    r = lambda v: None if not v else round(sum(v) / len(v), 2); se = lambda v: 1.645 * (sum((q - sum(v) / len(v)) ** 2 for q in v) / (len(v) - 1)) ** .5 / len(v) ** .5 if len(v) > 1 else None; b = se(df)
-    return dict(w=w, l=l, n=w + l, move=r(mv), vs_fav=r(df), vs_lo=None if b is None else round(r(df) - b, 2), fav_picks=sum(x[k]['fav'] for x in R), open=sum(1 for x in GM.values() if k in x and 'score' not in x))
+        if z is not None: mv.append(p['line'] - p['s'] * z)
+    fa = [x[last + '_fav'] for x in list(GM.values()) + D['old'] if x.get(last + '_fav') is not None and 'score' in x]   # every lined game's move toward the favorite, picked or not
+    r = lambda v: None if not v else round(sum(v) / len(v), 2); vr = lambda v: sum((q - sum(v) / len(v)) ** 2 for q in v) / (len(v) - 1) / len(v); g = sum(mv) / len(mv) - sum(fa) / len(fa) if mv and fa else None; b = 1.645 * (vr(mv) + vr(fa)) ** .5 if len(mv) > 1 and len(fa) > 1 else None
+    return dict(w=w, l=l, n=w + l, move=r(mv), all_fav=r(fa), n_fav=len(fa), vs_fav=None if g is None else round(g, 2), vs_lo=None if b is None else round(g - b, 2), fav_picks=sum(x[k]['fav'] for x in R), open=sum(1 for x in GM.values() if k in x and 'score' not in x))
 D['record'] = {k: rec(k) for k in ('open', 'blend', 'morning')}
 R = [x for x in list(GM.values()) + D['old'] if x.get('w2') is not None and 'score' in x and x.get('num')]; D['miss'] = dict(n=len(R), ours=round(sum(abs(x['score'][0] - x['score'][1] + x['num'][-1][1]) for x in R) / len(R), 2), w2=round(sum(abs(x['score'][0] - x['score'][1] + x['w2']) for x in R) / len(R), 2)) if R else dict(n=0)
 for i in [i for i, x in GM.items() if (now - when(x['t'])).days >= 6]:
     x = GM.pop(i)
-    if 'score' in x and any(k in x for k in ('open', 'blend', 'morning', 'w2')): D['old'].append(x)
+    if 'score' in x and (any(k in x for k in ('open', 'blend', 'morning', 'w2')) or x.get('last_fav') is not None): D['old'].append(x)
 D['stale'] = bool(D.get('through')) and (et.date() - dt.datetime.strptime(D['through'], '%Y%m%d').date()).days > 5 and any(x['d'] <= yest for x in GM.values()); D['updated_at'] = iso
 json.dump(D, open(F, 'w'), separators=(',', ':')); print('games', len(GM), 'with blend', sum(x['num'][-1][4] is not None for x in GM.values()), 'record', D['record'], 'miss', D['miss'], 'stale', D['stale'])
