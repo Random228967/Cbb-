@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25T15:13:34.304Z",
+ "updated_at": "2026-12-25T15:21:19.015Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4029,6 +4029,17 @@
    "matchup": "Green Bay Packers @ Chicago Bears",
    "commence_time": "2026-12-25T18:00Z",
    "pick_id": "nfl_wind_401873141"
+  },
+  "bonus|2026-12-25|fdnba30-1225": {
+   "placed_at": "2026-12-25T15:21:17.665Z",
+   "updated_at": "2026-12-25T15:21:17.665Z",
+   "missing_at": null,
+   "selection": "San Antonio Spurs +5.5 + Minnesota Timberwolves +3.5 + Denver Nuggets +5.5",
+   "price": "about +144, +188 boosted",
+   "title": "FanDuel NBA 30% Boost: bet before noon",
+   "game": "Spurs @ Knicks 12:00 PM + Thunder @ Timberwolves 8:00 PM + Nuggets @ Warriors 10:30 PM",
+   "stake": "$25 max",
+   "bonus_id": "fdnba30-1225"
   }
  }
 }
