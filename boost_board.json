@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-25T01:01:49.006Z",
+ "updated_at": "2026-12-25T02:03:37.974Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -19,9 +19,9 @@
    "matched": 0
   },
   "NFL": {
-   "us": 16,
-   "pinnacle": 16,
-   "matched": 16
+   "us": 15,
+   "pinnacle": 15,
+   "matched": 15
   }
  },
  "books": {
