@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25T15:13:29.355Z",
+ "updated_at": "2026-12-25T15:13:31.811Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4018,8 +4018,8 @@
    "pick_id": "nfl_wind_401873140"
   },
   "ev|nfl_wind_401873141": {
-   "placed_at": "2026-12-25T15:13:27.901Z",
-   "updated_at": "2026-12-25T15:13:27.901Z",
+   "placed_at": null,
+   "updated_at": "2026-12-25T15:13:30.352Z",
    "missing_at": null,
    "selection": "Under 47.5",
    "book": "draftkings",
