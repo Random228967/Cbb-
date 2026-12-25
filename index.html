@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.31.0">
+<html lang="en" data-build="v10.31.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.31.0</title>
+  <title>CBB Deep Edge Engine — Build v10.31.1</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -350,7 +350,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.31.0</span>
+        <span class="badge-build" id="buildBadge">v10.31.1</span>
       </div>
     </div>
   </header>
@@ -426,7 +426,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.31.0';
+      var BUILD_VERSION = 'v10.31.1';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1135,10 +1135,12 @@
               var fairP = isNum(lp.pin_fair) ? Number(lp.pin_fair) : isNum(lp.pin_under_fair) ? Number(lp.pin_under_fair) : null;
               var ev = fairP != null && isNum(lp.price) ? (fairP * (lp.price > 0 ? 1 + lp.price / 100 : 1 + 100 / -lp.price) - 1) * 100 : 0;
               var k = 'ev|' + lp.pick_id, started = new Date(lp.commence_time).getTime() <= now;
+              var b3 = lp.books3 || {}, dk3 = b3.draftkings && (lp.line == null || Number(b3.draftkings.line) === Number(lp.line)) ? b3.draftkings : null;   // v10.31.1: slip links and prices at his three books
               out = out.filter(function (x) { return x.key !== k; });
               out.push({ src: 'ev', key: k, tier: 'Bet', small: true, stakeU: isNum(lp.stake_u) ? Number(lp.stake_u) : 0.5, why: '', found: lp.logged_at, betAt: lp.alerted_at || lp.logged_at, started: started, status: lp.status || 'OPEN', moved: false,
                 league: lp.sport || '', when: etTime(lp.commence_time), start: lp.commence_time, pick: lp.selection, game: lp.game || '', price: Number(lp.price), book: 'draftkings', edge: Number(ev.toFixed(1)), fair: fairP == null ? null : fairP,
-                link: lp.sport === 'NHL' ? 'https://sportsbook.draftkings.com/leagues/hockey/nhl' : 'https://sportsbook.draftkings.com/leagues/football/nfl', alts: [], est: true, note: lp.test === 'nhl_goalie' ? 'Backup goalie: ' + (lp.backup_goalie || '') : 'Forecast wind ' + (lp.wind || '') + ' mph' });
+                link: (dk3 && dk3.link) || (lp.sport === 'NHL' ? 'https://sportsbook.draftkings.com/leagues/hockey/nhl' : 'https://sportsbook.draftkings.com/leagues/football/nfl'), mk: lp.line == null ? 'm' : 't', side: lp.side || '', baseLine: lp.line == null ? null : Number(lp.line),
+                alts: ['fanduel', 'fanatics'].filter(function (b) { return b3[b]; }).map(function (b) { return { book: b, odds: b3[b].price, line: b3[b].line, ev: null, link: b3[b].link || null }; }), est: true, note: lp.test === 'nhl_goalie' ? 'Backup goalie: ' + (lp.backup_goalie || '') : 'Forecast wind ' + (lp.wind || '') + ' mph' });
             });
           } catch (e) {}
           // A bet you were just texted about shows right away, even if GitHub hasn't served the updated file to this phone yet.
@@ -1799,7 +1801,7 @@
           // v10.19: another book's price shows only for the SAME line; a different line is shown with its number (it is a different bet)
           var same = !alt || !isNum(alt.line) || !isNum(x.baseLine) ? !!alt && x.mk === 'm' : Math.abs(alt.line - x.baseLine) < 0.01;
           var price = k === x.book ? x.price : (alt && same && alt.odds != null ? alt.odds : null), other = k !== x.book && alt && !same && isNum(alt.line) ? ' at ' + (x.mk === 's' && alt.line > 0 ? '+' : '') + alt.line : '';
-          var href = (k === x.book && x.link) ? x.link : (NU_HOME[k] || '#');
+          var href = (k === x.book && x.link) ? x.link : (alt && nuIsSlip(k, alt.link) ? alt.link : (NU_HOME[k] || '#'));
           var gone = x.moved && (x.edgeNow == null || x.edgeNow < 0.01);   // v10.25: green only where this exact bet has a price, and never on a bet marked Skip it
           out += '<a class="nu-big' + (gone || price == null ? ' alt' : '') + '" style="flex:1;margin:0;min-height:48px;height:auto;padding:8px 4px;font-size:15px;text-align:center" data-ev-k="' + esc(x.key || '') + '" data-ev-book="' + k + '" data-ev-price="' + (price == null ? '' : Number(price)) + '" data-copy="' + esc(pickTeam) + '" href="' + esc(safeHref(href)) + '" target="_blank" rel="noopener noreferrer">' + esc(nuBookName(k)) + ' ' + (other ? '<small>' + esc(fmtOdds(alt.odds) + other) + '</small>' : fmtOdds(price)) + '</a>';
         });

@@ -43,6 +43,25 @@ async function windAlert(p) {
   p.alerted_at = new Date().toISOString(); console.log('alert sent:', p.game, p.selection); return null;
 }
 
+// Dec 25 fix (user: Make bet buttons blank): price and bet-slip link at each of his three books for a real bet, saved as p.books3 for the app's buttons.
+// 2 Odds API credits per bet. Never below the 3,000 floor, never when odds_api is off. A failure never stops the bet or its alert.
+async function addBooks(p) {
+  const K = process.env.ODDS_API_KEY; if (!K || NOTIFY.odds_api === 'off' || p.books3) return;
+  try {
+    const goalie = p.test === 'nhl_goalie', H = `https://api.the-odds-api.com/v4/sports/${goalie ? 'icehockey_nhl' : 'americanfootball_nfl'}/events`, T = () => ({ signal: AbortSignal.timeout(12000) });
+    const r0 = await fetch(`${H}?apiKey=${K}`, T()), evs = await r0.json(); if (!(Number(r0.headers.get('x-requests-remaining')) > 3010) || !Array.isArray(evs)) { console.log('book links skipped: credits or feed'); return; }
+    const [aw, hm] = p.game.split(' @ ').map(norm), last = (x) => norm(x).split(' ').pop();
+    const e = evs.find((x) => last(x.home_team) === hm.split(' ').pop() && last(x.away_team) === aw.split(' ').pop() && Math.abs(new Date(x.commence_time) - new Date(p.commence_time)) < 6 * 3600e3); if (!e) { console.log('book links: game not found', p.game); return; }
+    const r = await fetch(`${H}/${e.id}/odds?apiKey=${K}&bookmakers=draftkings,fanduel,fanatics&markets=${goalie ? 'h2h' : 'totals,alternate_totals'}&oddsFormat=american&includeLinks=true`, T()), j = await r.json(), out = {};
+    for (const b of j.bookmakers || []) {
+      const os = (b.markets || []).flatMap((m) => (m.outcomes || []).map((o) => ({ price: o.price, line: o.point ?? null, link: o.link || m.link || null, main: !/^alternate/.test(m.key), name: o.name })))
+        .filter((o) => (goalie ? last(o.name) === last(p.selection.replace(/ ML$/, '')) : o.name === 'Under'));
+      const x = os.find((o) => goalie || Number(o.line) === Number(p.line)) || os.find((o) => o.main); if (x) out[b.key] = { price: x.price, line: x.line, link: x.link };
+    }
+    if (Object.keys(out).length) { p.books3 = out; p.books3_at = new Date().toISOString(); } console.log('book links:', p.game, Object.entries(out).map(([k, v]) => `${k} ${v.line ?? ''} ${v.price} ${v.link ? 'link' : 'no link'}`).join(' | '), 'left', r.headers.get('x-requests-remaining'));
+  } catch (e) { console.log('book links failed', e.message); }
+}
+
 // DraftKings line from ESPN's odds feed: current (pre-game) or close (graded)
 async function dkOdds(sp, lg, id) {
   const o = await J(`https://sports.core.api.espn.com/v2/sports/${sp}/leagues/${lg}/events/${id}/competitions/${id}/odds?limit=50`);
@@ -252,7 +271,7 @@ async function retrySuppressed() {
     if (why == null) { p.bet = true; p.stake_u = 0.5; delete p.bet_suppressed; } else p.bet_suppressed = why;
   }
 }
-if (MODE === 'grade') await grade(); else { await retrySuppressed(); await scanWind(); await scanTeasers(); await scanGoalies(); }
+if (MODE === 'grade') await grade(); else { await retrySuppressed(); await scanWind(); await scanTeasers(); await scanGoalies(); for (const p of led.picks) if (p.bet && p.status === 'OPEN' && new Date(p.commence_time).getTime() > Date.now() + 5 * 60e3) await addBooks(p); }
 led.updated_at = new Date().toISOString();
 fs.writeFileSync(FILE, JSON.stringify(led, null, 1));
 const rec = (t) => { const x = led.picks.filter((p) => p.test === t), w = x.filter((p) => p.status === 'WIN').length, l = x.filter((p) => p.status === 'LOSS').length; return `${t} ${w}-${l} (${x.reduce((s, p) => s + (p.pnl || 0), 0).toFixed(2)}u), ${x.filter((p) => p.status === 'OPEN').length} open`; };
