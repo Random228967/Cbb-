@@ -516,3 +516,14 @@ CONTEST: SKIPPED (private repo not attached; second day). No idea tested, no sco
   Best copy: rho .6, G0 3, home .008, margin cap 80, blowout damping 80, no recency. Mean level gap 1.4 vs 2.2 points per 100. Adding games against non-D1 teams made it worse (0.982-0.987).
 - The copy predicts worse than ours: 2025-26 9.917 vs 9.786 (+0.131 +-0.037), 2026-27 10.871 vs 10.612 (+0.259 +-0.084). This is our imitation, not a test of T-Rank itself.
 - Leftover gap (sd 1.9 points per 100) is not explained by last season's rating (r 0.00); likely his roster-based preseason and private formula (not proven). STOP tuning toward T-Rank; judge changes by prediction error only.
+
+## Dec 25, 2026 (user request) - TR1 BACKTEST of our T-Rank-style women's rating vs ESPN/DraftKings lines (tr_bt.py, tr_adj.py, tr_fin.py; 0 credits). -110 assumed; opens are ESPN's recorded opens, not proven bettable.
+- PRIMARY (3+ points off the open, frozen rating): 2025-26 140-106 (56.9%), 2026-27 106-73 (59.2%), pooled 246-179, 57.9% [53.8,61.9], +44.6u, ROI +10.5%, move +1.74. Blind favorites in the same games 235-190 (55.3%), move +1.72. W2 rule 332-257 (56.4%).
+  Meets the written rule, but the line-move part only by 0.02 (a tie), and in 2026-27 blind favorites did better (112-67). 2024-25 (scale fitted there) 183-113.
+- Number got: 1 point worse 57.2%, 2 worse 53.9%. Ratings 2 days staler: 57.7% (no sign of using future results).
+- Miss on lined games, ours / open / close: 2025-26 10.09 / 10.07 / 9.92; 2026-27 10.67 / 10.78 / 10.18. Weight beyond the open 0.44 +-0.16 (real information); beyond the close 0.12 +-0.17 (none shown).
+- ADJUSTMENTS (chosen on 2024-25 margin error over all games): A blend with W2, B extra scale for mismatches, C scale + home edge by month, D blend with the open. C was best and lowers the miss in both later seasons: 9.770 -> 9.735 (-0.035 +-0.022), 10.601 -> 10.579 (-0.022 +-0.045). KEPT C.
+  Scale/home by month: Nov 1.110/3.95, Dec 1.065/3.04, Jan .967/2.68, Feb .993/2.44, Mar-Apr 1.009/3.30 (tr_month_scale.json). (D missed less on lined games, but it leans on the open itself, so it is not a separate opinion.)
+- ADJUSTED, 3+ off the open: 2025-26 131-88 (59.8%), 2026-27 122-76 (61.6%), pooled 253-164, 60.7% [56.9,64.4], +66.0u, ROI +15.8%; 1 worse 58.8%, 2 worse 55.4%. Blind favorites same games 55.4%. Move 0.27 points more than blind favorites [-0.01,+0.56].
+  The gain from 57.9% to 60.7% comes from swapping about 85 bets, so expect less than that forward. The adjusted version was looked at on the same seasons as the first; only new games are a clean test.
+- Tally +5 (~288).
