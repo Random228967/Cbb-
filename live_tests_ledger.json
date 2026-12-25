@@ -440,9 +440,35 @@
    "pin_close_total": 35,
    "pin_close_under": -105,
    "clv_note": "Dec 25 research: bet DK 35.5 -104; DK close 35.5; Pinnacle close 35 (-107/-105), half a point under his number; forecast 10.3 mph, observed 9.1"
+  },
+  {
+   "pick_id": "nfl_wind_401873141",
+   "test": "nfl_wind",
+   "sport": "NFL",
+   "event_id": "401873141",
+   "game": "Green Bay Packers @ Chicago Bears",
+   "commence_time": "2026-12-25T18:00Z",
+   "selection": "Under 47.5",
+   "side": "under",
+   "line": 47.5,
+   "price": -105,
+   "book": "DraftKings",
+   "pin_total": 48,
+   "pin_under_fair_at_pin_line": 0.508,
+   "pin_under_fair": 0.4905,
+   "wind": 14.3,
+   "gust": 29.5,
+   "temp": 32,
+   "venue": "Soldier Field",
+   "logged_at": "2026-12-25T15:04:41.479Z",
+   "status": "OPEN",
+   "pnl": 0,
+   "stake_u": 0.5,
+   "alerted_at": "2026-12-25T15:04:41.843Z",
+   "bet": true
   }
  ],
- "updated_at": "2026-12-25T08:55:40.316Z",
+ "updated_at": "2026-12-25T15:04:42.804Z",
  "wind_obs": {
   "401873127": {
    "game": "Atlanta Falcons @ Washington Commanders",
@@ -700,6 +726,38 @@
    },
    "final_total": 30,
    "dk_close_total": 35.5
+  },
+  "401873141": {
+   "game": "Green Bay Packers @ Chicago Bears",
+   "commence_time": "2026-12-25T18:00Z",
+   "venue": "Soldier Field",
+   "lat": 41.85003,
+   "lon": -87.65005,
+   "fc": [
+    {
+     "at": "2026-12-25T15:04:41.186Z",
+     "wind": 14.3,
+     "gust": 29.5,
+     "temp": 32,
+     "dk_total": null
+    }
+   ]
+  },
+  "401873142": {
+   "game": "Buffalo Bills @ Denver Broncos",
+   "commence_time": "2026-12-25T21:30Z",
+   "venue": "Empower Field at Mile High",
+   "lat": 39.73915,
+   "lon": -104.9847,
+   "fc": [
+    {
+     "at": "2026-12-25T15:04:42.074Z",
+     "wind": 6.6,
+     "gust": 10.7,
+     "temp": 52,
+     "dk_total": 52.5
+    }
+   ]
   }
  }
 }
