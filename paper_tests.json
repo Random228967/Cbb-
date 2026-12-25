@@ -1,6 +1,6 @@
 {
  "schema": "paper_tests_v1",
- "updated_at": "2026-12-25T17:34Z",
+ "updated_at": "2026-12-25T23:14Z",
  "groups": [
   {
    "title": "Running",
@@ -96,7 +96,7 @@
     {
      "name": "NBA teammate props after an injury",
      "what": "Props right after a rotation player is ruled out",
-     "now": "4 of 20 injuries; props 8-14",
+     "now": "6 of 20 injuries; props 8-14",
      "since": "Dec",
      "n": 22,
      "need": null
