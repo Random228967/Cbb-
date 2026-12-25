@@ -872,3 +872,10 @@ NOT PURSUED: high-altitude home teams in college basketball. KenPom's study of p
 points against an average of about 3.3, so the men's market pays for it. Women's is unmeasured; only worth it as a contest idea using our stored women's opens and closes.
 
 Dec 25 (user request): outside women's model ncaawbb vs DK open/close: worse than the close by 1.07 points; its line move is mostly the general drift toward favorites. Tally ~282.
+
+### TR1 BACKTEST OF OUR T-RANK-STYLE WOMEN'S RATING (Dec 25, user request). Written BEFORE pulling the lines or computing any bet.
+Data: ESPN/DraftKings (older seasons: ESPN's listed book) women's open + close spreads, 2023-24 to 2026-27 (to Dec 23). Rating frozen: rho .8, G0 4, home .014, recency on; points scale + home edge fitted on 2024-25 only (1.04 / 2.67). Walk-forward, games before that day only.
+2023-24 has no prior season -> not used for bets. PRIMARY: bet our side at the OPEN when 3+ points off, -110, seasons 2025-26 and 2026-27. PASS = > 52.4% in BOTH, pooled 90% by-day interval above 52.4%, average line move toward us above that of blind favorites
+in the same games, and win rate above blind favorites in the same games. Also shown: 1.5 and 5 points off, the close, half a point / 1 / 1.5 worse than the open, favorites vs underdogs, W2 on the same games. |open - close| > 12 dropped as corrupted.
+ADJUSTMENTS (second step): candidates fixed now: (A) average with W2; (B) separate scale for big mismatches; (C) scale and home edge refitted by month; (D) average with the opening line (weight fitted). Choose by margin error on 2024-25 ONLY, then one look at 2025-26 and 2026-27.
+An adjustment is kept only if it lowers the margin error on both later seasons. Caveat: W2's results on these seasons' lines are already known, so they are not fully fresh. Tally +5 (~288).
