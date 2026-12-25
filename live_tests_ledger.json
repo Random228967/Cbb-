@@ -434,7 +434,12 @@
    "result_total": 30,
    "close_total": 35.5,
    "clv_pts": 0,
-   "graded_at": "2026-12-25T08:55:40.173Z"
+   "graded_at": "2026-12-25T08:55:40.173Z",
+   "obs_wind": 9.1,
+   "obs_gust": 21.8,
+   "pin_close_total": 35,
+   "pin_close_under": -105,
+   "clv_note": "Dec 25 research: bet DK 35.5 -104; DK close 35.5; Pinnacle close 35 (-107/-105), half a point under his number; forecast 10.3 mph, observed 9.1"
   }
  ],
  "updated_at": "2026-12-25T08:55:40.316Z",

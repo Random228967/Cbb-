@@ -50,9 +50,9 @@ function slimOdds(items) {
   const order = ['DraftKings', 'ESPN BET', 'Caesars Sportsbook', 'consensus'];
   const full = items.filter((i) => i.homeTeamOdds?.open);
   const poolI = full.length ? full : items;
-  let it = null; for (const n of order) { it = poolI.find((i) => i.provider?.name === n); if (it) break; }
+  let it = null; for (const n of order) { it = poolI.find((i) => (/^draft\s*kings$/i.test(i.provider?.name || '') ? 'DraftKings' : i.provider?.name) === n); if (it) break; }
   it = it || poolI[0];
-  const ho = it.homeTeamOdds || {}, ao = it.awayTeamOdds || {}, o = { provider: it.provider?.name || null };
+  const ho = it.homeTeamOdds || {}, ao = it.awayTeamOdds || {}, o = { provider: /^draft\s*kings$/i.test(it.provider?.name || '') ? 'DraftKings' : it.provider?.name || null };   // Dec 25 fix: ESPN now also writes 'Draft Kings'
   for (const k of ['open', 'close']) {
     const hk = ho[k] || {}, ak = ao[k] || {}, tot = it[k] || {};
     o[`${k}_spread`] = am(hk.pointSpread?.american ?? hk.pointSpread?.alternateDisplayValue);

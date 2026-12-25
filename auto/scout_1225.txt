@@ -1,0 +1,5 @@
+You are helping a careful sports-betting researcher (pre-game bets only, US regulated books, tested against Pinnacle's closing line). Today is December 25, 2026. Be blunt, give links, say "not sure" when you are not sure. Under 600 words.
+1) Angle to attack: women's college basketball teams playing at high-altitude arenas (Wyoming, Air Force, Colorado, Utah, New Mexico, Northern Arizona, Denver, BYU, Weber State, Utah State). Is there published evidence that visitors fade late, that totals or spreads are mispriced, and why might the market already have it? What would confound a test (opponent quality, travel, repeat visits inside the conference)?
+2) Free, public, dated forecasting projects for basketball or hockey updated in the 2026-27 season (GitHub, Hugging Face, Kaggle, university pages) that publish predictions BEFORE games and keep a graded record. Name, link, terms if known.
+3) Free sources of when college lines first open at US books, or free line histories for women's college basketball.
+4) College basketball after the Christmas break (Dec 27 to Jan 3): any published evidence on rust, totals, or home court with students away? Give sample sizes.

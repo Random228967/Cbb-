@@ -21,6 +21,7 @@ def gband(p):
 def exe(p, real, src='ev', ck={}):
     if src == 'ev' and p.get('bet'):
         c = ck.get('ev|' + p['pick_id'][3:], {})
+        if c.get('placed_at') and C.P(c['placed_at']) > C.P(p['commence_time']): return 'unverified'   # Dec 25 fix: ticked after tip-off = not the pre-game pick (same rule as daily_status)
         return 'bet: line missing' if c.get('missing_at') else 'REAL bet'
     if p.get('verified') or p.get('avail') is True: return 'verified offered'
     if p.get('avail') is False or str(p.get('avail_note', '')).startswith('not') or p.get('bet_block') == 'not_offered': return 'not offered'
