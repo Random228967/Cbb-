@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-25T13:54:32.980Z",
+ "updated_at": "2026-12-25T14:47:17.215Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -29,15 +29,27 @@
    "games": [
     {
      "kind": "game",
+     "lg": "NFL",
+     "pick": "Chicago Bears to win",
+     "game": "Green Bay Packers @ Chicago Bears",
+     "start": "2026-12-25T18:00:00.000Z",
+     "p": 0.6324,
+     "ok_to": -193,
+     "book": "draftkings",
+     "price": -179,
+     "ev": -0.0143
+    },
+    {
+     "kind": "game",
      "lg": "NBA",
      "pick": "Denver Nuggets to win",
      "game": "Denver Nuggets @ Golden State Warriors",
      "start": "2026-12-26T03:30:00.000Z",
-     "p": 0.6371,
+     "p": 0.6367,
      "ok_to": -197,
      "book": "draftkings",
      "price": -191,
-     "ev": -0.0293
+     "ev": -0.03
     }
    ],
    "props": []
@@ -53,8 +65,8 @@
      "p": 0.6324,
      "ok_to": -193,
      "book": "fanduel",
-     "price": -174,
-     "ev": -0.0042
+     "price": -172,
+     "ev": 0
     },
     {
      "kind": "game",
@@ -62,23 +74,23 @@
      "pick": "San Antonio Spurs to win",
      "game": "San Antonio Spurs @ New York Knicks",
      "start": "2026-12-25T17:00:00.000Z",
-     "p": 0.6421,
-     "ok_to": -202,
+     "p": 0.6413,
+     "ok_to": -201,
      "book": "fanduel",
-     "price": -200,
-     "ev": -0.0368
+     "price": -196,
+     "ev": -0.0315
     },
     {
      "kind": "game",
-     "lg": "NFL",
-     "pick": "Buffalo Bills to win",
-     "game": "Buffalo Bills @ Denver Broncos",
-     "start": "2026-12-25T21:30:00.000Z",
-     "p": 0.6149,
-     "ok_to": -178,
+     "lg": "NBA",
+     "pick": "Minnesota Timberwolves to win",
+     "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
+     "start": "2026-12-26T01:00:00.000Z",
+     "p": 0.6224,
+     "ok_to": -184,
      "book": "fanduel",
-     "price": -178,
-     "ev": -0.0397
+     "price": -180,
+     "ev": -0.0318
     }
    ],
    "props": []
@@ -102,7 +114,7 @@
      "pick": "Denver Nuggets to win",
      "game": "Denver Nuggets @ Golden State Warriors",
      "start": "2026-12-26T03:30:00.000Z",
-     "p": 0.6371,
+     "p": 0.6367,
      "ok_to": -197
     },
     {
@@ -111,8 +123,8 @@
      "pick": "San Antonio Spurs to win",
      "game": "San Antonio Spurs @ New York Knicks",
      "start": "2026-12-25T17:00:00.000Z",
-     "p": 0.6421,
-     "ok_to": -202
+     "p": 0.6413,
+     "ok_to": -201
     }
    ]
   }
