@@ -10,6 +10,7 @@ def mv(r): return '' if not r or r.get('move') is None else f"line moved {r['mov
 def rows():
     W = (L('ncaaw_model.json').get('record') or {}).get('main') or {}; A = L('ncaaw_absence.json'); AR, H = A.get('record') or {}, A.get('hindsight') or {}; O = L('line_watch.json').get('record') or {}
     Q = L('line_watch.json').get('openers') or []
+    TR = {k: ((L('ncaaw_trank.json').get('record') or {}).get(k) or {}) for k in ('open', 'blend', 'morning')}
     S = (L('smallconf_ledger.json').get('record') or {}).get('all') or {}; M = L('meac_ledger.json').get('record') or {}; E = [p for p in L('ev_ledger.json').get('picks', []) if p.get('league') == 'NCAAB']
     sp, ml = wl([p for p in E if p.get('mk') == 's']), wl([p for p in E if p.get('mk') == 'm']); alt = [r for r in L('alt_ledger.json').get('rows', []) if r.get('status') == 'GRADED']
     I = L('inj_ledger.json'); inj = wl(I.get('picks', [])); gap = wl([p for p in L('gap_ledger.json').get('picks', []) if (p.get('ev') or 0) >= .08]); T = wl(L('ev_testbooks_ledger.json').get('picks', []))
@@ -21,6 +22,9 @@ def rows():
      ('Running', [
       dict(name="Women's model", what='Our number against DraftKings and FanDuel, locked the morning of the game, 3+ points off', now=txt(W.get('w', 0), W.get('l', 0), mv(W)), since='Dec 22', **R(W.get('n') or 0, 100)),
       dict(name="Women's opening lines", what='Same model at the first number posted, if it lasts 5 minutes', now=txt(O.get('w', 0), O.get('l', 0), mv(O)) + (f'. {len(Q)} opened 3+ points off, {sum(bool(q.get("held")) for q in Q)} lasted 5 minutes' if Q else ''), since='Dec 23', **R(O.get('n') or 0, 100)),
+      dict(name="Women's model 2 (T-Rank style)", what='Offense, defense and pace rating at the first number posted, 3+ points off, if it lasts 5 minutes', now=txt(TR['open'].get('w', 0), TR['open'].get('l', 0), mv(TR['open'])), since='Dec 25', **R(TR['open'].get('n') or 0, 100)),
+      dict(name="Women's model 2, blended", what='Averaged with Warren Nolan Elo and Talisman Red, same rule', now=txt(TR['blend'].get('w', 0), TR['blend'].get('l', 0), mv(TR['blend'])), since='Dec 25', **R(TR['blend'].get('n') or 0, 100)),
+      dict(name="Women's model 2, game morning", what="Same time and prices as Women's model, to compare the two", now=txt(TR['morning'].get('w', 0), TR['morning'].get('l', 0), mv(TR['morning'])), since='Dec 25', **R(TR['morning'].get('n') or 0, 100)),
       dict(name="Women's stars sitting out", what='Bet against a team when news says a star is out before tip', now=txt(AR.get('w', 0), AR.get('l', 0), mv(AR)) + (f". Stars who sat out: {H['stars_out']}, news reached us first on {H['flagged_before_tip']}" if H.get('stars_out') else ''), since='Dec 23', **R(AR.get('n') or 0, 100)),
       dict(name='Small-conference totals (MEAC included)', what='Our total at the first DraftKings number, 3+ points off', now=txt(S.get('w', 0), S.get('l', 0)), since='Dec 23', **R(S.get('n') or 0, 100)),
       dict(name='MEAC ratings, first version', what='Older MEAC number from scores only', now=txt(M.get('w', 0), M.get('l', 0)), since='Dec 21', **R(M.get('w', 0) + M.get('l', 0), 100)),

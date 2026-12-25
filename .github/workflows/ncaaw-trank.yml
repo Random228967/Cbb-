@@ -1,0 +1,29 @@
+# PAPER TEST ONLY (Dec 25 2026, user yes): our T-Rank-style women's rating beside the first women's model (auto/ncaaw_trank.py). No bets, no alerts, no secrets, no Odds API use.
+name: Women's T-Rank-style model (paper)
+on:
+  schedule:
+    - cron: '26,56 * * * *'
+  push:
+    branches: [main]
+    paths: ['auto/ncaaw_trank.py']
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: ncaaw-trank, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - run: pip install -q numpy
+      - run: python3 auto/ncaaw_trank.py
+      - run: |
+          git config user.name "ncaaw-trank" && git config user.email "actions@users.noreply.github.com"
+          cp ncaaw_trank.json /tmp/t.json
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/t.json ncaaw_trank.json && git add ncaaw_trank.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Women's T-Rank-style model (paper)" && git push -q origin HEAD:main && exit 0; sleep $((RANDOM % 15 + 4))
+          done
+          echo "::error::ncaaw_trank.json not saved"; exit 1
