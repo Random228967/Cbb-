@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.31.2">
+<html lang="en" data-build="v10.31.3">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.31.2</title>
+  <title>CBB Deep Edge Engine — Build v10.31.3</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -350,7 +350,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.31.2</span>
+        <span class="badge-build" id="buildBadge">v10.31.3</span>
       </div>
     </div>
   </header>
@@ -426,7 +426,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.31.2';
+      var BUILD_VERSION = 'v10.31.3';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -938,7 +938,7 @@
       function nuBetBase(key) {   // the logged pick behind a checkmark
         var i = key.indexOf('|'), src = key.slice(0, i), id = key.slice(i + 1), by = function (L, f) { return (L || []).filter(f)[0] || null; };
         if (src === 'ev') { var is = function (p) { return p.pick_id === id || String(p.pick_id).replace(/^evp?_/, '') === id; }, a = by(state.nuEv && state.nuEv.picks, is), b = by(state.nuPin && state.nuPin.picks, is); return (a && a.bet ? a : b && b.bet ? b : a || b) || by(state.nuLive && state.nuLive.picks, is); }
-        if (src === 'fp') return by(state.nuFpLed && state.nuFpLed.picks, function (p) { return nuFpKey(p) === id; });   // v10.31.2: paper-test props too (a ticked one stayed open forever)
+        if (src === 'fp') { var fl = state.nuFpLed && state.nuFpLed.picks; return by(fl, function (p) { return nuFpKey(p) === id && !p.paper; }) || by(fl, function (p) { return nuFpKey(p) === id; }); }   // v10.31.3: paper-test props too (a ticked one stayed open forever)
         if (src === 'argon') return by(state.nuArgon && state.nuArgon.picks, function (p) { return p.id === id; });
         return by(nuTotPicks(), function (p) { return p.id === id; });
       }
@@ -1006,7 +1006,7 @@
         var own = sh(x.sel, b.selection), all = sh(x.sel + ' ' + x.game, b.selection + ' ' + b.matchup); if (own === 0 || !(all >= 0.5)) return 0;
         return all + (A.join() === C.join() ? 1 : 0) + (Number(x.stake) === Number(b.wager) ? 0.5 : 0);
       }
-      function nuRealOpen(b) { return b.result !== 'W' && b.result !== 'L' && /^open\b/i.test(String(b.detail || '')); }   // v10.31.2: also 'Open (to pay $70.25)', which used to count as finished
+      function nuRealOpen(b) { return b.result !== 'W' && b.result !== 'L' && /^open\b/i.test(String(b.detail || '')); }   // v10.31.3: also 'Open (to pay $70.25)', which used to count as finished
       function nuDayBets() {
         var ck = nuChecks(), etd = function (t) { return new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }, cl = state.nuClear || {}, now = Date.now(), old = etd(now - 3 * 864e5), out = nuMyBets().map(function (x) { x.day = etd(x.start); x.from = NU_TAB[x.src][0]; return x; });
         Object.keys(ck).forEach(function (k) {
@@ -1087,7 +1087,7 @@
           .formatToParts(new Date(guess)).forEach(function (x) { q[x.type] = Number(x.value); });
         return base + (guess - Date.UTC(q.year, q.month - 1, q.day, q.hour % 24, q.minute, q.second));
       }
-      // v10.31.2: why a logged pick is not a bet. Same entry rules as auto/ev_scan.mjs, each checked on one copy: 5%+ from both methods, or for college totals 2.5%+ from Pinnacle and 1%+ from the other books.
+      // v10.31.3: why a logged pick is not a bet. Same entry rules as auto/ev_scan.mjs, each checked on one copy: 5%+ from both methods, or for college totals 2.5%+ from Pinnacle and 1%+ from the other books.
       function nuWhyNot(c, q, moved) {
         var p = c || q, cb = p.league === 'NCAAB';
         if (p.league === 'NFL' || p.league === 'NCAAF') return 'Football: untested';
@@ -1108,7 +1108,7 @@
           (state.nuPin && state.nuPin.picks || []).forEach(function (p) { var k = String(p.pick_id).replace(/^evp?_/, ''); (grp[k] = grp[k] || {}).q = p; });
           var day0 = nuDayStart();
           Object.keys(grp).forEach(function (k) {
-            // v10.31.2: a voided or deleted copy no longer hides the other ledger's copy, and every number below comes from ONE copy (the two can be on different lines).
+            // v10.31.3: a voided or deleted copy no longer hides the other ledger's copy, and every number below comes from ONE copy (the two can be on different lines).
             var usable = function (r) { return r && !r.deleted && r.status !== 'VOID' ? r : null; }, c = usable(grp[k].c), q = usable(grp[k].q); if (!c && !q) return;
             var bc = c && c.bet ? c : null, bq = q && q.bet ? q : null, isBet = !!(bc || bq);   // the scanner's BET signal (alert sent)
             var p = !isBet ? c || q : bc && bc.slip_link ? bc : bq && bq.slip_link ? bq : bc || bq;
@@ -1496,7 +1496,7 @@
         var base = [p.event_id, p.player, p.side, p.mk].join('|');
         return Object.keys(m).some(function (k) { var c = m[k]; if (k.indexOf('fp|') !== 0 || !c || !c.placed_at) return false; var q = k.slice(3).split('|'); return [q[0], q[1], q[2], q[4]].join('|') === base; }); }
       function nuFpInLedger(k) { var P = (state.nuFpLed && state.nuFpLed.picks) || []; if (nuFpInLedger.src !== P) { nuFpInLedger.src = P; nuFpInLedger.set = {}; P.forEach(function (p) { nuFpInLedger.set[nuFpKey(p)] = p.status; }); } return nuFpInLedger.set[k]; }   // v10.17.6 (VOID rows included)
-      // v10.31.2: you already bet the other side of this prop (hidden from the list, and no longer counted as 'to bet')
+      // v10.31.3: you already bet the other side of this prop (hidden from the list, and no longer counted as 'to bet')
       function nuFpOtherSide(r) { var m = nuChecksRO(); return Object.keys(m).some(function (k) { var c = m[k]; if (k.indexOf('fp|') !== 0 || !c || !c.placed_at) return false; var q = k.slice(3).split('|'); return q[0] === String(r.event_id) && q[1] === r.player && q[4] === r.mk && q[2] !== r.side; }); }
       function nuFpStarted(r) { return new Date(r.commence_time).getTime() <= Date.now(); }
       function nuFpGone(r, graded) { return graded[nuFpKey(r)] || Date.now() - new Date(r.commence_time).getTime() > 3.5 * 3600e3; }
@@ -1742,7 +1742,7 @@
         return out;
       }
       function nuLogRows(all) { var f = state.nuLogF || 'all', st = state.nuLogS || ''; return all.filter(function (x) { return (f === 'all' || (f === 'open' ? x.status === 'OPEN' : x.status !== 'OPEN')) && (!st || x.strat === st); }); }
-      // v10.31.2: nuHTML never redraws under a focused dropdown, and the Strategy menu keeps focus after a choice, so it froze every filter here. Let go of it first.
+      // v10.31.3: nuHTML never redraws under a focused dropdown, and the Strategy menu keeps focus after a choice, so it froze every filter here. Let go of it first.
       function nuLogRedraw() { var a = document.activeElement; if (a && a.id === 'nuLogS') a.blur(); nuRenderResults(); }
       function nuLogHtml() {
         var all = nuTestPicks(), f = state.nuLogF || 'all', st = state.nuLogS || '', lim = state.nuLogN || 40;
@@ -1889,7 +1889,7 @@
         if (!S.autoPop || !nuOn() || document.body.classList.contains('nu-open') || !nuShown('nuVPicks')) return;
         var seen = {}; try { seen = JSON.parse(localStorage.getItem('nu_seen') || '{}') || {}; } catch (e) {}
         var today = 'd' + Math.round(nuDayStart() / 3600e3); if (seen.d !== today || !seen.k) seen = { d: today, k: (seen.d === todayEst() && seen.k) || {} };   // betting day starts 1:00 AM ET (v10.16); old date-keyed list carried over once
-        var idx = -1, CK = nuChecksRO();   // v10.31.2: never pops up a bet you ticked or one marked Skip it
+        var idx = -1, CK = nuChecksRO();   // v10.31.3: never pops up a bet you ticked or one marked Skip it
         nuList.forEach(function (x, i) { var c = CK[x.key] || {}; if (x.tier === 'Bet' && !x.started && !seen.k[x.key] && idx === -1 && !c.placed_at && !c.missing_at && !(x.moved && (x.edgeNow == null || x.edgeNow < 0.01))) idx = i; });
         nuList.forEach(function (x) { seen.k[x.key] = 1; });
         try { localStorage.setItem('nu_seen', JSON.stringify(seen)); } catch (e) {}
