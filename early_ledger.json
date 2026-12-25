@@ -30,7 +30,16 @@
   }
  ],
  "credits": {},
- "today": {},
+ "today": {
+  "day": "20261225",
+  "looks": 1,
+  "openers": 0,
+  "checks": 0,
+  "numbers": 187,
+  "at": "2026-12-25T17:34:32.169Z",
+  "lines": 4,
+  "tries": {}
+ },
  "record": {
   "w": 0,
   "l": 0,
@@ -41,5 +50,5 @@
   "hi": null,
   "stop": false
  },
- "updated_at": "2026-12-25T17:45:00Z"
+ "updated_at": "2026-12-25T17:34:34.587Z"
 }
