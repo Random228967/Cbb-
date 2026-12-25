@@ -196,7 +196,8 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     }
   }
   // Dec 18 fix (#3): injury-news check, shared by the re-price path and the PLAY NOW pick. Full-name word match; negations don't count as good.
-  const bad = /\bout\b|ruled out|doubtful|questionable|game-time|will not play|won't play|sidelined|\blimited\b|minutes restriction|\brest(ing)?\b|unavailable|not (be )?available|won't be available|\b(will|to) miss\b/i;
+  const bad = /(?<!\b(?:dish(?:es|ed|ing)?|doles?|doled|doling|hand(?:s|ed|ing)?)\s)\bout\b|ruled out|doubtful|questionable|game-time|will not play|won't play|sidelined|\blimited\b|minutes restriction|\brest(ing)?\b|unavailable|not (be )?available|won't be available|\b(will|to) miss\b/i;
+  // Dec 25 fix: 'dishing out nine assists' in a game recap was read as 'out' and held back a good prop (Josh Hart). Only dish/dole/hand out is skipped; every other 'out' still counts.
   const good = /off (the )?injury report|\bcleared\b|\bwill play\b|\bavailable\b|\bprobable\b/i;
   const neg = /\b(not|no|never|won't|isn't|wasn't|unlikely|un)\b[\w\s']{0,20}\b(available|cleared|probable|play)\b|\bunavailable\b/i;
   const inj = [...((nbaNews && nbaNews.items) || [])].filter((n) => Date.now() - new Date(String(n.created).replace(' ', 'T') + 'Z') < 36 * 3600e3);
