@@ -465,10 +465,28 @@
    "pnl": 0,
    "stake_u": 0.5,
    "alerted_at": "2026-12-25T15:04:41.843Z",
-   "bet": true
+   "bet": true,
+   "books3": {
+    "draftkings": {
+     "price": -105,
+     "line": 47.5,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU84695452U4750_3"
+    },
+    "fanduel": {
+     "price": -105,
+     "line": 47.5,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.578646345&selectionId=7017917"
+    },
+    "fanatics": {
+     "price": -105,
+     "line": 47.5,
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226226221%22%2C%22marketId%22%3A%22825910402%22%2C%22selectionId%22%3A%222028750418%22%7D%5D%7D"
+    }
+   },
+   "books3_at": "2026-12-25T15:19:41.102Z"
   }
  ],
- "updated_at": "2026-12-25T15:04:42.804Z",
+ "updated_at": "2026-12-25T15:19:41.102Z",
  "wind_obs": {
   "401873127": {
    "game": "Atlanta Falcons @ Washington Commanders",
@@ -752,6 +770,13 @@
    "fc": [
     {
      "at": "2026-12-25T15:04:42.074Z",
+     "wind": 6.6,
+     "gust": 10.7,
+     "temp": 52,
+     "dk_total": 52.5
+    },
+    {
+     "at": "2026-12-25T15:19:40.355Z",
      "wind": 6.6,
      "gust": 10.7,
      "temp": 52,
