@@ -486,7 +486,7 @@
    "books3_at": "2026-12-25T15:19:41.102Z"
   }
  ],
- "updated_at": "2026-12-25T15:19:41.102Z",
+ "updated_at": "2026-12-25T16:00:09.983Z",
  "wind_obs": {
   "401873127": {
    "game": "Atlanta Falcons @ Washington Commanders",
@@ -780,6 +780,13 @@
      "wind": 6.6,
      "gust": 10.7,
      "temp": 52,
+     "dk_total": 52.5
+    },
+    {
+     "at": "2026-12-25T16:00:09.686Z",
+     "wind": 6.1,
+     "gust": 8.7,
+     "temp": 53,
      "dk_total": 52.5
     }
    ]
