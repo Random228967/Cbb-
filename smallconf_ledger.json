@@ -1,6 +1,22 @@
 {
  "schema": "smallconf_v1",
- "games": {},
+ "games": {
+  "401927356": {
+   "id": "401927356",
+   "date": "2026-12-28T19:00Z",
+   "home": "North Carolina Central",
+   "away": "Truett McConnell",
+   "neutral": false,
+   "pool": false,
+   "meac": false,
+   "own": {
+    "margin": 20.1,
+    "total": 157.0
+   },
+   "own_at": "2026-12-25T10:18:53Z",
+   "status": "pre"
+  }
+ },
  "picks": [],
  "small_conf": [
   "1",
@@ -75,7 +91,7 @@
    "propose": false
   }
  },
- "updated_at": "2026-12-24T15:50:41Z",
+ "updated_at": "2026-12-25T10:18:53Z",
  "n_games": 2757,
  "n_lined": 2223
 }
