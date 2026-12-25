@@ -1,6 +1,6 @@
 # Scouting log (new sources, AIs/agents, angles). One dated entry per run. Every 7th run: review, drop search methods that find nothing.
 Format per source: link | covers | history | update speed | terms for automated use | before the line moves? | sample pulled? | verdict.
-Search-method tally (method: runs tried / useful finds): web search 'open-source model + tracked record': 2/1 | ask Gemini for sources: 2/1 | OpenRouter free models: 2/0 (failed Dec 23 and 24)
+Search-method tally (method: runs tried / useful finds): web search 'open-source model + tracked record': 3/2 | ask Gemini for sources: 3/1 | OpenRouter free models: 3/0 (failed Dec 23, 24, 25 -> DROPPED; retry only at the 7th-run review)
 
 ## 2026-12-23 (run 1 of this log; earlier scouting lives in FINDINGS.md / EXPLORATION_LOG.md, e.g. E1-E4 NBA experts, Dec 22 NCAAW local news)
 NEW FREE SOURCE (usable): Talisman Red women's college ratings + game predictions | talismanred.com/ratings/whoops/predictions.shtml (+ wbb_rankings.txt) |
@@ -32,3 +32,15 @@ AIs: Gemini 3.8 Flash answered (1 call). On news timing it repeats our D23a resu
 TONIGHT'S ANGLE (schedule quirk): NHL holiday-break travel ban. Gemini said visitors may only fly on game day (Dec 27); a schedule check shows play resumes Dec 26 this year. Too few games -> dropped untested.
 WHAT FAILED: contest and GitHub sweep (private repo not attached); OpenRouter.
 NEXT ANGLES: arena altitude for women's college, college officials, NHL backup goalies.
+
+## 2026-12-25 (run 3)
+NEW LEAD: inspectorgad/ncaawbb | github.com/inspectorgad/ncaawbb | women's college model (Torvik 50%, Warren Nolan 30%, own rating 20%; home edge 2.6, typical miss 12 points) | locks its predictions daily in site/data/history/predictions.json,
+  so they are dated and checkable | no licence shown, no accuracy published yet | its log was not opened (other GitHub repos are outside this run's access) -> read the log in the Sunday GitHub sweep once the private repo is attached.
+  Compare on margin error against the DK close before borrowing anything; it could be a third independent women's number next to W2 and Talisman Red.
+FOUND, NOT READ (GitHub pages rate-limited or failed twice): colbymechem05/The-Mech-Model (men + women, claims a logged record vs Vegas), willyjo423/cbb-forecast, dsrackler17/EdgeDeskSports PR 755 (women's pregame forecasts).
+CHECKED: macfax.usu.edu/validation = no accuracy numbers, no downloads. Yesterday's leads: thepredictiontracker.com basketball and chalkIQ did not come up in web search -> not reachable from a scheduled run, dropped unless he opens them.
+AIs: Gemini 3.8 Flash answered (1 call): no published edge for altitude, holiday rust or empty student sections. Its backtest numbers (e.g. road teams Dec 25-Jan 3 49-51%, ~1,200 games) came with no usable source -> NOT evidence.
+  It suggested OddsPortal for women's openers (terms not checked). OpenRouter: 404, two rate-limited, one timeout.
+TONIGHT'S ANGLE (arena conditions): altitude home courts. The men's market already gives these teams about half a point to a point extra (kenpom.com/blog/mining-point-spread-data-home-court-advantage/); raw effect in kenpom.com/blog/how-much-is-air-worth/ (small samples).
+WHAT FAILED: contest and GitHub sweep (private repo not attached), OpenRouter, both Dec 24 leads.
+NEXT ANGLES: college officials, NHL backup goalies, women's teams on long holiday layoffs.

@@ -4,8 +4,8 @@ Read this FIRST every run, then FINDINGS.md, EXPLORATION_LOG.md and SCOUTING_LOG
 not history; history goes in FINDINGS.md / EXPLORATION_LOG.md). The stored daily prompt (updated Dec 23) wins over older notes here.
 
 ## Last updated
-2026-12-24 daily run (Thu 4:55 AM ET). Previous: Dec 23 daily run + Dec 23 interactive sessions.
-Dec 24: 4 small fixes (LSU New Orleans grading, Talisman timer, injury-report archive, 25-alert line); 0 credits; contest skipped.
+2026-12-25 daily run (Fri 4:55 AM ET). Previous: Dec 24 daily run + Dec 24 interactive sessions.
+Dec 25: 4 small fixes (two did-not-play props voided from his export, ESPN 'Draft Kings' spelling in research_collect, credit pace, late-ticked bet in results_breakdown); 0 credits; contest skipped.
 BLOCKED: scheduled runs get 403 on Random228967/deep-edge-research, so NO contest and NO Sunday GitHub sweep (due Dec 27) until he recreates the scheduled task from a new chat
 with BOTH repos added. Do not retry add_repo in a run; do not run the contest in public.
 
@@ -20,7 +20,7 @@ with BOTH repos added. Do not retry add_repo in a run; do not run the contest in
 
 ## CREDITS
 - odds_api switch: auto/notify.json "on" (user turned it back on Dec 22). "off" = no job spends credits.
-- RESET = 1st OF EVERY MONTH. 3,933 left Dec 24 03:40 UTC. Dec 23 used ~270 (jobs ~115-130, rest boost/promo checks). Max 133/day to end above 3,000 on Jan 1; at the floor live checks stop.
+- RESET = 1st OF EVERY MONTH. 3,787 left Dec 25 01:13 UTC. Dec 24 used ~146, Dec 23 ~270 (jobs ~115-130, rest boost/promo checks). Max 120/day to end above 3,000 on Jan 1; floor likely ~Dec 30-31 at the current pace; at the floor live checks stop.
 - Research budget (user, Dec 23): <= 15/run through Dec 31; from Jan 1 <= 100/run, <= 200 on Sundays. Kill-checks first. Spend 0 if the projection ends < 3,000.
 - Paper caps now: deriv 0, fp_timing 0, soccer 0, inj 9, alt 2, closes 10. Lowering is allowed; raising needs his yes.
 
@@ -32,7 +32,7 @@ with BOTH repos added. Do not retry add_repo in a run; do not run the contest in
 - Trust CLV only on alerted/verified picks (shadow prices are often phantom). Use clv_power.py (power no-vig) for any ML/underdog CLV claim.
 
 ## Live and real-money
-- Real scanner bets 31-16 +11.5u (Dec 24), true-close CLV power-ML -0.5% [-2.0,+1.0] (n=41) = no measurable edge yet.
+- Real scanner bets 31-16 +11.5u (Dec 25), true-close CLV power-ML -0.5% [-2.0,+1.0] (n=41) = no measurable edge yet.
 - agree_alerts = "totals" (user, Dec 22: keep men's college TOTALS); MLs paused (25-alert rule Dec 21); college spreads "paper" (Dec 20).
   daily_status splits those alerts by market: live TOTALS n=26, true-close CLV -1.3%. At n=30: report with an interval; if clearly below 0, propose pausing (his call).
 - AGREE_PIN 2.5%. Line-gap guard 2.0 pts (MAX_GAP). LINE-GAP BAND lines in daily_status; revisit when every band has n >= 30.
@@ -40,14 +40,14 @@ with BOTH repos added. Do not retry add_repo in a run; do not run the contest in
   pausing without materially new data. N1 PRICE GATE -2% vs US no-vig median live (fp_tab). Pinnacle prop coverage is thin; report it.
 - FANATICS availability 1/49 (Dec 20). Re-read at 10 real Fanatics attempts. Bets ticked after tip-off are excluded from the real record.
 - real_bets.json = his book exports. Dec 19 export incomplete -> ask him for the Dec 19 history (still open).
-- fp_ledger REVIEW x2 (his bets, Dec 20): Wiggins O6.5 pts and Duren O6.5 reb: both were ruled out and did not play (checked Dec 24) -> should be refunded; set VOID when he confirms.
+- fp_ledger REVIEW: none open (Wiggins and Duren of Dec 20 set VOID Dec 25; his export shows both stakes returned).
 
 ## Standing permission (user, Dec 15)
 - Fix clear bugs yourself, INCLUDING live-scanner pricing math (back with data, verify with ev-scan-now, log + report). Strategy/thresholds/markets/stakes/hours need his yes.
 
 ## PENDING PROPOSALS (need the user's yes)
 - POWER NO-VIG as the reported measure for MLs (pending since Dec 21): changes reported dog EV/CLV ~2 pts, not which picks are better.
-- Step 5b Dec 24: NO strategy change proposed (no group with n >= 30 beats the current rule on holdout CLV beyond noise; best 'drop FD' +1.1% vs +0.7%, n=49).
+- Step 5b Dec 25: NO strategy change proposed (no group with n >= 30 beats the current rule on holdout CLV beyond noise; best 'drop FD' +1.1% vs +0.8%, n=50).
 - Advice stands: attempt bets within ~5 min of the alert (fill 12/12 vs 25/34 later).
 
 ## Open threads (in order; exact next step)
@@ -66,13 +66,13 @@ with BOTH repos added. Do not retry add_repo in a run; do not run the contest in
 0b. NIGHT-BEFORE TOTALS = LIVE HALF BETS ($15, his yes Dec 23, separate record). auto/night.mjs, night_numbers.json, night_ledger.json, night_seen.json, same Totals tab. Same private method, same frozen settings, own stop at 30. First possible: Dec 26 for Dec 27 games. Check: openers caught, live check agreeing, alert delivered.
 1b. NEW PAPER TESTS (user yes, Dec 23): women's OPENING LINES (auto/line_watch.py -> line_watch.json) and women's STARS OUT (auto/ncaaw_absence.py -> ncaaw_absence.json). Rules in the file headers; read at 100, dead at 50 if
    average move <= 0. On mornings with women's games: WebSearch the stars in ncaaw_absence.json 'watch'; anyone reported OUT since her last game goes in ncaaw_out.json {"out":[{"player","status":"out","seen":ISO time,"src","url"}]}.
-   Check the watcher ran all day (gaps = missed openers). ~Dec 30: from line_watch.json report true opening hours and how long first numbers last, by book, men and women.
+   Check the watcher ran all day (gaps = missed openers). Dec 25: 0 openers truly caught so far = no college games since it started, not a bug; if still 0 after the Dec 27-28 slates, debug it. ~Dec 30: from line_watch.json report true opening hours and how long first numbers last, by book, men and women.
    PAPER TEST LIST (user wants it kept current): edit auto/paper_tests.py whenever a test starts, pauses or ends -> paper_tests.json (app, Results tab) + PAPER_TESTS.md.
 2. W1 FRIEND'S NCAAW PICKS (top lead: 34-0-6 vs close, +2.9 pts, n=40). He pastes them; never publish before tip; never commit them. Log time received,
    number then, number bet, skipped ones too. Free paper test of DK NCAAW opens/moves needs his OK (not asked yet in a run; ask in the summary only once).
-3. L1b evening AGREE-size gaps still up at 5 min (from Dec 22 on): read at n >= 30 (~Jan 2-5) with gap_life.py + L1 snippet.
+3. L1b evening AGREE-size gaps still up at 5 min (from Dec 22 on): read at n >= 30 with gap_life.py + L1 snippet. Dec 25: 5 of 30 (no college games Dec 24-26), so more likely ~Jan 8-12.
 4. EXECUTION: who_moved.py each run. Pre-registered: 'book moved last' CLV < 0 and 'pinnacle moved last' > 0 at >= 15 each -> propose filter.
-   Dec 24: 13 (0.0%) vs 25 (-0.6%) -> wait.
+   Dec 25: 13 (0.0%) vs 25 (-0.6%), unchanged -> wait.
 5. ALT-LINE PAPER TEST (alt_ledger.json, <= 2 credits/day): kill rule after 20 rows with lag <= 10 min and main edge >= 2%: median +1.5..+4.5 rung edge < 1% -> dead.
    Dec 24: 3 of 20 rows. Check alt-test runs exist each run.
 6. N2 INJURY-SPEED PAPER (inj_ledger.json, <= 9/day): 4 events (all 'nba'), 9 priced rows, all negative. Dead if mean ev15 <= +1% after 20 events. D23a says ESPN-sourced events are ~1 h late by
@@ -80,16 +80,16 @@ with BOTH repos added. Do not retry add_repo in a run; do not run the contest in
 7. TICKS / LATENCY: collector -> odds-data ticks/ (Pinnacle, Action Network US books, ESPN injuries 's=inj', Pinnacle props 'pinp' from Dec 21).
    ~Dec 28: latency map + decay (latency_map.py), gap_life.py, stale_follow.py rerun ONLY for 'line beats close %' by book (no new variants).
    D23a done (news_latency.py): do not rerun before ~3x the data (~Jan 15) and only with a faster news source: use odds-data inj_hist/ (official NBA report every 15 min, archived daily since Dec 24).
-8. NFL wind (real half bets): 0-1 (KC U36.5 -106, DK close 37.5, Pinnacle 37). Each bet: DK price/close, Pinnacle close (archive lg NFL), forecast vs observed
+8. NFL wind (real half bets): 1-1 (KC U36.5 -106 lost, DK close 37.5, Pinnacle 37; HOU-PHI U35.5 -104 won, DK close 35.5, Pinnacle close 35). Each bet: DK price/close, Pinnacle close (archive lg NFL), forecast vs observed
    (led.wind_obs). Week 17 games Dec 25-28. After ~15 bets with CLV <= 0 -> propose -115 or better / 12+ mph. After ~3 weeks: forecast error by lead time.
 9. PROPS: (a) daily PROP PRICE lines (US no-vig -3.7% n=88; Pinnacle -4.9% n=30). (b) Pre-registered: sharper prop judge = log loss of Pinnacle last pre-tip
    no-vig vs US median, >= 200 graded. (c) J8 re-test on games from Dec 21 (gap 10-35%, FP minus market >= +3 pts, by-game 90% CI > 0, n >= 400, ~Dec 30).
-   (d) big 38-28 (+5.9% ROI) vs small 37-44 (-13.3%), Dec 24 -> re-read at 100 each. BET NOW vs WAIT first read ~Jan 1 (6/9 now).
+   (d) big 38-28 (+5.9% ROI) vs small 37-44 (-13.3%), Dec 25 -> re-read at 100 each. BET NOW vs WAIT first read ~Jan 1 (6/9 now).
    (e) GAP PAPER (gap_ledger.json): judge only ev >= 0.08; read at 100 graded (0 so far). Two-book locks logged in `arbs` (0).
 10. nhl_goalie 3-9 (n=12): add Pinnacle true-close CLV from the archive (lg NHL) at n >= 15.
 11. Caesars/BetRivers: re-read at n >= 150 verified each (POWER-ML lines). Y3 Pinnacle limit as anchor: re-read at ~50 AGREE picks with pin_limit.
 12. Dec 28 cleanup: delete soccer-test workflow + script (keep ledger); halves test stays paused (cap 0).
-13. SCOUTING LEADS: thepredictiontracker.com basketball results and chalkIQ (find via search, sample, terms).
+13. SCOUTING LEADS: github.com/inspectorgad/ncaawbb (women's model, locks dated predictions in site/data/history/predictions.json) and colbymechem05/The-Mech-Model: read in the first Sunday GitHub sweep that can run.
 14. Queue: slope recheck at ~100 AGREE bets; higher min edge inside AGREE at >= 30 per bucket; FP news timing (needs prospective timestamps).
 
 ## Ideas parked
@@ -101,6 +101,7 @@ with BOTH repos added. Do not retry add_repo in a run; do not run the contest in
 - Faster injury source (official NBA report / beat writers) self-timestamped vs Pinnacle ticks: the only way an injury-timing edge could exist (D23a).
 
 ## Ruled out (cumulative; details in EXPLORATION_LOG.md)
+Dec 25: altitude home courts, men's (already in the spread; not tested by us). Dec 24: NFL prop Unders 3 h before kickoff (N1-N3).
 Dec 23: ESPN injury feed as a timing signal (D23a: Pinnacle first 60/67, US books no slower on news moves).
 Dec 22: BetRivers as edge book (D22c), power-vs-proportional as a pick filter (D22a), faster ticks = better CLV (D22b, n<30), S3 college AGREE replay (frozen vendor prices),
   L1 latency edge for phone alerts, S1/S2 FP projection prop rule, S4/S6/S7 prop variants, P-TYPE, NCAAW blind 15+ favorites (W1b).
@@ -117,12 +118,12 @@ Parked as too thin: NCAAW without Pinnacle (now W2/W1), teammate props after a l
 
 ## Tools
 - App release: python3 tests/app_test.py (must print FAILED []); scanner scenarios tests/scanner_mock.mjs. Other sessions edit index.html: pull + check git log first.
-- Gemini: auto/gemini.mjs via probe (default gemini-3.8-flash; Pro = gemini-pro-latest). Other AIs: auto/ai_models.mjs `all` (5-8 min; 150 s per model).
+- Gemini: auto/gemini.mjs via probe (default gemini-3.8-flash; Pro = gemini-pro-latest). Other AIs: auto/ai_models.mjs (OpenRouter) failed Dec 23, 24, 25 -> skip until the 7th-run scouting review (~Dec 29).
   Probe args: prompt path relative to auto/. Repo is public: no keys, friend's picks or NBL spreadsheet in prompts.
 - Open-Meteo historical-forecast/previous-runs work from the probe runner. ESPN scoreboards: one date per call; basketball linescores via site.api.espn.com.
 - clv_recheck.py for picks before Dec 21; clv_power.py; gap_life.py; stale_follow.py; latency_map.py; who_moved.py; news_latency.py (D23a).
 - WebSearch/WebFetch work in the session for public pages (fetch only URLs a search returned; otherwise use the probe).
-- Multiple-testing tally: ~275 looks (Dec 24: 0 new); see EXPLORATION_LOG.
+- Multiple-testing tally: ~278 looks (Dec 24: 3 NFL Unders; Dec 25: 0 new); see EXPLORATION_LOG.
 - git push from the sandbox can lose a race with the bots: check `git status -sb` shows no 'ahead' BEFORE dispatching a probe.
 - WebFetch in a scheduled run only opens links a search returned.
 - WATCH LEDGER: NCAAB games Pinnacle never lists = ev_pass_ledger rows with pin_posted === false (~5 graded; need 100).

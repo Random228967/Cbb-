@@ -469,3 +469,21 @@ RESULTS (step 5b): real scanner bets 31-16, +11.5u, true-close CLV -0.5% [-2.0,+
   L1 update: 129 AGREE-size gaps in 10 days of ticks, average CLV 0.0%; median life 6 min (DK 3, FD 9). Same answer with 40% more data.
   Injury-speed paper test: 4 events, 9 priced rows, all 9 negative (-3% to -10%). Too few (kill read at 20 events) but pointing to dead.
 CONTEST: SKIPPED. Scheduled runs cannot attach the private repo deep-edge-research (HTTP 403 from the session's GitHub access). No idea tested, no score change. Same for the weekly GitHub sweep (next due Sunday Dec 27).
+
+## Dec 25, 2026 — daily run (4:55 AM ET)
+PROTECT: watchdog lists no problems; no failed jobs in the last 600 runs (since Dec 24 11:47 UTC). audit_ledgers: 0 real grading errors (same 6 BetRivers test-book rows, by design). Nothing stuck open.
+FIXED (none touch live prices, rules or stakes): (1) his two REVIEW props of Dec 20 (Wiggins O6.5 points, Duren O6.5 rebounds) are now VOID: his own Dec 20 sportsbook export already shows both players' props as returned.
+  (Duren in the export is 7+ rebounds at DraftKings; the ledger row was FanDuel O6.5. Same bet, other book.) (2) auto/research_collect.mjs did not know ESPN's new spelling 'Draft Kings' (the spelling that blocked the
+  Dec 24 wind alert; live_tests was fixed that night) and would have saved another book's line. (3) daily_status credit pace rounded days down: the true limit is 120 a day, not 131.
+  (4) results_breakdown counted the Delaware bet ticked after tip-off as a real bet; now left out as in daily_status (31-16, CLV -0.3% +-1.5, n=40, proportional for non-MLs).
+CREDITS: 3,787 left. Dec 24 used ~146 (3,933 -> 3,787); Dec 23-24 together ~440, incl. boost and promo checks. Limit to keep 3,000 by Jan 1: 120 a day. The scheduled jobs alone run ~115-130 a day, so the floor could be reached
+  around Dec 30-31, sooner with extra boost checks. The scanner stops paid checks at 3,000. Research spend this run: 0.
+WIND (real half bets): 1-1. HOU-PHI Under 35.5 -104 WON (17-13). DK close 35.5; Pinnacle close 35 (-107/-105) = half a point under his number (Pinnacle was 36 at the alert). Forecast 10.3 mph, observed 9.1 (KC: 13.4 vs 15.5).
+RESULTS (step 5b): real scanner bets 31-16, +11.5u; true-close CLV power-ML -0.5% [-2.0,+1.0] (n=41): no new graded bets, unchanged. Live totals alerts n=26, -1.3% (read at 30). Holdout: no filter with n >= 30 beats the current rule
+  beyond noise (best 'drop FD' +1.1% vs +0.8%, n=50, inside the noise). NO PROPOSAL. Props price vs US no-vig close -3.8% +-1.2 (n=100), vs Pinnacle -4.2% +-2.2 (n=36); props he placed 50-43, +3.95u at listed prices.
+  BET NOW 2-4 / WAIT 10-5: too few. Big 38-28 / small 37-44: unchanged.
+  His export through Dec 24: 147-97, +$1,491 on $5,549. Without boosts 128-77, +$1,041 on $4,590. Women's spreads 33-13 (+$403), NBA props 46-25 (+$389, but the prices were ~4% worse than the close), men's totals 24-10 (+$278),
+  men's spreads 15-14 (+$6). The export misses some losing props (see Dec 22), so treat its ROI as too high.
+OPEN THREADS: L1b evening gaps still up at 5 min: 5 of 30. who_moved 13 vs 25, unchanged. gap_life n=131, CLV +0.1%. Early-line watcher: 139 first lines, 0 truly caught, and not a bug: there have been no college games since it started
+  on Dec 23, and the Christmas NBA lines were up before its first look. Talisman collector works (6 games so far, fetched 09:48 UTC). Women's games and night-before totals restart from Dec 26 on.
+CONTEST: SKIPPED (private repo not attached; second day). No idea tested, no score change.

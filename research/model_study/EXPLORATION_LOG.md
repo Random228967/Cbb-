@@ -865,3 +865,8 @@ RESULT (Dec 24): N1, N2, N3 ALL FAIL. 224 games, weeks 1-15, 356 players, price 
 - Unders won 48.8% where the no-vig price said 49.1% (n=3,028): no Under bias left in the price. Overs 2720-2876, -6.3%. The cost is the vig, about 4 to 5%.
 - By time: weeks 1-12 about even, weeks 13-15 520-633. Lead found by looking (NOT a rule, 7 stats looked at): rushing-yards Unders 537-439, +3.6% [-1.2,+8.4], but value vs close -5.2% and -6% in weeks 11-15.
 - Gaps: 66 players had no name (724 player-stats, hurt or benched players likely among them); they would have to win about 70% to lift N1 to break-even. Data: odds-data papi_props/nfl; script research/model_study/nfl_unders.py; name map from OddsPapi /players. About 27 OddsPapi requests used, 0 Odds API credits.
+
+### Dec 25, 2026 daily run
+0 new ideas (contest skipped: private repo not attached). Tally stays ~278 (~275 + 3 NFL prop Unders looks on Dec 24). Re-reads only: step 5b filters, gap_life (n=131, +0.1%), who_moved, L1b count (5 of 30; results not looked at).
+NOT PURSUED: high-altitude home teams in college basketball. KenPom's study of point spreads (five seasons, half the spread difference between home and away meetings) already gives Denver 4.4, Utah, BYU and New Mexico 4.0 and Air Force 3.7
+points against an average of about 3.3, so the men's market pays for it. Women's is unmeasured; only worth it as a contest idea using our stored women's opens and closes.
