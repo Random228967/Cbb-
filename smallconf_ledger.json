@@ -13,7 +13,7 @@
     "margin": 20.1,
     "total": 157.0
    },
-   "own_at": "2026-12-25T10:18:53Z",
+   "own_at": "2026-12-25T15:45:03Z",
    "status": "pre"
   }
  },
@@ -91,7 +91,7 @@
    "propose": false
   }
  },
- "updated_at": "2026-12-25T10:18:53Z",
+ "updated_at": "2026-12-25T15:45:03Z",
  "n_games": 2757,
  "n_lined": 2223
 }
