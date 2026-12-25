@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-25T02:54:04.731Z",
+ "updated_at": "2026-12-25T03:54:12.449Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -36,8 +36,8 @@
      "p": 0.6297,
      "ok_to": -191,
      "book": "draftkings",
-     "price": -173,
-     "ev": -0.0063
+     "price": -171,
+     "ev": -0.002
     }
    ],
    "props": []
@@ -53,8 +53,20 @@
      "p": 0.6297,
      "ok_to": -191,
      "book": "fanduel",
-     "price": -176,
-     "ev": -0.0125
+     "price": -172,
+     "ev": -0.0042
+    },
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "Denver Nuggets to win",
+     "game": "Denver Nuggets @ Golden State Warriors",
+     "start": "2026-12-26T03:30:00.000Z",
+     "p": 0.6384,
+     "ok_to": -198,
+     "book": "fanduel",
+     "price": -184,
+     "ev": -0.0147
     },
     {
      "kind": "game",
@@ -65,20 +77,8 @@
      "p": 0.6183,
      "ok_to": -181,
      "book": "fanduel",
-     "price": -172,
-     "ev": -0.0223
-    },
-    {
-     "kind": "game",
-     "lg": "NBA",
-     "pick": "San Antonio Spurs to win",
-     "game": "San Antonio Spurs @ New York Knicks",
-     "start": "2026-12-25T17:00:00.000Z",
-     "p": 0.649,
-     "ok_to": -209,
-     "book": "fanduel",
-     "price": -200,
-     "ev": -0.0265
+     "price": -174,
+     "ev": -0.0264
     }
    ],
    "props": []
@@ -98,21 +98,21 @@
     },
     {
      "kind": "game",
+     "lg": "NBA",
+     "pick": "Denver Nuggets to win",
+     "game": "Denver Nuggets @ Golden State Warriors",
+     "start": "2026-12-26T03:30:00.000Z",
+     "p": 0.6384,
+     "ok_to": -198
+    },
+    {
+     "kind": "game",
      "lg": "NFL",
      "pick": "Buffalo Bills to win",
      "game": "Buffalo Bills @ Denver Broncos",
      "start": "2026-12-25T21:30:00.000Z",
      "p": 0.6183,
      "ok_to": -181
-    },
-    {
-     "kind": "game",
-     "lg": "NBA",
-     "pick": "San Antonio Spurs to win",
-     "game": "San Antonio Spurs @ New York Knicks",
-     "start": "2026-12-25T17:00:00.000Z",
-     "p": 0.649,
-     "ok_to": -209
     }
    ]
   }
