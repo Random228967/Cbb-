@@ -1,6 +1,6 @@
 # Morning totals tab test: python3 tests/morning_app_test.py  (mocked GitHub)
-import re,json,sys; src=open(__file__.replace('morning_app','argon_app')).read().split("with sync_playwright() as pw:")[0].replace("'argon_ledger.json': t=","'morning_ledger.json': t=").replace("8125","8126").replace("        elif f=='bet_checks.json'","        elif f=='night_ledger.json': t=json.dumps(NL) if NL else None\n        elif f=='bet_checks.json'"); exec(compile(src,'x','exec'))
-NL=None
+import re,json,sys; src=open(__file__.replace('morning_app','argon_app')).read().split("with sync_playwright() as pw:")[0].replace("'argon_ledger.json': t=","'morning_ledger.json': t=").replace("8125","8126").replace("        elif f=='bet_checks.json'","        elif f=='night_ledger.json': t=json.dumps(NL) if NL else None\n        elif f=='early_ledger.json': t=json.dumps(EL) if EL else None\n        elif f=='bet_checks.json'"); exec(compile(src,'x','exec'))
+NL=None; EL=None
 import datetime as dt
 from zoneinfo import ZoneInfo
 et=dt.datetime.now(ZoneInfo('America/New_York')).strftime('%Y%m%d')
@@ -19,4 +19,11 @@ with sync_playwright() as pw:
     check('night bet shown, still open 5 hours later','Over 158.5' in t and 'found the day before' in t and 'Over 159 or lower' in t and p.locator('[data-morning-open="n1_n"]').count()==1,t[:900]); check('two records','Night-before record' in t and 'Morning record' in t and '7 new lines seen' in t); check('says injuries not checked','Injury news was not checked' in t)
     p.locator('[data-morning-key="night|n1_n"][data-morning-check="placed_at"]').check(); p.wait_for_timeout(2600); p.wait_for_timeout(200); check('night tick has its own key',any('night|n1_n' in x[1].get('checks',{}) for x in s['puts'] if 'bet_checks' in x[0])); p.locator('[data-morning-open="n1_n"]').click(); p.wait_for_timeout(300); check('night sheet','Night-before totals' in p.inner_text('#nuSheet') and '$15' in p.inner_text('#nuSheet')); check('no errors with both',not s['err'],s['err']); s['b'].close()
     s=run(pw,None,hash_='#morning'); check('night file alone works','Over 158.5' in s['p'].inner_text('#nuMorning') and not s['err'],s['err']); s['b'].close()
+# early totals (v10.32): the saved early_ledger.json is replaced by a made-up pick
+d4=(dt.datetime.now(ZoneInfo('America/New_York'))+dt.timedelta(days=4)).strftime('%Y%m%d')
+EL=dict(picks=[Q('e1_e',day=d4,commence_time=iso(4*1440),selection='Under 161.5',line=161.5,worst_line=157,logged_at=iso(-600))],today=dict(day=et,openers=3,at=iso(-3)),record=dict(w=0,l=0,usd=0,n=0),updated_at=iso(-2))
+with sync_playwright() as pw:
+    s=run(pw,L,hash_='#morning'); p=s['p']; t=p.inner_text('#nuMorning'); p.screenshot(path='/tmp/t/e1.png',full_page=True)
+    check('early bet shown and open','Under 161.5' in t and 'found early' in t and p.locator('[data-morning-open="e1_e"]').count()==1,t[:900]); check('three records','Early record' in t and 'Night-before record' in t and 'Morning record' in t and '3 new lines seen' in t)
+    p.locator('[data-morning-key="early|e1_e"][data-morning-check="placed_at"]').check(); p.wait_for_timeout(2800); check('early tick has its own key',any('early|e1_e' in x[1].get('checks',{}) for x in s['puts'] if 'bet_checks' in x[0])); p.locator('[data-morning-open="e1_e"]').click(); p.wait_for_timeout(300); check('early sheet','Early totals' in p.inner_text('#nuSheet')); check('no errors with early',not s['err'],s['err']); s['b'].close()
 print('FAILED',bad); sys.exit(1 if bad else 0)

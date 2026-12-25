@@ -12,18 +12,18 @@ export const etp = (t) => Object.fromEntries(new Intl.DateTimeFormat('en-US', { 
 const ymd = (t) => { const e = etp(t); return e.year + e.month + e.day; };
 export const nextDay = (d) => new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6)) + 86400e3).toISOString().slice(0, 10).replace(/-/g, '');
 export const blank = () => ({ schema: 'night_v1', note: 'Night-before college totals. The app never places a bet.', picks: [], credits: {}, today: {}, seen: {} });
-async function free(d) {
+export async function free(d) {
   const j = await J(`https://api.actionnetwork.com/web/v2/scoreboard/ncaab?period=game&division=D1&bookIds=68,69,1968&date=${d}`); if (!j) return null;
   return (j.games || []).filter((g) => g.status == null || g.status === 'scheduled').map((g) => { const T = Object.fromEntries((g.teams || []).map((t) => [t.id, t.full_name])), Q = {};
     for (const [k, book] of [['68', 'draftkings'], ['69', 'fanduel'], ['1968', 'fanduel']]) { const S = Object.fromEntries((g.markets?.[k]?.event?.total || []).filter((x) => !x.is_live && !x.is_alt_market && x.value != null).map((x) => [x.side, x])); if (S.over && S.under && S.over.value === S.under.value) Q[book] = { book, line: Number(S.over.value), over: S.over.odds, under: S.under.odds }; }
     return { id: String(g.id), home: T[g.home_team_id], away: T[g.away_team_id], t: g.start_time, Q }; });
 }
 // newest bets, checkmarks, switches and numbers from GitHub (this job runs for hours, so its checkout goes stale)
-const FRESH = ['ev_ledger.json', 'ev_pin_ledger.json', 'argon_ledger.json', 'bet_checks.json', 'night_numbers.json', 'auto/notify.json'];
-function pull() { if (env.TEST) return true; try { execSync('git fetch -q --depth 1 origin main', { timeout: 60000 }); for (const f of FRESH) try { execSync(`git checkout -q FETCH_HEAD -- ${f}`, { stdio: 'ignore' }); } catch (e) { /* file not there yet */ } return true; } catch (e) { console.log('refresh failed', String(e.message).slice(0, 100)); return false; } }
-async function live(led, today, notify) {
+export const FRESH = ['ev_ledger.json', 'ev_pin_ledger.json', 'argon_ledger.json', 'bet_checks.json', 'night_numbers.json', 'early_numbers.json', 'auto/notify.json'];
+export function pull() { if (env.TEST) return true; try { execSync('git fetch -q --depth 1 origin main', { timeout: 60000 }); for (const f of [...FRESH, /early\.mjs$/.test(process.argv[1] || '') ? 'night_ledger.json' : 'early_ledger.json']) try { execSync(`git checkout -q FETCH_HEAD -- ${f}`, { stdio: 'ignore' }); } catch (e) { /* file not there yet */ } return true; } catch (e) { console.log('refresh failed', String(e.message).slice(0, 100)); return false; } }
+export async function live(led, today, notify, cap = 6) {
   const c = led.credits[today] || 0, left = Math.min(...[read('ev_ledger.json', {}).credits_left, led.credits_left].filter(Number.isFinite));
-  if (!env.ODDS_API_KEY) return { err: 'no key' }; if (notify.odds_api === 'off') return { err: 'Odds API is switched off' }; if (c >= 6) return { err: 'daily check limit reached' }; if (left <= 3010) return { err: 'credits are at the 3,000 floor' };
+  if (!env.ODDS_API_KEY) return { err: 'no key' }; if (notify.odds_api === 'off') return { err: 'Odds API is switched off' }; if (c >= cap) return { err: 'daily check limit reached' }; if (left <= 3010) return { err: 'credits are at the 3,000 floor' };
   try { led.credits[today] = c + 1; const r = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?apiKey=${encodeURIComponent(env.ODDS_API_KEY)}&markets=totals&bookmakers=${BOOKS.join(',')}&oddsFormat=american&includeLinks=true`, { signal: AbortSignal.timeout(25000) }); const rem = Number(r.headers.get('x-requests-remaining') ?? NaN); if (Number.isFinite(rem)) led.credits_left = rem; console.log('live check HTTP', r.status, 'credits left', rem); if (!r.ok) return { err: 'price check failed' };
     return { games: (await r.json()).map((g) => ({ home: g.home_team, away: g.away_team, t: g.commence_time, Q: (g.bookmakers || []).filter((b) => BOOKS.includes(b.key)).map((b) => { const m = (b.markets || []).find((x) => x.key === 'totals') || {}, o = (n) => (m.outcomes || []).find((x) => x.name === n) || {}, a = o('Over'), u = o('Under'); return { book: b.key, line: Number(a.point), over: a.price, under: u.point === a.point ? u.price : NaN, ol: a.link || m.link || b.link, ul: u.link || m.link || b.link }; }).filter((q) => Number.isFinite(q.line)) })) };
   } catch (e) { return { err: 'price check failed' }; }
@@ -38,9 +38,9 @@ export async function look(led, now) {
   for (const g of fr) for (const q of Object.values(g.Q)) { const k = g.id + '|' + q.book; if (led.seen[k]) continue; led.seen[k] = { day, at: iso(now), caught: prev != null && prev <= 10 * MIN, home: g.home, away: g.away, t: g.t, ...q }; if (led.seen[k].caught) T.openers++; changed = true; }
   if (!fresh) { const e = etp(now); if (+e.hour * 60 + +e.minute >= 480) T.err = "tomorrow's numbers are not ready"; return { changed, made }; } if (/numbers/.test(T.err || '')) delete T.err;
   if (led.record?.stop) return { changed, made };
-  T.tries = T.tries || {}; const want = [];
+  T.tries = T.tries || {}; const want = [], NC = read('bet_checks.json', {}).checks || {}, early = (read('early_ledger.json', {}).picks || []).filter((p) => p.bet && (NC['early|' + p.id]?.placed_at || !NC['early|' + p.id]?.missing_at));   // Dec 25: one bet per game, so an early bet blocks the night-before one
   for (const g of N.games) {
-    if (led.picks.some((p) => p.gid === g.id && (p.bet || p.block))) continue; const x = find(g, fr, (z) => z.home, (z) => z.away, (z) => z.t); if (!x) continue;
+    if (early.some((p) => p.gid === g.id) || led.picks.some((p) => p.gid === g.id && (p.bet || p.block))) continue; const x = find(g, fr, (z) => z.home, (z) => z.away, (z) => z.t); if (!x) continue;
     const ok = BOOKS.filter((b) => { const o = led.seen[x.id + '|' + b]; return o?.caught && now - new Date(o.at) <= 60 * MIN && x.Q[b] && choose(g, [o]) && choose(g, [x.Q[b]])?.side === choose(g, [o]).side; }), tr = T.tries[g.id] || { n: 0 };
     if (ok.length && tr.n < 2 && !(tr.at && now - new Date(tr.at) < 5 * MIN)) want.push({ g, ok, x, tr });
   }

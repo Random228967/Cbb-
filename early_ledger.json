@@ -1,0 +1,45 @@
+{
+ "schema": "early_v1",
+ "note": "Early college totals, 2 to 7 days ahead. The app never places a bet.",
+ "picks": [
+  {
+   "id": "401918093_e",
+   "gid": "401918093",
+   "day": "20261229",
+   "commence_time": "2026-12-29T23:00Z",
+   "home": "Florida State Seminoles",
+   "away": "Syracuse Orange",
+   "matchup": "Syracuse Orange @ Florida State Seminoles",
+   "side": "under",
+   "selection": "Under 160.5",
+   "line": 160.5,
+   "price": -109,
+   "book": "draftkings",
+   "book_name": "DraftKings",
+   "link": "https://sportsbook.draftkings.com/event/35247075?outcomes=0OU87806847U16050_3",
+   "open_line": 160.5,
+   "worst_line": 157,
+   "worst_price": -125,
+   "stake": 15,
+   "bet": true,
+   "missing": 4,
+   "by_hand": true,
+   "note": "Added at your request Dec 25. Price from the DraftKings line on ESPN, not a live check, so look at the number first. Syracuse was listed with three questionable players.",
+   "status": "OPEN",
+   "logged_at": "2026-12-25T17:45:00Z"
+  }
+ ],
+ "credits": {},
+ "today": {},
+ "record": {
+  "w": 0,
+  "l": 0,
+  "usd": 0,
+  "n": 0,
+  "value": null,
+  "lo": null,
+  "hi": null,
+  "stop": false
+ },
+ "updated_at": "2026-12-25T17:45:00Z"
+}

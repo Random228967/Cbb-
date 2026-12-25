@@ -25,6 +25,8 @@
   "morning_note": "Dec 23, user yes: Morning totals tab (auto/morning.mjs), $15 half bets, live-checked. Set morning_alerts to \"paused\" to stop its alerts.",
   "night_alerts": "on",
   "night_note": "Dec 23, user yes: night-before college totals (auto/night.mjs), $15 half bets at the opening number, live-checked. Set night_alerts to \"paused\" to stop its alerts.",
+  "early_alerts": "on",
+  "early_note": "Dec 25, user yes: early college totals 2 to 7 days ahead (auto/early.mjs), $15 half bets at the opening number, live-checked. Set early_alerts to \"paused\" to stop.",
   "ntfy_note": "Dec 20: ntfy text alerts off at the user request; alerts go through the app (web push, auto/push_lib.mjs). Set ntfy to \"on\" to bring them back.",
   "odds_api": "on",
   "odds_api_note": "Dec 22: switched off and back on the same day (user said yes to turning credits back on; they reset on the 1st). \"off\" = no job spends Odds API credits.",

@@ -1,0 +1,27 @@
+# Early college totals, 2 to 7 days ahead (user yes, Dec 25 2026): live half bets, alerts to the app. Never places a bet. Rules are at the top of auto/early.mjs.
+name: Early totals
+on:
+  schedule:
+    - cron: '4,34 11-23,0-4 * 11,12,1-4 *'   # one long window at a time, 6:45 AM - 11:55 PM ET
+  workflow_dispatch:
+    inputs:
+      minutes: { description: 'How long to watch (minutes)', required: false, default: '330' }
+permissions: { contents: write }
+concurrency: { group: early, cancel-in-progress: false }
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm install --no-save web-push@3 --silent || echo "web-push install failed (app alerts off)"
+      - env: { ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}", GITHUB_TOKEN: "${{ github.token }}", MINS: "${{ inputs.minutes || '330' }}", EV: "${{ github.event_name }}" }
+        run: |
+          git config user.name "early" && git config user.email "actions@users.noreply.github.com"
+          NOW=$(( 10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M) ))
+          [ "$EV" = "workflow_dispatch" ] || { [ $NOW -ge 400 ] && [ $NOW -lt 1420 ]; } || { echo "Outside watch hours."; exit 0; }
+          LEFT=$(( 1435 - NOW )); [ $LEFT -lt $MINS ] && MINS=$LEFT
+          node auto/early.mjs $MINS save

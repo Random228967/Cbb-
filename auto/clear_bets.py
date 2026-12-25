@@ -14,7 +14,7 @@ def ledgers(k):
     s,i=k.split('|',1)
     if s=='ev': return [p for f in('ev_ledger.json','ev_pin_ledger.json','live_tests_ledger.json') for p in L(f,{}).get('picks',[]) if str(p.get('pick_id'))==i or str(p.get('pick_id','')).replace('evp_','',1).replace('ev_','',1)==i]
     if s=='fp': return [p for p in L('fp_ledger.json',{}).get('picks',[]) if '|'.join(str(p.get(x)) for x in('event_id','player','side','line','mk'))==i]
-    f={'argon':'argon_ledger.json','morning':'morning_ledger.json','night':'night_ledger.json'}.get(s); return [p for p in L(f,{}).get('picks',[]) if p.get('id')==i] if f else []
+    f={'argon':'argon_ledger.json','morning':'morning_ledger.json','night':'night_ledger.json','early':'early_ledger.json'}.get(s); return [p for p in L(f,{}).get('picks',[]) if p.get('id')==i] if f else []
 if __name__=='__main__':
     sh=lambda c:subprocess.run(c,shell=True,capture_output=True,text=True); push=len(sys.argv)>1
     if push: sh('git pull -q --rebase --autostash')

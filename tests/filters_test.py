@@ -18,7 +18,7 @@ C=[P(1,ev=.02,pin_ev=.03),P(2,ev=.02,pin_ev=.01),P(3,ev=.005,pin_ev=.04),P(4,pin
 Q=[P(10,'q',lg='NBA',line=32.5,ev=.06,cons_ev=.01),P(11,'q',line=141.5,ev=.01,pin_close_fair=.40),P(13,'q',**BET)]
 rb=lambda sel,**k:dict(dict(date=D,book='DraftKings',sport='NBA',matchup='X @ Y',type='Totals',selection=sel,odds=-110,wager=30,net=0,result='O',detail='Open'),**k)
 bon='bonus|'+YD+'|x'
-F={'ev_ledger.json':dict(picks=C,last_run=iso(-1)),'ev_pin_ledger.json':dict(picks=Q,last_run=iso(-1)),'live_tests_ledger.json':dict(picks=[]),'argon_ledger.json':dict(picks=[]),'night_ledger.json':dict(picks=[]),'morning_ledger.json':dict(picks=[]),'fp_ledger.json':dict(picks=[paper]),
+F={'ev_ledger.json':dict(picks=C,last_run=iso(-1)),'ev_pin_ledger.json':dict(picks=Q,last_run=iso(-1)),'live_tests_ledger.json':dict(picks=[]),'argon_ledger.json':dict(picks=[]),'early_ledger.json':dict(picks=[]),'night_ledger.json':dict(picks=[]),'morning_ledger.json':dict(picks=[]),'fp_ledger.json':dict(picks=[paper]),
  'real_bets.json':dict(bets=[rb('Parlay open',detail='Open (to pay $70.25)'),rb('Cash open',detail='Open (cash out $5.00)'),rb('Done bet',result='W',detail='Won',net=27.27)]),
  'your_bets.json':dict(through=YD,keep=[]),
  'bet_checks.json':dict(checks={'fp|EB|Both Sides|Over|14.5|player_points':tick(selection='Both Sides Over 14.5',commence_time=iso(300),row=dict(player='Both Sides')),'fp|EP|Paper Guy|Over|9.5|player_points':tick(placed_at=iso(-400),selection='Paper Guy Over 9.5',commence_time=iso(-200),stake_usd=20)})}

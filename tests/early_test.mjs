@@ -1,0 +1,28 @@
+// Early totals tests: node tests/early_test.mjs   (fake prices and clock; no network, no credits, no alerts)
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
+process.env.TEST = '1'; process.env.DRY = '1'; process.env.ODDS_API_KEY = 'x';
+const root = process.cwd(), W = fs.mkdtempSync(path.join(os.tmpdir(), 'et-')); fs.mkdirSync(W + '/auto'); process.chdir(W);
+let bad = 0; const ck = (n, ok, x) => { console.log(ok ? 'ok  ' : 'FAIL', n, ok ? '' : JSON.stringify(x)); bad += ok ? 0 : 1; };
+const T0 = Date.parse('2026-12-25T18:00:00Z'), at = (m) => T0 + m * 60e3, tip = '2026-12-29T23:00Z';
+const nums = (o = {}) => fs.writeFileSync('early_numbers.json', JSON.stringify({ made_at: '2026-12-25T12:20:00Z', games: [{ id: '1', d: '20261229', t: tip, home: 'Dayton Flyers', away: 'SE Louisiana Lions', over_at: 133.5, under_at: 143.5, missing: 1 }], ...o }));
+const mk = (l) => ({ id: 9, status: 'scheduled', start_time: '2026-12-29T23:00:00.000Z', home_team_id: 1, away_team_id: 2, teams: [{ id: 1, full_name: 'Dayton Flyers' }, { id: 2, full_name: 'Southeastern Louisiana Lions' }], markets: l ? { 68: { event: { total: [{ side: 'over', value: l, odds: -110 }, { side: 'under', value: l, odds: -110 }] } } } : {} });
+let LINE = null, LIVE = 144.5, n = 0, left = 4000, ok = true, days = new Set();
+globalThis.fetch = async (u) => { u = String(u); const R = (j) => ({ ok: true, status: 200, json: async () => j, headers: { get: () => String(left) } }); if (u.includes('actionnetwork')) { const d = u.match(/date=(\d+)/)[1]; days.add(d); return ok ? R({ games: d === '20261229' ? [mk(LINE)] : [] }) : { ok: false, status: 500 }; } if (u.includes('the-odds-api')) { n++; return R([{ home_team: 'Dayton Flyers', away_team: 'SE Louisiana Lions', commence_time: '2026-12-29T23:00:00Z', bookmakers: [{ key: 'draftkings', link: 'https://x', markets: [{ key: 'totals', outcomes: [{ name: 'Over', point: LIVE, price: -110 }, { name: 'Under', point: LIVE, price: -110 }] }] }] }]); } throw new Error(u); };
+const M = await import(root + '/auto/early.mjs'), N = await import(root + '/auto/night.mjs'); let L;
+const fresh = () => { for (const f of ['ev_ledger.json', 'argon_ledger.json', 'bet_checks.json', 'early_ledger.json']) fs.rmSync(f, { force: true }); fs.writeFileSync('auto/notify.json', '{"alerts":"on","odds_api":"on"}'); nums(); n = 0; left = 4000; LINE = null; LIVE = 144.5; ok = true; L = M.blank(); };
+fresh(); await M.look(L, at(0)); ck('looks 2 to 7 days ahead', [...days].sort().join() === '20261227,20261228,20261229,20261230,20261231,20270101', [...days]); LINE = 144.5; let r = await M.look(L, at(8)), p = L.picks[0];
+ck('new line that qualifies = one $15 bet', r.made.length === 1 && p.id === '1_e' && p.selection === 'Under 144.5' && p.stake === 15 && p.day === '20261229' && p.worst_line === 143.5 && n === 1, L.picks); await M.alert(r.made, at(8)); ck('alert recorded', !!p.alerted_at); r = await M.look(L, at(16)); ck('no second bet or credit', !r.made.length && n === 1);
+fs.writeFileSync('early_ledger.json', JSON.stringify({ picks: L.picks })); const K = N.blank(), t2 = Date.parse('2026-12-28T18:00:00Z'); fs.writeFileSync('night_numbers.json', JSON.stringify({ day: '20261229', made_at: '2026-12-28T12:20:00Z', games: [{ id: '1', t: tip, home: 'Dayton Flyers', away: 'SE Louisiana Lions', over_at: 133.5, under_at: 143.5 }] }));
+LINE = null; await N.look(K, t2); LINE = 144.5; r = await N.look(K, t2 + 120e3); ck('an early bet blocks the night-before bet', !r.made.length && n === 1, K.picks);
+fs.writeFileSync('bet_checks.json', JSON.stringify({ checks: { 'early|1_e': { missing_at: 'x' } } })); r = await N.look(K, t2 + 240e3); ck("unless he ticked Line wasn't there", r.made.length === 1, K);
+fresh(); LINE = 144.5; await M.look(L, at(0)); await M.look(L, at(8)); ck('line already up = no bet', !L.picks.length && n === 0);
+fresh(); await M.look(L, at(0)); LINE = 144.5; await M.look(L, at(20)); ck('gap in watching = no bet', !L.picks.length && n === 0);
+fresh(); await M.look(L, at(0)); LINE = 142.5; await M.look(L, at(8)); LINE = 144.5; await M.look(L, at(16)); ck('opener that did not qualify = no bet', !L.picks.length && n === 0);
+fresh(); await M.look(L, at(0)); LINE = 144.5; LIVE = 142.5; for (const m of [8, 16, 24, 32]) await M.look(L, at(m)); ck('live check disagrees = no bet, two tries', !L.picks.length && n === 2, n);
+fresh(); fs.writeFileSync('ev_ledger.json', JSON.stringify({ credits_left: 4000, picks: [{ pick_id: 'ev_NCAAB_x_t_over', league: 'NCAAB', mk: 't', side: 'over', bet: true, home: 'Dayton Flyers', away: 'SE Louisiana Lions', commence_time: tip }] })); await M.look(L, at(0)); LINE = 144.5; r = await M.look(L, at(8)); ck('never the other side', !r.made.length && L.picks[0]?.block, L.picks);
+fresh(); fs.writeFileSync('ev_ledger.json', '{"credits_left":3005}'); await M.look(L, at(0)); LINE = 144.5; await M.look(L, at(8)); ck('credit floor', n === 0 && /3,000/.test(L.today.err));
+fresh(); await M.look(L, at(0)); L.credits['20261225'] = 4; LINE = 144.5; await M.look(L, at(8)); ck('four checks a day', n === 0 && /limit/.test(L.today.err));
+fresh(); nums({ made_at: '2026-12-24T12:00:00Z' }); await M.look(L, at(0)); LINE = 144.5; await M.look(L, at(8)); ck('old numbers refused', !L.picks.length && n === 0 && /not ready/.test(L.today.err));
+fresh(); L.record = { stop: true }; await M.look(L, at(0)); LINE = 144.5; await M.look(L, at(8)); ck('stopped = no bet', !L.picks.length && n === 0);
+ck('hand-added pick is out of the record', M.record([{ bet: true, status: 'WIN', pnl: .9, clv: 2, by_hand: true }, { bet: true, status: 'LOSS', pnl: -1, clv: -1 }]).n === 1);
+console.log('FAILED', bad); process.exit(bad ? 1 : 0);

@@ -15,14 +15,16 @@ export function find(D, now) {   // D = the saved files -> [{id, text, twice}]
     const mk = etp(D.nums.made_at || 0), early = +mk.hour * 60 + +mk.minute < 670;   // numbers made after ~11:10 AM leave no morning window to check (false alarm on Dec 23, the launch day)
     if (min >= 700 && min < 1380 && early && D.nums.day === day && (D.nums.games || []).some((g) => !g.t || new Date(g.t) - new Date(D.nums.made_at) > 3600e3) && !(D.morn.today?.day === day && D.morn.today.checks > 0)) add('morning', `The morning Totals check did not finish today${D.morn.today?.day === day && D.morn.today.err ? ': ' + D.morn.today.err : ''}.`);
     if (min >= 570 && min < 1430 && age(D.night.updated_at) > 150) add('night', `The night-before Totals watcher has not saved for ${hrs(D.night.updated_at)}.`, true);
+    if (D.early && min >= 570 && min < 1430 && age(D.early.updated_at) > 150) add('early', `The early Totals watcher has not saved for ${hrs(D.early.updated_at)}.`, true);
     if (min >= 690 && min < 1380 && age(D.argon.updated_at) > 180) add('argon', `ARGON has not run for ${hrs(D.argon.updated_at)}.`, true);
   }
-  const P = [['Picks', D.ev.picks], ['Totals', D.morn.picks], ['Totals', D.night.picks], ['ARGON', D.argon.picks]];
+  const P = [['Picks', D.ev.picks], ['Totals', D.morn.picks], ['Totals', D.night.picks], ['Totals', D.early?.picks], ['ARGON', D.argon.picks]];
   for (const [n, L] of P) { const bad = (L || []).filter((p) => p.alert_failed && !p.alerted_at && !p.old && age(p.logged_at) < 720 && new Date(p.commence_time) > now); if (bad.length) add('alert_' + n, `${bad.length} ${n} alert${bad.length > 1 ? 's' : ''} did not reach your phone: ${bad.map((p) => p.selection).join(', ')}.`); }
   if (D.fp.alert_error && age(D.fp.alert_error.at) < 360) add('alert_props', 'A prop alert did not reach your phone.');
   for (const [n, L] of P) { const st = (L || []).filter((p) => p.bet !== false && (p.bet || n === 'ARGON') && !p.old && p.status === 'OPEN' && age(p.commence_time) > 36 * 60); if (st.length) add('ungraded_' + n, `${st.length} ${n} bet${st.length > 1 ? 's are' : ' is'} still not graded after 36 hours.`); }
   if (Number.isFinite(D.ev.credits_left) && D.ev.credits_left < 3300) add('credits', `Odds API credits are down to ${D.ev.credits_left}. Live price checks stop at 3,000.`);
   if (D.morn.record?.stop) add('stop_morning', 'Morning Totals bets stopped: after 30 bets they were not beating the closing line.'); if (D.night.record?.stop) add('stop_night', 'Night-before Totals bets stopped: after 30 bets they were not beating the closing line.');
+  if (D.early?.record?.stop) add('stop_early', 'Early Totals bets stopped: after 30 bets they were not beating the closing line.');
   return out;
 }
 export function update(H, found, now) {   // -> problems to alert now
@@ -33,7 +35,7 @@ export function update(H, found, now) {   // -> problems to alert now
 }
 async function main() {
   const now = Date.now(), H = read('health.json', { problems: [], waiting: {} }), N = read('auto/notify.json', {}), before = JSON.stringify([H.problems.map((p) => [p.id, p.alerted_at]), H.waiting]); let hb = {}; try { hb = await (await fetch(`https://api.github.com/repos/${env.GITHUB_REPOSITORY}/contents/status/ev_scan.json?ref=odds-data`, { headers: { Authorization: `Bearer ${env.GITHUB_TOKEN}`, Accept: 'application/vnd.github.raw+json' }, signal: AbortSignal.timeout(15000) })).json(); } catch (e) { console.log('no heartbeat file', e.message); }
-  const D = { ev: read('ev_ledger.json', {}), pin: read('ev_pin_ledger.json', {}), pass: read('ev_pass_ledger.json', {}), hb, fp: read('fp_today.json', {}), nums: read('morning_numbers.json', {}), morn: read('morning_ledger.json', {}), night: read('night_ledger.json', {}), argon: read('argon_ledger.json', {}) };
+  const D = { ev: read('ev_ledger.json', {}), pin: read('ev_pin_ledger.json', {}), pass: read('ev_pass_ledger.json', {}), hb, fp: read('fp_today.json', {}), nums: read('morning_numbers.json', {}), morn: read('morning_ledger.json', {}), night: read('night_ledger.json', {}), early: read('early_ledger.json', {}), argon: read('argon_ledger.json', {}) };
   const go = update(H, find(D, now), now), m = +etp(now).hour * 60 + +etp(now).minute; let fail = false;
   if (go.length && m >= 480 && m < 1410) { const r = N.alerts === 'paused' || N.health_alerts === 'paused' ? 'alerts paused' : await pushSend({ title: N.title || 'Message', body: `${go.length === 1 ? 'One app check needs' : go.length + ' app checks need'} a look. Tap to see.`, url: N.app_url || 'https://random228967.github.io/Cbb-/' }); console.log(r); if (/sent [1-9]/.test(r)) for (const p of go) p.alerted_at = new Date(now).toISOString(); else if (r !== 'alerts paused') fail = true; }
   const changed = JSON.stringify([H.problems.map((p) => [p.id, p.alerted_at]), H.waiting]) !== before; H.updated_at = new Date(now).toISOString(); if (changed || !fs.existsSync('health.json') || ymd(read('health.json', {}).updated_at) !== ymd(now)) fs.writeFileSync('health.json', JSON.stringify(H, null, 1));
