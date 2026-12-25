@@ -505,3 +505,8 @@ CONTEST: SKIPPED (private repo not attached; second day). No idea tested, no sco
   Games with a DraftKings line (n=186): ours 9.75, W2 10.04, open 9.95, close 9.60. Differences to the lines are inside the noise. Totals: 14.25 vs 14.93 for guessing the average this season = weak.
 - NOT tested yet: betting it against the opening line (needs a rule written first). Neutral sites are treated as home games in the walk-forward test (box file has no flag), but handled in the current table.
 - NEXT: he pastes the real T-Rank women's table -> compare ranks, AdjOE/AdjDE, tempo, WAB with research/ncaaw/our_ratings_2026-12-23.csv; paper test only after that and his yes. Tally ~283.
+
+## Dec 25, 2026 - OUR RATING vs THE REAL WOMEN'S T-RANK (his 8:39 AM screen recording; our table was committed before it and not changed)
+- 363 of 363 teams matched. Rank agreement 0.989; offense r 0.990, defense r 0.986. Median rank gap 7, average 10.7; within 10 places 226, within 25 328, over 50: 5 (max 60). Top 10 overlap 9, top 25 23, top 50 45, top 100 93.
+- Known difference: our ratings are spread 1.3x wider than his. His Barthag column confirms the 11.5 exponent. Tempo and WAB were not on the phone page, so they are unchecked.
+- His records also count games outside Division I. His table is not stored in this repo. Close to T-Rank says the rating is built right; it is not evidence of a betting edge.
