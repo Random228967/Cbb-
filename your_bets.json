@@ -1,14 +1,13 @@
 {
  "note": "The Your bets card hides finished bets dated up to \"through\". \"keep\" had no result yet at that time.",
- "through": "2026-12-23",
+ "through": "2026-12-24",
  "keep": [
-  "fp|e58faf763286daa4529f08c169a0f70a|Jalen Duren|Over|6.5|player_rebounds",
-  "fp|e58faf763286daa4529f08c169a0f70a|Isaiah Joe|Under|14.5|player_points",
-  "fp|4d243c3c96b31d13fc381239e6cec042|Andrew Wiggins|Over|6.5|player_points",
   "bonus|2026-12-23|dkdark30-1223",
   "bonus|2026-12-23|dknba50-1223",
   "bonus|2026-12-23|fd10up1-1223",
-  "bonus|2026-12-23|fd10up2-1223"
+  "bonus|2026-12-23|fd10up2-1223",
+  "bonus|2026-12-24|fd50-1224",
+  "bonus|2026-12-24|dk50par-1225"
  ],
- "cleared_at": "2026-12-24T09:55:48Z"
+ "cleared_at": "2026-12-25T09:55:50Z"
 }
