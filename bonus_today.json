@@ -5,6 +5,37 @@
  "footer": "FanDuel 25% boosts: hold for Sunday, Dec 27.",
  "tokens": [
   {
+   "id": "dksgp30-1225",
+   "order": 0,
+   "title": "DraftKings NFL 30% Player Props SGP Boost: bet before 8:15 PM",
+   "status": "open",
+   "type": "parlay",
+   "stake": "$15",
+   "game": "Rams @ Seahawks, today 8:15 PM",
+   "rule": "3-leg same-game parlay. The slip must show +320 or longer before the boost. If it is shorter, skip it. Turn the boost on before placing.",
+   "legs": [
+    {
+     "text": "Konata Mumpfield 3+ receptions",
+     "price": "-227",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399212442%232412495415_13L88808Q1-1007188401Q20"
+    },
+    {
+     "text": "Jaxon Smith-Njigba 80+ receiving yards",
+     "price": "-213",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399213095%232412497644_13L88808Q11271577035Q20"
+    },
+    {
+     "text": "Blake Corum Under 1.5 receptions",
+     "price": "+107",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399212584%232412575305_13L88808Q1-847255388Q20"
+    }
+   ],
+   "est_odds": "see your slip, +320 or better before the boost",
+   "win": "about 20% to 22%",
+   "why": "",
+   "steps": []
+  },
+  {
    "id": "fdnba30-1225",
    "order": 1,
    "title": "FanDuel NBA 30% Boost: bet before noon",

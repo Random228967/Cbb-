@@ -819,6 +819,37 @@
    "placed": null,
    "result": null,
    "close": null
+  },
+  {
+   "key": "2026-12-25|dksgp30-1225|Konata Mumpfield 3+ receptions|Jaxon Smith-Njigba 80+ receiving yards|Blake Corum Under 1.5 receptions",
+   "day": "2026-12-25",
+   "token": "dksgp30-1225",
+   "title": "DraftKings NFL 30% Player Props SGP Boost: bet before 8:15 PM",
+   "rule": "3-leg same-game parlay. The slip must show +320 or longer before the boost. If it is shorter, skip it. Turn the boost on before placing.",
+   "boost": "1225",
+   "legs": [
+    {
+     "text": "Konata Mumpfield 3+ receptions",
+     "price": "-227",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399212442%232412495415_13L88808Q1-1007188401Q20"
+    },
+    {
+     "text": "Jaxon Smith-Njigba 80+ receiving yards",
+     "price": "-213",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399213095%232412497644_13L88808Q11271577035Q20"
+    },
+    {
+     "text": "Blake Corum Under 1.5 receptions",
+     "price": "+107",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399212584%232412575305_13L88808Q1-847255388Q20"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-25T23:15:00.338Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
   }
  ]
 }
