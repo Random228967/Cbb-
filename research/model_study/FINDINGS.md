@@ -487,3 +487,13 @@ RESULTS (step 5b): real scanner bets 31-16, +11.5u; true-close CLV power-ML -0.5
 OPEN THREADS: L1b evening gaps still up at 5 min: 5 of 30. who_moved 13 vs 25, unchanged. gap_life n=131, CLV +0.1%. Early-line watcher: 139 first lines, 0 truly caught, and not a bug: there have been no college games since it started
   on Dec 23, and the Christmas NBA lines were up before its first look. Talisman collector works (6 games so far, fetched 09:48 UTC). Women's games and night-before totals restart from Dec 26 on.
 CONTEST: SKIPPED (private repo not attached; second day). No idea tested, no score change.
+
+## Dec 25, 2026 (user asked: check the women's college model's record) - github.com/inspectorgad/ncaawbb, public log on its own site, 0 credits
+- 869 finished games Dec 2-23: right winner 703 (80.9%), average miss 10.98 points on the margin, 12.6 on the total. Win chances slightly too sure at the top (said 97.2%, won 94.6%, n=389).
+- Against DraftKings (ESPN; 180 games with open and close): miss 10.83 vs 9.76 for the close and 10.17 for the open. Worse than the close by 1.07 +-0.65 points; winners 160 vs 159.
+- 3+ points off the open: 72-53 (57.6%), line moved its way +2.47 +-0.37 (n=125). BUT 119 of the 125 were favorites, and blind favorites at the open moved +1.72 (n=180, 98-82). So most of that move is favorites drifting up, not the model.
+  Predictions saved before game day only: 40-30, +1.74 (n=70), about the blind-favorite drift. Same-day ones 32-23, +3.40 (n=55), but the log has no clock time, so they may have been made after the line moved. Vs the close at 3+: 53-46.
+- Verdict: honest, not sharper than the line; no evidence of its own edge. Tally +4 looks (~282).
+- LESSON FOR W2: its kill rule (average move <= 0) is too easy in a season when favorites drift +1.7 from the open. At the read, compare its move with blind favorites in the same games.
+- BUG FIXED (test-only): the Talisman Red collector saved predictions after games were played, when the site had already added the results (all 6 stored games). Those rows are dropped; it now saves only before 11 AM ET on game day.
+  This corrects this morning's note that the collector was working.

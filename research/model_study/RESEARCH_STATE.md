@@ -55,6 +55,7 @@ with BOTH repos added. Do not retry add_repo in a run; do not run the contest in
    2-2 (n=4), avg move +0.25. No games until ~Dec 28. Each run: record, share of lines unchanged at 7:30, avg move; pre-registered read in the file header
    (stop at 50 if move <= 0; read at 100). Each morning with games: WebSearch players missing for paper picks -> one-line sourced note in ncaaw_notes.json.
    Do not tell him to bet model-only picks before the read. NEW Dec 23: research/ncaaw/talisman.json (Talisman Red first/last predictions; works, timer fixed Dec 24: check new games appear ~Dec 25-28). When 100+ games have
+   (Dec 25: rows saved after tip were dropped and the collector fixed; 0 usable games so far.) W2 READ MUST ALSO compare its move with blind favorites at the open (+1.72 pts, n=180, Dec 2-23).
    DK open+close: PRE-REGISTER then test "TR and W2 both >= 3 pts off the DK open, same side" vs the close.
 00. APP v10.28.0 (his yes, Dec 23): college moneylines paper on every path (notify.json college_moneylines); NBA props half bets (nba_props_stake); bet_checks.json entries can hold got={line,price,stake,book} = the number he really got (use it, not the alert number, for his real results and CLV);
    "Your bets" card on Picks (display only); watchdog auto/health.mjs + health.yml every 30 min -> health.json (check it first each run). REVIEW NBA prop stake once 100+ props placed since Dec 21 are graded: back to full only if average CLV > 0.
@@ -89,7 +90,7 @@ with BOTH repos added. Do not retry add_repo in a run; do not run the contest in
 10. nhl_goalie 3-9 (n=12): add Pinnacle true-close CLV from the archive (lg NHL) at n >= 15.
 11. Caesars/BetRivers: re-read at n >= 150 verified each (POWER-ML lines). Y3 Pinnacle limit as anchor: re-read at ~50 AGREE picks with pin_limit.
 12. Dec 28 cleanup: delete soccer-test workflow + script (keep ledger); halves test stays paused (cap 0).
-13. SCOUTING LEADS: github.com/inspectorgad/ncaawbb (women's model, locks dated predictions in site/data/history/predictions.json) and colbymechem05/The-Mech-Model: read in the first Sunday GitHub sweep that can run.
+13. SCOUTING LEADS: ncaawbb checked Dec 25: worse than the close, no edge -> don't redo. colbymechem05/The-Mech-Model: read in the first Sunday GitHub sweep that can run.
 14. Queue: slope recheck at ~100 AGREE bets; higher min edge inside AGREE at >= 30 per bucket; FP news timing (needs prospective timestamps).
 
 ## Ideas parked
@@ -123,7 +124,7 @@ Parked as too thin: NCAAW without Pinnacle (now W2/W1), teammate props after a l
 - Open-Meteo historical-forecast/previous-runs work from the probe runner. ESPN scoreboards: one date per call; basketball linescores via site.api.espn.com.
 - clv_recheck.py for picks before Dec 21; clv_power.py; gap_life.py; stale_follow.py; latency_map.py; who_moved.py; news_latency.py (D23a).
 - WebSearch/WebFetch work in the session for public pages (fetch only URLs a search returned; otherwise use the probe).
-- Multiple-testing tally: ~278 looks (Dec 24: 3 NFL Unders; Dec 25: 0 new); see EXPLORATION_LOG.
+- Multiple-testing tally: ~282 looks (Dec 25: 4, outside women's model); see EXPLORATION_LOG.
 - git push from the sandbox can lose a race with the bots: check `git status -sb` shows no 'ahead' BEFORE dispatching a probe.
 - WebFetch in a scheduled run only opens links a search returned.
 - WATCH LEDGER: NCAAB games Pinnacle never lists = ev_pass_ledger rows with pin_posted === false (~5 graded; need 100).

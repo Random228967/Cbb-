@@ -15,10 +15,13 @@ except Exception as e:
     print('talisman fetch failed:', e); raise SystemExit(0)
 D = json.load(open(OUT)) if os.path.exists(OUT) else {'note': 'Talisman Red predictions (credit: talismanred.com). key = date|away|home; v = [total, home margin]; first/last seen.', 'games': {}}
 n = 0
+# Dec 25 fix: the page keeps games up after they are played and re-rates them with the result in. Save a prediction only before 11 AM ET on game day (before any tip-off).
+_et = dt.datetime.now(__import__('zoneinfo').ZoneInfo('America/New_York')); _min = (_et + dt.timedelta(days=1 if _et.hour >= 11 else 0)).strftime('%Y%m%d')
 for m in re.finditer(r'(\d{2}-[A-Z][a-z]{2}-\d{2})\s+(.+?)\s{2,}(.+?)\s{2,}(\d+\.\d)\s+(HOME|AWAY) by\s+(-?\d+\.\d+)', txt):
     d, a, h, tot, side, mg = m.groups()
     mg = float(mg); mg = abs(mg) if side == 'HOME' else -abs(mg)   # home margin (+ = home wins)
     k = f'{dt.datetime.strptime(d, "%d-%b-%y").strftime("%Y%m%d")}|{a.strip()}|{h.strip()}'
+    if k[:8] < _min: continue
     g = D['games'].setdefault(k, {'first': [now, float(tot), mg]})
     g['last'] = [now, float(tot), mg]; n += 1
 D['fetched'] = now

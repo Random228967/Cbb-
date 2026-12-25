@@ -870,3 +870,5 @@ RESULT (Dec 24): N1, N2, N3 ALL FAIL. 224 games, weeks 1-15, 356 players, price 
 0 new ideas (contest skipped: private repo not attached). Tally stays ~278 (~275 + 3 NFL prop Unders looks on Dec 24). Re-reads only: step 5b filters, gap_life (n=131, +0.1%), who_moved, L1b count (5 of 30; results not looked at).
 NOT PURSUED: high-altitude home teams in college basketball. KenPom's study of point spreads (five seasons, half the spread difference between home and away meetings) already gives Denver 4.4, Utah, BYU and New Mexico 4.0 and Air Force 3.7
 points against an average of about 3.3, so the men's market pays for it. Women's is unmeasured; only worth it as a contest idea using our stored women's opens and closes.
+
+Dec 25 (user request): outside women's model ncaawbb vs DK open/close: worse than the close by 1.07 points; its line move is mostly the general drift toward favorites. Tally ~282.
