@@ -20,7 +20,7 @@ export function choose(g, Q) {   // Q = [{book, line, over, under, ol, ul}] -> b
 export function clash(g, side, L) {   // bets already given or ticked on the same total
   const ck = L.checks || {}, out = [];
   const add = (p, key, on) => { if (!on || !find(g, [p], (x) => x.home, (x) => x.away, (x) => x.commence_time)) return; out.push(String(p.side).toLowerCase() === side ? 'same' : 'other'); };
-  for (const p of L.ev || []) if (p.league === 'NCAAB' && p.mk === 't') { const c = ck['ev|' + String(p.pick_id).replace(/^ev_/, '')] || {}; add(p, 0, c.placed_at || (p.bet === true && !c.missing_at)); }
+  for (const p of L.ev || []) if (p.league === 'NCAAB' && p.mk === 't') { const c = ck['ev|' + String(p.pick_id).replace(/^evp?_/, '')] || {}; add(p, 0, c.placed_at || (p.bet === true && !c.missing_at)); }
   for (const p of L.argon || []) if (p.mk === 't' && !p.old) { const c = ck['argon|' + p.id] || {}; add(p, 0, c.placed_at || (p.status === 'OPEN' && !c.missing_at)); }
   return out.includes('other') ? 'You already have the other side of this total' : out.includes('same') ? 'You already have this bet from another tab' : null;
 }
@@ -60,7 +60,7 @@ export async function main() {
     const up = N.games.filter((g) => new Date(g.t) - NOW > 15 * 60e3 && !night.some((p) => p.gid === g.id) && !led.picks.some((p) => p.gid === g.id && p.bet)), fr = await free();
     if (!fr) T.err = 'free price feed did not answer'; else {
       delete T.err; T.checks++; T.at = iso(); const near = up.map((g) => { const x = find(g, fr, (z) => z.home, (z) => z.away, (z) => z.t); return x && choose(g, x.Q) ? g : null; }).filter(Boolean); T.priced = up.filter((g) => find(g, fr, (z) => z.home, (z) => z.away, (z) => z.t)?.Q.length).length; T.near = near.length;
-      if (near.length) { const lv = await live(led); if (lv.err) T.err = lv.err; else { const made = [], ctx = { ev: read('ev_ledger.json', {}).picks, argon: read('argon_ledger.json', {}).picks, checks: read('bet_checks.json', {}).checks };
+      if (near.length) { const lv = await live(led); if (lv.err) T.err = lv.err; else { const made = [], ctx = { ev: [...(read('ev_ledger.json', {}).picks || []), ...(read('ev_pin_ledger.json', {}).picks || [])],   /* Dec 25 fix: bets found only by the Pinnacle method count too */ argon: read('argon_ledger.json', {}).picks, checks: read('bet_checks.json', {}).checks };
         for (const g of near) { const x = find(g, lv.games, (z) => z.home, (z) => z.away, (z) => z.t), b = x && choose(g, x.Q), old = led.picks.find((p) => p.gid === g.id);
           if (!b) { (T.gone = T.gone || {})[g.id] = `${g.away} @ ${g.home}`; continue; } if (T.gone) delete T.gone[g.id]; const block = clash(g, b.side, ctx); if (old) { if (block) continue; led.picks.splice(led.picks.indexOf(old), 1); }
           const p = { id: g.id + '_t', gid: g.id, day, commence_time: g.t, home: g.home, away: g.away, matchup: `${g.away} @ ${g.home}`, side: b.side, selection: (b.side === 'over' ? 'Over ' : 'Under ') + b.line, line: b.line, price: b.price, book: b.book, book_name: NAME[b.book], link: b.link, worst_line: b.side === 'over' ? g.over_at : g.under_at, worst_price: -125, stake: STAKE, bet: !block, block: block || undefined, missing: g.missing || 0, note: g.note || '', status: 'OPEN', logged_at: iso() }; led.picks.push(p); if (p.bet) made.push(p); }

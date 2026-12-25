@@ -19,7 +19,7 @@ async function free(d) {
     return { id: String(g.id), home: T[g.home_team_id], away: T[g.away_team_id], t: g.start_time, Q }; });
 }
 // newest bets, checkmarks, switches and numbers from GitHub (this job runs for hours, so its checkout goes stale)
-const FRESH = ['ev_ledger.json', 'argon_ledger.json', 'bet_checks.json', 'night_numbers.json', 'auto/notify.json'];
+const FRESH = ['ev_ledger.json', 'ev_pin_ledger.json', 'argon_ledger.json', 'bet_checks.json', 'night_numbers.json', 'auto/notify.json'];
 function pull() { if (env.TEST) return true; try { execSync('git fetch -q --depth 1 origin main', { timeout: 60000 }); for (const f of FRESH) try { execSync(`git checkout -q FETCH_HEAD -- ${f}`, { stdio: 'ignore' }); } catch (e) { /* file not there yet */ } return true; } catch (e) { console.log('refresh failed', String(e.message).slice(0, 100)); return false; } }
 async function live(led, today, notify) {
   const c = led.credits[today] || 0, left = Math.min(...[read('ev_ledger.json', {}).credits_left, led.credits_left].filter(Number.isFinite));
@@ -47,7 +47,7 @@ export async function look(led, now) {
   if (!want.length) return { changed, made };
   if (!pull()) { T.err = 'could not load your latest bets'; return { changed, made }; }
   const lv = await live(led, today, read('auto/notify.json', {})); T.checks = led.credits[today] || 0; changed = true; if (lv.err) { T.err = lv.err; if (lv.err === 'price check failed') for (const w of want) T.tries[w.g.id] = { n: w.tr.n + 1, at: iso(now) }; return { changed, made }; } delete T.err;
-  const ctx = { ev: read('ev_ledger.json', {}).picks, argon: read('argon_ledger.json', {}).picks, checks: read('bet_checks.json', {}).checks };
+  const ctx = { ev: [...(read('ev_ledger.json', {}).picks || []), ...(read('ev_pin_ledger.json', {}).picks || [])],   /* Dec 25 fix: bets found only by the Pinnacle method count too */ argon: read('argon_ledger.json', {}).picks, checks: read('bet_checks.json', {}).checks };
   for (const { g, ok, x, tr } of want) {
     T.tries[g.id] = { n: tr.n + 1, at: iso(now) }; const y = find(g, lv.games, (z) => z.home, (z) => z.away, (z) => z.t), b = y && choose(g, y.Q.filter((q) => ok.includes(q.book)));
     if (!b) { (T.gone = T.gone || {})[g.id] = `${g.away} @ ${g.home}`; continue; } if (T.gone) delete T.gone[g.id]; const block = clash(g, b.side, ctx), o = led.seen[x.id + '|' + b.book];

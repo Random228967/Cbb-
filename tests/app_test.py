@@ -66,7 +66,7 @@ def fpdata():
     d['rows']=[mk('Fresh Guy'),mk('Stale Guy',priced_at=iso(-200)),mk('Started Guy',commence_time=iso(-15)),mk('Waiting Guy',bet_state='wait',play_now=False,wait_reason='X questionable')]; d['generated_at']=iso(-5); d['alert_error']=None; return d
 with sync_playwright() as pw:
     print('--- normal'); a=App(pw,fp=fpdata()).go(); t=a.txt('#nuPicks'); a.p.screenshot(path='/tmp/t/picks.png',full_page=False)
-    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.31.1')
+    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.31.2')
     cards=a.p.eval_on_selector_all('#nuPicks > article','e=>e.map(x=>x.innerText)')
     c=lambda n: next((x for x in cards if f'Over {140+n}.5' in x),'')
     check('fresh 2.6% college bet is not called moved','moved' not in c(1),c(1)); check('break-even shown','Break-even price: -113' in c(1),c(1))
@@ -87,8 +87,9 @@ with sync_playwright() as pw:
     card=a.p.locator('#nuFpBody article',has_text='Fresh Guy'); a.c.on('page',lambda p:p.close()); card.locator('[data-fp-book="fanduel"]').click(); a.p.wait_for_timeout(300); card.locator('[data-fp-bet]').check(); a.p.wait_for_timeout(900); check('ticking a bet opens no popup',not a.p.evaluate("document.body.classList.contains('nu-open')"))
     row=[v for kk,v in a.p.evaluate('JSON.parse(localStorage.nu_checks)').items() if 'Fresh Guy' in kk][0]['row']; check('records the book you tapped',row['mine']['book']=='fanduel' and row['mine']['price']==-118,row['mine'])
     f=a.txt('#nuFpBody'); check('ticked prop leaves bets to make','Fresh Guy' not in f.split('Waiting for the injury')[0].split('Bets you made')[0],f[:300])
-    a.p.evaluate("document.querySelectorAll('#nuFpBody details').forEach(d=>d.open=true)"); a.p.locator('#nuFpBody article',has_text='Fresh Guy').locator('[data-fp-bet]').uncheck(); a.p.wait_for_timeout(300); check('un-tick works right away','Fresh Guy' in a.txt('#nuFpBody').split('Waiting for the injury')[0])
-    n=a.p.evaluate("document.querySelectorAll('#nuFpBody details[open]').length"); check('opened sections stay open after redraw',n>=2,n)
+    names="[...document.querySelectorAll('#nuFpBody details%s')].map(d=>d.querySelector('summary').innerText.replace(/[\\d$+−.,–-]+/g,'#'))"
+    a.p.evaluate("document.querySelectorAll('#nuFpBody details').forEach(d=>d.open=true)"); was=a.p.evaluate(names%''); a.p.locator('#nuFpBody article',has_text='Fresh Guy').locator('[data-fp-bet]').uncheck(); a.p.wait_for_timeout(300); check('un-tick works right away','Fresh Guy' in a.txt('#nuFpBody').split('Waiting for the injury')[0])
+    left=[x for x in a.p.evaluate(names%'') if x in was]; still=a.p.evaluate(names%'[open]'); check('opened sections stay open after redraw',left and all(x in still for x in left),(was,left,still))   # by name: how many sections there are depends on the day's real bets
     for v in('nuVResults','nuVFp','nuVBonus','nuVSettings','nuVPicks'): 
         a.tab(v); w=a.p.evaluate('document.documentElement.scrollWidth'); check(v+' no sideways scroll, has content',w<=391 and len(a.txt('#'+v))>40,w)
     check('still no page errors',not a.err,a.err)

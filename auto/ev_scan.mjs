@@ -860,7 +860,7 @@ if (ODDS_KEY && !DRY && (fresh.length || freshP.length)) try {
 const KELLY_AFTER = Number(NOTIFY.kelly_after || 300), BANK_U = Number(NOTIFY.bankroll_u || 100), ML_CAP = Number(NOTIFY.college_ml_cap || 300);
 const DAY_CAP_U = Number(NOTIFY.day_cap_u || 10);
 const etDayOf = (t) => ymd(new Date(new Date(t).toLocaleString('en-US', { timeZone: 'America/New_York' })));
-let dayStaked = (() => { let u = 0; for (const x of [...picks, ...ppicks]) if (x.bet && x.alerted_at && etDayOf(x.alerted_at) === etDay && isFinite(x.stake_u)) u += Number(x.stake_u); return u / 2; })();   // c and p ledgers both hold each bet
+let dayStaked = (() => { const s = new Map(); for (const x of [...picks, ...ppicks]) if (x.bet && x.alerted_at && etDayOf(x.alerted_at) === etDay && Number.isFinite(Number(x.stake_u))) s.set(keyOf2(x.pick_id), Number(x.stake_u)); return [...s.values()].reduce((a, b) => a + b, 0); })();   // Dec 25 fix: each bet once. Most bets are in one ledger only, so halving the sum counted half of what was staked
 const gradedBets = (() => { const s = new Set(); for (const x of [...picks, ...ppicks]) if (x.bet && ['WIN', 'LOSS', 'PUSH'].includes(x.status)) s.add(`${x.commence_time}|${x.selection}`); return s.size; })();
 function stakeFor(kind, priceAm, pinP) {
   const flat = kind === 'small' ? 0.5 : 1;
@@ -898,7 +898,7 @@ for (const { k, g, p, cons, pin, pinP, gap, kind } of cands) {
     if (Number(x.line) !== Number(p.line) && x.mk !== 'm' && x.mk !== 'x') { Object.assign(x, { alerted_at: ts, bet_elsewhere: pick.b }); g[r][1].set(x.pick_id, x); continue; }
     if (x.book !== pick.b) Object.assign(x, { logged_book: x.book, logged_price: x.price, book: pick.b, book_name: MINE[pick.b], price: pick.price });
     Object.assign(x, { alerted_at: ts, bet: true, both_agree: kind === 'full', bet_kind: kind, stake_u: stake, sizing: st.sizing, verified, line_gap: gap, edge_at_alert: Number(pick.ev.toFixed(4)) });
-    if (pick.link) { x.slip_link = pick.link; x.slip_price = pick.price; } else { if (verified) x.slip_price = pick.price; if (lv.eventLink && pick.b === 'fanduel') x.event_link = lv.eventLink; }
+    if (pick.link) { x.slip_link = pick.link; x.slip_price = pick.price; } else { x.slip_price = pick.price; /* Dec 25 fix: unchecked bets kept the old logged price on the card and in grading */ if (lv.eventLink && pick.b === 'fanduel') x.event_link = lv.eventLink; }
     g[r][1].set(x.pick_id, x); ids.push(x.pick_id);
   }
   betList.push({ ...p, stake_u: stake, sizing: st.sizing, book: pick.b, book_name: MINE[pick.b], price: pick.price, ev: pick.ev, cons_ev: cons, pin_ev: pin, verified, slip_link: pick.link, bet_kind: kind, both_agree: kind === 'full', ids, ts });
@@ -909,7 +909,7 @@ const skipList = [];
 for (const [k, g] of QUIET ? [] : groups) {
   const recs = ['c', 'p'].map((kind) => g[kind]).filter((x) => x && x[0].bet);
   if (!recs.length || recs.some(([x]) => x.skip_alerted_at)) continue;
-  const x = recs[0][0];
+  const x = (recs.find(([r]) => r.pin_close_fair != null) || recs[0])[0];   // Dec 25 fix: the copy Pinnacle has priced
   const farBad = recs.some(([r]) => pinFarBad.has(r.pick_id));
   if (new Date(x.commence_time).getTime() <= now || (x.pin_close_fair == null && !farBad)) continue;
   if ((placedChecks['ev|' + k] || {}).placed_at) continue;

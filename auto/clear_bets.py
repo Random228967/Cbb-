@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo
 L=lambda f,d:(json.load(open(f)) if __import__('os').path.exists(f) else d)
 def build(now,real,checks,ledgers):
     et=now.astimezone(ZoneInfo('America/New_York')); through=(et.date()-dt.timedelta(days=1)).isoformat(); old=(et.date()-dt.timedelta(days=4)).isoformat()
-    keep=['real|'+b['date']+'|'+b['book']+'|'+b['selection'] for b in real if b.get('detail')=='Open' and b['date']>=old]
+    keep=['real|'+b['date']+'|'+b['book']+'|'+b['selection'] for b in real if b.get('result') not in ('W','L') and str(b.get('detail') or '').lower().startswith('open') and b['date']>=old]
     done=lambda k:any(p.get('status') in('WIN','LOSS','PUSH','VOID') for p in ledgers(k))
     for k,c in checks.items():
         if c.get('placed_at') and c['placed_at'][:10]>=old and not done(k): keep.append(k)
@@ -13,7 +13,7 @@ def build(now,real,checks,ledgers):
 def ledgers(k):
     s,i=k.split('|',1)
     if s=='ev': return [p for f in('ev_ledger.json','ev_pin_ledger.json','live_tests_ledger.json') for p in L(f,{}).get('picks',[]) if str(p.get('pick_id'))==i or str(p.get('pick_id','')).replace('evp_','',1).replace('ev_','',1)==i]
-    if s=='fp': return [p for p in L('fp_ledger.json',{}).get('picks',[]) if not p.get('paper') and '|'.join(str(p.get(x)) for x in('event_id','player','side','line','mk'))==i]
+    if s=='fp': return [p for p in L('fp_ledger.json',{}).get('picks',[]) if '|'.join(str(p.get(x)) for x in('event_id','player','side','line','mk'))==i]
     f={'argon':'argon_ledger.json','morning':'morning_ledger.json','night':'night_ledger.json'}.get(s); return [p for p in L(f,{}).get('picks',[]) if p.get('id')==i] if f else []
 if __name__=='__main__':
     sh=lambda c:subprocess.run(c,shell=True,capture_output=True,text=True); push=len(sys.argv)>1
