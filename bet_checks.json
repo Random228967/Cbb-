@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25T15:21:19.015Z",
+ "updated_at": "2026-12-25T15:22:00.358Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4040,6 +4040,17 @@
    "game": "Spurs @ Knicks 12:00 PM + Thunder @ Timberwolves 8:00 PM + Nuggets @ Warriors 10:30 PM",
    "stake": "$25 max",
    "bonus_id": "fdnba30-1225"
+  },
+  "bonus|2026-12-25|fdnfl30-1225": {
+   "placed_at": "2026-12-25T15:21:58.996Z",
+   "updated_at": "2026-12-25T15:21:58.996Z",
+   "missing_at": null,
+   "selection": "Chicago Bears +5.5 + Buffalo Bills +5.5 + Rams-Seahawks Under 38.5",
+   "price": "about +207, +269 boosted",
+   "title": "FanDuel NFL 30% Boost: bet before 1:00 PM",
+   "game": "Packers @ Bears 1:00 PM + Bills @ Broncos 4:30 PM + Rams @ Seahawks 8:15 PM",
+   "stake": "$25 max",
+   "bonus_id": "fdnfl30-1225"
   }
  }
 }
