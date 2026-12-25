@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-25T03:54:12.449Z",
+ "updated_at": "2026-12-25T13:54:32.980Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -9,14 +9,14 @@
    "matched": 0
   },
   "NBA": {
-   "us": 5,
+   "us": 13,
    "pinnacle": 5,
    "matched": 5
   },
   "NHL": {
-   "us": 0,
+   "us": 11,
    "pinnacle": 11,
-   "matched": 0
+   "matched": 11
   },
   "NFL": {
    "us": 15,
@@ -29,15 +29,15 @@
    "games": [
     {
      "kind": "game",
-     "lg": "NFL",
-     "pick": "Chicago Bears to win",
-     "game": "Green Bay Packers @ Chicago Bears",
-     "start": "2026-12-25T18:00:00.000Z",
-     "p": 0.6297,
-     "ok_to": -191,
+     "lg": "NBA",
+     "pick": "Denver Nuggets to win",
+     "game": "Denver Nuggets @ Golden State Warriors",
+     "start": "2026-12-26T03:30:00.000Z",
+     "p": 0.6371,
+     "ok_to": -197,
      "book": "draftkings",
-     "price": -171,
-     "ev": -0.002
+     "price": -191,
+     "ev": -0.0293
     }
    ],
    "props": []
@@ -50,23 +50,23 @@
      "pick": "Chicago Bears to win",
      "game": "Green Bay Packers @ Chicago Bears",
      "start": "2026-12-25T18:00:00.000Z",
-     "p": 0.6297,
-     "ok_to": -191,
+     "p": 0.6324,
+     "ok_to": -193,
      "book": "fanduel",
-     "price": -172,
+     "price": -174,
      "ev": -0.0042
     },
     {
      "kind": "game",
      "lg": "NBA",
-     "pick": "Denver Nuggets to win",
-     "game": "Denver Nuggets @ Golden State Warriors",
-     "start": "2026-12-26T03:30:00.000Z",
-     "p": 0.6384,
-     "ok_to": -198,
+     "pick": "San Antonio Spurs to win",
+     "game": "San Antonio Spurs @ New York Knicks",
+     "start": "2026-12-25T17:00:00.000Z",
+     "p": 0.6421,
+     "ok_to": -202,
      "book": "fanduel",
-     "price": -184,
-     "ev": -0.0147
+     "price": -200,
+     "ev": -0.0368
     },
     {
      "kind": "game",
@@ -74,11 +74,11 @@
      "pick": "Buffalo Bills to win",
      "game": "Buffalo Bills @ Denver Broncos",
      "start": "2026-12-25T21:30:00.000Z",
-     "p": 0.6183,
-     "ok_to": -181,
+     "p": 0.6149,
+     "ok_to": -178,
      "book": "fanduel",
-     "price": -174,
-     "ev": -0.0264
+     "price": -178,
+     "ev": -0.0397
     }
    ],
    "props": []
@@ -93,8 +93,8 @@
      "pick": "Chicago Bears to win",
      "game": "Green Bay Packers @ Chicago Bears",
      "start": "2026-12-25T18:00:00.000Z",
-     "p": 0.6297,
-     "ok_to": -191
+     "p": 0.6324,
+     "ok_to": -193
     },
     {
      "kind": "game",
@@ -102,17 +102,17 @@
      "pick": "Denver Nuggets to win",
      "game": "Denver Nuggets @ Golden State Warriors",
      "start": "2026-12-26T03:30:00.000Z",
-     "p": 0.6384,
-     "ok_to": -198
+     "p": 0.6371,
+     "ok_to": -197
     },
     {
      "kind": "game",
-     "lg": "NFL",
-     "pick": "Buffalo Bills to win",
-     "game": "Buffalo Bills @ Denver Broncos",
-     "start": "2026-12-25T21:30:00.000Z",
-     "p": 0.6183,
-     "ok_to": -181
+     "lg": "NBA",
+     "pick": "San Antonio Spurs to win",
+     "game": "San Antonio Spurs @ New York Knicks",
+     "start": "2026-12-25T17:00:00.000Z",
+     "p": 0.6421,
+     "ok_to": -202
     }
    ]
   }
