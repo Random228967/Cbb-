@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-25T17:40:34.817Z",
+ "updated_at": "2026-12-25T18:48:05.561Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -19,9 +19,9 @@
    "matched": 11
   },
   "NFL": {
-   "us": 15,
-   "pinnacle": 15,
-   "matched": 15
+   "us": 14,
+   "pinnacle": 14,
+   "matched": 14
   }
  },
  "books": {
@@ -33,17 +33,42 @@
      "pick": "Buffalo Bills to win",
      "game": "Buffalo Bills @ Denver Broncos",
      "start": "2026-12-25T21:30:00.000Z",
-     "p": 0.6049,
+     "p": 0.6039,
      "ok_to": -170,
      "book": "draftkings",
      "price": -169,
-     "ev": -0.0372
+     "ev": -0.0388
     }
    ],
    "props": []
   },
   "fanduel": {
-   "games": [],
+   "games": [
+    {
+     "kind": "game",
+     "lg": "NFL",
+     "pick": "Buffalo Bills to win",
+     "game": "Buffalo Bills @ Denver Broncos",
+     "start": "2026-12-25T21:30:00.000Z",
+     "p": 0.6039,
+     "ok_to": -170,
+     "book": "fanduel",
+     "price": -164,
+     "ev": -0.0279
+    },
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "Denver Nuggets to win",
+     "game": "Denver Nuggets @ Golden State Warriors",
+     "start": "2026-12-26T03:30:00.000Z",
+     "p": 0.6197,
+     "ok_to": -182,
+     "book": "fanduel",
+     "price": -180,
+     "ev": -0.036
+    }
+   ],
    "props": []
   },
   "fanatics": {
@@ -56,8 +81,17 @@
      "pick": "Buffalo Bills to win",
      "game": "Buffalo Bills @ Denver Broncos",
      "start": "2026-12-25T21:30:00.000Z",
-     "p": 0.6049,
+     "p": 0.6039,
      "ok_to": -170
+    },
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "Denver Nuggets to win",
+     "game": "Denver Nuggets @ Golden State Warriors",
+     "start": "2026-12-26T03:30:00.000Z",
+     "p": 0.6197,
+     "ok_to": -182
     }
    ]
   }
