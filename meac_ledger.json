@@ -313,9 +313,96 @@
     "margin": 20.8,
     "total": 156.6
    },
-   "own_at": "2026-12-25T04:02:16Z",
+   "own_at": "2026-12-25T09:00:12Z",
    "flags": [
     "NC Central: Duor Duor (28 min a game) missed the last game"
+   ]
+  },
+  "401926137": {
+   "id": "401926137",
+   "date": "2026-12-29T23:00Z",
+   "hid": "164",
+   "aid": "2169",
+   "home": "Rutgers",
+   "away": "Delaware State",
+   "neutral": false,
+   "league": false,
+   "status": "pre",
+   "own": {
+    "margin": 29.5,
+    "total": 150.9
+   },
+   "own_at": "2026-12-25T09:00:12Z",
+   "flags": []
+  },
+  "401921824": {
+   "id": "401921824",
+   "date": "2026-12-29T23:00Z",
+   "hid": "2579",
+   "aid": "2569",
+   "home": "South Carolina",
+   "away": "South Carolina State",
+   "neutral": false,
+   "league": false,
+   "status": "pre",
+   "own": {
+    "margin": 25.0,
+    "total": 137.4
+   },
+   "own_at": "2026-12-25T09:00:12Z",
+   "flags": []
+  },
+  "401921092": {
+   "id": "401921092",
+   "date": "2026-12-29T23:00Z",
+   "hid": "2378",
+   "aid": "2154",
+   "home": "UMBC",
+   "away": "Coppin State",
+   "neutral": false,
+   "league": false,
+   "status": "pre",
+   "own": {
+    "margin": 5.3,
+    "total": 130.5
+   },
+   "own_at": "2026-12-25T09:00:12Z",
+   "flags": []
+  },
+  "401906859": {
+   "id": "401906859",
+   "date": "2026-12-30T00:00Z",
+   "hid": "2633",
+   "aid": "2450",
+   "home": "Tennessee",
+   "away": "Norfolk State",
+   "neutral": false,
+   "league": false,
+   "status": "pre",
+   "own": {
+    "margin": 32.8,
+    "total": 137.0
+   },
+   "own_at": "2026-12-25T09:00:12Z",
+   "flags": []
+  },
+  "401920805": {
+   "id": "401920805",
+   "date": "2026-12-30T01:30Z",
+   "hid": "2",
+   "aid": "2415",
+   "home": "Auburn",
+   "away": "Morgan State",
+   "neutral": false,
+   "league": false,
+   "status": "pre",
+   "own": {
+    "margin": 41.1,
+    "total": 147.1
+   },
+   "own_at": "2026-12-25T09:00:12Z",
+   "flags": [
+    "Morgan State: Ibrahima Traore (25 min a game) missed the last game"
    ]
   }
  },
@@ -342,11 +429,11 @@
      "mpg": 29.7
     },
     {
-     "name": "Ose Okojie",
+     "name": "Josiah Lawson",
      "mpg": 22.5
     },
     {
-     "name": "Josiah Lawson",
+     "name": "Ose Okojie",
      "mpg": 22.5
     },
     {
@@ -612,7 +699,7 @@
   "n_clv": 0,
   "propose": false
  },
- "updated_at": "2026-12-25T04:02:16Z",
+ "updated_at": "2026-12-25T09:00:12Z",
  "through": "20261223",
  "n_games": 2757
 }
