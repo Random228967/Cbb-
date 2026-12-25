@@ -425,14 +425,19 @@
    "temp": 58,
    "venue": "Lincoln Financial Field",
    "logged_at": "2026-12-24T19:14:41.521Z",
-   "status": "OPEN",
-   "pnl": 0,
+   "status": "WIN",
+   "pnl": 0.9615,
    "price_note": "ESPN wrote the book as 'Draft Kings', so the app sent no alert. Price confirmed at DraftKings (-104) at 6:14 PM ET; user told in chat.",
    "stake_u": 0.5,
-   "bet": true
+   "bet": true,
+   "score": "17-13",
+   "result_total": 30,
+   "close_total": 35.5,
+   "clv_pts": 0,
+   "graded_at": "2026-12-25T08:55:40.173Z"
   }
  ],
- "updated_at": "2026-12-25T02:18:01.336Z",
+ "updated_at": "2026-12-25T08:55:40.316Z",
  "wind_obs": {
   "401873127": {
    "game": "Atlanta Falcons @ Washington Commanders",
@@ -680,7 +685,16 @@
      "temp": 58,
      "dk_total": null
     }
-   ]
+   ],
+   "obs": {
+    "src": "open-meteo past_days",
+    "wind": 9.1,
+    "gust": 21.8,
+    "temp": 59.5,
+    "at": "2026-12-25T08:55:40.316Z"
+   },
+   "final_total": 30,
+   "dk_close_total": 35.5
   }
  }
 }
