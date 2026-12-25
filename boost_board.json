@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-24T23:39:57.096Z",
+ "updated_at": "2026-12-25T01:01:49.006Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -46,15 +46,27 @@
    "games": [
     {
      "kind": "game",
+     "lg": "NFL",
+     "pick": "Chicago Bears to win",
+     "game": "Green Bay Packers @ Chicago Bears",
+     "start": "2026-12-25T18:00:00.000Z",
+     "p": 0.6297,
+     "ok_to": -191,
+     "book": "fanduel",
+     "price": -178,
+     "ev": -0.0165
+    },
+    {
+     "kind": "game",
      "lg": "NBA",
      "pick": "San Antonio Spurs to win",
      "game": "San Antonio Spurs @ New York Knicks",
      "start": "2026-12-25T17:00:00.000Z",
-     "p": 0.6601,
-     "ok_to": -220,
+     "p": 0.6552,
+     "ok_to": -215,
      "book": "fanduel",
      "price": -200,
-     "ev": -0.0098
+     "ev": -0.0171
     },
     {
      "kind": "game",
@@ -65,20 +77,8 @@
      "p": 0.6183,
      "ok_to": -181,
      "book": "fanduel",
-     "price": -168,
-     "ev": -0.0137
-    },
-    {
-     "kind": "game",
-     "lg": "NFL",
-     "pick": "Chicago Bears to win",
-     "game": "Green Bay Packers @ Chicago Bears",
-     "start": "2026-12-25T18:00:00.000Z",
-     "p": 0.6297,
-     "ok_to": -191,
-     "book": "fanduel",
-     "price": -178,
-     "ev": -0.0165
+     "price": -172,
+     "ev": -0.0223
     }
    ],
    "props": []
@@ -102,8 +102,8 @@
      "pick": "San Antonio Spurs to win",
      "game": "San Antonio Spurs @ New York Knicks",
      "start": "2026-12-25T17:00:00.000Z",
-     "p": 0.6601,
-     "ok_to": -220
+     "p": 0.6552,
+     "ok_to": -215
     },
     {
      "kind": "game",
