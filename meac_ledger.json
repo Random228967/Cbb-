@@ -313,7 +313,7 @@
     "margin": 20.8,
     "total": 156.6
    },
-   "own_at": "2026-12-25T21:14:19Z",
+   "own_at": "2026-12-25T23:16:46Z",
    "flags": [
     "NC Central: Duor Duor (28 min a game) missed the last game"
    ]
@@ -332,7 +332,7 @@
     "margin": 29.5,
     "total": 150.9
    },
-   "own_at": "2026-12-25T21:14:19Z",
+   "own_at": "2026-12-25T23:16:46Z",
    "flags": []
   },
   "401921824": {
@@ -349,7 +349,7 @@
     "margin": 25.0,
     "total": 137.4
    },
-   "own_at": "2026-12-25T21:14:19Z",
+   "own_at": "2026-12-25T23:16:46Z",
    "flags": []
   },
   "401921092": {
@@ -366,7 +366,7 @@
     "margin": 5.3,
     "total": 130.5
    },
-   "own_at": "2026-12-25T21:14:19Z",
+   "own_at": "2026-12-25T23:16:46Z",
    "flags": []
   },
   "401906859": {
@@ -383,7 +383,7 @@
     "margin": 32.8,
     "total": 137.0
    },
-   "own_at": "2026-12-25T21:14:19Z",
+   "own_at": "2026-12-25T23:16:46Z",
    "flags": []
   },
   "401920805": {
@@ -400,7 +400,7 @@
     "margin": 41.1,
     "total": 147.1
    },
-   "own_at": "2026-12-25T21:14:19Z",
+   "own_at": "2026-12-25T23:16:46Z",
    "flags": [
     "Morgan State: Ibrahima Traore (25 min a game) missed the last game"
    ]
@@ -429,11 +429,11 @@
      "mpg": 29.7
     },
     {
-     "name": "Ose Okojie",
+     "name": "Josiah Lawson",
      "mpg": 22.5
     },
     {
-     "name": "Josiah Lawson",
+     "name": "Ose Okojie",
      "mpg": 22.5
     },
     {
@@ -699,7 +699,7 @@
   "n_clv": 0,
   "propose": false
  },
- "updated_at": "2026-12-25T21:14:19Z",
+ "updated_at": "2026-12-25T23:16:46Z",
  "through": "20261223",
  "n_games": 2757
 }
