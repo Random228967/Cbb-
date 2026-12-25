@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25T15:36:57.711Z",
+ "updated_at": "2026-12-25T17:37:20.763Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4073,6 +4073,20 @@
    "game": "Spurs @ Knicks 12:00 PM + Heat @ Celtics 2:30 PM + Thunder @ Timberwolves 8:00 PM",
    "stake": "$50 max",
    "bonus_id": "dkpar50-1225"
+  },
+  "early|401918093_e": {
+   "placed_at": "2026-12-25T17:37:19.374Z",
+   "updated_at": "2026-12-25T17:37:19.374Z",
+   "missing_at": null,
+   "selection": "Under 160.5",
+   "book": "draftkings",
+   "price": -109,
+   "line": 160.5,
+   "league": "NCAAB",
+   "matchup": "Syracuse Orange @ Florida State Seminoles",
+   "commence_time": "2026-12-29T23:00Z",
+   "pick_id": "401918093_e",
+   "stake_usd": 15
   }
  }
 }
