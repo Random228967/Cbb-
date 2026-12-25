@@ -1,11 +1,14 @@
 # Paper tests
 
-Updates itself. Last update 2026-12-25T11:21Z. No test here places a bet. Contest ideas are private and not listed.
+Updates itself. Last update 2026-12-25T13:59Z. No test here places a bet. Contest ideas are private and not listed.
 
 ## Running
 
 - **Women's model** (since Dec 22): Our number against DraftKings and FanDuel, locked the morning of the game, 3+ points off. 2-2, line moved +0.2 pts our way. 4 of 100 graded.
 - **Women's opening lines** (since Dec 23): Same model at the first number posted, if it lasts 5 minutes. No results yet. 0 of 100 graded.
+- **Women's model 2 (T-Rank style)** (since Dec 25): Offense, defense and pace rating at the first number posted, 3+ points off, if it lasts 5 minutes. No results yet. 0 of 100 graded.
+- **Women's model 2, blended** (since Dec 25): Averaged with Warren Nolan Elo and Talisman Red, same rule. No results yet. 0 of 100 graded.
+- **Women's model 2, game morning** (since Dec 25): Same time and prices as Women's model, to compare the two. No results yet. 0 of 100 graded.
 - **Women's stars sitting out** (since Dec 23): Bet against a team when news says a star is out before tip. No results yet. Stars who sat out: 1, news reached us first on 0. 0 of 100 graded.
 - **Small-conference totals (MEAC included)** (since Dec 23): Our total at the first DraftKings number, 3+ points off. No results yet. 0 of 100 graded.
 - **MEAC ratings, first version** (since Dec 21): Older MEAC number from scores only. No results yet. 0 of 100 graded.

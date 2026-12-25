@@ -1,6 +1,6 @@
 {
  "schema": "paper_tests_v1",
- "updated_at": "2026-12-25T11:21Z",
+ "updated_at": "2026-12-25T13:59Z",
  "groups": [
   {
    "title": "Running",
@@ -18,6 +18,30 @@
      "what": "Same model at the first number posted, if it lasts 5 minutes",
      "now": "No results yet",
      "since": "Dec 23",
+     "n": 0,
+     "need": 100
+    },
+    {
+     "name": "Women's model 2 (T-Rank style)",
+     "what": "Offense, defense and pace rating at the first number posted, 3+ points off, if it lasts 5 minutes",
+     "now": "No results yet",
+     "since": "Dec 25",
+     "n": 0,
+     "need": 100
+    },
+    {
+     "name": "Women's model 2, blended",
+     "what": "Averaged with Warren Nolan Elo and Talisman Red, same rule",
+     "now": "No results yet",
+     "since": "Dec 25",
+     "n": 0,
+     "need": 100
+    },
+    {
+     "name": "Women's model 2, game morning",
+     "what": "Same time and prices as Women's model, to compare the two",
+     "now": "No results yet",
+     "since": "Dec 25",
      "n": 0,
      "need": 100
     },
