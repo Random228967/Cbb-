@@ -510,3 +510,9 @@ CONTEST: SKIPPED (private repo not attached; second day). No idea tested, no sco
 - 363 of 363 teams matched. Rank agreement 0.989; offense r 0.990, defense r 0.986. Median rank gap 7, average 10.7; within 10 places 226, within 25 328, over 50: 5 (max 60). Top 10 overlap 9, top 25 23, top 50 45, top 100 93.
 - Known difference: our ratings are spread 1.3x wider than his. His Barthag column confirms the 11.5 exponent. Tempo and WAB were not on the phone page, so they are unchecked.
 - His records also count games outside Division I. His table is not stored in this repo. Close to T-Rank says the rating is built right; it is not evidence of a betting edge.
+
+## Dec 25, 2026 (user: improve to a 100% T-Rank match) - closer copy = worse predictions; rating NOT changed
+- 1,463 random settings + 15 single changes (prior strength/size, extra pull to average, blowout damping two ways, home edge, recency). Picked on half the teams, scored on the other half: rank agreement 0.9909 vs 0.9898 before. All teams 0.9915 vs 0.9894.
+  Best copy: rho .6, G0 3, home .008, margin cap 80, blowout damping 80, no recency. Mean level gap 1.4 vs 2.2 points per 100. Adding games against non-D1 teams made it worse (0.982-0.987).
+- The copy predicts worse than ours: 2025-26 9.917 vs 9.786 (+0.131 +-0.037), 2026-27 10.871 vs 10.612 (+0.259 +-0.084). This is our imitation, not a test of T-Rank itself.
+- Leftover gap (sd 1.9 points per 100) is not explained by last season's rating (r 0.00); likely his roster-based preseason and private formula (not proven). STOP tuning toward T-Rank; judge changes by prediction error only.
