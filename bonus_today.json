@@ -127,6 +127,27 @@
    "win": "about 23%",
    "why": "",
    "steps": []
+  },
+  {
+   "id": "fdtd30-1225",
+   "order": 5,
+   "title": "FanDuel NFL 30% Touchdown Boost: bet before 8:15 PM",
+   "status": "open",
+   "type": "single",
+   "stake": "$25 max",
+   "game": "Rams @ Seahawks, today 8:15 PM",
+   "rule": "Take -105 or better before the boost. Turn the boost on before placing.",
+   "legs": [
+    {
+     "text": "Jaxon Smith-Njigba anytime touchdown",
+     "price": "+105",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635989205&selectionId=36914881"
+    }
+   ],
+   "est_odds": "+105, about +136 boosted",
+   "win": "about 48%",
+   "why": "",
+   "steps": []
   }
  ]
 }

@@ -798,6 +798,27 @@
    "placed": null,
    "result": null,
    "close": null
+  },
+  {
+   "key": "2026-12-25|fdtd30-1225|Jaxon Smith-Njigba anytime touchdown",
+   "day": "2026-12-25",
+   "token": "fdtd30-1225",
+   "title": "FanDuel NFL 30% Touchdown Boost: bet before 8:15 PM",
+   "rule": "Take -105 or better before the boost. Turn the boost on before placing.",
+   "boost": "1225",
+   "legs": [
+    {
+     "text": "Jaxon Smith-Njigba anytime touchdown",
+     "price": "+105",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635989205&selectionId=36914881"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-25T22:10:33.065Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
   }
  ]
 }
