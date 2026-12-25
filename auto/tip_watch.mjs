@@ -1,5 +1,5 @@
 // NBA TIP WATCH (user request, Dec 25 2026: set the props scan by the day's real game times). Reads today's NBA tips from ESPN (free), again every 10 minutes, so a moved game is picked up,
-// and starts the props job (fp-tab.yml) for each group of games: about 60 minutes before tip a price and injury re-check of the bets it is holding for those games, and about 12 minutes before tip a free Pinnacle closing price.
+// and starts the props job (fp-tab.yml) for each group of games: about 60 minutes before tip a full props re-scan of those games (auto/tip_scan.mjs; once the day's limit is reached, only the props already held), and about 12 minutes before tip a free Pinnacle closing price.
 // Changes no rule, edge, stake or credit cap: the props job keeps its own daily limits and the 3,000 floor. NEVER places a bet. Each start is named after its tip time, so it runs once per group; a cancelled or failed one is tried once more.
 import { execFileSync } from 'node:child_process';
 const MIN = 60e3, env = process.env, GROUP = 10, BET = [60, 20], CLOSE = [12, 3];

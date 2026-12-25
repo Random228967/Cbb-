@@ -11,6 +11,7 @@ import { ODDS_API_KEY, oddsOff } from './odds_switch.mjs';
 import fs from 'node:fs';
 import { pinProps, pinCheck } from './pin_props.mjs';   // Dec 21: Pinnacle's own props as a price check (information only)
 import { split as injSplit, nickKey, tipSoon, SETTLE_MIN } from './prop_injury.mjs';   // Dec 25 (user yes): narrower injury hold
+import { tipScan } from './tip_scan.mjs';   // Dec 25 (user yes): full re-scan about an hour before tip
 import { observe as gapObserve, grade as gapGrade, openDays as gapDays } from './gap_test.mjs';   // Dec 22: off-market price paper test (no extra credits, never alerts)
 const GAPJ = [];
 import { pushSend } from './push_lib.mjs';   // Dec 20: app web-push alongside ntfy
@@ -141,10 +142,12 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     const LATE_CAP = Number(env.FP_LATE_CAP || 20); led.credits_late = led.credits_late || {}; for (const d of Object.keys(led.credits_late)) if (d < day) delete led.credits_late[d]; led.credits_late[day] ||= 0;
     const etMinOf = (t) => { const [h, m] = new Date(t).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', hour: '2-digit', minute: '2-digit' }).split(':').map(Number); return h * 60 + m; };
     const waitGames = new Set(prior.filter((r) => r.bet_state === 'wait' || r.bet_state === 'now').map((r) => r.event_id));
+    led.fp_tip = led.fp_tip || {}; for (const d of Object.keys(led.fp_tip)) if (d < day) delete led.fp_tip[d]; const tipDone = (led.fp_tip[day] ||= []);
     for (const g of games) {
-      if (SETTLE && !(waitGames.has(g.id) && tipSoon(g.commence_time))) continue;
-      const isRef = !EARLY && done.includes(g.id) && refreshedKeep.has(g.id) && Date.now() - (led.fp_refreshed[g.id] || 0) > 20 * 60e3;
-      if ((done.includes(g.id) && !isRef) || (EARLY && earlyDone.includes(g.id))) continue;
+      const isTip = tipScan({ on: env.FP_TIP === '1', id: g.id, soon: tipSoon(g.commence_time), done, tipDone, games: games.map((x) => x.id), used: led.credits[day], cap: DAY_CAP, moreOk: moreOk(led.credits[day], left) && !(left != null && left < FLOOR) });
+      if (SETTLE && !isTip && !(waitGames.has(g.id) && tipSoon(g.commence_time))) continue;
+      const isRef = !EARLY && !isTip && done.includes(g.id) && refreshedKeep.has(g.id) && Date.now() - (led.fp_refreshed[g.id] || 0) > 20 * 60e3;
+      if ((done.includes(g.id) && !isRef && !isTip) || (EARLY && earlyDone.includes(g.id))) continue;
       let useLate = false;
       if (isRef && (LATE || tipSoon(g.commence_time)) && waitGames.has(g.id) && led.credits_ref[day] + 3 > REF_CAP) {   // Dec 18: late re-check allowance
         const lateTip = etMinOf(g.commence_time) >= 1245;   // Dec 23: 12 more re-check credits held for games tipping 8:45 PM ET or later
@@ -195,7 +198,8 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
         }
       }
       // Dec 18 fix: a regular scan marks the game done only if it produced rows (props not posted yet -> try again next scan)
-      if (!EARLY && !isRef && rows.length > rows0) { done.push(g.id); fetchedNow.add(g.id); led.fp_refreshed[g.id] = Date.now(); }
+      if (isTip) { console.log(`fp: full re-scan before tip, ${g.away_team} @ ${g.home_team}: ${rows.length - rows0} rows, ${r.last} credits`); if (rows.length > rows0) tipDone.push(g.id); }
+      if (!EARLY && !isRef && rows.length > rows0) { if (!done.includes(g.id)) done.push(g.id); fetchedNow.add(g.id); led.fp_refreshed[g.id] = Date.now(); }
     }
   }
   // Dec 18 fix (#3): injury-news check, shared by the re-price path and the PLAY NOW pick. Full-name word match; negations don't count as good.

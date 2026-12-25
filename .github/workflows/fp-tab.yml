@@ -60,6 +60,7 @@ jobs:
         if: steps.sel.outputs.go == 'yes'
         env:
           FP_SETTLE: ${{ inputs.tip && inputs.mode == 'scan' && '1' || steps.sel.outputs.settle }}   # Dec 25: runs started by the tip watch re-check only games about to tip
+          FP_TIP: ${{ inputs.tip && inputs.mode == 'scan' && '1' || '' }}   # Dec 25 (user yes): also a full re-scan of those games, once each
           FP_CLOSE_CAP: ${{ inputs.tip && '0' || '10' }}   # tip-watch closes use Pinnacle's free price only; the two timed closes keep their 10 credits
           FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
