@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-25T20:40:24.660Z",
+ "updated_at": "2026-12-25T21:38:53.280Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -19,54 +19,29 @@
    "matched": 11
   },
   "NFL": {
-   "us": 14,
+   "us": 13,
    "pinnacle": 14,
-   "matched": 14
+   "matched": 13
   }
  },
  "books": {
   "draftkings": {
-   "games": [
-    {
-     "kind": "game",
-     "lg": "NFL",
-     "pick": "Buffalo Bills to win",
-     "game": "Buffalo Bills @ Denver Broncos",
-     "start": "2026-12-25T21:30:00.000Z",
-     "p": 0.6064,
-     "ok_to": -171,
-     "book": "draftkings",
-     "price": -168,
-     "ev": -0.0327
-    }
-   ],
+   "games": [],
    "props": []
   },
   "fanduel": {
    "games": [
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "Denver Nuggets to win",
-     "game": "Denver Nuggets @ Golden State Warriors",
-     "start": "2026-12-26T03:30:00.000Z",
-     "p": 0.6154,
-     "ok_to": -179,
-     "book": "fanduel",
-     "price": -172,
-     "ev": -0.0268
-    },
-    {
-     "kind": "game",
      "lg": "NFL",
-     "pick": "Buffalo Bills to win",
-     "game": "Buffalo Bills @ Denver Broncos",
-     "start": "2026-12-25T21:30:00.000Z",
-     "p": 0.6064,
-     "ok_to": -171,
+     "pick": "Seattle Seahawks to win",
+     "game": "Los Angeles Rams @ Seattle Seahawks",
+     "start": "2026-12-26T01:15:00.000Z",
+     "p": 0.6455,
+     "ok_to": -205,
      "book": "fanduel",
-     "price": -166,
-     "ev": -0.0283
+     "price": -198,
+     "ev": -0.0285
     }
    ],
    "props": []
@@ -77,21 +52,12 @@
    "any": [
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "Denver Nuggets to win",
-     "game": "Denver Nuggets @ Golden State Warriors",
-     "start": "2026-12-26T03:30:00.000Z",
-     "p": 0.6154,
-     "ok_to": -179
-    },
-    {
-     "kind": "game",
      "lg": "NFL",
-     "pick": "Buffalo Bills to win",
-     "game": "Buffalo Bills @ Denver Broncos",
-     "start": "2026-12-25T21:30:00.000Z",
-     "p": 0.6064,
-     "ok_to": -171
+     "pick": "Seattle Seahawks to win",
+     "game": "Los Angeles Rams @ Seattle Seahawks",
+     "start": "2026-12-26T01:15:00.000Z",
+     "p": 0.6455,
+     "ok_to": -205
     }
    ]
   }
