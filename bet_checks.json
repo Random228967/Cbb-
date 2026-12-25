@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25T15:23:11.542Z",
+ "updated_at": "2026-12-25T15:36:57.711Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4062,6 +4062,17 @@
    "game": "Heat @ Celtics 2:30 PM + Nuggets @ Warriors 10:30 PM",
    "stake": "$25 max",
    "bonus_id": "dksgpx50-1225"
+  },
+  "bonus|2026-12-25|dkpar50-1225": {
+   "placed_at": "2026-12-25T15:36:56.251Z",
+   "updated_at": "2026-12-25T15:36:56.251Z",
+   "missing_at": null,
+   "selection": "Spurs-Knicks Over 215.5 + Miami Heat +16.5 + Thunder-Timberwolves Under 232.5",
+   "price": "about +313, +470 boosted",
+   "title": "DraftKings NBA 50% Parlay Boost: bet before noon",
+   "game": "Spurs @ Knicks 12:00 PM + Heat @ Celtics 2:30 PM + Thunder @ Timberwolves 8:00 PM",
+   "stake": "$50 max",
+   "bonus_id": "dkpar50-1225"
   }
  }
 }
