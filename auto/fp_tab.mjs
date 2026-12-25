@@ -260,6 +260,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     for (const r of rows) {
       const clear = () => { for (const k of ['bet_state', 'wait_reason', 'bet_now_at', 'bet_note', 'play_now', 'stake', 'stake_u']) delete r[k]; };
       const ps = placedSide[`${r.event_id}|${r.player}|${r.mk}`];
+      if (r.early && isBBrow(r) && !(ps && ps !== r.side)) { clear(); r.bet_state = 'wait'; r.play_now = false; r.wait_reason = 'Preview only: price and injuries get re-checked on game day'; continue; }   // Dec 24 fix: without a state the app showed a plain Bet button on previews
       if (r.early || !isBBrow(r) || (ps && ps !== r.side)) { clear(); continue; }
       const o = pkPrior.get(`${r.event_id}|${r.player}|${r.mk}|${r.side}|${r.line}`);
       let state, reason = null, note = null;
