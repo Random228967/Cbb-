@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-25T16:44:38.110Z",
+ "updated_at": "2026-12-25T17:40:34.817Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -9,9 +9,9 @@
    "matched": 0
   },
   "NBA": {
-   "us": 13,
-   "pinnacle": 5,
-   "matched": 5
+   "us": 12,
+   "pinnacle": 4,
+   "matched": 4
   },
   "NHL": {
    "us": 11,
@@ -29,34 +29,21 @@
    "games": [
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "Denver Nuggets to win",
-     "game": "Denver Nuggets @ Golden State Warriors",
-     "start": "2026-12-26T03:30:00.000Z",
-     "p": 0.6311,
-     "ok_to": -192,
+     "lg": "NFL",
+     "pick": "Buffalo Bills to win",
+     "game": "Buffalo Bills @ Denver Broncos",
+     "start": "2026-12-25T21:30:00.000Z",
+     "p": 0.6049,
+     "ok_to": -170,
      "book": "draftkings",
-     "price": -191,
-     "ev": -0.0386
+     "price": -169,
+     "ev": -0.0372
     }
    ],
    "props": []
   },
   "fanduel": {
-   "games": [
-    {
-     "kind": "game",
-     "lg": "NFL",
-     "pick": "Chicago Bears to win",
-     "game": "Green Bay Packers @ Chicago Bears",
-     "start": "2026-12-25T18:00:00.000Z",
-     "p": 0.6129,
-     "ok_to": -177,
-     "book": "fanduel",
-     "price": -176,
-     "ev": -0.0389
-    }
-   ],
+   "games": [],
    "props": []
   },
   "fanatics": {
@@ -65,21 +52,12 @@
    "any": [
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "Denver Nuggets to win",
-     "game": "Denver Nuggets @ Golden State Warriors",
-     "start": "2026-12-26T03:30:00.000Z",
-     "p": 0.6311,
-     "ok_to": -192
-    },
-    {
-     "kind": "game",
      "lg": "NFL",
-     "pick": "Chicago Bears to win",
-     "game": "Green Bay Packers @ Chicago Bears",
-     "start": "2026-12-25T18:00:00.000Z",
-     "p": 0.6129,
-     "ok_to": -177
+     "pick": "Buffalo Bills to win",
+     "game": "Buffalo Bills @ Denver Broncos",
+     "start": "2026-12-25T21:30:00.000Z",
+     "p": 0.6049,
+     "ok_to": -170
     }
    ]
   }
