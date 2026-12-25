@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25T17:37:20.763Z",
+ "updated_at": "2026-12-25T22:12:02.146Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4087,6 +4087,17 @@
    "commence_time": "2026-12-29T23:00Z",
    "pick_id": "401918093_e",
    "stake_usd": 15
+  },
+  "bonus|2026-12-25|fdtd30-1225": {
+   "placed_at": "2026-12-25T22:12:00.775Z",
+   "updated_at": "2026-12-25T22:12:00.775Z",
+   "missing_at": null,
+   "selection": "Jaxon Smith-Njigba anytime touchdown",
+   "price": "+105, about +136 boosted",
+   "title": "FanDuel NFL 30% Touchdown Boost: bet before 8:15 PM",
+   "game": "Rams @ Seahawks, today 8:15 PM",
+   "stake": "$25 max",
+   "bonus_id": "fdtd30-1225"
   }
  }
 }
