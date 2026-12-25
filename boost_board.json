@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-25T15:44:31.551Z",
+ "updated_at": "2026-12-25T16:44:38.110Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -33,11 +33,11 @@
      "pick": "Denver Nuggets to win",
      "game": "Denver Nuggets @ Golden State Warriors",
      "start": "2026-12-26T03:30:00.000Z",
-     "p": 0.6425,
-     "ok_to": -202,
+     "p": 0.6311,
+     "ok_to": -192,
      "book": "draftkings",
      "price": -191,
-     "ev": -0.021
+     "ev": -0.0386
     }
    ],
    "props": []
@@ -50,23 +50,11 @@
      "pick": "Chicago Bears to win",
      "game": "Green Bay Packers @ Chicago Bears",
      "start": "2026-12-25T18:00:00.000Z",
-     "p": 0.621,
-     "ok_to": -183,
+     "p": 0.6129,
+     "ok_to": -177,
      "book": "fanduel",
-     "price": -172,
-     "ev": -0.0179
-    },
-    {
-     "kind": "game",
-     "lg": "NBA",
-     "pick": "San Antonio Spurs to win",
-     "game": "San Antonio Spurs @ New York Knicks",
-     "start": "2026-12-25T17:00:00.000Z",
-     "p": 0.6288,
-     "ok_to": -190,
-     "book": "fanduel",
-     "price": -188,
-     "ev": -0.0368
+     "price": -176,
+     "ev": -0.0389
     }
    ],
    "props": []
@@ -77,30 +65,21 @@
    "any": [
     {
      "kind": "game",
-     "lg": "NFL",
-     "pick": "Chicago Bears to win",
-     "game": "Green Bay Packers @ Chicago Bears",
-     "start": "2026-12-25T18:00:00.000Z",
-     "p": 0.621,
-     "ok_to": -183
-    },
-    {
-     "kind": "game",
      "lg": "NBA",
      "pick": "Denver Nuggets to win",
      "game": "Denver Nuggets @ Golden State Warriors",
      "start": "2026-12-26T03:30:00.000Z",
-     "p": 0.6425,
-     "ok_to": -202
+     "p": 0.6311,
+     "ok_to": -192
     },
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "San Antonio Spurs to win",
-     "game": "San Antonio Spurs @ New York Knicks",
-     "start": "2026-12-25T17:00:00.000Z",
-     "p": 0.6288,
-     "ok_to": -190
+     "lg": "NFL",
+     "pick": "Chicago Bears to win",
+     "game": "Green Bay Packers @ Chicago Bears",
+     "start": "2026-12-25T18:00:00.000Z",
+     "p": 0.6129,
+     "ok_to": -177
     }
    ]
   }
