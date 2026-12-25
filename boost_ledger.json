@@ -767,6 +767,37 @@
    "placed": null,
    "result": null,
    "close": null
+  },
+  {
+   "key": "2026-12-25|dkpar50-1225|Spurs-Knicks Over 215.5|Miami Heat +16.5|Thunder-Timberwolves Under 232.5",
+   "day": "2026-12-25",
+   "token": "dkpar50-1225",
+   "title": "DraftKings NBA 50% Parlay Boost: bet before noon",
+   "rule": "3-leg parlay. The slip must show +300 or longer before the boost. If it is shorter, change Over 215.5 to Over 216.5.",
+   "boost": "1225",
+   "legs": [
+    {
+     "text": "Spurs-Knicks Over 215.5",
+     "price": "+131",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87809225O21550_1"
+    },
+    {
+     "text": "Miami Heat +16.5",
+     "price": "-353",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87809964P1650_3"
+    },
+    {
+     "text": "Thunder-Timberwolves Under 232.5",
+     "price": "-254",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87812665U23250_3"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-25T15:34:11.055Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
   }
  ]
 }

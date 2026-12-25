@@ -2,7 +2,7 @@
  "day": "2026-12-25",
  "until": "2026-12-25",
  "note": "Turn the boost on before placing. Prices checked about 10:00 AM ET Dec 25. Your Bears + Nuggets parlay is already in, so it is not repeated here.",
- "footer": "FanDuel 25% boosts: hold for Sunday, Dec 27. DraftKings 3-leg NBA parlay boost: final pick about 4:15 PM ET.",
+ "footer": "FanDuel 25% boosts: hold for Sunday, Dec 27.",
  "tokens": [
   {
    "id": "fdnba30-1225",
@@ -94,6 +94,37 @@
    ],
    "est_odds": "see your slip, +115 or better before the boost",
    "win": "about 40%",
+   "why": "",
+   "steps": []
+  },
+  {
+   "id": "dkpar50-1225",
+   "order": 4,
+   "title": "DraftKings NBA 50% Parlay Boost: bet before noon",
+   "status": "open",
+   "type": "parlay",
+   "stake": "$50 max",
+   "game": "Spurs @ Knicks 12:00 PM + Heat @ Celtics 2:30 PM + Thunder @ Timberwolves 8:00 PM",
+   "rule": "3-leg parlay. The slip must show +300 or longer before the boost. If it is shorter, change Over 215.5 to Over 216.5.",
+   "legs": [
+    {
+     "text": "Spurs-Knicks Over 215.5",
+     "price": "+131",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87809225O21550_1"
+    },
+    {
+     "text": "Miami Heat +16.5",
+     "price": "-353",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87809964P1650_3"
+    },
+    {
+     "text": "Thunder-Timberwolves Under 232.5",
+     "price": "-254",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87812665U23250_3"
+    }
+   ],
+   "est_odds": "about +313, +470 boosted",
+   "win": "about 23%",
    "why": "",
    "steps": []
   }
