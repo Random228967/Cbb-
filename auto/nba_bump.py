@@ -85,7 +85,8 @@ for e in (J(f'{API}/scoreboard?dates={et_day}') or {}).get('events', []):
         if missing:
             for n, a in avg.items():
                 if 10 <= a < 28 and n not in OUT.get(nick, []): TODAY[n] = missing
-D['today'] = dict(at=iso, players=TODAY)
+nk = {tid: n for n, tid in TEAMS.items()}
+D['today'] = dict(at=iso, players=TODAY, avg={nk[t]: {n: round(a, 1) for n, a in v[0].items()} for t, v in INFO.items() if t in nk and v[0]})   # Dec 25: usual minutes (last 8 games) for the prop injury hold (auto/prop_injury.mjs)
 for r in rows:
     if r.get('sport') != 'NBA' or r.get('mk') not in BUMP or when(r['commence_time']) <= now: continue
     name = cn(r['player'])

@@ -18,6 +18,8 @@ on:
     - cron: '30 5 * * *'    # ~12:30 AM ET grade
     - cron: '30 7 * * *'    # ~2:30 AM ET grade (west-coast games)
     - cron: '7 8 * * *'     # ~3:07 AM EST / 4:07 AM EDT grade. # Dec 18 fix: 08:xx UTC = before the 4:55 AM ET research run in both EST and EDT
+    - cron: '10,40 15-23 * * *'   # Dec 25 (user yes): settles held props 15-75 min before each tip. Stops at once when nothing is held
+    - cron: '10,40 0-3 * * *'
   workflow_dispatch:
     inputs:
       mode: { description: 'scan, close or grade', required: true, default: 'scan' }
@@ -33,13 +35,29 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { ref: main }   # Dec 21: a queued run used to start on the commit from when it was queued
+      - name: Anything to settle?
+        id: sel
+        env: { S: "${{ (github.event.schedule == '10,40 15-23 * * *' || github.event.schedule == '10,40 0-3 * * *') && '1' || '' }}" }
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, os, datetime as dt
+          n = dt.datetime.now(dt.timezone.utc); m = lambda r: (dt.datetime.fromisoformat(r['commence_time'].replace('Z', '+00:00')) - n).total_seconds() / 60
+          R = json.load(open('fp_today.json')).get('rows', []) if os.path.exists('fp_today.json') else []
+          k = [r for r in R if r.get('bet_state') == 'wait' and any(w in str(r.get('wait_reason')) for w in ('uestionable', 'new absence', 'injury news')) and 15 < m(r) <= 75]
+          print('settle=' + os.environ['S']); print('go=' + ('no' if os.environ['S'] and not k else 'yes'))
+          P
       - uses: actions/setup-node@v5
+        if: steps.sel.outputs.go == 'yes'
         with: { node-version: 22 }
-      - run: npm install --no-save web-push@3 --silent || echo "web-push install failed (app alerts off)"
+      - if: steps.sel.outputs.go == 'yes'
+        run: npm install --no-save web-push@3 --silent || echo "web-push install failed (app alerts off)"
       - name: Backup bump list
+        if: steps.sel.outputs.go == 'yes'
         run: python3 auto/nba_bump.py || echo "bump list failed; scan uses FantasyPros as is"
       - name: Run
+        if: steps.sel.outputs.go == 'yes'
         env:
+          FP_SETTLE: ${{ steps.sel.outputs.settle }}
           FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -50,6 +68,7 @@ jobs:
           MODE: ${{ inputs.mode || (contains(fromJSON('["7 8 * * *","50 3 * * *","30 5 * * *","30 7 * * *"]'), github.event.schedule) && 'grade' || (contains(fromJSON('["35 23 * * *","35 2 * * *"]'), github.event.schedule) && 'close' || 'scan')) }}   # Dec 18: close mode
         run: node auto/fp_tab.mjs
       - name: Save
+        if: steps.sel.outputs.go == 'yes'
         run: |
           git config user.name "fp-tab" && git config user.email "actions@users.noreply.github.com"
           ok=0   # Dec 18 fix: 8 attempts, and fail loudly if the push never lands (was: silent data loss, green check)

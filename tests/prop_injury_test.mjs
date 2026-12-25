@@ -1,0 +1,15 @@
+import { split, tipSoon, nickKey } from '../auto/prop_injury.mjs';
+let bad = 0; const ok = (n, c) => { console.log(c ? 'ok  ' : 'FAIL', n); if (!c) bad++; };
+const avgs = { knicks: { 'josh hart': 34, 'jalen brunson': 36, 'tyler kolek': 11 }, spurs: { 'victor wembanyama': 32, 'maliq brown': 10 } }, none = () => null;
+const q = (name) => ({ name, label: name, kind: 'question' }), S = (k, s, a = avgs, pm = none) => split({ me: 'josh hart', teams: { knicks: k, spurs: s }, avgs: a, projMin: pm });
+let x = S([], [q('maliq brown')]); ok('opponent bench: note only', !x.hold.q.length && x.note.length === 1);
+x = S([], [q('victor wembanyama')]); ok('opponent star: note only', !x.hold.q.length && x.note.length === 1);
+x = S([q('jalen brunson')], []); ok('teammate who plays 36: hold', x.hold.q.length === 1);
+x = S([q('tyler kolek')], []); ok('teammate who plays 11: note', !x.hold.q.length && x.note.length === 1);
+x = S([q('miles mcbride')], [], avgs, () => 24); ok('no recent games but projected 24: hold', x.hold.q.length === 1);
+x = S([{ ...q('jalen brunson'), kind: 'fresh' }], []); ok('regular newly out: hold', x.hold.fresh.length === 1);
+x = S([q('tyler kolek')], [q('maliq brown')], null); ok('minutes missing: hold everyone', x.hold.q.length === 2);
+x = S([q('josh hart')], []); ok('player himself is handled separately', !x.all.length);
+const n = Date.now(); ok('60 min to tip settles', tipSoon(n + 60 * 60e3, n)); ok('90 min does not', !tipSoon(n + 90 * 60e3, n)); ok('started does not', !tipSoon(n - 1, n));
+ok('76ers key', nickKey('Philadelphia 76ers') === 'ers' && nickKey('Portland Trail Blazers') === 'blazers');
+process.exit(bad ? 1 : 0);
