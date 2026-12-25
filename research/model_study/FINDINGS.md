@@ -497,3 +497,11 @@ CONTEST: SKIPPED (private repo not attached; second day). No idea tested, no sco
 - LESSON FOR W2: its kill rule (average move <= 0) is too easy in a season when favorites drift +1.7 from the open. At the read, compare its move with blind favorites in the same games.
 - BUG FIXED (test-only): the Talisman Red collector saved predictions after games were played, when the site had already added the results (all 6 stored games). Those rows are dropped; it now saves only before 11 AM ET on game day.
   This corrects this morning's note that the collector was working.
+
+## Dec 25, 2026 (user request) - OUR OWN T-RANK-STYLE WOMEN'S RATING (research/ncaaw/trank_style.py, trank_table.py, trank_test.py; 0 credits)
+- barttorvik.com blocks bots (browser check, robots.txt), so nothing is taken from it. Rebuilt from sportsdataverse team box scores (CC-BY-4.0): opponent-adjusted offense, defense, pace; published recency rule (40 days full, -1%/day to 60% at day 80);
+  prior = last season's rating at 0.8 strength, worth 4 games. Settings chosen on 2024-25 only (12 combinations; .8/4 picked from the flat bottom, 9.67 vs the 9.64 minimum). His T-Rank uses its own preseason (rosters) and a blowout rule we do not copy. Barthag exponent 11.5 is from general knowledge, not confirmed for women.
+- TEST, average miss on the margin, walk-forward: 2025-26 9.78 vs W2 10.02 (diff -0.25 +-0.08, n=5,624); 2026-27 10.62 vs 11.21 (-0.59 +-0.17, n=2,216). December games against ncaawbb: 10.26 vs 11.09 (W2 10.81), n=814.
+  Games with a DraftKings line (n=186): ours 9.75, W2 10.04, open 9.95, close 9.60. Differences to the lines are inside the noise. Totals: 14.25 vs 14.93 for guessing the average this season = weak.
+- NOT tested yet: betting it against the opening line (needs a rule written first). Neutral sites are treated as home games in the walk-forward test (box file has no flag), but handled in the current table.
+- NEXT: he pastes the real T-Rank women's table -> compare ranks, AdjOE/AdjDE, tempo, WAB with research/ncaaw/our_ratings_2026-12-23.csv; paper test only after that and his yes. Tally ~283.
