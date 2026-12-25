@@ -674,6 +674,99 @@
    "placed": null,
    "result": null,
    "close": null
+  },
+  {
+   "key": "2026-12-25|fdnba30-1225|San Antonio Spurs +5.5|Minnesota Timberwolves +3.5|Denver Nuggets +5.5",
+   "day": "2026-12-25",
+   "token": "fdnba30-1225",
+   "title": "FanDuel NBA 30% Boost: bet before noon",
+   "rule": "3-leg parlay. Take +130 or better before the boost.",
+   "boost": "1225",
+   "legs": [
+    {
+     "text": "San Antonio Spurs +5.5",
+     "price": "-320",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636442894&selectionId=7890667"
+    },
+    {
+     "text": "Minnesota Timberwolves +3.5",
+     "price": "-240",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636443541&selectionId=7891252"
+    },
+    {
+     "text": "Denver Nuggets +5.5",
+     "price": "-320",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636443946&selectionId=7914293"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-25T15:05:18.188Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
+  },
+  {
+   "key": "2026-12-25|fdnfl30-1225|Chicago Bears +5.5|Buffalo Bills +5.5|Rams-Seahawks Under 38.5",
+   "day": "2026-12-25",
+   "token": "fdnfl30-1225",
+   "title": "FanDuel NFL 30% Boost: bet before 1:00 PM",
+   "rule": "3-leg parlay. Take +195 or better before the boost. Skip if the Rams-Seahawks total is under 38.5.",
+   "boost": "1225",
+   "legs": [
+    {
+     "text": "Chicago Bears +5.5",
+     "price": "-410",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635983501&selectionId=12213345"
+    },
+    {
+     "text": "Buffalo Bills +5.5",
+     "price": "-430",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635984161&selectionId=12213276"
+    },
+    {
+     "text": "Rams-Seahawks Under 38.5",
+     "price": "+100",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.578646368&selectionId=7017917"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-25T15:05:18.190Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
+  },
+  {
+   "key": "2026-12-25|dksgpx50-1225|Miami Heat +13.5|Heat-Celtics Over 211.5|Nuggets-Warriors Under 245.5",
+   "day": "2026-12-25",
+   "token": "dksgpx50-1225",
+   "title": "DraftKings NBA 50% SGPx Boost: only at +115",
+   "rule": "3-leg SGPx. The slip must show +115 or longer before the boost. If it is shorter, skip it.",
+   "boost": "1225",
+   "legs": [
+    {
+     "text": "Miami Heat +13.5",
+     "price": "-246",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87809964P1350_3"
+    },
+    {
+     "text": "Heat-Celtics Over 211.5",
+     "price": "-476",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87809964O21150_1"
+    },
+    {
+     "text": "Nuggets-Warriors Under 245.5",
+     "price": "-293",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87812642U24550_3"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-25T15:05:18.190Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
   }
  ]
 }

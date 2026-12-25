@@ -1,110 +1,99 @@
 {
- "day": "2026-12-24",
+ "day": "2026-12-25",
  "until": "2026-12-25",
- "note": "Turn the boost on before placing. Fanatics prices checked 12:10 PM ET Dec 24. FanDuel 25% boost: hold for Sunday, Dec 27.",
- "footer": "The FanDuel 50% boost runs out about 2 AM ET tonight.",
+ "note": "Turn the boost on before placing. Prices checked about 10:00 AM ET Dec 25. Your Bears + Nuggets parlay is already in, so it is not repeated here.",
+ "footer": "FanDuel 25% boosts: hold for Sunday, Dec 27. DraftKings 3-leg NBA parlay boost: final pick about 4:15 PM ET.",
  "tokens": [
   {
-   "id": "fd50-1224",
+   "id": "fdnba30-1225",
    "order": 1,
-   "title": "FanDuel 50% Profit Boost: bet now",
+   "title": "FanDuel NBA 30% Boost: bet before noon",
    "status": "open",
-   "type": "single",
+   "type": "parlay",
    "stake": "$25 max",
-   "game": "San Diego State vs. UNLV, today 7:00 PM",
-   "rule": "Take Over 50.5 at -120 or better. Skip if the total is 51.5 or higher.",
+   "game": "Spurs @ Knicks 12:00 PM + Thunder @ Timberwolves 8:00 PM + Nuggets @ Warriors 10:30 PM",
+   "rule": "3-leg parlay. Take +130 or better before the boost.",
    "legs": [
     {
-     "text": "SDSU-UNLV Over 50.5",
-     "price": "-110",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.631809545&selectionId=7017916"
+     "text": "San Antonio Spurs +5.5",
+     "price": "-320",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636442894&selectionId=7890667"
+    },
+    {
+     "text": "Minnesota Timberwolves +3.5",
+     "price": "-240",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636443541&selectionId=7891252"
+    },
+    {
+     "text": "Denver Nuggets +5.5",
+     "price": "-320",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636443946&selectionId=7914293"
     }
    ],
-   "est_odds": "-110, about +136 boosted",
-   "win": "about 51%",
+   "est_odds": "about +144, +188 boosted",
+   "win": "about 40%",
    "why": "",
    "steps": []
   },
   {
-   "id": "dk50par-1225",
+   "id": "fdnfl30-1225",
    "order": 2,
-   "title": "DraftKings Christmas 50% Boost: bet now",
+   "title": "FanDuel NFL 30% Boost: bet before 1:00 PM",
    "status": "open",
    "type": "parlay",
-   "stake": "$20 max",
-   "game": "Packers @ Bears 1:00 PM + Nuggets @ Warriors 10:30 PM, Fri Dec 25",
-   "rule": "Two-leg parlay, both moneylines. Take +155 or better before the boost. If the slip won't take the boost yet, wait for the Christmas check.",
-   "legs": [
-    {
-     "text": "Chicago Bears to win",
-     "price": "-173",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0ML84695452_1"
-    },
-    {
-     "text": "Denver Nuggets to win",
-     "price": "-137",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0ML85841559_3"
-    }
-   ],
-   "est_odds": "about +173, +259 boosted",
-   "win": "about 36%",
-   "why": "",
-   "steps": []
-  },
-  {
-   "id": "fan50x4b-1224",
-   "order": 3,
-   "title": "Fanatics NFL Holiday 50% Boost, 4 legs: only at +400",
-   "status": "open",
-   "type": "parlay",
-   "stake": "$5 max",
-   "game": "Texans @ Eagles, today 8:15 PM",
-   "rule": "4-leg Same Game Parlay. The slip must show +400 or longer before the boost. If it's shorter, change Under 40.5 to Under 38.5. Still under +400: skip this boost.",
-   "legs": [
-    {
-     "text": "Philadelphia Eagles +6.5",
-     "price": "-110",
-     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22825909864%22%2C%22selectionId%22%3A%222028749252%22%7D%5D%7D"
-    },
-    {
-     "text": "Texans-Eagles Under 40.5",
-     "price": "-250",
-     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22825909927%22%2C%22selectionId%22%3A%222028749382%22%7D%5D%7D"
-    },
-    {
-     "text": "Houston Texans team total Under 20.5",
-     "price": "-115",
-     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22834855860%22%2C%22selectionId%22%3A%222049332117%22%7D%5D%7D"
-    },
-    {
-     "text": "Philadelphia Eagles team total Over 14.5",
-     "price": "+100",
-     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226217622%22%2C%22marketId%22%3A%22834855906%22%2C%22selectionId%22%3A%222049332264%22%7D%5D%7D"
-    }
-   ],
-   "est_odds": "see your slip, +400 or better before the boost",
-   "win": "about 18%",
-   "why": "",
-   "steps": []
-  },
-  {
-   "id": "fanob-1224",
-   "order": 5,
-   "title": "Fanatics Odds Boost: bet before 8:15 PM",
-   "status": "open",
-   "type": "single",
    "stake": "$25 max",
-   "game": "Texans @ Eagles, today 8:15 PM",
-   "rule": "Take it at +100 only, from Rewards, Fanatics Odds Boosts. Skip it if the boosted price is gone.",
+   "game": "Packers @ Bears 1:00 PM + Bills @ Broncos 4:30 PM + Rams @ Seahawks 8:15 PM",
+   "rule": "3-leg parlay. Take +195 or better before the boost. Skip if the Rams-Seahawks total is under 38.5.",
    "legs": [
     {
-     "text": "DeVonta Smith 5+ receptions",
+     "text": "Chicago Bears +5.5",
+     "price": "-410",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635983501&selectionId=12213345"
+    },
+    {
+     "text": "Buffalo Bills +5.5",
+     "price": "-430",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635984161&selectionId=12213276"
+    },
+    {
+     "text": "Rams-Seahawks Under 38.5",
      "price": "+100",
-     "link": "https://sportsbook.fanatics.com/"
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.578646368&selectionId=7017917"
     }
    ],
-   "est_odds": "+100 (was -155)",
-   "win": "about 56%",
+   "est_odds": "about +207, +269 boosted",
+   "win": "about 29%",
+   "why": "",
+   "steps": []
+  },
+  {
+   "id": "dksgpx50-1225",
+   "order": 3,
+   "title": "DraftKings NBA 50% SGPx Boost: only at +115",
+   "status": "open",
+   "type": "parlay",
+   "stake": "$25 max",
+   "game": "Heat @ Celtics 2:30 PM + Nuggets @ Warriors 10:30 PM",
+   "rule": "3-leg SGPx. The slip must show +115 or longer before the boost. If it is shorter, skip it.",
+   "legs": [
+    {
+     "text": "Miami Heat +13.5",
+     "price": "-246",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87809964P1350_3"
+    },
+    {
+     "text": "Heat-Celtics Over 211.5",
+     "price": "-476",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87809964O21150_1"
+    },
+    {
+     "text": "Nuggets-Warriors Under 245.5",
+     "price": "-293",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87812642U24550_3"
+    }
+   ],
+   "est_odds": "see your slip, +115 or better before the boost",
+   "win": "about 40%",
    "why": "",
    "steps": []
   }
