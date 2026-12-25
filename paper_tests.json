@@ -1,6 +1,6 @@
 {
  "schema": "paper_tests_v1",
- "updated_at": "2026-12-25T03:28Z",
+ "updated_at": "2026-12-25T11:21Z",
  "groups": [
   {
    "title": "Running",
@@ -133,9 +133,9 @@
     {
      "name": "NFL wind unders",
      "what": "Half bets at 10+ mph wind",
-     "now": "0-1",
+     "now": "1-1",
      "since": "Dec 13",
-     "n": 1,
+     "n": 2,
      "need": null
     },
     {

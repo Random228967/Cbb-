@@ -1,6 +1,6 @@
 # Paper tests
 
-Updates itself. Last update 2026-12-25T03:28Z. No test here places a bet. Contest ideas are private and not listed.
+Updates itself. Last update 2026-12-25T11:21Z. No test here places a bet. Contest ideas are private and not listed.
 
 ## Running
 
@@ -22,7 +22,7 @@ Updates itself. Last update 2026-12-25T03:28Z. No test here places a bet. Contes
 - **Night-before totals** (since Dec 23): Men's college totals, $15, at the opening number the day before. No results yet. 0 of 100 graded.
 - **ARGON** (since Dec 22): Your uploaded method, its own tab and stakes. No results yet. 0 of 100 graded.
 - **NBA backup bump** (since Dec 22): Role players when a regular is out, half stake. 6 graded. 6 of 100 graded.
-- **NFL wind unders** (since Dec 13): Half bets at 10+ mph wind. 0-1.
+- **NFL wind unders** (since Dec 13): Half bets at 10+ mph wind. 1-1.
 - **NHL backup goalies** (since Dec 13): Half bets against a backup goalie. 3-9.
 
 ## Collecting data only
