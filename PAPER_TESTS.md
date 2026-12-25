@@ -1,6 +1,6 @@
 # Paper tests
 
-Updates itself. Last update 2026-12-25T17:19Z. No test here places a bet. Contest ideas are private and not listed.
+Updates itself. Last update 2026-12-25T17:34Z. No test here places a bet. Contest ideas are private and not listed.
 
 ## Running
 
@@ -23,6 +23,7 @@ Updates itself. Last update 2026-12-25T17:19Z. No test here places a bet. Contes
 
 - **Morning totals** (since Dec 23): Men's college totals, $15, checked 9:30 to 11:30 AM ET. No results yet. 0 of 100 graded.
 - **Night-before totals** (since Dec 23): Men's college totals, $15, at the opening number the day before. No results yet. 0 of 100 graded.
+- **Early totals** (since Dec 25): Men's college totals, $15, at the opening number 2 to 7 days before. Went live without a paper test. No results yet. 0 of 100 graded.
 - **ARGON** (since Dec 22): Your uploaded method, its own tab and stakes. No results yet. 0 of 100 graded.
 - **NBA props, new injury rule** (since Dec 25): Props the old injury rule would have held, half stake. No results yet. 0 of 100 graded.
 - **NBA backup bump** (since Dec 22): Role players when a regular is out, half stake. 6 graded. 6 of 100 graded.

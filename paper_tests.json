@@ -1,6 +1,6 @@
 {
  "schema": "paper_tests_v1",
- "updated_at": "2026-12-25T17:19Z",
+ "updated_at": "2026-12-25T17:34Z",
  "groups": [
   {
    "title": "Running",
@@ -135,6 +135,14 @@
      "what": "Men's college totals, $15, at the opening number the day before",
      "now": "No results yet",
      "since": "Dec 23",
+     "n": 0,
+     "need": 100
+    },
+    {
+     "name": "Early totals",
+     "what": "Men's college totals, $15, at the opening number 2 to 7 days before. Went live without a paper test",
+     "now": "No results yet",
+     "since": "Dec 25",
      "n": 0,
      "need": 100
     },
