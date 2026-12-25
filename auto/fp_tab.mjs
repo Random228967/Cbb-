@@ -13,7 +13,7 @@ import { pinProps, pinCheck } from './pin_props.mjs';   // Dec 21: Pinnacle's ow
 import { observe as gapObserve, grade as gapGrade, openDays as gapDays } from './gap_test.mjs';   // Dec 22: off-market price paper test (no extra credits, never alerts)
 const GAPJ = [];
 import { pushSend } from './push_lib.mjs';   // Dec 20: app web-push alongside ntfy
-const env = process.env, EARLY = env.EARLY === '1', MODE = env.MODE || 'scan', FPK = env.FANTASYPROS_API_KEY, OAK = ODDS_API_KEY;
+const env = process.env, EARLY = env.EARLY === '1' || env.EARLY === 'tomorrow', MODE = env.MODE || 'scan', FPK = env.FANTASYPROS_API_KEY, OAK = ODDS_API_KEY;
 const FP = 'https://api.fantasypros.com/public/v2/json', FH = { 'x-api-key': FPK, accept: 'application/json' };
 const BOOKS = 'draftkings,fanduel,fanatics,betmgm,williamhill_us,betrivers,espnbet';
 const MINE = ['draftkings', 'fanduel', 'fanatics'];
@@ -30,6 +30,7 @@ const NFL_DEPTH = { QB: 24, RB: 36, WR: 48, TE: 18 };   // only players the anal
 const PROPS_HALF = (() => { try { return JSON.parse(fs.readFileSync('auto/notify.json', 'utf8')).nba_props_stake !== 'full'; } catch (e) { return true; } })();
 const PRICE_GATE = -0.02;   // Dec 21 (user-approved): BET NOW only if our price is no worse than 2% below the US books' no-vig market price
 const NFL_TOP = 10, NFL_MOVE = 3, NFL_REL = 0.15, NFL_PER_DAY = 20, NFL_DAY_CAP = Number(env.FP_NFL_DAY_CAP || 6);   // Dec 21: 15 -> 6 (credit budget; 2 graded NFL props so far)
+const TOMORROW = env.EARLY === 'tomorrow';   // Dec 24 (user request): evening preview of all of tomorrow's games, with tomorrow's projections. Preview rows never alert, count or become bets
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const dec = (o) => (o > 0 ? 1 + o / 100 : 1 + 100 / -o), imp = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100));
 const median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
@@ -86,7 +87,8 @@ if (MODE === 'scan') {
   const etMinNow = (() => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })); return d.getHours() * 60 + d.getMinutes(); })();
   const LATE = etMinNow >= 17 * 60;   // Dec 18: the late-afternoon update (5:40 PM ET scan) settles 'wait' rows
   const espnInj = await getJson('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries');   // Dec 18: free, once per scan
-  const proj = await fpGet(`/nba/${new Date().getFullYear() - (new Date().getMonth() >= 8 ? 0 : 1)}/projections?type=daily`); await sleep(1500);
+  const proj = await fpGet(`/nba/${new Date().getFullYear() - (new Date().getMonth() >= 8 ? 0 : 1)}/projections?type=daily${TOMORROW ? '&date=' + etDay(new Date(Date.now() + 864e5)) : ''}`); await sleep(1500); if (TOMORROW) console.log('fp: projections dated', proj && proj.date, 'players', proj && proj.player && proj.player.length, 'updated', proj && proj.last_updated_ts);
+  if (TOMORROW && String(proj && proj.date).slice(0, 10) !== etDay(new Date(Date.now() + 864e5))) { console.log("fp: tomorrow's projections are not posted; nothing scanned"); process.exit(0); }
   const nbaNews = await fpGet('/nba/news?limit=40'); await sleep(1500);
   const nflNews = await fpGet('/nfl/news?limit=30');
   const P = new Map();
@@ -118,7 +120,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
   if (OAK && PROJ_OK && !NFL_ONLY) {
     const evR = await safeFetch(`https://api.the-odds-api.com/v4/sports/basketball_nba/events?apiKey=${OAK}`);   // free
     const ev = evR.j; if (evR.rem != null) left = evR.rem;   // Dec 18 fix: seed the credit floor check before the first paid call
-    const games = (Array.isArray(ev) ? ev : []).filter((g) => { const t = new Date(g.commence_time).getTime(); return t > Date.now() + 15 * 60e3 && t < Date.now() + (EARLY ? 18 : Number(env.FP_NBA_HOURS || 14)) * 3600e3; });   // Dec 18: morning run passes 17
+    const games = (Array.isArray(ev) ? ev : []).filter((g) => { const t = new Date(g.commence_time).getTime(); return t > Date.now() + 15 * 60e3 && t < Date.now() + (TOMORROW ? 28 : EARLY ? 18 : Number(env.FP_NBA_HOURS || 14)) * 3600e3; });   // Dec 18: morning run passes 17
     // Dec 14: with the small daily credit cap, fetch each game's props once a day (so later games still get a turn) and keep
     // earlier rows for games already fetched; before this, a run that hit the cap wrote an empty list and the tab went blank.
     led.fp_fetched = led.fp_fetched || {}; for (const d of Object.keys(led.fp_fetched)) if (d < day) delete led.fp_fetched[d];
