@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-26T21:35:30.672Z",
+ "updated_at": "2026-12-26T22:09:35.237Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -9,9 +9,9 @@
    "matched": 0
   },
   "NBA": {
-   "us": 18,
+   "us": 17,
    "pinnacle": 6,
-   "matched": 6
+   "matched": 5
   },
   "NHL": {
    "us": 18,
@@ -20,37 +20,13 @@
   },
   "NFL": {
    "us": 11,
-   "pinnacle": 12,
+   "pinnacle": 11,
    "matched": 11
   }
  },
  "books": {
   "draftkings": {
    "games": [
-    {
-     "kind": "game",
-     "lg": "NFL",
-     "pick": "Baltimore Ravens to win",
-     "game": "Cleveland Browns @ Baltimore Ravens",
-     "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.604,
-     "ok_to": -170,
-     "book": "draftkings",
-     "price": -160,
-     "ev": -0.0184
-    },
-    {
-     "kind": "game",
-     "lg": "NHL",
-     "pick": "New Jersey Devils to win",
-     "game": "New Jersey Devils @ Buffalo Sabres",
-     "start": "2026-12-27T00:00:00.000Z",
-     "p": 0.574,
-     "ok_to": -149,
-     "book": "draftkings",
-     "price": -142,
-     "ev": -0.0217
-    },
     {
      "kind": "game",
      "lg": "NBA",
@@ -62,6 +38,30 @@
      "book": "draftkings",
      "price": -140,
      "ev": -0.0227
+    },
+    {
+     "kind": "game",
+     "lg": "NFL",
+     "pick": "Baltimore Ravens to win",
+     "game": "Cleveland Browns @ Baltimore Ravens",
+     "start": "2026-12-27T18:00:00.000Z",
+     "p": 0.6004,
+     "ok_to": -167,
+     "book": "draftkings",
+     "price": -160,
+     "ev": -0.0243
+    },
+    {
+     "kind": "game",
+     "lg": "NFL",
+     "pick": "Carolina Panthers to win",
+     "game": "Carolina Panthers @ Pittsburgh Steelers",
+     "start": "2026-12-27T18:00:00.000Z",
+     "p": 0.5863,
+     "ok_to": -157,
+     "book": "draftkings",
+     "price": -152,
+     "ev": -0.0279
     }
    ],
    "props": []
@@ -86,11 +86,11 @@
      "pick": "Baltimore Ravens to win",
      "game": "Cleveland Browns @ Baltimore Ravens",
      "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.604,
-     "ok_to": -170,
+     "p": 0.6004,
+     "ok_to": -167,
      "book": "fanduel",
      "price": -158,
-     "ev": -0.0137
+     "ev": -0.0196
     },
     {
      "kind": "game",
@@ -126,17 +126,17 @@
      "pick": "Baltimore Ravens to win",
      "game": "Cleveland Browns @ Baltimore Ravens",
      "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.604,
-     "ok_to": -170
+     "p": 0.6004,
+     "ok_to": -167
     },
     {
      "kind": "game",
-     "lg": "NHL",
-     "pick": "New Jersey Devils to win",
-     "game": "New Jersey Devils @ Buffalo Sabres",
-     "start": "2026-12-27T00:00:00.000Z",
-     "p": 0.574,
-     "ok_to": -149
+     "lg": "NBA",
+     "pick": "Dallas Mavericks to win",
+     "game": "Phoenix Suns @ Dallas Mavericks",
+     "start": "2026-12-27T01:00:00.000Z",
+     "p": 0.5701,
+     "ok_to": -146
     }
    ]
   }
