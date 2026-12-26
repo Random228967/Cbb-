@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-26T19:38:11.319Z",
+ "updated_at": "2026-12-26T20:37:18.843Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -9,9 +9,9 @@
    "matched": 0
   },
   "NBA": {
-   "us": 19,
+   "us": 18,
    "pinnacle": 7,
-   "matched": 7
+   "matched": 6
   },
   "NHL": {
    "us": 18,
@@ -45,11 +45,11 @@
      "pick": "New Jersey Devils to win",
      "game": "New Jersey Devils @ Buffalo Sabres",
      "start": "2026-12-27T00:00:00.000Z",
-     "p": 0.5775,
-     "ok_to": -151,
+     "p": 0.5758,
+     "ok_to": -150,
      "book": "draftkings",
      "price": -142,
-     "ev": -0.0157
+     "ev": -0.0187
     },
     {
      "kind": "game",
@@ -94,15 +94,15 @@
     },
     {
      "kind": "game",
-     "lg": "NFL",
-     "pick": "Carolina Panthers to win",
-     "game": "Carolina Panthers @ Pittsburgh Steelers",
-     "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.5903,
-     "ok_to": -160,
+     "lg": "NBA",
+     "pick": "Orlando Magic to win",
+     "game": "Toronto Raptors @ Orlando Magic",
+     "start": "2026-12-27T00:00:00.000Z",
+     "p": 0.6054,
+     "ok_to": -171,
      "book": "fanduel",
-     "price": -156,
-     "ev": -0.0314
+     "price": -164,
+     "ev": -0.0254
     }
    ],
    "props": []
@@ -135,8 +135,8 @@
      "pick": "New Jersey Devils to win",
      "game": "New Jersey Devils @ Buffalo Sabres",
      "start": "2026-12-27T00:00:00.000Z",
-     "p": 0.5775,
-     "ok_to": -151
+     "p": 0.5758,
+     "ok_to": -150
     }
    ]
   }
