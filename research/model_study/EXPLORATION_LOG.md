@@ -928,3 +928,4 @@ F4 RESULT (Dec 26; 424 games Oct 20 - Dec 20, script price_limit_test.py): FAIL 
 - F4a (first look), ADDED: 3% 143-133 +4.7u, close -2.1%; 4% 255-257 -17.3u, close -2.6%. Whole rule 2% / 3% / 4%: +41.7u / +44.1u / +20.9u on 517 / 793 / 1,029 bets.
 - F4c app log since Dec 13: 2-3% worse 2-1, 3-4% worse 3-3, more than 4% worse 25-12: too few in the bands tested.
 - LIVE PAPER TEST from Dec 26: auto/limit_test.mjs, stored in fp_ledger.json limit_test. No bets, alerts, buttons or credits. Read each arm at 100 graded: propose live only if units > 0, average value vs the last pre-tip price > 0, and log loss beats the market.
+LIVE CHANGE (Dec 26, user: "Change to 3% limit in the live now"): PRICE_GATE 2% -> 3%, half stake unchanged. An approved exception: F4 failed. Live bets 2-3% worse than fair are tagged limit3 in fp_ledger.json picks and read at 100 graded. The paper test now holds only 3-4% worse; arm 3 closed with 0 picks.

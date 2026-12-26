@@ -1,7 +1,7 @@
-// PAPER TEST (user, Dec 26 2026: "Test 3% and 4%"): NBA props that pass every Bet Now rule except the 2% price limit. Never a bet, an alert or a button, and it spends no credits.
-// Two arms, each logged at the first price-checked look that meets its own limit: arm 3 = up to 3% worse than the US books' no-vig price, arm 4 = up to 4%.
-// Kept in fp_ledger.json under limit_test (never in picks), so no record, alert or credit count reads it. A prop that is Bet Now under the live 2% rule that day is left out (live: true).
-export const ARMS = [3, 4];
+// PAPER TEST (user, Dec 26 2026: "Test 3% and 4%"): NBA props that pass every Bet Now rule except the live price limit. Never a bet, an alert or a button, and it spends no credits.
+// Dec 26, later the same day: the user made 3% the live limit, so only arm 4 (3-4% worse than the US books' no-vig price) still runs on paper. Logged at the first price-checked look.
+// Kept in fp_ledger.json under limit_test (never in picks), so no record, alert or credit count reads it. A prop that is Bet Now under the live rule that day is left out (live: true).
+export const ARMS = [4];
 export const worse = (r, dec) => (r.p_market == null || !r.mine ? null : r.p_market * dec(r.mine.price) - 1);
 const id = (day, r) => `${day}|${r.event_id}|${r.player}|${r.mk}|${r.side}`;
 const KEEP = ['sport', 'game', 'commence_time', 'event_id', 'player', 'team', 'mk', 'stat', 'line', 'side', 'proj', 'minutes', 'gap', 'p_model', 'p_market', 'edge', 'n_books', 'priced_at', 'bumped'];
