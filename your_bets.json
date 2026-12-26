@@ -1,13 +1,21 @@
 {
  "note": "The Your bets card hides finished bets dated up to \"through\". \"keep\" had no result yet at that time.",
- "through": "2026-12-24",
+ "through": "2026-12-25",
  "keep": [
+  "real|2026-12-24|DraftKings|2 Pick Parlay: CHI Bears, DEN Nuggets",
+  "real|2026-12-25|DraftKings|3 Pick SGPx: MIA Heat +13.5, MIA-BOS Over 211.5, DEN-GS Under 245.5",
   "bonus|2026-12-23|dkdark30-1223",
   "bonus|2026-12-23|dknba50-1223",
   "bonus|2026-12-23|fd10up1-1223",
   "bonus|2026-12-23|fd10up2-1223",
   "bonus|2026-12-24|fd50-1224",
-  "bonus|2026-12-24|dk50par-1225"
+  "bonus|2026-12-24|dk50par-1225",
+  "bonus|2026-12-25|fdnba30-1225",
+  "bonus|2026-12-25|fdnfl30-1225",
+  "bonus|2026-12-25|dksgpx50-1225",
+  "bonus|2026-12-25|dkpar50-1225",
+  "early|401918093_e",
+  "bonus|2026-12-25|fdtd30-1225"
  ],
- "cleared_at": "2026-12-25T09:55:50Z"
+ "cleared_at": "2026-12-26T09:55:43Z"
 }
