@@ -30,11 +30,12 @@ async function ask(name, prompt, search) {
   }
   console.log(name, 'rate limited'); return `${name}: no answer`;
 }
-const facts = `Dec 26, 2026. NFL Week 16, Bengals at Colts, 4:30 PM ET. Bengals about -7.5 to -8.5, total about 51.5 to 53.5.
-Bet under review: Ja'Marr Chase AND Jonathan Taylor each score 1+ touchdown, +175 (boosted from +155).
-Anytime touchdown prices (these include the bookmaker's margin):\n${board}
-Published earlier today: Chase -156 to -220, Taylor -133 to -165. Prediction market: Chase 58c, Taylor 60c. Dimers model: Chase 55.3%, Taylor 54.2%.
-Burrow (ribs) is off the injury report. RB Chase Brown (ankle) is questionable. Taylor is not on the injury report.`;
+const facts = `Dec 26, 2026, about 3:35 PM ET. NFL Week 16, Bengals at Colts, 4:30 PM ET. Bengals about -7.5 to -8.5, total about 51.5 to 53.5, Colts implied about 22.
+Bet under review: Ja'Marr Chase AND Jonathan Taylor each score 1+ touchdown, +175 (boosted from +155) at Fanatics.
+Anytime touchdown prices pulled just now (Yes prices include the bookmaker's margin; Circa posts both sides):\n${board}
+OFFICIAL INACTIVES (new since the morning): Bengals RB Chase Brown is OUT, Samaje Perine is RB1; WR Colbie Young out. Burrow (ribs) active. Colts OT Wanya Morris and CB Justin Walley out.
+Taylor usage: backup Seth McGowan is back; last week Taylor had 11 carries for 16 yards and about 46% of team carries. He has 10 rushing touchdowns this season.
+Dimers model this morning, before the inactives: Chase 55.3%, Taylor 54.2%.`;
 const end = ' Under 150 words. Give each leg\'s fair chance and the chance both score, as percentages.';
 const out = await Promise.all([
   ask('Contrarian', `${facts}\nArgue the strongest case against the usual view of this bet, whichever way that is.${end}`),
