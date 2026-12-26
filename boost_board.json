@@ -1,20 +1,20 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-26T03:48:03.339Z",
+ "updated_at": "2026-12-26T13:45:24.929Z",
  "ok": true,
  "stat": {
   "NCAAB": {
-   "us": 0,
+   "us": 1,
    "pinnacle": 0,
    "matched": 0
   },
   "NBA": {
-   "us": 8,
+   "us": 20,
    "pinnacle": 8,
-   "matched": 7
+   "matched": 8
   },
   "NHL": {
-   "us": 11,
+   "us": 18,
    "pinnacle": 11,
    "matched": 11
   },
@@ -29,15 +29,27 @@
    "games": [
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "Orlando Magic to win",
-     "game": "Toronto Raptors @ Orlando Magic",
-     "start": "2026-12-27T00:00:00.000Z",
-     "p": 0.5957,
-     "ok_to": -164,
+     "lg": "NHL",
+     "pick": "Washington Capitals to win",
+     "game": "Columbus Blue Jackets @ Washington Capitals",
+     "start": "2026-12-27T01:00:00.000Z",
+     "p": 0.6405,
+     "ok_to": -201,
      "book": "draftkings",
-     "price": -148,
-     "ev": -0.0018
+     "price": -192,
+     "ev": -0.0259
+    },
+    {
+     "kind": "game",
+     "lg": "NHL",
+     "pick": "Vegas Golden Knights to win",
+     "game": "Vegas Golden Knights @ San Jose Sharks",
+     "start": "2026-12-27T03:00:00.000Z",
+     "p": 0.6018,
+     "ok_to": -168,
+     "book": "draftkings",
+     "price": -166,
+     "ev": -0.0357
     },
     {
      "kind": "game",
@@ -45,64 +57,68 @@
      "pick": "Dallas Mavericks to win",
      "game": "Phoenix Suns @ Dallas Mavericks",
      "start": "2026-12-27T01:00:00.000Z",
-     "p": 0.6091,
-     "ok_to": -174,
+     "p": 0.5853,
+     "ok_to": -156,
      "book": "draftkings",
-     "price": -161,
-     "ev": -0.0126
-    },
-    {
-     "kind": "game",
-     "lg": "NBA",
-     "pick": "Atlanta Hawks to win",
-     "game": "Charlotte Hornets @ Atlanta Hawks",
-     "start": "2026-12-26T20:30:00.000Z",
-     "p": 0.6288,
-     "ok_to": -190,
-     "book": "draftkings",
-     "price": -177,
-     "ev": -0.0159
+     "price": -155,
+     "ev": -0.0371
     }
    ],
-   "props": []
+   "props": [
+    {
+     "kind": "prop",
+     "lg": "NBA",
+     "pick": "Luguentz Dort Under 4.5 rebounds",
+     "game": "Charlotte Hornets @ Atlanta Hawks",
+     "start": "2026-12-26T20:40:00Z",
+     "p": 0.571,
+     "ok_to": -147,
+     "book": "draftkings",
+     "price": -140,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400030344%232416981138_13L42648Q1-1659398539Q20",
+     "ev": -0.0211,
+     "priced_at": "2026-12-26T12:17:04.715Z",
+     "player": "Luguentz Dort"
+    }
+   ]
   },
   "fanduel": {
    "games": [
     {
      "kind": "game",
      "lg": "NBA",
-     "pick": "Dallas Mavericks to win",
-     "game": "Phoenix Suns @ Dallas Mavericks",
-     "start": "2026-12-27T01:00:00.000Z",
-     "p": 0.6091,
-     "ok_to": -174,
-     "book": "fanduel",
-     "price": -154,
-     "ev": 0.0046
-    },
-    {
-     "kind": "game",
-     "lg": "NBA",
      "pick": "Orlando Magic to win",
      "game": "Toronto Raptors @ Orlando Magic",
      "start": "2026-12-27T00:00:00.000Z",
-     "p": 0.5957,
-     "ok_to": -164,
+     "p": 0.6024,
+     "ok_to": -168,
      "book": "fanduel",
-     "price": -152,
-     "ev": -0.0124
+     "price": -158,
+     "ev": -0.0164
+    },
+    {
+     "kind": "game",
+     "lg": "NHL",
+     "pick": "New Jersey Devils to win",
+     "game": "New Jersey Devils @ Buffalo Sabres",
+     "start": "2026-12-27T00:00:00.000Z",
+     "p": 0.5697,
+     "ok_to": -146,
+     "book": "fanduel",
+     "price": -140,
+     "ev": -0.0233
     },
     {
      "kind": "game",
      "lg": "NBA",
-     "pick": "Atlanta Hawks to win",
-     "game": "Charlotte Hornets @ Atlanta Hawks",
-     "start": "2026-12-26T20:30:00.000Z",
-     "p": 0.6288,
-     "ok_to": -190,
+     "pick": "Dallas Mavericks to win",
+     "game": "Phoenix Suns @ Dallas Mavericks",
+     "start": "2026-12-27T01:00:00.000Z",
+     "p": 0.5853,
+     "ok_to": -156,
      "book": "fanduel",
-     "price": -176,
-     "ev": -0.0139
+     "price": -154,
+     "ev": -0.0346
     }
    ],
    "props": []
@@ -114,29 +130,29 @@
     {
      "kind": "game",
      "lg": "NBA",
-     "pick": "Dallas Mavericks to win",
-     "game": "Phoenix Suns @ Dallas Mavericks",
-     "start": "2026-12-27T01:00:00.000Z",
-     "p": 0.6091,
-     "ok_to": -174
-    },
-    {
-     "kind": "game",
-     "lg": "NBA",
      "pick": "Orlando Magic to win",
      "game": "Toronto Raptors @ Orlando Magic",
      "start": "2026-12-27T00:00:00.000Z",
-     "p": 0.5957,
-     "ok_to": -164
+     "p": 0.6024,
+     "ok_to": -168
     },
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "Atlanta Hawks to win",
-     "game": "Charlotte Hornets @ Atlanta Hawks",
-     "start": "2026-12-26T20:30:00.000Z",
-     "p": 0.6288,
-     "ok_to": -190
+     "lg": "NHL",
+     "pick": "New Jersey Devils to win",
+     "game": "New Jersey Devils @ Buffalo Sabres",
+     "start": "2026-12-27T00:00:00.000Z",
+     "p": 0.5697,
+     "ok_to": -146
+    },
+    {
+     "kind": "game",
+     "lg": "NHL",
+     "pick": "Washington Capitals to win",
+     "game": "Columbus Blue Jackets @ Washington Capitals",
+     "start": "2026-12-27T01:00:00.000Z",
+     "p": 0.6405,
+     "ok_to": -201
     }
    ]
   }
