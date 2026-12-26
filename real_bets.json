@@ -3713,9 +3713,9 @@
     "odds": 181.0,
     "boost": "50% Parlay Boost from +120",
     "wager": 25.0,
-    "net": 0.0,
-    "result": "O",
-    "detail": "Open (to pay $70.25)",
+    "net": -25.0,
+    "result": "L",
+    "detail": "Lost (Heat leg lost, per user)",
     "source": "screenshot Dec 25",
     "notes": "Placed 10:22 AM ET"
   }
