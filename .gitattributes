@@ -1,0 +1,4 @@
+# Password lock (auto/lock.mjs): these files are scrambled on GitHub
+/*.json filter=lock
+/PAPER_TESTS.md filter=lock
+locktest/*.json filter=lock

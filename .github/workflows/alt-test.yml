@@ -21,6 +21,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { ref: main }   # Dec 21: a queued run used to start on the commit from when it was queued
+      - uses: ./.github/actions/unlock
+        with: { key: "${{ secrets.APP_KEY }}" }
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - name: Run
@@ -50,6 +52,6 @@ jobs:
             { git fetch -q origin main && git reset -q --hard origin/main; } || true
             node auto/alt_test.mjs | grep -v "0 candidate picks" || true
             # commit only when a row was added (the scan rewrites last_run every pass)
-            if node -e "const a=require('./alt_ledger.json'),b=JSON.parse(require('child_process').execSync('git show HEAD:alt_ledger.json'));process.exit(a.rows.length!==b.rows.length||JSON.stringify(a.credits)!==JSON.stringify(b.credits)?0:1)"; then save || true; fi
+            if node -e "const a=require('./alt_ledger.json'),b=JSON.parse(require('child_process').execSync('git cat-file --filters HEAD:alt_ledger.json'));process.exit(a.rows.length!==b.rows.length||JSON.stringify(a.credits)!==JSON.stringify(b.credits)?0:1)"; then save || true; fi
             sleep 180
           done

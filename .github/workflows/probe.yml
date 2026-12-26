@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/unlock
+        with: { key: "${{ secrets.APP_KEY }}" }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm install --no-save web-push@3 --silent || echo "web-push install failed (app alerts off)"

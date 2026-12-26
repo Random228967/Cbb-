@@ -5,6 +5,7 @@
 // Estimated EV runs ~3-5x higher than realized, so the app shows both. Grading also records the closing-consensus
 // EV of each pick (CLV), the fastest honest signal.
 // Writes ev_ledger.json only (never ledger.json). Each pick: one per game-market-side, at the best of the user's books.
+import { isLocked, open, seal, loadKey } from './lock.mjs';
 import fs from 'node:fs';
 import { pushSend } from './push_lib.mjs';   // Dec 20: app web-push alongside ntfy
 
@@ -332,11 +333,12 @@ async function readFile(FILE = 'ev_ledger.json') {
   let raw = j.content ? Buffer.from(j.content, 'base64').toString('utf8') : '';
   if (!raw && j.sha) { const b = await fetch(`https://api.github.com/repos/${REPO}/git/blobs/${j.sha}`, { headers: gh }); if (!b.ok) throw new Error(`GET ${FILE} blob HTTP ${b.status}`); raw = Buffer.from((await b.json()).content || '', 'base64').toString('utf8'); }
   if (!raw.trim()) throw new Error(`GET ${FILE}: empty reply`);   // Dec 21: an empty reply must never be saved back as an empty ledger
-  return { sha: j.sha, data: JSON.parse(raw) };
+  if (isLocked(raw)) raw = open(raw, loadKey());   // password lock
+  return { sha: j.sha, data: JSON.parse(raw), locked: true };
 }
 async function writeFile(data, sha, msg, FILE = 'ev_ledger.json') {
   if (DRY) { fs.writeFileSync(FILE, JSON.stringify(data)); return { ok: true }; }
-  const body = { message: msg, branch: BRANCH, content: Buffer.from(JSON.stringify(data)).toString('base64') };
+  const body = { message: msg, branch: BRANCH, content: Buffer.from(seal(JSON.stringify(data), loadKey())).toString('base64') };
   if (sha) body.sha = sha;
   return fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}`, { method: 'PUT', headers: gh, body: JSON.stringify(body) }).catch((e) => ({ ok: false, status: 599 }));
 }

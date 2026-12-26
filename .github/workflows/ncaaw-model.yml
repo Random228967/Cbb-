@@ -13,6 +13,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { ref: main }
+      - uses: ./.github/actions/unlock
+        with: { key: "${{ secrets.APP_KEY }}" }
       - run: python3 auto/ncaaw_model.py
       - run: python3 auto/ncaaw_absence.py || true   # Dec 23: star-absence paper test (uses the lines and news just saved; never fails the job)
       - run: |   # Dec 23: free Talisman Red predictions collector, ~4x a day (test-only; never fails the job)

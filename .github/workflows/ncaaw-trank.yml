@@ -16,6 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { ref: main }
+      - uses: ./.github/actions/unlock
+        with: { key: "${{ secrets.APP_KEY }}" }
       - run: pip install -q numpy
       - run: python3 auto/ncaaw_trank.py
       - run: |

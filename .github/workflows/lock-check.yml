@@ -1,0 +1,28 @@
+# TEST BRANCH ONLY (Dec 26 2026): is APP_KEY set, and does lock / unlock / save work on GitHub's own machines? Made-up data only. Prints yes or no, never the key.
+name: Lock check (test)
+on:
+  push:
+    branches: [lock-test]
+permissions: { contents: write }
+jobs:
+  have:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { K: "${{ secrets.APP_KEY }}" }
+        run: |
+          [ -n "$K" ] && echo "APP_KEY present: yes" || { echo "APP_KEY present: no"; exit 1; }
+          [ ${#K} -ge 16 ] && echo "16 or more characters: yes" || echo "16 or more characters: no"
+          [ "$K" = "$(echo "$K" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')" ] && echo "no stray spaces: yes" || echo "no stray spaces: no"
+  save:
+    needs: have
+    strategy: { matrix: { n: [1, 2, 3] } }
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: lock-test }
+      - uses: ./.github/actions/unlock
+        with: { key: "${{ secrets.APP_KEY }}" }
+      - run: |
+          git config user.name lock-test && git config user.email actions@users.noreply.github.com; mkdir -p locktest; F=locktest/job${{ matrix.n }}.json; date +%s > /tmp/v
+          for i in $(seq 1 10); do git fetch -q origin lock-test && git reset -q --hard origin/lock-test; mkdir -p locktest; echo "{\"job\":${{ matrix.n }},\"at\":$(cat /tmp/v)}" > $F; git add $F; git commit -q -m "lock test save [skip ci]" && git push -q origin HEAD:lock-test && ok=1 && break; sleep $((RANDOM % 5 + 1)); done
+          [ "$ok" = 1 ]; git cat-file blob HEAD:$F | head -c 8; echo " in git"; git reset -q --hard HEAD; grep -q '"job":${{ matrix.n }}' $F && echo "read back: yes"

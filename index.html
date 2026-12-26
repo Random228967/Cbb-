@@ -264,6 +264,13 @@
     </header>
     <button type="button" id="nuUpdBar" style="display:none;margin:0 16px 12px;width:calc(100% - 32px);height:44px;border-radius:12px;border:1px solid #23413A;background:#173A2B;color:#3DDC84;font:600 14px Inter,sans-serif;cursor:pointer">New version ready · tap to update</button>
     <div id="nuNote" role="status" aria-live="polite" style="display:none;margin:0 16px 12px;padding:10px 12px;border-radius:12px;border:1px solid #5A4A22;background:#2A2312;color:#FFC857;font-size:15px;line-height:1.4"></div>
+    <form id="lockCard" autocomplete="on" style="display:none;margin:0 16px 12px;padding:14px;border-radius:12px;border:1px solid #2C3442;background:#151A22;font-size:15px;line-height:1.4">
+      <label for="lockPw" style="display:block;margin-bottom:8px">Your picks and record are locked. Enter your app password once on this device.</label>
+      <input type="text" name="username" value="Deep Edge" autocomplete="username" style="display:none" aria-hidden="true" tabindex="-1" />
+      <input type="password" id="lockPw" class="input" autocomplete="current-password" style="font-size:16px;width:100%;box-sizing:border-box" />
+      <button type="submit" id="lockGo" class="btn btn-primary" style="margin-top:10px;min-height:44px;width:100%">Unlock</button>
+      <div id="lockMsg" role="status" style="margin-top:8px"></div>
+    </form>
     <div id="nuErrBar" role="alert" style="display:none;margin:0 16px 12px;padding:10px 12px;border-radius:12px;border:1px solid #5A2A2A;background:#2A1515;color:#FF8A8A;font-size:15px;line-height:1.35"></div>
     <section class="nu-view on" id="nuVPicks">
       <div id="nuToday" style="padding:0 16px"></div>
@@ -601,6 +608,35 @@
       // ==================== CLOSING LINES, GRADING, GITHUB ====================
 
 
+      // ==================== PASSWORD LOCK (same format as auto/lock.mjs) ====================
+      // Record and pick files are scrambled on GitHub. The password itself is never saved: only the key made from it, on this device.
+      var LOCK = 'DELOCK1.', lockKeys = null, lockSample = null;
+      function isLocked(x) { return String(x || '').slice(0, LOCK.length) === LOCK; }
+      async function lockImport(raw) { return { enc: await crypto.subtle.importKey('raw', raw.slice(0, 32), 'AES-GCM', false, ['encrypt', 'decrypt']), mac: await crypto.subtle.importKey('raw', raw.slice(32), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']) }; }
+      async function lockDerive(pw) { return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: new TextEncoder().encode('deep-edge-lock-v1'), iterations: 600000, hash: 'SHA-256' }, await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']), 512)); }
+      async function lockReady() { if (!lockKeys) { var s = null; try { s = localStorage.getItem('de_lock_key'); } catch (e) {} if (s) lockKeys = await lockImport(unb64(s)); } return lockKeys; }
+      async function lockPipe(bytes, S2) { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(S2)).arrayBuffer()); }
+      async function lockOpenWith(k, text) { var b = unb64(String(text).trim().slice(LOCK.length)); var z = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k.enc, b.slice(12)); return new TextDecoder().decode(await lockPipe(z, new DecompressionStream('gzip'))); }
+      async function lockOpen(text) {
+        if (!isLocked(text)) return text;
+        lockSample = text; var k = await lockReady(); if (!k) { lockAsk(''); throw new Error('locked: enter your app password'); }
+        try { return await lockOpenWith(k, text); } catch (e) { lockAsk('The saved password no longer opens your files. Enter it again.'); throw new Error('locked: wrong password'); }
+      }
+      async function lockSeal(text) {
+        var k = await lockReady(); if (!k) throw new Error('locked: enter your app password');
+        var pt = new TextEncoder().encode(text), iv = new Uint8Array(await crypto.subtle.sign('HMAC', k.mac, pt)).slice(0, 12), ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, k.enc, await lockPipe(pt, new CompressionStream('gzip')))), all = new Uint8Array(12 + ct.length);
+        all.set(iv); all.set(ct, 12); return LOCK + b64(all) + '\n';
+      }
+      function lockAsk(msg) { var c = $('lockCard'); if (!c) return; if (c.style.display === 'none') c.style.display = 'block'; if (msg) $('lockMsg').textContent = msg; }
+      async function lockSubmit(ev) {
+        ev.preventDefault(); var pw = $('lockPw').value.trim(), msg = $('lockMsg'), go = $('lockGo'); if (!pw) { msg.textContent = 'Enter your password.'; return; }
+        go.disabled = true; msg.textContent = 'Checking...';
+        try {
+          var raw = await lockDerive(pw), k = await lockImport(raw);
+          try { if (lockSample) await lockOpenWith(k, lockSample); } catch (e) { msg.textContent = 'That password did not work. Try again.'; return; }
+          localStorage.setItem('de_lock_key', b64(raw)); lockKeys = k; $('lockPw').value = ''; msg.textContent = ''; $('lockCard').style.display = 'none'; ghRawMemo = {}; nuLoadEv(true); nuPullChecks();
+        } catch (e) { msg.textContent = 'Could not unlock on this device: ' + e.message; } finally { go.disabled = false; }
+      }
       function ghHeaders() { var h = { 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' }; if (String(S.githubPat || '').trim()) h.Authorization = 'Bearer ' + String(S.githubPat).trim(); return h; }   // repo is public: reads work without a token
       // ==================== FULL SCAN ON GITHUB ====================
       // Exa news search only works off-phone, and iPhones pause web apps in the background,
@@ -684,7 +720,7 @@
         if (!text || !/\S/.test(text)) throw new Error('GitHub ' + path + ': empty reply');   // a real file is never empty; keep what is on screen
         var key = path + '@' + ref, m = ghRawMemo[key];
         if (m && m.text === text) return { data: m.data, text: text, same: true, cdn: cdn };
-        var data = text ? JSON.parse(text) : null; ghRawMemo[key] = { text: text, data: data };
+        var data = text ? JSON.parse(await lockOpen(text)) : null; ghRawMemo[key] = { text: text, data: data };
         return { data: data, text: text, same: false, cdn: cdn };
       }
       async function ghGetFile(path) {
@@ -695,9 +731,10 @@
         if (Array.isArray(j)) return { dir: j };
         var content = j.content ? fromBase64Utf8(j.content) : '';
         if (!content && j.download_url) content = await (await fetch(j.download_url, { headers: ghHeaders(), cache: 'no-store' })).text();
-        return { sha: j.sha, content: content };
+        var was = isLocked(content); return { sha: j.sha, content: was ? await lockOpen(content) : content, locked: was };
       }
-      async function ghPutFile(path, content, message, sha) {
+      async function ghPutFile(path, content, message, sha, lock) {
+        if (lock) content = await lockSeal(content);   // a file that was locked is always saved locked
         var body = { message: message, content: toBase64Utf8(content), branch: S.githubBranch || 'main' }; if (sha) body.sha = sha;
         var r = await fetch(ghUrl(path), { method: 'PUT', headers: ghHeaders(), body: JSON.stringify(body) });
         if (!r.ok) throw new Error('GitHub PUT ' + path + ' HTTP ' + r.status + (r.status === 409 ? ' (file changed: try again)' : r.status === 403 || r.status === 404 ? ' (token needs Contents: read/write on this repo)' : ''));
@@ -824,6 +861,7 @@
         ['setGhPat'].forEach(function (id) {
           $(id).addEventListener('input', function () { clearTimeout(keyTimer); keyTimer = setTimeout(function () { readSettings(); }, 400); });
         });
+        $('lockCard').addEventListener('submit', lockSubmit);
         $('btnSaveKeys').addEventListener('click', function () {
           readSettings();
           var back = {}; try { back = JSON.parse(localStorage.getItem(KEYS_KEY) || '{}'); } catch (e) {}
@@ -1052,7 +1090,7 @@
               if (f) { if (!f.content) throw new Error('bet_checks.json came back empty'); remote = JSON.parse(f.content).checks || {}; }   // v10.18: an unreadable copy must stop the save, not be replaced by this phone's ticks only
               var local = nuChecks(), merged = Object.assign({}, remote);
               Object.keys(local).forEach(function (k) { if (!merged[k] || String(local[k].updated_at || '') >= String(merged[k].updated_at || '')) merged[k] = local[k]; });
-              await ghPutFile('bet_checks.json', JSON.stringify({ updated_at: new Date().toISOString(), note: 'Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.', checks: merged }, null, 1), 'App: bet checkmarks', f && f.sha);
+              await ghPutFile('bet_checks.json', JSON.stringify({ updated_at: new Date().toISOString(), note: 'Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.', checks: merged }, null, 1), 'App: bet checkmarks', f && f.sha, f && f.locked);
               // v10.16: merge INTO what is on the phone now (a tick made during the upload used to be overwritten and lost)
               var cur = nuChecks();
               Object.keys(merged).forEach(function (k) { if (!cur[k] || String(merged[k].updated_at || '') > String(cur[k].updated_at || '')) cur[k] = merged[k]; });
@@ -1977,7 +2015,8 @@
           var hb = get('status/ev_scan.json', 'odds-data');
           var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json'), Promise.resolve(null), get('fp_today.json'), get('fp_ledger.json'), get('live_tests_ledger.json'), get('bonus_today.json'), get('real_bets.json'), get('meac_ledger.json'), get('boost_board.json'), get('ncaaw_today.json'), get('argon_ledger.json'), get('smallconf_ledger.json'), get('paper_tests.json'), get('morning_ledger.json'), get('night_ledger.json'), get('health.json'), get('your_bets.json'), get('early_ledger.json')]);
           try { var eb = $('nuErrBar'); if (eb) { var core = res[0] === undefined || res[7] === undefined; var have = state.nuEv && state.nuEv.picks && state.nuEv.picks.length;
-            if (core) { eb.textContent = 'Can\'t reach GitHub right now (' + String(errs[0] || '').replace(/^[^:]*: /, '').slice(0, 80) + '). ' + (have ? 'Showing the last data saved on this phone; check prices in your book.' : 'Picks and records are NOT loaded: this does not mean there are no bets. Try again in a few minutes.'); eb.style.display = 'block'; }
+            if (core && /locked/.test(String(errs[0] || ''))) eb.style.display = 'none';   // the password card explains it
+            else if (core) { eb.textContent = 'Can\'t reach GitHub right now (' + String(errs[0] || '').replace(/^[^:]*: /, '').slice(0, 80) + '). ' + (have ? 'Showing the last data saved on this phone; check prices in your book.' : 'Picks and records are NOT loaded: this does not mean there are no bets. Try again in a few minutes.'); eb.style.display = 'block'; }
             else eb.style.display = 'none'; }
             if (!core) nuLoadEv.okAt = Date.now(); } catch (e) {}
           if (res[11]) state.nuReal = res[11];

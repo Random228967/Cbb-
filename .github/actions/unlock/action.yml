@@ -1,0 +1,10 @@
+# Opens the locked record and pick files in this job's own copy (auto/lock.mjs). Use right after actions/checkout.
+name: Unlock files
+inputs:
+  key: { description: 'secrets.APP_KEY', required: true }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env: { APP_KEY: "${{ inputs.key }}" }
+      run: node auto/lock.mjs setup
