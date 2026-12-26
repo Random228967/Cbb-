@@ -908,3 +908,7 @@ F1 RESULT (Dec 26; 424 games Oct 20 - Dec 20, script filter_test.py, output numb
 - Jan-Apr 2026: 17 live-rule bets, too few.
 - F1c men's totals: sent 29-13 +13.6u, CLV +0.3% [-1.4,+1.9] (37); not offered 29-23, CLV +3.6% (36). DraftKings sent 4-3, CLV -4.8% (6); FanDuel 23-10, +0.6% (29).
 - Replay finds ~8 bets a day, the live app 3 in the last week: vendor prices are often not bettable (S6). Do not read replay units as reachable. Counts as 1 study, ~435 looks.
+
+### F2 "BETTABLE NOW" (Dec 26, his request to bet now). Written BEFORE computing. Same games as F1, so NOT fresh data.
+Rules: V0 = live rule; V1 = live rule without the 20% gap filter; X = only the bets V1 adds. Realistic fill: at the NEXT saved look the same line is still up at one of DK/FD/Fanatics within 2% of fair by the same test, and the bet is made at THAT price (no next look before tip = no bet).
+OK TO OFFER AS A LIVE HALF-BET EXCEPTION only if X, filled this way: ROI > 0 in both halves, value vs close (power) > 0 overall with a 90% range above 0, and the projection improves log loss on X against the market price. Otherwise say no.
