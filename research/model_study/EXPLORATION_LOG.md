@@ -915,10 +915,16 @@ OK TO OFFER AS A LIVE HALF-BET EXCEPTION only if X, filled this way: ROI > 0 in 
 F2 RESULT (Dec 26): FAIL. Added bets X, filled at the next look: 44-44 +12.7u, but Nov 21 on 14-23 -6.4u; power vs close -0.6% [-1.7,+0.6]; log loss model 0.7022 vs market 0.6933. The live rule filled the same way: 103-93 +10.0u +5.1% [-6.3,+17.2], close -0.8%. No paper test needed for the gap filter.
 F3 (same day): boost-board rule at a 25% boost, straight moneylines -200..-140, fairest one per book per day: 220-139, avg odds 1.61, +7.5% [-1.5,+16.0] (expected +6.8%, 102 days); unboosted -1.8%. NBA only 46-33 +1.1% (n=79). Same data as t_boost.py.
 
-### F3 "PRICE LIMIT 3% AND 4%" (Dec 26, his request: "Test 3% and 4%"). Written BEFORE computing.
+### F4 "PRICE LIMIT 3% AND 4%" (Dec 26, his request: "Test 3% and 4%"). Written BEFORE computing.
 Data: same OddsPapi NBA prop history as F1 (Oct 20 - Dec 20). Already read by F1 (its search included 3% and 4% cells, not reported one by one), so this is NOT a fresh test. All other filters stay as live.
-F3a: full live rule at 2%, 3%, 4%, first qualifying price. ADDED bets = player+stat+side the 2% rule never bets, reported for 2-3% (added by 3%) and for all added by 4%.
-F3b: the same, filled at the NEXT look if the line is unchanged and the price still meets that limit (as F2).
-F3c: the app's own fp_ledger props since Dec 13 that pass the other filters, by price band at logging.
-PASS (each limit separately, on the ADDED bets of F3b): units above 0 in both halves (to Nov 20 / Nov 21 on), average value against the last pre-tip price above 0 (power no-vig), and model or 90/10 blend log loss below the market's.
-F3c cannot pass a limit by itself. Whatever happens, no live change: 3% and 4% only run on paper, read at 100 graded each. Counts as 2 more ideas.
+F4a: full live rule at 2%, 3%, 4%, first qualifying price. ADDED bets = player+stat+side the 2% rule never bets, reported for 2-3% (added by 3%) and for all added by 4%.
+F4b: the same, filled at the NEXT look if the line is unchanged and the price still meets that limit (as F2).
+F4c: the app's own fp_ledger props since Dec 13 that pass the other filters, by price band at logging.
+PASS (each limit separately, on the ADDED bets of F4b): units above 0 in both halves (to Nov 20 / Nov 21 on), average value against the last pre-tip price above 0 (power no-vig), and model or 90/10 blend log loss below the market's.
+F4c cannot pass a limit by itself. Whatever happens, no live change: 3% and 4% only run on paper, read at 100 graded each. Counts as 2 more ideas.
+F4 RESULT (Dec 26; 424 games Oct 20 - Dec 20, script price_limit_test.py): FAIL for both 3% and 4%.
+- F4b (next look), ADDED by 3%: 115-90, odds 1.98, +22.0u, +10.7% [-0.1,+21.7]; to Nov 20 56-56 -1.9u, Nov 21 on 59-34 +23.8u; power vs close -2.4% [-2.9,-2.0] (176); log loss blend 0.6866 vs market 0.6926 (model alone 0.7624). Fails the first half and the close.
+- F4b, ADDED by 4%: 252-212, odds 1.96, +29.7u, +6.4% [-1.4,+14.2]; halves +7.9u / +21.8u; power vs close -2.8% [-3.1,-2.5] (399); blend 0.6906 vs 0.6945. Fails the close.
+- F4a (first look), ADDED: 3% 143-133 +4.7u, close -2.1%; 4% 255-257 -17.3u, close -2.6%. Whole rule 2% / 3% / 4%: +41.7u / +44.1u / +20.9u on 517 / 793 / 1,029 bets.
+- F4c app log since Dec 13: 2-3% worse 2-1, 3-4% worse 3-3, more than 4% worse 25-12: too few in the bands tested.
+- LIVE PAPER TEST from Dec 26: auto/limit_test.mjs, stored in fp_ledger.json limit_test. No bets, alerts, buttons or credits. Read each arm at 100 graded: propose live only if units > 0, average value vs the last pre-tip price > 0, and log loss beats the market.

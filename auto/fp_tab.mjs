@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import { pinProps, pinCheck } from './pin_props.mjs';   // Dec 21: Pinnacle's own props as a price check (information only)
 import { split as injSplit, nickKey, tipSoon, SETTLE_MIN } from './prop_injury.mjs';   // Dec 25 (user yes): narrower injury hold
 import { tipScan } from './tip_scan.mjs';   // Dec 25 (user yes): full re-scan about an hour before tip
+import { limitLog, worse as limWorse } from './limit_test.mjs';   // Dec 26 (user): 3% and 4% price limits, paper only
 import { observe as gapObserve, grade as gapGrade, openDays as gapDays } from './gap_test.mjs';   // Dec 22: off-market price paper test (no extra credits, never alerts)
 const GAPJ = [];
 import { pushSend } from './push_lib.mjs';   // Dec 20: app web-push alongside ntfy
@@ -64,7 +65,7 @@ const tnick = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').t
 // pick's book (close_*). Called after every props fetch (scan, re-price, MODE=close); the last call before tip is the close.
 const recordCloses = (g, j) => {
   let n = 0;
-  for (const p of led.picks) {
+  for (const p of [...led.picks, ...(led.limit_test || [])]) {
     if (p.event_id !== g.id || p.status !== 'OPEN' || (p.sport && p.sport !== 'NBA') || !MK[p.mk]) continue;
     const by = {};   // line -> book -> {Over, Under} for this player
     for (const B of j.bookmakers || []) {
@@ -256,7 +257,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
   // Dec 18 (user-approved): BET NOW only for bet-button props with no injury questions on either team. Questionable players, or teammates
   // whose status could change his minutes, wait for the late-afternoon update (5 PM ET+); then the row becomes 'now' if the player himself is
   // clear and the re-checked price still passes. Fields per bet-button row: bet_state 'now'|'wait'|'out', wait_reason, bet_now_at, bet_note.
-  const nowKeys = [];
+  const nowKeys = [], limNear = [];   // limNear: props held only by the 2% price limit (paper test)
   let pinN = null;   // Dec 21 (user): every NBA prop is compared with Pinnacle's current line. Never changes bet_state.
   try { const PP = await pinProps('NBA', cn); try { gapObserve(GAPJ, PP.ok ? PP : null, cn); } catch (e) { console.log('gap test error', String(e).slice(0, 120)); } if (PP.ok) { pinN = 0; for (const r of rows) { r.pin = pinCheck(r, PP, cn); if (r.pin) pinN++; } } else for (const r of rows) delete r.pin; console.log(`pinnacle check NBA: ${PP.ok ? `${PP.map.size} props posted, ${pinN} of ${rows.length} rows matched` : 'feed unavailable'}`); } catch (e) { console.log('pinnacle check error', String(e).slice(0, 100)); }
   {
@@ -294,7 +295,8 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
         if (self === 'out') { state = 'out'; reason = `${r.player} is out`; }
         else if (self === 'question') { state = 'wait'; reason = `${r.player} questionable`; }
         else if (!late && flagged(r.player)) { state = 'wait'; reason = `${r.player}: injury news (FantasyPros)`; }   // Dec 18: extra pre-5 PM caution from FP news
-        else if (r.p_market == null || r.p_market * dec(r.mine.price) - 1 < PRICE_GATE - 1e-9) { state = 'wait'; reason = r.p_market == null ? 'No fair market price to compare with' : `Price is ${(-100 * (r.p_market * dec(r.mine.price) - 1)).toFixed(1)}% worse than the market's fair price (limit 2%)`; }
+        else if (r.p_market == null || r.p_market * dec(r.mine.price) - 1 < PRICE_GATE - 1e-9) { state = 'wait'; reason = r.p_market == null ? 'No fair market price to compare with' : `Price is ${(-100 * (r.p_market * dec(r.mine.price) - 1)).toFixed(1)}% worse than the market's fair price (limit 2%)`;
+          if ((!teamQ || late) && Date.now() - Date.parse(r.priced_at) < 60 * 60e3 && limWorse(r, dec) != null) limNear.push(r); }   // same freshness and injury rules as Bet Now
         // Dec 21 fix: a prop only turns into BET NOW on a price checked in the last 60 min (Dec 20: three alerts went out on 3.5-hour-old prices).
         else if (!teamQ && Date.now() - Date.parse(r.priced_at) < 60 * 60e3) state = 'now';   // Dec 21 (2): rows already 'now' must meet the 60-min rule too (they stayed BET NOW on prices up to 8 h old)
         else if (!teamQ) { state = 'wait'; reason = 'Injuries are clear, but the price has not been re-checked in the last hour'; }
@@ -320,6 +322,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     }
     console.log(`fp bet-now: ${rows.filter((r) => r.bet_state === 'now').length} now, ${rows.filter((r) => r.bet_state === 'wait').length} wait, ${rows.filter((r) => r.bet_state === 'out').length} out (ESPN injuries ${espnInj ? 'ok' : 'unavailable'}, ${SETTLE ? 'settle run' : 'scan'}, usual minutes ${AVG ? Object.keys(AVG).length + ' teams' : 'missing'})`);
   }
+  try { const n = limitLog({ led, near: limNear.filter((r) => r.bet_state === 'wait'), now: nowKeys, day, dec }); console.log(`price-limit paper test: ${limNear.length} held only by price, ${n} logged`); } catch (e) { console.log('limit test error', String(e).slice(0, 120)); }
   // ---- NFL: most accurate analysts vs the props (games in the next 9 hours) ----
   const nflRows = []; let nflInfo = null;
   led.credits_nfl = led.credits_nfl || {}; led.credits_nfl[day] = led.credits_nfl[day] || 0;
@@ -496,14 +499,14 @@ if (MODE === 'close') {
   }
   try {   // Dec 21: Pinnacle's closing prop price, free, for every open NBA pick tipping within 75 min (also when the credit cap stopped the fetch above)
     const PP = await pinProps('NBA', cn); let k = 0; try { gapObserve(GAPJ, PP.ok ? PP : null, cn); } catch (e) { console.log('gap test error', String(e).slice(0, 120)); }
-    if (PP.ok) for (const p of led.picks) { const t = new Date(p.commence_time) - Date.now(); if (p.status !== 'OPEN' || (p.sport && p.sport !== 'NBA') || !(t > 0 && t <= 75 * 60e3)) continue; const c = pinCheck(p, PP, cn); if (c) { p.pin_close = c; k++; } }
+    if (PP.ok) for (const p of [...led.picks, ...(led.limit_test || [])]) { const t = new Date(p.commence_time) - Date.now(); if (p.status !== 'OPEN' || (p.sport && p.sport !== 'NBA') || !(t > 0 && t <= 75 * 60e3)) continue; const c = pinCheck(p, PP, cn); if (c) { p.pin_close = c; k++; } }
     console.log(`pinnacle prop closes recorded: ${k}`);
   } catch (e) { console.log('pinnacle close error', String(e).slice(0, 100)); }
   console.log(`fp close: ${openBy.size} events with open picks, ${games.length} tipping within 75 min, ${fetched} fetched, ${recorded} closes recorded, credits today ${led.credits_close[day]}/${CLOSE_CAP}, left ${left}`);
 }
 if (MODE === 'grade') {
   // Dec 16: NBA picks are graded as soon as ESPN marks the game final (it was 3.5 h after tip); NFL keeps 3.5 h
-  const open = led.picks.filter((p) => p.status === 'OPEN' && new Date(p.commence_time).getTime() < Date.now() - (p.sport === 'NFL' ? 3.5 : 2.25) * 3600e3);
+  const open = [...led.picks, ...(led.limit_test || [])].filter((p) => p.status === 'OPEN' && new Date(p.commence_time).getTime() < Date.now() - (p.sport === 'NFL' ? 3.5 : 2.25) * 3600e3);
   const isNfl = (p) => p.sport === 'NFL';
   const days = [...new Set(open.filter((p) => !isNfl(p)).map((p) => etDay(new Date(p.commence_time)).replace(/-/g, '')))];
   for (const d of gapDays(etDay)) if (!days.includes(d)) days.push(d);
