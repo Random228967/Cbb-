@@ -1,52 +1,8 @@
 {
  "schema": "early_numbers_v1",
- "made_at": "2026-12-25T17:29:54Z",
+ "made_at": "2026-12-26T12:07:00Z",
  "results_through": "20261223",
  "games": [
-  {
-   "id": "401925784",
-   "d": "20261227",
-   "t": "2026-12-27T19:00Z",
-   "home": "Duquesne Dukes",
-   "away": "Cleary University Cougars",
-   "over_at": 140.0,
-   "under_at": 150.0,
-   "missing": 0,
-   "note": ""
-  },
-  {
-   "id": "401911260",
-   "d": "20261227",
-   "t": "2026-12-27T20:00Z",
-   "home": "Saint Louis Billikens",
-   "away": "Missouri Baptist Spartans",
-   "over_at": 158.0,
-   "under_at": 168.0,
-   "missing": 0,
-   "note": ""
-  },
-  {
-   "id": "401928799",
-   "d": "20261227",
-   "t": "2026-12-27T20:30Z",
-   "home": "Sam Houston Bearkats",
-   "away": "Our Lady of the Lake Saints",
-   "over_at": 138.5,
-   "under_at": 148.5,
-   "missing": 0,
-   "note": ""
-  },
-  {
-   "id": "401920083",
-   "d": "20261227",
-   "t": "2026-12-27T21:00Z",
-   "home": "George Mason Patriots",
-   "away": "McDaniel Green Terror",
-   "over_at": 137.5,
-   "under_at": 147.0,
-   "missing": 1,
-   "note": ""
-  },
   {
    "id": "401926823",
    "d": "20261228",
@@ -1755,7 +1711,7 @@
   {
    "id": "401932056",
    "d": "20261231",
-   "t": "2026-12-31T05:00Z",
+   "t": "2026-12-31T18:00Z",
    "home": "Howard Bison",
    "away": "Bowie State Bulldogs",
    "over_at": 144.0,
@@ -1896,6 +1852,17 @@
    "note": ""
   },
   {
+   "id": "401913429",
+   "d": "20261231",
+   "t": "2026-12-31T21:00Z",
+   "home": "Montana State Bobcats",
+   "away": "Portland State Vikings",
+   "over_at": 142.0,
+   "under_at": 152.0,
+   "missing": 2,
+   "note": ""
+  },
+  {
    "id": "401905603",
    "d": "20261231",
    "t": "2026-12-31T21:00Z",
@@ -2017,6 +1984,17 @@
    "note": ""
   },
   {
+   "id": "401913427",
+   "d": "20261231",
+   "t": "2027-01-01T01:00Z",
+   "home": "Idaho Vandals",
+   "away": "Utah Tech Trailblazers",
+   "over_at": 151.0,
+   "under_at": 161.0,
+   "missing": 0,
+   "note": ""
+  },
+  {
    "id": "401917389",
    "d": "20261231",
    "t": "2027-01-01T02:00Z",
@@ -2024,28 +2002,6 @@
    "away": "UC Santa Barbara Gauchos",
    "over_at": 132.0,
    "under_at": 142.0,
-   "missing": 0,
-   "note": ""
-  },
-  {
-   "id": "401913429",
-   "d": "20261231",
-   "t": "2027-01-01T02:00Z",
-   "home": "Montana State Bobcats",
-   "away": "Portland State Vikings",
-   "over_at": 142.0,
-   "under_at": 152.0,
-   "missing": 2,
-   "note": ""
-  },
-  {
-   "id": "401913427",
-   "d": "20261231",
-   "t": "2027-01-01T02:00Z",
-   "home": "Idaho Vandals",
-   "away": "Utah Tech Trailblazers",
-   "over_at": 151.0,
-   "under_at": 161.0,
    "missing": 0,
    "note": ""
   },
@@ -2058,6 +2014,28 @@
    "over_at": 148.5,
    "under_at": 158.0,
    "missing": 2,
+   "note": ""
+  },
+  {
+   "id": "401911070",
+   "d": "20270102",
+   "t": "2027-01-02T19:00Z",
+   "home": "Kent State Golden Flashes",
+   "away": "Buffalo Bulls",
+   "over_at": 138.5,
+   "under_at": 148.5,
+   "missing": 0,
+   "note": ""
+  },
+  {
+   "id": "401920855",
+   "d": "20270102",
+   "t": "2027-01-02T20:00Z",
+   "home": "St. Thomas Tommies",
+   "away": "St. Olaf Oles",
+   "over_at": 146.0,
+   "under_at": 156.0,
+   "missing": 1,
    "note": ""
   }
  ]

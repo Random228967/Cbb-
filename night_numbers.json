@@ -1,7 +1,48 @@
 {
  "schema": "morning_numbers_v1",
- "day": "20261226",
- "made_at": "2026-12-25T12:06:59Z",
+ "day": "20261227",
+ "made_at": "2026-12-26T12:07:00Z",
  "results_through": "20261223",
- "games": []
+ "games": [
+  {
+   "id": "401925784",
+   "t": "2026-12-27T19:00Z",
+   "home": "Duquesne Dukes",
+   "away": "Cleary University Cougars",
+   "over_at": 140.0,
+   "under_at": 150.0,
+   "missing": 0,
+   "note": ""
+  },
+  {
+   "id": "401911260",
+   "t": "2026-12-27T20:00Z",
+   "home": "Saint Louis Billikens",
+   "away": "Missouri Baptist Spartans",
+   "over_at": 158.0,
+   "under_at": 168.0,
+   "missing": 0,
+   "note": ""
+  },
+  {
+   "id": "401928799",
+   "t": "2026-12-27T20:30Z",
+   "home": "Sam Houston Bearkats",
+   "away": "Our Lady of the Lake Saints",
+   "over_at": 138.5,
+   "under_at": 148.5,
+   "missing": 0,
+   "note": ""
+  },
+  {
+   "id": "401920083",
+   "t": "2026-12-27T21:00Z",
+   "home": "George Mason Patriots",
+   "away": "McDaniel Green Terror",
+   "over_at": 137.5,
+   "under_at": 147.0,
+   "missing": 1,
+   "note": ""
+  }
+ ]
 }
