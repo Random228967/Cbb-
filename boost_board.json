@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-26T18:05:10.693Z",
+ "updated_at": "2026-12-26T18:46:11.095Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -10,7 +10,7 @@
   },
   "NBA": {
    "us": 19,
-   "pinnacle": 8,
+   "pinnacle": 7,
    "matched": 7
   },
   "NHL": {
@@ -41,15 +41,15 @@
     },
     {
      "kind": "game",
-     "lg": "NHL",
-     "pick": "Washington Capitals to win",
-     "game": "Columbus Blue Jackets @ Washington Capitals",
-     "start": "2026-12-27T01:00:00.000Z",
-     "p": 0.6467,
-     "ok_to": -206,
+     "lg": "NFL",
+     "pick": "Carolina Panthers to win",
+     "game": "Carolina Panthers @ Pittsburgh Steelers",
+     "start": "2026-12-27T18:00:00.000Z",
+     "p": 0.5903,
+     "ok_to": -160,
      "book": "draftkings",
-     "price": -192,
-     "ev": -0.0164
+     "price": -152,
+     "ev": -0.0214
     },
     {
      "kind": "game",
@@ -94,15 +94,15 @@
     },
     {
      "kind": "game",
-     "lg": "NFL",
-     "pick": "Carolina Panthers to win",
-     "game": "Carolina Panthers @ Pittsburgh Steelers",
-     "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.5903,
-     "ok_to": -160,
+     "lg": "NBA",
+     "pick": "Detroit Pistons to win",
+     "game": "Detroit Pistons @ Chicago Bulls",
+     "start": "2026-12-27T01:00:00.000Z",
+     "p": 0.6233,
+     "ok_to": -185,
      "book": "fanduel",
-     "price": -156,
-     "ev": -0.0314
+     "price": -180,
+     "ev": -0.0303
     }
    ],
    "props": []
@@ -131,12 +131,12 @@
     },
     {
      "kind": "game",
-     "lg": "NHL",
-     "pick": "Washington Capitals to win",
-     "game": "Columbus Blue Jackets @ Washington Capitals",
-     "start": "2026-12-27T01:00:00.000Z",
-     "p": 0.6467,
-     "ok_to": -206
+     "lg": "NFL",
+     "pick": "Carolina Panthers to win",
+     "game": "Carolina Panthers @ Pittsburgh Steelers",
+     "start": "2026-12-27T18:00:00.000Z",
+     "p": 0.5903,
+     "ok_to": -160
     }
    ]
   }
