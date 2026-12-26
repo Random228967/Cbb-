@@ -883,3 +883,8 @@ TR1 RESULT (Dec 25): PASS on the written rule (line-move part is a tie: +1.74 vs
 
 ### TR2 WOMEN'S MODEL 2 PAPER TEST (started Dec 25, user yes). Rules in auto/ncaaw_trank.py, written before any graded game; the favorite-drift comparison was corrected the same day before any game (all caught openers, not only the picked games).
 Elo scale frozen: 0.07866 points per Elo point, home 3.97, fitted on 2,067 games to Dec 23. No new look at past results. Tally unchanged (~288).
+
+### Dec 26, 2026 daily run
+0 new contest ideas (private repo not attached). P26 (re-read of existing props, no rule written beforehand, so a lead at most): NBA props split by stat, 4 groups. Points win in both time halves but their prices are ~4% worse than the close, like the rest. NOT proposed.
+Re-read at 100 graded points props placed or logged from Dec 26 on: worth a proposal only if price vs close >= 0. Tally +4 (~292).
+NOT PURSUED: college referee crews. Effect on fouls is real (KenPom: up to -3.6 per 40 minutes, about 12,000 games), no out-of-sample test vs the closing total found, and crews are not published centrally hours ahead (Gemini lead, unverified).

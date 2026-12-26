@@ -44,3 +44,17 @@ AIs: Gemini 3.8 Flash answered (1 call): no published edge for altitude, holiday
 TONIGHT'S ANGLE (arena conditions): altitude home courts. The men's market already gives these teams about half a point to a point extra (kenpom.com/blog/mining-point-spread-data-home-court-advantage/); raw effect in kenpom.com/blog/how-much-is-air-worth/ (small samples).
 WHAT FAILED: contest and GitHub sweep (private repo not attached), OpenRouter, both Dec 24 leads.
 NEXT ANGLES: college officials, NHL backup goalies, women's teams on long holiday layoffs.
+
+## 2026-12-26 (run 4)
+AIs/MODELS READ (project pages, stored copies; code not run):
+  bviolino93/CBB-model PR 1 | men's own-rating line, 37,824 games 2019-26 | average miss 9.64 vs 8.86 for the close; gap rules win 49-51%; best cell (Nov and early season, 4+ gap) 52.3% held out, below break-even | no licence shown | verdict: honest, supports our ruled-out own-line ideas.
+    Useful: it says ESPN's core odds API has lines for 99% of D1 games 2019-26 (free; we already use ESPN lines).
+  coreyw7/CBB-predictor | tuned Elo 70.8%, log loss 0.557 on 22,698 held-out games | no comparison with the closing line yet | nothing to borrow.
+  NBA-Betting/NBA_AI | MIT code, data for personal non-commercial research | live record of pre-tip predictions vs the closing line; its own words: "No model beats the closing line" | the closest thing to an honest NBA scoreboard; numbers are on its dashboard, not read.
+  danmikel1 nbaBetlab | claims 370-283 (56.7%), not said if live or backtest, no closing-line result | not evidence.
+  LLM-SoccerArena (arXiv 2607.24573) | best AI 0.497 Brier 2 h before kickoff = same as the bookmakers; web search helped (0.535 -> 0.512), averaging AIs barely did (0.005) | verdict: AIs asked for picks match the market, they don't beat it. Use them for news and critique only.
+FREE SOURCES: no new one. RefMetrics lists college crews, but Gemini says its terms bar automated reading (terms not opened) -> not used.
+AIs ASKED: Gemini 3.8 Flash, 1 call with search. Its ArchetypeNBA project could not be found by search -> unverified. OpenRouter not tried (failed 3 days running; review ~Dec 29).
+TONIGHT'S ANGLE (officials): college referee crews, see EXPLORATION_LOG. Dropped: no lead time, no evidence against the close.
+WHAT FAILED: contest and GitHub sweep (private repo not attached).
+NEXT ANGLES: NHL backup goalies, women's teams on long holiday layoffs, how far FanDuel's first NBA number follows DraftKings'.
