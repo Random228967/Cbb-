@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-26T17:34:41.519Z",
+ "updated_at": "2026-12-26T18:05:10.693Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -9,9 +9,9 @@
    "matched": 0
   },
   "NBA": {
-   "us": 20,
+   "us": 19,
    "pinnacle": 8,
-   "matched": 8
+   "matched": 7
   },
   "NHL": {
    "us": 18,
@@ -29,6 +29,18 @@
    "games": [
     {
      "kind": "game",
+     "lg": "NFL",
+     "pick": "Baltimore Ravens to win",
+     "game": "Cleveland Browns @ Baltimore Ravens",
+     "start": "2026-12-27T18:00:00.000Z",
+     "p": 0.604,
+     "ok_to": -170,
+     "book": "draftkings",
+     "price": -157,
+     "ev": -0.0112
+    },
+    {
+     "kind": "game",
      "lg": "NHL",
      "pick": "Washington Capitals to win",
      "game": "Columbus Blue Jackets @ Washington Capitals",
@@ -41,27 +53,15 @@
     },
     {
      "kind": "game",
-     "lg": "NHL",
-     "pick": "New Jersey Devils to win",
-     "game": "New Jersey Devils @ Buffalo Sabres",
-     "start": "2026-12-27T00:00:00.000Z",
-     "p": 0.5705,
-     "ok_to": -146,
-     "book": "draftkings",
-     "price": -142,
-     "ev": -0.0278
-    },
-    {
-     "kind": "game",
      "lg": "NBA",
      "pick": "Orlando Magic to win",
      "game": "Toronto Raptors @ Orlando Magic",
      "start": "2026-12-27T00:00:00.000Z",
-     "p": 0.5949,
-     "ok_to": -163,
+     "p": 0.6018,
+     "ok_to": -168,
      "book": "draftkings",
      "price": -161,
-     "ev": -0.0356
+     "ev": -0.0244
     }
    ],
    "props": []
@@ -70,27 +70,39 @@
    "games": [
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "Detroit Pistons to win",
-     "game": "Detroit Pistons @ Chicago Bulls",
-     "start": "2026-12-27T01:00:00.000Z",
-     "p": 0.6266,
-     "ok_to": -188,
+     "lg": "NFL",
+     "pick": "Baltimore Ravens to win",
+     "game": "Cleveland Browns @ Baltimore Ravens",
+     "start": "2026-12-27T18:00:00.000Z",
+     "p": 0.604,
+     "ok_to": -170,
      "book": "fanduel",
-     "price": -186,
-     "ev": -0.0366
+     "price": -158,
+     "ev": -0.0137
     },
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "Indiana Pacers to win",
-     "game": "Indiana Pacers @ Utah Jazz",
-     "start": "2026-12-26T22:00:00.000Z",
-     "p": 0.5683,
-     "ok_to": -145,
+     "lg": "NFL",
+     "pick": "Tampa Bay Buccaneers to win",
+     "game": "Tampa Bay Buccaneers @ Atlanta Falcons",
+     "start": "2026-12-27T18:00:00.000Z",
+     "p": 0.612,
+     "ok_to": -176,
      "book": "fanduel",
-     "price": -144,
-     "ev": -0.0371
+     "price": -164,
+     "ev": -0.0148
+    },
+    {
+     "kind": "game",
+     "lg": "NFL",
+     "pick": "Carolina Panthers to win",
+     "game": "Carolina Panthers @ Pittsburgh Steelers",
+     "start": "2026-12-27T18:00:00.000Z",
+     "p": 0.5903,
+     "ok_to": -160,
+     "book": "fanduel",
+     "price": -156,
+     "ev": -0.0314
     }
    ],
    "props": []
@@ -101,30 +113,30 @@
    "any": [
     {
      "kind": "game",
+     "lg": "NFL",
+     "pick": "Baltimore Ravens to win",
+     "game": "Cleveland Browns @ Baltimore Ravens",
+     "start": "2026-12-27T18:00:00.000Z",
+     "p": 0.604,
+     "ok_to": -170
+    },
+    {
+     "kind": "game",
+     "lg": "NFL",
+     "pick": "Tampa Bay Buccaneers to win",
+     "game": "Tampa Bay Buccaneers @ Atlanta Falcons",
+     "start": "2026-12-27T18:00:00.000Z",
+     "p": 0.612,
+     "ok_to": -176
+    },
+    {
+     "kind": "game",
      "lg": "NHL",
      "pick": "Washington Capitals to win",
      "game": "Columbus Blue Jackets @ Washington Capitals",
      "start": "2026-12-27T01:00:00.000Z",
      "p": 0.6467,
      "ok_to": -206
-    },
-    {
-     "kind": "game",
-     "lg": "NHL",
-     "pick": "New Jersey Devils to win",
-     "game": "New Jersey Devils @ Buffalo Sabres",
-     "start": "2026-12-27T00:00:00.000Z",
-     "p": 0.5705,
-     "ok_to": -146
-    },
-    {
-     "kind": "game",
-     "lg": "NBA",
-     "pick": "Orlando Magic to win",
-     "game": "Toronto Raptors @ Orlando Magic",
-     "start": "2026-12-27T00:00:00.000Z",
-     "p": 0.5949,
-     "ok_to": -163
     }
    ]
   }
