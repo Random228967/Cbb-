@@ -3697,11 +3697,11 @@
     "odds": 261.0,
     "boost": "50% Parlay Boost from +173",
     "wager": 20.0,
-    "net": 0.0,
-    "result": "O",
-    "detail": "Open (cash out $19.57 shown; to pay $72.20)",
+    "net": 52.2,
+    "result": "W",
+    "detail": "Won - paid $72.20 (DraftKings)",
     "source": "screen recording Dec 24",
-    "notes": "Placement date assumed Dec 24; not shown on screen."
+    "notes": "Placement date assumed Dec 24; not shown on screen. Settled Dec 26 per user; Nuggets leg won (DEN 116 - GSW 108)."
   },
   {
     "date": "2026-12-25",
