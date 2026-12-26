@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.32.0">
+<html lang="en" data-build="v10.32.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.32.0</title>
+  <title>CBB Deep Edge Engine — Build v10.32.1</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -350,7 +350,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.32.0</span>
+        <span class="badge-build" id="buildBadge">v10.32.1</span>
       </div>
     </div>
   </header>
@@ -426,7 +426,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.32.0';
+      var BUILD_VERSION = 'v10.32.1';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1139,7 +1139,7 @@
             var kind = (c && c.bet_kind) || (q && q.bet_kind) || 'full';
             out.push({ src: 'ev', key: 'ev|' + k, tier: isBet ? 'Bet' : 'Test', small: isBet && kind === 'small', pinLed: isBet && kind === 'pin', stakeU: (c && isNum(c.stake_u) && c.bet) ? Number(c.stake_u) : (q && isNum(q.stake_u) && q.bet) ? Number(q.stake_u) : isBet && kind === 'small' ? 0.5 : 1, clvPin: (c && isNum(c.pin_clv_ev)) ? Number(c.pin_clv_ev) : (q && isNum(q.pin_clv_ev)) ? Number(q.pin_clv_ev) : null, why: why, cons: cons, pin: pin, found: found, betAt: betAt, beP: beP, alertFailed: isBet && ((c && c.alert_failed) || (q && q.alert_failed)) || null, started: started, status: p.status, moved: isBet && (moved || !!((c && c.skip_alerted_at) || (q && q.skip_alerted_at))), edgeNow: (c && isNum(c.edge_now)) || (q && isNum(q.edge_now)) ? Math.min(pinNow == null ? 9 : pinNow, Number(c && isNum(c.edge_now) ? c.edge_now : q.edge_now)) : pinNow, skipAt: (c && c.skip_alerted_at) || (q && q.skip_alerted_at) || null, gapWarn: gapWarn, verified: (c && c.verified) || (q && q.verified) || null, unchecked: !!(isBet && ((c && c.verified === false) || (q && q.verified === false))), league: p.league, when: etTime(p.commence_time), start: p.commence_time, pick: p.selection, game: p.matchup,
               price: isBet && isNum(p.slip_price) ? Number(p.slip_price) : p.price, book: p.book, edge: Number(isBet && isNum(p.edge_at_alert) ? p.edge_at_alert : p.ev) * 100, fair: p.fair_p, link: p.slip_link || p.event_link || null,
-              alts: Object.keys(p.alt || {}).map(function (b) { return { book: b, odds: p.alt[b].price, line: p.alt[b].line, ev: p.alt[b].ev, link: null }; }), baseLine: p.line, mk: p.mk || (p.market === 'total' ? 't' : p.market === 'spread' ? 's' : p.market === 'moneyline' ? 'm' : ''), side: p.side || '', est: true });
+              alts: nuEvAlts(p), baseLine: p.line, mk: p.mk || (p.market === 'total' ? 't' : p.market === 'spread' ? 's' : p.market === 'moneyline' ? 'm' : ''), side: p.side || '', est: true });
           });
           // Real bets from the free live tests (NFL wind unders, NHL backup-goalie fades): shown as Bet cards like the scanner's bets.
           try {
@@ -1167,7 +1167,7 @@
                 var d = pend.d, at = new Date(pend.at).toISOString();
                 out.push({ src: 'ev', key: 'ev|' + d.k, tier: 'Bet', small: !!d.sm, stakeU: isNum(d.su) ? Number(d.su) : d.sm ? 0.5 : 1, why: '', found: at, betAt: at, started: false, status: 'OPEN', moved: false, league: d.l || '',
                   when: d.t ? etTime(d.t) : '', start: d.t, pick: d.s, game: d.g || '', price: Number(d.p), book: d.b || '', edge: Number(d.e) || 0, fair: Number(d.f), link: d.u || null,
-                  alts: (d.a || []).map(function (a) { return { book: a[0], odds: a[1], link: null }; }), est: true, pending: true });
+                  alts: nuSentAlts(d), baseLine: isNum(d.ln) ? Number(d.ln) : null, mk: /^(Over|Under) /.test(String(d.s || '')) ? 't' : (isNum(d.ln) ? 's' : ''), est: true, pending: true });
               }
             }
           } catch (e) {}
@@ -1812,16 +1812,23 @@
       }
       // Dec 21: a game pick shows a button for each of the three books, with that book's price when we have it.
       // The pick's own book uses its bet-slip link; the other two open the book's home page (no slip link is available for them).
+      // v10.32.1 (Dec 26 fix, user: the Fanatics button was blank): the live check's own prices and slip links for all three books, saved with the bet (books3).
+      // They replace the free feed's prices, which leave Fanatics out and can be old. Older bets without books3 work as before.
+      function nuEvAlts(p) {
+        if (p.bet && p.books3) return Object.keys(p.books3).filter(function (b) { return b !== p.book; }).map(function (b) { var y = p.books3[b]; return { book: b, odds: y.price, line: y.line, ev: null, link: nuBookUrl(y.link), exact: true }; });
+        return Object.keys(p.alt || {}).map(function (b) { return { book: b, odds: p.alt[b].price, line: p.alt[b].line, ev: p.alt[b].ev, link: null }; });
+      }
+      function nuSentAlts(d) { return (d.a || []).map(function (a) { return { book: a[0], odds: a[1], line: isNum(a[2]) ? Number(a[2]) : null, link: nuBookUrl(a[3]), exact: !!d.x3 }; }); }
       function nuPickBookRow(x, pickTeam) {
         var out = '';
         ['draftkings', 'fanduel', 'fanatics'].forEach(function (k) {
           var alt = ((x.alts || []).filter(function (a) { return a && a.book === k; })[0]) || null;
           // v10.19: another book's price shows only for the SAME line; a different line is shown with its number (it is a different bet)
-          var same = !alt || !isNum(alt.line) || !isNum(x.baseLine) ? !!alt && x.mk === 'm' : Math.abs(alt.line - x.baseLine) < 0.01;
+          var same = alt && alt.exact ? true : !alt || !isNum(alt.line) || !isNum(x.baseLine) ? !!alt && x.mk === 'm' : Math.abs(alt.line - x.baseLine) < 0.01;
           var price = k === x.book ? x.price : (alt && same && alt.odds != null ? alt.odds : null), other = k !== x.book && alt && !same && isNum(alt.line) ? ' at ' + (x.mk === 's' && alt.line > 0 ? '+' : '') + alt.line : '';
           var href = (k === x.book && x.link) ? x.link : (alt && nuIsSlip(k, alt.link) ? alt.link : (NU_HOME[k] || '#'));
           var gone = x.moved && (x.edgeNow == null || x.edgeNow < 0.01);   // v10.25: green only where this exact bet has a price, and never on a bet marked Skip it
-          out += '<a class="nu-big' + (gone || price == null ? ' alt' : '') + '" style="flex:1;margin:0;min-height:48px;height:auto;padding:8px 4px;font-size:15px;text-align:center" data-ev-k="' + esc(x.key || '') + '" data-ev-book="' + k + '" data-ev-price="' + (price == null ? '' : Number(price)) + '" data-copy="' + esc(pickTeam) + '" href="' + esc(safeHref(href)) + '" target="_blank" rel="noopener noreferrer">' + esc(nuBookName(k)) + ' ' + (other ? '<small>' + esc(fmtOdds(alt.odds) + other) + '</small>' : fmtOdds(price)) + '</a>';
+          out += '<a class="nu-big' + (gone || price == null ? ' alt' : '') + '" style="flex:1;margin:0;min-height:48px;height:auto;padding:8px 4px;font-size:15px;text-align:center" data-ev-k="' + esc(x.key || '') + '" data-ev-book="' + k + '" data-ev-price="' + (price == null ? '' : Number(price)) + '" data-copy="' + esc(pickTeam) + '" href="' + esc(safeHref(href)) + '" target="_blank" rel="noopener noreferrer">' + (price == null && !other ? 'Open ' + esc(nuBookName(k)) + '<br><small>check price</small>' : esc(nuBookName(k)) + ' ' + (other ? '<small>' + esc(fmtOdds(alt.odds) + other) + '</small>' : fmtOdds(price))) + '</a>';
         });
         return out ? '<div style="display:flex;gap:8px">' + out + '</div>' : '';
       }
@@ -1918,7 +1925,7 @@
         document.querySelectorAll('.nu-view').forEach(function (v) { v.classList.toggle('on', v.id === 'nuVPicks'); });
         var liveX = d.k ? nuCollect('ev').filter(function (z) { return z.key === 'ev|' + d.k && z.tier === 'Bet'; })[0] : null;
         nuOpenSheet(liveX || { src: 'ev', tier: 'Bet', betAt: null, started: !!d.t && new Date(d.t).getTime() <= Date.now(), league: d.l || '', when: d.t ? etTime(d.t) : '', start: d.t, pick: d.s, game: d.g || '', price: Number(d.p), book: d.b || '',
-          edge: Number(d.e) || 0, fair: Number(d.f), link: d.u || null, baseLine: isNum(d.ln) ? Number(d.ln) : null, mk: /^(Over|Under) /.test(String(d.s || '')) ? 't' : (isNum(d.ln) ? 's' : ''), alts: (d.a || []).map(function (a) { return { book: a[0], odds: a[1], line: isNum(a[2]) ? Number(a[2]) : null, link: null }; }), est: true,
+          edge: Number(d.e) || 0, fair: Number(d.f), link: d.u || null, baseLine: isNum(d.ln) ? Number(d.ln) : null, mk: /^(Over|Under) /.test(String(d.s || '')) ? 't' : (isNum(d.ln) ? 's' : ''), alts: nuSentAlts(d), est: true,
           key: d.k ? 'ev|' + d.k : null, stakeU: isNum(d.su) && Number(d.su) > 0 ? Number(d.su) : d.sm ? 0.5 : 1, small: !!d.sm });   // v10.16: the alert's size (½ bet) reaches the button
         try { localStorage.setItem('nu_pending', JSON.stringify({ d: d, at: Date.now() })); } catch (e) {}
         nuRenderSafe(); setTimeout(function () { nuLoadEv(true); }, 20000);   // one forced follow-up (skips the read-only 4-min wait; saves GitHub's 60/hour limit)

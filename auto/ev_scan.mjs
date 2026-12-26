@@ -895,15 +895,18 @@ for (const { k, g, p, cons, pin, pinP, gap, kind } of cands) {
   if (p.league === 'NCAAB' && p.mk === 'm' && Number(pick.price) > ML_CAP) { block(g, `college moneyline longer than +${ML_CAP} (longshot cap)`); blocks++; continue; }
   if (kind === 'pin' && pick.ev > PIN_LED_MAX) { block(g, `edge ${(100 * pick.ev).toFixed(1)}% vs Pinnacle is too big to trust (likely a bad line)`); blocks++; continue; }
   const ts = new Date().toISOString(), st = stakeFor(kind, pick.price, pinP), stake = st.u, ids = [];
+  // Dec 26 fix (user: the Fanatics button was blank): keep the price and slip link of EVERY one of his books from this same live check, not only the chosen one. Display only.
+  const books3 = lv.free ? null : Object.fromEntries(Object.entries(lv.byBook).map(([b, y]) => [b, { price: y.price, line: p.line ?? null, link: y.link || null }]));
   for (const r of ['c', 'p']) if (g[r]) {
     const x = g[r][0];
     if (Number(x.line) !== Number(p.line) && x.mk !== 'm' && x.mk !== 'x') { Object.assign(x, { alerted_at: ts, bet_elsewhere: pick.b }); g[r][1].set(x.pick_id, x); continue; }
     if (x.book !== pick.b) Object.assign(x, { logged_book: x.book, logged_price: x.price, book: pick.b, book_name: MINE[pick.b], price: pick.price });
     Object.assign(x, { alerted_at: ts, bet: true, both_agree: kind === 'full', bet_kind: kind, stake_u: stake, sizing: st.sizing, verified, line_gap: gap, edge_at_alert: Number(pick.ev.toFixed(4)) });
     if (pick.link) { x.slip_link = pick.link; x.slip_price = pick.price; } else { x.slip_price = pick.price; /* Dec 25 fix: unchecked bets kept the old logged price on the card and in grading */ if (lv.eventLink && pick.b === 'fanduel') x.event_link = lv.eventLink; }
+    if (books3) Object.assign(x, { books3, books3_at: ts });
     g[r][1].set(x.pick_id, x); ids.push(x.pick_id);
   }
-  betList.push({ ...p, stake_u: stake, sizing: st.sizing, book: pick.b, book_name: MINE[pick.b], price: pick.price, ev: pick.ev, cons_ev: cons, pin_ev: pin, verified, slip_link: pick.link, bet_kind: kind, both_agree: kind === 'full', ids, ts });
+  betList.push({ ...p, stake_u: stake, sizing: st.sizing, book: pick.b, book_name: MINE[pick.b], price: pick.price, ev: pick.ev, cons_ev: cons, pin_ev: pin, verified, slip_link: pick.link, books3, bet_kind: kind, both_agree: kind === 'full', ids, ts });
   takeSide(p);
 }
 // Edge gone before you bet: one "skip it" text per bet, only if you haven't ticked "I placed this bet". The bet stays logged and graded at its signal price.
@@ -965,7 +968,7 @@ if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
       `Real edge is usually ~1/3 of the estimate. Check the price in the app first. Nothing is bet unless you place it.`,
     ].join('\n');
     const appPick = { s: p.selection, g: p.matchup, l: p.league, t: p.commence_time, p: p.price, b: p.book, f: p.fair_p, e: Number((100 * p.ev).toFixed(1)), sm: p.bet_kind === 'small' ? 1 : 0, su: p.stake_u,
-      u: p.slip_link || p.event_link || bookUrl(p.book, p.league), k: keyOf(p.pick_id), ln: p.line, a: Object.entries(p.alt || {}).map(([b, y]) => [b, y.price, y.line]) };   // Dec 18: alt line sent so the app can say 'at +29.5'
+      u: p.slip_link || p.event_link || bookUrl(p.book, p.league), k: keyOf(p.pick_id), ln: p.line, a: p.books3 ? Object.entries(p.books3).filter(([b]) => b !== p.book).map(([b, y]) => [b, y.price, y.line, y.link]) : Object.entries(p.alt || {}).map(([b, y]) => [b, y.price, y.line]), x3: p.books3 ? 1 : 0 };   // Dec 18: alt line sent so the app can say 'at +29.5'
     const appUrl = NOTIFY.app_click || (NOTIFY.app_url || 'https://random228967.github.io/Cbb-/') + '#nupick=' + Buffer.from(JSON.stringify(appPick)).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     const click = NOTIFY.open === 'sportsbook' ? (p.slip_link || p.event_link || bookUrl(p.book, p.league)) : appUrl;
     // Discreet (default): reads like a short text, no teams, books, odds, money words or emoji.
