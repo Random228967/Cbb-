@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-26T13:53:38.530Z",
+ "updated_at": "2026-12-26T17:10:22.375Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4132,6 +4132,19 @@
    },
    "stake_u": 0.5,
    "stake_usd": 15
+  },
+  "ev|NBA_an295639_m_home": {
+   "missing_at": "2026-12-26T17:10:21.002Z",
+   "updated_at": "2026-12-26T17:10:21.002Z",
+   "placed_at": null,
+   "selection": "Washington Wizards ML",
+   "book": "fanduel",
+   "price": 315,
+   "line": null,
+   "league": "NBA",
+   "matchup": "Portland Trail Blazers @ Washington Wizards",
+   "commence_time": "2026-12-26T18:00:00.000Z",
+   "pick_id": "ev_NBA_an295639_m_home"
   }
  }
 }
