@@ -888,3 +888,23 @@ Elo scale frozen: 0.07866 points per Elo point, home 3.97, fitted on 2,067 games
 0 new contest ideas (private repo not attached). P26 (re-read of existing props, no rule written beforehand, so a lead at most): NBA props split by stat, 4 groups. Points win in both time halves but their prices are ~4% worse than the close, like the rest. NOT proposed.
 Re-read at 100 graded points props placed or logged from Dec 26 on: worth a proposal only if price vs close >= 0. Tally +4 (~292).
 NOT PURSUED: college referee crews. Effect on fouls is real (KenPom: up to -3.6 per 40 minutes, about 12,000 games), no out-of-sample test vs the closing total found, and crews are not published centrally hours ahead (Gemini lead, unverified).
+
+### F1 "ARE THE FILTERS WORKING" (Dec 26, his request). Written BEFORE computing.
+Data: OddsPapi NBA prop history (papi_props, 8 half-to-ten-hour snapshots), same as S1, already read once, so nothing here is fully fresh.
+Method: re-scan every snapshot and take the FIRST look at which ALL filters of a rule pass (S1b filtered the first look afterwards, the live app keeps re-checking). One bet per player, stat and side, best of DK/FD/Fanatics, 1 unit.
+F1a DROP-ONE: live rule = line 3+, model edge 35%+, gap 20%+, 20+ min, 4+ books, odds -250 to +250, price within 2% of the US no-vig median. Remove one filter at a time. A filter WORKS if the bets it blocks do worse than the ones kept, on both ROI and value vs the last pre-tip no-vig median at the same line.
+F1b CHANGE SEARCH: grid = price gate (none,-5,-4,-3,-2,-1,0%) x model edge (0,10,20,35,50%) x side (both, Over, Under) x stat (all, points, rebounds, assists). Choose on TRAIN (Oct 20 - Nov 20) the cell with the most units among cells with n >= 50 and value vs close >= -2%. Score ONCE on HOLDOUT (Nov 21 on).
+PASS = holdout ROI 90% by-game range above 0 AND value vs close above 0. Also report how often a grid winner this good appears when results are random draws from the market's own chances.
+F1c MEN'S TOTALS and other scanner picks: bets sent vs picks each filter blocked, value vs Pinnacle's true close (clv_recheck). Description only, no rule chosen from it.
+Injuries: projections are the day's final version (hindsight in our favor). Players who did not play are dropped.
+F1 BUG (found on first read): "blocked by" matched bets on payout, so a win at another price counted as blocked. Fixed: a bet is blocked only if the live rule never bets that player, stat and side.
+F1d FOLLOW-UP, written after F1a, before computing: filters 'line 3+' and 'gap 20%+' looked like they block good bets. Re-check with POWER no-vig (proportional flatters long prices), train/holdout halves,
+and Jan 5 - Apr 12 2026 games (not used in F1; vendor coverage of our books is thin and some FanDuel lines were mislabeled, so supportive only). To be a candidate: blocked bets show ROI > 0 AND power value vs close > 0 in BOTH halves.
+F1 RESULT (Dec 26; 424 games Oct 20 - Dec 20, script filter_test.py, output numbers are per 1u):
+- LIVE rule re-scanned at every snapshot: 280-237, +41.7u, ROI +8.1% [+0.6,+15.2], value vs close -1.0% [-1.3,-0.6] (n=456). Halves +2.9% / +15.0%. Win record ahead of the prices; projections are final versions (hindsight).
+- F1a WORKING: price gate (blocks 356-351, -25.5u, close -3.4%; without it 1,224 bets make +2.9u), model edge 35% (blocks 171-159, -6.7u, close -2.0%). NEUTRAL: minutes (+0.6u, n=104), books (n=46), odds (never binds).
+- F1a NOT CLEARLY WORKING: line 3+ blocks 254-294, +38.0u, +6.9% [-0.8,+15.1], power close -0.6% (-0.3 / -1.0 by half) -> FAILS F1d. Gap 20% blocks 83-84, +21.2u, +12.7% [-1.5,+26.9], power close +0.1% (0.0 / +0.2) -> does not clear F1d; lead only.
+- F1b: 420 cells, 172 eligible. Best train cell (price -4%, edge 50%+): +27.0u, holdout 84-65 +20.0u +13.4% [-1.8,+29.5], close -1.3% -> FAIL. Luck alone gives a best cell that good in 78% of random seasons.
+- Jan-Apr 2026: 17 live-rule bets, too few.
+- F1c men's totals: sent 29-13 +13.6u, CLV +0.3% [-1.4,+1.9] (37); not offered 29-23, CLV +3.6% (36). DraftKings sent 4-3, CLV -4.8% (6); FanDuel 23-10, +0.6% (29).
+- Replay finds ~8 bets a day, the live app 3 in the last week: vendor prices are often not bettable (S6). Do not read replay units as reachable. Counts as 1 study, ~435 looks.
