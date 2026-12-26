@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25T22:12:02.146Z",
+ "updated_at": "2026-12-26T13:53:38.530Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4098,6 +4098,40 @@
    "game": "Rams @ Seahawks, today 8:15 PM",
    "stake": "$25 max",
    "bonus_id": "fdtd30-1225"
+  },
+  "fp|ab2c8ee57af001c27ae4db05e15e3b00|Jaylen Wells|Over|8.5|player_points": {
+   "placed_at": "2026-12-26T13:53:37.163Z",
+   "updated_at": "2026-12-26T13:53:37.163Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "ab2c8ee57af001c27ae4db05e15e3b00",
+    "game": "Memphis Grizzlies @ Los Angeles Clippers",
+    "commence_time": "2026-12-27T03:40:00Z",
+    "player": "Jaylen Wells",
+    "team": "MEM",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 8.5,
+    "side": "Over",
+    "proj": 11,
+    "edge": 0.384,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 102,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400046960%232417115802_13L42648Q11720844938Q20",
+     "edge": 0.384
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 102,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400046960%232417115802_13L42648Q11720844938Q20"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 15
   }
  }
 }
