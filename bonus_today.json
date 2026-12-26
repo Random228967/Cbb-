@@ -179,6 +179,27 @@
    "win": "about 48%",
    "why": "",
    "steps": []
+  },
+  {
+   "id": "dkjokic-1225",
+   "order": 6,
+   "title": "DraftKings Jokic Superboost: bet before 10:40 PM",
+   "status": "open",
+   "type": "single",
+   "stake": "$25 max",
+   "game": "Nuggets @ Warriors, today 10:40 PM",
+   "rule": "Select the boost in your slip before placing. It must show +135. Use cash, not bonus bets, and don't cash out.",
+   "legs": [
+    {
+     "text": "Nikola Jokic 25+ points",
+     "price": "-103",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA361464463%232251154446_13L42648Q11520391110Q20"
+    }
+   ],
+   "est_odds": "-103, +135 boosted",
+   "win": "about 48%",
+   "why": "",
+   "steps": []
   }
  ]
 }
