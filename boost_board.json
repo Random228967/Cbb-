@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-26T20:37:18.843Z",
+ "updated_at": "2026-12-26T21:35:30.672Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -10,7 +10,7 @@
   },
   "NBA": {
    "us": 18,
-   "pinnacle": 7,
+   "pinnacle": 6,
    "matched": 6
   },
   "NHL": {
@@ -19,9 +19,9 @@
    "matched": 11
   },
   "NFL": {
-   "us": 12,
+   "us": 11,
    "pinnacle": 12,
-   "matched": 12
+   "matched": 11
   }
  },
  "books": {
@@ -36,8 +36,8 @@
      "p": 0.604,
      "ok_to": -170,
      "book": "draftkings",
-     "price": -157,
-     "ev": -0.0112
+     "price": -160,
+     "ev": -0.0184
     },
     {
      "kind": "game",
@@ -45,29 +45,41 @@
      "pick": "New Jersey Devils to win",
      "game": "New Jersey Devils @ Buffalo Sabres",
      "start": "2026-12-27T00:00:00.000Z",
-     "p": 0.5758,
-     "ok_to": -150,
+     "p": 0.574,
+     "ok_to": -149,
      "book": "draftkings",
      "price": -142,
-     "ev": -0.0187
+     "ev": -0.0217
     },
     {
      "kind": "game",
-     "lg": "NFL",
-     "pick": "Carolina Panthers to win",
-     "game": "Carolina Panthers @ Pittsburgh Steelers",
-     "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.5903,
-     "ok_to": -160,
+     "lg": "NBA",
+     "pick": "Dallas Mavericks to win",
+     "game": "Phoenix Suns @ Dallas Mavericks",
+     "start": "2026-12-27T01:00:00.000Z",
+     "p": 0.5701,
+     "ok_to": -146,
      "book": "draftkings",
-     "price": -153,
-     "ev": -0.0239
+     "price": -140,
+     "ev": -0.0227
     }
    ],
    "props": []
   },
   "fanduel": {
    "games": [
+    {
+     "kind": "game",
+     "lg": "NFL",
+     "pick": "Tampa Bay Buccaneers to win",
+     "game": "Tampa Bay Buccaneers @ Atlanta Falcons",
+     "start": "2026-12-27T18:00:00.000Z",
+     "p": 0.6164,
+     "ok_to": -179,
+     "book": "fanduel",
+     "price": -164,
+     "ev": -0.0078
+    },
     {
      "kind": "game",
      "lg": "NFL",
@@ -83,26 +95,14 @@
     {
      "kind": "game",
      "lg": "NFL",
-     "pick": "Tampa Bay Buccaneers to win",
-     "game": "Tampa Bay Buccaneers @ Atlanta Falcons",
-     "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.612,
-     "ok_to": -176,
+     "pick": "Las Vegas Raiders to win",
+     "game": "Tennessee Titans @ Las Vegas Raiders",
+     "start": "2026-12-27T21:05:00.000Z",
+     "p": 0.5919,
+     "ok_to": -161,
      "book": "fanduel",
-     "price": -164,
-     "ev": -0.0148
-    },
-    {
-     "kind": "game",
-     "lg": "NBA",
-     "pick": "Orlando Magic to win",
-     "game": "Toronto Raptors @ Orlando Magic",
-     "start": "2026-12-27T00:00:00.000Z",
-     "p": 0.6054,
-     "ok_to": -171,
-     "book": "fanduel",
-     "price": -164,
-     "ev": -0.0254
+     "price": -154,
+     "ev": -0.0238
     }
    ],
    "props": []
@@ -114,6 +114,15 @@
     {
      "kind": "game",
      "lg": "NFL",
+     "pick": "Tampa Bay Buccaneers to win",
+     "game": "Tampa Bay Buccaneers @ Atlanta Falcons",
+     "start": "2026-12-27T18:00:00.000Z",
+     "p": 0.6164,
+     "ok_to": -179
+    },
+    {
+     "kind": "game",
+     "lg": "NFL",
      "pick": "Baltimore Ravens to win",
      "game": "Cleveland Browns @ Baltimore Ravens",
      "start": "2026-12-27T18:00:00.000Z",
@@ -122,21 +131,12 @@
     },
     {
      "kind": "game",
-     "lg": "NFL",
-     "pick": "Tampa Bay Buccaneers to win",
-     "game": "Tampa Bay Buccaneers @ Atlanta Falcons",
-     "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.612,
-     "ok_to": -176
-    },
-    {
-     "kind": "game",
      "lg": "NHL",
      "pick": "New Jersey Devils to win",
      "game": "New Jersey Devils @ Buffalo Sabres",
      "start": "2026-12-27T00:00:00.000Z",
-     "p": 0.5758,
-     "ok_to": -150
+     "p": 0.574,
+     "ok_to": -149
     }
    ]
   }
