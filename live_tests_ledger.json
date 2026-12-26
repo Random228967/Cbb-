@@ -461,8 +461,8 @@
    "temp": 32,
    "venue": "Soldier Field",
    "logged_at": "2026-12-25T15:04:41.479Z",
-   "status": "OPEN",
-   "pnl": 0,
+   "status": "WIN",
+   "pnl": 0.9524,
    "stake_u": 0.5,
    "alerted_at": "2026-12-25T15:04:41.843Z",
    "bet": true,
@@ -483,10 +483,15 @@
      "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226226221%22%2C%22marketId%22%3A%22825910402%22%2C%22selectionId%22%3A%222028750418%22%7D%5D%7D"
     }
    },
-   "books3_at": "2026-12-25T15:19:41.102Z"
+   "books3_at": "2026-12-25T15:19:41.102Z",
+   "score": "19-21",
+   "result_total": 40,
+   "close_total": 47.5,
+   "clv_pts": 0,
+   "graded_at": "2026-12-26T08:48:17.504Z"
   }
  ],
- "updated_at": "2026-12-26T02:11:24.191Z",
+ "updated_at": "2026-12-26T08:48:18.068Z",
  "wind_obs": {
   "401873127": {
    "game": "Atlanta Falcons @ Washington Commanders",
@@ -759,7 +764,16 @@
      "temp": 32,
      "dk_total": null
     }
-   ]
+   ],
+   "obs": {
+    "src": "open-meteo past_days",
+    "wind": 13.7,
+    "gust": 29.8,
+    "temp": 30.9,
+    "at": "2026-12-26T08:48:17.775Z"
+   },
+   "final_total": 40,
+   "dk_close_total": 47.5
   },
   "401873142": {
    "game": "Buffalo Bills @ Denver Broncos",
@@ -796,7 +810,16 @@
      "temp": 54,
      "dk_total": 53.5
     }
-   ]
+   ],
+   "obs": {
+    "src": "open-meteo past_days",
+    "wind": 6.1,
+    "gust": 10.9,
+    "temp": 53.1,
+    "at": "2026-12-26T08:48:17.907Z"
+   },
+   "final_total": 44,
+   "dk_close_total": 53.5
   },
   "401873143": {
    "game": "Los Angeles Rams @ Seattle Seahawks",
@@ -826,7 +849,16 @@
      "temp": 42,
      "dk_total": 38.5
     }
-   ]
+   ],
+   "obs": {
+    "src": "open-meteo past_days",
+    "wind": 2.6,
+    "gust": 11.2,
+    "temp": 42.7,
+    "at": "2026-12-26T08:48:18.068Z"
+   },
+   "final_total": 33,
+   "dk_close_total": 37.5
   }
  }
 }
