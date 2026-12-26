@@ -1,6 +1,6 @@
 # Paper tests
 
-Updates itself. Last update 2026-12-26T19:18Z. No test here places a bet. Contest ideas are private and not listed.
+Updates itself. Last update 2026-12-26T23:09Z. No test here places a bet. Contest ideas are private and not listed.
 
 ## Running
 
@@ -28,7 +28,7 @@ Updates itself. Last update 2026-12-26T19:18Z. No test here places a bet. Contes
 - **ARGON** (since Dec 22): Your uploaded method, its own tab and stakes. No results yet. 0 of 100 graded.
 - **NBA props, new injury rule** (since Dec 25): Props the old injury rule would have held, half stake. 1-0. 1 of 100 graded.
 - **NBA props, 3% price limit** (since Dec 26): Live bets the old 2% limit would have blocked, half stake. Failed its past test, live at your request. No results yet. 0 of 100 graded.
-- **NBA backup bump** (since Dec 22): Role players when a regular is out, half stake. 19 graded. 19 of 100 graded.
+- **NBA backup bump** (since Dec 22): Role players when a regular is out, half stake. 20 graded. 20 of 100 graded.
 - **NFL wind unders** (since Dec 13): Half bets at 10+ mph wind. 2-1.
 - **NHL backup goalies** (since Dec 13): Half bets against a backup goalie. 3-9.
 

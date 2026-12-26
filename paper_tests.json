@@ -1,6 +1,6 @@
 {
  "schema": "paper_tests_v1",
- "updated_at": "2026-12-26T19:18Z",
+ "updated_at": "2026-12-26T23:09Z",
  "groups": [
   {
    "title": "Running",
@@ -181,9 +181,9 @@
     {
      "name": "NBA backup bump",
      "what": "Role players when a regular is out, half stake",
-     "now": "19 graded",
+     "now": "20 graded",
      "since": "Dec 22",
-     "n": 19,
+     "n": 20,
      "need": 100
     },
     {
