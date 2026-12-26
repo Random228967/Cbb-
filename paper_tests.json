@@ -1,6 +1,6 @@
 {
  "schema": "paper_tests_v1",
- "updated_at": "2026-12-26T17:11Z",
+ "updated_at": "2026-12-26T18:57Z",
  "groups": [
   {
    "title": "Running",
@@ -90,6 +90,22 @@
      "what": "College totals method on NBA first lines. Past test: 133-115, no proven edge",
      "now": "No results yet. Saw 0 of 20 games open",
      "since": "Dec 23",
+     "n": 0,
+     "need": 100
+    },
+    {
+     "name": "NBA props, 3% price limit",
+     "what": "Props the live 2% limit blocks, up to 3% worse than fair. No bets. Past test: 115-90 but 2.4% worse than the close, failed",
+     "since": "Dec 26",
+     "now": "No results yet",
+     "n": 0,
+     "need": 100
+    },
+    {
+     "name": "NBA props, 4% price limit",
+     "what": "Same, up to 4% worse than fair, so it includes the 3% group. Past test: 252-212 but 2.8% worse than the close, failed",
+     "since": "Dec 26",
+     "now": "No results yet",
      "n": 0,
      "need": 100
     },
