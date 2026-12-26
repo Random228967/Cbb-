@@ -1,6 +1,6 @@
 {
  "schema": "paper_tests_v1",
- "updated_at": "2026-12-26T03:21Z",
+ "updated_at": "2026-12-26T11:11Z",
  "groups": [
   {
    "title": "Running",
@@ -96,9 +96,9 @@
     {
      "name": "NBA teammate props after an injury",
      "what": "Props right after a rotation player is ruled out",
-     "now": "6 of 20 injuries; props 8-14",
+     "now": "6 of 20 injuries; props 13-18",
      "since": "Dec",
-     "n": 22,
+     "n": 31,
      "need": null
     },
     {
@@ -157,25 +157,25 @@
     {
      "name": "NBA props, new injury rule",
      "what": "Props the old injury rule would have held, half stake",
-     "now": "No results yet",
+     "now": "1-0",
      "since": "Dec 25",
-     "n": 0,
+     "n": 1,
      "need": 100
     },
     {
      "name": "NBA backup bump",
      "what": "Role players when a regular is out, half stake",
-     "now": "6 graded",
+     "now": "19 graded",
      "since": "Dec 22",
-     "n": 6,
+     "n": 19,
      "need": 100
     },
     {
      "name": "NFL wind unders",
      "what": "Half bets at 10+ mph wind",
-     "now": "1-1",
+     "now": "2-1",
      "since": "Dec 13",
-     "n": 2,
+     "n": 3,
      "need": null
     },
     {
