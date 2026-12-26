@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-26T21:24:52.801Z",
+ "updated_at": "2026-12-26T22:01:26.558Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4209,6 +4209,40 @@
      "name": "FanDuel",
      "price": -102,
      "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636940567&selectionId=41408171"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 15
+  },
+  "fp|6d44f442ccd625d5aa74066003030039|Pascal Siakam|Over|5.5|player_rebounds": {
+   "placed_at": "2026-12-26T22:01:24.954Z",
+   "updated_at": "2026-12-26T22:01:24.954Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "6d44f442ccd625d5aa74066003030039",
+    "game": "Indiana Pacers @ Utah Jazz",
+    "commence_time": "2026-12-26T22:10:00Z",
+    "player": "Pascal Siakam",
+    "team": "IND",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 5.5,
+    "side": "Over",
+    "proj": 7,
+    "edge": 0.361,
+    "mine": {
+     "book": "fanatics",
+     "name": "Fanatics",
+     "price": 100,
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226275198%22%2C%22marketId%22%3A%22840630317%22%2C%22selectionId%22%3A%222062603704%22%7D%5D%7D",
+     "edge": 0.362
+    },
+    "best": {
+     "book": "fanatics",
+     "name": "Fanatics",
+     "price": 100,
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226275198%22%2C%22marketId%22%3A%22840630317%22%2C%22selectionId%22%3A%222062603704%22%7D%5D%7D"
     }
    },
    "stake_u": 0.5,
