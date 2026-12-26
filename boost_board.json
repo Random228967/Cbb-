@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-26T01:58:00.583Z",
+ "updated_at": "2026-12-26T02:50:10.568Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -30,20 +30,81 @@
     {
      "kind": "game",
      "lg": "NBA",
-     "pick": "Denver Nuggets to win",
-     "game": "Denver Nuggets @ Golden State Warriors",
-     "start": "2026-12-26T03:30:00.000Z",
-     "p": 0.5985,
-     "ok_to": -166,
+     "pick": "Orlando Magic to win",
+     "game": "Toronto Raptors @ Orlando Magic",
+     "start": "2026-12-27T00:00:00.000Z",
+     "p": 0.5957,
+     "ok_to": -164,
      "book": "draftkings",
-     "price": -164,
-     "ev": -0.0366
+     "price": -148,
+     "ev": -0.0018
+    },
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "Atlanta Hawks to win",
+     "game": "Charlotte Hornets @ Atlanta Hawks",
+     "start": "2026-12-26T20:30:00.000Z",
+     "p": 0.6288,
+     "ok_to": -190,
+     "book": "draftkings",
+     "price": -178,
+     "ev": -0.0179
+    },
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "Indiana Pacers to win",
+     "game": "Indiana Pacers @ Utah Jazz",
+     "start": "2026-12-26T22:00:00.000Z",
+     "p": 0.5761,
+     "ok_to": -150,
+     "book": "draftkings",
+     "price": -148,
+     "ev": -0.0346
     }
    ],
    "props": []
   },
   "fanduel": {
-   "games": [],
+   "games": [
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "Orlando Magic to win",
+     "game": "Toronto Raptors @ Orlando Magic",
+     "start": "2026-12-27T00:00:00.000Z",
+     "p": 0.5957,
+     "ok_to": -164,
+     "book": "fanduel",
+     "price": -152,
+     "ev": -0.0124
+    },
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "Atlanta Hawks to win",
+     "game": "Charlotte Hornets @ Atlanta Hawks",
+     "start": "2026-12-26T20:30:00.000Z",
+     "p": 0.6288,
+     "ok_to": -190,
+     "book": "fanduel",
+     "price": -176,
+     "ev": -0.0139
+    },
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "Denver Nuggets to win",
+     "game": "Denver Nuggets @ Golden State Warriors",
+     "start": "2026-12-26T03:30:00.000Z",
+     "p": 0.5865,
+     "ok_to": -157,
+     "book": "fanduel",
+     "price": -154,
+     "ev": -0.0327
+    }
+   ],
    "props": []
   },
   "fanatics": {
@@ -53,11 +114,29 @@
     {
      "kind": "game",
      "lg": "NBA",
+     "pick": "Orlando Magic to win",
+     "game": "Toronto Raptors @ Orlando Magic",
+     "start": "2026-12-27T00:00:00.000Z",
+     "p": 0.5957,
+     "ok_to": -164
+    },
+    {
+     "kind": "game",
+     "lg": "NBA",
+     "pick": "Atlanta Hawks to win",
+     "game": "Charlotte Hornets @ Atlanta Hawks",
+     "start": "2026-12-26T20:30:00.000Z",
+     "p": 0.6288,
+     "ok_to": -190
+    },
+    {
+     "kind": "game",
+     "lg": "NBA",
      "pick": "Denver Nuggets to win",
      "game": "Denver Nuggets @ Golden State Warriors",
      "start": "2026-12-26T03:30:00.000Z",
-     "p": 0.5985,
-     "ok_to": -166
+     "p": 0.5865,
+     "ok_to": -157
     }
    ]
   }
