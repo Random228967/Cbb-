@@ -5,6 +5,7 @@ on:
     - cron: '7,37 * * * *'
   workflow_dispatch: {}
   push:
+    branches: [main]
     paths: ['auto/nbl_lines.mjs', '.github/workflows/nbl-lines.yml']
 permissions: { contents: write }
 concurrency: { group: nbl-lines, cancel-in-progress: false }
