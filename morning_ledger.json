@@ -4,12 +4,9 @@
  "picks": [],
  "credits": {},
  "today": {
-  "day": "20261225",
-  "checks": 3,
-  "numbers": 0,
-  "at": "2026-12-25T15:45:45.270Z",
-  "priced": 0,
-  "near": 0
+  "day": "20261226",
+  "checks": 0,
+  "numbers": null
  },
  "record": {
   "w": 0,
@@ -21,5 +18,5 @@
   "hi": null,
   "stop": false
  },
- "updated_at": "2026-12-25T15:45:45.270Z"
+ "updated_at": "2026-12-26T05:24:46.881Z"
 }
