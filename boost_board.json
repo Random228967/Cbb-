@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-26T00:10:25.988Z",
+ "updated_at": "2026-12-26T00:59:53.230Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -30,36 +30,13 @@
    "props": []
   },
   "fanduel": {
-   "games": [
-    {
-     "kind": "game",
-     "lg": "NFL",
-     "pick": "Seattle Seahawks to win",
-     "game": "Los Angeles Rams @ Seattle Seahawks",
-     "start": "2026-12-26T01:15:00.000Z",
-     "p": 0.6455,
-     "ok_to": -205,
-     "book": "fanduel",
-     "price": -200,
-     "ev": -0.0317
-    }
-   ],
+   "games": [],
    "props": []
   },
   "fanatics": {
    "games": [],
    "props": [],
-   "any": [
-    {
-     "kind": "game",
-     "lg": "NFL",
-     "pick": "Seattle Seahawks to win",
-     "game": "Los Angeles Rams @ Seattle Seahawks",
-     "start": "2026-12-26T01:15:00.000Z",
-     "p": 0.6455,
-     "ok_to": -205
-    }
-   ]
+   "any": []
   }
  }
 }
