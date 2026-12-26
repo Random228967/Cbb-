@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-26T22:01:26.558Z",
+ "updated_at": "2026-12-26T23:05:29.236Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4243,6 +4243,40 @@
      "name": "Fanatics",
      "price": 100,
      "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226275198%22%2C%22marketId%22%3A%22840630317%22%2C%22selectionId%22%3A%222062603704%22%7D%5D%7D"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 15
+  },
+  "fp|c93e7c4124dedbbbdae8c014f49b46ce|Morez Johnson Jr.|Under|11.5|player_points": {
+   "placed_at": "2026-12-26T23:05:27.668Z",
+   "updated_at": "2026-12-26T23:05:27.668Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "c93e7c4124dedbbbdae8c014f49b46ce",
+    "game": "Phoenix Suns @ Dallas Mavericks",
+    "commence_time": "2026-12-27T01:10:00Z",
+    "player": "Morez Johnson Jr.",
+    "team": "DAL",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 11.5,
+    "side": "Under",
+    "proj": 9,
+    "edge": 0.382,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -104,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400042498%232417000973_13L42648Q1-84747951Q20",
+     "edge": 0.383
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -104,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400042498%232417000973_13L42648Q1-84747951Q20"
     }
    },
    "stake_u": 0.5,
