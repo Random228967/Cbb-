@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import { execSync } from 'node:child_process';
 import { pushSend } from './push_lib.mjs';
 import { find, choose, clash, record, grade, J } from './morning.mjs';
+import { balance } from './credits.mjs';
 const F = 'night_ledger.json', FS = 'night_seen.json', env = process.env, STAKE = 15, NAME = { draftkings: 'DraftKings', fanduel: 'FanDuel' }, BOOKS = Object.keys(NAME), MIN = 60e3;
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } }, iso = (t) => new Date(t).toISOString();
 export const etp = (t) => Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(t)).map((x) => [x.type, x.value]));
@@ -22,8 +23,8 @@ export async function free(d) {
 export const FRESH = ['ev_ledger.json', 'ev_pin_ledger.json', 'argon_ledger.json', 'bet_checks.json', 'night_numbers.json', 'early_numbers.json', 'auto/notify.json'];
 export function pull() { if (env.TEST) return true; try { execSync('git fetch -q --depth 1 origin main', { timeout: 60000 }); for (const f of [...FRESH, /early\.mjs$/.test(process.argv[1] || '') ? 'night_ledger.json' : 'early_ledger.json']) try { execSync(`git checkout -q FETCH_HEAD -- ${f}`, { stdio: 'ignore' }); } catch (e) { /* file not there yet */ } return true; } catch (e) { console.log('refresh failed', String(e.message).slice(0, 100)); return false; } }
 export async function live(led, today, notify, cap = 6) {
-  const c = led.credits[today] || 0, left = Math.min(...[read('ev_ledger.json', {}).credits_left, led.credits_left].filter(Number.isFinite));
-  if (!env.ODDS_API_KEY) return { err: 'no key' }; if (notify.odds_api === 'off') return { err: 'Odds API is switched off' }; if (c >= cap) return { err: 'daily check limit reached' }; if (left <= 3010) return { err: 'credits are at the 3,000 floor' };
+  const c = led.credits[today] || 0;
+  if (!env.ODDS_API_KEY) return { err: 'no key' }; if (notify.odds_api === 'off') return { err: 'Odds API is switched off' }; if (c >= cap) return { err: 'daily check limit reached' }; const left = (await balance()) ?? Math.min(...[read('ev_ledger.json', {}).credits_left, led.credits_left].filter(Number.isFinite)); if (left <= 3010) return { err: 'credits are at the 3,000 floor' };
   try { led.credits[today] = c + 1; const r = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?apiKey=${encodeURIComponent(env.ODDS_API_KEY)}&markets=totals&bookmakers=${BOOKS.join(',')}&oddsFormat=american&includeLinks=true`, { signal: AbortSignal.timeout(25000) }); const rem = Number(r.headers.get('x-requests-remaining') ?? NaN); if (Number.isFinite(rem)) led.credits_left = rem; console.log('live check HTTP', r.status, 'credits left', rem); if (!r.ok) return { err: 'price check failed' };
     return { games: (await r.json()).map((g) => ({ home: g.home_team, away: g.away_team, t: g.commence_time, Q: (g.bookmakers || []).filter((b) => BOOKS.includes(b.key)).map((b) => { const m = (b.markets || []).find((x) => x.key === 'totals') || {}, o = (n) => (m.outcomes || []).find((x) => x.name === n) || {}, a = o('Over'), u = o('Under'); return { book: b.key, line: Number(a.point), over: a.price, under: u.point === a.point ? u.price : NaN, ol: a.link || m.link || b.link, ul: u.link || m.link || b.link }; }).filter((q) => Number.isFinite(q.line)) })) };
   } catch (e) { return { err: 'price check failed' }; }

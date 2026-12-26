@@ -4,6 +4,7 @@
 // one bet per game; never the other side of a bet already given or ticked, and no second bet on the same side; 15+ min before tip. STOP by itself once 30 graded bets have an average line value of 0 or less. Look at $30 at 100 graded bets.
 import fs from 'node:fs';
 import { pushSend } from './push_lib.mjs';
+import { balance } from './credits.mjs';
 const F = 'morning_ledger.json', read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } }, env = process.env;
 const NOW = env.NOW ? new Date(env.NOW).getTime() : Date.now(), iso = (t = NOW) => new Date(t).toISOString(), NOTIFY = read('auto/notify.json', {}), DRY = !!env.DRY;
 const etp = (t) => Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(t)).map((x) => [x.type, x.value]));
@@ -37,8 +38,8 @@ async function free() {   // free feed: DraftKings and FanDuel totals now
     return { home: T[g.home_team_id], away: T[g.away_team_id], t: g.start_time, Q }; });
 }
 async function live(led) {   // Odds API: one call covers every game
-  const c = led.credits[day] || 0, left = read('ev_ledger.json', {}).credits_left;
-  if (!env.ODDS_API_KEY) return { err: 'no key' }; if (NOTIFY.odds_api === 'off') return { err: 'Odds API is switched off' }; if (c >= 4) return { err: 'daily check limit reached' }; if (Number.isFinite(left) && left <= 3010) return { err: 'credits are at the 3,000 floor' };
+  const c = led.credits[day] || 0;
+  if (!env.ODDS_API_KEY) return { err: 'no key' }; if (NOTIFY.odds_api === 'off') return { err: 'Odds API is switched off' }; if (c >= 4) return { err: 'daily check limit reached' }; const left = (await balance()) ?? read('ev_ledger.json', {}).credits_left; if (Number.isFinite(left) && left <= 3010) return { err: 'credits are at the 3,000 floor' };
   try { const r = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?apiKey=${encodeURIComponent(env.ODDS_API_KEY)}&markets=totals&bookmakers=${BOOKS.join(',')}&oddsFormat=american&includeLinks=true`, { signal: AbortSignal.timeout(25000) }); led.credits[day] = c + 1; console.log('live check HTTP', r.status, 'credits left', r.headers.get('x-requests-remaining')); if (!r.ok) return { err: 'price check failed' };
     return { games: (await r.json()).map((g) => ({ home: g.home_team, away: g.away_team, t: g.commence_time, Q: (g.bookmakers || []).filter((b) => BOOKS.includes(b.key)).map((b) => { const m = (b.markets || []).find((x) => x.key === 'totals') || {}, o = (n) => (m.outcomes || []).find((x) => x.name === n) || {}, a = o('Over'), u = o('Under'); return { book: b.key, line: Number(a.point), over: a.price, under: u.point === a.point ? u.price : NaN, ol: a.link || m.link || b.link, ul: u.link || m.link || b.link }; }).filter((q) => Number.isFinite(q.line)) })) };
   } catch (e) { return { err: 'price check failed' }; }

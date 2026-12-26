@@ -6,10 +6,11 @@
 //   against the market's fair price ~15 min later (same line). DEAD if after 20 events the mean R3 ev15 is <= +1%. Proposed as a live test only if
 //   the by-event 90% interval is above 0 at 20+ events. MODE=scan one pass (the workflow loops every 60 s) | MODE=grade ESPN box scores.
 import { ODDS_API_KEY, oddsOff } from './odds_switch.mjs';
+import { balance } from './credits.mjs';
 import fs from 'node:fs'; import { execFileSync } from 'node:child_process';
 const env = process.env, MODE = env.MODE || 'scan', OAK = ODDS_API_KEY, FPK = env.FANTASYPROS_API_KEY, FILE = 'inj_ledger.json', ST = env.ST || '/tmp/inj_state.json';
 if (oddsOff && MODE !== 'grade') { console.log('Odds API switched off (auto/notify.json odds_api): nothing fetched'); process.exit(0); }
-const DAY_CAP = Number(env.INJ_DAY_CAP ?? 9)   /* Dec 22: 18 -> 9, credit budget */, FLOOR = 3000, MIN_MIN = 24, MATE_MIN = 18, MINE = ['draftkings', 'fanduel', 'fanatics'], BOOKS = [...MINE, 'betmgm', 'williamhill_us', 'betrivers', 'espnbet'];
+const DAY_CAP = Number(env.INJ_DAY_CAP ?? (Date.now() < Date.parse('2027-01-01T05:00:00Z') ? 0 : 9))   /* Dec 26: 0 until the Jan 1 reset, so the last credits go to real bets; back to 9 by itself */   /* Dec 22: 18 -> 9, credit budget */, FLOOR = 3000, MIN_MIN = 24, MATE_MIN = 18, MINE = ['draftkings', 'fanduel', 'fanatics'], BOOKS = [...MINE, 'betmgm', 'williamhill_us', 'betrivers', 'espnbet'];
 const MK = { player_points: 'PTS', player_rebounds: 'REB', player_assists: 'AST' };
 const TEAM = { ATL: 'Hawks', BOS: 'Celtics', BKN: 'Nets', BRK: 'Nets', CHA: 'Hornets', CHO: 'Hornets', CHI: 'Bulls', CLE: 'Cavaliers', DAL: 'Mavericks', DEN: 'Nuggets', DET: 'Pistons', GSW: 'Warriors', GS: 'Warriors', HOU: 'Rockets', IND: 'Pacers', LAC: 'Clippers', LAL: 'Lakers', MEM: 'Grizzlies', MIA: 'Heat', MIL: 'Bucks', MIN: 'Timberwolves', NOP: 'Pelicans', NOR: 'Pelicans', NO: 'Pelicans', NYK: 'Knicks', NY: 'Knicks', OKC: 'Thunder', ORL: 'Magic', PHI: '76ers', PHX: 'Suns', PHO: 'Suns', POR: 'Blazers', SAC: 'Kings', SAS: 'Spurs', SA: 'Spurs', TOR: 'Raptors', UTA: 'Jazz', UTH: 'Jazz', WAS: 'Wizards' };
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } };
@@ -78,6 +79,7 @@ async function scan() {
   for (const [k, x] of fresh) console.log(`newly out: ${x.name} (${x.src}) proj ${st.mins[k]?.m ?? '?'} min`);
   if (want.length) {
     const { j: evs } = await J(`https://api.the-odds-api.com/v4/sports/basketball_nba/events?apiKey=${OAK}`);   // free
+    const bal = await balance(); if (bal != null) led.credits_left = bal;
     for (const [k, x] of want) {
       const nick = TEAM[st.mins[k].t], g = (evs || []).find((e) => nick && (e.home_team.endsWith(nick) || e.away_team.endsWith(nick)) && new Date(e.commence_time) - Date.now() > 10 * 60e3 && new Date(e.commence_time) - Date.now() < 12 * 3600e3); if (!g) continue;
       if (led.events.some((v) => v.game_id === g.id && Date.now() - new Date(v.t0) < 30 * 60e3) || (led.credits_left != null && led.credits_left < FLOOR)) continue;

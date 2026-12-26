@@ -7,6 +7,7 @@
 // Writes ev_ledger.json only (never ledger.json). Each pick: one per game-market-side, at the best of the user's books.
 import fs from 'node:fs';
 import { pushSend } from './push_lib.mjs';   // Dec 20: app web-push alongside ntfy
+import { balance } from './credits.mjs';
 
 const env = process.env;
 const REPO = env.GITHUB_REPOSITORY, TOKEN = env.GITHUB_TOKEN, BRANCH = env.GITHUB_REF_NAME || 'main';
@@ -590,7 +591,8 @@ if (NOTIFY.odds_api === 'off') console.log('Odds API switched off: no live check
 // Live checks are the only thing that turns a pick into a bet, so they get the Odds API budget: spread what's left evenly over the rest of the month.
 const CREDIT_FLOOR = 3000;   // Dec 21 fix: was 40; the user's standing rule is never below 3,000 credits left
 const linkLog0 = file.data.link_calls || {}, etDay0 = ymd(etNow());
-const lastLeft = Number(file.data.credits_left);
+const liveLeft = ODDS_KEY && !DRY ? await balance() : null;   // Dec 26 fix: real balance (free read). The saved number only moved on this job's own paid calls: 3,787 saved, 3,576 real
+const lastLeft = liveLeft ?? Number(file.data.credits_left);
 const daysLeft = (() => { const d = etNow(); return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate() - d.getDate() + 1; })();
 // cap = what today already used + an even share of what's left (credits_left is read after today's earlier calls).
 const LINK_CAP = env.LINK_CAP ? Number(env.LINK_CAP) : (Number.isFinite(lastLeft) ? Math.max(4, Math.min(150, Math.floor((lastLeft + (linkLog0[etDay0] || 0) - CREDIT_FLOOR) / daysLeft / 3))) : 12);
@@ -599,7 +601,6 @@ const OA_SPORT = { EPL: 'soccer_epl', NCAAB: 'basketball_ncaab', NBA: 'basketbal
 const OA_MK = { m: 'h2h', s: 'spreads', t: 'totals', x: 'h2h' };
 const linkLog = file.data.link_calls || {};
 const remOf = (r) => { const h = r.headers.get('x-requests-remaining'); return h == null || h === '' ? NaN : Number(h); };
-if (ODDS_KEY && !DRY && creditsLeft != null && creditsLeft < CREDIT_FLOOR) try { const r = await fetch(`https://api.the-odds-api.com/v4/sports/?apiKey=${encodeURIComponent(ODDS_KEY)}`); const v = remOf(r); if (r.ok && Number.isFinite(v)) creditsLeft = v; } catch (e) { /* keep the stored number */ }
 const etDay = ymd(etNow());
 const keyOf2 = (id) => id.replace(/^evp?_/, '');
 // ---------- BET picks: the ones worth real money (backtest Dec 10, 2026: 5%+ edge at early prices beat the close 61% of the time) ----------
