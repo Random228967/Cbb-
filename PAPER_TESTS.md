@@ -1,6 +1,6 @@
 # Paper tests
 
-Updates itself. Last update 2026-12-26T11:11Z. No test here places a bet. Contest ideas are private and not listed.
+Updates itself. Last update 2026-12-26T17:11Z. No test here places a bet. Contest ideas are private and not listed.
 
 ## Running
 
@@ -14,7 +14,7 @@ Updates itself. Last update 2026-12-26T11:11Z. No test here places a bet. Contes
 - **MEAC ratings, first version** (since Dec 21): Older MEAC number from scores only. No results yet. 0 of 100 graded.
 - **Men's college spreads** (since Dec 20): Same price rule as totals, no bets. 29-38.
 - **Alternate lines** (since Dec): Whether another line at the same book is a better price on our picks. 11 picks checked.
-- **NBA opening totals** (since Dec 23): College totals method on NBA first lines. Past test: 133-115, no proven edge. No results yet. Saw 0 of 15 games open. 0 of 100 graded.
+- **NBA opening totals** (since Dec 23): College totals method on NBA first lines. Past test: 133-115, no proven edge. No results yet. Saw 0 of 20 games open. 0 of 100 graded.
 - **NBA teammate props after an injury** (since Dec): Props right after a rotation player is ruled out. 6 of 20 injuries; props 13-18.
 - **Off-market NBA props** (since Dec): Props priced far from the other books (8%+ edge). 1-2. 3 of 100 graded.
 - **Caesars and BetRivers prices** (since Dec): Would our rule find better prices there. 114-137.

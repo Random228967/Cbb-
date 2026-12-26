@@ -1,6 +1,6 @@
 {
  "schema": "paper_tests_v1",
- "updated_at": "2026-12-26T11:11Z",
+ "updated_at": "2026-12-26T17:11Z",
  "groups": [
   {
    "title": "Running",
@@ -88,7 +88,7 @@
     {
      "name": "NBA opening totals",
      "what": "College totals method on NBA first lines. Past test: 133-115, no proven edge",
-     "now": "No results yet. Saw 0 of 15 games open",
+     "now": "No results yet. Saw 0 of 20 games open",
      "since": "Dec 23",
      "n": 0,
      "need": 100
