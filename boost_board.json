@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-26T16:06:34.240Z",
+ "updated_at": "2026-12-26T16:41:56.107Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -33,11 +33,11 @@
      "pick": "Washington Capitals to win",
      "game": "Columbus Blue Jackets @ Washington Capitals",
      "start": "2026-12-27T01:00:00.000Z",
-     "p": 0.6455,
-     "ok_to": -205,
+     "p": 0.6471,
+     "ok_to": -207,
      "book": "draftkings",
      "price": -192,
-     "ev": -0.0183
+     "ev": -0.0158
     },
     {
      "kind": "game",
@@ -62,23 +62,23 @@
      "pick": "Detroit Pistons to win",
      "game": "Detroit Pistons @ Chicago Bulls",
      "start": "2026-12-27T01:00:00.000Z",
-     "p": 0.6319,
-     "ok_to": -193,
+     "p": 0.6311,
+     "ok_to": -192,
      "book": "fanduel",
-     "price": -176,
-     "ev": -0.009
+     "price": -186,
+     "ev": -0.0297
     },
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "Orlando Magic to win",
-     "game": "Toronto Raptors @ Orlando Magic",
+     "lg": "NHL",
+     "pick": "New Jersey Devils to win",
+     "game": "New Jersey Devils @ Buffalo Sabres",
      "start": "2026-12-27T00:00:00.000Z",
-     "p": 0.6018,
-     "ok_to": -168,
+     "p": 0.5605,
+     "ok_to": -140,
      "book": "fanduel",
-     "price": -164,
-     "ev": -0.0312
+     "price": -140,
+     "ev": -0.0391
     }
    ],
    "props": []
@@ -89,30 +89,30 @@
    "any": [
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "Detroit Pistons to win",
-     "game": "Detroit Pistons @ Chicago Bulls",
-     "start": "2026-12-27T01:00:00.000Z",
-     "p": 0.6319,
-     "ok_to": -193
-    },
-    {
-     "kind": "game",
      "lg": "NHL",
      "pick": "Washington Capitals to win",
      "game": "Columbus Blue Jackets @ Washington Capitals",
      "start": "2026-12-27T01:00:00.000Z",
-     "p": 0.6455,
-     "ok_to": -205
+     "p": 0.6471,
+     "ok_to": -207
     },
     {
      "kind": "game",
      "lg": "NBA",
-     "pick": "Orlando Magic to win",
-     "game": "Toronto Raptors @ Orlando Magic",
-     "start": "2026-12-27T00:00:00.000Z",
-     "p": 0.6018,
-     "ok_to": -168
+     "pick": "Detroit Pistons to win",
+     "game": "Detroit Pistons @ Chicago Bulls",
+     "start": "2026-12-27T01:00:00.000Z",
+     "p": 0.6311,
+     "ok_to": -192
+    },
+    {
+     "kind": "game",
+     "lg": "NHL",
+     "pick": "Vegas Golden Knights to win",
+     "game": "Vegas Golden Knights @ San Jose Sharks",
+     "start": "2026-12-27T03:00:00.000Z",
+     "p": 0.6039,
+     "ok_to": -170
     }
    ]
   }
