@@ -1,0 +1,5 @@
+You are helping a careful sports-betting researcher (US, pre-game only, DraftKings / FanDuel / Fanatics). Use web search. Answer in under 450 words, plain text, with the source URL after every factual claim. Say "no source found" rather than guess.
+1. NBA player props: is there published evidence (2024-2026, 1,000+ bets, dated) that points props are easier or harder to beat than assists, rebounds or threes, measured against the closing price and not only by win rate?
+2. College basketball referee crews: where are crews published for free BEFORE tip-off (men or women), how many hours before, and do the site terms allow automated reading? Is there any out-of-sample test showing crew foul rates beat the closing total?
+3. Name up to two free public forecasting projects for college basketball or the NBA in the 2026-27 season that publish dated predictions before games AND their error against the closing line. Exclude: ncaawbb (inspectorgad), CBB-model (bviolino93), CBB-predictor (coreyw7), model-aggregator (agileai).
+4. The strongest reason that a rule "bet points props only, because they won 61% of 82 bets while the other prop types lost" would fail in the future.
