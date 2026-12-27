@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T01:43:57.622Z",
+ "updated_at": "2026-12-27T12:49:45.457Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4371,6 +4371,40 @@
    "game": "Grizzlies @ Clippers, tonight 10:40 PM",
    "stake": "$15",
    "bonus_id": "dksgp30b-1226"
+  },
+  "fp|1d08c42d1c7e9e05aa7999caa59e843d|Aday Mara|Under|16.5|player_points": {
+   "placed_at": "2026-12-27T12:49:44.035Z",
+   "updated_at": "2026-12-27T12:49:44.035Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "1d08c42d1c7e9e05aa7999caa59e843d",
+    "game": "Oklahoma City Thunder @ Houston Rockets",
+    "commence_time": "2026-12-27T20:40:00Z",
+    "player": "Aday Mara",
+    "team": "OKC",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 16.5,
+    "side": "Under",
+    "proj": 11,
+    "edge": 0.694,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -102,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637066817&selectionId=91219508",
+     "edge": 0.693
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -102,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637066817&selectionId=91219508"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 15
   }
  }
 }
