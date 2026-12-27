@@ -32,12 +32,12 @@
  "credits": {},
  "today": {
   "day": "20261227",
-  "looks": 17,
-  "openers": 2,
+  "looks": 21,
+  "openers": 4,
   "checks": 0,
   "numbers": 149,
-  "at": "2026-12-27T14:10:39.108Z",
-  "lines": 6,
+  "at": "2026-12-27T14:42:39.309Z",
+  "lines": 8,
   "tries": {}
  },
  "record": {
@@ -50,5 +50,5 @@
   "hi": null,
   "stop": false
  },
- "updated_at": "2026-12-27T14:10:42.014Z"
+ "updated_at": "2026-12-27T14:42:41.858Z"
 }
