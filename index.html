@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.33.1">
+<html lang="en" data-build="v10.33.2">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.33.1</title>
+  <title>CBB Deep Edge Engine — Build v10.33.2</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -425,7 +425,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.33.1';
+      var BUILD_VERSION = 'v10.33.2';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -2185,7 +2185,7 @@
         var key = nuTotKey(p), nt = /_[ne]$/.test(p.id), er = /_e$/.test(p.id), ck = CK[key] || {}, st = new Date(p.commence_time).getTime() <= now, late = !st && nuTotLate(p);
         nuCheckInfo[key] = { selection: p.selection, book: p.book, price: Number(p.price), line: p.line, league: 'NCAAB', matchup: p.matchup, commence_time: p.commence_time, pick_id: p.id, stake_usd: Number(p.stake) };
         var tag = p.status === 'WIN' ? 'WON' : p.status === 'LOSS' ? 'LOST' : p.status === 'PUSH' ? 'PUSH' : p.status === 'VOID' ? 'VOID' : !p.bet ? 'NO BET' : st ? 'STARTED' : late ? 'TOO LATE' : 'BET';
-        return '<article class="nu-card" style="margin:0 0 12px"><div class="nu-meta"><span>' + (lead ? esc(lead) + ' · ' : '') + esc(lead && new Date(p.commence_time).getTime() - now > 6 * 864e5 ? nuFpWhen(p.commence_time) : etTime(p.commence_time) + ' ET') + '</span><span class="nu-tag ' + (tag === 'BET' || tag === 'WON' ? 'bet' : 'lean') + '">' + tag + '</span></div><div class="nu-pick">' + esc(p.selection) + ' <span style="font-weight:600;font-size:18px;color:#9AA4B2">' + fmtOdds(p.price) + '</span></div><div class="nu-game">' + esc(p.matchup) + (er ? ' · found early' : nt ? ' · found the day before' : '') + '</div>' +
+        return '<article class="nu-card' + (p.status === 'OPEN' && (ck.placed_at || ck.missing_at) ? ' nu-checked' : '') + '" style="margin:0 0 12px"><div class="nu-meta"><span>' + (lead ? esc(lead) + ' · ' : '') + esc(lead && new Date(p.commence_time).getTime() - now > 6 * 864e5 ? nuFpWhen(p.commence_time) : etTime(p.commence_time) + ' ET') + '</span><span class="nu-tag ' + (tag === 'BET' || tag === 'WON' ? 'bet' : 'lean') + '">' + tag + '</span></div><div class="nu-pick">' + esc(p.selection) + ' <span style="font-weight:600;font-size:18px;color:#9AA4B2">' + fmtOdds(p.price) + '</span></div><div class="nu-game">' + esc(p.matchup) + (er ? ' · found early' : nt ? ' · found the day before' : '') + '</div>' +
           '<table style="width:100%;border-collapse:collapse;font-size:15px;margin-top:8px">' + (p.bet ? row('Stake', '<b>' + nuMoney(Number(p.stake)) + '</b>') : '') + row('Book', esc(p.book_name)) + row('Play', '<b>' + esc(nuMorningLimit(p)) + '</b>') + (p.close != null ? row('Closing total', esc(p.close)) : '') + (p.score ? row('Final', esc(p.score)) : '') + '</table>' +
           (p.block ? warn(esc(p.block) + '.') : '') + (p.alert_failed ? warn('The alert for this pick did not reach your phone.') : '') + (late && p.bet && p.status === 'OPEN' ? warn('These bets only tested well through the morning. Skip it if you have not bet it yet.') : '') +
           (p.status === 'OPEN' ? '<div style="margin-top:6px;' + sub + '">' + (p.note ? esc(p.note) : nt ? 'Injury news was not checked for this game.' : 'No injury note for this game.') + ' Only regulars who missed the last game are counted (' + (Number(p.missing) || 0) + ' here); ' + (nt ? 'news since then' : 'same-day news') + ' is not.</div>' : '') +
