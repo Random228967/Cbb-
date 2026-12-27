@@ -1,0 +1,23 @@
+# One-tap bet logger (user request, Dec 27 2026): his iPhone Shortcut sends the text of a sportsbook screen here. Rules are at the top of auto/bet_text.mjs.
+# The text must never be used as ${{ inputs.text }} in a step: GitHub would print it in the public log. No concurrency group: GitHub would drop a tap when three come close together.
+name: Log a bet
+on:
+  workflow_dispatch:
+    inputs:
+      text: { description: 'Text of the screen (sent by the Shortcut)', required: true }
+permissions: { contents: write }
+defaults: { run: { shell: 'node /home/runner/work/_temp/quiet.mjs {0}' } }   # locked logs (auto/quiet.mjs)
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: ./.github/actions/unlock
+        with: { key: "${{ secrets.APP_KEY }}" }
+      - run: npm install --no-save web-push@3 --silent || echo "web-push install failed (app alerts off)"
+      - env: { ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}", GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "bet logger" && git config user.email "actions@users.noreply.github.com"
+          node auto/log_bet.mjs
