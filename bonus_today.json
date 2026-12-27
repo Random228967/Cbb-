@@ -1,9 +1,40 @@
 {
  "day": "2026-12-27",
  "until": "2026-12-27",
- "note": "Turn the boost on before placing. No boost, no bet. FanDuel NBA prices checked about 3:10 PM ET Dec 27.",
+ "note": "Turn the boost on before placing. No boost, no bet.",
  "footer": "Your FanDuel 25% boost is used.",
  "tokens": [
+  {
+   "id": "fdnfl25-1227",
+   "status": "open",
+   "type": "parlay",
+   "game": "Three NFL games, first kickoff 4:05 PM",
+   "why": "",
+   "steps": [],
+   "order": -3,
+   "title": "FanDuel 25% NFL Parlay Boost ($10 max): bet before 4:00 PM",
+   "stake": "$10",
+   "rule": "One regular 3-leg parlay. Take +120 or longer before the boost.",
+   "legs": [
+    {
+     "text": "Tennessee Titans +11.5",
+     "price": "-460",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636148217&selectionId=12246863"
+    },
+    {
+     "text": "49ers-Chiefs Under 59.5",
+     "price": "-520",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636148552&selectionId=12197190"
+    },
+    {
+     "text": "Jacksonville Jaguars to win",
+     "price": "-180",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634228820&selectionId=50207"
+    }
+   ],
+   "est_odds": "about +126, about +158 boosted",
+   "win": "about 42%"
+  },
   {
    "id": "fdnba30-1227",
    "status": "open",
