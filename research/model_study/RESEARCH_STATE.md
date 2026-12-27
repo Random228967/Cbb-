@@ -10,6 +10,10 @@ CHECK NEXT RUN: 'credits left' line in a daytime scanner/Totals log is the real 
 BLOCKED: scheduled runs get 403 on Random228967/deep-edge-research, so NO contest and NO Sunday GitHub sweep (due Dec 27) until he recreates the scheduled task from a new chat
 with BOTH repos added. Do not retry add_repo in a run; do not run the contest in public.
 
+## NBA PROJECTION CONTEST: DONE (his request, run in chat Dec 26 evening; do not redo)
+- Free sources vs FantasyPros, 3 rounds. Best combined projection misses ~3% less than FantasyPros on held-out games; it does NOT beat the market price (log loss 0.6872 vs 0.6864, 5,491 props). FantasyPros 0.7143.
+- Details, rules and code are private (deep-edge-research, projections/RULE.md). Summary is in Betting Lab claude/lessons_learned.md. No live change. Any daily paper test waits on his yes.
+
 ## RULES CHANGED Dec 23 (user, via the 7:32 AM one-off run note)
 - EVIDENCE BAR for going live = 100 graded picks (was 200), still with better out-of-sample log loss or Brier score, positive average CLV, and his yes.
   (Pre-registered study sizes, e.g. the 200-prop judge test in thread 9b, are separate study designs and are unchanged.)
