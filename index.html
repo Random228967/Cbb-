@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.33.3">
+<html lang="en" data-build="v10.33.4">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.33.3</title>
+  <title>CBB Deep Edge Engine — Build v10.33.4</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -349,7 +349,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.33.3</span>
+        <span class="badge-build" id="buildBadge">v10.33.4</span>
       </div>
     </div>
   </header>
@@ -425,7 +425,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.33.3';
+      var BUILD_VERSION = 'v10.33.4';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1200,13 +1200,17 @@
         var out = []; sent.forEach(function (t) { if (out.length && t - out[out.length - 1] < 5 * 60e3) return; if (!(L.list || []).some(function (x) { var d = new Date(x.at).getTime() - t; return d > -5 * 60e3 && d < 12 * 60e3; })) out.push(t); });
         return out;
       }
+      // v10.33.4: tapping the "never reached this phone" line hides it for those alerts, on this phone. A newer missed alert still shows.
+      function nuLostSeen() { if (!nuLostSeen.mem) { try { nuLostSeen.mem = JSON.parse(localStorage.getItem('nu_lost_seen') || '[]'); } catch (e) {} if (!Array.isArray(nuLostSeen.mem)) nuLostSeen.mem = []; } return nuLostSeen.mem; }
+      function nuLostNew() { var s = nuLostSeen(); return nuAlertsLost().filter(function (t) { return !s.some(function (x) { return Math.abs(x - t) < 5 * 60e3; }); }); }
+      function nuLostHide(ts) { nuLostSeen.mem = nuLostSeen().filter(function (t) { return t > Date.now() - 864e5; }).concat(ts); try { localStorage.setItem('nu_lost_seen', JSON.stringify(nuLostSeen.mem)); } catch (e) {} nuNotice(); }
       function nuNotice() {
         var el = $('nuNote'); if (!el) return; var out = [], now = Date.now();
         var lost = nuList.filter(function (x) { return x.alertFailed && !x.started; });
         if (lost.length) out.push('<b>' + lost.length + ' bet alert' + (lost.length > 1 ? 's' : '') + ' did not reach your phone:</b> ' + esc(lost.map(function (x) { return x.pick; }).join(', ')) + '. The bets are below. Turn alerts back on in Settings.');
         var fe = state.nuFp && state.nuFp.alert_error; if (fe && now - new Date(fe.at).getTime() < 12 * 3600e3) out.push('<b>A prop alert did not reach your phone</b> at ' + esc(nuFpEtClock(fe.at)) + '. Check the FP tab, and turn alerts back on in Settings.');
         var fg = state.nuFp && new Date(state.nuFp.generated_at).getTime(), fm = nuEtMin(); if (fg > 0 && now - fg > 7 * 3600e3 && fm >= 14 * 60 && fm < 23 * 60) out.push('<b>Props have not updated for ' + Math.round((now - fg) / 3600e3) + ' hours.</b> Do not bet from the FP tab until it refreshes.');
-        var lostA = nuAlertsLost(); if (lostA.length) out.push('<b>' + (lostA.length === 1 ? 'An alert' : lostA.length + ' alerts') + ' never reached this phone</b> (sent ' + esc(lostA.slice(-3).map(function (t) { return nuFpEtClock(new Date(t).toISOString()); }).join(', ')) + '). Every bet still open is listed below.');
+        var lostA = nuLostNew(); if (lostA.length) out.push('<button type="button" id="nuLostX" style="display:block;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer"><b>' + (lostA.length === 1 ? 'An alert' : lostA.length + ' alerts') + ' never reached this phone</b> (sent ' + esc(lostA.slice(-3).map(function (t) { return nuFpEtClock(new Date(t).toISOString()); }).join(', ')) + '). Every bet still open is listed below. <u>Tap to dismiss</u></button>');
         if (window.nuPushProblem) out.push('<b>App alerts are off on this phone.</b> ' + esc(window.nuPushProblem));
         if (nuAuthBad && S.githubPat) out.push('<b>Your GitHub token was refused</b> (expired or removed). Picks still load, up to 5 minutes late, but checkmarks and Scan now will not work until you add a new one in Settings.');
         if (nuLoadEv.okAt && now - nuLoadEv.okAt > 10 * 60e3) out.push('<b>Prices on screen are ' + Math.round((now - nuLoadEv.okAt) / 60000) + ' minutes old.</b> The app cannot reach GitHub. Do not bet from these numbers.');
@@ -1215,6 +1219,7 @@
         ((state.nuHealth && state.nuHealth.problems) || []).forEach(function (p) { if (['scanner', 'alert_Picks', 'alert_props', 'props'].indexOf(p.id) < 0 && now - new Date(p.since).getTime() < 7 * 864e5) out.push('<b>App check:</b> ' + esc(p.text)); });   // v10.28 watchdog; the four left out have their own live message above
         if (nuPushChecks.err && nuIsDirty()) out.push('Your last checkmark is saved on this phone but not on GitHub yet. It retries by itself.');
         var h = out.map(function (t) { return '<div style="margin:2px 0">' + t + '</div>'; }).join(''); nuHTML(el, h); el.style.display = h ? 'block' : 'none';
+        var lx = $('nuLostX'); if (lx) lx.onclick = function () { nuLostHide(lostA); };
       }
       // v10.18: redraw only when something changed, keep opened sections open, and never redraw under an open dropdown.
       function nuHTML(el, html) {
