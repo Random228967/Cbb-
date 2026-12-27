@@ -1,6 +1,6 @@
 {
  "schema": "paper_tests_v1",
- "updated_at": "2026-12-27T03:27Z",
+ "updated_at": "2026-12-27T11:17Z",
  "groups": [
   {
    "title": "Running",
@@ -97,8 +97,8 @@
      "name": "NBA props, 4% price limit",
      "what": "Props the live 3% limit blocks, up to 4% worse than fair. No bets. Past test of these: 137-122 but 2.9% worse than the close, failed",
      "since": "Dec 26",
-     "now": "No results yet. 2 open",
-     "n": 0,
+     "now": "0-2, -2.0 units, 6.5% worse than the last price seen",
+     "n": 2,
      "need": 100
     },
     {
@@ -112,9 +112,9 @@
     {
      "name": "Off-market NBA props",
      "what": "Props priced far from the other books (8%+ edge)",
-     "now": "1-2",
+     "now": "1-3",
      "since": "Dec",
-     "n": 3,
+     "n": 4,
      "need": 100
     },
     {
@@ -165,17 +165,17 @@
     {
      "name": "NBA props, new injury rule",
      "what": "Props the old injury rule would have held, half stake",
-     "now": "1-0",
+     "now": "2-1",
      "since": "Dec 25",
-     "n": 1,
+     "n": 3,
      "need": 100
     },
     {
      "name": "NBA props, 3% price limit",
      "what": "Live bets the old 2% limit would have blocked, half stake. Failed its past test, live at your request",
-     "now": "No results yet",
+     "now": "1-1",
      "since": "Dec 26",
-     "n": 0,
+     "n": 2,
      "need": 100
     },
     {
