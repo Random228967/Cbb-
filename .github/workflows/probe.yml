@@ -11,6 +11,7 @@ on:
       args:
         description: arguments for the script (e.g. gemini.mjs prompt file + 'search')
         default: ''
+defaults: { run: { shell: 'node /home/runner/work/_temp/quiet.mjs {0}' } }   # locked logs (auto/quiet.mjs)
 jobs:
   probe:
     runs-on: ubuntu-latest

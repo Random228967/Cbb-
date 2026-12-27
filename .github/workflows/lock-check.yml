@@ -26,3 +26,25 @@ jobs:
           git config user.name lock-test && git config user.email actions@users.noreply.github.com; mkdir -p locktest; F=locktest/job${{ matrix.n }}.json; date +%s > /tmp/v
           for i in $(seq 1 10); do git fetch -q origin lock-test && git reset -q --hard origin/lock-test; mkdir -p locktest; echo "{\"job\":${{ matrix.n }},\"at\":$(cat /tmp/v)}" > $F; git add $F; git commit -q -m "lock test save [skip ci]" && git push -q origin HEAD:lock-test && ok=1 && break; sleep $((RANDOM % 5 + 1)); done
           [ "$ok" = 1 ]; git cat-file blob HEAD:$F | head -c 8; echo " in git"; git reset -q --hard HEAD; grep -q '"job":${{ matrix.n }}' $F && echo "read back: yes"
+  logs:   # job logs through auto/quiet.mjs: a made-up pick must not be readable, and a failing step must still fail
+    needs: have
+    runs-on: ubuntu-latest
+    defaults: { run: { shell: 'node /home/runner/work/_temp/quiet.mjs {0}' } }
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: lock-test }
+      - uses: ./.github/actions/unlock
+        with: { key: "${{ secrets.APP_KEY }}" }
+      - run: P=PICK; echo "MADEUP-$P Over 141.5"; node -e 'JSON.parse("MADEUP-"+"CRASH")' || true; echo "out=works" >> "$GITHUB_OUTPUT"
+        id: a
+      - id: bad
+        continue-on-error: true
+        run: false; echo "should not get here"
+      - if: steps.bad.outcome != 'failure' || steps.a.outputs.out != 'works'
+        run: exit 1
+  handoff:   # the chat key reply, with a throwaway password (never APP_KEY)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: lock-test }
+      - run: APP_KEY="throwaway password for the test" node auto/lock.mjs wrap "$(cat locktest/pub.txt)"

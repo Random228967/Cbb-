@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+defaults: { run: { shell: 'node /home/runner/work/_temp/quiet.mjs {0}' } }   # locked logs (auto/quiet.mjs)
 jobs:
   push:
     runs-on: ubuntu-latest

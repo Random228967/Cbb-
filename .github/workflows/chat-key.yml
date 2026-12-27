@@ -1,0 +1,19 @@
+# Lets one of the user's own chats open the locked files (auto/chat_unlock.sh). The chat sends a one-time public key; this prints the file key encrypted to it.
+# Only that chat can open the reply. Only people who can write to this repo can start this job. The password itself is never printed.
+name: Chat key
+run-name: chat key ${{ inputs.id }}
+on:
+  workflow_dispatch:
+    inputs:
+      id: { description: 'Request id', required: true }
+      pub: { description: 'One-time public key', required: true }
+permissions: { contents: read }
+jobs:
+  key:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - env: { APP_KEY: "${{ secrets.APP_KEY }}", PUB: "${{ inputs.pub }}" }
+        run: node auto/lock.mjs wrap "$PUB"

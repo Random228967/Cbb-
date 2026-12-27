@@ -14,6 +14,7 @@ on:
 permissions:
   contents: write
 concurrency: { group: alt-test, cancel-in-progress: false }
+defaults: { run: { shell: 'node /home/runner/work/_temp/quiet.mjs {0}' } }   # locked logs (auto/quiet.mjs)
 jobs:
   run:
     runs-on: ubuntu-latest
