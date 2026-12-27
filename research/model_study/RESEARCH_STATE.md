@@ -29,6 +29,7 @@ with BOTH repos added. Do not retry add_repo in a run; do not run the contest in
 
 ## CREDITS
 - odds_api switch: auto/notify.json "on" (user turned it back on Dec 22). "off" = no job spends credits.
+- LIMIT LOWERED (user yes, Dec 27): scanner and Totals bets may spend down to 2,500, props and boosts to 2,600, through Dec 31; 3,000 again by itself on Jan 1 (auto/credits.mjs). Paper tests and RESEARCH still stop at 3,000. Boost checks: about 40 credits a day at most.
 - RESET = 1st OF EVERY MONTH. 3,426 left Dec 27 08:45 UTC (free read). ~150 used the day before (NBA props 117). Max ~93/day to end above 3,000 on Jan 1; new prop games stop near 3,200, floor possible ~Dec 30-31; at the floor ALL live checks stop, Totals half bets too.
   Trust the watchdog log or nbl_lines.json 'remaining', not ev_ledger.credits_left.
 - Research budget (user, Dec 23): <= 15/run through Dec 31; from Jan 1 <= 100/run, <= 200 on Sundays. Kill-checks first. Spend 0 if the projection ends < 3,000.

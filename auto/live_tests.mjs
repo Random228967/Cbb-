@@ -7,6 +7,7 @@
 //               team's starter 50%+: back the other team's moneyline at DraftKings. Backtest: +8.6% ROI, n=1,297 (with caveats).
 // MODE=scan logs new picks into live_tests_ledger.json; MODE=grade grades finished games from ESPN and records the DraftKings close.
 import fs from 'node:fs';
+import { BET_FLOOR } from './credits.mjs';
 import { pushSend } from './push_lib.mjs';   // Dec 21 fix: alerts go through the app like every other alert (ntfy was turned off Dec 20)
 const MODE = process.env.MODE || 'scan', FILE = 'live_tests_ledger.json';
 const UA = { 'user-agent': 'Mozilla/5.0 (Deep Edge research)', accept: 'application/json' };
@@ -44,12 +45,12 @@ async function windAlert(p) {
 }
 
 // Dec 25 fix (user: Make bet buttons blank): price and bet-slip link at each of his three books for a real bet, saved as p.books3 for the app's buttons.
-// 2 Odds API credits per bet. Never below the 3,000 floor, never when odds_api is off. A failure never stops the bet or its alert.
+// 2 Odds API credits per bet. Never below the credit floor (credits.mjs), never when odds_api is off. A failure never stops the bet or its alert.
 async function addBooks(p) {
   const K = process.env.ODDS_API_KEY; if (!K || NOTIFY.odds_api === 'off' || p.books3) return;
   try {
     const goalie = p.test === 'nhl_goalie', H = `https://api.the-odds-api.com/v4/sports/${goalie ? 'icehockey_nhl' : 'americanfootball_nfl'}/events`, T = () => ({ signal: AbortSignal.timeout(12000) });
-    const r0 = await fetch(`${H}?apiKey=${K}`, T()), evs = await r0.json(); if (!(Number(r0.headers.get('x-requests-remaining')) > 3010) || !Array.isArray(evs)) { console.log('book links skipped: credits or feed'); return; }
+    const r0 = await fetch(`${H}?apiKey=${K}`, T()), evs = await r0.json(); if (!(Number(r0.headers.get('x-requests-remaining')) > BET_FLOOR + 10) || !Array.isArray(evs)) { console.log('book links skipped: credits or feed'); return; }
     const [aw, hm] = p.game.split(' @ ').map(norm), last = (x) => norm(x).split(' ').pop();
     const e = evs.find((x) => last(x.home_team) === hm.split(' ').pop() && last(x.away_team) === aw.split(' ').pop() && Math.abs(new Date(x.commence_time) - new Date(p.commence_time)) < 6 * 3600e3); if (!e) { console.log('book links: game not found', p.game); return; }
     const r = await fetch(`${H}/${e.id}/odds?apiKey=${K}&bookmakers=draftkings,fanduel,fanatics&markets=${goalie ? 'h2h' : 'totals,alternate_totals'}&oddsFormat=american&includeLinks=true`, T()), j = await r.json(), out = {};

@@ -2,7 +2,7 @@
 // "Stopped" checks must fail twice in a row (about 30 minutes apart), because GitHub often starts jobs late.
 import fs from 'node:fs';
 import { pushSend, pushIds } from './push_lib.mjs';
-import { balance } from './credits.mjs';
+import { balance, BET_FLOOR, comma } from './credits.mjs';
 const env = process.env, read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } };
 const etp = (t) => Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(t)).map((x) => [x.type, x.value]));
 const ymd = (t) => { const e = etp(t || 0); return e.year + e.month + e.day; };
@@ -23,7 +23,7 @@ export function find(D, now) {   // D = the saved files -> [{id, text, twice}]
   for (const [n, L] of P) { const bad = (L || []).filter((p) => p.alert_failed && !p.alerted_at && !p.old && age(p.logged_at) < 720 && new Date(p.commence_time) > now); if (bad.length) add('alert_' + n, `${bad.length} ${n} alert${bad.length > 1 ? 's' : ''} did not reach your phone: ${bad.map((p) => p.selection).join(', ')}.`); }
   if (D.fp.alert_error && age(D.fp.alert_error.at) < 360) add('alert_props', 'A prop alert did not reach your phone.');
   for (const [n, L] of P) { const st = (L || []).filter((p) => p.bet !== false && (p.bet || n === 'ARGON') && !p.old && p.status === 'OPEN' && age(p.commence_time) > 36 * 60); if (st.length) add('ungraded_' + n, `${st.length} ${n} bet${st.length > 1 ? 's are' : ' is'} still not graded after 36 hours.`); }
-  if (Number.isFinite(D.ev.credits_left) && D.ev.credits_left < 3300) add('credits', `Odds API credits are down to ${D.ev.credits_left}. Live price checks stop at 3,000.`);
+  if (Number.isFinite(D.ev.credits_left) && D.ev.credits_left < BET_FLOOR + 300) add('credits', `Odds API credits are down to ${D.ev.credits_left}. Live price checks stop at ${comma(BET_FLOOR)}.`);
   if (D.morn.record?.stop) add('stop_morning', 'Morning Totals bets stopped: after 30 bets they were not beating the closing line.'); if (D.night.record?.stop) add('stop_night', 'Night-before Totals bets stopped: after 30 bets they were not beating the closing line.');
   if (D.early?.record?.stop) add('stop_early', 'Early Totals bets stopped: after 30 bets they were not beating the closing line.');
   return out;

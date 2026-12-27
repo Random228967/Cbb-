@@ -1,5 +1,5 @@
 // Night-before totals tests: node tests/night_test.mjs   (fake prices and clock; no network, no credits, no alerts)
-import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
+import { BET_FLOOR } from '../auto/credits.mjs'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 process.env.TEST = '1'; process.env.DRY = '1'; process.env.ODDS_API_KEY = 'x';
 const root = process.cwd(), W = fs.mkdtempSync(path.join(os.tmpdir(), 'nt-')); fs.mkdirSync(W + '/auto'); process.chdir(W);
 let bad = 0; const ck = (n, ok, x) => { console.log(ok ? 'ok  ' : 'FAIL', n, ok ? '' : JSON.stringify(x)); bad += ok ? 0 : 1; };
@@ -19,9 +19,9 @@ fresh(); await M.look(L, at(0)); FREE = DAY(144.5); await M.look(L, at(15)); ck(
 fresh(); await M.look(L, at(0)); FREE = DAY(142.5); await M.look(L, at(2)); FREE = DAY(144.5); await M.look(L, at(4)); ck('line that only qualifies later = no bet', !L.picks.length && n === 0);
 fresh(); await M.look(L, at(0)); FREE = DAY(144.5); OA = [oa('Dayton Flyers', 'SE Louisiana Lions', { draftkings: [142.5, -110, -110] })]; for (const m of [2, 4, 8, 14, 20]) await M.look(L, at(m)); ck('live check disagrees = no bet, two tries at most', !L.picks.length && n === 2 && L.today.gone['1'], [n, L.today]);
 fresh(); fs.writeFileSync('ev_ledger.json', JSON.stringify({ credits_left: 4000, picks: [{ pick_id: 'ev_NCAAB_x_t_over', league: 'NCAAB', mk: 't', side: 'over', bet: true, home: 'Dayton Flyers', away: 'SE Louisiana Lions', commence_time: tip }] })); await M.look(L, at(0)); FREE = DAY(144.5); r = await M.look(L, at(2)); ck('never the other side of a bet, no alert', !r.made.length && L.picks[0]?.block && !L.picks[0].bet, L.picks);
-fresh(); left = 3005; await M.look(L, at(0)); FREE = DAY(144.5); await M.look(L, at(2)); ck('stops at the credit floor', n === 0 && /3,000/.test(L.today.err), L.today);
+fresh(); left = BET_FLOOR + 5; await M.look(L, at(0)); FREE = DAY(144.5); await M.look(L, at(2)); ck('stops at the credit floor', n === 0 && /credits are at the/.test(L.today.err), L.today);
 fresh(); fs.writeFileSync('ev_ledger.json', '{"credits_left":3005}'); L.credits_left = 3001; left = 19990; await M.look(L, at(0)); FREE = DAY(144.5); await M.look(L, at(2)); ck('old low numbers do not block after the monthly reset', n === 1 && L.picks.length === 1, L.today);
-fresh(); fs.writeFileSync('ev_ledger.json', '{"credits_left":3787}'); left = 3009; await M.look(L, at(0)); FREE = DAY(144.5); await M.look(L, at(2)); ck('old high number does not break the floor', n === 0 && /3,000/.test(L.today.err), L.today);
+fresh(); fs.writeFileSync('ev_ledger.json', '{"credits_left":3787}'); left = BET_FLOOR + 9; await M.look(L, at(0)); FREE = DAY(144.5); await M.look(L, at(2)); ck('old high number does not break the floor', n === 0 && /credits are at the/.test(L.today.err), L.today);
 fresh(); await M.look(L, at(0)); L.credits['20261227'] = 6; FREE = DAY(144.5); await M.look(L, at(2)); ck('six checks a day at most', n === 0 && /limit/.test(L.today.err), L.today);
 fresh(); nums({ made_at: '2026-12-26T12:00:00Z' }); await M.look(L, at(0)); FREE = DAY(144.5); await M.look(L, at(2)); ck('old numbers are refused, line still logged', n === 0 && !L.picks.length && /not ready/.test(L.today.err) && L.seen['9|draftkings'].caught, L.today); nums(); await M.look(L, at(10)); ck('numbers arrive within the hour = bet', L.picks.length === 1);
 fresh(); await M.look(L, at(0)); nums({ made_at: '2026-12-26T12:00:00Z' }); FREE = DAY(144.5); await M.look(L, at(2)); nums(); for (let m = 4; m < 70; m += 8) if (m > 62) await M.look(L, at(m)); ck('opener older than an hour = no bet', !L.picks.length && n === 0);

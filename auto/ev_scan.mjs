@@ -7,7 +7,7 @@
 // Writes ev_ledger.json only (never ledger.json). Each pick: one per game-market-side, at the best of the user's books.
 import fs from 'node:fs';
 import { pushSend } from './push_lib.mjs';   // Dec 20: app web-push alongside ntfy
-import { balance } from './credits.mjs';
+import { balance, BET_FLOOR } from './credits.mjs';
 
 const env = process.env;
 const REPO = env.GITHUB_REPOSITORY, TOKEN = env.GITHUB_TOKEN, BRANCH = env.GITHUB_REF_NAME || 'main';
@@ -591,7 +591,7 @@ for (const [sport, cfg] of Object.entries(SPORTS)) {
 const ODDS_KEY = NOTIFY.odds_api === 'off' ? '' : (env.ODDS_API_KEY || '');   // Dec 22 (user): notify.json odds_api 'off' = no paid calls; without a live check no pick can become a bet
 if (NOTIFY.odds_api === 'off') console.log('Odds API switched off: no live checks; only college totals can alert, from the free feed');
 // Live checks are the only thing that turns a pick into a bet, so they get the Odds API budget: spread what's left evenly over the rest of the month.
-const CREDIT_FLOOR = 3000;   // Dec 21 fix: was 40; the user's standing rule is never below 3,000 credits left
+const CREDIT_FLOOR = BET_FLOOR, PAPER_FLOOR = 3000;   // Dec 21 fix: was 40; the user's rule is 3,000 (2,500 through Dec 31 2026, see credits.mjs). Test books and price samples are not bets: always 3,000
 const linkLog0 = file.data.link_calls || {}, etDay0 = ymd(etNow());
 const liveLeft = ODDS_KEY && !DRY ? await balance() : null;   // Dec 26 fix: real balance (free read). The saved number only moved on this job's own paid calls: 3,787 saved, 3,576 real
 const lastLeft = liveLeft ?? Number(file.data.credits_left);
@@ -802,7 +802,7 @@ if (ODDS_KEY && !DRY && freshT.length && NOTIFY.alerts !== 'paused') try {
       try { const j = JSON.parse(await fs.promises.readFile(`/tmp/oa_cache_${ck}.json`, 'utf8')); if (Date.now() - j.at < 8 * 60e3) tc.set(ck, j.data); } catch (e) {}
     }
     if (!tc.has(ck)) {
-      if ((linkLog[etDay] || 0) >= LINK_CAP || (creditsLeft != null && creditsLeft < CREDIT_FLOOR)) { console.log('test books: no live-check budget left'); break; }
+      if ((linkLog[etDay] || 0) >= LINK_CAP || (creditsLeft != null && creditsLeft < PAPER_FLOOR)) { console.log('test books: no live-check budget left'); break; }
       const r = await fetch(`https://api.the-odds-api.com/v4/sports/${OA_SPORT[p.league]}/odds/?apiKey=${encodeURIComponent(ODDS_KEY)}&markets=${OA_MK[p.mk]}&bookmakers=williamhill_us,betrivers&oddsFormat=american`);
       const left = remOf(r); linkLog[etDay] = (linkLog[etDay] || 0) + 1; linkCalls++; if (Number.isFinite(left)) creditsLeft = left;
       tc.set(ck, r.ok ? await r.json() : null);
@@ -837,7 +837,7 @@ if (ODDS_KEY && !DRY && (fresh.length || freshP.length)) try {
     const ck = p.league + p.mk; let games = null;
     try { const j = JSON.parse(await fs.promises.readFile(`/tmp/oa_cache_${ck}.json`, 'utf8')); if (Date.now() - j.at < 8 * 60e3) games = j.data; } catch (e) {}
     if (!games) {
-      if ((linkLog[sk] || 0) >= SAMPLE_CAP || (creditsLeft != null && creditsLeft < 3000)) continue;
+      if ((linkLog[sk] || 0) >= SAMPLE_CAP || (creditsLeft != null && creditsLeft < PAPER_FLOOR)) continue;
       const r = await fetch(`https://api.the-odds-api.com/v4/sports/${OA_SPORT[p.league]}/odds/?apiKey=${encodeURIComponent(ODDS_KEY)}&markets=${OA_MK[p.mk]}&bookmakers=draftkings,fanduel,fanatics&oddsFormat=american&includeLinks=true&includeSids=true`);
       const left = remOf(r); linkLog[sk] = (linkLog[sk] || 0) + 1; linkCalls++; if (Number.isFinite(left)) creditsLeft = left;
       games = r.ok ? await r.json() : null;
