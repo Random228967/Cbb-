@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-26T23:36:22.837Z",
+ "updated_at": "2026-12-27T00:05:36.868Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -9,14 +9,14 @@
    "matched": 0
   },
   "NBA": {
-   "us": 16,
+   "us": 15,
    "pinnacle": 4,
-   "matched": 4
+   "matched": 3
   },
   "NHL": {
-   "us": 17,
+   "us": 11,
    "pinnacle": 10,
-   "matched": 10
+   "matched": 4
   },
   "NFL": {
    "us": 11,
@@ -110,15 +110,15 @@
     },
     {
      "kind": "game",
-     "lg": "NFL",
-     "pick": "Las Vegas Raiders to win",
-     "game": "Tennessee Titans @ Las Vegas Raiders",
-     "start": "2026-12-27T21:05:00.000Z",
-     "p": 0.5919,
-     "ok_to": -161,
+     "lg": "NBA",
+     "pick": "Detroit Pistons to win",
+     "game": "Detroit Pistons @ Chicago Bulls",
+     "start": "2026-12-27T01:00:00.000Z",
+     "p": 0.6288,
+     "ok_to": -190,
      "book": "fanduel",
-     "price": -154,
-     "ev": -0.0238
+     "price": -180,
+     "ev": -0.0219
     }
    ],
    "props": []
@@ -147,12 +147,12 @@
     },
     {
      "kind": "game",
-     "lg": "NFL",
-     "pick": "Las Vegas Raiders to win",
-     "game": "Tennessee Titans @ Las Vegas Raiders",
-     "start": "2026-12-27T21:05:00.000Z",
-     "p": 0.5919,
-     "ok_to": -161
+     "lg": "NBA",
+     "pick": "Detroit Pistons to win",
+     "game": "Detroit Pistons @ Chicago Bulls",
+     "start": "2026-12-27T01:00:00.000Z",
+     "p": 0.6288,
+     "ok_to": -190
     }
    ]
   }
