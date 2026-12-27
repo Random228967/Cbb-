@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T20:31:15.101Z",
+ "updated_at": "2026-12-27T20:31:46.602Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4795,6 +4795,17 @@
    "game": "Jaguars @ Cowboys, 8:20 PM",
    "stake": "$10",
    "bonus_id": "fdsgp25-1227"
+  },
+  "bonus|2026-12-27|fdsoc30-1227": {
+   "placed_at": "2026-12-27T20:31:45.180Z",
+   "updated_at": "2026-12-27T20:31:45.180Z",
+   "missing_at": null,
+   "selection": "FC Porto to beat Nacional + Rangers to beat Dundee FC + Bournemouth to beat Crystal Palace",
+   "price": "about +140, about +182 boosted",
+   "title": "FanDuel 30% Soccer Parlay Boost ($10 max): bet before midnight tonight",
+   "game": "Porto Mon 3:45 PM; Bournemouth Wed 2:30 PM; Rangers Wed 2:45 PM",
+   "stake": "$10",
+   "bonus_id": "fdsoc30-1227"
   }
  }
 }
