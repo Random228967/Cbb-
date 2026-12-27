@@ -115,7 +115,8 @@ if (MODE === 'scan') {
   // NBA props, games in the next 10 hours
   const rows = []; let left = null; const fetchedNow = new Set(), refreshedNow = new Set();
   const BB_EDGE = Number(env.FP_BB_EDGE || 0.35);   // Dec 16: Bet-button cut raised to 40% edge at your own book (history: 8-2, +4.6u at 40%+ vs 12-6, +3.7u at 10%+)
-const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap >= LOG_GAP && r.minutes >= LOG_MIN && r.n_books >= 4;
+const MIN_LINE = 3.5;   // Dec 26 (user yes): bets only on lines ABOVE 3.5 (graded: 82-67 above, 53-66 at 3.5 or less). Shorter lines are still logged and graded as tests, never bet
+const isBBrow = (r) => r.line > MIN_LINE && r.mine && r.mine.edge >= BB_EDGE && r.gap >= LOG_GAP && r.minutes >= LOG_MIN && r.n_books >= 4;
   const prior = read('fp_today.json', {}).rows || [], refreshedKeep = new Map();
   for (const r of prior) if (!r.early && isBBrow(r)) { const e = refreshedKeep.get(r.event_id) || { mks: new Set(), old: [] }; e.mks.add(r.mk); refreshedKeep.set(r.event_id, e); }
   // Dec 18 fix: if FantasyPros projections did not load, every game would be paid for, marked done and produce no rows (blank tab all day).
@@ -245,7 +246,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
   }
   rows.sort((a, b) => b.edge - a.edge);
   {   // Dec 17: stamp when a prop first became a bet-button prop (the app shows "Recommended 10:46 AM ET"); kept while it stays one
-    const isBtn = (r) => r.line >= 3 && r.mine && r.mine.edge >= 0.35 && r.gap >= LOG_GAP && r.minutes >= LOG_MIN && r.n_books >= 4;
+    const isBtn = (r) => r.line > MIN_LINE && r.mine && r.mine.edge >= 0.35 && r.gap >= LOG_GAP && r.minutes >= LOG_MIN && r.n_books >= 4;
     const pk = new Map(prior.map((r) => [`${r.event_id}|${r.player}|${r.mk}|${r.side}|${r.line}`, r]));
     for (const r of rows) {
       if (!isBtn(r)) { delete r.rec_at; continue; }
