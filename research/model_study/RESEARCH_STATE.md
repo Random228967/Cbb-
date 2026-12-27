@@ -95,7 +95,7 @@ with BOTH repos added. Do not retry add_repo in a run; do not run the contest in
 7. TICKS / LATENCY: collector -> odds-data ticks/ (Pinnacle, Action Network US books, ESPN injuries 's=inj', Pinnacle props 'pinp' from Dec 21).
    ~Dec 28: latency map + decay (latency_map.py), gap_life.py, stale_follow.py rerun ONLY for 'line beats close %' by book (no new variants).
    D23a done (news_latency.py): do not rerun before ~3x the data (~Jan 15) and only with a faster news source: use odds-data inj_hist/ (official NBA report every 15 min, archived daily since Dec 24).
-8. NFL wind (real half bets): 2-1 (KC U36.5 lost, DK close 37.5, Pin 37; HOU-PHI U35.5 won, DK 35.5, Pin 35; GB-CHI U47.5 -105 won, DK 47.5, Pin 47.5). Each bet: DK price/close, Pinnacle close (archive lg NFL), forecast vs observed
+8. NFL wind (SoFi Stadium excluded Dec 27, his yes: fixed roof, ESPN lists it as outdoor) (real half bets): 2-1 (KC U36.5 lost, DK close 37.5, Pin 37; HOU-PHI U35.5 won, DK 35.5, Pin 35; GB-CHI U47.5 -105 won, DK 47.5, Pin 47.5). Each bet: DK price/close, Pinnacle close (archive lg NFL), forecast vs observed
    (led.wind_obs). Week 17 games Dec 25-28. After ~15 bets with CLV <= 0 -> propose -115 or better / 12+ mph. After ~3 weeks: forecast error by lead time.
 9. PROPS: (a) daily PROP PRICE lines (US no-vig -3.7% n=88; Pinnacle -4.9% n=30). (b) Pre-registered: sharper prop judge = log loss of Pinnacle last pre-tip
    no-vig vs US median, >= 200 graded. (c) J8 re-test on games from Dec 21 (gap 10-35%, FP minus market >= +3 pts, by-game 90% CI > 0, n >= 400, ~Dec 30).

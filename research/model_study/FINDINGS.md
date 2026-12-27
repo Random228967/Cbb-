@@ -565,3 +565,5 @@ OPEN THREADS: who_moved 13 (0.0%) vs 25 (-0.6%), unchanged. NFL wind 2-1, none o
 OPENERS (line_watch, NBA, 20 games with both books caught; description, 0 looks): next-day lines appear mostly 7:45-9:20 PM ET. DraftKings first in 16 of 20 (spreads) and 17 of 20 (totals), median gap 10 min. FanDuel's first number equals DraftKings' in 16 of 20 spreads and 11 of 20 totals.
 CONTEST: SKIPPED (private repo not attached; fourth day). Sunday GitHub sweep SKIPPED for the same reason.
 CHECKED: yesterday's credit-floor fix works in the daytime: the 12:07 PM ET live check returned HTTP 200 and read 3,509 credits left, 1 of 28 checks used that day.
+
+- Dec 27 (user yes): NFL wind rule skips SoFi Stadium. ESPN flags it as outdoor but the roof is fixed; Chiefs @ Chargers (Jan 2) showed a 10 mph forecast and could have sent a false alert. No past wind bet was there. NOT checked: whether the backtest (483 games) counted SoFi games as outdoor.

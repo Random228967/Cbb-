@@ -103,6 +103,7 @@ async function scanWind() {
     const c = ev.competitions?.[0] || {}, t = new Date(ev.date).getTime(), id = `nfl_wind_${ev.id}`;
     if (ev.status?.type?.state !== 'pre' || t < now + 10 * 60e3 || t > now + 8 * 3600e3 || have.has(id)) continue;
     if (c.venue?.indoor !== false || !c.venue?.address?.city) continue;
+    if (/sofi/i.test(c.venue.fullName || '')) { console.log(`  skipped ${ev.name}: SoFi Stadium has a fixed roof`); continue; }   // Dec 27 (user yes): ESPN lists SoFi as outdoor
     checked++;
     const city = c.venue.address.city, state = c.venue.address.state || '';
     if (!geo.has(city)) { const g = await J(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=10&country_code=US`); geo.set(city, (g?.results || []).find((r) => !state || (r.admin1 || '').toLowerCase().startsWith(state.toLowerCase().slice(0, 4))) || (g?.results || [])[0] || null); }
