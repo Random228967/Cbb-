@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T12:52:22.546Z",
+ "updated_at": "2026-12-27T14:53:57.275Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4657,6 +4657,40 @@
      "name": "BetMGM",
      "price": -105,
      "link": "https://sports.{state}.betmgm.com/en/sports?options=6:53733-5267471-8996654&type=Single"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 15
+  },
+  "fp|1d08c42d1c7e9e05aa7999caa59e843d|Aday Mara|Under|9.5|player_rebounds": {
+   "placed_at": "2026-12-27T14:53:55.910Z",
+   "updated_at": "2026-12-27T14:53:55.910Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "1d08c42d1c7e9e05aa7999caa59e843d",
+    "game": "Oklahoma City Thunder @ Houston Rockets",
+    "commence_time": "2026-12-27T20:40:00Z",
+    "player": "Aday Mara",
+    "team": "OKC",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 9.5,
+    "side": "Under",
+    "proj": 7,
+    "edge": 0.566,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 100,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400208148%232417732462_13L42648Q1-1408532810Q20",
+     "edge": 0.566
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 100,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400208148%232417732462_13L42648Q1-1408532810Q20"
     }
    },
    "stake_u": 0.5,
