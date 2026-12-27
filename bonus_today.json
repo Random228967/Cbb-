@@ -5,6 +5,68 @@
  "footer": "Your FanDuel 25% boost is used.",
  "tokens": [
   {
+   "id": "fdsgp25-1227",
+   "status": "open",
+   "type": "sgp",
+   "game": "Jaguars @ Cowboys, 8:20 PM",
+   "why": "",
+   "steps": [],
+   "order": -1.5,
+   "title": "FanDuel 25% Jaguars-Cowboys Boost ($10 max): bet 7:00 to 8:15 PM",
+   "stake": "$10",
+   "rule": "One same-game parlay. Only bet it if FanDuel shows +120 or longer before the boost.",
+   "legs": [
+    {
+     "text": "Jacksonville Jaguars to win",
+     "price": "-180",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634228820&selectionId=50207"
+    },
+    {
+     "text": "Cowboys team total Under 34.5",
+     "price": "-500",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636148670&selectionId=12194331"
+    },
+    {
+     "text": "Jaguars team total Under 36.5",
+     "price": "-340",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636148671&selectionId=12194327"
+    }
+   ],
+   "est_odds": "need +120 or longer, +150 boosted",
+   "win": "about 41%"
+  },
+  {
+   "id": "fdsoc30-1227",
+   "status": "open",
+   "type": "parlay",
+   "game": "Porto Mon 3:45 PM; Bournemouth Wed 2:30 PM; Rangers Wed 2:45 PM",
+   "why": "",
+   "steps": [],
+   "order": -1.4,
+   "title": "FanDuel 30% Soccer Parlay Boost ($10 max): bet before midnight tonight",
+   "stake": "$10",
+   "rule": "One regular 3-leg parlay. Take +130 or longer before the boost. A draw loses.",
+   "legs": [
+    {
+     "text": "FC Porto to beat Nacional",
+     "price": "-1100",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636416003&selectionId=48785"
+    },
+    {
+     "text": "Rangers to beat Dundee FC",
+     "price": "-800",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636406728&selectionId=52458346"
+    },
+    {
+     "text": "Bournemouth to beat Crystal Palace",
+     "price": "-105",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635944489&selectionId=1141"
+    }
+   ],
+   "est_odds": "about +140, about +182 boosted",
+   "win": "about 38%"
+  },
+  {
    "id": "fdnfl25-1227",
    "status": "open",
    "type": "parlay",
