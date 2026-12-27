@@ -66,15 +66,15 @@ def fpdata():
     d['rows']=[mk('Fresh Guy'),mk('Stale Guy',priced_at=iso(-200)),mk('Started Guy',commence_time=iso(-15)),mk('Waiting Guy',bet_state='wait',play_now=False,wait_reason='X questionable')]; d['generated_at']=iso(-5); d['alert_error']=None; return d
 with sync_playwright() as pw:
     print('--- normal'); a=App(pw,fp=fpdata()).go(); t=a.txt('#nuPicks'); a.p.screenshot(path='/tmp/t/picks.png',full_page=False)
-    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.33.0')
-    cards=a.p.eval_on_selector_all('#nuPicks > article','e=>e.map(x=>x.innerText)')
+    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.33.1')
+    cards=a.p.eval_on_selector_all(':is(#nuPicks,#nuRest) > article','e=>e.map(x=>x.innerText)')
     c=lambda n: next((x for x in cards if f'Over {140+n}.5' in x),'')
     check('fresh 2.6% college bet is not called moved','moved' not in c(1),c(1)); check('break-even shown','Break-even price: -113' in c(1),c(1))
     check('moved bet says skip','Skip it' in c(2),c(2)); check('started bet has no make-bet button','Make ' not in c(3),c(3)); check('old signal warned','ago. Fewer than half' in c(5),c(5)); check('skip-text bet shows skip','Skip it' in c(6),c(6))
     check('undelivered alert banner','did not reach your phone' in a.txt('#nuNote'),a.txt('#nuNote')); check('count',a.txt('#nuCount').startswith('5 to bet'),a.txt('#nuCount'))
     y=a.p.evaluate("document.querySelector('#nuPicks article').getBoundingClientRect().top"); check('first bet is visible without scrolling',y<420,y)
     # sheet
-    a.p.locator('#nuPicks > article',has_text='Over 142.5').locator('[data-nu-open]').click(); a.p.wait_for_timeout(300); check('sheet shows skip warning','Skip it' in a.txt('#nuSheet'),a.txt('#nuSheet')); a.p.keyboard.press('Escape'); check('escape closes sheet',not a.p.evaluate("document.body.classList.contains('nu-open')"))
+    a.p.locator(':is(#nuPicks,#nuRest) > article',has_text='Over 142.5').locator('[data-nu-open]').click(); a.p.wait_for_timeout(300); check('sheet shows skip warning','Skip it' in a.txt('#nuSheet'),a.txt('#nuSheet')); a.p.keyboard.press('Escape'); check('escape closes sheet',not a.p.evaluate("document.body.classList.contains('nu-open')"))
     # exclusive ticks
     k='ev|NCAAB_test1_t_over'; box=lambda f:a.p.locator(f'[data-nu-check="{f}"][data-nu-key="{k}"]')
     box('placed_at').check(); a.p.wait_for_timeout(200); box('missing_at').check(); a.p.wait_for_timeout(300); st=a.p.evaluate("JSON.parse(localStorage.nu_checks)['%s']"%k); check('placed and missing never both',bool(st['missing_at']) and not st['placed_at'],st)
@@ -94,7 +94,7 @@ with sync_playwright() as pw:
         a.tab(v); w=a.p.evaluate('document.documentElement.scrollWidth'); check(v+' no sideways scroll, has content',w<=391 and len(a.txt('#'+v))>40,w)
     check('still no page errors',not a.err,a.err)
     # offline
-    a.p.wait_for_timeout(800); a.mode='down'; a.c.set_offline(True); a.p.goto('http://127.0.0.1:8124/index.html'); a.p.wait_for_timeout(3500); check('opens offline with bets','Over 141.5' in a.txt('#nuPicks')); a.tab('nuVFp'); check('props available offline','Stale Guy' in a.txt('#nuFpBody')); check('offline warned','reach GitHub' in a.txt('#nuErrBar'),a.txt('#nuErrBar')); a.close()
+    a.p.wait_for_timeout(800); a.mode='down'; a.c.set_offline(True); a.p.goto('http://127.0.0.1:8124/index.html'); a.p.wait_for_timeout(3500); check('opens offline with bets','Over 144.5' in a.txt('#nuPicks') and 'Over 141.5' in a.txt('#nuRest')); a.tab('nuVFp'); check('props available offline','Stale Guy' in a.txt('#nuFpBody')); check('offline warned','reach GitHub' in a.txt('#nuErrBar'),a.txt('#nuErrBar')); a.close()
     print('--- token refused'); a=App(pw,mode='401').go(); check('401: picks still load','Over 141.5' in a.txt('#nuPicks')); check('401: told why','token was refused' in a.txt('#nuNote'),a.txt('#nuNote')); check('401: never writes ledger',not a.puts); a.close()
     a=App(pw,mode='403').go(); check('rate limit: picks still load','Over 141.5' in a.txt('#nuPicks')); check('rate limit: token not blamed','token' not in a.txt('#nuNote')); a.close()
     a=App(pw,mode='deadscan').go(); check('dead scanner warned','has not run for 1' in a.txt('#nuNote')); a.close()
@@ -107,10 +107,10 @@ with sync_playwright() as pw:
         if x['pick_id']=='ev_NCAAB_test1_t_over': x['alt']={'draftkings':{'price':-105,'line':141.5,'ev':0},'fanatics':{'price':-120,'line':143.5,'ev':0}}
     a.files={'ev_ledger.json':json.dumps(e),'live_tests_ledger.json':json.dumps({'picks':[dict(pick_id='nhl_goalie_old',test='nhl_goalie',sport='NHL',selection='Old Goalie ML',game='A @ B',price=-120,bet=True,stake_u=.5,status='WIN',pnl=.8333,commence_time=iso(-9*1440),logged_at=iso(-9*1440))]})}; a.go()
     pk=a.txt('#nuPicks'); check('voided bet not offered','149.5' not in pk); check('old goalie bet rolls off','Old Goalie' not in pk)
-    a.p.evaluate("nuOpenSheet(nuList.filter(x=>x.key=='ev|NCAAB_test1_t_over')[0])") if a.p.evaluate("typeof nuOpenSheet")=='function' else a.p.locator('#nuPicks .nu-card',has_text='Over 141.5').locator('[data-nu-open]').click()
+    a.p.evaluate("nuOpenSheet(nuList.filter(x=>x.key=='ev|NCAAB_test1_t_over')[0])") if a.p.evaluate("typeof nuOpenSheet")=='function' else a.p.locator(':is(#nuPicks,#nuRest) .nu-card',has_text='Over 141.5').locator('[data-nu-open]').click()
     a.p.wait_for_timeout(400); sh=a.txt('#nuSheet'); check('same-line price on other book','DraftKings -105' in sh,sh); check('other line is labelled','at 143.5' in sh,sh)
     a.p.evaluate("document.querySelectorAll('[data-ev-book]').forEach(x=>{x.removeAttribute('target');x.href='#'})"); a.p.click('[data-ev-book="draftkings"]'); a.p.reload(); a.p.wait_for_timeout(3500); a.tab('nuVPicks')
-    a.p.locator('#nuPicks .nu-card',has_text='Over 141.5').locator('[data-nu-check="placed_at"]').check(); a.p.wait_for_timeout(2500); c=[x[1]['checks'].get('ev|NCAAB_test1_t_over') for x in a.puts if x[0]=='bet_checks.json']; check('tick saves the book tapped, after a reload',c and c[-1]['book']=='draftkings' and c[-1]['price']==-105,c); a.close()
+    a.p.locator(':is(#nuPicks,#nuRest) .nu-card',has_text='Over 141.5').locator('[data-nu-check="placed_at"]').check(); a.p.wait_for_timeout(2500); c=[x[1]['checks'].get('ev|NCAAB_test1_t_over') for x in a.puts if x[0]=='bet_checks.json']; check('tick saves the book tapped, after a reload',c and c[-1]['book']=='draftkings' and c[-1]['price']==-105,c); a.close()
     d=fpdata(); d['rows'][0]['proj']='<img src=x onerror=window.pwn=1>'; a=App(pw,fp=d).go(); a.tab('nuVFp'); a.p.wait_for_timeout(500); check('data file text cannot run as code',not a.p.evaluate('window.pwn')); a.close()
     print('--- v10.20'); a=App(pw,ls="localStorage.setItem('cbb_settings_v8',JSON.stringify({unitSize:25,evMode:1,githubRepo:'Random228967/Cbb-'}));localStorage.setItem('cbb_ledger_v1','[{\"pick_id\":\"x\"}]')"); a.go(); check('unit is $30','$30' in a.txt('#nuSub'),a.txt('#nuSub')); check('old ledger moved out of storage',a.p.evaluate("localStorage.getItem('cbb_ledger_v1')")is None); check('old ledger copy kept',a.p.evaluate("caches.open('deep-edge-data').then(c=>c.match('./kept/old_college.json')).then(r=>r?r.text():'')").find('pick_id')>0); check('old ledger file not downloaded',not [u for u in a.puts if u[0]=='ledger.json'])
     a.tab('nuVResults'); check('results tab draws','300-pick test' in a.txt('#nuResults')); a.tab('nuVSettings'); a.p.click('#nuAdv'); a.p.wait_for_timeout(300); check('token screen opens',a.p.is_visible('#setGhPat') and a.p.is_visible('#btnShowBackups')); a.p.fill('#setGhPat','newtok'); a.p.click('#btnSaveKeys'); check('token saves',a.p.evaluate("JSON.parse(localStorage.getItem('cbb_keys_v1')).githubPat")=='newtok'); a.p.screenshot(path='/tmp/t/set.png'); a.p.click('#nuBack'); a.p.wait_for_timeout(300); check('back to picks',a.p.is_visible('#nuVSettings')); check('v10.20 no errors',not a.err,a.err); a.close()
@@ -125,7 +125,7 @@ with sync_playwright() as pw:
     a=App(pw); e=evdata()
     for x in e['picks']:
         if x['pick_id']=='ev_NCAAB_test1_t_over': x.pop('slip_link',None); x.update(book='fanduel',event_link='https://sportsbook.fanduel.com/basketball/e/e-v-e-36462643',verified=False)
-    a.files={'ev_ledger.json':json.dumps(e)}; a.go(); c1=a.p.locator('#nuPicks .nu-card',has_text='Over 141.5'); check('unchecked total warns','Not checked live' in c1.inner_text(),c1.inner_text()); c1.locator('[data-nu-open]').click(); a.p.wait_for_timeout(400); sh=a.txt('#nuSheet'); check('game page link is not called a slip','Opens this game in FanDuel' in sh and 'in your slip.' not in sh,sh); check('FanDuel button opens the game page','e-v-e-36462643' in a.p.get_attribute('[data-ev-book="fanduel"]','href')); a.close()
+    a.files={'ev_ledger.json':json.dumps(e)}; a.go(); c1=a.p.locator(':is(#nuPicks,#nuRest) .nu-card',has_text='Over 141.5'); check('unchecked total warns','Not checked live' in c1.inner_text(),c1.inner_text()); c1.locator('[data-nu-open]').click(); a.p.wait_for_timeout(400); sh=a.txt('#nuSheet'); check('game page link is not called a slip','Opens this game in FanDuel' in sh and 'in your slip.' not in sh,sh); check('FanDuel button opens the game page','e-v-e-36462643' in a.p.get_attribute('[data-ev-book="fanduel"]','href')); a.close()
     a=App(pw); a.go(); a.p.screenshot(path='/tmp/t/picks.png'); a.tab('nuVResults'); a.p.locator('#nuWbbBox > summary').click(); a.p.wait_for_timeout(300); a.p.screenshot(path='/tmp/t/women.png'); a.close()
 with sync_playwright() as pw:
     print('--- paper test list'); a=App(pw); a.files={'paper_tests.json':json.dumps({'groups':[{'title':'Running','tests':[dict(name='Test <b>A</b>',what='What it does',now='3-2',n=5,need=100)]}]})}; a.go(); a.tab('nuVResults')
