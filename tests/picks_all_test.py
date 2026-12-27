@@ -1,0 +1,31 @@
+# Picks shows every bet to make, and the app says when an alert never arrived (v10.33): python3 tests/picks_all_test.py  (mocked GitHub)
+import re,json,sys; src=open(__file__.replace('picks_all','app')).read().split("with sync_playwright() as pw:")[0].replace('8124','8134'); exec(compile(src,'x','exec'))
+from zoneinfo import ZoneInfo
+Z=ZoneInfo('America/New_York'); N=dt.datetime.now(Z); et=lambda d=0:(N+dt.timedelta(days=d)).strftime('%Y%m%d'); D=N.date().isoformat()
+def T(id,**k):
+    p=dict(id=id,gid=id,day=et(1),commence_time=iso(1500),home='Dayton',away='Lions',matchup='Lions @ Dayton',side='under',selection='Under 144.5',line=144.5,price=-110,book='fanduel',book_name='FanDuel',link='',worst_line=143.5,worst_price=-125,stake=15,bet=True,missing=0,status='OPEN',logged_at=iso(-10)); p.update(k); return p
+tok=lambda i,**k:dict(dict(id=i,order=1,title='Boost '+i,status='open',type='single',stake='$25 max',game='A @ B',rule='r',legs=[dict(text='Team '+i,price='+270',link='')],est_odds='+270',win='44%',why='',steps=[]),**k)
+clk=lambda m:(N+dt.timedelta(minutes=m)).strftime('%-I:%M %p'); near=N.hour*60+N.minute; late_ok=5<near<1435
+F={'live_tests_ledger.json':dict(picks=[]),'argon_ledger.json':dict(picks=[]),'morning_ledger.json':dict(picks=[]),'night_ledger.json':dict(picks=[T('n1_n'),T('n2_n',selection='Over 99.5',status='VOID')]),'early_ledger.json':dict(picks=[T('e1_e',selection='Over 161.5',side='over',line=161.5,day=et(4),commence_time=iso(4*1440)),T('e2_e',selection='Under 120.5',bet=False)]),
+ 'bonus_today.json':dict(day=D,until=D,note='',footer='',tokens=[tok('open'),tok('over',title='Boost over: bet before '+clk(-3)),tok('soon',game='A @ B, today '+clk(3)),tok('used',status='used')]),'bet_checks.json':dict(checks={}),'fp_ledger.json':dict(picks=[]),'health.json':dict(problems=[],push_ids=['aaaa']),'real_bets.json':dict(bets=[]),'your_bets.json':dict(through=D,keep=[])}
+with sync_playwright() as pw:
+    fp=fpdata(); fp['last_alert_at']=iso(-30); a=App(pw,fp=fp); a.files={k:json.dumps(v) for k,v in F.items()}; a.go(4500); t=a.txt('#nuPicks'); a.p.screenshot(path='/tmp/t/all1.png',full_page=True); need=t.split('Already placed')[0]
+    check('scanner, prop, night, early and boost bets all listed',all(x in need for x in('Over 141.5','Fresh Guy','Under 144.5','Over 161.5','Boost open')),need[:1500]); check('not listed: waiting prop, started prop, void, no-bet, used boost',not any(x in t for x in('Waiting Guy','Started Guy','Over 99.5','Under 120.5','Boost used')),t[:1500])
+    if late_ok: check('boost past its time is gone, one still to come stays','Boost over' not in t and 'Boost soon' in need)
+    n=a.p.evaluate("nuWaitingN=0,document.getElementById('nuCount').textContent"); exp=3+2+2+(2 if late_ok else 3); check('count covers all of them',n.startswith(f'{exp} to bet'),(n,exp)); check('soonest first',need.index('Fresh Guy')<need.index('Under 144.5')<need.index('Over 161.5'))
+    check('says where each came from','Totals, night before' in need and 'Totals, early' in need); check('Your bets box has the same count',f'{exp} to bet' in a.txt('#nuToday'),a.txt('#nuToday'))
+    a.p.locator('#nuPicks [data-fp-bet]').first.click(); a.p.wait_for_timeout(400); check('prop ticked from Picks',a.txt('#nuCount').startswith(f'{exp-1} to bet · 1 placed'),a.txt('#nuCount'))
+    a.p.locator('#nuPicks [data-bonus-key$="|open"][data-bonus-check="missing_at"]').check(); a.p.wait_for_timeout(400); check('boost ticked from Picks',a.txt('#nuCount').startswith(f'{exp-2} to bet'),a.txt('#nuCount'))
+    a.p.locator('#nuPicks [data-morning-open="e1_e"]').click(); a.p.wait_for_timeout(300); check('totals sheet opens from Picks','Early totals' in a.txt('#nuSheet') and 'Over 161.5' in a.txt('#nuSheet')); a.p.locator('#nuSheet [data-nu-sheet-check="placed_at"]').check(); a.p.wait_for_timeout(700); check('ticked in the sheet',a.txt('#nuCount').startswith(f'{exp-3} to bet'),a.txt('#nuCount'))
+    a.p.wait_for_timeout(1800); ks=set(k for x in a.puts if x[0]=='bet_checks.json' for k in x[1]['checks']); check('ticks saved',{'early|e1_e','bonus|'+D+'|open'}<=ks and any(k.startswith('fp|') for k in ks),ks); check('fits the phone',a.p.evaluate("document.documentElement.scrollWidth<=innerWidth")); check('no page errors',not a.err,a.err)
+    # alerts: arrival log written by the real sw.js
+    sw=a.c.service_workers; check('service worker running',len(sw)==1); w=sw[0]
+    log=lambda:a.p.evaluate("caches.open('deep-edge-data').then(c=>c.match('./kept/pushes.json')).then(r=>r?r.json():null)")
+    check('log starts when the new worker does',bool((log() or {}).get('since')),log())
+    w.evaluate("x=>Promise.all([note({at:x,got:x}),note({at:x,got:x})])",iso(-1)); L=log(); check('arrivals written, none lost when two land together',len(L['list'])==2,L)
+    w.evaluate("()=>note()"); check('a restart keeps the log',len(log()['list'])==2)
+    lost=lambda S,lst,ok=True:a.p.evaluate("([s,l,o])=>{for(const [k,v] of [['nuPushLog',{since:s,list:l}],['nuPushOk',o]])Object.defineProperty(window,k,{get:()=>v,set(){},configurable:true});document.dispatchEvent(new Event('visibilitychange'))}",[S,lst,ok]) or a.p.wait_for_timeout(250) or a.txt('#nuNote')
+    x=lost(iso(-200),[]); check('sent but never arrived is said','never reached this phone' in x,x); x=lost(iso(-200),[dict(at=iso(-30),got=iso(-30)),dict(at=iso(-40),got=iso(-39))]); check('arrived: no warning','never reached' not in x,x)
+    x=lost(iso(-2),[]); check('nothing claimed about alerts before the log began','never reached' not in x,x); x=lost(iso(-200),[],False); check('nothing claimed on a phone without alerts','never reached' not in x,x); check('no errors at the end',not a.err,a.err); a.close()
+    a=App(pw); a.files={k:json.dumps(v) for k,v in dict(F,**{'ev_ledger.json':dict(picks=[],last_run=iso(-1)),'night_ledger.json':dict(picks=[]),'early_ledger.json':dict(picks=[]),'bonus_today.json':dict(day='2020-01-01',tokens=[tok('old')])}).items()}; a.files['fp_today.json']=json.dumps(dict(rows=[],generated_at=iso(-5))); a.go(4000); check('empty day','Nothing to bet right now' in a.txt('#nuPicks') and a.txt('#nuCount').startswith('0 to bet'),a.txt('#nuPicks')); check('empty no errors',not a.err,a.err); a.close()
+print('\nPASSED',ok,'FAILED',bad); sys.exit(1 if bad else 0)

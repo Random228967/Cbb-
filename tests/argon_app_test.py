@@ -1,4 +1,4 @@
-# ARGON tab test (v10.24): python3 tests/argon_app_test.py  (mocked GitHub, never touches the real repo)
+# ARGON tracking in Results (v10.33; the tab was removed Dec 26): python3 tests/argon_app_test.py  (mocked GitHub, never touches the real repo)
 import json,sys,re,datetime as dt,base64,subprocess,atexit,time,os
 from playwright.sync_api import sync_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); srv=subprocess.Popen([sys.executable,'-m','http.server','8125','-d',ROOT],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); atexit.register(srv.kill); time.sleep(1); os.makedirs('/tmp/t',exist_ok=True)
@@ -30,16 +30,13 @@ def run(pw,L,ck=None,hash_='',w=390):
     c.add_init_script("if(!localStorage.getItem('cbb_keys_v1'))localStorage.setItem('cbb_keys_v1',JSON.stringify({githubPat:'t'}))")
     p=c.new_page(); p.on('pageerror',lambda e:S['err'].append(str(e))); p.goto('http://127.0.0.1:8125/index.html'+hash_); p.wait_for_timeout(3500); S.update(p=p,c=c,b=b); return S
 with sync_playwright() as pw:
-    s=run(pw,led,hash_='#argon'); p=s['p']
-    check('alert opens the ARGON tab',p.evaluate("document.querySelector('.nu-view.on').id")=='nuVArgon'); t=p.inner_text('#nuArgon'); p.screenshot(path='/tmp/t/argon1.png'); p.screenshot(path='/tmp/t/argon_full.png',full_page=True)
-    check('budget',"$12.50 of $25" in t,t[:200]); check('waves','2 picks' in t and 'Not run yet' in t); check('stake and limit','$6.25' in t and '-116 or better' in t); check('moved pick says pass','PASS NOW' in t.upper() and 'at or below the 4.6% floor' in t)
-    check('record','1–1' in t and '+$0.68' in t); check('text escaped',not p.evaluate('window.HACK') and p.evaluate("document.querySelectorAll('#nuArgon a[href^=\"javascript\"]').length")==0)
-    tx=p.locator('#nuArgon').inner_text(); check('no boost section or buttons','oost' not in tx,tx[-600:])
-    p.locator('[data-argon-open="a_g"]').click(); p.wait_for_timeout(300); h=p.inner_text('#nuSheet'); p.screenshot(path='/tmp/t/argon_sheet.png'); check('sheet: stake, DraftKings only','$6.25' in h and 'DraftKings' in h and 'Fanatics' not in h and 'FanDuel' not in h,h); check('sheet does not claim a filled slip','in your slip' not in h,h); check('sheet: price limit','-116 or better' in h)
-    p.locator('#nuSheet [data-nu-sheet-check="placed_at"]').check(); p.wait_for_timeout(2600); p.wait_for_timeout(200); check('tick saved under its own key',any('argon|a_g' in x[1].get('checks',{}) for x in s['puts'] if 'bet_checks' in x[0]),[x[0] for x in s['puts']])
-    check('tick shows on the card',p.locator('[data-argon-key="argon|a_g"][data-argon-check="placed_at"]').is_checked())
-    p.click('[data-nu="nuVPicks"]'); p.wait_for_timeout(300); check('ARGON stays out of Picks','Moved Team' not in p.inner_text('#nuVPicks')); check('no page errors',not s['err'],s['err'])
-    for w in (390,360):
+    s=run(pw,led,hash_='#argon',ck={'argon|d_g':dict(placed_at=iso(-3*1440),updated_at=iso(-3*1440),missing_at=None)}); p=s['p']
+    check('an old ARGON alert opens Results with the box open',p.evaluate("document.querySelector('.nu-view.on').id")=='nuVResults' and p.evaluate("document.getElementById('nuArgonBox').open")); t=p.inner_text('#nuArgonBox'); p.screenshot(path='/tmp/t/argon1.png')
+    check('no ARGON tab',p.evaluate("[...document.querySelectorAll('.nu-nav button')].every(b=>!/argon/i.test(b.textContent))")); check('record','1–1' in t and '+$0.68' in t and '1 of 2' in t,t); check('today and bets placed','Duke Blue Devils -9.5' in t and 'Moved Team +4.5' in t and 'Bets you placed' in t,t)
+    p.locator('#nuArgon details summary').first.click(); p.wait_for_timeout(200); t=p.inner_text('#nuArgon'); check('earlier picks graded','Over 140.5' in t and 'Won' in t and 'Lost' in t and 'you placed it' in t,t)
+    check('nothing to bet or tick',p.locator('#nuArgon button, #nuArgon input, #nuArgon a').count()==0); check('text escaped',not p.evaluate('window.HACK'))
+    p.click('[data-nu="nuVPicks"]'); p.wait_for_timeout(300); x=p.inner_text('#nuVPicks'); check('ARGON stays out of Picks','Moved Team' not in x and 'Duke Blue Devils -9.5' not in x); check('no page errors',not s['err'],s['err'])
+    for w in (390,360,320):
         p.set_viewport_size(dict(width=w,height=844)); p.wait_for_timeout(150); check(f'nav fits at {w}',p.evaluate("[...document.querySelectorAll('.nu-nav button')].every(b=>b.scrollWidth<=b.clientWidth+1)&&document.documentElement.scrollWidth<=innerWidth"),p.evaluate("[...document.querySelectorAll('.nu-nav button')].map(b=>[b.scrollWidth,b.clientWidth])"))
     s['b'].close(); s=run(pw,None,hash_='#argon'); check('before the first run','has not run yet' in s['p'].inner_text('#nuArgon')); check('no errors when empty',not s['err'],s['err']); s['b'].close()
-print('FAILED',bad)
+print('FAILED',bad); sys.exit(1 if bad else 0)

@@ -17,6 +17,10 @@ export function open(s) {
   const d = crypto.createDecipheriv('aes-256-gcm', key, iv); d.setAuthTag(tag);
   return Buffer.concat([d.update(ct), d.final()]).toString('utf8');
 }
+// Fingerprint of each alert address in use (for health.json): the app compares it with the phone's own address and says so when they differ. One-way, so the address itself stays private.
+export function pushIds() {
+  try { const subs = JSON.parse(open(JSON.parse(fs.readFileSync('auto/push_sub.json', 'utf8')).enc)); return (Array.isArray(subs) ? subs : [subs]).map((s) => crypto.createHash('sha256').update(s.endpoint).digest('hex').slice(0, 16)); } catch (e) { return null; }
+}
 export async function pushSend({ title = 'Message', body = '', url = 'https://random228967.github.io/Cbb-/' }) {
   try {
     if (!SECRET() || !fs.existsSync('auto/push_keys.json') || !fs.existsSync('auto/push_sub.json')) return 'push: not set up';
@@ -29,8 +33,8 @@ export async function pushSend({ title = 'Message', body = '', url = 'https://ra
     const webpush = (await import('web-push')).default;
     webpush.setVapidDetails('mailto:alerts@example.com', keys.pub, open(keys.enc));
     const list = Array.isArray(subs) ? subs : [subs];
-    let ok = 0;
-    for (const s of list) { try { await webpush.sendNotification(s, JSON.stringify({ title, body, url }), { TTL: 3600, urgency: 'high' }); ok++; } catch (e) { console.log('push fail', e.statusCode || e.message); } }
+    let ok = 0; const at = new Date().toISOString();   // Dec 26: the phone saves this next to its arrival time. TTL 3 h (was 1 h): a phone that is off or offline longer than an hour lost the alert for good
+    for (const s of list) { try { await webpush.sendNotification(s, JSON.stringify({ title, body, url, at }), { TTL: 3 * 3600, urgency: 'high' }); ok++; } catch (e) { console.log('push fail', e.statusCode || e.message); } }
     return `push: sent ${ok}/${list.length}`;
   } catch (e) { return 'push error: ' + e.message; }
 }

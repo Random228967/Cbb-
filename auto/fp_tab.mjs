@@ -439,6 +439,7 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     if (have.has(id)) continue; have.add(id);
     led.picks.push({ pick_id: id, ...r, logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0, paper: '3-book' }); paperToday++;
   }
+  let lastAlert = read('fp_today.json', {}).last_alert_at || null;   // Dec 26: when the last prop alert went out (the app checks that it arrived)
   let alertError = null;   // Dec 21: shown in the app when a prop alert could not be delivered
   const injury = (n) => /injur|out |ruled out|questionable|doubtful|sidelined|day-to-day|will not play|won't play|status/i.test(n.title + ' ' + (n.desc || '')) || (n.categories || []).some((c) => /injur/i.test(c));
   const news = (src, sport) => ((src && src.items) || []).map((n) => ({ sport, created: n.created, team: n.team_id, title: n.title, desc: n.desc, impact: n.impact, injury: injury(n), link: n.link }));
@@ -455,13 +456,13 @@ const isBBrow = (r) => r.line >= 3 && r.mine && r.mine.edge >= BB_EDGE && r.gap 
     if (fresh.length && NTFY && NOTIFY.alerts !== 'paused' && etMinNow >= 418 && etMinNow < 1425) {
       const res = NOTIFY.ntfy === 'off' ? { ok: true } : await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Props: ${fresh.length} bet now (sent ${hm} ET)${pinNote}. Tap to see.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'high', Click: NOTIFY.app_click || NOTIFY.app_url || 'https://random228967.github.io/Cbb-/' } });
       const pr = await pushSend({ title: NOTIFY.title || 'Message', body: `Props: ${fresh.length} bet now (sent ${hm} ET)${pinNote}. Tap to see.`, url: NOTIFY.app_click || NOTIFY.app_url || 'https://random228967.github.io/Cbb-/' });
-      console.log(pr); pushed = /sent [1-9]/.test(pr) || (NOTIFY.ntfy !== 'off' && res.ok);
+      console.log(pr); if (/sent [1-9]/.test(pr)) lastAlert = new Date().toISOString(); pushed = /sent [1-9]/.test(pr) || (NOTIFY.ntfy !== 'off' && res.ok);
       if (!pushed) { console.error('::error::prop alert NOT delivered: ' + pr); alertError = { at: new Date().toISOString(), why: pr.slice(0, 80) }; }
     }
     if (pushed || !fresh.length) for (const r of fresh) sent.push(`${r.player}|${r.mk}|${r.side}|${r.line}`);   // not pushed (paused / hours / failure): try again next scan
     console.log(`fp bet-now alert: ${fresh.length} newly bet now, push ${pushed ? 'sent' : 'not sent'}`);
   } catch (e) { console.log('fp bet-now alert error', String(e).slice(0, 120)); }
-  const out = { alert_error: alertError, generated_at: new Date().toISOString(), proj_updated: proj && proj.last_updated_ts ? new Date(proj.last_updated_ts * 1000).toISOString() : null, proj_count: proj ? proj.count : 0,
+  const out = { alert_error: alertError, last_alert_at: lastAlert, generated_at: new Date().toISOString(), proj_updated: proj && proj.last_updated_ts ? new Date(proj.last_updated_ts * 1000).toISOString() : null, proj_count: proj ? proj.count : 0,
     rows: rows.filter((r, i) => i < 60 || r.bet_state), rows_total: rows.length, nfl: nflInfo || read('fp_today.json', {}).nfl || null, nfl_rows: nflRows.slice(0, 80), news: [...news(nbaNews, 'NBA'), ...news(nflNews, 'NFL')].sort((a, b) => String(b.created).localeCompare(String(a.created))).slice(0, 60) };
   fs.writeFileSync('fp_today.json', JSON.stringify(out));
   console.log(`fp scan: ${P.size} projections, ${rows.length} prop comparisons, NFL ${nflGames.length} games / ${nflRows.length} ranked players with props (week ${nflInfo && nflInfo.week}, ranked ${nflInfo && nflInfo.ranked}), ${led.picks.filter((p) => p.status === 'OPEN').length} open test picks, credits today ${led.credits[day]}+${led.credits_nfl[day]}, left ${left}`);

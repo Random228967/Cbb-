@@ -160,6 +160,7 @@ const PIN = 'https://guest.api.arcadia.pinnacle.com/0.1';
 const PIN_HDR = { 'user-agent': UA['user-agent'], accept: 'application/json', origin: 'https://www.pinnacle.com', referer: 'https://www.pinnacle.com/' };
 const PIN_LEAGUE = { 'english-premier-league': [29, 'England - Premier League'], 'ncaa-basketball': [4, 'NCAA'], 'nba-basketball': [4, 'NBA'], 'wnba-basketball': [4, 'WNBA'], 'nfl-football': [15, 'NFL'], 'college-football': [15, 'NCAA'], 'nhl-hockey': [19, 'NHL'], 'mlb-baseball': [3, 'MLB'] };
 const pinStats = { ok: true, games: 0, matched: 0, unmatched: [] };
+const pinSportOk = new Set();   // Dec 26 fix: sports whose Pinnacle feed loaded this pass. One sport's failed request used to switch off the ½-unit bets of every sport
 const pinArchive = [];   // every Pinnacle pre-game line seen this pass (archived to the odds-data branch below)
 async function pinJson(u) { try { const r = await fetch(u, { headers: PIN_HDR }); if (!r.ok) return null; return await r.json(); } catch (e) { return null; } }
 const pinLeagues = {};
@@ -167,10 +168,11 @@ const pinLeagues = {};
 async function pinGames(sport) {
   const L = PIN_LEAGUE[sport]; if (!L) return [];
   // Dec 14 fix (status only): a failed league list (e.g. Pinnacle's 503 "maintenance") used to leave the feed reported as 'ok' with 0 games.
-  if (!pinLeagues[L[0]]) { const j = await pinJson(`${PIN}/sports/${L[0]}/leagues?all=false`); if (!j) pinStats.ok = false; pinLeagues[L[0]] = j || []; }
-  const lg = pinLeagues[L[0]].find((x) => x.name === L[1]); if (!lg) return [];
+  if (!pinLeagues[L[0]]) { const j = await pinJson(`${PIN}/sports/${L[0]}/leagues?all=false`); if (!Array.isArray(j) || !j.length) { pinStats.ok = false; return []; } pinLeagues[L[0]] = j; }   // a failed list is asked for again by the next sport, never remembered as empty
+  const lg = pinLeagues[L[0]].find((x) => x.name === L[1]); if (!lg) { pinSportOk.add(sport); return []; }
   const [mus, mks] = await Promise.all([pinJson(`${PIN}/leagues/${lg.id}/matchups`), pinJson(`${PIN}/leagues/${lg.id}/markets/straight`)]);
   if (!mus || !mks) { pinStats.ok = false; return []; }
+  pinSportOk.add(sport);
   const games = new Map();
   for (const m of mus) {
     if (m.type !== 'matchup' || m.parentId || m.isLive) continue;
@@ -685,7 +687,7 @@ for (const [k, g] of QUIET ? [] : groups) {
   // book's line is 1-2 pts off the others; on the same line (only the price differs) almost none of it held up. So small bets need that.
   const smallGap = c ? lineGap(c, null, c) : 0;
   // Dec 18 fix: 'not posted by Pinnacle' only means something when the Pinnacle feed worked this pass (an outage made every game look unposted)
-  if (!opts.length && pinStats.ok && pinStats.games > 0 && c && !q && c.pin_ev == null && c.pin_posted === false && c.ev >= EV_MIN && ['draftkings', 'fanduel'].includes(c.book)
+  if (!opts.length && pinStats.games > 0 && c && pinSportOk.has(c.sport) && !q && c.pin_ev == null && c.pin_posted === false && c.ev >= EV_MIN && ['draftkings', 'fanduel'].includes(c.book)
       && (c.mk === 'm' || (smallGap >= 1 - 1e-9 && smallGap <= MAX_GAP + 1e-9)))
     opts.push({ p: c, cons: c.ev, pin: null, kind: 'small' });
   if (!opts.length) continue;

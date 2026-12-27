@@ -388,7 +388,7 @@ async function main() {
       D.used = Number((D.used + stake).toFixed(2)); led.picks.push(p); made.push(p);
     }
     D[key] = { at: new Date(NOW).toISOString(), games: soon.length, picks: made.length };
-    if (made.length) { const r = await send(`Got ${made.length === 1 ? 'one' : made.length} for today. Tap to see ${made.length === 1 ? 'it' : 'them'}.`), ok = /sent [1-9]/.test(r) || /^dry/.test(r); for (const p of made) if (ok) p.alerted_at = new Date().toISOString(); else p.alert_failed = r; console.log('alert:', r); if (!ok) console.log('::error::ARGON ALERT NOT DELIVERED:', r); }
+    if (made.length) { const r = await send(`Got ${made.length === 1 ? 'one' : made.length} for today. Tap to see ${made.length === 1 ? 'it' : 'them'}.`), ok = /sent [1-9]/.test(r) || /^dry/.test(r); for (const p of made) if (ok) p.alerted_at = new Date().toISOString(); else if (r !== 'alerts paused') p.alert_failed = r; console.log('alert:', r); if (!ok && r !== 'alerts paused') console.log('::error::ARGON ALERT NOT DELIVERED:', r); }
   } else if (wave && !D[key]) console.log('wave', wave, 'waiting: feed not ready');
   const slim = ({ g, ...o }) => ({ ...o, gid: g.gid, matchup: `${g.away} @ ${g.home}`, t: g.start });
   const have = new Set(led.picks.map((p) => p.id)), seen = new Set();

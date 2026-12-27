@@ -22,7 +22,7 @@ export function clash(g, side, L) {   // bets already given or ticked on the sam
   const ck = L.checks || {}, out = [];
   const add = (p, key, on) => { if (!on || !find(g, [p], (x) => x.home, (x) => x.away, (x) => x.commence_time)) return; out.push(String(p.side).toLowerCase() === side ? 'same' : 'other'); };
   for (const p of L.ev || []) if (p.league === 'NCAAB' && p.mk === 't') { const c = ck['ev|' + String(p.pick_id).replace(/^evp?_/, '')] || {}; add(p, 0, c.placed_at || (p.bet === true && !c.missing_at)); }
-  for (const p of L.argon || []) if (p.mk === 't' && !p.old) { const c = ck['argon|' + p.id] || {}; add(p, 0, c.placed_at || (p.status === 'OPEN' && !c.missing_at)); }
+  for (const p of L.argon || []) if (p.mk === 't' && !p.old) { const c = ck['argon|' + p.id] || {}; add(p, 0, c.placed_at); }   // Dec 26: ARGON is tracking only, so only one the user really placed can block a totals bet
   return out.includes('other') ? 'You already have the other side of this total' : out.includes('same') ? 'You already have this bet from another tab' : null;
 }
 const dec = (o) => 1 + (o > 0 ? o / 100 : 100 / -o);
