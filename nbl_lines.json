@@ -139,15 +139,36 @@
       "under": -115
      },
      "last": {
-      "at": "2026-12-27T08:45:05.013Z",
+      "at": "2026-12-27T11:41:48.214Z",
       "line": 189.5,
-      "over": -108,
-      "under": -115
+      "over": -110,
+      "under": -113
+     }
+    }
+   }
+  },
+  "77b0e238e3dfc24db06738dac91fd91f": {
+   "t": "2027-01-01T08:30:00Z",
+   "h": "Tasmania JackJumpers",
+   "a": "Perth Wildcats",
+   "books": {
+    "betrivers": {
+     "first": {
+      "at": "2026-12-27T11:41:48.214Z",
+      "line": 189.5,
+      "over": -112,
+      "under": -112
+     },
+     "last": {
+      "at": "2026-12-27T11:41:48.214Z",
+      "line": 189.5,
+      "over": -112,
+      "under": -112
      }
     }
    }
   }
  },
- "remaining": 3426,
- "last_pull": "2026-12-27T08:45:05.013Z"
+ "remaining": 3425,
+ "last_pull": "2026-12-27T11:41:48.214Z"
 }
