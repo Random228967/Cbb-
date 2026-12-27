@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T01:34:04.950Z",
+ "updated_at": "2026-12-27T01:43:56.357Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4360,6 +4360,17 @@
    "game": "Grizzlies @ Clippers, tonight 10:40 PM",
    "stake": "$25",
    "bonus_id": "dksgp30a-1226"
+  },
+  "bonus|2026-12-26|dksgp30b-1226": {
+   "placed_at": "2026-12-27T01:43:54.999Z",
+   "updated_at": "2026-12-27T01:43:54.999Z",
+   "missing_at": null,
+   "selection": "Clippers +15.5 + Aaron Gordon Under 5.5 rebounds + Keaton Wagler Under 4.5 rebounds",
+   "price": "up to +345, about +449 boosted",
+   "title": "DraftKings 30% SGP Boost ($50 max): bet before 10:30 PM",
+   "game": "Grizzlies @ Clippers, tonight 10:40 PM",
+   "stake": "$15",
+   "bonus_id": "dksgp30b-1226"
   }
  }
 }
