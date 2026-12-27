@@ -165,7 +165,8 @@ for _l,_fn in (('>= 0',lambda e:e>=0),('-7% to 0',lambda e:-.07<=e<0),('< -7%',l
 _r=(now.replace(day=1)+dt.timedelta(days=32)).replace(day=1,hour=0,minute=0,second=0,microsecond=0)   # Dec 22 fix: the Odds API resets on the 1st of the month (its FAQ), not the 13th
 _nb=load('nbl_lines')   # Dec 26 fix: ev_ledger's number only moves on the scanner's own paid calls; nbl_lines reads the balance every few hours
 if (_nb.get('last_pull') or '')>(d.get('last_run') or '') and _nb.get('remaining') is not None: d['credits_left']=_nb['remaining']; print('  real balance',_nb['remaining'],'at',_nb['last_pull'])
-if d.get('credits_left'): _dl=(_r-now).total_seconds()/86400; print(f"CREDIT PACE: {d['credits_left']} left, {_dl:.1f} days to reset -> max {(d['credits_left']-3000)/max(1,_dl):.0f}/day to keep 3,000")   # Dec 25 fix: whole days rounded down made the daily limit look too high
+_f=2500 if now<dt.datetime(2027,1,1,tzinfo=dt.timezone.utc) else 3000   # user yes, Dec 27 (auto/credits.mjs)
+if d.get('credits_left'): _dl=(_r-now).total_seconds()/86400; print(f"CREDIT PACE: {d['credits_left']} left, {_dl:.1f} days to reset -> max {(d['credits_left']-_f)/max(1,_dl):.0f}/day to keep {_f:,}")   # Dec 25 fix: whole days rounded down made the daily limit look too high
 # Dec 21 (user yes): WATCH-ONLY ledger for college games Pinnacle does NOT list. The pass ledger (2-5% consensus edge) already logs them (pin_ev null).
 # Never alerted. Decide at n>=100 graded: only if ROI CI is above 0 AND true-close CLV (needs consensus close, not yet logged) is positive.
 try:

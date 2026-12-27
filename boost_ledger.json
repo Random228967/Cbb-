@@ -958,8 +958,8 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-26T18:02:45.260Z",
-   "status": "PENDING",
-   "placed": null,
+   "status": "WITHDRAWN",
+   "placed": false,
    "result": null,
    "close": null
   },
@@ -979,6 +979,100 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-26T18:02:45.263Z",
+   "status": "WITHDRAWN",
+   "placed": false,
+   "result": null,
+   "close": null
+  },
+  {
+   "key": "2026-12-27|dknfl30-1227|Atlanta Falcons +3.5|Cleveland Browns +6.5|New England Patriots +7.5",
+   "day": "2026-12-27",
+   "token": "dknfl30-1227",
+   "title": "DraftKings 30% NFL Parlay Boost ($50 max): bet before 1:00 PM",
+   "rule": "Must show +300 or longer before the boost. If it is under +300, change the Browns to +5.5.",
+   "boost": "1227",
+   "legs": [
+    {
+     "text": "Atlanta Falcons +3.5",
+     "price": "-115",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC84695499P350_1"
+    },
+    {
+     "text": "Cleveland Browns +6.5",
+     "price": "-179",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87781269P650_3"
+    },
+    {
+     "text": "New England Patriots +7.5",
+     "price": "-258",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87781194P750_3"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-27T15:19:03.537Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
+  },
+  {
+   "key": "2026-12-27|fd25a-1227|Carolina Panthers to win",
+   "day": "2026-12-27",
+   "token": "fd25a-1227",
+   "title": "FanDuel 25% Boost #1: bet before 1:00 PM",
+   "rule": "Straight bet. Take -155 or better before the boost. Turn the boost on before placing.",
+   "boost": "1227",
+   "legs": [
+    {
+     "text": "Carolina Panthers to win",
+     "price": "-148",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634228780&selectionId=50198"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-27T15:19:03.541Z",
+   "status": "WITHDRAWN",
+   "placed": false,
+   "result": null,
+   "close": null
+  },
+  {
+   "key": "2026-12-27|fd25b-1227|Los Angeles Clippers +10.5",
+   "day": "2026-12-27",
+   "token": "fd25b-1227",
+   "title": "FanDuel 25% Boost #2: bet now",
+   "rule": "Straight bet. Take +10.5 at -120 or better before the boost. Skip +9.5. Turn the boost on before placing.",
+   "boost": "1227",
+   "legs": [
+    {
+     "text": "Los Angeles Clippers +10.5",
+     "price": "-114",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636674233&selectionId=6023845"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-27T15:19:03.541Z",
+   "status": "WITHDRAWN",
+   "placed": false,
+   "result": null,
+   "close": null
+  },
+  {
+   "key": "2026-12-27|fd25c-1227|Jalen Nailor Under 15.5 receiving yards",
+   "day": "2026-12-27",
+   "token": "fd25c-1227",
+   "title": "FanDuel 25% Boost #1: bet now",
+   "rule": "Straight bet. Take Under 15.5 at -125 or better before the boost. Skip a lower line. Turn the boost on before placing.",
+   "boost": "1227",
+   "legs": [
+    {
+     "text": "Jalen Nailor Under 15.5 receiving yards",
+     "price": "-113",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637040715&selectionId=40975111"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-27T15:25:14.998Z",
    "status": "PENDING",
    "placed": null,
    "result": null,

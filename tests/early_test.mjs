@@ -1,5 +1,5 @@
 // Early totals tests: node tests/early_test.mjs   (fake prices and clock; no network, no credits, no alerts)
-import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
+import { BET_FLOOR } from '../auto/credits.mjs'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 process.env.TEST = '1'; process.env.DRY = '1'; process.env.ODDS_API_KEY = 'x';
 const root = process.cwd(), W = fs.mkdtempSync(path.join(os.tmpdir(), 'et-')); fs.mkdirSync(W + '/auto'); process.chdir(W);
 let bad = 0; const ck = (n, ok, x) => { console.log(ok ? 'ok  ' : 'FAIL', n, ok ? '' : JSON.stringify(x)); bad += ok ? 0 : 1; };
@@ -20,7 +20,7 @@ fresh(); await M.look(L, at(0)); LINE = 144.5; await M.look(L, at(20)); ck('gap 
 fresh(); await M.look(L, at(0)); LINE = 142.5; await M.look(L, at(8)); LINE = 144.5; await M.look(L, at(16)); ck('opener that did not qualify = no bet', !L.picks.length && n === 0);
 fresh(); await M.look(L, at(0)); LINE = 144.5; LIVE = 142.5; for (const m of [8, 16, 24, 32]) await M.look(L, at(m)); ck('live check disagrees = no bet, two tries', !L.picks.length && n === 2, n);
 fresh(); fs.writeFileSync('ev_ledger.json', JSON.stringify({ credits_left: 4000, picks: [{ pick_id: 'ev_NCAAB_x_t_over', league: 'NCAAB', mk: 't', side: 'over', bet: true, home: 'Dayton Flyers', away: 'SE Louisiana Lions', commence_time: tip }] })); await M.look(L, at(0)); LINE = 144.5; r = await M.look(L, at(8)); ck('never the other side', !r.made.length && L.picks[0]?.block, L.picks);
-fresh(); left = 3005; await M.look(L, at(0)); LINE = 144.5; await M.look(L, at(8)); ck('credit floor', n === 0 && /3,000/.test(L.today.err));
+fresh(); left = BET_FLOOR + 5; await M.look(L, at(0)); LINE = 144.5; await M.look(L, at(8)); ck('credit floor', n === 0 && /credits are at the/.test(L.today.err));
 fresh(); await M.look(L, at(0)); L.credits['20261225'] = 4; LINE = 144.5; await M.look(L, at(8)); ck('four checks a day', n === 0 && /limit/.test(L.today.err));
 fresh(); nums({ made_at: '2026-12-24T12:00:00Z' }); await M.look(L, at(0)); LINE = 144.5; await M.look(L, at(8)); ck('old numbers refused', !L.picks.length && n === 0 && /not ready/.test(L.today.err));
 fresh(); L.record = { stop: true }; await M.look(L, at(0)); LINE = 144.5; await M.look(L, at(8)); ck('stopped = no bet', !L.picks.length && n === 0);

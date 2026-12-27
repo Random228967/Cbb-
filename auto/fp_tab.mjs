@@ -9,6 +9,7 @@
 // MODE=grade: grades fp_ledger.json from ESPN box scores.
 import { ODDS_API_KEY, oddsOff } from './odds_switch.mjs';
 import fs from 'node:fs';
+import { PROP_FLOOR } from './credits.mjs';
 import { pinProps, pinCheck } from './pin_props.mjs';   // Dec 21: Pinnacle's own props as a price check (information only)
 import { split as injSplit, nickKey, tipSoon, SETTLE_MIN } from './prop_injury.mjs';   // Dec 25 (user yes): narrower injury hold
 import { tipScan } from './tip_scan.mjs';   // Dec 25 (user yes): full re-scan about an hour before tip
@@ -23,7 +24,7 @@ const MINE = ['draftkings', 'fanduel', 'fanatics'];
 const BNAME = { draftkings: 'DraftKings', fanduel: 'FanDuel', fanatics: 'Fanatics', betmgm: 'BetMGM', williamhill_us: 'Caesars', betrivers: 'BetRivers', espnbet: 'ESPN Bet' };
 // market -> [FantasyPros field, ESPN box label, variance factor (stat variance ~ k x mean)]
 const MK = { player_points: ['points', 'PTS', 2.2], player_rebounds: ['rebounds', 'REB', 1.3], player_assists: ['assists', 'AST', 1.4], player_threes: ['three_points_made', '3PT', 1.3] };
-const LOG_EDGE = 0.10, LOG_GAP = 0.20, LOG_MIN = 20, LOG_PER_DAY = 15, DAY_CAP = Number(env.FP_DAY_CAP || 64), BASE_CAP = 35, FLOOR = 3000;   // Dec 23 (user: "increase the limit to not miss games"): 35 -> 64 = 16 games, a full night. See moreOk
+const LOG_EDGE = 0.10, LOG_GAP = 0.20, LOG_MIN = 20, LOG_PER_DAY = 15, DAY_CAP = Number(env.FP_DAY_CAP || 64), BASE_CAP = 35, FLOOR = PROP_FLOOR;   // Dec 23 (user: "increase the limit to not miss games"): 35 -> 64 = 16 games, a full night. See moreOk
 // Games past the old 35-credit cap are bought only while the balance leaves 40 credits a day for the live bet checks until the reset on the 1st.
 const daysToReset = () => { const d = new Date(), n = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); return Math.max(1, Math.ceil((n - d) / 864e5)); }, moreOk = (used, left) => used + 4 <= BASE_CAP || (left != null && left > FLOOR + 40 * daysToReset());
 // NFL: position -> prop market; market -> [ESPN box group, ESPN label]

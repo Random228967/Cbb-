@@ -5,11 +5,11 @@
  "credits": {},
  "today": {
   "day": "20261228",
-  "looks": 87,
-  "openers": 11,
+  "looks": 152,
+  "openers": 12,
   "checks": 0,
   "numbers": 36,
-  "at": "2026-12-27T14:17:37.576Z",
+  "at": "2026-12-27T16:11:26.839Z",
   "games": 13,
   "tries": {}
  },
@@ -23,5 +23,5 @@
   "hi": null,
   "stop": false
  },
- "updated_at": "2026-12-27T14:17:37.656Z"
+ "updated_at": "2026-12-27T16:11:27.029Z"
 }

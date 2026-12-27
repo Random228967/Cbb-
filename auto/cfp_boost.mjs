@@ -1,6 +1,7 @@
 // CFP Round 1 DraftKings Profit Boost Pack (ID PW6EWX): token 1 = 50% boost, single/parlay, odds -200 or longer, max $50;
 // token 2 = 30% boost, 3+ leg parlay, odds +300 or longer, max $50. Finds the best use of each, writes bonus_today.json, alerts by ntfy.
 // Never places bets. DRY=1: print only (no file, no alert). ~40 Odds API credits per run.
+import { PROP_FLOOR } from './credits.mjs';
 import { ODDS_API_KEY, oddsOff } from './odds_switch.mjs';
 import fs from 'node:fs';
 const env = process.env, KEY = ODDS_API_KEY, DRY = env.DRY === '1';
@@ -22,7 +23,7 @@ const ev = await api('sports/americanfootball_ncaaf/events');
 const now = Date.now();
 const games = ev.filter((g) => CFP.includes(g.home_team) && CFP.includes(g.away_team) && new Date(g.commence_time) > now + 20 * 60000 && new Date(g.commence_time) < now + 80 * 3600000);
 console.log('CFP games found:', games.map((g) => `${g.away_team} @ ${g.home_team} ${g.commence_time}`).join(' | ') || 'none');
-if (+left && +left < 3200) { console.log('credits low, abort', left); process.exit(0); }
+if (+left && +left < PROP_FLOOR) { console.log('credits low, abort', left); process.exit(0); }
 const cands = [];
 for (const g of games) {
   const gname = `${g.away_team} @ ${g.home_team}`;
