@@ -494,9 +494,43 @@
    "obs_wind": 13.7,
    "obs_gust": 29.8,
    "clv_note": "Dec 26 research: DK 47.5 -105; DK close 47.5; Pinnacle 48 at the alert, 47.5 at the close (over -102, under -110) = half a point under his alert-time number, his own number equal to the close, price about -0.6% vs the no-vig close; forecast 14.3 mph, observed 13.7"
+  },
+  {
+   "pick_id": "nfl_teaser_401873151",
+   "test": "nfl_teaser",
+   "sport": "NFL",
+   "event_id": "401873151",
+   "game": "New England Patriots @ New York Jets",
+   "commence_time": "2026-12-27T18:00Z",
+   "side": "away",
+   "selection": "New England Patriots +8.5 (teaser leg from +2.5)",
+   "line": 2.5,
+   "teased": 8.5,
+   "price": null,
+   "book": "DraftKings",
+   "logged_at": "2026-12-27T12:53:59.988Z",
+   "status": "OPEN",
+   "pnl": 0
+  },
+  {
+   "pick_id": "nfl_teaser_401873144",
+   "test": "nfl_teaser",
+   "sport": "NFL",
+   "event_id": "401873144",
+   "game": "Carolina Panthers @ Pittsburgh Steelers",
+   "commence_time": "2026-12-27T18:00Z",
+   "side": "home",
+   "selection": "Pittsburgh Steelers +8.5 (teaser leg from +2.5)",
+   "line": 2.5,
+   "teased": 8.5,
+   "price": null,
+   "book": "DraftKings",
+   "logged_at": "2026-12-27T12:54:00.032Z",
+   "status": "OPEN",
+   "pnl": 0
   }
  ],
- "updated_at": "2026-12-27T08:48:52.940Z",
+ "updated_at": "2026-12-27T12:54:00.481Z",
  "wind_obs": {
   "401873127": {
    "game": "Atlanta Falcons @ Washington Commanders",
@@ -864,6 +898,70 @@
    },
    "final_total": 33,
    "dk_close_total": 37.5
+  },
+  "401873144": {
+   "game": "Carolina Panthers @ Pittsburgh Steelers",
+   "commence_time": "2026-12-27T18:00Z",
+   "venue": "Acrisure Stadium",
+   "lat": 40.44062,
+   "lon": -79.99589,
+   "fc": [
+    {
+     "at": "2026-12-27T12:53:59.550Z",
+     "wind": 4.2,
+     "gust": 7.7,
+     "temp": 46,
+     "dk_total": 42.5
+    }
+   ]
+  },
+  "401873149": {
+   "game": "Cleveland Browns @ Baltimore Ravens",
+   "commence_time": "2026-12-27T18:00Z",
+   "venue": "M&T Bank Stadium",
+   "lat": 39.29038,
+   "lon": -76.61219,
+   "fc": [
+    {
+     "at": "2026-12-27T12:53:59.775Z",
+     "wind": 2.2,
+     "gust": 3.4,
+     "temp": 44,
+     "dk_total": 41.5
+    }
+   ]
+  },
+  "401873150": {
+   "game": "Los Angeles Chargers @ Miami Dolphins",
+   "commence_time": "2026-12-27T18:00Z",
+   "venue": "Hard Rock Stadium",
+   "lat": 25.94204,
+   "lon": -80.2456,
+   "fc": [
+    {
+     "at": "2026-12-27T12:53:59.098Z",
+     "wind": 7,
+     "gust": 9.6,
+     "temp": 79,
+     "dk_total": 42.5
+    }
+   ]
+  },
+  "401873151": {
+   "game": "New England Patriots @ New York Jets",
+   "commence_time": "2026-12-27T18:00Z",
+   "venue": "MetLife Stadium",
+   "lat": 40.83399,
+   "lon": -74.09709,
+   "fc": [
+    {
+     "at": "2026-12-27T12:53:59.324Z",
+     "wind": 2.1,
+     "gust": 8.1,
+     "temp": 46,
+     "dk_total": 40.5
+    }
+   ]
   }
  }
 }
