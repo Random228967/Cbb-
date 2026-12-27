@@ -13,7 +13,7 @@
     "margin": 20.1,
     "total": 157.0
    },
-   "own_at": "2026-12-26T15:36:48Z",
+   "own_at": "2026-12-27T10:10:23Z",
    "status": "pre"
   },
   "401926137": {
@@ -28,7 +28,7 @@
     "margin": 28.0,
     "total": 148.0
    },
-   "own_at": "2026-12-26T15:36:48Z",
+   "own_at": "2026-12-27T10:10:23Z",
    "status": "pre"
   },
   "401921824": {
@@ -43,7 +43,7 @@
     "margin": 24.7,
     "total": 138.9
    },
-   "own_at": "2026-12-26T15:36:48Z",
+   "own_at": "2026-12-27T10:10:23Z",
    "status": "pre"
   },
   "401921092": {
@@ -58,7 +58,7 @@
     "margin": 8.8,
     "total": 138.6
    },
-   "own_at": "2026-12-26T15:36:48Z",
+   "own_at": "2026-12-27T10:10:23Z",
    "status": "pre"
   },
   "401906859": {
@@ -73,7 +73,7 @@
     "margin": 31.5,
     "total": 142.0
    },
-   "own_at": "2026-12-26T15:36:48Z",
+   "own_at": "2026-12-27T10:10:23Z",
    "status": "pre"
   },
   "401924864": {
@@ -88,7 +88,7 @@
     "margin": -3.1,
     "total": 142.3
    },
-   "own_at": "2026-12-26T15:36:48Z",
+   "own_at": "2026-12-27T10:10:23Z",
    "status": "pre"
   },
   "401924767": {
@@ -103,7 +103,7 @@
     "margin": -2.8,
     "total": 163.9
    },
-   "own_at": "2026-12-26T15:36:48Z",
+   "own_at": "2026-12-27T10:10:23Z",
    "status": "pre"
   },
   "401921196": {
@@ -118,7 +118,7 @@
     "margin": 7.0,
     "total": 127.7
    },
-   "own_at": "2026-12-26T15:36:48Z",
+   "own_at": "2026-12-27T10:10:23Z",
    "status": "pre"
   },
   "401920929": {
@@ -133,7 +133,7 @@
     "margin": 0.2,
     "total": 129.7
    },
-   "own_at": "2026-12-26T15:36:48Z",
+   "own_at": "2026-12-27T10:10:23Z",
    "status": "pre"
   },
   "401925082": {
@@ -148,7 +148,7 @@
     "margin": 11.2,
     "total": 139.3
    },
-   "own_at": "2026-12-26T15:36:48Z",
+   "own_at": "2026-12-27T10:10:23Z",
    "status": "pre"
   },
   "401920805": {
@@ -163,7 +163,277 @@
     "margin": 37.4,
     "total": 153.8
    },
-   "own_at": "2026-12-26T15:36:48Z",
+   "own_at": "2026-12-27T10:10:23Z",
+   "status": "pre"
+  },
+  "401911837": {
+   "id": "401911837",
+   "date": "2026-12-30T18:00Z",
+   "home": "Western Carolina",
+   "away": "Chattanooga",
+   "neutral": false,
+   "pool": true,
+   "meac": false,
+   "own": {
+    "margin": 5.1,
+    "total": 148.7
+   },
+   "own_at": "2026-12-27T10:10:23Z",
+   "status": "pre"
+  },
+  "401921291": {
+   "id": "401921291",
+   "date": "2026-12-30T19:00Z",
+   "home": "Holy Cross",
+   "away": "Army",
+   "neutral": false,
+   "pool": true,
+   "meac": false,
+   "own": {
+    "margin": -2.7,
+    "total": 142.6
+   },
+   "own_at": "2026-12-27T10:10:23Z",
+   "status": "pre"
+  },
+  "401921271": {
+   "id": "401921271",
+   "date": "2026-12-30T19:00Z",
+   "home": "Loyola Maryland",
+   "away": "Boston University",
+   "neutral": false,
+   "pool": true,
+   "meac": false,
+   "own": {
+    "margin": -7.8,
+    "total": 141.2
+   },
+   "own_at": "2026-12-27T10:10:23Z",
+   "status": "pre"
+  },
+  "401921248": {
+   "id": "401921248",
+   "date": "2026-12-30T21:00Z",
+   "home": "Navy",
+   "away": "Lafayette",
+   "neutral": false,
+   "pool": true,
+   "meac": false,
+   "own": {
+    "margin": 1.7,
+    "total": 134.8
+   },
+   "own_at": "2026-12-27T10:10:23Z",
+   "status": "pre"
+  },
+  "401924926": {
+   "id": "401924926",
+   "date": "2026-12-30T21:30Z",
+   "home": "Lehigh",
+   "away": "American University",
+   "neutral": false,
+   "pool": true,
+   "meac": false,
+   "own": {
+    "margin": -1.0,
+    "total": 141.7
+   },
+   "own_at": "2026-12-27T10:10:23Z",
+   "status": "pre"
+  },
+  "401919216": {
+   "id": "401919216",
+   "date": "2026-12-30T23:00Z",
+   "home": "Youngstown State",
+   "away": "Northern Illinois",
+   "neutral": false,
+   "pool": true,
+   "meac": false,
+   "own": {
+    "margin": -0.4,
+    "total": 147.1
+   },
+   "own_at": "2026-12-27T10:10:23Z",
+   "status": "pre"
+  },
+  "401911838": {
+   "id": "401911838",
+   "date": "2026-12-30T23:00Z",
+   "home": "Wofford",
+   "away": "Tennessee Tech",
+   "neutral": false,
+   "pool": true,
+   "meac": false,
+   "own": {
+    "margin": -5.4,
+    "total": 173.9
+   },
+   "own_at": "2026-12-27T10:10:23Z",
+   "status": "pre"
+  },
+  "401911836": {
+   "id": "401911836",
+   "date": "2026-12-30T23:00Z",
+   "home": "VMI",
+   "away": "Furman",
+   "neutral": false,
+   "pool": true,
+   "meac": false,
+   "own": {
+    "margin": -6.2,
+    "total": 152.4
+   },
+   "own_at": "2026-12-27T10:10:23Z",
+   "status": "pre"
+  },
+  "401911835": {
+   "id": "401911835",
+   "date": "2026-12-30T23:00Z",
+   "home": "Mercer",
+   "away": "East Tennessee State",
+   "neutral": false,
+   "pool": true,
+   "meac": false,
+   "own": {
+    "margin": 2.3,
+    "total": 152.1
+   },
+   "own_at": "2026-12-27T10:10:23Z",
+   "status": "pre"
+  },
+  "401920780": {
+   "id": "401920780",
+   "date": "2026-12-31T00:00Z",
+   "home": "Bucknell",
+   "away": "Colgate",
+   "neutral": false,
+   "pool": true,
+   "meac": false,
+   "own": {
+    "margin": -4.9,
+    "total": 140.3
+   },
+   "own_at": "2026-12-27T10:10:23Z",
+   "status": "pre"
+  },
+  "401919219": {
+   "id": "401919219",
+   "date": "2026-12-31T00:00Z",
+   "home": "Purdue Fort Wayne",
+   "away": "Robert Morris",
+   "neutral": false,
+   "pool": true,
+   "meac": false,
+   "own": {
+    "margin": 4.3,
+    "total": 140.1
+   },
+   "own_at": "2026-12-27T10:10:23Z",
+   "status": "pre"
+  },
+  "401919218": {
+   "id": "401919218",
+   "date": "2026-12-31T00:00Z",
+   "home": "Cleveland State",
+   "away": "Wright State",
+   "neutral": false,
+   "pool": true,
+   "meac": false,
+   "own": {
+    "margin": -10.4,
+    "total": 150.7
+   },
+   "own_at": "2026-12-27T10:10:23Z",
+   "status": "pre"
+  },
+  "401919217": {
+   "id": "401919217",
+   "date": "2026-12-31T00:00Z",
+   "home": "Northern Kentucky",
+   "away": "IU Indianapolis",
+   "neutral": false,
+   "pool": true,
+   "meac": false,
+   "own": {
+    "margin": 3.6,
+    "total": 163.6
+   },
+   "own_at": "2026-12-27T10:10:23Z",
+   "status": "pre"
+  },
+  "401919215": {
+   "id": "401919215",
+   "date": "2026-12-31T00:00Z",
+   "home": "Detroit Mercy",
+   "away": "Milwaukee",
+   "neutral": false,
+   "pool": true,
+   "meac": false,
+   "own": {
+    "margin": -4.8,
+    "total": 152.3
+   },
+   "own_at": "2026-12-27T10:10:23Z",
+   "status": "pre"
+  },
+  "401919214": {
+   "id": "401919214",
+   "date": "2026-12-31T00:00Z",
+   "home": "Oakland",
+   "away": "Green Bay",
+   "neutral": false,
+   "pool": true,
+   "meac": false,
+   "own": {
+    "margin": 2.6,
+    "total": 149.6
+   },
+   "own_at": "2026-12-27T10:10:23Z",
+   "status": "pre"
+  },
+  "401911834": {
+   "id": "401911834",
+   "date": "2026-12-31T00:00Z",
+   "home": "UNC Greensboro",
+   "away": "The Citadel",
+   "neutral": false,
+   "pool": true,
+   "meac": false,
+   "own": {
+    "margin": 6.6,
+    "total": 144.8
+   },
+   "own_at": "2026-12-27T10:10:23Z",
+   "status": "pre"
+  },
+  "401911577": {
+   "id": "401911577",
+   "date": "2026-12-31T02:00Z",
+   "home": "UT Martin",
+   "away": "Morehead State",
+   "neutral": false,
+   "pool": true,
+   "meac": false,
+   "own": {
+    "margin": 12.7,
+    "total": 143.0
+   },
+   "own_at": "2026-12-27T10:10:23Z",
+   "status": "pre"
+  },
+  "401911563": {
+   "id": "401911563",
+   "date": "2026-12-31T02:00Z",
+   "home": "SIU Edwardsville",
+   "away": "Lindenwood",
+   "neutral": false,
+   "pool": true,
+   "meac": false,
+   "own": {
+    "margin": 4.7,
+    "total": 140.5
+   },
+   "own_at": "2026-12-27T10:10:23Z",
    "status": "pre"
   }
  },
@@ -241,7 +511,7 @@
    "propose": false
   }
  },
- "updated_at": "2026-12-26T15:36:48Z",
+ "updated_at": "2026-12-27T10:10:23Z",
  "n_games": 2757,
  "n_lined": 2223
 }
