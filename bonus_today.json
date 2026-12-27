@@ -14,31 +14,31 @@
    "order": -4.5,
    "title": "Fanatics 50% NFL SGP Boost ($5 max): bet 7:15 to 8:15 PM",
    "stake": "$5",
-   "rule": "One same-game parlay. Take +400 or longer before the boost (+600 with it). If it is under +400, change the Cowboys to Under 28.5 and take +425 or longer (+637 with it). Otherwise skip.",
+   "rule": "One same-game parlay. Take +400 or longer before the boost (+600 with it). If it is under +400, change the Jaguars to -5.5 and take +425 or longer (+637 with it). Otherwise skip.",
    "legs": [
     {
-     "text": "Jacksonville Jaguars to win",
-     "price": "-190",
-     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226247511%22%2C%22marketId%22%3A%22823736676%22%2C%22selectionId%22%3A%222023613150%22%7D%5D%7D"
+     "text": "Jacksonville Jaguars -3.5",
+     "price": "+105",
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226247511%22%2C%22marketId%22%3A%22825919369%22%2C%22selectionId%22%3A%222028770876%22%7D%5D%7D"
     },
     {
-     "text": "Cowboys team total Under 30.5",
-     "price": "-230",
-     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226247511%22%2C%22marketId%22%3A%22834904516%22%2C%22selectionId%22%3A%222049453096%22%7D%5D%7D"
+     "text": "Jaguars-Cowboys Under 59.5",
+     "price": "-155",
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226247511%22%2C%22marketId%22%3A%22825919515%22%2C%22selectionId%22%3A%222028771164%22%7D%5D%7D"
     },
     {
-     "text": "Javonte Williams Under 2.5 receptions",
-     "price": "check",
-     "link": ""
+     "text": "Jaguars team total Over 20.5",
+     "price": "-800",
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226247511%22%2C%22marketId%22%3A%22834904450%22%2C%22selectionId%22%3A%222049452892%22%7D%5D%7D"
     },
     {
-     "text": "Parker Washington Under 5.5 receptions",
-     "price": "check",
-     "link": ""
+     "text": "Brian Thomas Jr. Under 1.5 receptions",
+     "price": "-170",
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226247511%22%2C%22marketId%22%3A%22837311628%22%2C%22selectionId%22%3A%222055007281%22%7D%5D%7D"
     }
    ],
    "est_odds": "need +400 or longer, +600 boosted",
-   "win": "about 15%"
+   "win": "about 16%"
   },
   {
    "id": "dkjax30-1227",
