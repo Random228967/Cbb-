@@ -1,6 +1,8 @@
 # RESEARCH ONLY (Dec 21 2026): season-long NBA prop price history (auto/season_props.mjs) -> odds-data branch papi_props/. No bets, no alerts, no Odds API credits.
 name: Season prop history (research)
 on:
+  schedule:
+    - cron: '10 10 * * *'   # Dec 27: daily, saves the last 2 days' prop prices (research history; free, no Odds API credits)
   workflow_dispatch:
     inputs:
       from: { description: 'First game day (YYYY-MM-DD)', required: true, default: '2026-10-20' }
@@ -25,12 +27,13 @@ jobs:
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
           FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
-          FROM: ${{ inputs.from }}
-          TO: ${{ inputs.to }}
-          SEASON: ${{ inputs.season }}
+          FROM_IN: ${{ inputs.from }}
+          TO_IN: ${{ inputs.to }}
+          SEASON: ${{ inputs.season || '2026' }}
           MAX_MIN: '10'
           NODE_OPTIONS: --max-old-space-size=11000
         run: |
+          export FROM=${FROM_IN:-$(TZ=America/New_York date -d '2 days ago' +%F)} TO=${TO_IN:-$(TZ=America/New_York date -d yesterday +%F)}
           cd od; git config user.name "season-props"; git config user.email "actions@users.noreply.github.com"; cd ..
           END=$(( $(date +%s) + 335 * 60 )); bad=0
           while [ $(date +%s) -lt $END ]; do
