@@ -15,19 +15,19 @@ async function ask(name, prompt, search) {
   }
   console.log(name, 'rate limited'); return `${name}: no answer`;
 }
-const facts = `Sunday Dec 27, 2026, about 11:45 AM ET, after the early inactives. NFL Week 16. DraftKings 30% profit boost (winnings only) on a 3+ leg parlay of +300 or longer. Regular parlay across four different games, so it pays the full product of the prices.
-PARLAY UNDER REVIEW, product about +313 (about +407 boosted, needs 19.7% to break even):
-1. Cleveland Browns +8.5 at Baltimore, 1:00 PM (DK -249; main line Browns +3, total 42.5). Other books fair 73.0%. Similar past games 73.7%.
-2. New England Patriots +7.5 at New York Jets, 1:00 PM (DK -251; main line Patriots +2.5, total 41). Pinnacle fair 72.6%. Past games 72.2%.
-3. Tennessee Titans +8.5 at Las Vegas, 4:05 PM (DK -290; main line Titans +3, total 51.5). Other books fair 73.7%. Past games 73.7%.
-4. Jacksonville Jaguars to win at Dallas, 8:20 PM (DK -177). Pinnacle fair 62.9%.
-Confirmed quarterbacks: Browns Shedeur Sanders, Ravens Jacoby Brissett (Lamar Jackson and Deshaun Watson are both on injured reserve), Patriots Tommy DeVito (chest, expected to start), Jets Geno Smith, Titans Cam Ward, Raiders Fernando Mendoza, Jaguars Trevor Lawrence (cleared from concussion), Cowboys Dak Prescott.
-Out: Browns CB Campbell, DT Hall. Ravens CB Wiggins, S Hawkins, LB Green. Patriots QB Maye, RB Henderson. Titans WR Tate. Raiders TE Mayer.`;
-const end = ' Under 150 words. Give a win chance for each leg and for the parlay, as percentages.';
+const facts = `Sunday Dec 27, 2026, about 12:40 PM ET. NFL, Jaguars at Cowboys, 8:20 PM ET. Jaguars about -3 (-177 to win), total 55.5.
+BET UNDER REVIEW at Fanatics, max $100, one fixed price of +350 (was +290), needs 22.2% to break even. All three must happen:
+1. CeeDee Lamb scores 1+ touchdown. Pinnacle yes -112 / no -112. Novig exchange yes -108 / no +106. Others yes -113 to -125.
+2. Trevor Lawrence throws 2+ touchdown passes. Pinnacle over 1.5 -168 / under +133. Novig -174 / +163. DraftKings -196 / +152.
+3. Parker Washington 70+ receiving yards. Over 69.5: Novig -147 / +133, DraftKings -151, FanDuel -158, Fanatics -165 (one way). Main line 77.5 to 78.5 at about even.
+Past games 2022 to 2026, a quarterback, his receiver averaging 50 to 90 yards, and the opposing top receiver: all three happened 1.38 times as often as if unrelated (1,488 cases), 1.28 times when the total was 48+ (362 cases). That lift was measured at lower base rates (53%, 43%, 44%) and shrinks as the base rates rise.
+This season: Lamb has a touchdown in 8 of 14 games, 4 targets last week. Lawrence has 2+ in 6 of 13, but 0, 0 and 1 in his last three; he is back from a concussion. Washington has 70+ in 5 of 11 and returned last week from a shoulder injury with 33 yards. 8 of 16 quarterbacks have thrown 2+ against Dallas.
+Jaguars CB/WR Travis Hunter (thumb) is questionable. Cowboys TE Jake Ferguson is out.`;
+const end = ' Under 160 words. Give a fair chance for each leg and the chance all three happen, as percentages.';
 const out = await Promise.all([
-  ask('Contrarian', `${facts}\nArgue the strongest case against each leg.${end}`),
-  ask('News', `${facts}\nSearch for news from the last two hours on these four games: official inactives, quarterbacks, weather. Give the time of each report and what it changes.${end}`, true),
-  ask('Blind numbers', `Four separate NFL games. A: road team +3 main line, total 42.5, bet at +8.5. B: road team +2.5 main line, total 41, bet at +7.5. C: road team +3 main line, total 51.5, bet at +8.5. D: road favorite to win, -177 at one book, +149 the other side. Estimate each chance from how NFL margins land around the spread, and all four together.${end}`),
-  ask('Blowout risk', `${facts}\nFocus only on blowout and tail risk for each leg, and any link between the legs.${end}`),
+  ask('Contrarian', `${facts}\nArgue the strongest case against the usual view of this bet, whichever way that is.${end}`),
+  ask('News', `${facts}\nSearch for the latest injury, usage and beat reporter news on Lamb, Lawrence, Washington and Hunter. Give the time of each report and what it changes.${end}`, true),
+  ask('Blind numbers', `NFL game, total 55.5, road team -3. Leg 1: home WR1 anytime touchdown, sharp book yes -112 / no -112. Leg 2: road QB over 1.5 passing touchdowns, sharp book -168 / +133, others about -190 / +150. Leg 3: road WR over 69.5 receiving yards, exchange -147 / +133, others about -155 one way. Remove the margin, then allow for realistic correlation between them.${end}`),
+  ask('Game script', `${facts}\nFocus only on game script and on how much the legs help each other.${end}`),
 ]);
-await ask('Chair', `${facts}\n\nCommittee:\n${out.join('\n\n')}\n\nYou are the chair. Check the others' math and do not treat prices with margin as fair chances. Decide BET or PASS, give the final win chance, and the lowest unboosted price still worth taking. Value per $1 = chance x (1 + 1.3 x (decimal odds - 1)) - 1. Under 150 words.`);
+await ask('Chair', `${facts}\n\nCommittee:\n${out.join('\n\n')}\n\nYou are the chair. Check the others' math, do not treat prices with margin as fair chances, and do not apply the 1.38 lift directly to higher base rates. Decide BET or PASS at +350, give the final chance, value per $1 (chance x 4.5 - 1), and the lowest price worth taking. Under 150 words.`);
