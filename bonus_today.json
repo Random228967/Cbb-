@@ -1,9 +1,40 @@
 {
  "day": "2026-12-27",
  "until": "2026-12-27",
- "note": "Turn the boost on before placing. No boost, no bet. NBA prices checked about 1:45 PM ET Dec 27.",
+ "note": "Turn the boost on before placing. No boost, no bet. FanDuel NBA prices checked about 3:10 PM ET Dec 27.",
  "footer": "Your FanDuel 25% boost is used.",
  "tokens": [
+  {
+   "id": "fdnba30-1227",
+   "status": "open",
+   "type": "parlay",
+   "game": "Three NBA games, first tip 6:10 PM",
+   "why": "",
+   "steps": [],
+   "order": -2,
+   "title": "FanDuel 30% NBA Parlay Boost ($10 max): bet before 6:00 PM",
+   "stake": "$10",
+   "rule": "One regular 3-leg parlay. Take +150 or longer before the boost.",
+   "legs": [
+    {
+     "text": "Utah Jazz +4.5",
+     "price": "-205",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637136250&selectionId=7890433"
+    },
+    {
+     "text": "San Antonio Spurs +5.5",
+     "price": "-335",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637111795&selectionId=7890667"
+    },
+    {
+     "text": "Los Angeles Lakers +6.5",
+     "price": "-260",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637112121&selectionId=7884483"
+    }
+   ],
+   "est_odds": "about +167, about +217 boosted",
+   "win": "about 39%"
+  },
   {
    "id": "dksgpx30-1227",
    "status": "open",
