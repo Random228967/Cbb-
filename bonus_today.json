@@ -1,9 +1,71 @@
 {
  "day": "2026-12-26",
  "until": "2026-12-26",
- "note": "Turn the 25% boost on before placing. FanDuel prices checked about noon to 12:35 PM ET Dec 26. No boost, no bet.",
+ "note": "Turn the boost on before placing. No boost, no bet. DraftKings prices checked about 8:30 PM ET Dec 26; FanDuel prices about noon.",
  "footer": "Both FanDuel 25% boosts run out Dec 28.",
  "tokens": [
+  {
+   "status": "open",
+   "type": "sgp",
+   "game": "Grizzlies @ Clippers, tonight 10:40 PM",
+   "why": "",
+   "steps": [],
+   "id": "dksgp30a-1226",
+   "order": -2,
+   "title": "DraftKings 30% SGP Boost ($25): bet before 10:30 PM",
+   "stake": "$25",
+   "rule": "Same-game parlay. Take +125 or longer before the boost.",
+   "legs": [
+    {
+     "text": "Clippers +20.5",
+     "price": "-405",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87820612P2050_1"
+    },
+    {
+     "text": "Under 239.5",
+     "price": "-594",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87820612U23950_3"
+    },
+    {
+     "text": "Keaton Wagler Under 4.5 rebounds",
+     "price": "-146",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400047353%232416932160_13L42648Q1-1659398539Q20"
+    }
+   ],
+   "est_odds": "up to +145, about +189 boosted",
+   "win": "about 40%"
+  },
+  {
+   "status": "open",
+   "type": "sgp",
+   "game": "Grizzlies @ Clippers, tonight 10:40 PM",
+   "why": "",
+   "steps": [],
+   "id": "dksgp30b-1226",
+   "order": -1,
+   "title": "DraftKings 30% SGP Boost ($50 max): bet before 10:30 PM",
+   "stake": "$15",
+   "rule": "Same-game parlay. Must show +300 or longer before the boost.",
+   "legs": [
+    {
+     "text": "Clippers +15.5",
+     "price": "-224",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87820612P1550_1"
+    },
+    {
+     "text": "Aaron Gordon Under 5.5 rebounds",
+     "price": "-121",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400047057%232416932944_13L42648Q1-459759634Q20"
+    },
+    {
+     "text": "Keaton Wagler Under 4.5 rebounds",
+     "price": "-146",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400047353%232416932160_13L42648Q1-1659398539Q20"
+    }
+   ],
+   "est_odds": "up to +345, about +449 boosted",
+   "win": "about 21%"
+  },
   {
    "id": "fd25a-1226",
    "order": 0,
