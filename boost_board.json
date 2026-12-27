@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-27T02:51:38.469Z",
+ "updated_at": "2026-12-27T03:52:06.285Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -9,14 +9,14 @@
    "matched": 0
   },
   "NBA": {
-   "us": 13,
-   "pinnacle": 9,
-   "matched": 9
+   "us": 12,
+   "pinnacle": 8,
+   "matched": 8
   },
   "NHL": {
-   "us": 10,
-   "pinnacle": 6,
-   "matched": 6
+   "us": 7,
+   "pinnacle": 3,
+   "matched": 3
   },
   "NFL": {
    "us": 10,
@@ -30,14 +30,14 @@
     {
      "kind": "game",
      "lg": "NFL",
-     "pick": "Carolina Panthers to win",
-     "game": "Carolina Panthers @ Pittsburgh Steelers",
-     "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.5903,
-     "ok_to": -160,
+     "pick": "Jacksonville Jaguars to win",
+     "game": "Jacksonville Jaguars @ Dallas Cowboys",
+     "start": "2026-12-28T01:20:00.000Z",
+     "p": 0.6302,
+     "ok_to": -191,
      "book": "draftkings",
-     "price": -152,
-     "ev": -0.0214
+     "price": -181,
+     "ev": -0.0217
     },
     {
      "kind": "game",
@@ -54,14 +54,14 @@
     {
      "kind": "game",
      "lg": "NFL",
-     "pick": "Jacksonville Jaguars to win",
-     "game": "Jacksonville Jaguars @ Dallas Cowboys",
-     "start": "2026-12-28T01:20:00.000Z",
-     "p": 0.6257,
-     "ok_to": -187,
+     "pick": "Carolina Panthers to win",
+     "game": "Carolina Panthers @ Pittsburgh Steelers",
+     "start": "2026-12-27T18:00:00.000Z",
+     "p": 0.5903,
+     "ok_to": -160,
      "book": "draftkings",
-     "price": -179,
-     "ev": -0.0248
+     "price": -154,
+     "ev": -0.0264
     }
    ],
    "props": []
