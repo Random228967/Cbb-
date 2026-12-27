@@ -1,14 +1,7 @@
 {
- "problems": [
-  {
-   "id": "credits",
-   "text": "Odds API credits are down to 3264. Live price checks stop at 3,000.",
-   "since": "2026-12-27T15:32:02.483Z",
-   "alerted_at": "2026-12-27T15:32:02.483Z"
-  }
- ],
+ "problems": [],
  "waiting": {},
- "updated_at": "2026-12-27T15:32:02.483Z",
+ "updated_at": "2026-12-27T16:22:52.319Z",
  "push_ids": [
   "f5177810f3d7a2a8"
  ]
