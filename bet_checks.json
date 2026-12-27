@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T12:50:04.615Z",
+ "updated_at": "2026-12-27T12:50:18.163Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4439,6 +4439,40 @@
    },
    "stake_u": 1,
    "stake_usd": 30
+  },
+  "fp|c9278850beae8cad061017701480f1cd|Zach LaVine|Over|17.5|player_points": {
+   "placed_at": "2026-12-27T12:50:16.805Z",
+   "updated_at": "2026-12-27T12:50:16.805Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "c9278850beae8cad061017701480f1cd",
+    "game": "Utah Jazz @ Sacramento Kings",
+    "commence_time": "2026-12-27T23:10:00Z",
+    "player": "Zach LaVine",
+    "team": "SAC",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 17.5,
+    "side": "Over",
+    "proj": 22,
+    "edge": 0.427,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -102,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400217671%232418074116_13L42648Q1-259387031Q20",
+     "edge": 0.428
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -102,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400217671%232418074116_13L42648Q1-259387031Q20"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 15
   }
  }
 }
