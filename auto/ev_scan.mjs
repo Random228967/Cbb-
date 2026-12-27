@@ -408,15 +408,15 @@ for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x
   p.status = r > 0 ? 'WIN' : r < 0 ? 'LOSS' : 'PUSH';
   const gp = p.bet && Number.isFinite(Number(p.slip_price)) ? Number(p.slip_price) : p.engine === 'test-books' && Number.isFinite(Number(p.live_price)) ? Number(p.live_price) : p.price;   // bets: the price you were sent to
   p.pnl = p.status === 'WIN' ? dec(gp) - 1 : p.status === 'LOSS' ? -1 : 0;
-  // closing consensus (all books' last pre-game prices) at the pick's own line -> CLV
+  // closing consensus (all books' last pre-game prices) at the pick's own line -> CLV at gp, the same price the pick is graded at (Dec 27 fix: was the first logged price)
   const ents = Object.entries(G.books).filter(([, B]) => B[mk]).map(([b, B]) => [b, B[mk]]);
   const cfg = SPORTS[p.sport];
   const fakeE = mk === 'm' ? null : (mk === 's' ? [p.side === 'home' ? Number(p.line) : -Number(p.line)] : [Number(p.line)]);
   const f = mk === 'x' ? ((q) => q && { p: q.p3[X_IDX[p.side]] })(fair3(ents, null)) : fairA(cfg, mk, ents, fakeE ? fakeE[0] : null, null);
-  if (f && mk === 'x') { p.close_fair = Number(f.p.toFixed(4)); p.clv_ev = Number((f.p * dec(p.price) - 1).toFixed(4)); }
-  else if (f) { const pc = p.side === 'home' || p.side === 'over' ? f.p : 1 - f.p; p.close_fair = Number(pc.toFixed(4)); p.clv_ev = Number((pc * dec(p.price) - 1).toFixed(4)); }
-  if (isFinite(p.pin_close_fair)) p.pin_clv_ev = Number((p.pin_close_fair * dec(p.price) - 1).toFixed(4));
-  if (isFinite(p.kal_close_p)) p.kal_clv_ev = Number((p.kal_close_p * dec(p.price) - 1).toFixed(4));
+  if (f && mk === 'x') { p.close_fair = Number(f.p.toFixed(4)); p.clv_ev = Number((f.p * dec(gp) - 1).toFixed(4)); }
+  else if (f) { const pc = p.side === 'home' || p.side === 'over' ? f.p : 1 - f.p; p.close_fair = Number(pc.toFixed(4)); p.clv_ev = Number((pc * dec(gp) - 1).toFixed(4)); }
+  if (isFinite(p.pin_close_fair)) p.pin_clv_ev = Number((p.pin_close_fair * dec(gp) - 1).toFixed(4));
+  if (isFinite(p.kal_close_p)) p.kal_clv_ev = Number((p.kal_close_p * dec(gp) - 1).toFixed(4));
   p.score = `${G.away} ${G.as} @ ${G.home} ${G.hs}`; p.graded_at = new Date().toISOString();
   delete p.snapshot;
   T.set(p.pick_id, p); graded++;
