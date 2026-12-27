@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-27T18:45:49.218Z",
+ "updated_at": "2026-12-27T19:40:06.808Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -15,8 +15,8 @@
   },
   "NHL": {
    "us": 14,
-   "pinnacle": 7,
-   "matched": 7
+   "pinnacle": 13,
+   "matched": 13
   },
   "NFL": {
    "us": 4,
@@ -33,35 +33,35 @@
      "pick": "San Francisco 49ers to win",
      "game": "San Francisco 49ers @ Kansas City Chiefs",
      "start": "2026-12-27T21:25:00.000Z",
-     "p": 0.5751,
+     "p": 0.574,
      "ok_to": -149,
      "book": "draftkings",
      "price": -143,
-     "ev": -0.0227
+     "ev": -0.0245
     },
     {
      "kind": "game",
-     "lg": "NHL",
-     "pick": "Philadelphia Flyers to win",
-     "game": "Philadelphia Flyers @ Chicago Blackhawks",
-     "start": "2026-12-27T20:00:00.000Z",
-     "p": 0.5723,
-     "ok_to": -148,
+     "lg": "NFL",
+     "pick": "Jacksonville Jaguars to win",
+     "game": "Jacksonville Jaguars @ Dallas Cowboys",
+     "start": "2026-12-28T01:20:00.000Z",
+     "p": 0.6238,
+     "ok_to": -186,
      "book": "draftkings",
-     "price": -142,
-     "ev": -0.0247
+     "price": -180,
+     "ev": -0.0296
     },
     {
      "kind": "game",
      "lg": "NBA",
-     "pick": "Utah Jazz to win",
-     "game": "Utah Jazz @ Sacramento Kings",
-     "start": "2026-12-27T23:00:00.000Z",
-     "p": 0.5705,
-     "ok_to": -146,
+     "pick": "San Antonio Spurs to win",
+     "game": "Atlanta Hawks @ San Antonio Spurs",
+     "start": "2026-12-28T00:00:00.000Z",
+     "p": 0.6363,
+     "ok_to": -197,
      "book": "draftkings",
-     "price": -142,
-     "ev": -0.0278
+     "price": -191,
+     "ev": -0.0306
     }
    ],
    "props": []
@@ -70,15 +70,27 @@
    "games": [
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "Utah Jazz to win",
-     "game": "Utah Jazz @ Sacramento Kings",
-     "start": "2026-12-27T23:00:00.000Z",
-     "p": 0.5705,
-     "ok_to": -146,
+     "lg": "NFL",
+     "pick": "Las Vegas Raiders to win",
+     "game": "Tennessee Titans @ Las Vegas Raiders",
+     "start": "2026-12-27T21:05:00.000Z",
+     "p": 0.59,
+     "ok_to": -159,
      "book": "fanduel",
-     "price": -142,
-     "ev": -0.0278
+     "price": -148,
+     "ev": -0.0113
+    },
+    {
+     "kind": "game",
+     "lg": "NFL",
+     "pick": "Jacksonville Jaguars to win",
+     "game": "Jacksonville Jaguars @ Dallas Cowboys",
+     "start": "2026-12-28T01:20:00.000Z",
+     "p": 0.6238,
+     "ok_to": -186,
+     "book": "fanduel",
+     "price": -180,
+     "ev": -0.0296
     },
     {
      "kind": "game",
@@ -86,23 +98,11 @@
      "pick": "San Francisco 49ers to win",
      "game": "San Francisco 49ers @ Kansas City Chiefs",
      "start": "2026-12-27T21:25:00.000Z",
-     "p": 0.5751,
+     "p": 0.574,
      "ok_to": -149,
      "book": "fanduel",
      "price": -146,
-     "ev": -0.031
-    },
-    {
-     "kind": "game",
-     "lg": "NHL",
-     "pick": "Edmonton Oilers to win",
-     "game": "Edmonton Oilers @ Columbus Blue Jackets",
-     "start": "2026-12-27T23:00:00.000Z",
-     "p": 0.6177,
-     "ok_to": -180,
-     "book": "fanduel",
-     "price": -176,
-     "ev": -0.0313
+     "ev": -0.0328
     }
    ],
    "props": []
@@ -114,29 +114,29 @@
     {
      "kind": "game",
      "lg": "NFL",
+     "pick": "Las Vegas Raiders to win",
+     "game": "Tennessee Titans @ Las Vegas Raiders",
+     "start": "2026-12-27T21:05:00.000Z",
+     "p": 0.59,
+     "ok_to": -159
+    },
+    {
+     "kind": "game",
+     "lg": "NFL",
      "pick": "San Francisco 49ers to win",
      "game": "San Francisco 49ers @ Kansas City Chiefs",
      "start": "2026-12-27T21:25:00.000Z",
-     "p": 0.5751,
+     "p": 0.574,
      "ok_to": -149
     },
     {
      "kind": "game",
-     "lg": "NHL",
-     "pick": "Philadelphia Flyers to win",
-     "game": "Philadelphia Flyers @ Chicago Blackhawks",
-     "start": "2026-12-27T20:00:00.000Z",
-     "p": 0.5723,
-     "ok_to": -148
-    },
-    {
-     "kind": "game",
-     "lg": "NBA",
-     "pick": "Utah Jazz to win",
-     "game": "Utah Jazz @ Sacramento Kings",
-     "start": "2026-12-27T23:00:00.000Z",
-     "p": 0.5705,
-     "ok_to": -146
+     "lg": "NFL",
+     "pick": "Jacksonville Jaguars to win",
+     "game": "Jacksonville Jaguars @ Dallas Cowboys",
+     "start": "2026-12-28T01:20:00.000Z",
+     "p": 0.6238,
+     "ok_to": -186
     }
    ]
   }
