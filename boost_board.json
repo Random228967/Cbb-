@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-27T16:07:44.357Z",
+ "updated_at": "2026-12-27T17:08:38.137Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -30,18 +30,6 @@
     {
      "kind": "game",
      "lg": "NFL",
-     "pick": "Baltimore Ravens to win",
-     "game": "Cleveland Browns @ Baltimore Ravens",
-     "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.6018,
-     "ok_to": -168,
-     "book": "draftkings",
-     "price": -156,
-     "ev": -0.0124
-    },
-    {
-     "kind": "game",
-     "lg": "NFL",
      "pick": "Jacksonville Jaguars to win",
      "game": "Jacksonville Jaguars @ Dallas Cowboys",
      "start": "2026-12-28T01:20:00.000Z",
@@ -53,15 +41,27 @@
     },
     {
      "kind": "game",
-     "lg": "NHL",
-     "pick": "Philadelphia Flyers to win",
-     "game": "Philadelphia Flyers @ Chicago Blackhawks",
-     "start": "2026-12-27T20:00:00.000Z",
-     "p": 0.5817,
-     "ok_to": -154,
+     "lg": "NFL",
+     "pick": "Baltimore Ravens to win",
+     "game": "Cleveland Browns @ Baltimore Ravens",
+     "start": "2026-12-27T18:00:00.000Z",
+     "p": 0.5955,
+     "ok_to": -163,
      "book": "draftkings",
-     "price": -148,
-     "ev": -0.0253
+     "price": -158,
+     "ev": -0.0276
+    },
+    {
+     "kind": "game",
+     "lg": "NFL",
+     "pick": "San Francisco 49ers to win",
+     "game": "San Francisco 49ers @ Kansas City Chiefs",
+     "start": "2026-12-27T21:25:00.000Z",
+     "p": 0.5775,
+     "ok_to": -151,
+     "book": "draftkings",
+     "price": -150,
+     "ev": -0.0374
     }
    ],
    "props": []
@@ -74,11 +74,11 @@
      "pick": "Carolina Panthers to win",
      "game": "Carolina Panthers @ Pittsburgh Steelers",
      "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.6163,
-     "ok_to": -179,
+     "p": 0.6177,
+     "ok_to": -180,
      "book": "fanduel",
-     "price": -164,
-     "ev": -0.0079
+     "price": -168,
+     "ev": -0.0146
     },
     {
      "kind": "game",
@@ -86,23 +86,23 @@
      "pick": "Las Vegas Raiders to win",
      "game": "Tennessee Titans @ Las Vegas Raiders",
      "start": "2026-12-27T21:05:00.000Z",
-     "p": 0.5917,
-     "ok_to": -161,
+     "p": 0.5867,
+     "ok_to": -157,
      "book": "fanduel",
      "price": -154,
-     "ev": -0.0241
+     "ev": -0.0323
     },
     {
      "kind": "game",
      "lg": "NFL",
-     "pick": "Baltimore Ravens to win",
-     "game": "Cleveland Browns @ Baltimore Ravens",
+     "pick": "Tampa Bay Buccaneers to win",
+     "game": "Tampa Bay Buccaneers @ Atlanta Falcons",
      "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.6018,
-     "ok_to": -168,
+     "p": 0.6099,
+     "ok_to": -174,
      "book": "fanduel",
-     "price": -162,
-     "ev": -0.0267
+     "price": -172,
+     "ev": -0.0355
     }
    ],
    "props": []
@@ -117,17 +117,8 @@
      "pick": "Carolina Panthers to win",
      "game": "Carolina Panthers @ Pittsburgh Steelers",
      "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.6163,
-     "ok_to": -179
-    },
-    {
-     "kind": "game",
-     "lg": "NFL",
-     "pick": "Baltimore Ravens to win",
-     "game": "Cleveland Browns @ Baltimore Ravens",
-     "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.6018,
-     "ok_to": -168
+     "p": 0.6177,
+     "ok_to": -180
     },
     {
      "kind": "game",
@@ -137,6 +128,15 @@
      "start": "2026-12-28T01:20:00.000Z",
      "p": 0.6238,
      "ok_to": -186
+    },
+    {
+     "kind": "game",
+     "lg": "NFL",
+     "pick": "Baltimore Ravens to win",
+     "game": "Cleveland Browns @ Baltimore Ravens",
+     "start": "2026-12-27T18:00:00.000Z",
+     "p": 0.5955,
+     "ok_to": -163
     }
    ]
   }
