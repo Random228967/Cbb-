@@ -125,8 +125,29 @@
      }
     }
    }
+  },
+  "36709adcd363e7a66b1f5f8ae2468a9b": {
+   "t": "2026-12-29T08:36:00Z",
+   "h": "Sydney Kings",
+   "a": "Melbourne United",
+   "books": {
+    "betrivers": {
+     "first": {
+      "at": "2026-12-27T08:45:05.013Z",
+      "line": 189.5,
+      "over": -108,
+      "under": -115
+     },
+     "last": {
+      "at": "2026-12-27T08:45:05.013Z",
+      "line": 189.5,
+      "over": -108,
+      "under": -115
+     }
+    }
+   }
   }
  },
- "remaining": 3427,
- "last_pull": "2026-12-27T05:44:42.070Z"
+ "remaining": 3426,
+ "last_pull": "2026-12-27T08:45:05.013Z"
 }
