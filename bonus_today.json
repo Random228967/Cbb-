@@ -5,6 +5,63 @@
  "footer": "Your FanDuel 25% boost is used.",
  "tokens": [
   {
+   "id": "dkjax30-1227",
+   "status": "open",
+   "type": "sgp",
+   "game": "Jaguars @ Cowboys, 8:20 PM",
+   "why": "",
+   "steps": [],
+   "order": -5,
+   "title": "DraftKings 30% Jaguars-Cowboys Boost ($50 max): bet 7:00 to 8:15 PM",
+   "stake": "$15",
+   "rule": "One same-game parlay. Only bet it if DraftKings shows +330 or longer before the boost.",
+   "legs": [
+    {
+     "text": "Jacksonville Jaguars to win",
+     "price": "-174",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0ML84695572_3"
+    },
+    {
+     "text": "Javonte Williams Under 2.5 receptions",
+     "price": "-117",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399466972%232413994764_13L88808Q11045072483Q20"
+    },
+    {
+     "text": "Parker Washington Under 5.5 receptions",
+     "price": "-153",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399466919%232416892836_13L88808Q1491250762Q20"
+    }
+   ],
+   "est_odds": "up to +383, about +498 boosted",
+   "win": "about 20%"
+  },
+  {
+   "id": "dknba20-1227",
+   "status": "open",
+   "type": "sgp",
+   "game": "76ers @ Clippers, 9:10 PM",
+   "why": "",
+   "steps": [],
+   "order": -4,
+   "title": "DraftKings 20% NBA SGP Boost ($100 max): bet before 9:00 PM",
+   "stake": "$15",
+   "rule": "One same-game parlay. Only bet it if DraftKings shows +420 or longer before the boost.",
+   "legs": [
+    {
+     "text": "Philadelphia 76ers -9.5",
+     "price": "-107",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87813474N950_3"
+    },
+    {
+     "text": "76ers-Clippers Over 228.5",
+     "price": "+186",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87831607O22850_1"
+    }
+   ],
+   "est_odds": "up to +453, about +544 boosted",
+   "win": "about 17%"
+  },
+  {
    "id": "fdsgp25-1227",
    "status": "open",
    "type": "sgp",
