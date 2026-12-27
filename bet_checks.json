@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T22:53:49.031Z",
+ "updated_at": "2026-12-27T22:54:03.465Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4870,6 +4870,40 @@
      "name": "DraftKings",
      "price": -130,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA400212299%232418316553_13L42648Q1-1958042016Q20"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 15
+  },
+  "fp|5629844b64f516e3ac845e724ab277ff|Tristan da Silva|Under|14.5|player_points": {
+   "placed_at": "2026-12-27T22:54:02.100Z",
+   "updated_at": "2026-12-27T22:54:02.100Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "5629844b64f516e3ac845e724ab277ff",
+    "game": "Milwaukee Bucks @ Orlando Magic",
+    "commence_time": "2026-12-27T23:10:00Z",
+    "player": "Tristan da Silva",
+    "team": "ORL",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 14.5,
+    "side": "Under",
+    "proj": 10,
+    "edge": 0.558,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -111,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637136689&selectionId=43072430",
+     "edge": 0.559
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -111,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637136689&selectionId=43072430"
     }
    },
    "stake_u": 0.5,
