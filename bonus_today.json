@@ -36,32 +36,6 @@
    "win": "about 20%"
   },
   {
-   "id": "dknba20-1227",
-   "status": "open",
-   "type": "sgp",
-   "game": "76ers @ Clippers, 9:10 PM",
-   "why": "",
-   "steps": [],
-   "order": -4,
-   "title": "DraftKings 20% NBA SGP Boost ($100 max): bet before 9:00 PM",
-   "stake": "$15",
-   "rule": "One same-game parlay. Only bet it if DraftKings shows +420 or longer before the boost.",
-   "legs": [
-    {
-     "text": "Philadelphia 76ers -9.5",
-     "price": "-107",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87813474N950_3"
-    },
-    {
-     "text": "76ers-Clippers Over 228.5",
-     "price": "+186",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87831607O22850_1"
-    }
-   ],
-   "est_odds": "up to +453, about +544 boosted",
-   "win": "about 17%"
-  },
-  {
    "id": "fdsgp25-1227",
    "status": "open",
    "type": "sgp",
