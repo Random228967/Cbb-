@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T20:31:46.602Z",
+ "updated_at": "2026-12-27T22:29:05.968Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4806,6 +4806,40 @@
    "game": "Porto Mon 3:45 PM; Bournemouth Wed 2:30 PM; Rangers Wed 2:45 PM",
    "stake": "$10",
    "bonus_id": "fdsoc30-1227"
+  },
+  "fp|5629844b64f516e3ac845e724ab277ff|Nikola Vucevic|Under|7.5|player_rebounds": {
+   "placed_at": "2026-12-27T22:29:04.619Z",
+   "updated_at": "2026-12-27T22:29:04.619Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "5629844b64f516e3ac845e724ab277ff",
+    "game": "Milwaukee Bucks @ Orlando Magic",
+    "commence_time": "2026-12-27T23:10:00Z",
+    "player": "Nikola Vucevic",
+    "team": "ORL",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 7.5,
+    "side": "Under",
+    "proj": 6,
+    "edge": 0.488,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 114,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637136694&selectionId=12260672",
+     "edge": 0.487
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 114,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637136694&selectionId=12260672"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 15
   }
  }
 }
