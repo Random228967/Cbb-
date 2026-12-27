@@ -527,3 +527,43 @@ CONTEST: SKIPPED (private repo not attached; second day). No idea tested, no sco
 - ADJUSTED, 3+ off the open: 2025-26 131-88 (59.8%), 2026-27 122-76 (61.6%), pooled 253-164, 60.7% [56.9,64.4], +66.0u, ROI +15.8%; 1 worse 58.8%, 2 worse 55.4%. Blind favorites same games 55.4%. Move 0.27 points more than blind favorites [-0.01,+0.56].
   The gain from 57.9% to 60.7% comes from swapping about 85 bets, so expect less than that forward. The adjusted version was looked at on the same seasons as the first; only new games are a clean test.
 - Tally +5 (~288).
+
+## Dec 26, 2026 — daily run (4:55 AM ET)
+PROTECT: watchdog lists no problems. 400 runs since Dec 25 22:03 UTC: 2 failures (NBL lines, NBA bump at 06:23 UTC, right after another session's workflow change; both have succeeded since). audit_ledgers: 0 real errors (same 6 BetRivers rows). Nothing stuck.
+BUG FIXED (live, budget only; no rule, price, threshold or stake changed): the 3,000-credit floor was judged on an OLD number. ev_ledger.credits_left moves only on the scanner's own paid calls and said 3,787, while 3,576 were really left (nbl_lines free read 07:56 UTC;
+  watchdog read 09:58 UTC). So the low-credit alert would have come late, the scanner's daily check limit was too high, and the morning, night and early Totals checks could have spent below the floor. Worse: a night/early/injury ledger that stored a number at the floor returned
+  before calling, so it could never see the Jan 1 reset, and those Totals bets would have stayed blocked. New auto/credits.mjs reads the real balance free (/v4/sports) for ev_scan, morning, night (also used by early), inj_test and health; the stored number is only the fallback.
+  Checks: health, night, early, morning tests 0 failed (3 mocks updated for the free read, 2 new cases: reset, old high number); scanner mock ok/oamiss/oa502 all exit 0 with the same picks as before; ev-scan-now run 51931457411 succeeded, though in quiet hours (no paid check was exercised).
+  daily_status CREDIT PACE uses the freshest balance too.
+CREDITS: 3,576 left. Dec 25 (01:13 UTC to 24 h later) used ~210: NBA props ~89, injury test 9, NBL ~8, the rest mostly boost checks. Room to Jan 1 = 576 = ~103 a day. Research spend: 0. Injury paper test set to 0 credits until Jan 1 (cap lowered, comes back to 9 by itself).
+  Floor likely ~Dec 30-31; sooner with many boost checks. At the floor all live checks stop, including the $15 Totals bets.
+WIND (real half bets): 2-1. GB-CHI Under 47.5 -105 WON (19-21). DK close 47.5, Pinnacle 48 at the alert -> 47.5 (-102/-110) at the close: number equal, price ~-0.6% vs the no-vig close. Forecast 14.3 mph, observed 13.7. Forecast vs observed on the 3 bets: 13.4/15.5, 10.3/9.1, 14.3/13.7.
+RESULTS (5b): real scanner bets 31-16, +11.5u; true-close CLV power-ML -0.5% [-2.0,+1.0] (n=41), no new real scanner bet. Live totals alerts still n=26, -1.3%. Holdout unchanged (best 'drop FD' +1.1% vs +0.8%, n=50, noise). NO PROPOSAL.
+  Props by stat (P26, 1 look, 4 groups): points 50-32 +16.9%, assists 24-27 -13.7%, rebounds 20-21 -8.9%, threes 24-36 -21.5%. Time split (first 60% / last 40%): points +22.0% then +11.1% [-14,+36] (22-16), threes -16.1% then -29.6%.
+  But price vs the US no-vig close at the same line is negative everywhere: points late -4.4% +-0.9 (n=25), all late -4.8% +-1.0 (n=68). A win rate without price is what luck looks like. Not proposed. Placed: points 34-25, rebounds 10-10, assists 6-8, threes 0.
+  Prop price quality: US -3.8% +-1.0 (n=115), Pinnacle -4.5% +-1.8 (n=48). Big 41-30 (+5.7%) / small 39-52 (-18.2%). BET NOW 3-4 / WAIT 11-6. NBA props placed since Dec 21: 12 graded of the 100 needed for the stake review.
+OPEN THREADS: who_moved 13 (0.0%) vs 25 (-0.6%), unchanged. gap_life n=133, CLV +0.1%, median life 6.4 min. Injury-speed: 6 events, follow-up prices still all negative. Gap test 1-6 (8%+ 1-2). First two-book lock seen: Curry threes 4.5, 0.7%, listed at 2 looks (paper).
+  EARLY-LINE WATCHER WORKS: first 8 openers truly caught (NBA, Dec 26 slate). DraftKings posted first in 7 of 8, FanDuel 28-91 min later (one 6 min earlier). FanDuel's first spread was the same in 6 of 8, 1 point off in 2; its total the same in 5, 1 lower in 3. n=8, description only.
+  No college games Dec 26. Women's tests had no games. Talisman 0 usable games so far; next slate Dec 27-28.
+CONTEST: SKIPPED (private repo not attached; third day). No idea tested, no score change. Sunday's GitHub sweep (Dec 27) will be skipped for the same reason.
+
+## Dec 27, 2026 — daily run (4:55 AM ET, Sunday)
+PROTECT: watchdog lists no problems; 700 runs since Dec 26 16:39 UTC, 0 failures (cancelled "Early totals" runs = replaced by the next one in the queue). audit_ledgers: 0 real errors. Nothing stuck > 2 days that has a result
+  (Kuminga threes Under of Dec 25: no box-score stat, voids by itself at 48 h; Chase Brown rush yards test: same).
+BUG FIXED 1 (records only; no rule, price, stake or alert changed): a bet sent at a live price that differed from the feed price, and test-book picks checked live, were GRADED at the live price but their closing-line value
+  (pin_clv_ev, clv_ev, kal_clv_ev) used the old feed price. ev_scan.mjs now uses the graded price for both. 22 stored rows recomputed (2 in ev, 1 in pin, 19 in test books). Test-book stored CLV +2.0% -> +1.4% (n=246). The headline true-close
+  numbers (clv_recheck gprice) were already right. LINE-GAP BAND lines use the graded price too. Checks: scanner mock ok/oamiss/oa502 exit 0; ev-scan-now run 52091433651 succeeded (quiet hours, no picks graded in it).
+BUG FIXED 2 (display only): settled boost bets never left the "Your bets" list, because boost ticks have no ledger. auto/clear_bets.py now matches them to his uploaded results with the app's own rule: 7 settled ones cleared, 6 without a result stay.
+ALERT REVIEW, Wizards ML Dec 26 (n=1): official report moved Davis and George from Questionable to Out at 12:00 ET. FanDuel +188 (11:41) -> +250 (12:05 poll) -> +315 (live check 12:07); bet365 moved by 12:08; Pinnacle's last seen number was +190 at 11:59 and
+  +242 at the next poll, 12:14. The scanner compared +315 with +190 = "38.5% edge". He marked it gone at 12:10. Against Pinnacle's close (28.7%) +315 would have been +19%, so FanDuel overshot, but it could not be bet. Our Pinnacle polls are ~15 min apart, so this
+  does NOT show FanDuel beat Pinnacle to the news. Gap found: the 25% "too good to be true" limit is applied to the feed price, not to the live-checked price of a both-agree bet. 1 of 54 alerted bets with a stored edge was over 15%. Logged as a watch item, not changed (a new limit needs his yes).
+CREDITS: 3,426 left at 08:45 UTC. ~150 used in the 25 h since the Dec 26 read (NBA props 117 by its own ledger). Room to keep 3,000: 426 = ~93 a day. New prop games stop being bought near 3,200 by the existing rule. Research spend 0.
+RESULTS (5b): real scanner bets 31-16, +11.5u; true-close CLV power-ML -0.5% [-2.0,+1.0] (n=41): unchanged. Live totals alerts n=26, -1.3%, unchanged. Holdout (74): best 'drop DK' +1.1% vs +0.9% (n=69), noise; MLs +1.5% but n=26, too few. NO PROPOSAL.
+  NBA props placed Dec 26: 4-3, +0.78u. Placed since Dec 21: 11-8, +2.2u (n=19 of the 100 needed). All tests: big 40-37 (-2.7u), small 40-50 (-14.7u), points 54-36 (+13.5u), other stats 69-87 (-26.0u). Price vs the US no-vig close -4.0% +-0.9 (n=137), Pinnacle -4.1% +-1.7 (n=63): still paying too much.
+  Gap paper 8%+ 1-3, 5-8% 1-6. 2-3% limit bets (limit3) 1-1. ARGON (separate) 2-2.
+OPEN THREADS: who_moved 13 (0.0%) vs 25 (-0.6%), unchanged. NFL wind 2-1, none open. Morning/night totals 0 bets; early totals 1 open (Syracuse-FSU Under 160.5, Dec 29). College games return Dec 28 on.
+OPENERS (line_watch, NBA, 20 games with both books caught; description, 0 looks): next-day lines appear mostly 7:45-9:20 PM ET. DraftKings first in 16 of 20 (spreads) and 17 of 20 (totals), median gap 10 min. FanDuel's first number equals DraftKings' in 16 of 20 spreads and 11 of 20 totals.
+CONTEST: SKIPPED (private repo not attached; fourth day). Sunday GitHub sweep SKIPPED for the same reason.
+CHECKED: yesterday's credit-floor fix works in the daytime: the 12:07 PM ET live check returned HTTP 200 and read 3,509 credits left, 1 of 28 checks used that day.
+
+- Dec 27 (user yes): NFL wind rule skips SoFi Stadium. ESPN flags it as outdoor but the roof is fixed; Chiefs @ Chargers (Jan 2) showed a 10 mph forecast and could have sent a false alert. No past wind bet was there. NOT checked: whether the backtest (483 games) counted SoFi games as outdoor.

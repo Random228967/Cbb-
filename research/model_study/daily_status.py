@@ -115,7 +115,7 @@ try:
     for _p in ev:
         if _p.get('mk') not in ('s', 't') or _p.get('line_gap') is None or _p.get('pin_close_fair') is None or _p.get('price') is None: continue
         _g = float(_p['line_gap']); _k = '0-1' if _g <= 1 else ('1-1.5' if _g <= 1.5 else ('1.5-2' if _g < 2 else ('2' if _g == 2 else '>2')))
-        _gb.setdefault(_k, []).append(_p['pin_close_fair'] * (1 + (_p['price'] / 100 if _p['price'] > 0 else 100 / -_p['price'])) - 1)
+        _gb.setdefault(_k, []).append(_p['pin_close_fair'] * _C.dec(_C.gprice(_p)) - 1)
     for _k in ['0-1', '1-1.5', '1.5-2', '2', '>2']:
         _v = _gb.get(_k, [])
         if _v: print(f"LINE-GAP BAND {_k:>6}: n={len(_v):3d} CLV vs Pinnacle close {100*sum(_v)/len(_v):+.1f}% (need n>=30 per band before any rule change)")
@@ -163,6 +163,8 @@ for _l,_fn in (('>= 0',lambda e:e>=0),('-7% to 0',lambda e:-.07<=e<0),('< -7%',l
     if _x: summ(_x,f'fp pin price {_l}')
 # Dec 21: credit pace vs the ~13th reset (keep 3,000 in reserve)
 _r=(now.replace(day=1)+dt.timedelta(days=32)).replace(day=1,hour=0,minute=0,second=0,microsecond=0)   # Dec 22 fix: the Odds API resets on the 1st of the month (its FAQ), not the 13th
+_nb=load('nbl_lines')   # Dec 26 fix: ev_ledger's number only moves on the scanner's own paid calls; nbl_lines reads the balance every few hours
+if (_nb.get('last_pull') or '')>(d.get('last_run') or '') and _nb.get('remaining') is not None: d['credits_left']=_nb['remaining']; print('  real balance',_nb['remaining'],'at',_nb['last_pull'])
 if d.get('credits_left'): _dl=(_r-now).total_seconds()/86400; print(f"CREDIT PACE: {d['credits_left']} left, {_dl:.1f} days to reset -> max {(d['credits_left']-3000)/max(1,_dl):.0f}/day to keep 3,000")   # Dec 25 fix: whole days rounded down made the daily limit look too high
 # Dec 21 (user yes): WATCH-ONLY ledger for college games Pinnacle does NOT list. The pass ledger (2-5% consensus edge) already logs them (pin_ev null).
 # Never alerted. Decide at n>=100 graded: only if ROI CI is above 0 AND true-close CLV (needs consensus close, not yet logged) is positive.

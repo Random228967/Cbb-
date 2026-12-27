@@ -6,7 +6,7 @@ tok=lambda i,**k:dict(dict(id=i,order=1,title='Token '+i,status='open',type='sin
 FILES={'bonus_today.json':dict(day=day,until=day,note='n',footer='f',tokens=[tok('a'),tok('b',legs=[dict(text='<b>x</b>',price='-110',link='javascript:alert(1)')])])}
 with sync_playwright() as pw:
     s=run(pw,led,ck={}); p=s['p']
-    p.click('[data-nu="nuVBonus"]'); p.wait_for_timeout(400); key='bonus|'+day+'|a'; bx=lambda f:p.locator('[data-bonus-key="%s"][data-bonus-check="%s"]'%(key,f))
+    p.click('[data-nu="nuVBonus"]'); p.wait_for_timeout(400); key='bonus|'+day+'|a'; bx=lambda f:p.locator('#nuBonusBody [data-bonus-key="%s"][data-bonus-check="%s"]'%(key,f))
     check('make bet link',p.locator('#nuBonusBody a[href="'+U+'"]').count()==1); h=p.inner_html('#nuBonusBody'); check('no script link, text escaped','javascript:' not in h and '<b>x</b>' not in h)
     bx('placed_at').check(); p.wait_for_timeout(2600); check('tick stays, no popup',bx('placed_at').is_checked() and not p.evaluate("document.body.classList.contains('nu-open')"))
     g=[x[1]['checks'][key] for x in s['puts'] if 'bet_checks' in x[0] and key in x[1].get('checks',{})]; check('saved to GitHub',bool(g) and g[-1].get('placed_at') and g[-1].get('selection')=='Team a',g)

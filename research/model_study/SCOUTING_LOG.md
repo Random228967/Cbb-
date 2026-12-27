@@ -44,3 +44,29 @@ AIs: Gemini 3.8 Flash answered (1 call): no published edge for altitude, holiday
 TONIGHT'S ANGLE (arena conditions): altitude home courts. The men's market already gives these teams about half a point to a point extra (kenpom.com/blog/mining-point-spread-data-home-court-advantage/); raw effect in kenpom.com/blog/how-much-is-air-worth/ (small samples).
 WHAT FAILED: contest and GitHub sweep (private repo not attached), OpenRouter, both Dec 24 leads.
 NEXT ANGLES: college officials, NHL backup goalies, women's teams on long holiday layoffs.
+
+## 2026-12-26 (run 4)
+AIs/MODELS READ (project pages, stored copies; code not run):
+  bviolino93/CBB-model PR 1 | men's own-rating line, 37,824 games 2019-26 | average miss 9.64 vs 8.86 for the close; gap rules win 49-51%; best cell (Nov and early season, 4+ gap) 52.3% held out, below break-even | no licence shown | verdict: honest, supports our ruled-out own-line ideas.
+    Useful: it says ESPN's core odds API has lines for 99% of D1 games 2019-26 (free; we already use ESPN lines).
+  coreyw7/CBB-predictor | tuned Elo 70.8%, log loss 0.557 on 22,698 held-out games | no comparison with the closing line yet | nothing to borrow.
+  NBA-Betting/NBA_AI | MIT code, data for personal non-commercial research | live record of pre-tip predictions vs the closing line; its own words: "No model beats the closing line" | the closest thing to an honest NBA scoreboard; numbers are on its dashboard, not read.
+  danmikel1 nbaBetlab | claims 370-283 (56.7%), not said if live or backtest, no closing-line result | not evidence.
+  LLM-SoccerArena (arXiv 2607.24573) | best AI 0.497 Brier 2 h before kickoff = same as the bookmakers; web search helped (0.535 -> 0.512), averaging AIs barely did (0.005) | verdict: AIs asked for picks match the market, they don't beat it. Use them for news and critique only.
+FREE SOURCES: no new one. RefMetrics lists college crews, but Gemini says its terms bar automated reading (terms not opened) -> not used.
+AIs ASKED: Gemini 3.8 Flash, 1 call with search. Its ArchetypeNBA project could not be found by search -> unverified. OpenRouter not tried (failed 3 days running; review ~Dec 29).
+TONIGHT'S ANGLE (officials): college referee crews, see EXPLORATION_LOG. Dropped: no lead time, no evidence against the close.
+WHAT FAILED: contest and GitHub sweep (private repo not attached).
+NEXT ANGLES: NHL backup goalies, women's teams on long holiday layoffs, how far FanDuel's first NBA number follows DraftKings'.
+
+## 2026-12-27 (run 5)
+AIs/MODELS READ (project pages, stored copies; code not run):
+  jaredpatchett/WCBB-Model (PitchEdge) | github.com/jaredpatchett/WCBB-Model | WOMEN'S college ratings from SportsDataverse box scores | walk-forward 16,466 D1 games 2023-26: margin miss 9.73, total miss 12.90, winner 76.7% | no closing-line result yet;
+    says it keeps dated logs (logs/predictions_log.jsonl), not opened | no licence shown | verdict: about the same miss as our own women's rating on all games (9.77 in 2024-25, a different game set); possible third opinion, nothing to borrow yet.
+  NJP0/NCAAB-Model | men's, 45,159 games 2019-26 | margin RMSE 11.39 vs 11.34 for the close, totals 16.85 vs 16.65; its own words: "not better on spreads or totals"; moneyline value bets lost at every threshold | verdict: agrees with our ruled-out own-line ideas.
+FREE SOURCES: no new one.
+AIs ASKED: Gemini 3.8 Flash, 1 call with search. No published evidence that US books overshoot on injury news, or that women's teams are mispriced after a holiday break. It again named NBA_AI (already logged).
+TONIGHT'S ANGLE (schedule quirk): teams back from long breaks. poolgenius.teamrankings.com (men's 2021 Covid pauses): ATS 42.6% after 10-14 days off (n=47), 46.4% after 15-21 (n=83), 42.3% after 22+ (n=52). Small, illness mixed in, men's only -> not evidence for holiday breaks. Dropped.
+PAPER: "Inefficient Forecasts at the Sportsbook" (Management Science, 3,681 MLB games, 4 books): line moves tend to partly reverse. Baseball only; a lead for the spring, not for basketball.
+WHAT FAILED: contest and GitHub sweep (private repo not attached). OpenRouter not tried (review due ~Dec 29).
+NEXT ANGLES: NHL backup goalies, MLB move reversals (February), how fast FanDuel's first total follows DraftKings'.

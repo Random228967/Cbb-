@@ -1,203 +1,110 @@
 {
- "day": "2026-12-25",
- "until": "2026-12-25",
- "note": "Turn the boost on before placing. Prices checked about 10:00 AM ET Dec 25. Your Bears + Nuggets parlay is already in, so it is not repeated here.",
- "footer": "FanDuel 25% boosts: hold for Sunday, Dec 27.",
+ "day": "2026-12-26",
+ "until": "2026-12-26",
+ "note": "Turn the boost on before placing. No boost, no bet. DraftKings prices checked about 8:30 PM ET Dec 26; FanDuel prices about noon.",
+ "footer": "Both FanDuel 25% boosts run out Dec 28.",
  "tokens": [
   {
-   "id": "dksgp30-1225",
-   "order": 0,
-   "title": "DraftKings NFL 30% Player Props SGP Boost: bet before 8:15 PM",
    "status": "open",
-   "type": "parlay",
+   "type": "sgp",
+   "game": "Grizzlies @ Clippers, tonight 10:40 PM",
+   "why": "",
+   "steps": [],
+   "id": "dksgp30a-1226",
+   "order": -2,
+   "title": "DraftKings 30% SGP Boost ($25): bet before 10:30 PM",
+   "stake": "$25",
+   "rule": "Same-game parlay. Take +125 or longer before the boost.",
+   "legs": [
+    {
+     "text": "Clippers +20.5",
+     "price": "-405",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87820612P2050_1"
+    },
+    {
+     "text": "Under 239.5",
+     "price": "-594",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87820612U23950_3"
+    },
+    {
+     "text": "Keaton Wagler Under 4.5 rebounds",
+     "price": "-146",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400047353%232416932160_13L42648Q1-1659398539Q20"
+    }
+   ],
+   "est_odds": "up to +145, about +189 boosted",
+   "win": "about 40%"
+  },
+  {
+   "status": "open",
+   "type": "sgp",
+   "game": "Grizzlies @ Clippers, tonight 10:40 PM",
+   "why": "",
+   "steps": [],
+   "id": "dksgp30b-1226",
+   "order": -1,
+   "title": "DraftKings 30% SGP Boost ($50 max): bet before 10:30 PM",
    "stake": "$15",
-   "game": "Rams @ Seahawks, today 8:15 PM",
-   "rule": "3-leg same-game parlay. The slip must show +320 or longer before the boost. If it is shorter, skip it. Turn the boost on before placing.",
+   "rule": "Same-game parlay. Must show +300 or longer before the boost.",
    "legs": [
     {
-     "text": "Konata Mumpfield 3+ receptions",
-     "price": "-227",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399212442%232412495415_13L88808Q1-1007188401Q20"
+     "text": "Clippers +15.5",
+     "price": "-224",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87820612P1550_1"
     },
     {
-     "text": "Jaxon Smith-Njigba 80+ receiving yards",
-     "price": "-213",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399213095%232412497644_13L88808Q11271577035Q20"
+     "text": "Aaron Gordon Under 5.5 rebounds",
+     "price": "-121",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400047057%232416932944_13L42648Q1-459759634Q20"
     },
     {
-     "text": "Blake Corum Under 1.5 receptions",
-     "price": "+107",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399212584%232412575305_13L88808Q1-847255388Q20"
+     "text": "Keaton Wagler Under 4.5 rebounds",
+     "price": "-146",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400047353%232416932160_13L42648Q1-1659398539Q20"
     }
    ],
-   "est_odds": "see your slip, +320 or better before the boost",
-   "win": "about 20% to 22%",
+   "est_odds": "up to +345, about +449 boosted",
+   "win": "about 21%"
+  },
+  {
+   "id": "fd25a-1226",
+   "order": 0,
+   "title": "FanDuel 25% Boost #1: bet before 5:00 PM",
+   "status": "open",
+   "type": "single",
+   "stake": "$25 max",
+   "game": "Pacers @ Jazz, today 5:00 PM",
+   "rule": "Straight bet. Take -150 or better before the boost.",
+   "legs": [
+    {
+     "text": "Indiana Pacers to win",
+     "price": "-146",
+     "link": "https://sportsbook.fanduel.com/navigation/nba"
+    }
+   ],
+   "est_odds": "-146, about -117 boosted",
+   "win": "about 57%",
    "why": "",
    "steps": []
   },
   {
-   "id": "fdnba30-1225",
+   "id": "fd25b-1226",
    "order": 1,
-   "title": "FanDuel NBA 30% Boost: bet before noon",
-   "status": "open",
-   "type": "parlay",
-   "stake": "$25 max",
-   "game": "Spurs @ Knicks 12:00 PM + Thunder @ Timberwolves 8:00 PM + Nuggets @ Warriors 10:30 PM",
-   "rule": "3-leg parlay. Take +130 or better before the boost.",
-   "legs": [
-    {
-     "text": "San Antonio Spurs +5.5",
-     "price": "-320",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636442894&selectionId=7890667"
-    },
-    {
-     "text": "Minnesota Timberwolves +3.5",
-     "price": "-240",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636443541&selectionId=7891252"
-    },
-    {
-     "text": "Denver Nuggets +5.5",
-     "price": "-320",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636443946&selectionId=7914293"
-    }
-   ],
-   "est_odds": "about +144, +188 boosted",
-   "win": "about 40%",
-   "why": "",
-   "steps": []
-  },
-  {
-   "id": "fdnfl30-1225",
-   "order": 2,
-   "title": "FanDuel NFL 30% Boost: bet before 1:00 PM",
-   "status": "open",
-   "type": "parlay",
-   "stake": "$25 max",
-   "game": "Packers @ Bears 1:00 PM + Bills @ Broncos 4:30 PM + Rams @ Seahawks 8:15 PM",
-   "rule": "3-leg parlay. Take +195 or better before the boost. Skip if the Rams-Seahawks total is under 38.5.",
-   "legs": [
-    {
-     "text": "Chicago Bears +5.5",
-     "price": "-410",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635983501&selectionId=12213345"
-    },
-    {
-     "text": "Buffalo Bills +5.5",
-     "price": "-430",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635984161&selectionId=12213276"
-    },
-    {
-     "text": "Rams-Seahawks Under 38.5",
-     "price": "+100",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.578646368&selectionId=7017917"
-    }
-   ],
-   "est_odds": "about +207, +269 boosted",
-   "win": "about 29%",
-   "why": "",
-   "steps": []
-  },
-  {
-   "id": "dksgpx50-1225",
-   "order": 3,
-   "title": "DraftKings NBA 50% SGPx Boost: only at +115",
-   "status": "open",
-   "type": "parlay",
-   "stake": "$25 max",
-   "game": "Heat @ Celtics 2:30 PM + Nuggets @ Warriors 10:30 PM",
-   "rule": "3-leg SGPx. The slip must show +115 or longer before the boost. If it is shorter, skip it.",
-   "legs": [
-    {
-     "text": "Miami Heat +13.5",
-     "price": "-246",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87809964P1350_3"
-    },
-    {
-     "text": "Heat-Celtics Over 211.5",
-     "price": "-476",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87809964O21150_1"
-    },
-    {
-     "text": "Nuggets-Warriors Under 245.5",
-     "price": "-293",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87812642U24550_3"
-    }
-   ],
-   "est_odds": "see your slip, +115 or better before the boost",
-   "win": "about 40%",
-   "why": "",
-   "steps": []
-  },
-  {
-   "id": "dkpar50-1225",
-   "order": 4,
-   "title": "DraftKings NBA 50% Parlay Boost: bet before noon",
-   "status": "open",
-   "type": "parlay",
-   "stake": "$50 max",
-   "game": "Spurs @ Knicks 12:00 PM + Heat @ Celtics 2:30 PM + Thunder @ Timberwolves 8:00 PM",
-   "rule": "3-leg parlay. The slip must show +300 or longer before the boost. If it is shorter, change Over 215.5 to Over 216.5.",
-   "legs": [
-    {
-     "text": "Spurs-Knicks Over 215.5",
-     "price": "+131",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87809225O21550_1"
-    },
-    {
-     "text": "Miami Heat +16.5",
-     "price": "-353",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87809964P1650_3"
-    },
-    {
-     "text": "Thunder-Timberwolves Under 232.5",
-     "price": "-254",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87812665U23250_3"
-    }
-   ],
-   "est_odds": "about +313, +470 boosted",
-   "win": "about 23%",
-   "why": "",
-   "steps": []
-  },
-  {
-   "id": "fdtd30-1225",
-   "order": 5,
-   "title": "FanDuel NFL 30% Touchdown Boost: bet before 8:15 PM",
+   "title": "FanDuel 25% Boost #2: bet before 8:00 PM",
    "status": "open",
    "type": "single",
    "stake": "$25 max",
-   "game": "Rams @ Seahawks, today 8:15 PM",
-   "rule": "Take -105 or better before the boost. Turn the boost on before placing.",
+   "game": "Pistons @ Bulls, today 8:00 PM",
+   "rule": "Straight bet. Take -190 or better before the boost.",
    "legs": [
     {
-     "text": "Jaxon Smith-Njigba anytime touchdown",
-     "price": "+105",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635989205&selectionId=36914881"
+     "text": "Detroit Pistons to win",
+     "price": "-186",
+     "link": "https://sportsbook.fanduel.com/navigation/nba"
     }
    ],
-   "est_odds": "+105, about +136 boosted",
-   "win": "about 48%",
-   "why": "",
-   "steps": []
-  },
-  {
-   "id": "dkjokic-1225",
-   "order": 6,
-   "title": "DraftKings Jokic Superboost: bet before 10:40 PM",
-   "status": "open",
-   "type": "single",
-   "stake": "$25 max",
-   "game": "Nuggets @ Warriors, today 10:40 PM",
-   "rule": "Select the boost in your slip before placing. It must show +135. Use cash, not bonus bets, and don't cash out.",
-   "legs": [
-    {
-     "text": "Nikola Jokic 25+ points",
-     "price": "-103",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0QA361464463%232251154446_13L42648Q11520391110Q20"
-    }
-   ],
-   "est_odds": "-103, +135 boosted",
-   "win": "about 48%",
+   "est_odds": "-186, about -149 boosted",
+   "win": "about 63%",
    "why": "",
    "steps": []
   }

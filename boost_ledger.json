@@ -318,9 +318,14 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-23T22:07:19.851Z",
-   "status": "PENDING",
+   "status": "WIN",
    "placed": true,
-   "result": null,
+   "result": {
+    "odds": 175,
+    "stake": 50,
+    "net": 87.5,
+    "src": "his sportsbook history"
+   },
    "close": null
   },
   {
@@ -339,9 +344,14 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-23T23:44:50.768Z",
-   "status": "PENDING",
+   "status": "WIN",
    "placed": true,
-   "result": null,
+   "result": {
+    "odds": 270,
+    "stake": 25,
+    "net": 67.5,
+    "src": "his sportsbook history"
+   },
    "close": null,
    "note": "User said placed, 6:53 PM ET Dec 23. $25 max; final odds and stake to be confirmed from his video"
   },
@@ -361,9 +371,14 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-23T23:44:50.771Z",
-   "status": "PENDING",
+   "status": "WIN",
    "placed": true,
-   "result": null,
+   "result": {
+    "odds": 285,
+    "stake": 25,
+    "net": 71.25,
+    "src": "his sportsbook history"
+   },
    "close": null,
    "note": "User said placed, 6:53 PM ET Dec 23. $25 max; final odds and stake to be confirmed from his video"
   },
@@ -383,9 +398,14 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-24T01:42:11.649Z",
-   "status": "PENDING",
+   "status": "WIN",
    "placed": true,
-   "result": null,
+   "result": {
+    "odds": -128,
+    "stake": 25,
+    "net": 19.5,
+    "src": "his sportsbook history"
+   },
    "close": null
   },
   {
@@ -436,9 +456,14 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-24T14:37:17.597Z",
-   "status": "PENDING",
-   "placed": null,
-   "result": null,
+   "status": "WIN",
+   "placed": true,
+   "result": {
+    "odds": 137,
+    "stake": 25,
+    "net": 34.25,
+    "src": "his sportsbook history"
+   },
    "close": null
   },
   {
@@ -484,9 +509,14 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-24T14:41:24.088Z",
-   "status": "PENDING",
-   "placed": null,
-   "result": null,
+   "status": "WIN",
+   "placed": true,
+   "result": {
+    "odds": 261,
+    "stake": 20,
+    "net": 52.2,
+    "src": "his sportsbook history"
+   },
    "close": null
   },
   {
@@ -670,9 +700,14 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-24T23:03:56.185Z",
-   "status": "PENDING",
-   "placed": null,
-   "result": null,
+   "status": "LOSS",
+   "placed": true,
+   "result": {
+    "odds": 100,
+    "stake": 25,
+    "net": -25,
+    "src": "his sportsbook history"
+   },
    "close": null
   },
   {
@@ -701,9 +736,14 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-25T15:05:18.188Z",
-   "status": "PENDING",
-   "placed": null,
-   "result": null,
+   "status": "LOSS",
+   "placed": true,
+   "result": {
+    "odds": 183,
+    "stake": 25,
+    "net": -25,
+    "src": "his sportsbook history"
+   },
    "close": null
   },
   {
@@ -732,9 +772,14 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-25T15:05:18.190Z",
-   "status": "PENDING",
-   "placed": null,
-   "result": null,
+   "status": "WIN",
+   "placed": true,
+   "result": {
+    "odds": 268,
+    "stake": 25,
+    "net": 67.16,
+    "src": "his sportsbook history"
+   },
    "close": null
   },
   {
@@ -763,9 +808,14 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-25T15:05:18.190Z",
-   "status": "PENDING",
-   "placed": null,
-   "result": null,
+   "status": "LOSS",
+   "placed": true,
+   "result": {
+    "odds": 181,
+    "stake": 25,
+    "net": -25,
+    "src": "his sportsbook history"
+   },
    "close": null
   },
   {
@@ -794,9 +844,14 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-25T15:34:11.055Z",
-   "status": "PENDING",
-   "placed": null,
-   "result": null,
+   "status": "LOSS",
+   "placed": true,
+   "result": {
+    "odds": 469,
+    "stake": 50,
+    "net": -50,
+    "src": "his sportsbook history"
+   },
    "close": null
   },
   {
@@ -815,9 +870,14 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-25T22:10:33.065Z",
-   "status": "PENDING",
-   "placed": null,
-   "result": null,
+   "status": "WIN",
+   "placed": true,
+   "result": {
+    "odds": 137,
+    "stake": 25,
+    "net": 34.25,
+    "src": "his sportsbook history"
+   },
    "close": null
   },
   {
@@ -846,9 +906,14 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-25T23:15:00.338Z",
-   "status": "PENDING",
-   "placed": null,
-   "result": null,
+   "status": "LOSS",
+   "placed": true,
+   "result": {
+    "odds": 423,
+    "stake": 18,
+    "net": -18,
+    "src": "his sportsbook history"
+   },
    "close": null
   },
   {
@@ -867,6 +932,53 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-26T01:35:00.248Z",
+   "status": "LOSS",
+   "placed": true,
+   "result": {
+    "odds": 135,
+    "stake": 25,
+    "net": -25,
+    "src": "his sportsbook history"
+   },
+   "close": null
+  },
+  {
+   "key": "2026-12-26|fd25a-1226|Indiana Pacers to win",
+   "day": "2026-12-26",
+   "token": "fd25a-1226",
+   "title": "FanDuel 25% Boost #1: bet before 5:00 PM",
+   "rule": "Straight bet. Take -150 or better before the boost.",
+   "boost": "1226",
+   "legs": [
+    {
+     "text": "Indiana Pacers to win",
+     "price": "-146",
+     "link": "https://sportsbook.fanduel.com/navigation/nba"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-26T18:02:45.260Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
+  },
+  {
+   "key": "2026-12-26|fd25b-1226|Detroit Pistons to win",
+   "day": "2026-12-26",
+   "token": "fd25b-1226",
+   "title": "FanDuel 25% Boost #2: bet before 8:00 PM",
+   "rule": "Straight bet. Take -190 or better before the boost.",
+   "boost": "1226",
+   "legs": [
+    {
+     "text": "Detroit Pistons to win",
+     "price": "-186",
+     "link": "https://sportsbook.fanduel.com/navigation/nba"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-26T18:02:45.263Z",
    "status": "PENDING",
    "placed": null,
    "result": null,

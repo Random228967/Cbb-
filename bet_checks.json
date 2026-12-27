@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25T22:12:02.146Z",
+ "updated_at": "2026-12-27T14:53:57.275Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4019,7 +4019,7 @@
   },
   "ev|nfl_wind_401873141": {
    "placed_at": "2026-12-25T15:23:10.056Z",
-   "updated_at": "2026-12-25T15:23:10.056Z",
+   "updated_at": "2026-12-27T12:47:00.000Z",
    "missing_at": null,
    "selection": "Under 47.5",
    "book": "draftkings",
@@ -4028,55 +4028,95 @@
    "league": "NFL",
    "matchup": "Green Bay Packers @ Chicago Bears",
    "commence_time": "2026-12-25T18:00Z",
-   "pick_id": "nfl_wind_401873141"
+   "pick_id": "nfl_wind_401873141",
+   "got": {
+    "line": 47.5,
+    "price": 120,
+    "stake": 25,
+    "book": "fanduel",
+    "at": "2026-12-27T12:47:00.000Z"
+   },
+   "stake_usd": 25
   },
   "bonus|2026-12-25|fdnba30-1225": {
    "placed_at": "2026-12-25T15:21:17.665Z",
-   "updated_at": "2026-12-25T15:21:17.665Z",
+   "updated_at": "2026-12-27T12:47:00.000Z",
    "missing_at": null,
    "selection": "San Antonio Spurs +5.5 + Minnesota Timberwolves +3.5 + Denver Nuggets +5.5",
    "price": "about +144, +188 boosted",
    "title": "FanDuel NBA 30% Boost: bet before noon",
    "game": "Spurs @ Knicks 12:00 PM + Thunder @ Timberwolves 8:00 PM + Nuggets @ Warriors 10:30 PM",
    "stake": "$25 max",
-   "bonus_id": "fdnba30-1225"
+   "bonus_id": "fdnba30-1225",
+   "got": {
+    "line": null,
+    "price": 183,
+    "stake": 25,
+    "book": "fanduel",
+    "at": "2026-12-27T12:47:00.000Z"
+   },
+   "stake_usd": 25
   },
   "bonus|2026-12-25|fdnfl30-1225": {
    "placed_at": "2026-12-25T15:21:58.996Z",
-   "updated_at": "2026-12-25T15:21:58.996Z",
+   "updated_at": "2026-12-27T12:47:00.000Z",
    "missing_at": null,
    "selection": "Chicago Bears +5.5 + Buffalo Bills +5.5 + Rams-Seahawks Under 38.5",
    "price": "about +207, +269 boosted",
    "title": "FanDuel NFL 30% Boost: bet before 1:00 PM",
    "game": "Packers @ Bears 1:00 PM + Bills @ Broncos 4:30 PM + Rams @ Seahawks 8:15 PM",
    "stake": "$25 max",
-   "bonus_id": "fdnfl30-1225"
+   "bonus_id": "fdnfl30-1225",
+   "got": {
+    "line": null,
+    "price": 268,
+    "stake": 25,
+    "book": "fanduel",
+    "at": "2026-12-27T12:47:00.000Z"
+   },
+   "stake_usd": 25
   },
   "bonus|2026-12-25|dksgpx50-1225": {
    "placed_at": "2026-12-25T15:22:33.077Z",
-   "updated_at": "2026-12-25T15:22:33.077Z",
+   "updated_at": "2026-12-27T12:47:00.000Z",
    "missing_at": null,
    "selection": "Miami Heat +13.5 + Heat-Celtics Over 211.5 + Nuggets-Warriors Under 245.5",
    "price": "see your slip, +115 or better before the boost",
    "title": "DraftKings NBA 50% SGPx Boost: only at +115",
    "game": "Heat @ Celtics 2:30 PM + Nuggets @ Warriors 10:30 PM",
    "stake": "$25 max",
-   "bonus_id": "dksgpx50-1225"
+   "bonus_id": "dksgpx50-1225",
+   "got": {
+    "line": null,
+    "price": 181,
+    "stake": 25,
+    "book": "draftkings",
+    "at": "2026-12-27T12:47:00.000Z"
+   },
+   "stake_usd": 25
   },
   "bonus|2026-12-25|dkpar50-1225": {
    "placed_at": "2026-12-25T15:36:56.251Z",
-   "updated_at": "2026-12-25T15:36:56.251Z",
+   "updated_at": "2026-12-27T12:47:00.000Z",
    "missing_at": null,
    "selection": "Spurs-Knicks Over 215.5 + Miami Heat +16.5 + Thunder-Timberwolves Under 232.5",
    "price": "about +313, +470 boosted",
    "title": "DraftKings NBA 50% Parlay Boost: bet before noon",
    "game": "Spurs @ Knicks 12:00 PM + Heat @ Celtics 2:30 PM + Thunder @ Timberwolves 8:00 PM",
    "stake": "$50 max",
-   "bonus_id": "dkpar50-1225"
+   "bonus_id": "dkpar50-1225",
+   "got": {
+    "line": null,
+    "price": 469,
+    "stake": 50,
+    "book": "draftkings",
+    "at": "2026-12-27T12:47:00.000Z"
+   },
+   "stake_usd": 50
   },
   "early|401918093_e": {
    "placed_at": "2026-12-25T17:37:19.374Z",
-   "updated_at": "2026-12-25T17:37:19.374Z",
+   "updated_at": "2026-12-27T12:47:00.000Z",
    "missing_at": null,
    "selection": "Under 160.5",
    "book": "draftkings",
@@ -4086,18 +4126,575 @@
    "matchup": "Syracuse Orange @ Florida State Seminoles",
    "commence_time": "2026-12-29T23:00Z",
    "pick_id": "401918093_e",
-   "stake_usd": 15
+   "stake_usd": 40,
+   "got": {
+    "line": 160.5,
+    "price": -109,
+    "stake": 40,
+    "book": "draftkings",
+    "at": "2026-12-27T12:47:00.000Z"
+   }
   },
   "bonus|2026-12-25|fdtd30-1225": {
    "placed_at": "2026-12-25T22:12:00.775Z",
-   "updated_at": "2026-12-25T22:12:00.775Z",
+   "updated_at": "2026-12-27T12:47:00.000Z",
    "missing_at": null,
    "selection": "Jaxon Smith-Njigba anytime touchdown",
    "price": "+105, about +136 boosted",
    "title": "FanDuel NFL 30% Touchdown Boost: bet before 8:15 PM",
    "game": "Rams @ Seahawks, today 8:15 PM",
    "stake": "$25 max",
-   "bonus_id": "fdtd30-1225"
+   "bonus_id": "fdtd30-1225",
+   "got": {
+    "line": null,
+    "price": 137,
+    "stake": 25,
+    "book": "fanduel",
+    "at": "2026-12-27T12:47:00.000Z"
+   },
+   "stake_usd": 25
+  },
+  "fp|ab2c8ee57af001c27ae4db05e15e3b00|Jaylen Wells|Over|8.5|player_points": {
+   "placed_at": "2026-12-26T13:53:37.163Z",
+   "updated_at": "2026-12-27T12:47:00.000Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "ab2c8ee57af001c27ae4db05e15e3b00",
+    "game": "Memphis Grizzlies @ Los Angeles Clippers",
+    "commence_time": "2026-12-27T03:40:00Z",
+    "player": "Jaylen Wells",
+    "team": "MEM",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 8.5,
+    "side": "Over",
+    "proj": 11,
+    "edge": 0.384,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 105,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400046960%232417115802_13L42648Q11720844938Q20",
+     "edge": 0.384
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 102,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400046960%232417115802_13L42648Q11720844938Q20"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 30,
+   "got": {
+    "line": 8.5,
+    "price": 105,
+    "stake": 30,
+    "book": "draftkings",
+    "at": "2026-12-27T12:47:00.000Z"
+   }
+  },
+  "ev|NBA_an295639_m_home": {
+   "missing_at": "2026-12-26T17:10:21.002Z",
+   "updated_at": "2026-12-26T17:10:21.002Z",
+   "placed_at": null,
+   "selection": "Washington Wizards ML",
+   "book": "fanduel",
+   "price": 315,
+   "line": null,
+   "league": "NBA",
+   "matchup": "Portland Trail Blazers @ Washington Wizards",
+   "commence_time": "2026-12-26T18:00:00.000Z",
+   "pick_id": "ev_NBA_an295639_m_home"
+  },
+  "fp|9309de3312832381732f0c61d63dbf50|Kingston Flemings|Under|3.5|player_rebounds": {
+   "placed_at": "2026-12-26T20:06:54.705Z",
+   "updated_at": "2026-12-27T12:47:00.000Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "9309de3312832381732f0c61d63dbf50",
+    "game": "Charlotte Hornets @ Atlanta Hawks",
+    "commence_time": "2026-12-26T20:40:00Z",
+    "player": "Kingston Flemings",
+    "team": "ATL",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 3.5,
+    "side": "Under",
+    "proj": 2,
+    "edge": 0.64,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 100,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400030719%232416843539_13L42648Q1647990913Q20",
+     "edge": 0.64
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 100,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400030719%232416843539_13L42648Q1647990913Q20"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 20,
+   "got": {
+    "line": 3.5,
+    "price": 100,
+    "stake": 20,
+    "book": "draftkings",
+    "at": "2026-12-27T12:47:00.000Z"
+   }
+  },
+  "fp|6d44f442ccd625d5aa74066003030039|Jaren Jackson Jr|Over|13.5|player_points": {
+   "placed_at": "2026-12-26T21:24:51.264Z",
+   "updated_at": "2026-12-27T12:47:00.000Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "6d44f442ccd625d5aa74066003030039",
+    "game": "Indiana Pacers @ Utah Jazz",
+    "commence_time": "2026-12-26T22:10:00Z",
+    "player": "Jaren Jackson Jr",
+    "team": "UTH",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 13.5,
+    "side": "Over",
+    "proj": 20,
+    "edge": 0.612,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 100,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636940567&selectionId=41408171",
+     "edge": 0.612
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -102,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636940567&selectionId=41408171"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 20,
+   "got": {
+    "line": 13.5,
+    "price": 100,
+    "stake": 20,
+    "book": "fanduel",
+    "at": "2026-12-27T12:47:00.000Z"
+   }
+  },
+  "fp|6d44f442ccd625d5aa74066003030039|Pascal Siakam|Over|5.5|player_rebounds": {
+   "placed_at": "2026-12-26T22:01:24.954Z",
+   "updated_at": "2026-12-27T12:47:00.000Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "6d44f442ccd625d5aa74066003030039",
+    "game": "Indiana Pacers @ Utah Jazz",
+    "commence_time": "2026-12-26T22:10:00Z",
+    "player": "Pascal Siakam",
+    "team": "IND",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 5.5,
+    "side": "Over",
+    "proj": 7,
+    "edge": 0.361,
+    "mine": {
+     "book": "fanatics",
+     "name": "Fanatics",
+     "price": -105,
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226275198%22%2C%22marketId%22%3A%22840630317%22%2C%22selectionId%22%3A%222062603704%22%7D%5D%7D",
+     "edge": 0.362
+    },
+    "best": {
+     "book": "fanatics",
+     "name": "Fanatics",
+     "price": 100,
+     "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226275198%22%2C%22marketId%22%3A%22840630317%22%2C%22selectionId%22%3A%222062603704%22%7D%5D%7D"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 20,
+   "got": {
+    "line": 5.5,
+    "price": -105,
+    "stake": 20,
+    "book": "fanatics",
+    "at": "2026-12-27T12:47:00.000Z"
+   }
+  },
+  "fp|c93e7c4124dedbbbdae8c014f49b46ce|Morez Johnson Jr.|Under|11.5|player_points": {
+   "placed_at": "2026-12-26T23:05:27.668Z",
+   "updated_at": "2026-12-27T12:47:00.000Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "c93e7c4124dedbbbdae8c014f49b46ce",
+    "game": "Phoenix Suns @ Dallas Mavericks",
+    "commence_time": "2026-12-27T01:10:00Z",
+    "player": "Morez Johnson Jr.",
+    "team": "DAL",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 11.5,
+    "side": "Under",
+    "proj": 9,
+    "edge": 0.382,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -104,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400042498%232417000973_13L42648Q1-84747951Q20",
+     "edge": 0.383
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -104,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400042498%232417000973_13L42648Q1-84747951Q20"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 25,
+   "got": {
+    "line": 11.5,
+    "price": -104,
+    "stake": 25,
+    "book": "draftkings",
+    "at": "2026-12-27T12:47:00.000Z"
+   }
+  },
+  "fp|3301eda55963f5f3b07831c63daf38c8|Caleb Wilson|Over|4.5|player_rebounds": {
+   "placed_at": "2026-12-27T00:53:46.937Z",
+   "updated_at": "2026-12-27T12:47:00.000Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "3301eda55963f5f3b07831c63daf38c8",
+    "game": "Detroit Pistons @ Chicago Bulls",
+    "commence_time": "2026-12-27T01:10:00Z",
+    "player": "Caleb Wilson",
+    "team": "CHI",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 4.5,
+    "side": "Over",
+    "proj": 8,
+    "edge": 0.877,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 118,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637046988&selectionId=90887542",
+     "edge": 0.876
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 122,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637046988&selectionId=90887542"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 30,
+   "got": {
+    "line": 4.5,
+    "price": 118,
+    "stake": 30,
+    "book": "fanduel",
+    "at": "2026-12-27T12:47:00.000Z"
+   }
+  },
+  "fp|3301eda55963f5f3b07831c63daf38c8|Josh Giddey|Over|10.5|player_points": {
+   "placed_at": "2026-12-27T00:54:39.897Z",
+   "updated_at": "2026-12-27T12:47:00.000Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "3301eda55963f5f3b07831c63daf38c8",
+    "game": "Detroit Pistons @ Chicago Bulls",
+    "commence_time": "2026-12-27T01:10:00Z",
+    "player": "Josh Giddey",
+    "team": "CHI",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 10.5,
+    "side": "Over",
+    "proj": 15,
+    "edge": 0.406,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -120,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400035673%232416871483_13L42648Q11964356459Q20",
+     "edge": 0.406
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -120,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400035673%232416871483_13L42648Q11964356459Q20"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 30,
+   "got": {
+    "line": 10.5,
+    "price": -120,
+    "stake": 30,
+    "book": "draftkings",
+    "at": "2026-12-27T12:47:00.000Z"
+   }
+  },
+  "bonus|2026-12-26|dksgp30a-1226": {
+   "placed_at": "2026-12-27T01:34:03.557Z",
+   "updated_at": "2026-12-27T12:47:00.000Z",
+   "missing_at": null,
+   "selection": "Clippers +20.5 + Under 239.5 + Keaton Wagler Under 4.5 rebounds",
+   "price": "up to +145, about +189 boosted",
+   "title": "DraftKings 30% SGP Boost ($25): bet before 10:30 PM",
+   "game": "Grizzlies @ Clippers, tonight 10:40 PM",
+   "stake": "$25",
+   "bonus_id": "dksgp30a-1226",
+   "got": {
+    "line": null,
+    "price": 185,
+    "stake": 25,
+    "book": "draftkings",
+    "at": "2026-12-27T12:47:00.000Z"
+   },
+   "stake_usd": 25
+  },
+  "bonus|2026-12-26|dksgp30b-1226": {
+   "placed_at": "2026-12-27T01:43:54.999Z",
+   "updated_at": "2026-12-27T12:47:00.000Z",
+   "missing_at": null,
+   "selection": "Clippers +15.5 + Aaron Gordon Under 5.5 rebounds + Keaton Wagler Under 4.5 rebounds",
+   "price": "up to +345, about +449 boosted",
+   "title": "DraftKings 30% SGP Boost ($50 max): bet before 10:30 PM",
+   "game": "Grizzlies @ Clippers, tonight 10:40 PM",
+   "stake": "$15",
+   "bonus_id": "dksgp30b-1226",
+   "got": {
+    "line": null,
+    "price": 488,
+    "stake": 30,
+    "book": "draftkings",
+    "at": "2026-12-27T12:47:00.000Z"
+   },
+   "stake_usd": 30
+  },
+  "fp|1d08c42d1c7e9e05aa7999caa59e843d|Aday Mara|Under|16.5|player_points": {
+   "placed_at": "2026-12-27T12:49:44.035Z",
+   "updated_at": "2026-12-27T12:49:44.035Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "1d08c42d1c7e9e05aa7999caa59e843d",
+    "game": "Oklahoma City Thunder @ Houston Rockets",
+    "commence_time": "2026-12-27T20:40:00Z",
+    "player": "Aday Mara",
+    "team": "OKC",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 16.5,
+    "side": "Under",
+    "proj": 11,
+    "edge": 0.694,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -102,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637066817&selectionId=91219508",
+     "edge": 0.693
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": -102,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637066817&selectionId=91219508"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 15
+  },
+  "fp|1d08c42d1c7e9e05aa7999caa59e843d|Jared McCain|Under|3.5|player_rebounds": {
+   "placed_at": "2026-12-27T12:50:03.261Z",
+   "updated_at": "2026-12-27T12:50:03.261Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "1d08c42d1c7e9e05aa7999caa59e843d",
+    "game": "Oklahoma City Thunder @ Houston Rockets",
+    "commence_time": "2026-12-27T20:40:00Z",
+    "player": "Jared McCain",
+    "team": "OKC",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 3.5,
+    "side": "Under",
+    "proj": 2,
+    "edge": 0.45,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -134,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400207928%232417729037_13L42648Q1647990913Q20",
+     "edge": 0.432
+    },
+    "best": {
+     "book": "espnbet",
+     "name": "ESPN Bet",
+     "price": -130,
+     "link": "https://sportsbook.thescore.bet/?market_selection_id[0]=b33b361a-fb02-42a8-b9eb-d0601d0a3a4e&odds_numerator[0]=2&odds_denominator[0]=1"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 30
+  },
+  "fp|c9278850beae8cad061017701480f1cd|Zach LaVine|Over|17.5|player_points": {
+   "placed_at": "2026-12-27T12:50:16.805Z",
+   "updated_at": "2026-12-27T12:50:16.805Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "c9278850beae8cad061017701480f1cd",
+    "game": "Utah Jazz @ Sacramento Kings",
+    "commence_time": "2026-12-27T23:10:00Z",
+    "player": "Zach LaVine",
+    "team": "SAC",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 17.5,
+    "side": "Over",
+    "proj": 22,
+    "edge": 0.427,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -102,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400217671%232418074116_13L42648Q1-259387031Q20",
+     "edge": 0.428
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -102,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400217671%232418074116_13L42648Q1-259387031Q20"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 15
+  },
+  "fp|6096ed1bf26268622d4bc6f3da0f0c7d|Dennis Schroder|Under|3.5|player_rebounds": {
+   "placed_at": "2026-12-27T12:50:29.211Z",
+   "updated_at": "2026-12-27T12:50:29.211Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "6096ed1bf26268622d4bc6f3da0f0c7d",
+    "game": "Charlotte Hornets @ Miami Heat",
+    "commence_time": "2026-12-27T23:10:00Z",
+    "player": "Dennis Schroder",
+    "team": "CHA",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 3.5,
+    "side": "Under",
+    "proj": 2,
+    "edge": 0.418,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -137,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400212150%232418011925_13L42648Q1647990913Q20",
+     "edge": 0.419
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -137,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400212150%232418011925_13L42648Q1647990913Q20"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 30
+  },
+  "fp|0c4be7559b2ad55500930c8d4fb66a9f|Gui Santos|Under|9.5|player_points": {
+   "placed_at": "2026-12-27T12:52:21.100Z",
+   "updated_at": "2026-12-27T12:52:21.100Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "0c4be7559b2ad55500930c8d4fb66a9f",
+    "game": "Minnesota Timberwolves @ Golden State Warriors",
+    "commence_time": "2026-12-28T01:40:00Z",
+    "player": "Gui Santos",
+    "team": "GSW",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 9.5,
+    "side": "Under",
+    "proj": 7,
+    "edge": 0.427,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -106,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400232981%232417871061_13L42648Q1-1442238935Q20",
+     "edge": 0.421
+    },
+    "best": {
+     "book": "betmgm",
+     "name": "BetMGM",
+     "price": -105,
+     "link": "https://sports.{state}.betmgm.com/en/sports?options=6:53733-5267471-8996654&type=Single"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 15
+  },
+  "fp|1d08c42d1c7e9e05aa7999caa59e843d|Aday Mara|Under|9.5|player_rebounds": {
+   "placed_at": "2026-12-27T14:53:55.910Z",
+   "updated_at": "2026-12-27T14:53:55.910Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "1d08c42d1c7e9e05aa7999caa59e843d",
+    "game": "Oklahoma City Thunder @ Houston Rockets",
+    "commence_time": "2026-12-27T20:40:00Z",
+    "player": "Aday Mara",
+    "team": "OKC",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 9.5,
+    "side": "Under",
+    "proj": 7,
+    "edge": 0.566,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 100,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400208148%232417732462_13L42648Q1-1408532810Q20",
+     "edge": 0.566
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": 100,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400208148%232417732462_13L42648Q1-1408532810Q20"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 15
   }
  }
 }

@@ -1,12 +1,33 @@
 # Clears yesterday's finished bets off the "Your bets" card (user request, Dec 23 2026). Run by the nightly research: daily_status.py calls it.
 # Writes your_bets.json only: bets dated up to "through" leave the card. Bets with no result yet are listed in "keep" and stay until the run after they settle. No record is changed. Use: python3 auto/clear_bets.py [push]
-import json,sys,subprocess,datetime as dt
+import json,re,sys,subprocess,datetime as dt
 from zoneinfo import ZoneInfo
 L=lambda f,d:(json.load(open(f)) if __import__('os').path.exists(f) else d)
+# Dec 27 fix: Bonuses ticks have no ledger, so they never counted as finished and stayed on the card for 4 days. They are finished once his uploaded results hold the same bet, settled.
+# same_bet = the app's own matching (index.html nuSameBet), plus the book named in the boost's title. Keep the two in step.
+WORDS=set('over under the win points pts point total totals live rebounds assists threes sgp sgpx parlay and moneyline to vs'.split())
+tok=lambda t:[w for w in re.sub(r'[^a-z0-9.]+',' ',str(t or '').lower()).split() if len(w)>2 and re.search('[a-z]',w) and w not in WORDS]
+def share(a,b): A,B=tok(a),tok(b); return sum(w in B for w in A)/min(len(A),len(B)) if A and B else None
+def same_bet(c,b):
+    sel=c.get('selection') or c.get('title') or ''; ou=lambda t:re.findall(r'\b(Over|Under)\b',t); num=lambda t:[float(x) for x in re.findall(r'\d+(?:\.\d+)?',t)]
+    bk=[x for x in('draftkings','fanduel','fanatics') if str(c.get('title') or '').lower().startswith(x)]
+    if bk and bk[0]!=b['book'].lower() or ou(sel)!=ou(b['selection']): return 0
+    A,C=num(sel),num(b['selection'])
+    if A and C and not any(abs(v-w)<=3 for v in A for w in C): return 0
+    own,al=share(sel,b['selection']),share(sel+' '+(c.get('game') or ''),b['selection']+' '+(b.get('matchup') or ''))
+    return 0 if own==0 or not (al or 0)>=.5 else al+(A==C)
+def bonus_done(real,checks):   # each uploaded row settles at most one tick
+    D=dt.date.fromisoformat; out=set(); T=[(k,c) for k,c in checks.items() if k.startswith('bonus|') and c.get('placed_at')]
+    for b in real:
+        if b.get('result') not in('W','L') and str(b.get('detail') or '').lower().startswith('open'): continue
+        best=max(((same_bet(c,b),k) for k,c in T if k not in out and 0<=(D(k.split('|')[1])-D(b['date'])).days<=2),default=(0,''))
+        if best[0]>0: out.add(best[1])
+    return out
 def build(now,real,checks,ledgers):
     et=now.astimezone(ZoneInfo('America/New_York')); through=(et.date()-dt.timedelta(days=1)).isoformat(); old=(et.date()-dt.timedelta(days=4)).isoformat()
     keep=['real|'+b['date']+'|'+b['book']+'|'+b['selection'] for b in real if b.get('result') not in ('W','L') and str(b.get('detail') or '').lower().startswith('open') and b['date']>=old]
-    done=lambda k:any(p.get('status') in('WIN','LOSS','PUSH','VOID') for p in ledgers(k))
+    bd=bonus_done([b for b in real if b.get('date','')>=(et.date()-dt.timedelta(days=7)).isoformat()],checks)
+    done=lambda k:k in bd or any(p.get('status') in('WIN','LOSS','PUSH','VOID') for p in ledgers(k))
     for k,c in checks.items():
         if c.get('placed_at') and c['placed_at'][:10]>=old and not done(k): keep.append(k)
     return dict(note='The Your bets card hides finished bets dated up to "through". "keep" had no result yet at that time.',through=through,keep=keep,cleared_at=now.strftime('%Y-%m-%dT%H:%M:%SZ'))

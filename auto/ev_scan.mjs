@@ -8,6 +8,7 @@
 import { isLocked, open, seal, loadKey } from './lock.mjs';
 import fs from 'node:fs';
 import { pushSend } from './push_lib.mjs';   // Dec 20: app web-push alongside ntfy
+import { balance } from './credits.mjs';
 
 const env = process.env;
 const REPO = env.GITHUB_REPOSITORY, TOKEN = env.GITHUB_TOKEN, BRANCH = env.GITHUB_REF_NAME || 'main';
@@ -160,6 +161,7 @@ const PIN = 'https://guest.api.arcadia.pinnacle.com/0.1';
 const PIN_HDR = { 'user-agent': UA['user-agent'], accept: 'application/json', origin: 'https://www.pinnacle.com', referer: 'https://www.pinnacle.com/' };
 const PIN_LEAGUE = { 'english-premier-league': [29, 'England - Premier League'], 'ncaa-basketball': [4, 'NCAA'], 'nba-basketball': [4, 'NBA'], 'wnba-basketball': [4, 'WNBA'], 'nfl-football': [15, 'NFL'], 'college-football': [15, 'NCAA'], 'nhl-hockey': [19, 'NHL'], 'mlb-baseball': [3, 'MLB'] };
 const pinStats = { ok: true, games: 0, matched: 0, unmatched: [] };
+const pinSportOk = new Set();   // Dec 26 fix: sports whose Pinnacle feed loaded this pass. One sport's failed request used to switch off the ½-unit bets of every sport
 const pinArchive = [];   // every Pinnacle pre-game line seen this pass (archived to the odds-data branch below)
 async function pinJson(u) { try { const r = await fetch(u, { headers: PIN_HDR }); if (!r.ok) return null; return await r.json(); } catch (e) { return null; } }
 const pinLeagues = {};
@@ -167,10 +169,11 @@ const pinLeagues = {};
 async function pinGames(sport) {
   const L = PIN_LEAGUE[sport]; if (!L) return [];
   // Dec 14 fix (status only): a failed league list (e.g. Pinnacle's 503 "maintenance") used to leave the feed reported as 'ok' with 0 games.
-  if (!pinLeagues[L[0]]) { const j = await pinJson(`${PIN}/sports/${L[0]}/leagues?all=false`); if (!j) pinStats.ok = false; pinLeagues[L[0]] = j || []; }
-  const lg = pinLeagues[L[0]].find((x) => x.name === L[1]); if (!lg) return [];
+  if (!pinLeagues[L[0]]) { const j = await pinJson(`${PIN}/sports/${L[0]}/leagues?all=false`); if (!Array.isArray(j) || !j.length) { pinStats.ok = false; return []; } pinLeagues[L[0]] = j; }   // a failed list is asked for again by the next sport, never remembered as empty
+  const lg = pinLeagues[L[0]].find((x) => x.name === L[1]); if (!lg) { pinSportOk.add(sport); return []; }
   const [mus, mks] = await Promise.all([pinJson(`${PIN}/leagues/${lg.id}/matchups`), pinJson(`${PIN}/leagues/${lg.id}/markets/straight`)]);
   if (!mus || !mks) { pinStats.ok = false; return []; }
+  pinSportOk.add(sport);
   const games = new Map();
   for (const m of mus) {
     if (m.type !== 'matchup' || m.parentId || m.isLive) continue;
@@ -407,15 +410,15 @@ for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x
   p.status = r > 0 ? 'WIN' : r < 0 ? 'LOSS' : 'PUSH';
   const gp = p.bet && Number.isFinite(Number(p.slip_price)) ? Number(p.slip_price) : p.engine === 'test-books' && Number.isFinite(Number(p.live_price)) ? Number(p.live_price) : p.price;   // bets: the price you were sent to
   p.pnl = p.status === 'WIN' ? dec(gp) - 1 : p.status === 'LOSS' ? -1 : 0;
-  // closing consensus (all books' last pre-game prices) at the pick's own line -> CLV
+  // closing consensus (all books' last pre-game prices) at the pick's own line -> CLV at gp, the same price the pick is graded at (Dec 27 fix: was the first logged price)
   const ents = Object.entries(G.books).filter(([, B]) => B[mk]).map(([b, B]) => [b, B[mk]]);
   const cfg = SPORTS[p.sport];
   const fakeE = mk === 'm' ? null : (mk === 's' ? [p.side === 'home' ? Number(p.line) : -Number(p.line)] : [Number(p.line)]);
   const f = mk === 'x' ? ((q) => q && { p: q.p3[X_IDX[p.side]] })(fair3(ents, null)) : fairA(cfg, mk, ents, fakeE ? fakeE[0] : null, null);
-  if (f && mk === 'x') { p.close_fair = Number(f.p.toFixed(4)); p.clv_ev = Number((f.p * dec(p.price) - 1).toFixed(4)); }
-  else if (f) { const pc = p.side === 'home' || p.side === 'over' ? f.p : 1 - f.p; p.close_fair = Number(pc.toFixed(4)); p.clv_ev = Number((pc * dec(p.price) - 1).toFixed(4)); }
-  if (isFinite(p.pin_close_fair)) p.pin_clv_ev = Number((p.pin_close_fair * dec(p.price) - 1).toFixed(4));
-  if (isFinite(p.kal_close_p)) p.kal_clv_ev = Number((p.kal_close_p * dec(p.price) - 1).toFixed(4));
+  if (f && mk === 'x') { p.close_fair = Number(f.p.toFixed(4)); p.clv_ev = Number((f.p * dec(gp) - 1).toFixed(4)); }
+  else if (f) { const pc = p.side === 'home' || p.side === 'over' ? f.p : 1 - f.p; p.close_fair = Number(pc.toFixed(4)); p.clv_ev = Number((pc * dec(gp) - 1).toFixed(4)); }
+  if (isFinite(p.pin_close_fair)) p.pin_clv_ev = Number((p.pin_close_fair * dec(gp) - 1).toFixed(4));
+  if (isFinite(p.kal_close_p)) p.kal_clv_ev = Number((p.kal_close_p * dec(gp) - 1).toFixed(4));
   p.score = `${G.away} ${G.as} @ ${G.home} ${G.hs}`; p.graded_at = new Date().toISOString();
   delete p.snapshot;
   T.set(p.pick_id, p); graded++;
@@ -592,7 +595,8 @@ if (NOTIFY.odds_api === 'off') console.log('Odds API switched off: no live check
 // Live checks are the only thing that turns a pick into a bet, so they get the Odds API budget: spread what's left evenly over the rest of the month.
 const CREDIT_FLOOR = 3000;   // Dec 21 fix: was 40; the user's standing rule is never below 3,000 credits left
 const linkLog0 = file.data.link_calls || {}, etDay0 = ymd(etNow());
-const lastLeft = Number(file.data.credits_left);
+const liveLeft = ODDS_KEY && !DRY ? await balance() : null;   // Dec 26 fix: real balance (free read). The saved number only moved on this job's own paid calls: 3,787 saved, 3,576 real
+const lastLeft = liveLeft ?? Number(file.data.credits_left);
 const daysLeft = (() => { const d = etNow(); return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate() - d.getDate() + 1; })();
 // cap = what today already used + an even share of what's left (credits_left is read after today's earlier calls).
 const LINK_CAP = env.LINK_CAP ? Number(env.LINK_CAP) : (Number.isFinite(lastLeft) ? Math.max(4, Math.min(150, Math.floor((lastLeft + (linkLog0[etDay0] || 0) - CREDIT_FLOOR) / daysLeft / 3))) : 12);
@@ -601,7 +605,6 @@ const OA_SPORT = { EPL: 'soccer_epl', NCAAB: 'basketball_ncaab', NBA: 'basketbal
 const OA_MK = { m: 'h2h', s: 'spreads', t: 'totals', x: 'h2h' };
 const linkLog = file.data.link_calls || {};
 const remOf = (r) => { const h = r.headers.get('x-requests-remaining'); return h == null || h === '' ? NaN : Number(h); };
-if (ODDS_KEY && !DRY && creditsLeft != null && creditsLeft < CREDIT_FLOOR) try { const r = await fetch(`https://api.the-odds-api.com/v4/sports/?apiKey=${encodeURIComponent(ODDS_KEY)}`); const v = remOf(r); if (r.ok && Number.isFinite(v)) creditsLeft = v; } catch (e) { /* keep the stored number */ }
 const etDay = ymd(etNow());
 const keyOf2 = (id) => id.replace(/^evp?_/, '');
 // ---------- BET picks: the ones worth real money (backtest Dec 10, 2026: 5%+ edge at early prices beat the close 61% of the time) ----------
@@ -686,7 +689,7 @@ for (const [k, g] of QUIET ? [] : groups) {
   // book's line is 1-2 pts off the others; on the same line (only the price differs) almost none of it held up. So small bets need that.
   const smallGap = c ? lineGap(c, null, c) : 0;
   // Dec 18 fix: 'not posted by Pinnacle' only means something when the Pinnacle feed worked this pass (an outage made every game look unposted)
-  if (!opts.length && pinStats.ok && pinStats.games > 0 && c && !q && c.pin_ev == null && c.pin_posted === false && c.ev >= EV_MIN && ['draftkings', 'fanduel'].includes(c.book)
+  if (!opts.length && pinStats.games > 0 && c && pinSportOk.has(c.sport) && !q && c.pin_ev == null && c.pin_posted === false && c.ev >= EV_MIN && ['draftkings', 'fanduel'].includes(c.book)
       && (c.mk === 'm' || (smallGap >= 1 - 1e-9 && smallGap <= MAX_GAP + 1e-9)))
     opts.push({ p: c, cons: c.ev, pin: null, kind: 'small' });
   if (!opts.length) continue;
@@ -896,15 +899,18 @@ for (const { k, g, p, cons, pin, pinP, gap, kind } of cands) {
   if (p.league === 'NCAAB' && p.mk === 'm' && Number(pick.price) > ML_CAP) { block(g, `college moneyline longer than +${ML_CAP} (longshot cap)`); blocks++; continue; }
   if (kind === 'pin' && pick.ev > PIN_LED_MAX) { block(g, `edge ${(100 * pick.ev).toFixed(1)}% vs Pinnacle is too big to trust (likely a bad line)`); blocks++; continue; }
   const ts = new Date().toISOString(), st = stakeFor(kind, pick.price, pinP), stake = st.u, ids = [];
+  // Dec 26 fix (user: the Fanatics button was blank): keep the price and slip link of EVERY one of his books from this same live check, not only the chosen one. Display only.
+  const books3 = lv.free ? null : Object.fromEntries(Object.entries(lv.byBook).map(([b, y]) => [b, { price: y.price, line: p.line ?? null, link: y.link || null }]));
   for (const r of ['c', 'p']) if (g[r]) {
     const x = g[r][0];
     if (Number(x.line) !== Number(p.line) && x.mk !== 'm' && x.mk !== 'x') { Object.assign(x, { alerted_at: ts, bet_elsewhere: pick.b }); g[r][1].set(x.pick_id, x); continue; }
     if (x.book !== pick.b) Object.assign(x, { logged_book: x.book, logged_price: x.price, book: pick.b, book_name: MINE[pick.b], price: pick.price });
     Object.assign(x, { alerted_at: ts, bet: true, both_agree: kind === 'full', bet_kind: kind, stake_u: stake, sizing: st.sizing, verified, line_gap: gap, edge_at_alert: Number(pick.ev.toFixed(4)) });
     if (pick.link) { x.slip_link = pick.link; x.slip_price = pick.price; } else { x.slip_price = pick.price; /* Dec 25 fix: unchecked bets kept the old logged price on the card and in grading */ if (lv.eventLink && pick.b === 'fanduel') x.event_link = lv.eventLink; }
+    if (books3) Object.assign(x, { books3, books3_at: ts });
     g[r][1].set(x.pick_id, x); ids.push(x.pick_id);
   }
-  betList.push({ ...p, stake_u: stake, sizing: st.sizing, book: pick.b, book_name: MINE[pick.b], price: pick.price, ev: pick.ev, cons_ev: cons, pin_ev: pin, verified, slip_link: pick.link, bet_kind: kind, both_agree: kind === 'full', ids, ts });
+  betList.push({ ...p, stake_u: stake, sizing: st.sizing, book: pick.b, book_name: MINE[pick.b], price: pick.price, ev: pick.ev, cons_ev: cons, pin_ev: pin, verified, slip_link: pick.link, books3, bet_kind: kind, both_agree: kind === 'full', ids, ts });
   takeSide(p);
 }
 // Edge gone before you bet: one "skip it" text per bet, only if you haven't ticked "I placed this bet". The bet stays logged and graded at its signal price.
@@ -966,7 +972,7 @@ if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
       `Real edge is usually ~1/3 of the estimate. Check the price in the app first. Nothing is bet unless you place it.`,
     ].join('\n');
     const appPick = { s: p.selection, g: p.matchup, l: p.league, t: p.commence_time, p: p.price, b: p.book, f: p.fair_p, e: Number((100 * p.ev).toFixed(1)), sm: p.bet_kind === 'small' ? 1 : 0, su: p.stake_u,
-      u: p.slip_link || p.event_link || bookUrl(p.book, p.league), k: keyOf(p.pick_id), ln: p.line, a: Object.entries(p.alt || {}).map(([b, y]) => [b, y.price, y.line]) };   // Dec 18: alt line sent so the app can say 'at +29.5'
+      u: p.slip_link || p.event_link || bookUrl(p.book, p.league), k: keyOf(p.pick_id), ln: p.line, a: p.books3 ? Object.entries(p.books3).filter(([b]) => b !== p.book).map(([b, y]) => [b, y.price, y.line, y.link]) : Object.entries(p.alt || {}).map(([b, y]) => [b, y.price, y.line]), x3: p.books3 ? 1 : 0 };   // Dec 18: alt line sent so the app can say 'at +29.5'
     const appUrl = NOTIFY.app_click || (NOTIFY.app_url || 'https://random228967.github.io/Cbb-/') + '#nupick=' + Buffer.from(JSON.stringify(appPick)).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     const click = NOTIFY.open === 'sportsbook' ? (p.slip_link || p.event_link || bookUrl(p.book, p.league)) : appUrl;
     // Discreet (default): reads like a short text, no teams, books, odds, money words or emoji.

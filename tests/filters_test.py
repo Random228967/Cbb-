@@ -27,10 +27,10 @@ with sync_playwright() as pw:
     t=a.txt('#nuPicks'); rows=a.p.evaluate("[...document.querySelectorAll('#nuTestDetails article')].map(x=>x.innerText)") or []
     why=lambda n:next((r for r in rows if f'Pick{n} ' in r),'(missing) '+t[:900])
     for n,w in((1,'Waiting for a live check'),(2,"Pinnacle's edge is too small"),(3,"other books don't show enough edge"),(4,'has not priced this line'),(5,'College spreads are paper-only'),(6,'College moneylines are paper-only'),(7,"Pinnacle's edge is too small"),(8,'Waiting for a live check'),(9,'Line moved against it'),(10,"other books don't show enough edge")): check(f'test-only reason {n}: {w}',w in why(n),why(n))
-    card=lambda n:next((x for x in a.p.eval_on_selector_all('#nuPicks > article','e=>e.map(x=>x.innerText)') if f'Pick{n} ' in x),'')
+    card=lambda n:next((x for x in a.p.eval_on_selector_all(':is(#nuPicks,#nuRest) > article','e=>e.map(x=>x.innerText)') if f'Pick{n} ' in x),'')
     check('Pinnacle at another line does not say skip',card(11) and 'Skip it.' not in card(11),card(11)); check('edge uses the price you were sent to',card(12) and 'Skip it.' not in card(12) and 'moved' not in card(12),card(12)); check('voided copy does not hide a live bet',card(13)!='')
     y=a.txt('#nuToday'); check('open uploads count as open','Parlay open' in y.split('Finished')[0] and 'Cash open' in y.split('Finished')[0] and 'Your bets 2–0' in y.replace('\n',' '),y)
-    check('ticked paper prop gets its result','Paper Guy' in y.split('Finished')[-1],y); check('to-bet props match the Props tab','Fresh Guy' in y and 'No Gap' not in y and 'Both Sides Under' not in y,y)
+    check('ticked paper prop gets its result','Paper Guy' in y.split('Finished')[-1],y); check('to-bet props match the Props tab','Fresh Guy' in t and 'No Gap' not in t and 'Both Sides Under' not in t,t[:900])
     a.tab('nuVFp'); f=a.txt('#nuFpBody'); check('Props tab hides them too','No Gap' not in f and 'Fresh Guy' in f,f[:400])
     a.tab('nuVResults'); lst=lambda:a.p.evaluate("[...document.querySelectorAll('#nuResults .nu-li')].map(x=>x.innerText).filter(t=>/\\+EV scanner \\(/.test(t))"); n0=len(lst())
     s=a.p.locator('#nuLogS'); s.focus(); s.select_option(label='+EV scanner (Pinnacle)'); a.p.wait_for_timeout(200); r=lst(); check('strategy menu filters the list',r and len(r)<n0 and all('(Pinnacle)' in x for x in r),(n0,r))

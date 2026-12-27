@@ -883,3 +883,53 @@ TR1 RESULT (Dec 25): PASS on the written rule (line-move part is a tie: +1.74 vs
 
 ### TR2 WOMEN'S MODEL 2 PAPER TEST (started Dec 25, user yes). Rules in auto/ncaaw_trank.py, written before any graded game; the favorite-drift comparison was corrected the same day before any game (all caught openers, not only the picked games).
 Elo scale frozen: 0.07866 points per Elo point, home 3.97, fitted on 2,067 games to Dec 23. No new look at past results. Tally unchanged (~288).
+
+### Dec 26, 2026 daily run
+0 new contest ideas (private repo not attached). P26 (re-read of existing props, no rule written beforehand, so a lead at most): NBA props split by stat, 4 groups. Points win in both time halves but their prices are ~4% worse than the close, like the rest. NOT proposed.
+Re-read at 100 graded points props placed or logged from Dec 26 on: worth a proposal only if price vs close >= 0. Tally +4 (~292).
+NOT PURSUED: college referee crews. Effect on fouls is real (KenPom: up to -3.6 per 40 minutes, about 12,000 games), no out-of-sample test vs the closing total found, and crews are not published centrally hours ahead (Gemini lead, unverified).
+
+### F1 "ARE THE FILTERS WORKING" (Dec 26, his request). Written BEFORE computing.
+Data: OddsPapi NBA prop history (papi_props, 8 half-to-ten-hour snapshots), same as S1, already read once, so nothing here is fully fresh.
+Method: re-scan every snapshot and take the FIRST look at which ALL filters of a rule pass (S1b filtered the first look afterwards, the live app keeps re-checking). One bet per player, stat and side, best of DK/FD/Fanatics, 1 unit.
+F1a DROP-ONE: live rule = line 3+, model edge 35%+, gap 20%+, 20+ min, 4+ books, odds -250 to +250, price within 2% of the US no-vig median. Remove one filter at a time. A filter WORKS if the bets it blocks do worse than the ones kept, on both ROI and value vs the last pre-tip no-vig median at the same line.
+F1b CHANGE SEARCH: grid = price gate (none,-5,-4,-3,-2,-1,0%) x model edge (0,10,20,35,50%) x side (both, Over, Under) x stat (all, points, rebounds, assists). Choose on TRAIN (Oct 20 - Nov 20) the cell with the most units among cells with n >= 50 and value vs close >= -2%. Score ONCE on HOLDOUT (Nov 21 on).
+PASS = holdout ROI 90% by-game range above 0 AND value vs close above 0. Also report how often a grid winner this good appears when results are random draws from the market's own chances.
+F1c MEN'S TOTALS and other scanner picks: bets sent vs picks each filter blocked, value vs Pinnacle's true close (clv_recheck). Description only, no rule chosen from it.
+Injuries: projections are the day's final version (hindsight in our favor). Players who did not play are dropped.
+F1 BUG (found on first read): "blocked by" matched bets on payout, so a win at another price counted as blocked. Fixed: a bet is blocked only if the live rule never bets that player, stat and side.
+F1d FOLLOW-UP, written after F1a, before computing: filters 'line 3+' and 'gap 20%+' looked like they block good bets. Re-check with POWER no-vig (proportional flatters long prices), train/holdout halves,
+and Jan 5 - Apr 12 2026 games (not used in F1; vendor coverage of our books is thin and some FanDuel lines were mislabeled, so supportive only). To be a candidate: blocked bets show ROI > 0 AND power value vs close > 0 in BOTH halves.
+F1 RESULT (Dec 26; 424 games Oct 20 - Dec 20, script filter_test.py, output numbers are per 1u):
+- LIVE rule re-scanned at every snapshot: 280-237, +41.7u, ROI +8.1% [+0.6,+15.2], value vs close -1.0% [-1.3,-0.6] (n=456). Halves +2.9% / +15.0%. Win record ahead of the prices; projections are final versions (hindsight).
+- F1a WORKING: price gate (blocks 356-351, -25.5u, close -3.4%; without it 1,224 bets make +2.9u), model edge 35% (blocks 171-159, -6.7u, close -2.0%). NEUTRAL: minutes (+0.6u, n=104), books (n=46), odds (never binds).
+- F1a NOT CLEARLY WORKING: line 3+ blocks 254-294, +38.0u, +6.9% [-0.8,+15.1], power close -0.6% (-0.3 / -1.0 by half) -> FAILS F1d. Gap 20% blocks 83-84, +21.2u, +12.7% [-1.5,+26.9], power close +0.1% (0.0 / +0.2) -> does not clear F1d; lead only.
+- F1b: 420 cells, 172 eligible. Best train cell (price -4%, edge 50%+): +27.0u, holdout 84-65 +20.0u +13.4% [-1.8,+29.5], close -1.3% -> FAIL. Luck alone gives a best cell that good in 78% of random seasons.
+- Jan-Apr 2026: 17 live-rule bets, too few.
+- F1c men's totals: sent 29-13 +13.6u, CLV +0.3% [-1.4,+1.9] (37); not offered 29-23, CLV +3.6% (36). DraftKings sent 4-3, CLV -4.8% (6); FanDuel 23-10, +0.6% (29).
+- Replay finds ~8 bets a day, the live app 3 in the last week: vendor prices are often not bettable (S6). Do not read replay units as reachable. Counts as 1 study, ~435 looks.
+
+### F2 "BETTABLE NOW" (Dec 26, his request to bet now). Written BEFORE computing. Same games as F1, so NOT fresh data.
+Rules: V0 = live rule; V1 = live rule without the 20% gap filter; X = only the bets V1 adds. Realistic fill: at the NEXT saved look the same line is still up at one of DK/FD/Fanatics within 2% of fair by the same test, and the bet is made at THAT price (no next look before tip = no bet).
+OK TO OFFER AS A LIVE HALF-BET EXCEPTION only if X, filled this way: ROI > 0 in both halves, value vs close (power) > 0 overall with a 90% range above 0, and the projection improves log loss on X against the market price. Otherwise say no.
+F2 RESULT (Dec 26): FAIL. Added bets X, filled at the next look: 44-44 +12.7u, but Nov 21 on 14-23 -6.4u; power vs close -0.6% [-1.7,+0.6]; log loss model 0.7022 vs market 0.6933. The live rule filled the same way: 103-93 +10.0u +5.1% [-6.3,+17.2], close -0.8%. No paper test needed for the gap filter.
+F3 (same day): boost-board rule at a 25% boost, straight moneylines -200..-140, fairest one per book per day: 220-139, avg odds 1.61, +7.5% [-1.5,+16.0] (expected +6.8%, 102 days); unboosted -1.8%. NBA only 46-33 +1.1% (n=79). Same data as t_boost.py.
+
+### F4 "PRICE LIMIT 3% AND 4%" (Dec 26, his request: "Test 3% and 4%"). Written BEFORE computing.
+Data: same OddsPapi NBA prop history as F1 (Oct 20 - Dec 20). Already read by F1 (its search included 3% and 4% cells, not reported one by one), so this is NOT a fresh test. All other filters stay as live.
+F4a: full live rule at 2%, 3%, 4%, first qualifying price. ADDED bets = player+stat+side the 2% rule never bets, reported for 2-3% (added by 3%) and for all added by 4%.
+F4b: the same, filled at the NEXT look if the line is unchanged and the price still meets that limit (as F2).
+F4c: the app's own fp_ledger props since Dec 13 that pass the other filters, by price band at logging.
+PASS (each limit separately, on the ADDED bets of F4b): units above 0 in both halves (to Nov 20 / Nov 21 on), average value against the last pre-tip price above 0 (power no-vig), and model or 90/10 blend log loss below the market's.
+F4c cannot pass a limit by itself. Whatever happens, no live change: 3% and 4% only run on paper, read at 100 graded each. Counts as 2 more ideas.
+F4 RESULT (Dec 26; 424 games Oct 20 - Dec 20, script price_limit_test.py): FAIL for both 3% and 4%.
+- F4b (next look), ADDED by 3%: 115-90, odds 1.98, +22.0u, +10.7% [-0.1,+21.7]; to Nov 20 56-56 -1.9u, Nov 21 on 59-34 +23.8u; power vs close -2.4% [-2.9,-2.0] (176); log loss blend 0.6866 vs market 0.6926 (model alone 0.7624). Fails the first half and the close.
+- F4b, ADDED by 4%: 252-212, odds 1.96, +29.7u, +6.4% [-1.4,+14.2]; halves +7.9u / +21.8u; power vs close -2.8% [-3.1,-2.5] (399); blend 0.6906 vs 0.6945. Fails the close.
+- F4a (first look), ADDED: 3% 143-133 +4.7u, close -2.1%; 4% 255-257 -17.3u, close -2.6%. Whole rule 2% / 3% / 4%: +41.7u / +44.1u / +20.9u on 517 / 793 / 1,029 bets.
+- F4c app log since Dec 13: 2-3% worse 2-1, 3-4% worse 3-3, more than 4% worse 25-12: too few in the bands tested.
+- LIVE PAPER TEST from Dec 26: auto/limit_test.mjs, stored in fp_ledger.json limit_test. No bets, alerts, buttons or credits. Read each arm at 100 graded: propose live only if units > 0, average value vs the last pre-tip price > 0, and log loss beats the market.
+LIVE CHANGE (Dec 26, user: "Change to 3% limit in the live now"): PRICE_GATE 2% -> 3%, half stake unchanged. An approved exception: F4 failed. Live bets 2-3% worse than fair are tagged limit3 in fp_ledger.json picks and read at 100 graded. The paper test now holds only 3-4% worse; arm 3 closed with 0 picks.
+
+### Dec 27, 2026 daily run
+No idea tested (contest needs the private repo). Looks added: 0; tally as in RESEARCH_STATE. Descriptions only: NBA openers by book (n=20), Wizards news alert (n=1).
+WATCH ITEM W-N1 (not a test yet): bets alerted with a live edge over 15% vs Pinnacle. So far 1 (Wizards ML +315, gone in 3 min). At 5 cases, report how many could be bet and their true-close CLV; only then decide whether to propose the 25% limit on the live price.

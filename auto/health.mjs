@@ -1,7 +1,8 @@
 // WATCHDOG (user yes, Dec 23 2026): one alert when something breaks. Reads saved files only, places nothing, uses 0 Odds API credits. A problem is alerted once, then stays listed in the app (health.json) until it is fixed.
 // "Stopped" checks must fail twice in a row (about 30 minutes apart), because GitHub often starts jobs late.
 import fs from 'node:fs';
-import { pushSend } from './push_lib.mjs';
+import { pushSend, pushIds } from './push_lib.mjs';
+import { balance } from './credits.mjs';
 const env = process.env, read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } };
 const etp = (t) => Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(t)).map((x) => [x.type, x.value]));
 const ymd = (t) => { const e = etp(t || 0); return e.year + e.month + e.day; };
@@ -36,9 +37,11 @@ export function update(H, found, now) {   // -> problems to alert now
 async function main() {
   const now = Date.now(), H = read('health.json', { problems: [], waiting: {} }), N = read('auto/notify.json', {}), before = JSON.stringify([H.problems.map((p) => [p.id, p.alerted_at]), H.waiting]); let hb = {}; try { hb = await (await fetch(`https://api.github.com/repos/${env.GITHUB_REPOSITORY}/contents/status/ev_scan.json?ref=odds-data`, { headers: { Authorization: `Bearer ${env.GITHUB_TOKEN}`, Accept: 'application/vnd.github.raw+json' }, signal: AbortSignal.timeout(15000) })).json(); } catch (e) { console.log('no heartbeat file', e.message); }
   const D = { ev: read('ev_ledger.json', {}), pin: read('ev_pin_ledger.json', {}), pass: read('ev_pass_ledger.json', {}), hb, fp: read('fp_today.json', {}), nums: read('morning_numbers.json', {}), morn: read('morning_ledger.json', {}), night: read('night_ledger.json', {}), early: read('early_ledger.json', {}), argon: read('argon_ledger.json', {}) };
+  const bal = await balance(); if (bal != null) { D.ev.credits_left = bal; console.log('credits left', bal); }   // Dec 26 fix: the scanner's saved number can be a day old
   const go = update(H, find(D, now), now), m = +etp(now).hour * 60 + +etp(now).minute; let fail = false;
   if (go.length && m >= 480 && m < 1410) { const r = N.alerts === 'paused' || N.health_alerts === 'paused' ? 'alerts paused' : await pushSend({ title: N.title || 'Message', body: `${go.length === 1 ? 'One app check needs' : go.length + ' app checks need'} a look. Tap to see.`, url: N.app_url || 'https://random228967.github.io/Cbb-/' }); console.log(r); if (/sent [1-9]/.test(r)) for (const p of go) p.alerted_at = new Date(now).toISOString(); else if (r !== 'alerts paused') fail = true; }
-  const changed = JSON.stringify([H.problems.map((p) => [p.id, p.alerted_at]), H.waiting]) !== before; H.updated_at = new Date(now).toISOString(); if (changed || !fs.existsSync('health.json') || ymd(read('health.json', {}).updated_at) !== ymd(now)) fs.writeFileSync('health.json', JSON.stringify(H, null, 1));
+  const ids = pushIds(), idsNew = !!ids && JSON.stringify(ids) !== JSON.stringify(H.push_ids || null); if (ids) H.push_ids = ids;
+  const changed = JSON.stringify([H.problems.map((p) => [p.id, p.alerted_at]), H.waiting]) !== before || idsNew; H.updated_at = new Date(now).toISOString(); if (changed || !fs.existsSync('health.json') || ymd(read('health.json', {}).updated_at) !== ymd(now)) fs.writeFileSync('health.json', JSON.stringify(H, null, 1));
   console.log('problems', H.problems.map((p) => p.text), 'seen once', Object.keys(H.waiting)); if (fail) { console.log('::error::WATCHDOG ALERT NOT DELIVERED'); process.exitCode = 1; }   // a failed run makes GitHub email the owner: the fallback when phone alerts are down
 }
 if (!env.TEST && /health\.mjs$/.test(process.argv[1] || '')) await main();
