@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T14:53:57.275Z",
+ "updated_at": "2026-12-27T15:28:50.904Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4695,6 +4695,17 @@
    },
    "stake_u": 0.5,
    "stake_usd": 15
+  },
+  "bonus|2026-12-27|fd25c-1227": {
+   "placed_at": "2026-12-27T15:28:49.309Z",
+   "updated_at": "2026-12-27T15:28:49.309Z",
+   "missing_at": null,
+   "selection": "Jalen Nailor Under 15.5 receiving yards",
+   "price": "-113, about +111 boosted",
+   "title": "FanDuel 25% Boost #1: bet now",
+   "game": "Titans @ Raiders, today 4:05 PM",
+   "stake": "$25 max",
+   "bonus_id": "fd25c-1227"
   }
  }
 }
