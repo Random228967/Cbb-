@@ -1,6 +1,7 @@
 // one-off: every NFL game in the next 9 days, forecast at kickoff..+2h, and DK total (ESPN). Bets nothing, no credits.
 const J=async u=>{for(let i=0;i<3;i++){try{const r=await fetch(u);if(r.ok)return await r.json()}catch(e){}await new Promise(s=>setTimeout(s,1500))}return null};
-const sb=await J('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261227-20270104');
+const B='https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard';const s0=await J(B),wk=s0?.week?.number;const s1=await J(`${B}?seasontype=2&week=${wk+1}`);console.log('WX week',wk,s0?.events?.length,s1?.week?.number,s1?.events?.length);
+const seen=new Set();const sb={events:[...(s0?.events||[]),...(s1?.events||[])].filter(e=>!seen.has(e.id)&&seen.add(e.id)&&e.status.type.state==='pre')};
 for(const ev of sb?.events||[]){const c=ev.competitions[0],v=c.venue||{},o=(c.odds||[])[0]||{};const n=h=>c.competitors.find(x=>x.homeAway===h).team.displayName;
  let w='indoor';if(!v.indoor){const city=v.address?.city,st=v.address?.state;const g=await J('https://geocoding-api.open-meteo.com/v1/search?count=10&countryCode=US&name='+encodeURIComponent(city||''));
   const L=(g?.results||[]);const S={NJ:'New Jersey',NY:'New York',PA:'Pennsylvania',OH:'Ohio',IL:'Illinois',WI:'Wisconsin',MA:'Massachusetts',MD:'Maryland',MO:'Missouri',TN:'Tennessee',NC:'North Carolina',FL:'Florida',CO:'Colorado',WA:'Washington',CA:'California'};const l=L.find(x=>x.admin1===S[st])||L[0];
