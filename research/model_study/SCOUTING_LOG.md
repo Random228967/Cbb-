@@ -58,3 +58,15 @@ AIs ASKED: Gemini 3.8 Flash, 1 call with search. Its ArchetypeNBA project could 
 TONIGHT'S ANGLE (officials): college referee crews, see EXPLORATION_LOG. Dropped: no lead time, no evidence against the close.
 WHAT FAILED: contest and GitHub sweep (private repo not attached).
 NEXT ANGLES: NHL backup goalies, women's teams on long holiday layoffs, how far FanDuel's first NBA number follows DraftKings'.
+
+## 2026-12-27 (run 5)
+AIs/MODELS READ (project pages, stored copies; code not run):
+  jaredpatchett/WCBB-Model (PitchEdge) | github.com/jaredpatchett/WCBB-Model | WOMEN'S college ratings from SportsDataverse box scores | walk-forward 16,466 D1 games 2023-26: margin miss 9.73, total miss 12.90, winner 76.7% | no closing-line result yet;
+    says it keeps dated logs (logs/predictions_log.jsonl), not opened | no licence shown | verdict: about the same miss as our own women's rating on all games (9.77 in 2024-25, a different game set); possible third opinion, nothing to borrow yet.
+  NJP0/NCAAB-Model | men's, 45,159 games 2019-26 | margin RMSE 11.39 vs 11.34 for the close, totals 16.85 vs 16.65; its own words: "not better on spreads or totals"; moneyline value bets lost at every threshold | verdict: agrees with our ruled-out own-line ideas.
+FREE SOURCES: no new one.
+AIs ASKED: Gemini 3.8 Flash, 1 call with search. No published evidence that US books overshoot on injury news, or that women's teams are mispriced after a holiday break. It again named NBA_AI (already logged).
+TONIGHT'S ANGLE (schedule quirk): teams back from long breaks. poolgenius.teamrankings.com (men's 2021 Covid pauses): ATS 42.6% after 10-14 days off (n=47), 46.4% after 15-21 (n=83), 42.3% after 22+ (n=52). Small, illness mixed in, men's only -> not evidence for holiday breaks. Dropped.
+PAPER: "Inefficient Forecasts at the Sportsbook" (Management Science, 3,681 MLB games, 4 books): line moves tend to partly reverse. Baseball only; a lead for the spring, not for basketball.
+WHAT FAILED: contest and GitHub sweep (private repo not attached). OpenRouter not tried (review due ~Dec 29).
+NEXT ANGLES: NHL backup goalies, MLB move reversals (February), how fast FanDuel's first total follows DraftKings'.

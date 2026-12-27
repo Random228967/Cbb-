@@ -546,3 +546,22 @@ OPEN THREADS: who_moved 13 (0.0%) vs 25 (-0.6%), unchanged. gap_life n=133, CLV 
   EARLY-LINE WATCHER WORKS: first 8 openers truly caught (NBA, Dec 26 slate). DraftKings posted first in 7 of 8, FanDuel 28-91 min later (one 6 min earlier). FanDuel's first spread was the same in 6 of 8, 1 point off in 2; its total the same in 5, 1 lower in 3. n=8, description only.
   No college games Dec 26. Women's tests had no games. Talisman 0 usable games so far; next slate Dec 27-28.
 CONTEST: SKIPPED (private repo not attached; third day). No idea tested, no score change. Sunday's GitHub sweep (Dec 27) will be skipped for the same reason.
+
+## Dec 27, 2026 — daily run (4:55 AM ET, Sunday)
+PROTECT: watchdog lists no problems; 700 runs since Dec 26 16:39 UTC, 0 failures (cancelled "Early totals" runs = replaced by the next one in the queue). audit_ledgers: 0 real errors. Nothing stuck > 2 days that has a result
+  (Kuminga threes Under of Dec 25: no box-score stat, voids by itself at 48 h; Chase Brown rush yards test: same).
+BUG FIXED 1 (records only; no rule, price, stake or alert changed): a bet sent at a live price that differed from the feed price, and test-book picks checked live, were GRADED at the live price but their closing-line value
+  (pin_clv_ev, clv_ev, kal_clv_ev) used the old feed price. ev_scan.mjs now uses the graded price for both. 22 stored rows recomputed (2 in ev, 1 in pin, 19 in test books). Test-book stored CLV +2.0% -> +1.4% (n=246). The headline true-close
+  numbers (clv_recheck gprice) were already right. LINE-GAP BAND lines use the graded price too. Checks: scanner mock ok/oamiss/oa502 exit 0; ev-scan-now run 52091433651 succeeded (quiet hours, no picks graded in it).
+BUG FIXED 2 (display only): settled boost bets never left the "Your bets" list, because boost ticks have no ledger. auto/clear_bets.py now matches them to his uploaded results with the app's own rule: 7 settled ones cleared, 6 without a result stay.
+ALERT REVIEW, Wizards ML Dec 26 (n=1): official report moved Davis and George from Questionable to Out at 12:00 ET. FanDuel +188 (11:41) -> +250 (12:05 poll) -> +315 (live check 12:07); bet365 moved by 12:08; Pinnacle's last seen number was +190 at 11:59 and
+  +242 at the next poll, 12:14. The scanner compared +315 with +190 = "38.5% edge". He marked it gone at 12:10. Against Pinnacle's close (28.7%) +315 would have been +19%, so FanDuel overshot, but it could not be bet. Our Pinnacle polls are ~15 min apart, so this
+  does NOT show FanDuel beat Pinnacle to the news. Gap found: the 25% "too good to be true" limit is applied to the feed price, not to the live-checked price of a both-agree bet. 1 of 54 alerted bets with a stored edge was over 15%. Logged as a watch item, not changed (a new limit needs his yes).
+CREDITS: 3,426 left at 08:45 UTC. ~150 used in the 25 h since the Dec 26 read (NBA props 117 by its own ledger). Room to keep 3,000: 426 = ~93 a day. New prop games stop being bought near 3,200 by the existing rule. Research spend 0.
+RESULTS (5b): real scanner bets 31-16, +11.5u; true-close CLV power-ML -0.5% [-2.0,+1.0] (n=41): unchanged. Live totals alerts n=26, -1.3%, unchanged. Holdout (74): best 'drop DK' +1.1% vs +0.9% (n=69), noise; MLs +1.5% but n=26, too few. NO PROPOSAL.
+  NBA props placed Dec 26: 4-3, +0.78u. Placed since Dec 21: 11-8, +2.2u (n=19 of the 100 needed). All tests: big 40-37 (-2.7u), small 40-50 (-14.7u), points 54-36 (+13.5u), other stats 69-87 (-26.0u). Price vs the US no-vig close -4.0% +-0.9 (n=137), Pinnacle -4.1% +-1.7 (n=63): still paying too much.
+  Gap paper 8%+ 1-3, 5-8% 1-6. 2-3% limit bets (limit3) 1-1. ARGON (separate) 2-2.
+OPEN THREADS: who_moved 13 (0.0%) vs 25 (-0.6%), unchanged. NFL wind 2-1, none open. Morning/night totals 0 bets; early totals 1 open (Syracuse-FSU Under 160.5, Dec 29). College games return Dec 28 on.
+OPENERS (line_watch, NBA, 20 games with both books caught; description, 0 looks): next-day lines appear mostly 7:45-9:20 PM ET. DraftKings first in 16 of 20 (spreads) and 17 of 20 (totals), median gap 10 min. FanDuel's first number equals DraftKings' in 16 of 20 spreads and 11 of 20 totals.
+CONTEST: SKIPPED (private repo not attached; fourth day). Sunday GitHub sweep SKIPPED for the same reason.
+CHECKED: yesterday's credit-floor fix works in the daytime: the 12:07 PM ET live check returned HTTP 200 and read 3,509 credits left, 1 of 28 checks used that day.

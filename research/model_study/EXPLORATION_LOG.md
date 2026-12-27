@@ -929,3 +929,7 @@ F4 RESULT (Dec 26; 424 games Oct 20 - Dec 20, script price_limit_test.py): FAIL 
 - F4c app log since Dec 13: 2-3% worse 2-1, 3-4% worse 3-3, more than 4% worse 25-12: too few in the bands tested.
 - LIVE PAPER TEST from Dec 26: auto/limit_test.mjs, stored in fp_ledger.json limit_test. No bets, alerts, buttons or credits. Read each arm at 100 graded: propose live only if units > 0, average value vs the last pre-tip price > 0, and log loss beats the market.
 LIVE CHANGE (Dec 26, user: "Change to 3% limit in the live now"): PRICE_GATE 2% -> 3%, half stake unchanged. An approved exception: F4 failed. Live bets 2-3% worse than fair are tagged limit3 in fp_ledger.json picks and read at 100 graded. The paper test now holds only 3-4% worse; arm 3 closed with 0 picks.
+
+### Dec 27, 2026 daily run
+No idea tested (contest needs the private repo). Looks added: 0; tally as in RESEARCH_STATE. Descriptions only: NBA openers by book (n=20), Wizards news alert (n=1).
+WATCH ITEM W-N1 (not a test yet): bets alerted with a live edge over 15% vs Pinnacle. So far 1 (Wizards ML +315, gone in 3 min). At 5 cases, report how many could be bet and their true-close CLV; only then decide whether to propose the 25% limit on the live price.
