@@ -1,22 +1,22 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-27T19:40:06.808Z",
+ "updated_at": "2026-12-27T20:37:33.710Z",
  "ok": true,
  "stat": {
   "NCAAB": {
-   "us": 14,
+   "us": 13,
    "pinnacle": 0,
    "matched": 0
   },
   "NBA": {
-   "us": 16,
+   "us": 15,
    "pinnacle": 12,
-   "matched": 12
+   "matched": 11
   },
   "NHL": {
-   "us": 14,
-   "pinnacle": 13,
-   "matched": 13
+   "us": 13,
+   "pinnacle": 12,
+   "matched": 12
   },
   "NFL": {
    "us": 4,
@@ -30,38 +30,38 @@
     {
      "kind": "game",
      "lg": "NFL",
-     "pick": "San Francisco 49ers to win",
-     "game": "San Francisco 49ers @ Kansas City Chiefs",
-     "start": "2026-12-27T21:25:00.000Z",
-     "p": 0.574,
-     "ok_to": -149,
-     "book": "draftkings",
-     "price": -143,
-     "ev": -0.0245
-    },
-    {
-     "kind": "game",
-     "lg": "NFL",
      "pick": "Jacksonville Jaguars to win",
      "game": "Jacksonville Jaguars @ Dallas Cowboys",
      "start": "2026-12-28T01:20:00.000Z",
-     "p": 0.6238,
-     "ok_to": -186,
+     "p": 0.6224,
+     "ok_to": -184,
      "book": "draftkings",
-     "price": -180,
-     "ev": -0.0296
+     "price": -179,
+     "ev": -0.0298
     },
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "San Antonio Spurs to win",
-     "game": "Atlanta Hawks @ San Antonio Spurs",
-     "start": "2026-12-28T00:00:00.000Z",
-     "p": 0.6363,
-     "ok_to": -197,
+     "lg": "NHL",
+     "pick": "Minnesota Wild to win",
+     "game": "Vegas Golden Knights @ Minnesota Wild",
+     "start": "2026-12-28T19:00:00.000Z",
+     "p": 0.5668,
+     "ok_to": -144,
      "book": "draftkings",
-     "price": -191,
-     "ev": -0.0306
+     "price": -142,
+     "ev": -0.034
+    },
+    {
+     "kind": "game",
+     "lg": "NHL",
+     "pick": "Colorado Avalanche to win",
+     "game": "Colorado Avalanche @ Anaheim Ducks",
+     "start": "2026-12-28T01:00:00.000Z",
+     "p": 0.6114,
+     "ok_to": -175,
+     "book": "draftkings",
+     "price": -175,
+     "ev": -0.0392
     }
    ],
    "props": []
@@ -70,15 +70,15 @@
    "games": [
     {
      "kind": "game",
-     "lg": "NFL",
-     "pick": "Las Vegas Raiders to win",
-     "game": "Tennessee Titans @ Las Vegas Raiders",
-     "start": "2026-12-27T21:05:00.000Z",
-     "p": 0.59,
-     "ok_to": -159,
+     "lg": "NBA",
+     "pick": "San Antonio Spurs to win",
+     "game": "Atlanta Hawks @ San Antonio Spurs",
+     "start": "2026-12-28T00:00:00.000Z",
+     "p": 0.6363,
+     "ok_to": -197,
      "book": "fanduel",
-     "price": -148,
-     "ev": -0.0113
+     "price": -184,
+     "ev": -0.0179
     },
     {
      "kind": "game",
@@ -86,23 +86,11 @@
      "pick": "Jacksonville Jaguars to win",
      "game": "Jacksonville Jaguars @ Dallas Cowboys",
      "start": "2026-12-28T01:20:00.000Z",
-     "p": 0.6238,
-     "ok_to": -186,
+     "p": 0.6224,
+     "ok_to": -184,
      "book": "fanduel",
      "price": -180,
-     "ev": -0.0296
-    },
-    {
-     "kind": "game",
-     "lg": "NFL",
-     "pick": "San Francisco 49ers to win",
-     "game": "San Francisco 49ers @ Kansas City Chiefs",
-     "start": "2026-12-27T21:25:00.000Z",
-     "p": 0.574,
-     "ok_to": -149,
-     "book": "fanduel",
-     "price": -146,
-     "ev": -0.0328
+     "ev": -0.0318
     }
    ],
    "props": []
@@ -113,21 +101,12 @@
    "any": [
     {
      "kind": "game",
-     "lg": "NFL",
-     "pick": "Las Vegas Raiders to win",
-     "game": "Tennessee Titans @ Las Vegas Raiders",
-     "start": "2026-12-27T21:05:00.000Z",
-     "p": 0.59,
-     "ok_to": -159
-    },
-    {
-     "kind": "game",
-     "lg": "NFL",
-     "pick": "San Francisco 49ers to win",
-     "game": "San Francisco 49ers @ Kansas City Chiefs",
-     "start": "2026-12-27T21:25:00.000Z",
-     "p": 0.574,
-     "ok_to": -149
+     "lg": "NBA",
+     "pick": "San Antonio Spurs to win",
+     "game": "Atlanta Hawks @ San Antonio Spurs",
+     "start": "2026-12-28T00:00:00.000Z",
+     "p": 0.6363,
+     "ok_to": -197
     },
     {
      "kind": "game",
@@ -135,8 +114,17 @@
      "pick": "Jacksonville Jaguars to win",
      "game": "Jacksonville Jaguars @ Dallas Cowboys",
      "start": "2026-12-28T01:20:00.000Z",
-     "p": 0.6238,
-     "ok_to": -186
+     "p": 0.6224,
+     "ok_to": -184
+    },
+    {
+     "kind": "game",
+     "lg": "NHL",
+     "pick": "Minnesota Wild to win",
+     "game": "Vegas Golden Knights @ Minnesota Wild",
+     "start": "2026-12-28T19:00:00.000Z",
+     "p": 0.5668,
+     "ok_to": -144
     }
    ]
   }
