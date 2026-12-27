@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T12:49:45.457Z",
+ "updated_at": "2026-12-27T12:50:04.615Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4405,6 +4405,40 @@
    },
    "stake_u": 0.5,
    "stake_usd": 15
+  },
+  "fp|1d08c42d1c7e9e05aa7999caa59e843d|Jared McCain|Under|3.5|player_rebounds": {
+   "placed_at": "2026-12-27T12:50:03.261Z",
+   "updated_at": "2026-12-27T12:50:03.261Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "1d08c42d1c7e9e05aa7999caa59e843d",
+    "game": "Oklahoma City Thunder @ Houston Rockets",
+    "commence_time": "2026-12-27T20:40:00Z",
+    "player": "Jared McCain",
+    "team": "OKC",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 3.5,
+    "side": "Under",
+    "proj": 2,
+    "edge": 0.45,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -134,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400207928%232417729037_13L42648Q1647990913Q20",
+     "edge": 0.432
+    },
+    "best": {
+     "book": "espnbet",
+     "name": "ESPN Bet",
+     "price": -130,
+     "link": "https://sportsbook.thescore.bet/?market_selection_id[0]=b33b361a-fb02-42a8-b9eb-d0601d0a3a4e&odds_numerator[0]=2&odds_denominator[0]=1"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 30
   }
  }
 }
