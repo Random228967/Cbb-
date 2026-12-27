@@ -1,6 +1,6 @@
 {
  "schema": "paper_tests_v1",
- "updated_at": "2026-12-27T11:17Z",
+ "updated_at": "2026-12-27T17:12Z",
  "groups": [
   {
    "title": "Running",
@@ -16,7 +16,7 @@
     {
      "name": "Women's opening lines",
      "what": "Same model at the first number posted, if it lasts 5 minutes",
-     "now": "No results yet",
+     "now": "No results yet. 1 opened 3+ points off, 0 lasted 5 minutes",
      "since": "Dec 23",
      "n": 0,
      "need": 100
@@ -88,7 +88,7 @@
     {
      "name": "NBA opening totals",
      "what": "College totals method on NBA first lines. Past test: 133-115, no proven edge",
-     "now": "No results yet. Saw 0 of 20 games open",
+     "now": "No results yet. Saw 8 of 28 games open",
      "since": "Dec 23",
      "n": 0,
      "need": 100
@@ -97,7 +97,7 @@
      "name": "NBA props, 4% price limit",
      "what": "Props the live 3% limit blocks, up to 4% worse than fair. No bets. Past test of these: 137-122 but 2.9% worse than the close, failed",
      "since": "Dec 26",
-     "now": "0-2, -2.0 units, 6.5% worse than the last price seen",
+     "now": "0-2, -2.0 units, 4.3% worse than the last price seen. 4 open",
      "n": 2,
      "need": 100
     },
