@@ -49,7 +49,7 @@ with BOTH repos added. Do not retry add_repo in a run; do not run the contest in
 - UNIT = $30, half = $15. Props: NBA props live at the same rules (user Dec 21: "leave them as is ... check against the pinnacle lines"); DO NOT re-propose
   pausing without materially new data. N1 PRICE GATE -2% vs US no-vig median live (fp_tab). Pinnacle prop coverage is thin; report it.
 - FANATICS availability 1/49 (Dec 20). Re-read at 10 real Fanatics attempts. Bets ticked after tip-off are excluded from the real record.
-- real_bets.json = his book exports. Dec 19 export incomplete -> ask him for the Dec 19 history (still open).
+- real_bets.json = his book exports. Loaded through Dec 26 (from his Dec 27 recording); open: Syracuse-FSU Under 160.5, $40 (not $15). When it settles, update that same row. boost_ledger.json now holds results for boosts he placed Dec 23-25. Dec 19 export incomplete -> ask him for the Dec 19 history (still open).
 - fp_ledger REVIEW: none open (Wiggins and Duren of Dec 20 set VOID Dec 25; his export shows both stakes returned).
 
 ## Standing permission (user, Dec 15)

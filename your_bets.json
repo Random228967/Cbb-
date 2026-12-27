@@ -2,13 +2,8 @@
  "note": "The Your bets card hides finished bets dated up to \"through\". \"keep\" had no result yet at that time.",
  "through": "2026-12-26",
  "keep": [
-  "bonus|2026-12-25|fdnba30-1225",
-  "bonus|2026-12-25|fdnfl30-1225",
-  "bonus|2026-12-25|dkpar50-1225",
-  "early|401918093_e",
-  "bonus|2026-12-25|fdtd30-1225",
-  "bonus|2026-12-26|dksgp30a-1226",
-  "bonus|2026-12-26|dksgp30b-1226"
+  "real|2026-12-25|DraftKings|Syracuse @ Florida State Under 160.5",
+  "early|401918093_e"
  ],
- "cleared_at": "2026-12-27T10:02:36Z"
+ "cleared_at": "2026-12-27T12:49:25Z"
 }
