@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T20:30:38.664Z",
+ "updated_at": "2026-12-27T20:31:15.101Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4784,6 +4784,17 @@
    "game": "Three NBA games, first tip 6:10 PM",
    "stake": "$10",
    "bonus_id": "fdnba30-1227"
+  },
+  "bonus|2026-12-27|fdsgp25-1227": {
+   "placed_at": "2026-12-27T20:31:13.708Z",
+   "updated_at": "2026-12-27T20:31:13.708Z",
+   "missing_at": null,
+   "selection": "Jacksonville Jaguars to win + Cowboys team total Under 34.5 + Jaguars team total Under 36.5",
+   "price": "need +120 or longer, +150 boosted",
+   "title": "FanDuel 25% Jaguars-Cowboys Boost ($10 max): bet 7:00 to 8:15 PM",
+   "game": "Jaguars @ Cowboys, 8:20 PM",
+   "stake": "$10",
+   "bonus_id": "fdsgp25-1227"
   }
  }
 }
