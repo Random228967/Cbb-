@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T19:02:02.232Z",
+ "updated_at": "2026-12-27T20:30:13.818Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4762,6 +4762,17 @@
    "game": "Pacers @ Nuggets 8:10 PM + 76ers @ Clippers 9:10 PM",
    "stake": "$25",
    "bonus_id": "dksgpx30-1227"
+  },
+  "bonus|2026-12-27|fdnfl25-1227": {
+   "placed_at": "2026-12-27T20:30:12.488Z",
+   "updated_at": "2026-12-27T20:30:12.488Z",
+   "missing_at": null,
+   "selection": "Tennessee Titans +11.5 + 49ers-Chiefs Under 59.5 + Jacksonville Jaguars to win",
+   "price": "about +126, about +158 boosted",
+   "title": "FanDuel 25% NFL Parlay Boost ($10 max): bet before 4:00 PM",
+   "game": "Three NFL games, first kickoff 4:05 PM",
+   "stake": "$10",
+   "bonus_id": "fdnfl25-1227"
   }
  }
 }
