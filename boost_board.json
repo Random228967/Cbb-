@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-27T13:47:41.543Z",
+ "updated_at": "2026-12-27T14:37:14.099Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -29,39 +29,39 @@
    "games": [
     {
      "kind": "game",
-     "lg": "NHL",
-     "pick": "Philadelphia Flyers to win",
-     "game": "Philadelphia Flyers @ Chicago Blackhawks",
-     "start": "2026-12-27T20:00:00.000Z",
-     "p": 0.5867,
-     "ok_to": -157,
-     "book": "draftkings",
-     "price": -148,
-     "ev": -0.0168
-    },
-    {
-     "kind": "game",
-     "lg": "NFL",
-     "pick": "Carolina Panthers to win",
-     "game": "Carolina Panthers @ Pittsburgh Steelers",
-     "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.59,
-     "ok_to": -159,
-     "book": "draftkings",
-     "price": -151,
-     "ev": -0.0192
-    },
-    {
-     "kind": "game",
      "lg": "NFL",
      "pick": "Jacksonville Jaguars to win",
      "game": "Jacksonville Jaguars @ Dallas Cowboys",
      "start": "2026-12-28T01:20:00.000Z",
-     "p": 0.6279,
-     "ok_to": -189,
+     "p": 0.6238,
+     "ok_to": -186,
      "book": "draftkings",
-     "price": -179,
-     "ev": -0.0213
+     "price": -175,
+     "ev": -0.0197
+    },
+    {
+     "kind": "game",
+     "lg": "NHL",
+     "pick": "Philadelphia Flyers to win",
+     "game": "Philadelphia Flyers @ Chicago Blackhawks",
+     "start": "2026-12-27T20:00:00.000Z",
+     "p": 0.5817,
+     "ok_to": -154,
+     "book": "draftkings",
+     "price": -148,
+     "ev": -0.0253
+    },
+    {
+     "kind": "game",
+     "lg": "NFL",
+     "pick": "Las Vegas Raiders to win",
+     "game": "Tennessee Titans @ Las Vegas Raiders",
+     "start": "2026-12-27T21:05:00.000Z",
+     "p": 0.5907,
+     "ok_to": -160,
+     "book": "draftkings",
+     "price": -154,
+     "ev": -0.0258
     }
    ],
    "props": []
@@ -70,15 +70,15 @@
    "games": [
     {
      "kind": "game",
-     "lg": "NHL",
-     "pick": "Edmonton Oilers to win",
-     "game": "Edmonton Oilers @ Columbus Blue Jackets",
-     "start": "2026-12-27T23:00:00.000Z",
-     "p": 0.6224,
-     "ok_to": -184,
+     "lg": "NFL",
+     "pick": "Carolina Panthers to win",
+     "game": "Carolina Panthers @ Pittsburgh Steelers",
+     "start": "2026-12-27T18:00:00.000Z",
+     "p": 0.589,
+     "ok_to": -159,
      "book": "fanduel",
-     "price": -172,
-     "ev": -0.0157
+     "price": -148,
+     "ev": -0.013
     },
     {
      "kind": "game",
@@ -86,23 +86,23 @@
      "pick": "Baltimore Ravens to win",
      "game": "Cleveland Browns @ Baltimore Ravens",
      "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.6002,
-     "ok_to": -167,
+     "p": 0.5987,
+     "ok_to": -166,
      "book": "fanduel",
      "price": -158,
-     "ev": -0.0199
+     "ev": -0.0224
     },
     {
      "kind": "game",
      "lg": "NFL",
-     "pick": "Tampa Bay Buccaneers to win",
-     "game": "Tampa Bay Buccaneers @ Atlanta Falcons",
-     "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.6224,
-     "ok_to": -184,
+     "pick": "Las Vegas Raiders to win",
+     "game": "Tennessee Titans @ Las Vegas Raiders",
+     "start": "2026-12-27T21:05:00.000Z",
+     "p": 0.5907,
+     "ok_to": -160,
      "book": "fanduel",
-     "price": -176,
-     "ev": -0.0239
+     "price": -154,
+     "ev": -0.0258
     }
    ],
    "props": []
@@ -113,30 +113,30 @@
    "any": [
     {
      "kind": "game",
-     "lg": "NHL",
-     "pick": "Edmonton Oilers to win",
-     "game": "Edmonton Oilers @ Columbus Blue Jackets",
-     "start": "2026-12-27T23:00:00.000Z",
-     "p": 0.6224,
-     "ok_to": -184
-    },
-    {
-     "kind": "game",
-     "lg": "NHL",
-     "pick": "Philadelphia Flyers to win",
-     "game": "Philadelphia Flyers @ Chicago Blackhawks",
-     "start": "2026-12-27T20:00:00.000Z",
-     "p": 0.5867,
-     "ok_to": -157
-    },
-    {
-     "kind": "game",
      "lg": "NFL",
      "pick": "Carolina Panthers to win",
      "game": "Carolina Panthers @ Pittsburgh Steelers",
      "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.59,
+     "p": 0.589,
      "ok_to": -159
+    },
+    {
+     "kind": "game",
+     "lg": "NFL",
+     "pick": "Jacksonville Jaguars to win",
+     "game": "Jacksonville Jaguars @ Dallas Cowboys",
+     "start": "2026-12-28T01:20:00.000Z",
+     "p": 0.6238,
+     "ok_to": -186
+    },
+    {
+     "kind": "game",
+     "lg": "NFL",
+     "pick": "Baltimore Ravens to win",
+     "game": "Cleveland Browns @ Baltimore Ravens",
+     "start": "2026-12-27T18:00:00.000Z",
+     "p": 0.5987,
+     "ok_to": -166
     }
    ]
   }
