@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-27T00:05:36.868Z",
+ "updated_at": "2026-12-27T00:59:34.609Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -10,12 +10,12 @@
   },
   "NBA": {
    "us": 15,
-   "pinnacle": 4,
+   "pinnacle": 3,
    "matched": 3
   },
   "NHL": {
    "us": 11,
-   "pinnacle": 10,
+   "pinnacle": 4,
    "matched": 4
   },
   "NFL": {
@@ -33,11 +33,11 @@
      "pick": "Baltimore Ravens to win",
      "game": "Cleveland Browns @ Baltimore Ravens",
      "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.6004,
-     "ok_to": -167,
+     "p": 0.5988,
+     "ok_to": -166,
      "book": "draftkings",
-     "price": -160,
-     "ev": -0.0243
+     "price": -157,
+     "ev": -0.0197
     },
     {
      "kind": "game",
@@ -102,23 +102,23 @@
      "pick": "Baltimore Ravens to win",
      "game": "Cleveland Browns @ Baltimore Ravens",
      "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.6004,
-     "ok_to": -167,
+     "p": 0.5988,
+     "ok_to": -166,
      "book": "fanduel",
      "price": -154,
-     "ev": -0.0097
+     "ev": -0.0123
     },
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "Detroit Pistons to win",
-     "game": "Detroit Pistons @ Chicago Bulls",
-     "start": "2026-12-27T01:00:00.000Z",
-     "p": 0.6288,
-     "ok_to": -190,
+     "lg": "NFL",
+     "pick": "Las Vegas Raiders to win",
+     "game": "Tennessee Titans @ Las Vegas Raiders",
+     "start": "2026-12-27T21:05:00.000Z",
+     "p": 0.5919,
+     "ok_to": -161,
      "book": "fanduel",
-     "price": -180,
-     "ev": -0.0219
+     "price": -154,
+     "ev": -0.0238
     }
    ],
    "props": []
@@ -142,17 +142,17 @@
      "pick": "Baltimore Ravens to win",
      "game": "Cleveland Browns @ Baltimore Ravens",
      "start": "2026-12-27T18:00:00.000Z",
-     "p": 0.6004,
-     "ok_to": -167
+     "p": 0.5988,
+     "ok_to": -166
     },
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "Detroit Pistons to win",
-     "game": "Detroit Pistons @ Chicago Bulls",
-     "start": "2026-12-27T01:00:00.000Z",
-     "p": 0.6288,
-     "ok_to": -190
+     "lg": "NFL",
+     "pick": "Las Vegas Raiders to win",
+     "game": "Tennessee Titans @ Las Vegas Raiders",
+     "start": "2026-12-27T21:05:00.000Z",
+     "p": 0.5919,
+     "ok_to": -161
     }
    ]
   }
