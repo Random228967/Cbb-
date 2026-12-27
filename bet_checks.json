@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T20:30:13.818Z",
+ "updated_at": "2026-12-27T20:30:38.664Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4773,6 +4773,17 @@
    "game": "Three NFL games, first kickoff 4:05 PM",
    "stake": "$10",
    "bonus_id": "fdnfl25-1227"
+  },
+  "bonus|2026-12-27|fdnba30-1227": {
+   "placed_at": "2026-12-27T20:30:37.301Z",
+   "updated_at": "2026-12-27T20:30:37.301Z",
+   "missing_at": null,
+   "selection": "Utah Jazz +4.5 + San Antonio Spurs +5.5 + Los Angeles Lakers +6.5",
+   "price": "about +167, about +217 boosted",
+   "title": "FanDuel 30% NBA Parlay Boost ($10 max): bet before 6:00 PM",
+   "game": "Three NBA games, first tip 6:10 PM",
+   "stake": "$10",
+   "bonus_id": "fdnba30-1227"
   }
  }
 }
