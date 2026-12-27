@@ -15,18 +15,19 @@ async function ask(name, prompt, search) {
   }
   console.log(name, 'rate limited'); return `${name}: no answer`;
 }
-const facts = `Sunday Dec 27, 2026, about 10:10 AM ET. NFL Week 16. DraftKings 30% profit boost (winnings only) on a 3+ leg parlay of +300 or longer. Regular parlay across three different games, so it pays the full product of the prices.
-PARLAY UNDER REVIEW, all kick off 1:00 PM ET, straight product about +304 (about +395 boosted, needs 20.2% to break even):
-1. Atlanta Falcons +3.5 vs Tampa Bay (DK -115). Pinnacle fair 53.4%, other books 52.8%. Similar past games 55.7%.
-2. Cleveland Browns +6.5 at Baltimore (DK -179; main line Browns +3). Other books fair 65.1%. Similar past games 65.9%.
-3. New England Patriots +7.5 at New York Jets (DK -258; main line Patriots +2.5). Pinnacle fair 73.4%. Similar past games 72.2%.
-Swap if the price falls under +300: Browns +5.5 (DK -159, fair 60.6%), product about +323.
-Known injuries: Falcons RB Bijan Robinson and WR Drake London out; Bucs RB Bucky Irving out. Patriots QB Drake Maye and RB TreVeyon Henderson out, CB Christian Gonzalez questionable. Ravens CB Nate Wiggins doubtful, S Kyle Hamilton and CB Marlon Humphrey questionable; Browns CB Tyson Campbell out.`;
-const end = ' Under 170 words. Give a win chance for each leg and for the parlay, as percentages.';
+const facts = `Sunday Dec 27, 2026, about 11:45 AM ET, after the early inactives. NFL Week 16. DraftKings 30% profit boost (winnings only) on a 3+ leg parlay of +300 or longer. Regular parlay across four different games, so it pays the full product of the prices.
+PARLAY UNDER REVIEW, product about +313 (about +407 boosted, needs 19.7% to break even):
+1. Cleveland Browns +8.5 at Baltimore, 1:00 PM (DK -249; main line Browns +3, total 42.5). Other books fair 73.0%. Similar past games 73.7%.
+2. New England Patriots +7.5 at New York Jets, 1:00 PM (DK -251; main line Patriots +2.5, total 41). Pinnacle fair 72.6%. Past games 72.2%.
+3. Tennessee Titans +8.5 at Las Vegas, 4:05 PM (DK -290; main line Titans +3, total 51.5). Other books fair 73.7%. Past games 73.7%.
+4. Jacksonville Jaguars to win at Dallas, 8:20 PM (DK -177). Pinnacle fair 62.9%.
+Confirmed quarterbacks: Browns Shedeur Sanders, Ravens Jacoby Brissett (Lamar Jackson and Deshaun Watson are both on injured reserve), Patriots Tommy DeVito (chest, expected to start), Jets Geno Smith, Titans Cam Ward, Raiders Fernando Mendoza, Jaguars Trevor Lawrence (cleared from concussion), Cowboys Dak Prescott.
+Out: Browns CB Campbell, DT Hall. Ravens CB Wiggins, S Hawkins, LB Green. Patriots QB Maye, RB Henderson. Titans WR Tate. Raiders TE Mayer.`;
+const end = ' Under 150 words. Give a win chance for each leg and for the parlay, as percentages.';
 const out = await Promise.all([
   ask('Contrarian', `${facts}\nArgue the strongest case against each leg.${end}`),
-  ask('News', `${facts}\nSearch for this morning's injury, quarterback, weather and beat reporter news for these three games. Name each starting quarterback. Give the time of each report and what it changes.${end}`, true),
-  ask('Blind numbers', `Three separate NFL games. A: home team +3 main line, bet at +3.5 for -115, sharp two-way price removes margin to about 53%. B: road team +3 main line, total 42, bet at +6.5 for -179. C: road team +2.5 main line, total 41, bet at +7.5 for -258. Estimate each cover chance from how NFL margins land around the spread.${end}`),
-  ask('Blowout risk', `${facts}\nFocus only on blowout and tail risk for each underdog, turnover and backup quarterback risk, and any link between the legs.${end}`),
+  ask('News', `${facts}\nSearch for news from the last two hours on these four games: official inactives, quarterbacks, weather. Give the time of each report and what it changes.${end}`, true),
+  ask('Blind numbers', `Four separate NFL games. A: road team +3 main line, total 42.5, bet at +8.5. B: road team +2.5 main line, total 41, bet at +7.5. C: road team +3 main line, total 51.5, bet at +8.5. D: road favorite to win, -177 at one book, +149 the other side. Estimate each chance from how NFL margins land around the spread, and all four together.${end}`),
+  ask('Blowout risk', `${facts}\nFocus only on blowout and tail risk for each leg, and any link between the legs.${end}`),
 ]);
-await ask('Chair', `${facts}\n\nCommittee:\n${out.join('\n\n')}\n\nYou are the chair. Check the others' math and do not treat prices with margin as fair chances. Decide BET or PASS, give the final win chance, and the lowest unboosted price still worth taking. Value per $1 = chance x (1 + 1.3 x (decimal odds - 1)) - 1. Under 170 words.`);
+await ask('Chair', `${facts}\n\nCommittee:\n${out.join('\n\n')}\n\nYou are the chair. Check the others' math and do not treat prices with margin as fair chances. Decide BET or PASS, give the final win chance, and the lowest unboosted price still worth taking. Value per $1 = chance x (1 + 1.3 x (decimal odds - 1)) - 1. Under 150 words.`);
