@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T17:00:37.424Z",
+ "updated_at": "2026-12-27T19:02:02.232Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4751,6 +4751,17 @@
    },
    "stake_u": 0.5,
    "stake_usd": 15
+  },
+  "bonus|2026-12-27|dksgpx30-1227": {
+   "placed_at": "2026-12-27T19:02:00.839Z",
+   "updated_at": "2026-12-27T19:02:00.839Z",
+   "missing_at": null,
+   "selection": "Indiana Pacers +21.5 + Pacers-Nuggets Under 250.5 + 76ers-Clippers Over 214.5",
+   "price": "up to +128, about +166 boosted",
+   "title": "DraftKings 30% NBA SGPx Boost ($25 max): bet before 8:00 PM",
+   "game": "Pacers @ Nuggets 8:10 PM + 76ers @ Clippers 9:10 PM",
+   "stake": "$25",
+   "bonus_id": "dksgpx30-1227"
   }
  }
 }
