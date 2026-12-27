@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T12:50:30.596Z",
+ "updated_at": "2026-12-27T12:52:22.546Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4627,6 +4627,40 @@
    },
    "stake_u": 1,
    "stake_usd": 30
+  },
+  "fp|0c4be7559b2ad55500930c8d4fb66a9f|Gui Santos|Under|9.5|player_points": {
+   "placed_at": "2026-12-27T12:52:21.100Z",
+   "updated_at": "2026-12-27T12:52:21.100Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "0c4be7559b2ad55500930c8d4fb66a9f",
+    "game": "Minnesota Timberwolves @ Golden State Warriors",
+    "commence_time": "2026-12-28T01:40:00Z",
+    "player": "Gui Santos",
+    "team": "GSW",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 9.5,
+    "side": "Under",
+    "proj": 7,
+    "edge": 0.427,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -106,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400232981%232417871061_13L42648Q1-1442238935Q20",
+     "edge": 0.421
+    },
+    "best": {
+     "book": "betmgm",
+     "name": "BetMGM",
+     "price": -105,
+     "link": "https://sports.{state}.betmgm.com/en/sports?options=6:53733-5267471-8996654&type=Single"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 15
   }
  }
 }
