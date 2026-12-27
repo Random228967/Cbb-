@@ -36,23 +36,23 @@
    "win": "about 25%"
   },
   {
-   "id": "fd25a-1227",
+   "id": "fd25c-1227",
    "order": 1,
-   "title": "FanDuel 25% Boost #1: bet before 1:00 PM",
+   "title": "FanDuel 25% Boost #1: bet now",
    "status": "open",
    "type": "single",
    "stake": "$25 max",
-   "game": "Panthers @ Steelers, today 1:00 PM",
-   "rule": "Straight bet. Take -155 or better before the boost. Turn the boost on before placing.",
+   "game": "Titans @ Raiders, today 4:05 PM",
+   "rule": "Straight bet. Take Under 15.5 at -125 or better before the boost. Skip a lower line. Turn the boost on before placing.",
    "legs": [
     {
-     "text": "Carolina Panthers to win",
-     "price": "-148",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634228780&selectionId=50198"
+     "text": "Jalen Nailor Under 15.5 receiving yards",
+     "price": "-113",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637040715&selectionId=40975111"
     }
    ],
-   "est_odds": "-148, about -118 boosted",
-   "win": "about 59%",
+   "est_odds": "-113, about +111 boosted",
+   "win": "about 53%",
    "why": "",
    "steps": []
   },

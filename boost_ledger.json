@@ -1031,8 +1031,8 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-27T15:19:03.541Z",
-   "status": "PENDING",
-   "placed": null,
+   "status": "WITHDRAWN",
+   "placed": false,
    "result": null,
    "close": null
   },
@@ -1052,6 +1052,27 @@
    ],
    "recorded_from": "bonus_today.json",
    "recorded_at": "2026-12-27T15:19:03.541Z",
+   "status": "PENDING",
+   "placed": null,
+   "result": null,
+   "close": null
+  },
+  {
+   "key": "2026-12-27|fd25c-1227|Jalen Nailor Under 15.5 receiving yards",
+   "day": "2026-12-27",
+   "token": "fd25c-1227",
+   "title": "FanDuel 25% Boost #1: bet now",
+   "rule": "Straight bet. Take Under 15.5 at -125 or better before the boost. Skip a lower line. Turn the boost on before placing.",
+   "boost": "1227",
+   "legs": [
+    {
+     "text": "Jalen Nailor Under 15.5 receiving yards",
+     "price": "-113",
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637040715&selectionId=40975111"
+    }
+   ],
+   "recorded_from": "bonus_today.json",
+   "recorded_at": "2026-12-27T15:25:14.998Z",
    "status": "PENDING",
    "placed": null,
    "result": null,
