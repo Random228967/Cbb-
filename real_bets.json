@@ -1,5 +1,5 @@
 {
- "note": "Real settled bets from sportsbook histories (user-provided Dec 19). Append new settled bets here; the Results tab summarizes them. Dec 21: Dec 20 export added (36 settled + 3 open), source = user paste. Dec 22: added Dec 21 from his three-book screen recording. Dec 22 (night): added Dec 22 from his FanDuel and DraftKings screen recording, plus one missed Dec 21 loss. Dec 23 (night): added Dec 23 from his FanDuel and DraftKings screen recording (no Fanatics bets), plus one missed Dec 22 loss. Rules: a cash-out paying more than the wager is a win; dedupe on date+book+selection; date = day placed. Dec 27: added Dec 25 and 26 from his three-book screen recording (18 settled, 1 open).",
+ "note": "Real settled bets from sportsbook histories (user-provided Dec 19). Append new settled bets here; the Results tab summarizes them. Dec 21: Dec 20 export added (36 settled + 3 open), source = user paste. Dec 22: added Dec 21 from his three-book screen recording. Dec 22 (night): added Dec 22 from his FanDuel and DraftKings screen recording, plus one missed Dec 21 loss. Dec 23 (night): added Dec 23 from his FanDuel and DraftKings screen recording (no Fanatics bets), plus one missed Dec 22 loss. Rules: a cash-out paying more than the wager is a win; dedupe on date+book+selection; date = day placed. Dec 27: added Dec 25 and 26 from his three-book screen recording (18 settled, 1 open). Dec 27 (6:18 PM): added 4 settled Dec 27 bets from his mid-day screen recording; the rest of Dec 27 is still open.",
  "updated": "2026-12-27",
  "bets": [
   {
@@ -4022,6 +4022,70 @@
    "detail": "Lost (final MEM 122 - LAC 100)",
    "source": "screen recording Dec 27",
    "notes": "Placed 8:35 PM ET"
+  },
+  {
+   "date": "2026-12-27",
+   "book": "FanDuel",
+   "sport": "NBA",
+   "matchup": "OKC Thunder @ HOU Rockets",
+   "type": "Player props",
+   "selection": "Aday Mara Under 16.5 Points",
+   "odds": -102.0,
+   "boost": null,
+   "wager": 30.0,
+   "net": 29.41,
+   "result": "W",
+   "detail": "Won $59.41 paid",
+   "source": "screen recording Dec 27 (6:18 PM)",
+   "notes": "Placed 7:49 AM ET"
+  },
+  {
+   "date": "2026-12-27",
+   "book": "DraftKings",
+   "sport": "NBA",
+   "matchup": "OKC Thunder @ HOU Rockets",
+   "type": "Player props",
+   "selection": "Jared McCain Under 3.5 Rebounds",
+   "odds": -134.0,
+   "boost": null,
+   "wager": 30.0,
+   "net": -30.0,
+   "result": "L",
+   "detail": "Lost (5 rebounds)",
+   "source": "screen recording Dec 27 (6:18 PM)",
+   "notes": "Placed 7:49 AM ET"
+  },
+  {
+   "date": "2026-12-27",
+   "book": "DraftKings",
+   "sport": "NBA",
+   "matchup": "OKC Thunder @ HOU Rockets",
+   "type": "Player props",
+   "selection": "Aday Mara Under 9.5 Rebounds",
+   "odds": 100.0,
+   "boost": null,
+   "wager": 30.0,
+   "net": 30.0,
+   "result": "W",
+   "detail": "Won $60.00 paid",
+   "source": "screen recording Dec 27 (6:18 PM)",
+   "notes": "Placed 9:53 AM ET"
+  },
+  {
+   "date": "2026-12-27",
+   "book": "DraftKings",
+   "sport": "NFL",
+   "matchup": "Three NFL games",
+   "type": "Parlay",
+   "selection": "3 Pick Parlay: Falcons +3.5, Browns +6.5, Patriots +7.5",
+   "odds": 396.0,
+   "boost": "30% Parlay Boost from +304",
+   "wager": 30.0,
+   "net": -30.0,
+   "result": "L",
+   "detail": "Lost",
+   "source": "screen recording Dec 27 (6:18 PM)",
+   "notes": "Placed 10:32 AM ET"
   }
  ]
 }
