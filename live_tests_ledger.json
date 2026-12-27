@@ -528,9 +528,26 @@
    "logged_at": "2026-12-27T12:54:00.032Z",
    "status": "OPEN",
    "pnl": 0
+  },
+  {
+   "pick_id": "nfl_teaser_401873153",
+   "test": "nfl_teaser",
+   "sport": "NFL",
+   "event_id": "401873153",
+   "game": "San Francisco 49ers @ Kansas City Chiefs",
+   "commence_time": "2026-12-27T21:25Z",
+   "side": "home",
+   "selection": "Kansas City Chiefs +8.5 (teaser leg from +2.5)",
+   "line": 2.5,
+   "teased": 8.5,
+   "price": null,
+   "book": "DraftKings",
+   "logged_at": "2026-12-27T15:56:14.216Z",
+   "status": "OPEN",
+   "pnl": 0
   }
  ],
- "updated_at": "2026-12-27T13:10:54.637Z",
+ "updated_at": "2026-12-27T15:56:14.657Z",
  "wind_obs": {
   "401873127": {
    "game": "Atlanta Falcons @ Washington Commanders",
@@ -919,6 +936,13 @@
      "gust": 7.7,
      "temp": 46,
      "dk_total": 42.5
+    },
+    {
+     "at": "2026-12-27T15:56:13.528Z",
+     "wind": 5.1,
+     "gust": 11.6,
+     "temp": 47,
+     "dk_total": 42.5
     }
    ]
   },
@@ -942,6 +966,13 @@
      "gust": 3.4,
      "temp": 44,
      "dk_total": 41.5
+    },
+    {
+     "at": "2026-12-27T15:56:13.742Z",
+     "wind": 3.8,
+     "gust": 7.2,
+     "temp": 44,
+     "dk_total": 42.5
     }
    ]
   },
@@ -963,6 +994,13 @@
      "at": "2026-12-27T13:10:53.724Z",
      "wind": 7,
      "gust": 9.6,
+     "temp": 79,
+     "dk_total": 42.5
+    },
+    {
+     "at": "2026-12-27T15:56:13.100Z",
+     "wind": 5.9,
+     "gust": 7.9,
      "temp": 79,
      "dk_total": 42.5
     }
@@ -988,6 +1026,29 @@
      "gust": 8.1,
      "temp": 46,
      "dk_total": 40.5
+    },
+    {
+     "at": "2026-12-27T15:56:13.316Z",
+     "wind": 1.5,
+     "gust": 8.9,
+     "temp": 46,
+     "dk_total": 40.5
+    }
+   ]
+  },
+  "401873153": {
+   "game": "San Francisco 49ers @ Kansas City Chiefs",
+   "commence_time": "2026-12-27T21:25Z",
+   "venue": "Arrowhead Stadium",
+   "lat": 39.09973,
+   "lon": -94.57857,
+   "fc": [
+    {
+     "at": "2026-12-27T15:56:13.959Z",
+     "wind": 1.1,
+     "gust": 2.2,
+     "temp": 43,
+     "dk_total": 47.5
     }
    ]
   }
