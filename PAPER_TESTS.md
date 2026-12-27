@@ -1,6 +1,6 @@
 # Paper tests
 
-Updates itself. Last update 2026-12-26T23:09Z. No test here places a bet. Contest ideas are private and not listed.
+Updates itself. Last update 2026-12-27T01:18Z. No test here places a bet. Contest ideas are private and not listed.
 
 ## Running
 
@@ -19,16 +19,16 @@ Updates itself. Last update 2026-12-26T23:09Z. No test here places a bet. Contes
 - **NBA teammate props after an injury** (since Dec): Props right after a rotation player is ruled out. 6 of 20 injuries; props 13-18.
 - **Off-market NBA props** (since Dec): Props priced far from the other books (8%+ edge). 1-2. 3 of 100 graded.
 - **Caesars and BetRivers prices** (since Dec): Would our rule find better prices there. 114-137.
+- **ARGON** (since Dec 22): Your uploaded method. Tracking only since Dec 26. No results yet. 0 of 100 graded.
 
 ## Real money, still being judged
 
 - **Morning totals** (since Dec 23): Men's college totals, $15, checked 9:30 to 11:30 AM ET. No results yet. 0 of 100 graded.
 - **Night-before totals** (since Dec 23): Men's college totals, $15, at the opening number the day before. No results yet. 0 of 100 graded.
 - **Early totals** (since Dec 25): Men's college totals, $15, at the opening number 2 to 7 days before. Went live without a paper test. No results yet. 0 of 100 graded.
-- **ARGON** (since Dec 22): Your uploaded method, its own tab and stakes. No results yet. 0 of 100 graded.
 - **NBA props, new injury rule** (since Dec 25): Props the old injury rule would have held, half stake. 1-0. 1 of 100 graded.
 - **NBA props, 3% price limit** (since Dec 26): Live bets the old 2% limit would have blocked, half stake. Failed its past test, live at your request. No results yet. 0 of 100 graded.
-- **NBA backup bump** (since Dec 22): Role players when a regular is out, half stake. 20 graded. 20 of 100 graded.
+- **NBA backup bump** (since Dec 22): Role players when a regular is out, half stake. 21 graded. 21 of 100 graded.
 - **NFL wind unders** (since Dec 13): Half bets at 10+ mph wind. 2-1.
 - **NHL backup goalies** (since Dec 13): Half bets against a backup goalie. 3-9.
 

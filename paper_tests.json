@@ -1,6 +1,6 @@
 {
  "schema": "paper_tests_v1",
- "updated_at": "2026-12-26T23:09Z",
+ "updated_at": "2026-12-27T01:18Z",
  "groups": [
   {
    "title": "Running",
@@ -124,6 +124,14 @@
      "since": "Dec",
      "n": 251,
      "need": null
+    },
+    {
+     "name": "ARGON",
+     "what": "Your uploaded method. Tracking only since Dec 26",
+     "now": "No results yet",
+     "since": "Dec 22",
+     "n": 0,
+     "need": 100
     }
    ]
   },
@@ -155,14 +163,6 @@
      "need": 100
     },
     {
-     "name": "ARGON",
-     "what": "Your uploaded method, its own tab and stakes",
-     "now": "No results yet",
-     "since": "Dec 22",
-     "n": 0,
-     "need": 100
-    },
-    {
      "name": "NBA props, new injury rule",
      "what": "Props the old injury rule would have held, half stake",
      "now": "1-0",
@@ -181,9 +181,9 @@
     {
      "name": "NBA backup bump",
      "what": "Role players when a regular is out, half stake",
-     "now": "20 graded",
+     "now": "21 graded",
      "since": "Dec 22",
-     "n": 20,
+     "n": 21,
      "need": 100
     },
     {
