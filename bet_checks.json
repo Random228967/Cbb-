@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T12:50:18.163Z",
+ "updated_at": "2026-12-27T12:50:30.596Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4473,6 +4473,40 @@
    },
    "stake_u": 0.5,
    "stake_usd": 15
+  },
+  "fp|6096ed1bf26268622d4bc6f3da0f0c7d|Dennis Schroder|Under|3.5|player_rebounds": {
+   "placed_at": "2026-12-27T12:50:29.211Z",
+   "updated_at": "2026-12-27T12:50:29.211Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "6096ed1bf26268622d4bc6f3da0f0c7d",
+    "game": "Charlotte Hornets @ Miami Heat",
+    "commence_time": "2026-12-27T23:10:00Z",
+    "player": "Dennis Schroder",
+    "team": "CHA",
+    "sport": "NBA",
+    "mk": "player_rebounds",
+    "stat": "rebounds",
+    "line": 3.5,
+    "side": "Under",
+    "proj": 2,
+    "edge": 0.418,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -137,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400212150%232418011925_13L42648Q1647990913Q20",
+     "edge": 0.419
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -137,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400212150%232418011925_13L42648Q1647990913Q20"
+    }
+   },
+   "stake_u": 1,
+   "stake_usd": 30
   }
  }
 }
