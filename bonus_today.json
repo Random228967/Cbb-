@@ -2,7 +2,7 @@
  "day": "2026-12-27",
  "until": "2026-12-27",
  "note": "Turn the boost on before placing. No boost, no bet. Prices checked about 10:05 AM ET Dec 27.",
- "footer": "Both FanDuel 25% boosts run out tonight. Use them today.",
+ "footer": "Your FanDuel 25% boost is used.",
  "tokens": [
   {
    "id": "dknfl30-1227",
@@ -38,7 +38,7 @@
   {
    "id": "fd25c-1227",
    "order": 1,
-   "title": "FanDuel 25% Boost #1: bet now",
+   "title": "FanDuel 25% Boost: placed",
    "status": "open",
    "type": "single",
    "stake": "$25 max",
@@ -52,27 +52,6 @@
     }
    ],
    "est_odds": "-113, about +111 boosted",
-   "win": "about 53%",
-   "why": "",
-   "steps": []
-  },
-  {
-   "id": "fd25b-1227",
-   "order": 2,
-   "title": "FanDuel 25% Boost #2: bet now",
-   "status": "open",
-   "type": "single",
-   "stake": "$25 max",
-   "game": "76ers @ Clippers, today 9:10 PM",
-   "rule": "Straight bet. Take +10.5 at -120 or better before the boost. Skip +9.5. Turn the boost on before placing.",
-   "legs": [
-    {
-     "text": "Los Angeles Clippers +10.5",
-     "price": "-114",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636674233&selectionId=6023845"
-    }
-   ],
-   "est_odds": "-114, about +110 boosted",
    "win": "about 53%",
    "why": "",
    "steps": []
