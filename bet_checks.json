@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-28T01:02:40.673Z",
+ "updated_at": "2026-12-28T03:07:16.645Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4987,6 +4987,17 @@
    },
    "stake_u": 0.5,
    "stake_usd": 15
+  },
+  "bonus|2026-12-27|dksgplive-1227": {
+   "placed_at": "2026-12-28T03:07:15.296Z",
+   "updated_at": "2026-12-28T03:07:15.296Z",
+   "missing_at": null,
+   "selection": "Brevyn Spann-Ford Under 2.5 receptions + Parker Washington Under 3.5 receptions + Tyler Goodson Over 31.5 rushing yards",
+   "price": "need +490 or longer boosted",
+   "title": "DraftKings 30% NFL SGP Boost: bet $15 before the 2nd half",
+   "game": "Jaguars @ Cowboys, LIVE (halftime)",
+   "stake": "$15",
+   "bonus_id": "dksgplive-1227"
   }
  }
 }
