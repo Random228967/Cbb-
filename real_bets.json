@@ -1,5 +1,5 @@
 {
- "note": "Real settled bets from sportsbook histories (user-provided Dec 19). Append new settled bets here; the Results tab summarizes them. Dec 21: Dec 20 export added (36 settled + 3 open), source = user paste. Dec 22: added Dec 21 from his three-book screen recording. Dec 22 (night): added Dec 22 from his FanDuel and DraftKings screen recording, plus one missed Dec 21 loss. Dec 23 (night): added Dec 23 from his FanDuel and DraftKings screen recording (no Fanatics bets), plus one missed Dec 22 loss. Rules: a cash-out paying more than the wager is a win; dedupe on date+book+selection; date = day placed. Dec 27: added Dec 25 and 26 from his three-book screen recording (18 settled, 1 open). Dec 27 (6:18 PM): added 4 settled Dec 27 bets from his mid-day screen recording; the rest of Dec 27 is still open. Dec 27 (7:20 PM): added Nailor from the box score, provisional stake and odds; correct it from his next recording instead of adding it again.",
+ "note": "Real settled bets from sportsbook histories (user-provided Dec 19). Append new settled bets here; the Results tab summarizes them. Dec 21: Dec 20 export added (36 settled + 3 open), source = user paste. Dec 22: added Dec 21 from his three-book screen recording. Dec 22 (night): added Dec 22 from his FanDuel and DraftKings screen recording, plus one missed Dec 21 loss. Dec 23 (night): added Dec 23 from his FanDuel and DraftKings screen recording (no Fanatics bets), plus one missed Dec 22 loss. Rules: a cash-out paying more than the wager is a win; dedupe on date+book+selection; date = day placed. Dec 27: added Dec 25 and 26 from his three-book screen recording (18 settled, 1 open). Dec 27 (6:18 PM): added 4 settled Dec 27 bets from his mid-day screen recording; the rest of Dec 27 is still open. Dec 27 (7:20 PM): added Nailor from the box score, provisional stake and odds; correct it from his next recording instead of adding it again. Dec 27 (8:45 PM): five NBA props added from box scores with a provisional $30 stake; correct the rows marked PROVISIONAL from his next recording instead of adding them again.",
  "updated": "2026-12-27",
  "bets": [
   {
@@ -4134,6 +4134,86 @@
    "detail": "Lost (over 14.5 with 6 minutes left)",
    "source": "box score Dec 27; $30 stake confirmed in chat, odds and book from the app",
    "notes": "Placed 5:54 PM ET"
+  },
+  {
+   "date": "2026-12-27",
+   "book": "DraftKings",
+   "sport": "NBA",
+   "matchup": "UTA Jazz @ SAC Kings",
+   "type": "Player props",
+   "selection": "Zach LaVine Over 17.5 Points",
+   "odds": -102.0,
+   "boost": null,
+   "wager": 30.0,
+   "net": 29.41,
+   "result": "W",
+   "detail": "Won (19 points)",
+   "source": "box score Dec 27; $30 stake assumed, book and odds from the app",
+   "notes": "PROVISIONAL: replace stake, book, odds and net from his next recording. Ticked 7:50 AM ET"
+  },
+  {
+   "date": "2026-12-27",
+   "book": "DraftKings",
+   "sport": "NBA",
+   "matchup": "CHA Hornets @ MIA Heat",
+   "type": "Player props",
+   "selection": "Dennis Schroder Under 3.5 Rebounds",
+   "odds": -137.0,
+   "boost": null,
+   "wager": 30.0,
+   "net": 21.9,
+   "result": "W",
+   "detail": "Won (2 rebounds)",
+   "source": "box score Dec 27; $30 stake assumed, book and odds from the app",
+   "notes": "PROVISIONAL: replace stake, book, odds and net from his next recording. Ticked 7:50 AM ET"
+  },
+  {
+   "date": "2026-12-27",
+   "book": "DraftKings",
+   "sport": "NBA",
+   "matchup": "MIL Bucks @ ORL Magic",
+   "type": "Player props",
+   "selection": "Ryan Rollins Under 4.5 Rebounds",
+   "odds": -117.0,
+   "boost": null,
+   "wager": 30.0,
+   "net": 25.64,
+   "result": "W",
+   "detail": "Won (3 rebounds)",
+   "source": "box score Dec 27; $30 stake assumed, book and odds from the app",
+   "notes": "PROVISIONAL: replace stake, book, odds and net from his next recording. Ticked 12:00 PM ET"
+  },
+  {
+   "date": "2026-12-27",
+   "book": "FanDuel",
+   "sport": "NBA",
+   "matchup": "MIL Bucks @ ORL Magic",
+   "type": "Player props",
+   "selection": "Nikola Vucevic Under 7.5 Rebounds",
+   "odds": 114.0,
+   "boost": null,
+   "wager": 30.0,
+   "net": 34.2,
+   "result": "W",
+   "detail": "Won (7 rebounds)",
+   "source": "box score Dec 27; $30 stake assumed, book and odds from the app",
+   "notes": "PROVISIONAL: replace stake, book, odds and net from his next recording. Ticked 5:29 PM ET"
+  },
+  {
+   "date": "2026-12-27",
+   "book": "DraftKings",
+   "sport": "NBA",
+   "matchup": "CHA Hornets @ MIA Heat",
+   "type": "Player props",
+   "selection": "Ryan Kalkbrenner Under 8.5 Rebounds",
+   "odds": -130.0,
+   "boost": null,
+   "wager": 30.0,
+   "net": 23.08,
+   "result": "W",
+   "detail": "Won (4 rebounds)",
+   "source": "box score Dec 27; $30 stake assumed, book and odds from the app",
+   "notes": "PROVISIONAL: replace stake, book, odds and net from his next recording. Ticked 5:53 PM ET"
   }
  ]
 }
