@@ -28,3 +28,4 @@ jobs:
           [ "$EV" = "workflow_dispatch" ] || { [ $NOW -ge 400 ] && [ $NOW -lt 1420 ]; } || { echo "Outside watch hours."; exit 0; }
           LEFT=$(( 1435 - NOW )); [ $LEFT -lt $MINS ] && MINS=$LEFT
           node auto/early.mjs $MINS save
+# timer re-registered Dec 28 2026

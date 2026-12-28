@@ -22,3 +22,4 @@ jobs:
         with: { node-version: 22 }
       - env: { GH_TOKEN: "${{ github.token }}", MINS: "${{ inputs.minutes || '330' }}" }
         run: node auto/tip_watch.mjs $MINS
+# timer re-registered Dec 28 2026

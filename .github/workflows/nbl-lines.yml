@@ -30,3 +30,4 @@ jobs:
             git commit -q -m "NBL lines (paper)" && git push -q origin HEAD:main && exit 0; sleep $((RANDOM % 15 + 4))
           done
           echo "::error::nbl_lines.json not saved"; exit 1
+# timer re-registered Dec 28 2026

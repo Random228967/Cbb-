@@ -56,3 +56,4 @@ jobs:
             if node -e "const a=require('./alt_ledger.json'),b=JSON.parse(require('child_process').execSync('git cat-file --filters HEAD:alt_ledger.json'));process.exit(a.rows.length!==b.rows.length||JSON.stringify(a.credits)!==JSON.stringify(b.credits)?0:1)"; then save || true; fi
             sleep 180
           done
+# timer re-registered Dec 28 2026

@@ -24,3 +24,4 @@ jobs:
           [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ $NOW -ge 395 ] && [ $NOW -lt 1425 ]; } || { echo "Outside watch hours."; exit 0; }
           M=${{ inputs.minutes || '330' }}; LEFT=$(( 1435 - NOW )); [ $LEFT -lt $M ] && M=$LEFT
           python3 -u auto/line_watch.py $M save
+# timer re-registered Dec 28 2026

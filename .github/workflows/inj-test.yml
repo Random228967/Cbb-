@@ -58,3 +58,4 @@ jobs:
             if [ -f inj_ledger.json ] && ! cmp -s inj_ledger.json /tmp/last.json; then save && cp inj_ledger.json /tmp/last.json; fi
             sleep 60
           done
+# timer re-registered Dec 28 2026
