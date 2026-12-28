@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-28T01:02:24.205Z",
+ "updated_at": "2026-12-28T01:02:40.673Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4949,6 +4949,40 @@
      "name": "DraftKings",
      "price": -109,
      "link": "https://sportsbook.draftkings.com/?outcomes=0QA400240417%232418661122_13L42648Q1175200708Q20"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 15
+  },
+  "fp|63b6ce78d173fb2b424ca34daf663502|Jaylen Wells|Over|8.5|player_points": {
+   "placed_at": "2026-12-28T01:02:39.212Z",
+   "updated_at": "2026-12-28T01:02:39.212Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "63b6ce78d173fb2b424ca34daf663502",
+    "game": "Memphis Grizzlies @ Los Angeles Lakers",
+    "commence_time": "2026-12-28T02:10:00Z",
+    "player": "Jaylen Wells",
+    "team": "MEM",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 8.5,
+    "side": "Over",
+    "proj": 11,
+    "edge": 0.425,
+    "mine": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 108,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637098178&selectionId=65284710",
+     "edge": 0.425
+    },
+    "best": {
+     "book": "fanduel",
+     "name": "FanDuel",
+     "price": 108,
+     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637098178&selectionId=65284710"
     }
    },
    "stake_u": 0.5,
