@@ -8,4 +8,10 @@ export async function balance() {   // -> credits left, or null when the read fa
 // BET_FLOOR = scanner and Totals live checks. PROP_FLOOR = props and boosts: until Jan 1 they stop 100 credits earlier, so the last ones go to the bets above. Paper tests keep their own 3,000.
 export const floors = (now = Date.now()) => now < Date.UTC(2027, 0, 1) ? { bet: 2500, prop: 2600 } : { bet: 3000, prop: 3000 };
 export const { bet: BET_FLOOR, prop: PROP_FLOOR } = floors();
+// Dec 28 2026 (user: "miss as few bets as possible due to reduced credits"): until the Jan 1 reset, props spend only on scans that can become a bet.
+export const lean = (now = Date.now()) => now < Date.UTC(2027, 0, 1);
+export const nflPropCap = (cap, now) => (lean(now) ? 0 : cap);      // NFL ranking props are paper only
+export const paidCloseCap = (cap, now) => (lean(now) ? 0 : cap);    // closing prices for the record; Pinnacle's free close is still saved
+// May props buy another 4-credit game past the old 35-a-day cap? Normally 40 credits a day stay reserved for the live bet checks. Until Jan 1 those checks have their own last 100 credits (BET_FLOOR), so no second reserve is held back.
+export const propsMoreOk = ({ used, left, base, floor, days, now }) => used + 4 <= base || (left != null && (lean(now) ? left - 4 >= floor : left > floor + 40 * days));
 export const comma = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ',');

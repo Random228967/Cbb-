@@ -9,7 +9,7 @@
 // MODE=grade: grades fp_ledger.json from ESPN box scores.
 import { ODDS_API_KEY, oddsOff } from './odds_switch.mjs';
 import fs from 'node:fs';
-import { PROP_FLOOR } from './credits.mjs';
+import { PROP_FLOOR, nflPropCap, paidCloseCap, propsMoreOk } from './credits.mjs';
 import { pinProps, pinCheck } from './pin_props.mjs';   // Dec 21: Pinnacle's own props as a price check (information only)
 import { split as injSplit, nickKey, tipSoon, SETTLE_MIN } from './prop_injury.mjs';   // Dec 25 (user yes): narrower injury hold
 import { tipScan } from './tip_scan.mjs';   // Dec 25 (user yes): full re-scan about an hour before tip
@@ -26,14 +26,14 @@ const BNAME = { draftkings: 'DraftKings', fanduel: 'FanDuel', fanatics: 'Fanatic
 const MK = { player_points: ['points', 'PTS', 2.2], player_rebounds: ['rebounds', 'REB', 1.3], player_assists: ['assists', 'AST', 1.4], player_threes: ['three_points_made', '3PT', 1.3] };
 const LOG_EDGE = 0.10, LOG_GAP = 0.20, LOG_MIN = 20, LOG_PER_DAY = 15, DAY_CAP = Number(env.FP_DAY_CAP || 64), BASE_CAP = 35, FLOOR = PROP_FLOOR;   // Dec 23 (user: "increase the limit to not miss games"): 35 -> 64 = 16 games, a full night. See moreOk
 // Games past the old 35-credit cap are bought only while the balance leaves 40 credits a day for the live bet checks until the reset on the 1st.
-const daysToReset = () => { const d = new Date(), n = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); return Math.max(1, Math.ceil((n - d) / 864e5)); }, moreOk = (used, left) => used + 4 <= BASE_CAP || (left != null && left > FLOOR + 40 * daysToReset());
+const daysToReset = () => { const d = new Date(), n = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); return Math.max(1, Math.ceil((n - d) / 864e5)); }, moreOk = (used, left) => propsMoreOk({ used, left, base: BASE_CAP, floor: FLOOR, days: daysToReset() });   // Dec 28: no double reserve until Jan 1
 // NFL: position -> prop market; market -> [ESPN box group, ESPN label]
 const NFL_POS = { QB: 'player_pass_yds', RB: 'player_rush_yds', WR: 'player_reception_yds', TE: 'player_reception_yds' };
 const NFL_MKT = { player_pass_yds: ['passing', 'YDS', 'Pass yds'], player_rush_yds: ['rushing', 'YDS', 'Rush yds'], player_reception_yds: ['receiving', 'YDS', 'Rec yds'] };
 const NFL_DEPTH = { QB: 24, RB: 36, WR: 48, TE: 18 };   // only players the analysts rank inside this (starters / real roles)
 const PROPS_HALF = (() => { try { return JSON.parse(fs.readFileSync('auto/notify.json', 'utf8')).nba_props_stake !== 'full'; } catch (e) { return true; } })();
 const PRICE_GATE = 0;   // Dec 28 (user: "only include bets I should make immediately"; was -3% since Dec 26, -2% since Dec 21): BET NOW only if our price is at least as good as the US books' no-vig price AND, when Pinnacle has the prop, as Pinnacle's no-vig price
-const NFL_TOP = 10, NFL_MOVE = 3, NFL_REL = 0.15, NFL_PER_DAY = 20, NFL_DAY_CAP = Number(env.FP_NFL_DAY_CAP || 6);   // Dec 21: 15 -> 6 (credit budget; 2 graded NFL props so far)
+const NFL_TOP = 10, NFL_MOVE = 3, NFL_REL = 0.15, NFL_PER_DAY = 20, NFL_DAY_CAP = nflPropCap(Number(env.FP_NFL_DAY_CAP || 6));   // Dec 21: 15 -> 6 (credit budget; 2 graded NFL props so far)
 const SETTLE = env.FP_SETTLE === '1';   // Dec 25: half-hourly run that only re-checks held props of games about to tip
 const TOMORROW = env.EARLY === 'tomorrow';   // Dec 24 (user request): evening preview of all of tomorrow's games, with tomorrow's projections. Preview rows never alert, count or become bets
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -493,7 +493,7 @@ const isBBrow = (r) => r.line > MIN_LINE && r.mine && r.mine.edge >= BB_EDGE && 
 // Dec 18: MODE=close (~6:35 PM and ~9:35 PM ET): for NBA games tipping within 75 min that have OPEN fp picks, fetch the picks' markets and
 // record the closing line/price (recordCloses). Own cap FP_CLOSE_CAP (default 16 credits/day), never below FLOOR.
 if (MODE === 'close') {
-  const day = etDay(), CLOSE_CAP = Number(env.FP_CLOSE_CAP ?? 10)   /* Dec 22: 16 -> 10, credit budget */;
+  const day = etDay(), CLOSE_CAP = paidCloseCap(Number(env.FP_CLOSE_CAP ?? 10))   /* Dec 22: 16 -> 10, credit budget */;
   led.credits_close = led.credits_close || {}; for (const d of Object.keys(led.credits_close)) if (d < day) delete led.credits_close[d]; led.credits_close[day] ||= 0;
   const openBy = new Map(); for (const p of led.picks) if (p.status === 'OPEN' && (!p.sport || p.sport === 'NBA') && MK[p.mk] && p.event_id) (openBy.get(p.event_id) || openBy.set(p.event_id, new Set()).get(p.event_id)).add(p.mk);
   let games = [], left = null, fetched = 0, recorded = 0;
