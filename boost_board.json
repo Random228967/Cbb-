@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-27T20:37:33.710Z",
+ "updated_at": "2026-12-28T00:56:51.440Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -9,19 +9,19 @@
    "matched": 0
   },
   "NBA": {
-   "us": 15,
-   "pinnacle": 12,
-   "matched": 11
-  },
-  "NHL": {
-   "us": 13,
-   "pinnacle": 12,
-   "matched": 12
-  },
-  "NFL": {
-   "us": 4,
+   "us": 8,
    "pinnacle": 4,
    "matched": 4
+  },
+  "NHL": {
+   "us": 8,
+   "pinnacle": 7,
+   "matched": 7
+  },
+  "NFL": {
+   "us": 2,
+   "pinnacle": 3,
+   "matched": 2
   }
  },
  "books": {
@@ -33,11 +33,23 @@
      "pick": "Jacksonville Jaguars to win",
      "game": "Jacksonville Jaguars @ Dallas Cowboys",
      "start": "2026-12-28T01:20:00.000Z",
-     "p": 0.6224,
-     "ok_to": -184,
+     "p": 0.6099,
+     "ok_to": -174,
      "book": "draftkings",
-     "price": -179,
-     "ev": -0.0298
+     "price": -163,
+     "ev": -0.0159
+    },
+    {
+     "kind": "game",
+     "lg": "NHL",
+     "pick": "Carolina Hurricanes to win",
+     "game": "Tampa Bay Lightning @ Carolina Hurricanes",
+     "start": "2026-12-29T00:00:00.000Z",
+     "p": 0.6467,
+     "ok_to": -206,
+     "book": "draftkings",
+     "price": -192,
+     "ev": -0.0164
     },
     {
      "kind": "game",
@@ -50,18 +62,6 @@
      "book": "draftkings",
      "price": -142,
      "ev": -0.034
-    },
-    {
-     "kind": "game",
-     "lg": "NHL",
-     "pick": "Colorado Avalanche to win",
-     "game": "Colorado Avalanche @ Anaheim Ducks",
-     "start": "2026-12-28T01:00:00.000Z",
-     "p": 0.6114,
-     "ok_to": -175,
-     "book": "draftkings",
-     "price": -175,
-     "ev": -0.0392
     }
    ],
    "props": []
@@ -70,27 +70,39 @@
    "games": [
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "San Antonio Spurs to win",
-     "game": "Atlanta Hawks @ San Antonio Spurs",
-     "start": "2026-12-28T00:00:00.000Z",
-     "p": 0.6363,
-     "ok_to": -197,
+     "lg": "NHL",
+     "pick": "Carolina Hurricanes to win",
+     "game": "Tampa Bay Lightning @ Carolina Hurricanes",
+     "start": "2026-12-29T00:00:00.000Z",
+     "p": 0.6467,
+     "ok_to": -206,
      "book": "fanduel",
-     "price": -184,
-     "ev": -0.0179
+     "price": -196,
+     "ev": -0.0233
     },
     {
      "kind": "game",
-     "lg": "NFL",
-     "pick": "Jacksonville Jaguars to win",
-     "game": "Jacksonville Jaguars @ Dallas Cowboys",
-     "start": "2026-12-28T01:20:00.000Z",
-     "p": 0.6224,
-     "ok_to": -184,
+     "lg": "NHL",
+     "pick": "Florida Panthers to win",
+     "game": "Nashville Predators @ Florida Panthers",
+     "start": "2026-12-29T00:00:00.000Z",
+     "p": 0.6114,
+     "ok_to": -175,
      "book": "fanduel",
-     "price": -180,
-     "ev": -0.0318
+     "price": -170,
+     "ev": -0.0289
+    },
+    {
+     "kind": "game",
+     "lg": "NHL",
+     "pick": "Winnipeg Jets to win",
+     "game": "San Jose Sharks @ Winnipeg Jets",
+     "start": "2026-12-29T00:00:00.000Z",
+     "p": 0.5668,
+     "ok_to": -144,
+     "book": "fanduel",
+     "price": -142,
+     "ev": -0.034
     }
    ],
    "props": []
@@ -101,30 +113,30 @@
    "any": [
     {
      "kind": "game",
-     "lg": "NBA",
-     "pick": "San Antonio Spurs to win",
-     "game": "Atlanta Hawks @ San Antonio Spurs",
-     "start": "2026-12-28T00:00:00.000Z",
-     "p": 0.6363,
-     "ok_to": -197
-    },
-    {
-     "kind": "game",
      "lg": "NFL",
      "pick": "Jacksonville Jaguars to win",
      "game": "Jacksonville Jaguars @ Dallas Cowboys",
      "start": "2026-12-28T01:20:00.000Z",
-     "p": 0.6224,
-     "ok_to": -184
+     "p": 0.6099,
+     "ok_to": -174
     },
     {
      "kind": "game",
      "lg": "NHL",
-     "pick": "Minnesota Wild to win",
-     "game": "Vegas Golden Knights @ Minnesota Wild",
-     "start": "2026-12-28T19:00:00.000Z",
-     "p": 0.5668,
-     "ok_to": -144
+     "pick": "Carolina Hurricanes to win",
+     "game": "Tampa Bay Lightning @ Carolina Hurricanes",
+     "start": "2026-12-29T00:00:00.000Z",
+     "p": 0.6467,
+     "ok_to": -206
+    },
+    {
+     "kind": "game",
+     "lg": "NHL",
+     "pick": "Florida Panthers to win",
+     "game": "Nashville Predators @ Florida Panthers",
+     "start": "2026-12-29T00:00:00.000Z",
+     "p": 0.6114,
+     "ok_to": -175
     }
    ]
   }
