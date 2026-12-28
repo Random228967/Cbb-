@@ -1,7 +1,7 @@
 {
  "day": "2026-12-27",
  "until": "2026-12-27",
- "note": "Turn the boost on before placing. No boost, no bet.",
+ "note": "Only bet left tonight. Turn the 50% boost on before placing. No boost, no bet.",
  "footer": "Your FanDuel 25% boost is used.",
  "tokens": [
   {
@@ -12,7 +12,7 @@
    "why": "",
    "steps": [],
    "order": -4.5,
-   "title": "Fanatics 50% NFL SGP Boost ($5 max): bet 7:15 to 8:15 PM",
+   "title": "Fanatics 50% NFL SGP Boost: bet $5 before 8:15 PM",
    "stake": "$5",
    "rule": "One same-game parlay. Take +400 or longer before the boost (+600 with it). If it is under +400, change the Jaguars to -5.5 and take +425 or longer (+637 with it). Otherwise skip.",
    "legs": [
@@ -23,260 +23,22 @@
     },
     {
      "text": "Jaguars-Cowboys Under 59.5",
-     "price": "-155",
+     "price": "-165",
      "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226247511%22%2C%22marketId%22%3A%22825919515%22%2C%22selectionId%22%3A%222028771164%22%7D%5D%7D"
     },
     {
      "text": "Jaguars team total Over 20.5",
-     "price": "-800",
+     "price": "-750",
      "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226247511%22%2C%22marketId%22%3A%22834904450%22%2C%22selectionId%22%3A%222049452892%22%7D%5D%7D"
     },
     {
      "text": "Brian Thomas Jr. Under 1.5 receptions",
-     "price": "-170",
+     "price": "-165",
      "link": "https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=%7B%22legs%22%3A%5B%7B%22eventId%22%3A%226247511%22%2C%22marketId%22%3A%22837311628%22%2C%22selectionId%22%3A%222055007281%22%7D%5D%7D"
     }
    ],
    "est_odds": "need +400 or longer, +600 boosted",
    "win": "about 16%"
-  },
-  {
-   "id": "dkjax30-1227",
-   "status": "open",
-   "type": "sgp",
-   "game": "Jaguars @ Cowboys, 8:20 PM",
-   "why": "",
-   "steps": [],
-   "order": -5,
-   "title": "DraftKings 30% Jaguars-Cowboys Boost ($50 max): bet 7:00 to 8:15 PM",
-   "stake": "$15",
-   "rule": "One same-game parlay. Only bet it if DraftKings shows +330 or longer before the boost.",
-   "legs": [
-    {
-     "text": "Jacksonville Jaguars to win",
-     "price": "-174",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0ML84695572_3"
-    },
-    {
-     "text": "Javonte Williams Under 2.5 receptions",
-     "price": "-117",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399466972%232413994764_13L88808Q11045072483Q20"
-    },
-    {
-     "text": "Parker Washington Under 5.5 receptions",
-     "price": "-153",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0QA399466919%232416892836_13L88808Q1491250762Q20"
-    }
-   ],
-   "est_odds": "up to +383, about +498 boosted",
-   "win": "about 20%"
-  },
-  {
-   "id": "fdsgp25-1227",
-   "status": "open",
-   "type": "sgp",
-   "game": "Jaguars @ Cowboys, 8:20 PM",
-   "why": "",
-   "steps": [],
-   "order": -1.5,
-   "title": "FanDuel 25% Jaguars-Cowboys Boost ($10 max): bet 7:00 to 8:15 PM",
-   "stake": "$10",
-   "rule": "One same-game parlay. Only bet it if FanDuel shows +120 or longer before the boost.",
-   "legs": [
-    {
-     "text": "Jacksonville Jaguars to win",
-     "price": "-180",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634228820&selectionId=50207"
-    },
-    {
-     "text": "Cowboys team total Under 34.5",
-     "price": "-500",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636148670&selectionId=12194331"
-    },
-    {
-     "text": "Jaguars team total Under 36.5",
-     "price": "-340",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636148671&selectionId=12194327"
-    }
-   ],
-   "est_odds": "need +120 or longer, +150 boosted",
-   "win": "about 41%"
-  },
-  {
-   "id": "fdsoc30-1227",
-   "status": "open",
-   "type": "parlay",
-   "game": "Porto Mon 3:45 PM; Bournemouth Wed 2:30 PM; Rangers Wed 2:45 PM",
-   "why": "",
-   "steps": [],
-   "order": -1.4,
-   "title": "FanDuel 30% Soccer Parlay Boost ($10 max): bet before midnight tonight",
-   "stake": "$10",
-   "rule": "One regular 3-leg parlay. Take +130 or longer before the boost. A draw loses.",
-   "legs": [
-    {
-     "text": "FC Porto to beat Nacional",
-     "price": "-1100",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636416003&selectionId=48785"
-    },
-    {
-     "text": "Rangers to beat Dundee FC",
-     "price": "-800",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636406728&selectionId=52458346"
-    },
-    {
-     "text": "Bournemouth to beat Crystal Palace",
-     "price": "-105",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.635944489&selectionId=1141"
-    }
-   ],
-   "est_odds": "about +140, about +182 boosted",
-   "win": "about 38%"
-  },
-  {
-   "id": "fdnfl25-1227",
-   "status": "open",
-   "type": "parlay",
-   "game": "Three NFL games, first kickoff 4:05 PM",
-   "why": "",
-   "steps": [],
-   "order": -3,
-   "title": "FanDuel 25% NFL Parlay Boost ($10 max): bet before 4:00 PM",
-   "stake": "$10",
-   "rule": "One regular 3-leg parlay. Take +120 or longer before the boost.",
-   "legs": [
-    {
-     "text": "Tennessee Titans +11.5",
-     "price": "-460",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636148217&selectionId=12246863"
-    },
-    {
-     "text": "49ers-Chiefs Under 59.5",
-     "price": "-520",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.636148552&selectionId=12197190"
-    },
-    {
-     "text": "Jacksonville Jaguars to win",
-     "price": "-180",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.634228820&selectionId=50207"
-    }
-   ],
-   "est_odds": "about +126, about +158 boosted",
-   "win": "about 42%"
-  },
-  {
-   "id": "fdnba30-1227",
-   "status": "open",
-   "type": "parlay",
-   "game": "Three NBA games, first tip 6:10 PM",
-   "why": "",
-   "steps": [],
-   "order": -2,
-   "title": "FanDuel 30% NBA Parlay Boost ($10 max): bet before 6:00 PM",
-   "stake": "$10",
-   "rule": "One regular 3-leg parlay. Take +150 or longer before the boost.",
-   "legs": [
-    {
-     "text": "Utah Jazz +4.5",
-     "price": "-205",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637136250&selectionId=7890433"
-    },
-    {
-     "text": "San Antonio Spurs +5.5",
-     "price": "-335",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637111795&selectionId=7890667"
-    },
-    {
-     "text": "Los Angeles Lakers +6.5",
-     "price": "-260",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637112121&selectionId=7884483"
-    }
-   ],
-   "est_odds": "about +167, about +217 boosted",
-   "win": "about 39%"
-  },
-  {
-   "id": "dksgpx30-1227",
-   "status": "open",
-   "type": "sgp",
-   "game": "Pacers @ Nuggets 8:10 PM + 76ers @ Clippers 9:10 PM",
-   "why": "",
-   "steps": [],
-   "order": -1,
-   "title": "DraftKings 30% NBA SGPx Boost ($25 max): bet before 8:00 PM",
-   "stake": "$25",
-   "rule": "One SGPx slip. Take +115 or longer before the boost.",
-   "legs": [
-    {
-     "text": "Indiana Pacers +21.5",
-     "price": "-374",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87831610P2150_3"
-    },
-    {
-     "text": "Pacers-Nuggets Under 250.5",
-     "price": "-548",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87831610U25050_3"
-    },
-    {
-     "text": "76ers-Clippers Over 214.5",
-     "price": "-193",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0OU87831607O21450_1"
-    }
-   ],
-   "est_odds": "up to +128, about +166 boosted",
-   "win": "about 42%"
-  },
-  {
-   "id": "dknfl30-1227",
-   "status": "open",
-   "type": "parlay",
-   "game": "Three NFL games, all 1:00 PM",
-   "why": "",
-   "steps": [],
-   "order": 0,
-   "title": "DraftKings 30% NFL Parlay Boost ($50 max): bet before 1:00 PM",
-   "stake": "$30",
-   "rule": "Must show +300 or longer before the boost. If it is under +300, change the Browns to +5.5.",
-   "legs": [
-    {
-     "text": "Atlanta Falcons +3.5",
-     "price": "-115",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0HC84695499P350_1"
-    },
-    {
-     "text": "Cleveland Browns +6.5",
-     "price": "-179",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87781269P650_3"
-    },
-    {
-     "text": "New England Patriots +7.5",
-     "price": "-258",
-     "link": "https://sportsbook.draftkings.com/?outcomes=0HC87781194P750_3"
-    }
-   ],
-   "est_odds": "about +304, about +395 boosted",
-   "win": "about 25%"
-  },
-  {
-   "id": "fd25c-1227",
-   "order": 1,
-   "title": "FanDuel 25% Boost: placed",
-   "status": "open",
-   "type": "single",
-   "stake": "$25 max",
-   "game": "Titans @ Raiders, today 4:05 PM",
-   "rule": "Straight bet. Take Under 15.5 at -125 or better before the boost. Skip a lower line. Turn the boost on before placing.",
-   "legs": [
-    {
-     "text": "Jalen Nailor Under 15.5 receiving yards",
-     "price": "-113",
-     "link": "https://sportsbook.fanduel.com/addToBetslip?marketId=42.637040715&selectionId=40975111"
-    }
-   ],
-   "est_odds": "-113, about +111 boosted",
-   "win": "about 53%",
-   "why": "",
-   "steps": []
   }
  ]
 }
