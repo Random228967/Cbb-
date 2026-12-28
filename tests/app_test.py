@@ -16,7 +16,7 @@ def evdata():
         p=copy.deepcopy(base); 
         for x in('skip_alerted_at','edge_now','alert_failed','note','pin_clv_ev','clv_ev'): p.pop(x,None)
         p.update(dict(pick_id=f'ev_NCAAB_test{i}_t_over',gid=f'test{i}',mk='t',market='total',side='over',selection=f'Over {140+i}.5',line=140+i+.5,league='NCAAB',matchup=f'Away{i} @ Home{i}',commence_time=iso(300),status='OPEN',bet=True,price=-110,slip_price=-110,book='fanduel',slip_link='https://sportsbook.fanduel.com/addToBetslip?marketId=1&selectionId=2',alerted_at=iso(-4),logged_at=iso(-5),pin_ev=.026,pin_close_fair=.5374,fair_p=.531,fair_src='consensus',ev=.0137,edge_at_alert=.026,stake_u=1,bet_kind='full',line_gap=1,snapshot={'fanduel':[140.5,-110,-110],'caesars':[141.5,-110,-110]},alt={})); p.update(k); return p
-    ev['picks']=[p for p in ev['picks'] if p['status']!='OPEN']+[mk(1),mk(2,pin_close_fair=.49),mk(3,commence_time=iso(-20)),mk(4,alert_failed='push: sent 0/1'),mk(5,alerted_at=iso(-40)),mk(6,skip_alerted_at=iso(-2),edge_now=-.1)]
+    ev['picks']=[p for p in ev['picks'] if p['status']!='OPEN']+[mk(1),mk(2,pin_close_fair=.49),mk(3,commence_time=iso(-20)),mk(4,alert_failed='push: sent 0/1'),mk(5,alerted_at=iso(-40)),mk(6,skip_alerted_at=iso(-2),edge_now=-.1),mk(7,alerted_at=iso(-90))]
     ev['last_run']=iso(-1); return ev
 class App:
     def __init__(s,pw,token='tok',mode='ok',fp=None,ls=None,persist=None):
@@ -62,16 +62,16 @@ FP=load('fp_today.json')
 def fpdata():
     d=copy.deepcopy(FP); R=[r for r in d['rows'] if r.get('mine')]; base=copy.deepcopy(R[0]); rows=[]
     def mk(n,**k):
-        r=copy.deepcopy(base); r.update(dict(player=n,event_id='E'+n[:2],mk='player_points',stat='points',side='Over',line=14.5,proj=22,gap=.5,minutes=32,n_books=6,p_model=.8,p_market=.5,edge=.5,commence_time=iso(300),bet_state='now',play_now=True,stake='$20',priced_at=iso(-10),bet_now_at=iso(-10),mine=dict(book='draftkings',name='DraftKings',price=-110,edge=.5,link='https://sportsbook.draftkings.com/?outcomes=1'),best=dict(book='betmgm',name='BetMGM',price=-105),books3={'draftkings':{'price':-110,'link':'https://sportsbook.draftkings.com/?outcomes=1'},'fanduel':{'price':-118,'link':'https://sportsbook.fanduel.com/addToBetslip?marketId=1&selectionId=2'}},pin=None)); r.pop('wait_reason',None); r.pop('checked_live',None); r.update(k); return r
-    d['rows']=[mk('Fresh Guy'),mk('Stale Guy',priced_at=iso(-200)),mk('Started Guy',commence_time=iso(-15)),mk('Waiting Guy',bet_state='wait',play_now=False,wait_reason='X questionable')]; d['generated_at']=iso(-5); d['alert_error']=None; return d
+        r=copy.deepcopy(base); r.update(dict(player=n,event_id='E'+n[:2],mk='player_points',stat='points',side='Over',line=14.5,proj=22,gap=.5,minutes=32,n_books=6,p_model=.8,p_market=.56,edge=.5,commence_time=iso(300),bet_state='now',play_now=True,stake='$20',priced_at=iso(-10),bet_now_at=iso(-10),mine=dict(book='draftkings',name='DraftKings',price=-110,edge=.5,link='https://sportsbook.draftkings.com/?outcomes=1'),best=dict(book='betmgm',name='BetMGM',price=-105),books3={'draftkings':{'price':-110,'link':'https://sportsbook.draftkings.com/?outcomes=1'},'fanduel':{'price':-118,'link':'https://sportsbook.fanduel.com/addToBetslip?marketId=1&selectionId=2'}},pin=None)); r.pop('wait_reason',None); r.pop('checked_live',None); r.update(k); return r
+    d['rows']=[mk('Fresh Guy'),mk('Stale Guy',priced_at=iso(-200)),mk('Started Guy',commence_time=iso(-15)),mk('Losing Guy',p_market=.49),mk('Pinny Guy',pin=dict(line=14.5,over=102,under=-136,fair=.462,ev=-.118)),mk('Waiting Guy',bet_state='wait',play_now=False,wait_reason='X questionable')]; d['generated_at']=iso(-5); d['alert_error']=None; return d
 with sync_playwright() as pw:
     print('--- normal'); a=App(pw,fp=fpdata()).go(); t=a.txt('#nuPicks'); a.p.screenshot(path='/tmp/t/picks.png',full_page=False)
-    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.35.1')
+    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.36.0')
     cards=a.p.eval_on_selector_all(':is(#nuPicks,#nuRest) > article','e=>e.map(x=>x.innerText)')
     c=lambda n: next((x for x in cards if f'Over {140+n}.5' in x),'')
     check('fresh 2.6% college bet is not called moved','moved' not in c(1),c(1)); check('break-even shown','Break-even price: -113' in c(1),c(1))
     check('moved bet says skip','Skip it' in c(2),c(2)); check('started bet has no make-bet button','Make ' not in c(3),c(3)); check('old signal warned','ago. Fewer than half' in c(5),c(5)); check('skip-text bet shows skip','Skip it' in c(6),c(6))
-    check('undelivered alert banner','did not reach your phone' in a.txt('#nuNote'),a.txt('#nuNote')); check('count',a.txt('#nuCount').startswith('5 to bet'),a.txt('#nuCount'))
+    check('undelivered alert banner','did not reach your phone' in a.txt('#nuNote'),a.txt('#nuNote')); check('count',a.txt('#nuCount').startswith('4 to bet'),a.txt('#nuCount'))
     y=a.p.evaluate("document.querySelector('#nuPicks article').getBoundingClientRect().top"); check('first bet is visible without scrolling',y<420,y)
     # sheet
     a.p.locator(':is(#nuPicks,#nuRest) > article',has_text='Over 142.5').locator('[data-nu-open]').click(); a.p.wait_for_timeout(300); check('sheet shows skip warning','Skip it' in a.txt('#nuSheet'),a.txt('#nuSheet')); a.p.keyboard.press('Escape'); check('escape closes sheet',not a.p.evaluate("document.body.classList.contains('nu-open')"))
@@ -83,7 +83,7 @@ with sync_playwright() as pw:
     a.p.evaluate("document.querySelector('#nuTestDetails') && (document.querySelector('#nuTestDetails').open=true)")
     # props
     a.tab('nuVFp'); f=a.txt('#nuFpBody'); a.p.evaluate("document.querySelector('#nuFpBody article').scrollIntoView()"); a.p.screenshot(path='/tmp/t/props.png'); mk=f.split('Waiting for the injury')[0]
-    check('started prop is gone','Started Guy' not in f); check('fresh prop offered','Fresh Guy' in mk); h=a.p.evaluate("document.querySelector('#nuFpBody article .nu-meta').getBoundingClientRect().height"); check('prop heading not squeezed',h<110,h); check('stale price flagged','Price is 3 h' in mk,mk[:600]); check('fresh price age','Price checked' in mk)
+    check('started prop is gone','Started Guy' not in f); check('fresh prop offered','Fresh Guy' in mk); h=a.p.evaluate("document.querySelector('#nuFpBody article .nu-meta').getBoundingClientRect().height"); check('prop heading not squeezed',h<110,h); check('stale, losing and Pinnacle-losing props wait','over an hour ago' in f and 'worse than the market' in f and "worse than Pinnacle" in f and 'Bets to make · 1' in f,f[:900]); check('old scanner bet is off the list','Over 147.5' in a.p.text_content('#nuRest') and 'TOO OLD' in a.p.text_content('#nuRest') and 'Over 147.5' not in a.p.text_content('#nuPicks')); check('fresh price age','Price checked' in mk)
     card=a.p.locator('#nuFpBody article',has_text='Fresh Guy'); a.c.on('page',lambda p:p.close()); card.locator('[data-fp-book="fanduel"]').click(); a.p.wait_for_timeout(300); card.locator('[data-fp-bet]').check(); a.p.wait_for_timeout(900); check('ticking a bet opens no popup',not a.p.evaluate("document.body.classList.contains('nu-open')"))
     row=[v for kk,v in a.p.evaluate('JSON.parse(localStorage.nu_checks)').items() if 'Fresh Guy' in kk][0]['row']; check('records the book you tapped',row['mine']['book']=='fanduel' and row['mine']['price']==-118,row['mine'])
     f=a.txt('#nuFpBody'); check('ticked prop leaves bets to make','Fresh Guy' not in f.split('Waiting for the injury')[0].split('Bets you made')[0],f[:300])
