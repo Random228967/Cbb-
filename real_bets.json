@@ -1,5 +1,5 @@
 {
- "note": "Real settled bets from sportsbook histories (user-provided Dec 19). Append new settled bets here; the Results tab summarizes them. Dec 21: Dec 20 export added (36 settled + 3 open), source = user paste. Dec 22: added Dec 21 from his three-book screen recording. Dec 22 (night): added Dec 22 from his FanDuel and DraftKings screen recording, plus one missed Dec 21 loss. Dec 23 (night): added Dec 23 from his FanDuel and DraftKings screen recording (no Fanatics bets), plus one missed Dec 22 loss. Rules: a cash-out paying more than the wager is a win; dedupe on date+book+selection; date = day placed. Dec 27: added Dec 25 and 26 from his three-book screen recording (18 settled, 1 open). Dec 27 (6:18 PM): added 4 settled Dec 27 bets from his mid-day screen recording; the rest of Dec 27 is still open.",
+ "note": "Real settled bets from sportsbook histories (user-provided Dec 19). Append new settled bets here; the Results tab summarizes them. Dec 21: Dec 20 export added (36 settled + 3 open), source = user paste. Dec 22: added Dec 21 from his three-book screen recording. Dec 22 (night): added Dec 22 from his FanDuel and DraftKings screen recording, plus one missed Dec 21 loss. Dec 23 (night): added Dec 23 from his FanDuel and DraftKings screen recording (no Fanatics bets), plus one missed Dec 22 loss. Rules: a cash-out paying more than the wager is a win; dedupe on date+book+selection; date = day placed. Dec 27: added Dec 25 and 26 from his three-book screen recording (18 settled, 1 open). Dec 27 (6:18 PM): added 4 settled Dec 27 bets from his mid-day screen recording; the rest of Dec 27 is still open. Dec 27 (7:20 PM): added Nailor from the box score, provisional stake and odds; correct it from his next recording instead of adding it again.",
  "updated": "2026-12-27",
  "bets": [
   {
@@ -4086,6 +4086,22 @@
    "detail": "Lost",
    "source": "screen recording Dec 27 (6:18 PM)",
    "notes": "Placed 10:32 AM ET"
+  },
+  {
+   "date": "2026-12-27",
+   "book": "FanDuel",
+   "sport": "NFL",
+   "matchup": "TEN Titans @ LV Raiders",
+   "type": "Player props",
+   "selection": "Jalen Nailor Under 15.5 Receiving Yards",
+   "odds": 111.0,
+   "boost": "25% Profit Boost from -113",
+   "wager": 25.0,
+   "net": 27.65,
+   "result": "W",
+   "detail": "Won (5 receiving yards)",
+   "source": "box score Dec 27; stake and odds assumed from the app",
+   "notes": "PROVISIONAL: replace stake, odds and net from his next recording"
   }
  ]
 }
