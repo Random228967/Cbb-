@@ -1,6 +1,6 @@
 {
  "schema": "boost_v1",
- "updated_at": "2026-12-28T00:56:51.440Z",
+ "updated_at": "2026-12-28T01:08:04.003Z",
  "ok": true,
  "stat": {
   "NCAAB": {
@@ -9,36 +9,24 @@
    "matched": 0
   },
   "NBA": {
-   "us": 8,
+   "us": 7,
    "pinnacle": 4,
-   "matched": 4
+   "matched": 3
   },
   "NHL": {
-   "us": 8,
+   "us": 7,
    "pinnacle": 7,
-   "matched": 7
+   "matched": 6
   },
   "NFL": {
    "us": 2,
-   "pinnacle": 3,
+   "pinnacle": 4,
    "matched": 2
   }
  },
  "books": {
   "draftkings": {
    "games": [
-    {
-     "kind": "game",
-     "lg": "NFL",
-     "pick": "Jacksonville Jaguars to win",
-     "game": "Jacksonville Jaguars @ Dallas Cowboys",
-     "start": "2026-12-28T01:20:00.000Z",
-     "p": 0.6099,
-     "ok_to": -174,
-     "book": "draftkings",
-     "price": -163,
-     "ev": -0.0159
-    },
     {
      "kind": "game",
      "lg": "NHL",
@@ -113,15 +101,6 @@
    "any": [
     {
      "kind": "game",
-     "lg": "NFL",
-     "pick": "Jacksonville Jaguars to win",
-     "game": "Jacksonville Jaguars @ Dallas Cowboys",
-     "start": "2026-12-28T01:20:00.000Z",
-     "p": 0.6099,
-     "ok_to": -174
-    },
-    {
-     "kind": "game",
      "lg": "NHL",
      "pick": "Carolina Hurricanes to win",
      "game": "Tampa Bay Lightning @ Carolina Hurricanes",
@@ -137,6 +116,15 @@
      "start": "2026-12-29T00:00:00.000Z",
      "p": 0.6114,
      "ok_to": -175
+    },
+    {
+     "kind": "game",
+     "lg": "NHL",
+     "pick": "Minnesota Wild to win",
+     "game": "Vegas Golden Knights @ Minnesota Wild",
+     "start": "2026-12-28T19:00:00.000Z",
+     "p": 0.5668,
+     "ok_to": -144
     }
    ]
   }
