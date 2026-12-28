@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T22:54:03.465Z",
+ "updated_at": "2026-12-28T00:19:26.275Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4908,6 +4908,17 @@
    },
    "stake_u": 0.5,
    "stake_usd": 15
+  },
+  "bonus|2026-12-27|fansgp50-1227": {
+   "placed_at": "2026-12-28T00:19:24.891Z",
+   "updated_at": "2026-12-28T00:19:24.891Z",
+   "missing_at": null,
+   "selection": "Jacksonville Jaguars -3.5 + Jaguars-Cowboys Under 59.5 + Jaguars team total Over 20.5 + Brian Thomas Jr. Under 1.5 receptions",
+   "price": "need +400 or longer, +600 boosted",
+   "title": "Fanatics 50% NFL SGP Boost: bet $5 before 8:15 PM",
+   "game": "Jaguars @ Cowboys, 8:20 PM",
+   "stake": "$5",
+   "bonus_id": "fansgp50-1227"
   }
  }
 }
