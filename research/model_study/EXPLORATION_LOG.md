@@ -933,3 +933,11 @@ LIVE CHANGE (Dec 26, user: "Change to 3% limit in the live now"): PRICE_GATE 2% 
 ### Dec 27, 2026 daily run
 No idea tested (contest needs the private repo). Looks added: 0; tally as in RESEARCH_STATE. Descriptions only: NBA openers by book (n=20), Wizards news alert (n=1).
 WATCH ITEM W-N1 (not a test yet): bets alerted with a live edge over 15% vs Pinnacle. So far 1 (Wizards ML +315, gone in 3 min). At 5 cases, report how many could be bet and their true-close CLV; only then decide whether to propose the 25% limit on the live price.
+
+### BP1 "ARE THE BOOSTED PARLAYS WORTH THE RISK?" (Dec 28, his request, open thread 0). Written BEFORE computing. Analysis only, 0 credits.
+a) REAL: real_bets.json rows with a boost, settled W/L only, PROVISIONAL and open rows left out. Parlay = Parlay/SGP/Parlays/multi-leg odds boost. Straight = everything else, tokens such as Early Win shown apart. n, record, units at $30 = 1u and dollars.
+b) THE BOOK'S CUT: for each parlay with leg prices saved, cut = 1 - (base parlay payout / product of the leg payouts). Fair chance needs no-vig legs; where only the book's own leg price is saved, assume 4.5% two-way hold per -110-type leg and say so.
+   Break-even boost for n legs = the profit boost b where p x (1 + b x (D-1) + (D-1)) = 1, with p from the no-vig legs and D the base payout.
+c) SAME TOKEN: rerun t_boost.py (B1, Dec 21) unchanged for 1, 2, 3 legs (cross-game only), same days and books. Report ROI, win rate, SE at 0/25/30/50%. Then simulate 50 and 100 boosts ($25 each) from its bets: average, 5-95%, chance of being down, longest losing run (median).
+d) COST: credits used on boost checks on Dec 27 and stakes over $30.
+VERDICT RULE: 'take' only if expected value > 0 after the cut with a fair chance from other books; 'better straight' if the straight bet with the same token has at least equal expected value or loses < 3% less with a much higher win rate.
