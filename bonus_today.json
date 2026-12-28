@@ -14,22 +14,25 @@
    "order": -9,
    "title": "DraftKings 30% NFL SGP Boost: bet $15 before the 2nd half",
    "stake": "$15",
-   "rule": "One live same-game parlay. Take it only if the slip shows +470 or longer WITH the boost and all three lines still match. Otherwise skip.",
+   "rule": "One live same-game parlay. Take it only if the slip shows +490 or longer WITH the boost and all three lines still match. Otherwise skip.",
    "legs": [
     {
      "text": "Brevyn Spann-Ford Under 2.5 receptions",
-     "price": "-140"
+     "price": "-130",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400401479%232418722020_15L88808Q1849122194Q20"
     },
     {
-     "text": "Brenton Strange Under 2.5 receptions",
-     "price": "-140"
+     "text": "Parker Washington Under 3.5 receptions",
+     "price": "-145",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400401233%232418750188_15L88808Q1704913907Q20"
     },
     {
      "text": "Tyler Goodson Over 31.5 rushing yards",
-     "price": "-120"
+     "price": "-120",
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400401432%232418781957_13L88808Q1-820389576Q20"
     }
    ],
-   "est_odds": "need +470 or longer boosted",
+   "est_odds": "need +490 or longer boosted",
    "win": "about 19%"
   },
   {
