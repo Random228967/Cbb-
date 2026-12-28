@@ -1,1 +1,7182 @@
-DELOCK1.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
+{
+"schema": "line_watch_lines_v1",
+"note": "Sportsbook lines only.",
+"updated_at": "2026-12-28T04:55:00Z",
+"games": {
+"M301835": {
+"lg": "M",
+"t": "2026-12-23T18:00:00.000Z",
+"h": "Wagner Seahawks",
+"a": "N.J.I.T. Highlanders",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+-5.5,
+-113,
+-107
+],
+"cur": [
+-5.5,
+-107,
+-113
+],
+"ch": 32.4,
+"l5": [
+-5.5,
+-113,
+-107
+],
+"n": 4,
+"at": "2026-12-23T17:59:50Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+130.5,
+-109,
+-111
+],
+"cur": [
+131.5,
+-106,
+-114
+],
+"ch": 87.4,
+"l5": [
+130.5,
+-109,
+-111
+],
+"n": 1,
+"at": "2026-12-23T17:59:50Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+-5.5,
+-110,
+-110
+],
+"cur": [
+-5.5,
+-105,
+-115
+],
+"ch": null,
+"l5": [
+-5.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-23T17:59:50Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+130.5,
+-110,
+-110
+],
+"cur": [
+131.5,
+-110,
+-110
+],
+"ch": 83.7,
+"l5": [
+130.5,
+-110,
+-110
+],
+"n": 1,
+"at": "2026-12-23T17:59:50Z"
+}
+}
+}
+},
+"M303170": {
+"lg": "M",
+"t": "2026-12-23T19:00:00.000Z",
+"h": "Robert Morris Colonials",
+"a": "Ohio Bobcats",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+6.5,
+-110,
+-110
+],
+"cur": [
+6.5,
+-111,
+-109
+],
+"ch": null,
+"l5": [
+6.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-23T18:59:50Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+149.5,
+-110,
+-110
+],
+"cur": [
+150.5,
+-107,
+-113
+],
+"ch": 143.7,
+"l5": [
+149.5,
+-110,
+-110
+],
+"n": 1,
+"at": "2026-12-23T18:59:50Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+6.5,
+-110,
+-110
+],
+"cur": [
+7.5,
+-120,
+-102
+],
+"ch": 143.7,
+"l5": [
+6.5,
+-110,
+-110
+],
+"n": 1,
+"at": "2026-12-23T18:59:50Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+149.5,
+-110,
+-110
+],
+"cur": [
+149.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+149.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-23T18:59:50Z"
+}
+}
+}
+},
+"M301330": {
+"lg": "M",
+"t": "2026-12-23T20:00:00.000Z",
+"h": "Connecticut Huskies",
+"a": "Georgetown Hoyas",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+-12.5,
+-115,
+-105
+],
+"cur": [
+-13.5,
+-105,
+-115
+],
+"ch": 32.4,
+"l5": [
+-12.5,
+-115,
+-105
+],
+"n": 1,
+"at": "2026-12-23T19:59:50Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+145.5,
+-115,
+-105
+],
+"cur": [
+144.5,
+-111,
+-109
+],
+"ch": 93.7,
+"l5": [
+145.5,
+-110,
+-110
+],
+"n": 1,
+"at": "2026-12-23T19:59:50Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+-12.5,
+-114,
+-106
+],
+"cur": [
+-12.5,
+-120,
+-102
+],
+"ch": 111.2,
+"l5": [
+-12.5,
+-110,
+-110
+],
+"n": 2,
+"at": "2026-12-23T19:59:50Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+146.5,
+-104,
+-118
+],
+"cur": [
+144.5,
+-102,
+-120
+],
+"ch": 2.5,
+"l5": [
+145.5,
+-110,
+-110
+],
+"n": 2,
+"at": "2026-12-23T19:59:50Z"
+}
+}
+}
+},
+"M298526": {
+"lg": "M",
+"t": "2026-12-23T20:30:00.000Z",
+"h": "New Mexico Lobos",
+"a": "Boise State Broncos",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+-3.5,
+-107,
+-113
+],
+"cur": [
+-3.5,
+-103,
+-118
+],
+"ch": null,
+"l5": [
+-3.5,
+-107,
+-113
+],
+"n": 0,
+"at": "2026-12-23T20:29:50Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+163.5,
+-110,
+-110
+],
+"cur": [
+162.5,
+-107,
+-113
+],
+"ch": 118.7,
+"l5": [
+163.5,
+-110,
+-110
+],
+"n": 1,
+"at": "2026-12-23T20:29:50Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+-3.5,
+-110,
+-110
+],
+"cur": [
+-3.5,
+-105,
+-115
+],
+"ch": null,
+"l5": [
+-3.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-23T20:29:50Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+163.5,
+-110,
+-110
+],
+"cur": [
+162.5,
+-105,
+-115
+],
+"ch": 117.4,
+"l5": [
+163.5,
+-110,
+-110
+],
+"n": 1,
+"at": "2026-12-23T20:29:50Z"
+}
+}
+}
+},
+"M298527": {
+"lg": "M",
+"t": "2026-12-23T23:00:00.000Z",
+"h": "Oregon State Beavers",
+"a": "Santa Clara Broncos",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+-2.5,
+-110,
+-109
+],
+"cur": [
+-2.5,
+-115,
+-105
+],
+"ch": 366.5,
+"l5": [
+-2.5,
+-110,
+-109
+],
+"n": 2,
+"at": "2026-12-23T22:58:51Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+167.5,
+-108,
+-112
+],
+"cur": [
+168.5,
+-111,
+-109
+],
+"ch": 371.5,
+"l5": [
+167.5,
+-108,
+-112
+],
+"n": 1,
+"at": "2026-12-23T22:58:51Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+-2.5,
+-110,
+-110
+],
+"cur": [
+-2.5,
+-120,
+-102
+],
+"ch": null,
+"l5": [
+-2.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-23T22:58:51Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+167.5,
+-115,
+-105
+],
+"cur": [
+168.5,
+-110,
+-110
+],
+"ch": 370.2,
+"l5": [
+167.5,
+-115,
+-105
+],
+"n": 1,
+"at": "2026-12-23T22:58:51Z"
+}
+}
+}
+},
+"M301331": {
+"lg": "M",
+"t": "2026-12-23T23:00:00.000Z",
+"h": "Butler Bulldogs",
+"a": "Marquette Golden Eagles",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+7.5,
+-104,
+-117
+],
+"cur": [
+7.5,
+-110,
+-110
+],
+"ch": 43.7,
+"l5": [
+7.5,
+-104,
+-117
+],
+"n": 2,
+"at": "2026-12-23T22:58:51Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+146.5,
+-110,
+-110
+],
+"cur": [
+145.5,
+-107,
+-113
+],
+"ch": 274.9,
+"l5": [
+146.5,
+-110,
+-110
+],
+"n": 1,
+"at": "2026-12-23T22:58:51Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+7.5,
+-105,
+-115
+],
+"cur": [
+7.5,
+-110,
+-110
+],
+"ch": 48.7,
+"l5": [
+7.5,
+-105,
+-115
+],
+"n": 4,
+"at": "2026-12-23T22:58:51Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+146.5,
+-110,
+-110
+],
+"cur": [
+145.5,
+-110,
+-110
+],
+"ch": 272.4,
+"l5": [
+146.5,
+-110,
+-110
+],
+"n": 1,
+"at": "2026-12-23T22:58:51Z"
+}
+}
+}
+},
+"M298524": {
+"lg": "M",
+"t": "2026-12-24T00:00:00.000Z",
+"h": "Dayton Flyers",
+"a": "Southeastern Louisiana Lions",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+-16.5,
+-115,
+-105
+],
+"cur": [
+-16.5,
+-105,
+-116
+],
+"ch": 32.4,
+"l5": [
+-16.5,
+-115,
+-105
+],
+"n": 4,
+"at": "2026-12-23T23:58:51Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+142.5,
+-113,
+-107
+],
+"cur": [
+142.5,
+-109,
+-111
+],
+"ch": null,
+"l5": [
+142.5,
+-113,
+-107
+],
+"n": 0,
+"at": "2026-12-23T23:58:51Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+-16.5,
+-110,
+-110
+],
+"cur": [
+-16.5,
+-104,
+-118
+],
+"ch": 432.7,
+"l5": [
+-16.5,
+-110,
+-110
+],
+"n": 2,
+"at": "2026-12-23T23:58:51Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+142.5,
+-115,
+-105
+],
+"cur": [
+142.5,
+-115,
+-105
+],
+"ch": null,
+"l5": [
+142.5,
+-115,
+-105
+],
+"n": 0,
+"at": "2026-12-23T23:58:51Z"
+}
+}
+}
+},
+"M299860": {
+"lg": "M",
+"t": "2026-12-24T00:00:00.000Z",
+"h": "Marshall Thundering Herd",
+"a": "West Virginia Tech",
+"bk": {}
+},
+"M298525": {
+"lg": "M",
+"t": "2026-12-24T01:00:00.000Z",
+"h": "Arizona State Sun Devils",
+"a": "Idaho Vandals",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+-21.5,
+-108,
+-112
+],
+"cur": [
+-22.5,
+-109,
+-111
+],
+"ch": 501.5,
+"l5": [
+-21.5,
+-108,
+-112
+],
+"n": 1,
+"at": "2026-12-24T00:58:51Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+145.5,
+-113,
+-107
+],
+"cur": [
+143.5,
+-106,
+-114
+],
+"ch": 461.5,
+"l5": [
+145.5,
+-113,
+-107
+],
+"n": 2,
+"at": "2026-12-24T00:58:51Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+-20.5,
+-118,
+-104
+],
+"cur": [
+-22.5,
+-110,
+-110
+],
+"ch": 49.9,
+"l5": [
+-20.5,
+-118,
+-104
+],
+"n": 2,
+"at": "2026-12-24T00:58:51Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+145.5,
+-110,
+-110
+],
+"cur": [
+143.5,
+-110,
+-110
+],
+"ch": 334.9,
+"l5": [
+145.5,
+-110,
+-110
+],
+"n": 2,
+"at": "2026-12-24T00:58:51Z"
+}
+}
+}
+},
+"M301332": {
+"lg": "M",
+"t": "2026-12-24T01:00:00.000Z",
+"h": "Seton Hall Pirates",
+"a": "St. John's Red Storm",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+7.5,
+-110,
+-110
+],
+"cur": [
+8.5,
+-119,
+-101
+],
+"ch": 464.0,
+"l5": [
+7.5,
+-110,
+-110
+],
+"n": 1,
+"at": "2026-12-24T00:58:51Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+141.5,
+-109,
+-111
+],
+"cur": [
+139.5,
+-113,
+-107
+],
+"ch": 77.4,
+"l5": [
+141.5,
+-109,
+-111
+],
+"n": 2,
+"at": "2026-12-24T00:58:51Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+7.5,
+-115,
+-105
+],
+"cur": [
+7.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+7.5,
+-115,
+-105
+],
+"n": 0,
+"at": "2026-12-24T00:58:51Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:39Z",
+"caught": false,
+"first": [
+141.5,
+-110,
+-110
+],
+"cur": [
+140.5,
+-115,
+-105
+],
+"ch": 78.7,
+"l5": [
+141.5,
+-110,
+-110
+],
+"n": 3,
+"at": "2026-12-24T00:58:51Z"
+}
+}
+}
+},
+"W305915": {
+"lg": "W",
+"t": "2026-12-23T17:00:00.000Z",
+"h": "Georgetown Hoyas",
+"a": "Providence Friars",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+-10.5,
+-110,
+-110
+],
+"cur": [
+-10.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+-10.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-23T16:37:24Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+123.5,
+-110,
+-110
+],
+"cur": [
+123.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+123.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-23T16:37:24Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+-10.5,
+-110,
+-110
+],
+"cur": [
+-10.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+-10.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-23T16:37:24Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+123.5,
+-110,
+-110
+],
+"cur": [
+123.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+123.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-23T16:37:24Z"
+}
+}
+}
+},
+"W305916": {
+"lg": "W",
+"t": "2026-12-23T17:00:00.000Z",
+"h": "High Point Panthers",
+"a": "Norfolk State Spartans",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+-16.5,
+-112,
+-108
+],
+"cur": [
+-16.5,
+-112,
+-108
+],
+"ch": null,
+"l5": [
+-16.5,
+-112,
+-108
+],
+"n": 0,
+"at": "2026-12-23T16:37:24Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+125.5,
+-110,
+-110
+],
+"cur": [
+125.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+125.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-23T16:37:24Z"
+}
+},
+"fanduel": {
+"t": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+125.5,
+-110,
+-110
+],
+"cur": [
+125.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+125.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-23T16:37:24Z"
+}
+}
+}
+},
+"W305917": {
+"lg": "W",
+"t": "2026-12-23T17:00:00.000Z",
+"h": "Seton Hall Pirates",
+"a": "Xavier Musketeers",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+-9.5,
+-110,
+-110
+],
+"cur": [
+-9.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+-9.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-23T16:37:24Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+126.5,
+-110,
+-110
+],
+"cur": [
+126.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+126.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-23T16:37:24Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+-9.5,
+-110,
+-110
+],
+"cur": [
+-9.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+-9.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-23T16:37:24Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+126.5,
+-110,
+-110
+],
+"cur": [
+126.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+126.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-23T16:37:24Z"
+}
+}
+}
+},
+"W305918": {
+"lg": "W",
+"t": "2026-12-23T18:00:00.000Z",
+"h": "SMU Mustangs",
+"a": "Incarnate Word Cardinals",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+-15.5,
+-115,
+-105
+],
+"cur": [
+-15.5,
+-115,
+-105
+],
+"ch": null,
+"l5": [
+-15.5,
+-115,
+-105
+],
+"n": 0,
+"at": "2026-12-23T17:59:52Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+127.5,
+-112,
+-108
+],
+"cur": [
+127.5,
+-112,
+-108
+],
+"ch": null,
+"l5": [
+127.5,
+-112,
+-108
+],
+"n": 0,
+"at": "2026-12-23T17:59:52Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+-15.5,
+-110,
+-110
+],
+"cur": [
+-15.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+-15.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-23T17:59:52Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+127.5,
+-114,
+-106
+],
+"cur": [
+127.5,
+-114,
+-106
+],
+"ch": null,
+"l5": [
+127.5,
+-114,
+-106
+],
+"n": 0,
+"at": "2026-12-23T17:59:52Z"
+}
+}
+}
+},
+"W305919": {
+"lg": "W",
+"t": "2026-12-23T18:00:00.000Z",
+"h": "Villanova Wildcats",
+"a": "UConn Huskies",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+23.5,
+-108,
+-112
+],
+"cur": [
+23.5,
+-108,
+-112
+],
+"ch": null,
+"l5": [
+23.5,
+-108,
+-112
+],
+"n": 0,
+"at": "2026-12-23T17:59:52Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+138.5,
+-112,
+-108
+],
+"cur": [
+138.5,
+-112,
+-108
+],
+"ch": null,
+"l5": [
+138.5,
+-112,
+-108
+],
+"n": 0,
+"at": "2026-12-23T17:59:52Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+24.5,
+-108,
+-112
+],
+"cur": [
+24.5,
+-108,
+-112
+],
+"ch": null,
+"l5": [
+24.5,
+-108,
+-112
+],
+"n": 0,
+"at": "2026-12-23T17:59:52Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+138.5,
+-110,
+-110
+],
+"cur": [
+138.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+138.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-23T17:59:52Z"
+}
+}
+}
+},
+"W305920": {
+"lg": "W",
+"t": "2026-12-23T18:00:00.000Z",
+"h": "Loyola Chicago Ramblers",
+"a": "Colorado State Rams",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+10.5,
+-108,
+-112
+],
+"cur": [
+10.5,
+-108,
+-112
+],
+"ch": null,
+"l5": [
+10.5,
+-108,
+-112
+],
+"n": 0,
+"at": "2026-12-23T17:59:52Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+128.5,
+-108,
+-112
+],
+"cur": [
+128.5,
+-108,
+-112
+],
+"ch": null,
+"l5": [
+128.5,
+-108,
+-112
+],
+"n": 0,
+"at": "2026-12-23T17:59:52Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+10.5,
+-110,
+-110
+],
+"cur": [
+10.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+10.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-23T17:59:52Z"
+},
+"t": {
+"t0": "2026-12-23T16:28:40Z",
+"caught": false,
+"first": [
+128.5,
+-110,
+-110
+],
+"cur": [
+128.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+128.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-23T17:59:52Z"
+}
+}
+}
+},
+"B295624": {
+"lg": "B",
+"t": "2026-12-24T00:00:00.000Z",
+"h": "Washington Wizards",
+"a": "Cleveland Cavaliers",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+9.5,
+-116,
+-104
+],
+"cur": [
+10.5,
+-110,
+-110
+],
+"ch": 33.7,
+"l5": [
+9.5,
+-116,
+-104
+],
+"n": 2,
+"at": "2026-12-23T23:58:52Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+225.5,
+-115,
+-106
+],
+"cur": [
+226.5,
+-110,
+-110
+],
+"ch": 28.8,
+"l5": [
+225.5,
+-115,
+-106
+],
+"n": 1,
+"at": "2026-12-23T23:58:52Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+8.5,
+-106,
+-114
+],
+"cur": [
+10.5,
+-112,
+-108
+],
+"ch": 33.7,
+"l5": [
+8.5,
+-106,
+-114
+],
+"n": 1,
+"at": "2026-12-23T23:58:52Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+225.5,
+-112,
+-108
+],
+"cur": [
+225.5,
+-114,
+-106
+],
+"ch": null,
+"l5": [
+225.5,
+-112,
+-108
+],
+"n": 0,
+"at": "2026-12-23T23:58:52Z"
+}
+}
+}
+},
+"B295625": {
+"lg": "B",
+"t": "2026-12-24T00:00:00.000Z",
+"h": "Orlando Magic",
+"a": "Charlotte Hornets",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+-3.5,
+-117,
+-104
+],
+"cur": [
+-3.5,
+-117,
+-104
+],
+"ch": null,
+"l5": [
+-3.5,
+-117,
+-104
+],
+"n": 0,
+"at": "2026-12-23T23:58:52Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+209.5,
+-105,
+-115
+],
+"cur": [
+208.5,
+-110,
+-110
+],
+"ch": 70.0,
+"l5": [
+209.5,
+-105,
+-115
+],
+"n": 1,
+"at": "2026-12-23T23:58:52Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+-3.5,
+-114,
+-106
+],
+"cur": [
+-3.5,
+-115,
+-105
+],
+"ch": null,
+"l5": [
+-3.5,
+-114,
+-106
+],
+"n": 0,
+"at": "2026-12-23T23:58:52Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+208.5,
+-112,
+-108
+],
+"cur": [
+208.5,
+-112,
+-108
+],
+"ch": null,
+"l5": [
+208.5,
+-112,
+-108
+],
+"n": 0,
+"at": "2026-12-23T23:58:52Z"
+}
+}
+}
+},
+"B295626": {
+"lg": "B",
+"t": "2026-12-24T00:00:00.000Z",
+"h": "Atlanta Hawks",
+"a": "Detroit Pistons",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+-2.5,
+-105,
+-115
+],
+"cur": [
+-2.5,
+-109,
+-111
+],
+"ch": null,
+"l5": [
+-2.5,
+-105,
+-115
+],
+"n": 0,
+"at": "2026-12-23T23:58:52Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+219.5,
+-107,
+-113
+],
+"cur": [
+219.5,
+-107,
+-113
+],
+"ch": null,
+"l5": [
+219.5,
+-107,
+-113
+],
+"n": 0,
+"at": "2026-12-23T23:58:52Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+-2.5,
+-106,
+-114
+],
+"cur": [
+-2.5,
+-114,
+-106
+],
+"ch": null,
+"l5": [
+-2.5,
+-106,
+-114
+],
+"n": 0,
+"at": "2026-12-23T23:58:52Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+219.5,
+-106,
+-114
+],
+"cur": [
+219.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+219.5,
+-106,
+-114
+],
+"n": 0,
+"at": "2026-12-23T23:58:52Z"
+}
+}
+}
+},
+"B295627": {
+"lg": "B",
+"t": "2026-12-24T00:30:00.000Z",
+"h": "New York Knicks",
+"a": "Utah Jazz",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+-6.5,
+-104,
+-116
+],
+"cur": [
+-8.5,
+-108,
+-112
+],
+"ch": 23.8,
+"l5": [
+-6.5,
+-104,
+-116
+],
+"n": 1,
+"at": "2026-12-24T00:28:53Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+224.5,
+-110,
+-110
+],
+"cur": [
+226.5,
+-112,
+-108
+],
+"ch": 25.0,
+"l5": [
+224.5,
+-110,
+-110
+],
+"n": 1,
+"at": "2026-12-24T00:28:53Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+-6.5,
+-108,
+-112
+],
+"cur": [
+-8.5,
+-106,
+-114
+],
+"ch": 15.0,
+"l5": [
+-6.5,
+-108,
+-112
+],
+"n": 2,
+"at": "2026-12-24T00:28:53Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+223.5,
+-112,
+-108
+],
+"cur": [
+226.5,
+-115,
+-105
+],
+"ch": 15.0,
+"l5": [
+223.5,
+-112,
+-108
+],
+"n": 2,
+"at": "2026-12-24T00:28:53Z"
+}
+}
+}
+},
+"B295628": {
+"lg": "B",
+"t": "2026-12-24T00:30:00.000Z",
+"h": "Boston Celtics",
+"a": "Portland Trail Blazers",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+-10.5,
+-104,
+-116
+],
+"cur": [
+-10.5,
+-108,
+-112
+],
+"ch": null,
+"l5": [
+-10.5,
+-104,
+-116
+],
+"n": 0,
+"at": "2026-12-24T00:28:53Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+215.5,
+-114,
+-106
+],
+"cur": [
+216.5,
+-108,
+-112
+],
+"ch": 85.0,
+"l5": [
+215.5,
+-114,
+-106
+],
+"n": 1,
+"at": "2026-12-24T00:28:53Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+-9.5,
+-115,
+-105
+],
+"cur": [
+-10.5,
+-106,
+-114
+],
+"ch": 45.0,
+"l5": [
+-9.5,
+-115,
+-105
+],
+"n": 1,
+"at": "2026-12-24T00:28:53Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+216.5,
+-114,
+-106
+],
+"cur": [
+216.5,
+-114,
+-106
+],
+"ch": null,
+"l5": [
+216.5,
+-114,
+-106
+],
+"n": 0,
+"at": "2026-12-24T00:28:53Z"
+}
+}
+}
+},
+"B295629": {
+"lg": "B",
+"t": "2026-12-24T00:30:00.000Z",
+"h": "Philadelphia 76ers",
+"a": "Houston Rockets",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+5.5,
+-108,
+-112
+],
+"cur": [
+6.5,
+-113,
+-107
+],
+"ch": 100.0,
+"l5": [
+5.5,
+-108,
+-112
+],
+"n": 1,
+"at": "2026-12-24T00:28:53Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+224.5,
+-114,
+-106
+],
+"cur": [
+224.5,
+-108,
+-112
+],
+"ch": 47.5,
+"l5": [
+224.5,
+-114,
+-106
+],
+"n": 2,
+"at": "2026-12-24T00:28:53Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+5.5,
+-108,
+-112
+],
+"cur": [
+6.5,
+-110,
+-110
+],
+"ch": 106.2,
+"l5": [
+5.5,
+-108,
+-112
+],
+"n": 1,
+"at": "2026-12-24T00:28:53Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+225.5,
+-115,
+-105
+],
+"cur": [
+225.5,
+-105,
+-115
+],
+"ch": 41.3,
+"l5": [
+225.5,
+-112,
+-108
+],
+"n": 2,
+"at": "2026-12-24T00:28:53Z"
+}
+}
+}
+},
+"B295630": {
+"lg": "B",
+"t": "2026-12-24T00:30:00.000Z",
+"h": "Brooklyn Nets",
+"a": "San Antonio Spurs",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+11.5,
+-113,
+-107
+],
+"cur": [
+11.5,
+-113,
+-107
+],
+"ch": null,
+"l5": [
+11.5,
+-113,
+-107
+],
+"n": 0,
+"at": "2026-12-24T00:28:53Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+215.5,
+-109,
+-111
+],
+"cur": [
+216.5,
+-110,
+-110
+],
+"ch": 45.0,
+"l5": [
+215.5,
+-109,
+-111
+],
+"n": 1,
+"at": "2026-12-24T00:28:53Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+11.5,
+-114,
+-106
+],
+"cur": [
+11.5,
+-118,
+-104
+],
+"ch": null,
+"l5": [
+11.5,
+-114,
+-106
+],
+"n": 0,
+"at": "2026-12-24T00:28:53Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+215.5,
+-110,
+-110
+],
+"cur": [
+215.5,
+-118,
+-104
+],
+"ch": null,
+"l5": [
+215.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-24T00:28:53Z"
+}
+}
+}
+},
+"B295631": {
+"lg": "B",
+"t": "2026-12-24T00:30:00.000Z",
+"h": "Miami Heat",
+"a": "Chicago Bulls",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+-8.5,
+-115,
+-105
+],
+"cur": [
+-8.5,
+-115,
+-105
+],
+"ch": null,
+"l5": [
+-8.5,
+-115,
+-105
+],
+"n": 0,
+"at": "2026-12-24T00:28:53Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+235.5,
+-114,
+-106
+],
+"cur": [
+236.5,
+-108,
+-112
+],
+"ch": 28.8,
+"l5": [
+235.5,
+-114,
+-106
+],
+"n": 5,
+"at": "2026-12-24T00:28:53Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+-8.5,
+-114,
+-106
+],
+"cur": [
+-8.5,
+-115,
+-105
+],
+"ch": null,
+"l5": [
+-8.5,
+-114,
+-106
+],
+"n": 0,
+"at": "2026-12-24T00:28:53Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+236.5,
+-110,
+-110
+],
+"cur": [
+236.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+236.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-24T00:28:53Z"
+}
+}
+}
+},
+"B295632": {
+"lg": "B",
+"t": "2026-12-24T01:00:00.000Z",
+"h": "Memphis Grizzlies",
+"a": "Toronto Raptors",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+-6.5,
+-112,
+-108
+],
+"cur": [
+-6.5,
+-105,
+-115
+],
+"ch": null,
+"l5": [
+-6.5,
+-112,
+-108
+],
+"n": 0,
+"at": "2026-12-24T00:58:53Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+218.5,
+-108,
+-112
+],
+"cur": [
+218.5,
+-108,
+-112
+],
+"ch": null,
+"l5": [
+218.5,
+-108,
+-112
+],
+"n": 0,
+"at": "2026-12-24T00:58:53Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+-6.5,
+-115,
+-105
+],
+"cur": [
+-6.5,
+-108,
+-112
+],
+"ch": 107.5,
+"l5": [
+-6.5,
+-115,
+-105
+],
+"n": 2,
+"at": "2026-12-24T00:58:53Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+218.5,
+-105,
+-115
+],
+"cur": [
+218.5,
+-114,
+-106
+],
+"ch": null,
+"l5": [
+218.5,
+-105,
+-115
+],
+"n": 0,
+"at": "2026-12-24T00:58:53Z"
+}
+}
+}
+},
+"B295633": {
+"lg": "B",
+"t": "2026-12-24T01:00:00.000Z",
+"h": "Milwaukee Bucks",
+"a": "Minnesota Timberwolves",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+11.5,
+-110,
+-110
+],
+"cur": [
+11.5,
+-108,
+-112
+],
+"ch": null,
+"l5": [
+11.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-24T00:58:53Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+227.5,
+-105,
+-115
+],
+"cur": [
+227.5,
+-105,
+-115
+],
+"ch": 23.8,
+"l5": [
+227.5,
+-105,
+-115
+],
+"n": 4,
+"at": "2026-12-24T00:58:53Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+11.5,
+-114,
+-106
+],
+"cur": [
+11.5,
+-108,
+-112
+],
+"ch": null,
+"l5": [
+11.5,
+-114,
+-106
+],
+"n": 0,
+"at": "2026-12-24T00:58:53Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+227.5,
+-110,
+-110
+],
+"cur": [
+227.5,
+-115,
+-105
+],
+"ch": 55.0,
+"l5": [
+227.5,
+-110,
+-110
+],
+"n": 4,
+"at": "2026-12-24T00:58:53Z"
+}
+}
+}
+},
+"B295634": {
+"lg": "B",
+"t": "2026-12-24T01:00:00.000Z",
+"h": "New Orleans Pelicans",
+"a": "Oklahoma City Thunder",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+2.5,
+-111,
+-108
+],
+"cur": [
+2.5,
+-111,
+-108
+],
+"ch": null,
+"l5": [
+2.5,
+-111,
+-108
+],
+"n": 0,
+"at": "2026-12-24T00:58:53Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+226.5,
+-106,
+-114
+],
+"cur": [
+226.5,
+-106,
+-114
+],
+"ch": null,
+"l5": [
+226.5,
+-106,
+-114
+],
+"n": 0,
+"at": "2026-12-24T00:58:53Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+2.5,
+-114,
+-106
+],
+"cur": [
+2.5,
+-114,
+-106
+],
+"ch": null,
+"l5": [
+2.5,
+-114,
+-106
+],
+"n": 0,
+"at": "2026-12-24T00:58:53Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+226.5,
+-105,
+-115
+],
+"cur": [
+226.5,
+-106,
+-114
+],
+"ch": null,
+"l5": [
+226.5,
+-105,
+-115
+],
+"n": 0,
+"at": "2026-12-24T00:58:53Z"
+}
+}
+}
+},
+"B295635": {
+"lg": "B",
+"t": "2026-12-24T02:00:00.000Z",
+"h": "Phoenix Suns",
+"a": "Indiana Pacers",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+-1.5,
+-113,
+-107
+],
+"cur": [
+-2.5,
+-104,
+-117
+],
+"ch": 192.5,
+"l5": [
+-1.5,
+-113,
+-107
+],
+"n": 1,
+"at": "2026-12-24T01:58:53Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+223.5,
+-108,
+-112
+],
+"cur": [
+223.5,
+-111,
+-109
+],
+"ch": 42.5,
+"l5": [
+223.5,
+-108,
+-112
+],
+"n": 4,
+"at": "2026-12-24T01:58:53Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+-2.5,
+-104,
+-118
+],
+"cur": [
+-2.5,
+-106,
+-114
+],
+"ch": 137.5,
+"l5": [
+-2.5,
+-104,
+-118
+],
+"n": 2,
+"at": "2026-12-24T01:58:53Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+223.5,
+-112,
+-108
+],
+"cur": [
+224.5,
+-106,
+-114
+],
+"ch": 91.3,
+"l5": [
+223.5,
+-112,
+-108
+],
+"n": 1,
+"at": "2026-12-24T01:58:53Z"
+}
+}
+}
+},
+"B295636": {
+"lg": "B",
+"t": "2026-12-24T03:00:00.000Z",
+"h": "Los Angeles Lakers",
+"a": "Denver Nuggets",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+-3.5,
+-111,
+-109
+],
+"cur": [
+-3.5,
+-103,
+-118
+],
+"ch": 215.0,
+"l5": [
+-3.5,
+-111,
+-109
+],
+"n": 2,
+"at": "2026-12-24T02:58:52Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+234.5,
+-108,
+-112
+],
+"cur": [
+232.5,
+-110,
+-110
+],
+"ch": 10.0,
+"l5": [
+234.5,
+-108,
+-112
+],
+"n": 2,
+"at": "2026-12-24T02:58:52Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+-3.5,
+-110,
+-110
+],
+"cur": [
+-3.5,
+-106,
+-114
+],
+"ch": null,
+"l5": [
+-3.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-24T02:58:52Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+234.5,
+-108,
+-112
+],
+"cur": [
+232.5,
+-110,
+-110
+],
+"ch": 51.3,
+"l5": [
+234.5,
+-108,
+-112
+],
+"n": 2,
+"at": "2026-12-24T02:58:52Z"
+}
+}
+}
+},
+"B295637": {
+"lg": "B",
+"t": "2026-12-24T03:00:00.000Z",
+"h": "Sacramento Kings",
+"a": "Dallas Mavericks",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+6.5,
+-103,
+-118
+],
+"cur": [
+7.5,
+-116,
+-105
+],
+"ch": 28.8,
+"l5": [
+6.5,
+-103,
+-118
+],
+"n": 3,
+"at": "2026-12-24T02:58:52Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+227.5,
+-110,
+-110
+],
+"cur": [
+228.5,
+-105,
+-115
+],
+"ch": 102.5,
+"l5": [
+227.5,
+-110,
+-110
+],
+"n": 3,
+"at": "2026-12-24T02:58:52Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+7.5,
+-120,
+-102
+],
+"cur": [
+7.5,
+-115,
+-105
+],
+"ch": null,
+"l5": [
+7.5,
+-120,
+-102
+],
+"n": 0,
+"at": "2026-12-24T02:58:52Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+227.5,
+-110,
+-110
+],
+"cur": [
+226.5,
+-115,
+-105
+],
+"ch": 222.5,
+"l5": [
+227.5,
+-110,
+-110
+],
+"n": 1,
+"at": "2026-12-24T02:58:52Z"
+}
+}
+}
+},
+"B295638": {
+"lg": "B",
+"t": "2026-12-24T03:30:00.000Z",
+"h": "Los Angeles Clippers",
+"a": "Golden State Warriors",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+4.5,
+-113,
+-107
+],
+"cur": [
+5.5,
+-105,
+-115
+],
+"ch": 261.3,
+"l5": [
+4.5,
+-113,
+-107
+],
+"n": 3,
+"at": "2026-12-24T03:28:52Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+228.5,
+-114,
+-106
+],
+"cur": [
+229.5,
+-106,
+-115
+],
+"ch": 226.3,
+"l5": [
+228.5,
+-114,
+-106
+],
+"n": 5,
+"at": "2026-12-24T03:28:52Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+4.5,
+-110,
+-110
+],
+"cur": [
+5.5,
+-110,
+-110
+],
+"ch": 237.5,
+"l5": [
+4.5,
+-110,
+-110
+],
+"n": 3,
+"at": "2026-12-24T03:28:52Z"
+},
+"t": {
+"t0": "2026-12-23T22:30:08Z",
+"caught": false,
+"first": [
+228.5,
+-114,
+-106
+],
+"cur": [
+229.5,
+-110,
+-110
+],
+"ch": 222.5,
+"l5": [
+228.5,
+-114,
+-106
+],
+"n": 3,
+"at": "2026-12-24T03:28:52Z"
+}
+}
+}
+},
+"B295145": {
+"lg": "B",
+"t": "2026-12-25T17:00:00.000Z",
+"h": "New York Knicks",
+"a": "San Antonio Spurs",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-24T11:49:40Z",
+"caught": false,
+"first": [
+4.5,
+-113,
+-107
+],
+"cur": [
+4.5,
+-109,
+-111
+],
+"ch": 526.5,
+"l5": [
+4.5,
+-113,
+-107
+],
+"n": 2,
+"at": "2026-12-25T16:59:13Z"
+},
+"t": {
+"t0": "2026-12-24T11:49:40Z",
+"caught": false,
+"first": [
+214.5,
+-110,
+-110
+],
+"cur": [
+211.5,
+-113,
+-107
+],
+"ch": 376.5,
+"l5": [
+214.5,
+-110,
+-110
+],
+"n": 11,
+"at": "2026-12-25T16:59:13Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-24T11:49:40Z",
+"caught": false,
+"first": [
+4.5,
+-114,
+-106
+],
+"cur": [
+4.5,
+-110,
+-110
+],
+"ch": 1433.3,
+"l5": [
+4.5,
+-114,
+-106
+],
+"n": 2,
+"at": "2026-12-25T16:59:13Z"
+},
+"t": {
+"t0": "2026-12-24T11:49:40Z",
+"caught": false,
+"first": [
+214.5,
+-110,
+-110
+],
+"cur": [
+212.5,
+-104,
+-118
+],
+"ch": 1433.3,
+"l5": [
+214.5,
+-110,
+-110
+],
+"n": 2,
+"at": "2026-12-25T16:59:13Z"
+}
+}
+}
+},
+"B295146": {
+"lg": "B",
+"t": "2026-12-25T19:30:00.000Z",
+"h": "Boston Celtics",
+"a": "Miami Heat",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-24T11:49:40Z",
+"caught": false,
+"first": [
+-6.5,
+-112,
+-108
+],
+"cur": [
+-6.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+-6.5,
+-112,
+-108
+],
+"n": 0,
+"at": "2026-12-25T19:29:25Z"
+},
+"t": {
+"t0": "2026-12-24T11:49:40Z",
+"caught": false,
+"first": [
+227.5,
+-110,
+-110
+],
+"cur": [
+226.5,
+-105,
+-115
+],
+"ch": 394.0,
+"l5": [
+227.5,
+-110,
+-110
+],
+"n": 3,
+"at": "2026-12-25T19:29:25Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-24T11:49:40Z",
+"caught": false,
+"first": [
+-6.5,
+-110,
+-110
+],
+"cur": [
+-6.5,
+-108,
+-112
+],
+"ch": null,
+"l5": [
+-6.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-25T19:29:25Z"
+},
+"t": {
+"t0": "2026-12-24T11:49:40Z",
+"caught": false,
+"first": [
+227.5,
+-112,
+-108
+],
+"cur": [
+227.5,
+-105,
+-115
+],
+"ch": null,
+"l5": [
+227.5,
+-112,
+-108
+],
+"n": 0,
+"at": "2026-12-25T19:29:25Z"
+}
+}
+}
+},
+"B295147": {
+"lg": "B",
+"t": "2026-12-25T22:00:00.000Z",
+"h": "Los Angeles Lakers",
+"a": "Philadelphia 76ers",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-24T11:49:40Z",
+"caught": false,
+"first": [
+-3.5,
+-113,
+-107
+],
+"cur": [
+-2.5,
+-107,
+-113
+],
+"ch": 801.7,
+"l5": [
+-3.5,
+-113,
+-107
+],
+"n": 4,
+"at": "2026-12-25T21:59:25Z"
+},
+"t": {
+"t0": "2026-12-24T11:49:40Z",
+"caught": false,
+"first": [
+223.5,
+-109,
+-111
+],
+"cur": [
+217.5,
+-115,
+-105
+],
+"ch": 283.8,
+"l5": [
+223.5,
+-109,
+-111
+],
+"n": 7,
+"at": "2026-12-25T21:59:25Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-24T11:49:40Z",
+"caught": false,
+"first": [
+-3.5,
+-112,
+-108
+],
+"cur": [
+-1.5,
+-115,
+-105
+],
+"ch": 804.2,
+"l5": [
+-3.5,
+-112,
+-108
+],
+"n": 3,
+"at": "2026-12-25T21:59:25Z"
+},
+"t": {
+"t0": "2026-12-24T11:49:40Z",
+"caught": false,
+"first": [
+223.5,
+-106,
+-114
+],
+"cur": [
+219.5,
+-105,
+-115
+],
+"ch": 275.0,
+"l5": [
+223.5,
+-106,
+-114
+],
+"n": 6,
+"at": "2026-12-25T21:59:25Z"
+}
+}
+}
+},
+"B295148": {
+"lg": "B",
+"t": "2026-12-26T01:00:00.000Z",
+"h": "Minnesota Timberwolves",
+"a": "Oklahoma City Thunder",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-24T11:49:40Z",
+"caught": false,
+"first": [
+-5.5,
+-107,
+-113
+],
+"cur": [
+-3.5,
+-114,
+-106
+],
+"ch": 1573.3,
+"l5": [
+-5.5,
+-107,
+-113
+],
+"n": 2,
+"at": "2026-12-26T00:59:39Z"
+},
+"t": {
+"t0": "2026-12-24T11:49:40Z",
+"caught": false,
+"first": [
+225.5,
+-111,
+-109
+],
+"cur": [
+223.5,
+-112,
+-108
+],
+"ch": 585.3,
+"l5": [
+225.5,
+-111,
+-109
+],
+"n": 4,
+"at": "2026-12-26T00:59:39Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-24T11:49:40Z",
+"caught": false,
+"first": [
+-5.5,
+-105,
+-115
+],
+"cur": [
+-4.5,
+-106,
+-114
+],
+"ch": 615.3,
+"l5": [
+-5.5,
+-105,
+-115
+],
+"n": 3,
+"at": "2026-12-26T00:59:39Z"
+},
+"t": {
+"t0": "2026-12-24T11:49:40Z",
+"caught": false,
+"first": [
+225.5,
+-115,
+-105
+],
+"cur": [
+223.5,
+-106,
+-114
+],
+"ch": 615.3,
+"l5": [
+225.5,
+-115,
+-105
+],
+"n": 4,
+"at": "2026-12-26T00:59:39Z"
+}
+}
+}
+},
+"B295149": {
+"lg": "B",
+"t": "2026-12-26T03:30:00.000Z",
+"h": "Golden State Warriors",
+"a": "Denver Nuggets",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-24T11:49:40Z",
+"caught": false,
+"first": [
+2.5,
+-107,
+-113
+],
+"cur": [
+3.5,
+-110,
+-110
+],
+"ch": 691.8,
+"l5": [
+2.5,
+-107,
+-113
+],
+"n": 3,
+"at": "2026-12-26T03:29:41Z"
+},
+"t": {
+"t0": "2026-12-24T11:49:40Z",
+"caught": false,
+"first": [
+235.5,
+-112,
+-108
+],
+"cur": [
+235.5,
+-113,
+-107
+],
+"ch": 691.8,
+"l5": [
+235.5,
+-112,
+-108
+],
+"n": 17,
+"at": "2026-12-26T03:29:41Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-24T11:49:40Z",
+"caught": false,
+"first": [
+2.5,
+-105,
+-115
+],
+"cur": [
+3.5,
+-110,
+-110
+],
+"ch": 211.3,
+"l5": [
+2.5,
+-105,
+-115
+],
+"n": 5,
+"at": "2026-12-26T03:29:41Z"
+},
+"t": {
+"t0": "2026-12-24T11:49:40Z",
+"caught": false,
+"first": [
+235.5,
+-114,
+-106
+],
+"cur": [
+236.5,
+-110,
+-110
+],
+"ch": 775.5,
+"l5": [
+235.5,
+-114,
+-106
+],
+"n": 3,
+"at": "2026-12-26T03:29:41Z"
+}
+}
+}
+},
+"B295639": {
+"lg": "B",
+"t": "2026-12-26T18:00:00.000Z",
+"h": "Washington Wizards",
+"a": "Portland Trail Blazers",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-26T02:05:55Z",
+"caught": true,
+"first": [
+5.5,
+-114,
+-106
+],
+"cur": [
+7.5,
+-106,
+-115
+],
+"ch": 734.2,
+"l5": [
+5.5,
+-114,
+-106
+],
+"n": 7,
+"at": "2026-12-26T17:59:21Z"
+},
+"t": {
+"t0": "2026-12-26T02:05:55Z",
+"caught": true,
+"first": [
+223.5,
+-110,
+-110
+],
+"cur": [
+221.5,
+-114,
+-106
+],
+"ch": 700.4,
+"l5": [
+223.5,
+-110,
+-110
+],
+"n": 14,
+"at": "2026-12-26T17:59:21Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-26T02:40:54Z",
+"caught": true,
+"first": [
+6.5,
+-114,
+-106
+],
+"cur": [
+7.5,
+-104,
+-118
+],
+"ch": 32.5,
+"l5": [
+6.5,
+-114,
+-106
+],
+"n": 2,
+"at": "2026-12-26T17:59:21Z"
+},
+"t": {
+"t0": "2026-12-26T02:40:54Z",
+"caught": true,
+"first": [
+223.5,
+-110,
+-110
+],
+"cur": [
+221.5,
+-110,
+-110
+],
+"ch": 790.4,
+"l5": [
+223.5,
+-110,
+-110
+],
+"n": 6,
+"at": "2026-12-26T17:59:21Z"
+}
+}
+}
+},
+"B295640": {
+"lg": "B",
+"t": "2026-12-26T20:30:00.000Z",
+"h": "Atlanta Hawks",
+"a": "Charlotte Hornets",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-26T02:05:55Z",
+"caught": true,
+"first": [
+-4.5,
+-108,
+-112
+],
+"cur": [
+-5.5,
+-111,
+-109
+],
+"ch": 145.2,
+"l5": [
+-4.5,
+-108,
+-112
+],
+"n": 1,
+"at": "2026-12-26T20:29:21Z"
+},
+"t": {
+"t0": "2026-12-26T02:05:55Z",
+"caught": true,
+"first": [
+215.5,
+-114,
+-106
+],
+"cur": [
+211.5,
+-107,
+-113
+],
+"ch": 7.5,
+"l5": [
+215.5,
+-114,
+-106
+],
+"n": 10,
+"at": "2026-12-26T20:29:21Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-26T02:42:08Z",
+"caught": true,
+"first": [
+-4.5,
+-114,
+-106
+],
+"cur": [
+-5.5,
+-112,
+-108
+],
+"ch": 71.3,
+"l5": [
+-4.5,
+-114,
+-106
+],
+"n": 1,
+"at": "2026-12-26T20:29:21Z"
+},
+"t": {
+"t0": "2026-12-26T02:42:08Z",
+"caught": true,
+"first": [
+214.5,
+-110,
+-110
+],
+"cur": [
+211.5,
+-110,
+-110
+],
+"ch": 535.4,
+"l5": [
+214.5,
+-110,
+-110
+],
+"n": 7,
+"at": "2026-12-26T20:29:21Z"
+}
+}
+}
+},
+"B295641": {
+"lg": "B",
+"t": "2026-12-26T22:00:00.000Z",
+"h": "Utah Jazz",
+"a": "Indiana Pacers",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-26T02:09:40Z",
+"caught": true,
+"first": [
+2.5,
+-103,
+-117
+],
+"cur": [
+2.5,
+-115,
+-105
+],
+"ch": 144.0,
+"l5": [
+2.5,
+-103,
+-117
+],
+"n": 2,
+"at": "2026-12-26T21:59:21Z"
+},
+"t": {
+"t0": "2026-12-26T02:09:40Z",
+"caught": true,
+"first": [
+233.5,
+-111,
+-109
+],
+"cur": [
+232.5,
+-108,
+-112
+],
+"ch": 144.0,
+"l5": [
+233.5,
+-110,
+-110
+],
+"n": 5,
+"at": "2026-12-26T21:59:21Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-26T03:40:54Z",
+"caught": true,
+"first": [
+3.5,
+-104,
+-118
+],
+"cur": [
+2.5,
+-115,
+-105
+],
+"ch": 559.2,
+"l5": [
+3.5,
+-104,
+-118
+],
+"n": 3,
+"at": "2026-12-26T21:59:21Z"
+},
+"t": {
+"t0": "2026-12-26T03:40:54Z",
+"caught": true,
+"first": [
+232.5,
+-110,
+-110
+],
+"cur": [
+232.5,
+-112,
+-108
+],
+"ch": 819.7,
+"l5": [
+232.5,
+-110,
+-110
+],
+"n": 2,
+"at": "2026-12-26T21:59:21Z"
+}
+}
+}
+},
+"B295642": {
+"lg": "B",
+"t": "2026-12-26T23:00:00.000Z",
+"h": "Brooklyn Nets",
+"a": "New Orleans Pelicans",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-26T02:10:54Z",
+"caught": true,
+"first": [
+-2.5,
+-115,
+-105
+],
+"cur": [
+-2.5,
+-108,
+-112
+],
+"ch": 1089.7,
+"l5": [
+-2.5,
+-115,
+-105
+],
+"n": 2,
+"at": "2026-12-26T22:59:44Z"
+},
+"t": {
+"t0": "2026-12-26T02:10:54Z",
+"caught": true,
+"first": [
+225.5,
+-109,
+-111
+],
+"cur": [
+222.5,
+-108,
+-112
+],
+"ch": 661.7,
+"l5": [
+225.5,
+-109,
+-111
+],
+"n": 10,
+"at": "2026-12-26T22:59:44Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-26T03:40:54Z",
+"caught": true,
+"first": [
+-2.5,
+-106,
+-114
+],
+"cur": [
+-1.5,
+-115,
+-105
+],
+"ch": 1106.0,
+"l5": [
+-2.5,
+-106,
+-114
+],
+"n": 1,
+"at": "2026-12-26T22:59:44Z"
+},
+"t": {
+"t0": "2026-12-26T03:40:54Z",
+"caught": true,
+"first": [
+225.5,
+-105,
+-115
+],
+"cur": [
+222.5,
+-108,
+-112
+],
+"ch": 878.5,
+"l5": [
+225.5,
+-105,
+-115
+],
+"n": 3,
+"at": "2026-12-26T22:59:44Z"
+}
+}
+}
+},
+"B295643": {
+"lg": "B",
+"t": "2026-12-27T00:00:00.000Z",
+"h": "Orlando Magic",
+"a": "Toronto Raptors",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-26T02:13:23Z",
+"caught": true,
+"first": [
+-3.5,
+-105,
+-115
+],
+"cur": [
+-4.5,
+-104,
+-116
+],
+"ch": 1250.1,
+"l5": [
+-3.5,
+-105,
+-115
+],
+"n": 1,
+"at": "2026-12-26T23:59:44Z"
+},
+"t": {
+"t0": "2026-12-26T02:13:23Z",
+"caught": true,
+"first": [
+216.5,
+-110,
+-110
+],
+"cur": [
+215.5,
+-113,
+-107
+],
+"ch": 142.7,
+"l5": [
+216.5,
+-110,
+-110
+],
+"n": 7,
+"at": "2026-12-26T23:59:44Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-26T02:40:54Z",
+"caught": true,
+"first": [
+-3.5,
+-110,
+-110
+],
+"cur": [
+-4.5,
+-110,
+-110
+],
+"ch": 1220.1,
+"l5": [
+-3.5,
+-110,
+-110
+],
+"n": 1,
+"at": "2026-12-26T23:59:44Z"
+},
+"t": {
+"t0": "2026-12-26T02:40:54Z",
+"caught": true,
+"first": [
+216.5,
+-104,
+-118
+],
+"cur": [
+216.5,
+-105,
+-115
+],
+"ch": 536.7,
+"l5": [
+216.5,
+-104,
+-118
+],
+"n": 2,
+"at": "2026-12-26T23:59:44Z"
+}
+}
+}
+},
+"B295644": {
+"lg": "B",
+"t": "2026-12-27T01:00:00.000Z",
+"h": "Chicago Bulls",
+"a": "Detroit Pistons",
+"bk": {
+"fanduel": {
+"s": {
+"t0": "2026-12-26T04:09:39Z",
+"caught": true,
+"first": [
+3.5,
+-114,
+-106
+],
+"cur": [
+4.5,
+-110,
+-110
+],
+"ch": 660.4,
+"l5": [
+3.5,
+-114,
+-106
+],
+"n": 1,
+"at": "2026-12-27T00:59:44Z"
+},
+"t": {
+"t0": "2026-12-26T04:09:39Z",
+"caught": true,
+"first": [
+226.5,
+-110,
+-110
+],
+"cur": [
+225.5,
+-110,
+-110
+],
+"ch": 652.9,
+"l5": [
+226.5,
+-110,
+-110
+],
+"n": 3,
+"at": "2026-12-27T00:59:44Z"
+}
+},
+"draftkings": {
+"s": {
+"t0": "2026-12-26T04:16:07Z",
+"caught": true,
+"first": [
+3.5,
+-106,
+-114
+],
+"cur": [
+4.5,
+-106,
+-114
+],
+"ch": 636.5,
+"l5": [
+3.5,
+-106,
+-114
+],
+"n": 3,
+"at": "2026-12-27T00:59:44Z"
+},
+"t": {
+"t0": "2026-12-26T04:16:07Z",
+"caught": true,
+"first": [
+227.5,
+-110,
+-110
+],
+"cur": [
+225.5,
+-110,
+-110
+],
+"ch": 441.5,
+"l5": [
+227.5,
+-110,
+-110
+],
+"n": 6,
+"at": "2026-12-27T00:59:44Z"
+}
+}
+}
+},
+"B295645": {
+"lg": "B",
+"t": "2026-12-27T01:00:00.000Z",
+"h": "Dallas Mavericks",
+"a": "Phoenix Suns",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-26T02:15:55Z",
+"caught": true,
+"first": [
+-3.5,
+-112,
+-108
+],
+"cur": [
+-2.5,
+-113,
+-107
+],
+"ch": 794.2,
+"l5": [
+-3.5,
+-112,
+-108
+],
+"n": 1,
+"at": "2026-12-27T00:59:44Z"
+},
+"t": {
+"t0": "2026-12-26T02:15:55Z",
+"caught": true,
+"first": [
+222.5,
+-115,
+-105
+],
+"cur": [
+220.5,
+-107,
+-113
+],
+"ch": 561.7,
+"l5": [
+222.5,
+-115,
+-105
+],
+"n": 2,
+"at": "2026-12-27T00:59:44Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-26T03:09:39Z",
+"caught": true,
+"first": [
+-3.5,
+-114,
+-106
+],
+"cur": [
+-2.5,
+-118,
+-104
+],
+"ch": 878.5,
+"l5": [
+-3.5,
+-114,
+-106
+],
+"n": 1,
+"at": "2026-12-27T00:59:44Z"
+},
+"t": {
+"t0": "2026-12-26T03:09:39Z",
+"caught": true,
+"first": [
+222.5,
+-110,
+-110
+],
+"cur": [
+220.5,
+-110,
+-110
+],
+"ch": 507.9,
+"l5": [
+222.5,
+-110,
+-110
+],
+"n": 2,
+"at": "2026-12-27T00:59:44Z"
+}
+}
+}
+},
+"B295646": {
+"lg": "B",
+"t": "2026-12-27T03:30:00.000Z",
+"h": "Los Angeles Clippers",
+"a": "Memphis Grizzlies",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-26T02:19:39Z",
+"caught": true,
+"first": [
+8.5,
+-104,
+-117
+],
+"cur": [
+10.5,
+-116,
+-104
+],
+"ch": 810.4,
+"l5": [
+8.5,
+-104,
+-117
+],
+"n": 2,
+"at": "2026-12-27T03:28:28Z"
+},
+"t": {
+"t0": "2026-12-26T02:19:39Z",
+"caught": true,
+"first": [
+220.5,
+-109,
+-111
+],
+"cur": [
+222.5,
+-108,
+-112
+],
+"ch": 606.7,
+"l5": [
+220.5,
+-109,
+-111
+],
+"n": 10,
+"at": "2026-12-27T03:28:28Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-26T03:09:39Z",
+"caught": true,
+"first": [
+8.5,
+-110,
+-110
+],
+"cur": [
+9.5,
+-105,
+-115
+],
+"ch": 1216.3,
+"l5": [
+8.5,
+-110,
+-110
+],
+"n": 1,
+"at": "2026-12-27T03:28:28Z"
+},
+"t": {
+"t0": "2026-12-26T03:09:39Z",
+"caught": true,
+"first": [
+220.5,
+-110,
+-110
+],
+"cur": [
+222.5,
+-110,
+-110
+],
+"ch": 670.4,
+"l5": [
+220.5,
+-110,
+-110
+],
+"n": 4,
+"at": "2026-12-27T03:28:28Z"
+}
+}
+}
+},
+"M302644": {
+"lg": "M",
+"t": "2026-12-27T20:30:00.000Z",
+"h": "Sam Houston Bearkats",
+"a": "Our Lady of the Lake Saints",
+"bk": {}
+},
+"W305921": {
+"lg": "W",
+"t": "2026-12-27T20:00:00.000Z",
+"h": "LSU Tigers",
+"a": "Alcorn State Lady Braves",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T14:40:15Z",
+"caught": true,
+"first": [
+-77.5,
+-110,
+-110
+],
+"cur": [
+-80.5,
+-108,
+-112
+],
+"ch": 5.0,
+"l5": [
+-78.5,
+-110,
+-110
+],
+"n": 2,
+"at": "2026-12-27T19:59:15Z"
+},
+"t": {
+"t0": "2026-12-27T14:40:15Z",
+"caught": true,
+"first": [
+147.5,
+-110,
+-110
+],
+"cur": [
+147.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+147.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-27T19:59:15Z"
+}
+}
+}
+},
+"W305922": {
+"lg": "W",
+"t": "2026-12-27T20:00:00.000Z",
+"h": "Ole Miss Rebels",
+"a": "Mississippi Valley State Devilettes",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T14:40:15Z",
+"caught": true,
+"first": [
+-65.5,
+-108,
+-112
+],
+"cur": [
+-66.5,
+-110,
+-110
+],
+"ch": 36.3,
+"l5": [
+-65.5,
+-108,
+-112
+],
+"n": 2,
+"at": "2026-12-27T19:59:15Z"
+},
+"t": {
+"t0": "2026-12-27T14:40:15Z",
+"caught": true,
+"first": [
+148.5,
+-112,
+-108
+],
+"cur": [
+148.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+148.5,
+-112,
+-108
+],
+"n": 0,
+"at": "2026-12-27T19:59:15Z"
+}
+}
+}
+},
+"B295647": {
+"lg": "B",
+"t": "2026-12-27T20:30:00.000Z",
+"h": "Houston Rockets",
+"a": "Oklahoma City Thunder",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-26T22:05:37Z",
+"caught": true,
+"first": [
+-8.5,
+-105,
+-116
+],
+"cur": [
+-17.5,
+-112,
+-108
+],
+"ch": 13.8,
+"l5": [
+-8.5,
+-105,
+-116
+],
+"n": 6,
+"at": "2026-12-27T20:29:15Z"
+},
+"t": {
+"t0": "2026-12-26T22:05:37Z",
+"caught": true,
+"first": [
+221.5,
+-115,
+-105
+],
+"cur": [
+219.5,
+-108,
+-112
+],
+"ch": 91.6,
+"l5": [
+221.5,
+-115,
+-105
+],
+"n": 14,
+"at": "2026-12-27T20:29:15Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-26T22:10:36Z",
+"caught": true,
+"first": [
+-7.5,
+-105,
+-115
+],
+"cur": [
+-17.5,
+-114,
+-106
+],
+"ch": 76.6,
+"l5": [
+-7.5,
+-105,
+-115
+],
+"n": 4,
+"at": "2026-12-27T20:29:15Z"
+},
+"t": {
+"t0": "2026-12-26T22:10:36Z",
+"caught": true,
+"first": [
+222.5,
+-115,
+-105
+],
+"cur": [
+219.5,
+-105,
+-115
+],
+"ch": 76.6,
+"l5": [
+222.5,
+-115,
+-105
+],
+"n": 6,
+"at": "2026-12-27T20:29:15Z"
+}
+}
+}
+},
+"B295648": {
+"lg": "B",
+"t": "2026-12-27T23:00:00.000Z",
+"h": "Miami Heat",
+"a": "Charlotte Hornets",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T01:00:59Z",
+"caught": true,
+"first": [
+-9.5,
+-116,
+-105
+],
+"cur": [
+-10.5,
+-106,
+-114
+],
+"ch": 1030.8,
+"l5": [
+-9.5,
+-116,
+-105
+],
+"n": 5,
+"at": "2026-12-27T22:59:31Z"
+},
+"t": {
+"t0": "2026-12-27T01:00:59Z",
+"caught": true,
+"first": [
+220.5,
+-105,
+-115
+],
+"cur": [
+216.5,
+-108,
+-112
+],
+"ch": 22.5,
+"l5": [
+220.5,
+-105,
+-115
+],
+"n": 8,
+"at": "2026-12-27T22:59:31Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-27T01:10:59Z",
+"caught": true,
+"first": [
+-9.5,
+-115,
+-105
+],
+"cur": [
+-10.5,
+-108,
+-112
+],
+"ch": 1017.0,
+"l5": [
+-9.5,
+-115,
+-105
+],
+"n": 1,
+"at": "2026-12-27T22:59:31Z"
+},
+"t": {
+"t0": "2026-12-27T01:10:59Z",
+"caught": true,
+"first": [
+219.5,
+-110,
+-110
+],
+"cur": [
+216.5,
+-106,
+-114
+],
+"ch": 866.8,
+"l5": [
+219.5,
+-110,
+-110
+],
+"n": 5,
+"at": "2026-12-27T22:59:31Z"
+}
+}
+}
+},
+"B295649": {
+"lg": "B",
+"t": "2026-12-27T23:00:00.000Z",
+"h": "New York Knicks",
+"a": "Brooklyn Nets",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T01:03:30Z",
+"caught": true,
+"first": [
+-10.5,
+-110,
+-110
+],
+"cur": [
+-11.5,
+-104,
+-116
+],
+"ch": 115.0,
+"l5": [
+-10.5,
+-110,
+-110
+],
+"n": 3,
+"at": "2026-12-27T22:59:31Z"
+},
+"t": {
+"t0": "2026-12-27T01:03:30Z",
+"caught": true,
+"first": [
+214.5,
+-110,
+-110
+],
+"cur": [
+212.5,
+-108,
+-112
+],
+"ch": 67.5,
+"l5": [
+214.5,
+-110,
+-110
+],
+"n": 6,
+"at": "2026-12-27T22:59:31Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-27T01:10:59Z",
+"caught": true,
+"first": [
+-10.5,
+-105,
+-115
+],
+"cur": [
+-11.5,
+-105,
+-115
+],
+"ch": 51.3,
+"l5": [
+-10.5,
+-105,
+-115
+],
+"n": 3,
+"at": "2026-12-27T22:59:31Z"
+},
+"t": {
+"t0": "2026-12-27T01:10:59Z",
+"caught": true,
+"first": [
+214.5,
+-110,
+-110
+],
+"cur": [
+212.5,
+-112,
+-108
+],
+"ch": 51.3,
+"l5": [
+214.5,
+-110,
+-110
+],
+"n": 2,
+"at": "2026-12-27T22:59:31Z"
+}
+}
+}
+},
+"B295650": {
+"lg": "B",
+"t": "2026-12-27T23:00:00.000Z",
+"h": "Cleveland Cavaliers",
+"a": "Washington Wizards",
+"bk": {
+"fanduel": {
+"t": {
+"t0": "2026-12-27T00:44:45Z",
+"caught": true,
+"first": [
+227.5,
+-110,
+-110
+],
+"cur": [
+227.5,
+-112,
+-108
+],
+"ch": 63.8,
+"l5": [
+227.5,
+-110,
+-110
+],
+"n": 4,
+"at": "2026-12-27T22:59:31Z"
+},
+"s": {
+"t0": "2026-12-27T00:47:14Z",
+"caught": true,
+"first": [
+-11.5,
+-108,
+-112
+],
+"cur": [
+-10.5,
+-105,
+-115
+],
+"ch": 1009.5,
+"l5": [
+-11.5,
+-108,
+-112
+],
+"n": 1,
+"at": "2026-12-27T22:59:31Z"
+}
+},
+"draftkings": {
+"s": {
+"t0": "2026-12-27T00:55:59Z",
+"caught": true,
+"first": [
+-11.5,
+-110,
+-110
+],
+"cur": [
+-10.5,
+-109,
+-111
+],
+"ch": 1000.8,
+"l5": [
+-11.5,
+-110,
+-110
+],
+"n": 3,
+"at": "2026-12-27T22:59:31Z"
+},
+"t": {
+"t0": "2026-12-27T00:55:59Z",
+"caught": true,
+"first": [
+227.5,
+-115,
+-106
+],
+"cur": [
+228.5,
+-105,
+-115
+],
+"ch": 1.3,
+"l5": [
+228.5,
+-106,
+-115
+],
+"n": 9,
+"at": "2026-12-27T22:59:31Z"
+}
+}
+}
+},
+"B295651": {
+"lg": "B",
+"t": "2026-12-27T23:00:00.000Z",
+"h": "Orlando Magic",
+"a": "Milwaukee Bucks",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T01:34:44Z",
+"caught": true,
+"first": [
+-7.5,
+-110,
+-110
+],
+"cur": [
+-8.5,
+-113,
+-107
+],
+"ch": 751.6,
+"l5": [
+-7.5,
+-110,
+-110
+],
+"n": 7,
+"at": "2026-12-27T22:59:31Z"
+},
+"t": {
+"t0": "2026-12-27T01:34:44Z",
+"caught": true,
+"first": [
+222.5,
+-110,
+-110
+],
+"cur": [
+222.5,
+-113,
+-107
+],
+"ch": 86.3,
+"l5": [
+222.5,
+-110,
+-110
+],
+"n": 5,
+"at": "2026-12-27T22:59:31Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-27T01:39:44Z",
+"caught": true,
+"first": [
+-7.5,
+-114,
+-106
+],
+"cur": [
+-8.5,
+-110,
+-110
+],
+"ch": 806.8,
+"l5": [
+-7.5,
+-114,
+-106
+],
+"n": 2,
+"at": "2026-12-27T22:59:31Z"
+},
+"t": {
+"t0": "2026-12-27T01:39:44Z",
+"caught": true,
+"first": [
+222.5,
+-110,
+-110
+],
+"cur": [
+221.5,
+-118,
+-104
+],
+"ch": 36.3,
+"l5": [
+222.5,
+-110,
+-110
+],
+"n": 2,
+"at": "2026-12-27T22:59:31Z"
+}
+}
+}
+},
+"B295652": {
+"lg": "B",
+"t": "2026-12-27T23:00:00.000Z",
+"h": "Sacramento Kings",
+"a": "Utah Jazz",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T01:37:14Z",
+"caught": true,
+"first": [
+2.5,
+-105,
+-115
+],
+"cur": [
+3.5,
+-113,
+-107
+],
+"ch": 1185.8,
+"l5": [
+2.5,
+-105,
+-115
+],
+"n": 1,
+"at": "2026-12-27T22:59:31Z"
+},
+"t": {
+"t0": "2026-12-27T01:37:14Z",
+"caught": true,
+"first": [
+234.5,
+-106,
+-115
+],
+"cur": [
+234.5,
+-113,
+-107
+],
+"ch": 2.5,
+"l5": [
+233.5,
+-115,
+-105
+],
+"n": 14,
+"at": "2026-12-27T22:59:31Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-27T01:38:29Z",
+"caught": true,
+"first": [
+2.5,
+-105,
+-115
+],
+"cur": [
+3.5,
+-112,
+-108
+],
+"ch": 1203.3,
+"l5": [
+2.5,
+-105,
+-115
+],
+"n": 1,
+"at": "2026-12-27T22:59:31Z"
+},
+"t": {
+"t0": "2026-12-27T01:38:29Z",
+"caught": true,
+"first": [
+233.5,
+-110,
+-110
+],
+"cur": [
+234.5,
+-106,
+-114
+],
+"ch": 749.1,
+"l5": [
+233.5,
+-110,
+-110
+],
+"n": 3,
+"at": "2026-12-27T22:59:31Z"
+}
+}
+}
+},
+"B295653": {
+"lg": "B",
+"t": "2026-12-28T00:00:00.000Z",
+"h": "San Antonio Spurs",
+"a": "Atlanta Hawks",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T01:41:00Z",
+"caught": true,
+"first": [
+-6.5,
+-105,
+-115
+],
+"cur": [
+-5.5,
+-104,
+-116
+],
+"ch": 77.5,
+"l5": [
+-6.5,
+-105,
+-115
+],
+"n": 5,
+"at": "2026-12-27T23:59:31Z"
+},
+"t": {
+"t0": "2026-12-27T01:41:00Z",
+"caught": true,
+"first": [
+218.5,
+-110,
+-110
+],
+"cur": [
+218.5,
+-108,
+-112
+],
+"ch": 77.5,
+"l5": [
+218.5,
+-110,
+-110
+],
+"n": 8,
+"at": "2026-12-27T23:59:31Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-27T02:08:29Z",
+"caught": true,
+"first": [
+-6.5,
+-110,
+-110
+],
+"cur": [
+-5.5,
+-106,
+-114
+],
+"ch": 596.6,
+"l5": [
+-6.5,
+-110,
+-110
+],
+"n": 6,
+"at": "2026-12-27T23:59:31Z"
+},
+"t": {
+"t0": "2026-12-27T02:08:29Z",
+"caught": true,
+"first": [
+219.5,
+-110,
+-110
+],
+"cur": [
+218.5,
+-110,
+-110
+],
+"ch": 626.6,
+"l5": [
+219.5,
+-110,
+-110
+],
+"n": 6,
+"at": "2026-12-27T23:59:31Z"
+}
+}
+}
+},
+"B295654": {
+"lg": "B",
+"t": "2026-12-28T00:00:00.000Z",
+"h": "Detroit Pistons",
+"a": "Portland Trail Blazers",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T01:58:29Z",
+"caught": true,
+"first": [
+-3.5,
+-109,
+-111
+],
+"cur": [
+-1.5,
+-113,
+-107
+],
+"ch": 810.5,
+"l5": [
+-3.5,
+-109,
+-111
+],
+"n": 2,
+"at": "2026-12-27T23:59:31Z"
+},
+"t": {
+"t0": "2026-12-27T01:58:29Z",
+"caught": true,
+"first": [
+218.5,
+-110,
+-110
+],
+"cur": [
+219.5,
+-107,
+-113
+],
+"ch": 2.5,
+"l5": [
+217.5,
+-114,
+-106
+],
+"n": 3,
+"at": "2026-12-27T23:59:31Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-27T02:08:29Z",
+"caught": true,
+"first": [
+-3.5,
+-110,
+-110
+],
+"cur": [
+-1.5,
+-108,
+-112
+],
+"ch": 796.8,
+"l5": [
+-3.5,
+-110,
+-110
+],
+"n": 2,
+"at": "2026-12-27T23:59:31Z"
+},
+"t": {
+"t0": "2026-12-27T02:08:29Z",
+"caught": true,
+"first": [
+217.5,
+-110,
+-110
+],
+"cur": [
+218.5,
+-114,
+-106
+],
+"ch": 10.0,
+"l5": [
+217.5,
+-110,
+-110
+],
+"n": 3,
+"at": "2026-12-27T23:59:31Z"
+}
+}
+}
+},
+"B295655": {
+"lg": "B",
+"t": "2026-12-28T01:00:00.000Z",
+"h": "Denver Nuggets",
+"a": "Indiana Pacers",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T01:58:29Z",
+"caught": true,
+"first": [
+-8.5,
+-111,
+-109
+],
+"cur": [
+-12.5,
+-106,
+-115
+],
+"ch": 60.0,
+"l5": [
+-8.5,
+-111,
+-109
+],
+"n": 6,
+"at": "2026-12-28T00:59:32Z"
+},
+"t": {
+"t0": "2026-12-27T01:58:29Z",
+"caught": true,
+"first": [
+230.5,
+-110,
+-110
+],
+"cur": [
+231.5,
+-113,
+-107
+],
+"ch": 60.0,
+"l5": [
+230.5,
+-110,
+-110
+],
+"n": 6,
+"at": "2026-12-28T00:59:32Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-27T02:08:29Z",
+"caught": true,
+"first": [
+-8.5,
+-110,
+-110
+],
+"cur": [
+-12.5,
+-104,
+-118
+],
+"ch": 2.5,
+"l5": [
+-9.5,
+-110,
+-110
+],
+"n": 4,
+"at": "2026-12-28T00:59:32Z"
+},
+"t": {
+"t0": "2026-12-27T02:08:29Z",
+"caught": true,
+"first": [
+230.5,
+-110,
+-110
+],
+"cur": [
+231.5,
+-115,
+-105
+],
+"ch": 12.5,
+"l5": [
+230.5,
+-110,
+-110
+],
+"n": 5,
+"at": "2026-12-28T00:59:32Z"
+}
+}
+}
+},
+"B295656": {
+"lg": "B",
+"t": "2026-12-28T01:30:00.000Z",
+"h": "Golden State Warriors",
+"a": "Minnesota Timberwolves",
+"bk": {
+"fanduel": {
+"s": {
+"t0": "2026-12-27T01:39:44Z",
+"caught": true,
+"first": [
+1.5,
+-105,
+-115
+],
+"cur": [
+-1.5,
+-105,
+-115
+],
+"ch": 1338.6,
+"l5": [
+1.5,
+-105,
+-115
+],
+"n": 1,
+"at": "2026-12-28T01:29:32Z"
+},
+"t": {
+"t0": "2026-12-27T01:42:14Z",
+"caught": true,
+"first": [
+224.5,
+-110,
+-110
+],
+"cur": [
+229.5,
+-118,
+-104
+],
+"ch": 68.8,
+"l5": [
+224.5,
+-110,
+-110
+],
+"n": 5,
+"at": "2026-12-28T01:29:32Z"
+}
+},
+"draftkings": {
+"s": {
+"t0": "2026-12-27T01:41:00Z",
+"caught": true,
+"first": [
+2.5,
+-109,
+-111
+],
+"cur": [
+-1.5,
+-106,
+-114
+],
+"ch": 602.9,
+"l5": [
+2.5,
+-112,
+-108
+],
+"n": 2,
+"at": "2026-12-28T01:29:32Z"
+},
+"t": {
+"t0": "2026-12-27T01:41:00Z",
+"caught": true,
+"first": [
+223.5,
+-109,
+-111
+],
+"cur": [
+229.5,
+-110,
+-110
+],
+"ch": 72.5,
+"l5": [
+223.5,
+-109,
+-111
+],
+"n": 12,
+"at": "2026-12-28T01:29:32Z"
+}
+}
+}
+},
+"B295657": {
+"lg": "B",
+"t": "2026-12-28T02:00:00.000Z",
+"h": "Los Angeles Lakers",
+"a": "Memphis Grizzlies",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T01:38:29Z",
+"caught": true,
+"first": [
+-2.5,
+-110,
+-110
+],
+"cur": [
+-1.5,
+-113,
+-107
+],
+"ch": 1351.1,
+"l5": [
+-2.5,
+-110,
+-110
+],
+"n": 2,
+"at": "2026-12-28T01:59:31Z"
+},
+"t": {
+"t0": "2026-12-27T01:38:29Z",
+"caught": true,
+"first": [
+220.5,
+-114,
+-106
+],
+"cur": [
+223.5,
+-108,
+-112
+],
+"ch": 90.0,
+"l5": [
+220.5,
+-114,
+-106
+],
+"n": 10,
+"at": "2026-12-28T01:59:31Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-27T01:42:14Z",
+"caught": true,
+"first": [
+-2.5,
+-110,
+-110
+],
+"cur": [
+-2.5,
+-104,
+-118
+],
+"ch": 1346.1,
+"l5": [
+-2.5,
+-110,
+-110
+],
+"n": 2,
+"at": "2026-12-28T01:59:31Z"
+},
+"t": {
+"t0": "2026-12-27T01:42:14Z",
+"caught": true,
+"first": [
+220.5,
+-115,
+-105
+],
+"cur": [
+222.5,
+-115,
+-105
+],
+"ch": 1080.8,
+"l5": [
+220.5,
+-115,
+-105
+],
+"n": 4,
+"at": "2026-12-28T01:59:31Z"
+}
+}
+}
+},
+"B295658": {
+"lg": "B",
+"t": "2026-12-28T02:00:00.000Z",
+"h": "Los Angeles Clippers",
+"a": "Philadelphia 76ers",
+"bk": {
+"fanduel": {
+"s": {
+"t0": "2026-12-27T02:08:29Z",
+"caught": true,
+"first": [
+8.5,
+-110,
+-110
+],
+"cur": [
+11.5,
+-115,
+-105
+],
+"ch": 788.0,
+"l5": [
+8.5,
+-110,
+-110
+],
+"n": 5,
+"at": "2026-12-28T01:59:31Z"
+},
+"t": {
+"t0": "2026-12-27T02:08:29Z",
+"caught": true,
+"first": [
+219.5,
+-110,
+-110
+],
+"cur": [
+221.5,
+-114,
+-106
+],
+"ch": 57.5,
+"l5": [
+219.5,
+-110,
+-110
+],
+"n": 6,
+"at": "2026-12-28T01:59:31Z"
+}
+},
+"draftkings": {
+"s": {
+"t0": "2026-12-27T02:13:29Z",
+"caught": true,
+"first": [
+8.5,
+-110,
+-110
+],
+"cur": [
+11.5,
+-115,
+-105
+],
+"ch": 783.0,
+"l5": [
+8.5,
+-110,
+-110
+],
+"n": 6,
+"at": "2026-12-28T01:59:31Z"
+},
+"t": {
+"t0": "2026-12-27T02:13:29Z",
+"caught": true,
+"first": [
+219.5,
+-110,
+-110
+],
+"cur": [
+221.5,
+-110,
+-110
+],
+"ch": 45.0,
+"l5": [
+219.5,
+-110,
+-110
+],
+"n": 16,
+"at": "2026-12-28T01:59:31Z"
+}
+}
+}
+},
+"M301478": {
+"lg": "M",
+"t": "2026-12-28T19:00:00.000Z",
+"h": "Florida Gulf Coast Eagles",
+"a": "Florida Tech Panthers",
+"bk": {}
+},
+"M298531": {
+"lg": "M",
+"t": "2026-12-28T22:00:00.000Z",
+"h": "Old Dominion Monarchs",
+"a": "Charleston Southern Buccaneers",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T11:43:50Z",
+"caught": false,
+"first": [
+-13.5,
+-113,
+-107
+],
+"cur": [
+-12.5,
+-105,
+-115
+],
+"ch": 296.4,
+"l5": [
+-13.5,
+-113,
+-107
+],
+"n": 3,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T11:43:50Z",
+"caught": false,
+"first": [
+144.5,
+-113,
+-107
+],
+"cur": [
+144.5,
+-113,
+-107
+],
+"ch": null,
+"l5": [
+144.5,
+-113,
+-107
+],
+"n": 0,
+"at": "2026-12-28T04:54:59Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-27T13:35:06Z",
+"caught": true,
+"first": [
+-13.5,
+-114,
+-106
+],
+"cur": [
+-12.5,
+-114,
+-106
+],
+"ch": 485.4,
+"l5": [
+-13.5,
+-114,
+-106
+],
+"n": 1,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T13:35:06Z",
+"caught": true,
+"first": [
+144.5,
+-110,
+-110
+],
+"cur": [
+144.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+144.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-28T04:54:59Z"
+}
+}
+}
+},
+"M299861": {
+"lg": "M",
+"t": "2026-12-28T22:00:00.000Z",
+"h": "Longwood Lancers",
+"a": "Lynchburg College Hornets",
+"bk": {}
+},
+"M298529": {
+"lg": "M",
+"t": "2026-12-29T00:00:00.000Z",
+"h": "Kentucky Wildcats",
+"a": "Gardner-Webb Runnin' Bulldogs",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T11:43:50Z",
+"caught": false,
+"first": [
+-31.5,
+-112,
+-108
+],
+"cur": [
+-30.5,
+-110,
+-110
+],
+"ch": 6.3,
+"l5": [
+-31.5,
+-112,
+-108
+],
+"n": 1,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T11:43:50Z",
+"caught": false,
+"first": [
+148.5,
+-105,
+-115
+],
+"cur": [
+146.5,
+-109,
+-111
+],
+"ch": 6.3,
+"l5": [
+148.5,
+-105,
+-115
+],
+"n": 2,
+"at": "2026-12-28T04:54:59Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-27T13:35:06Z",
+"caught": true,
+"first": [
+-30.5,
+-110,
+-110
+],
+"cur": [
+-30.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+-30.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T13:35:06Z",
+"caught": true,
+"first": [
+147.5,
+-110,
+-110
+],
+"cur": [
+147.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+147.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-28T04:54:59Z"
+}
+}
+}
+},
+"M302303": {
+"lg": "M",
+"t": "2026-12-29T00:00:00.000Z",
+"h": "Ole Miss Rebels",
+"a": "Jackson State Tigers",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T11:43:50Z",
+"caught": false,
+"first": [
+-34.5,
+-111,
+-109
+],
+"cur": [
+-34.5,
+-111,
+-109
+],
+"ch": null,
+"l5": [
+-34.5,
+-111,
+-109
+],
+"n": 0,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T11:43:50Z",
+"caught": false,
+"first": [
+142.5,
+-109,
+-111
+],
+"cur": [
+141.5,
+-114,
+-106
+],
+"ch": 961.9,
+"l5": [
+142.5,
+-109,
+-111
+],
+"n": 1,
+"at": "2026-12-28T04:54:59Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-27T13:35:06Z",
+"caught": true,
+"first": [
+-34.5,
+-110,
+-110
+],
+"cur": [
+-34.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+-34.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T13:35:06Z",
+"caught": true,
+"first": [
+142.5,
+-110,
+-110
+],
+"cur": [
+140.5,
+-115,
+-105
+],
+"ch": 854.4,
+"l5": [
+142.5,
+-110,
+-110
+],
+"n": 2,
+"at": "2026-12-28T04:54:59Z"
+}
+}
+}
+},
+"M298528": {
+"lg": "M",
+"t": "2026-12-29T00:30:00.000Z",
+"h": "Mississippi State Bulldogs",
+"a": "Campbell Fighting Camels",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T11:43:50Z",
+"caught": false,
+"first": [
+-16.5,
+-108,
+-112
+],
+"cur": [
+-18.5,
+-111,
+-109
+],
+"ch": 559.2,
+"l5": [
+-16.5,
+-108,
+-112
+],
+"n": 2,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T11:43:50Z",
+"caught": false,
+"first": [
+153.5,
+-108,
+-112
+],
+"cur": [
+153.5,
+-110,
+-110
+],
+"ch": 729.4,
+"l5": [
+153.5,
+-108,
+-112
+],
+"n": 2,
+"at": "2026-12-28T04:54:59Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-27T14:05:05Z",
+"caught": true,
+"first": [
+-16.5,
+-110,
+-110
+],
+"cur": [
+-17.5,
+-120,
+-102
+],
+"ch": 586.9,
+"l5": [
+-16.5,
+-110,
+-110
+],
+"n": 1,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T14:05:05Z",
+"caught": true,
+"first": [
+153.5,
+-110,
+-110
+],
+"cur": [
+153.5,
+-115,
+-105
+],
+"ch": null,
+"l5": [
+153.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-28T04:54:59Z"
+}
+}
+}
+},
+"M298530": {
+"lg": "M",
+"t": "2026-12-29T00:30:00.000Z",
+"h": "Texas Tech Red Raiders",
+"a": "Mississippi Valley State Delta Devils",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T11:43:50Z",
+"caught": false,
+"first": [
+-36.5,
+-110,
+-110
+],
+"cur": [
+-37.5,
+-104,
+-116
+],
+"ch": 878.2,
+"l5": [
+-36.5,
+-110,
+-110
+],
+"n": 1,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T11:43:50Z",
+"caught": false,
+"first": [
+135.5,
+-104,
+-116
+],
+"cur": [
+132.5,
+-109,
+-111
+],
+"ch": 871.9,
+"l5": [
+135.5,
+-104,
+-116
+],
+"n": 2,
+"at": "2026-12-28T04:54:59Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-27T14:05:05Z",
+"caught": true,
+"first": [
+-36.5,
+-110,
+-110
+],
+"cur": [
+-36.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+-36.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T14:05:05Z",
+"caught": true,
+"first": [
+135.5,
+-110,
+-110
+],
+"cur": [
+134.5,
+-106,
+-114
+],
+"ch": 729.4,
+"l5": [
+135.5,
+-110,
+-110
+],
+"n": 1,
+"at": "2026-12-28T04:54:59Z"
+}
+}
+}
+},
+"M298537": {
+"lg": "M",
+"t": "2026-12-29T00:30:00.000Z",
+"h": "Central Arkansas Bears",
+"a": "Stetson Hatters",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T13:56:20Z",
+"caught": true,
+"first": [
+-13.5,
+-113,
+-107
+],
+"cur": [
+-14.5,
+-108,
+-112
+],
+"ch": 531.9,
+"l5": [
+-13.5,
+-113,
+-107
+],
+"n": 1,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T13:56:20Z",
+"caught": true,
+"first": [
+156.5,
+-108,
+-112
+],
+"cur": [
+156.5,
+-110,
+-110
+],
+"ch": 531.9,
+"l5": [
+156.5,
+-108,
+-112
+],
+"n": 2,
+"at": "2026-12-28T04:54:59Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-27T15:09:00Z",
+"caught": true,
+"first": [
+-13.5,
+-120,
+-102
+],
+"cur": [
+-13.5,
+-120,
+-102
+],
+"ch": null,
+"l5": [
+-13.5,
+-120,
+-102
+],
+"n": 0,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T15:09:00Z",
+"caught": true,
+"first": [
+156.5,
+-110,
+-110
+],
+"cur": [
+156.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+156.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-28T04:54:59Z"
+}
+}
+}
+},
+"M298533": {
+"lg": "M",
+"t": "2026-12-29T01:00:00.000Z",
+"h": "Oklahoma Sooners",
+"a": "Louisiana-Monroe Warhawks",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T11:43:50Z",
+"caught": false,
+"first": [
+-25.5,
+-112,
+-108
+],
+"cur": [
+-27.5,
+-113,
+-107
+],
+"ch": 296.4,
+"l5": [
+-25.5,
+-112,
+-108
+],
+"n": 2,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T11:43:50Z",
+"caught": false,
+"first": [
+144.5,
+-111,
+-108
+],
+"cur": [
+143.5,
+-106,
+-114
+],
+"ch": 768.2,
+"l5": [
+144.5,
+-111,
+-108
+],
+"n": 3,
+"at": "2026-12-28T04:54:59Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-27T13:35:06Z",
+"caught": true,
+"first": [
+-25.5,
+-110,
+-110
+],
+"cur": [
+-27.5,
+-110,
+-110
+],
+"ch": 196.4,
+"l5": [
+-25.5,
+-110,
+-110
+],
+"n": 2,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T13:35:06Z",
+"caught": true,
+"first": [
+145.5,
+-110,
+-110
+],
+"cur": [
+142.5,
+-115,
+-105
+],
+"ch": 123.9,
+"l5": [
+145.5,
+-110,
+-110
+],
+"n": 3,
+"at": "2026-12-28T04:54:59Z"
+}
+}
+}
+},
+"M298536": {
+"lg": "M",
+"t": "2026-12-29T01:00:00.000Z",
+"h": "LSU Tigers",
+"a": "Washington State Cougars",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T11:43:50Z",
+"caught": false,
+"first": [
+-20.5,
+-106,
+-114
+],
+"cur": [
+-20.5,
+-113,
+-107
+],
+"ch": null,
+"l5": [
+-20.5,
+-106,
+-114
+],
+"n": 0,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T11:43:50Z",
+"caught": false,
+"first": [
+152.5,
+-116,
+-104
+],
+"cur": [
+152.5,
+-112,
+-108
+],
+"ch": null,
+"l5": [
+152.5,
+-116,
+-104
+],
+"n": 0,
+"at": "2026-12-28T04:54:59Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-27T13:35:06Z",
+"caught": true,
+"first": [
+-20.5,
+-108,
+-112
+],
+"cur": [
+-21.5,
+-106,
+-114
+],
+"ch": 700.7,
+"l5": [
+-20.5,
+-108,
+-112
+],
+"n": 1,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T13:35:06Z",
+"caught": true,
+"first": [
+152.5,
+-110,
+-110
+],
+"cur": [
+152.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+152.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-28T04:54:59Z"
+}
+}
+}
+},
+"M303560": {
+"lg": "M",
+"t": "2026-12-29T01:00:00.000Z",
+"h": "Tarleton State Texans",
+"a": "West Florida Argonauts",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T11:43:50Z",
+"caught": false,
+"first": [
+-7.5,
+-102,
+-118
+],
+"cur": [
+-7.5,
+-108,
+-112
+],
+"ch": 296.4,
+"l5": [
+-7.5,
+-102,
+-118
+],
+"n": 4,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T11:43:50Z",
+"caught": false,
+"first": [
+143.5,
+-109,
+-110
+],
+"cur": [
+143.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+143.5,
+-109,
+-110
+],
+"n": 0,
+"at": "2026-12-28T04:54:59Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-27T13:35:06Z",
+"caught": true,
+"first": [
+-7.5,
+-108,
+-112
+],
+"cur": [
+-7.5,
+-112,
+-108
+],
+"ch": null,
+"l5": [
+-7.5,
+-108,
+-112
+],
+"n": 0,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T13:35:06Z",
+"caught": true,
+"first": [
+144.5,
+-110,
+-110
+],
+"cur": [
+142.5,
+-110,
+-110
+],
+"ch": 7.5,
+"l5": [
+144.5,
+-110,
+-110
+],
+"n": 2,
+"at": "2026-12-28T04:54:59Z"
+}
+}
+}
+},
+"M298532": {
+"lg": "M",
+"t": "2026-12-29T02:00:00.000Z",
+"h": "Arizona Wildcats",
+"a": "Incarnate Word Cardinals",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T11:43:50Z",
+"caught": false,
+"first": [
+-36.5,
+-111,
+-109
+],
+"cur": [
+-36.5,
+-110,
+-110
+],
+"ch": 168.9,
+"l5": [
+-36.5,
+-111,
+-109
+],
+"n": 2,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T11:43:50Z",
+"caught": false,
+"first": [
+149.5,
+-115,
+-105
+],
+"cur": [
+151.5,
+-108,
+-112
+],
+"ch": 116.3,
+"l5": [
+149.5,
+-115,
+-105
+],
+"n": 2,
+"at": "2026-12-28T04:54:59Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-27T14:10:05Z",
+"caught": true,
+"first": [
+-36.5,
+-110,
+-110
+],
+"cur": [
+-36.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+-36.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T14:10:05Z",
+"caught": true,
+"first": [
+150.5,
+-110,
+-110
+],
+"cur": [
+151.5,
+-110,
+-110
+],
+"ch": 750.7,
+"l5": [
+150.5,
+-110,
+-110
+],
+"n": 1,
+"at": "2026-12-28T04:54:59Z"
+}
+}
+}
+},
+"M298535": {
+"lg": "M",
+"t": "2026-12-29T03:00:00.000Z",
+"h": "Washington Huskies",
+"a": "Cornell Big Red",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-27T11:43:50Z",
+"caught": false,
+"first": [
+-13.5,
+-116,
+-104
+],
+"cur": [
+-14.5,
+-110,
+-110
+],
+"ch": 231.4,
+"l5": [
+-13.5,
+-116,
+-104
+],
+"n": 1,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T11:43:50Z",
+"caught": false,
+"first": [
+159.5,
+-111,
+-108
+],
+"cur": [
+159.5,
+-108,
+-112
+],
+"ch": null,
+"l5": [
+159.5,
+-111,
+-108
+],
+"n": 0,
+"at": "2026-12-28T04:54:59Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-27T14:10:05Z",
+"caught": true,
+"first": [
+-13.5,
+-114,
+-106
+],
+"cur": [
+-14.5,
+-106,
+-114
+],
+"ch": 90.2,
+"l5": [
+-13.5,
+-114,
+-106
+],
+"n": 1,
+"at": "2026-12-28T04:54:59Z"
+},
+"t": {
+"t0": "2026-12-27T14:10:05Z",
+"caught": true,
+"first": [
+159.5,
+-110,
+-110
+],
+"cur": [
+159.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+159.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-28T04:54:59Z"
+}
+}
+}
+},
+"W305923": {
+"lg": "W",
+"t": "2026-12-28T18:00:00.000Z",
+"h": "Bowling Green Falcons",
+"a": "Fresno State Bulldogs",
+"bk": {}
+},
+"W305924": {
+"lg": "W",
+"t": "2026-12-28T19:00:00.000Z",
+"h": "Virginia Tech Hokies",
+"a": "Charleston Cougars",
+"bk": {}
+},
+"W305925": {
+"lg": "W",
+"t": "2026-12-28T19:00:00.000Z",
+"h": "Old Dominion Monarchs",
+"a": "Morgan State Lady Bears",
+"bk": {}
+},
+"W305926": {
+"lg": "W",
+"t": "2026-12-28T19:30:00.000Z",
+"h": "Drexel Dragons",
+"a": "N.J.I.T. Highlanders",
+"bk": {}
+},
+"W305927": {
+"lg": "W",
+"t": "2026-12-28T20:00:00.000Z",
+"h": "Georgia Lady Bulldogs",
+"a": "Georgia Southern Eagles",
+"bk": {}
+},
+"W305928": {
+"lg": "W",
+"t": "2026-12-28T20:00:00.000Z",
+"h": "Kentucky Wildcats",
+"a": "Kent State Golden Flashes",
+"bk": {}
+},
+"W305929": {
+"lg": "W",
+"t": "2026-12-28T21:00:00.000Z",
+"h": "New Hampshire Wildcats",
+"a": "Stonehill Skyhawks",
+"bk": {}
+},
+"W305930": {
+"lg": "W",
+"t": "2026-12-28T21:00:00.000Z",
+"h": "Mississippi State Bulldogs",
+"a": "Jackson State Tigers",
+"bk": {}
+},
+"W305931": {
+"lg": "W",
+"t": "2026-12-28T22:00:00.000Z",
+"h": "Stanford Cardinal",
+"a": "Cal Poly Mustangs",
+"bk": {}
+},
+"W305935": {
+"lg": "W",
+"t": "2026-12-28T22:30:00.000Z",
+"h": "Dartmouth Big Green",
+"a": "Vermont Catamounts",
+"bk": {}
+},
+"W305932": {
+"lg": "W",
+"t": "2026-12-28T23:00:00.000Z",
+"h": "Duke Blue Devils",
+"a": "Syracuse Orange",
+"bk": {}
+},
+"W305933": {
+"lg": "W",
+"t": "2026-12-28T23:00:00.000Z",
+"h": "South Carolina Gamecocks",
+"a": "Gardner-Webb Runnin' Bulldogs",
+"bk": {}
+},
+"W305934": {
+"lg": "W",
+"t": "2026-12-28T23:00:00.000Z",
+"h": "Virginia Cavaliers",
+"a": "Norfolk State Spartans",
+"bk": {}
+},
+"W305936": {
+"lg": "W",
+"t": "2026-12-29T00:00:00.000Z",
+"h": "Auburn Tigers",
+"a": "South Alabama Jaguars",
+"bk": {}
+},
+"W305937": {
+"lg": "W",
+"t": "2026-12-29T00:00:00.000Z",
+"h": "Miami (FL) Hurricanes",
+"a": "Bethune-Cookman Wildcats",
+"bk": {}
+},
+"W305938": {
+"lg": "W",
+"t": "2026-12-29T00:00:00.000Z",
+"h": "Pittsburgh Panthers",
+"a": "Notre Dame Fighting Irish",
+"bk": {}
+},
+"W305939": {
+"lg": "W",
+"t": "2026-12-29T00:00:00.000Z",
+"h": "Clemson Tigers",
+"a": "Kennesaw State Owls",
+"bk": {}
+},
+"W305940": {
+"lg": "W",
+"t": "2026-12-29T00:00:00.000Z",
+"h": "West Florida Argonauts",
+"a": "Texas-Arlington Mavericks",
+"bk": {}
+},
+"W305941": {
+"lg": "W",
+"t": "2026-12-29T00:30:00.000Z",
+"h": "Vanderbilt Commodores",
+"a": "Little Rock Trojans",
+"bk": {}
+},
+"W305942": {
+"lg": "W",
+"t": "2026-12-29T00:30:00.000Z",
+"h": "Arkansas Razorbacks",
+"a": "Louisiana-Monroe Warhawks",
+"bk": {}
+},
+"W305943": {
+"lg": "W",
+"t": "2026-12-29T01:00:00.000Z",
+"h": "Texas Longhorns",
+"a": "Harvard Crimson",
+"bk": {}
+},
+"W305944": {
+"lg": "W",
+"t": "2026-12-29T01:00:00.000Z",
+"h": "North Carolina Tar Heels",
+"a": "UNC Wilmington Seahawks",
+"bk": {}
+},
+"B295659": {
+"lg": "B",
+"t": "2026-12-29T00:30:00.000Z",
+"h": "Toronto Raptors",
+"a": "New Orleans Pelicans",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-28T01:50:47Z",
+"caught": true,
+"first": [
+-5.5,
+-118,
+-103
+],
+"cur": [
+-5.5,
+-118,
+-103
+],
+"ch": null,
+"l5": [
+-5.5,
+-118,
+-103
+],
+"n": 0,
+"at": "2026-12-28T04:55:00Z"
+},
+"t": {
+"t0": "2026-12-28T01:50:47Z",
+"caught": true,
+"first": [
+223.5,
+-111,
+-109
+],
+"cur": [
+223.5,
+-111,
+-109
+],
+"ch": null,
+"l5": [
+223.5,
+-111,
+-109
+],
+"n": 0,
+"at": "2026-12-28T04:55:00Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-28T02:10:47Z",
+"caught": true,
+"first": [
+-6.5,
+-105,
+-115
+],
+"cur": [
+-5.5,
+-114,
+-106
+],
+"ch": 150.5,
+"l5": [
+-6.5,
+-105,
+-115
+],
+"n": 1,
+"at": "2026-12-28T04:55:00Z"
+},
+"t": {
+"t0": "2026-12-28T02:10:47Z",
+"caught": true,
+"first": [
+223.5,
+-110,
+-110
+],
+"cur": [
+223.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+223.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-28T04:55:00Z"
+}
+}
+}
+},
+"B295660": {
+"lg": "B",
+"t": "2026-12-29T01:00:00.000Z",
+"h": "Boston Celtics",
+"a": "Cleveland Cavaliers",
+"bk": {
+"fanduel": {
+"s": {
+"t0": "2026-12-28T03:09:33Z",
+"caught": true,
+"first": [
+-10.5,
+-106,
+-114
+],
+"cur": [
+-10.5,
+-106,
+-114
+],
+"ch": null,
+"l5": [
+-10.5,
+-106,
+-114
+],
+"n": 0,
+"at": "2026-12-28T04:55:00Z"
+},
+"t": {
+"t0": "2026-12-28T03:09:33Z",
+"caught": true,
+"first": [
+223.5,
+-106,
+-114
+],
+"cur": [
+223.5,
+-106,
+-114
+],
+"ch": null,
+"l5": [
+223.5,
+-106,
+-114
+],
+"n": 0,
+"at": "2026-12-28T04:55:00Z"
+}
+},
+"draftkings": {
+"s": {
+"t0": "2026-12-28T03:14:32Z",
+"caught": true,
+"first": [
+-10.5,
+-110,
+-110
+],
+"cur": [
+-10.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+-10.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-28T04:55:00Z"
+},
+"t": {
+"t0": "2026-12-28T03:14:32Z",
+"caught": true,
+"first": [
+222.5,
+-115,
+-105
+],
+"cur": [
+222.5,
+-111,
+-109
+],
+"ch": null,
+"l5": [
+222.5,
+-115,
+-105
+],
+"n": 0,
+"at": "2026-12-28T04:55:00Z"
+}
+}
+}
+},
+"B295661": {
+"lg": "B",
+"t": "2026-12-29T02:00:00.000Z",
+"h": "Phoenix Suns",
+"a": "Golden State Warriors",
+"bk": {
+"draftkings": {
+"s": {
+"t0": "2026-12-28T04:38:45Z",
+"caught": true,
+"first": [
+-8.5,
+-110,
+-110
+],
+"cur": [
+-9.5,
+-106,
+-115
+],
+"ch": 11.3,
+"l5": [
+-8.5,
+-110,
+-110
+],
+"n": 1,
+"at": "2026-12-28T04:55:00Z"
+},
+"t": {
+"t0": "2026-12-28T04:38:45Z",
+"caught": true,
+"first": [
+218.5,
+-110,
+-110
+],
+"cur": [
+218.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+218.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-28T04:55:00Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2026-12-28T04:40:00Z",
+"caught": true,
+"first": [
+-8.5,
+-110,
+-110
+],
+"cur": [
+-8.5,
+-115,
+-105
+],
+"ch": null,
+"l5": [
+-8.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-28T04:55:00Z"
+},
+"t": {
+"t0": "2026-12-28T04:40:00Z",
+"caught": true,
+"first": [
+218.5,
+-110,
+-110
+],
+"cur": [
+218.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+218.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2026-12-28T04:55:00Z"
+}
+}
+}
+},
+"B295662": {
+"lg": "B",
+"t": "2026-12-29T03:30:00.000Z",
+"h": "Denver Nuggets",
+"a": "Minnesota Timberwolves",
+"bk": {}
+}
+}
+}

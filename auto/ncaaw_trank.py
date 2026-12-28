@@ -1,7 +1,7 @@
 # PAPER TEST ONLY (Dec 25 2026, user yes): our T-Rank-STYLE women's rating beside the first women's model (W2, ncaaw_model.py). Never bets, never alerts, 0 Odds API credits.
 # Rating: opponent-adjusted offense, defense and pace from box scores (sportsdataverse, CC-BY-4.0). FROZEN: prior .8 / 4 games, home 1.4%, 40-day recency, monthly scale. Nothing is taken from barttorvik.com (it blocks bots).
 #   Backtest TR1 (research/model_study/FINDINGS.md, Dec 25). Injuries are NOT in the number.
-# Lines come from the saved files of the two running jobs (line_watch.json, ncaaw_model.json), so both models are judged on the same games and prices.
+# Lines come from the saved files of the two running jobs (line_watch_full.json, ncaaw_model.json), so both models are judged on the same games and prices.
 # PRE-REGISTERED Dec 25, before any graded game:
 #  MAIN 'open'   : the first DraftKings/FanDuel spread the watcher truly caught, 3+ points better than our number, same number (or better) still there 5+ minutes later. Our number must be SAVED BEFORE that line appeared.
 #                  READ at 100 graded: PASS = > 52.4% wins AND average move toward us > the average move toward the favorite in ALL games whose first line was caught (difference: 90% range above 0).
@@ -103,7 +103,7 @@ for k in range(3):
 def numat(x, t, j):   # our number as it stood before time t
     o = [n for n in x['num'] if when(n[0]) <= when(t)]; return o[-1][j] if o and o[-1][j] is not None else None
 # ---- 4) paper picks
-LW = {g['eid']: g for g in load('line_watch.json', {}).get('games', {}).values() if g.get('lg') == 'W' and g.get('eid') and g.get('fair') is not None}; W2 = load('ncaaw_model.json', {}).get('games', {})
+LW = {g['eid']: g for g in load('line_watch_full.json', {}).get('games', {}).values() if g.get('lg') == 'W' and g.get('eid') and g.get('fair') is not None}; W2 = load('ncaaw_model.json', {}).get('games', {})
 def best(c): c = [q for q in c if q['e'] >= 3]; return max(c, key=lambda q: q['e']) if c else None
 for i, x in GM.items():
     lw = LW.get(i)

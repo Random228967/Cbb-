@@ -1,3 +1,5 @@
 # Password lock (auto/lock.mjs): these files are scrambled on GitHub
 /*.json filter=lock
 /PAPER_TESTS.md filter=lock
+/line_watch.json -filter
+# line_watch.json: sportsbook lines only, no picks (auto/line_watch_public.py)

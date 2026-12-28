@@ -6,7 +6,7 @@
 #   to that book's last pre-tip line > 0 with its 90% range above 0. Dead at 50 if the average move is <= 0. Injuries are not in the number.
 import json, os, re, sys, time, math, unicodedata, urllib.request, datetime as dt
 from zoneinfo import ZoneInfo
-F = 'line_watch.json'; NY = ZoneInfo('America/New_York'); AN = {'68': 'draftkings', '69': 'fanduel', '1968': 'fanduel'}
+F = 'line_watch_full.json'; NY = ZoneInfo('America/New_York'); AN = {'68': 'draftkings', '69': 'fanduel', '1968': 'fanduel'}
 utc = lambda: dt.datetime.now(dt.timezone.utc); iso = lambda d: d.strftime('%Y-%m-%dT%H:%M:%SZ'); when = lambda t: dt.datetime.fromisoformat(t.replace('Z', '+00:00'))
 def J(u):
     for a in range(2):

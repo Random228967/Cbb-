@@ -8,8 +8,8 @@ def wl(P): return sum(p.get('status') == 'WIN' for p in P), sum(p.get('status') 
 def txt(w, l, extra=''): return f'{w}-{l}' + (f', {extra}' if extra else '') if w + l else 'No results yet'
 def mv(r): return '' if not r or r.get('move') is None else f"line moved {r['move']:+.1f} pts our way" if r['move'] >= 0 else f"line moved {abs(r['move']):.1f} pts against us"
 def rows():
-    W = (L('ncaaw_model.json').get('record') or {}).get('main') or {}; A = L('ncaaw_absence.json'); AR, H = A.get('record') or {}, A.get('hindsight') or {}; O = L('line_watch.json').get('record') or {}
-    Q = L('line_watch.json').get('openers') or []
+    W = (L('ncaaw_model.json').get('record') or {}).get('main') or {}; A = L('ncaaw_absence.json'); AR, H = A.get('record') or {}, A.get('hindsight') or {}; O = L('line_watch_full.json').get('record') or {}
+    Q = L('line_watch_full.json').get('openers') or []
     TR = {k: ((L('ncaaw_trank.json').get('record') or {}).get(k) or {}) for k in ('open', 'blend', 'morning')}
     S = (L('smallconf_ledger.json').get('record') or {}).get('all') or {}; M = L('meac_ledger.json').get('record') or {}; E = [p for p in L('ev_ledger.json').get('picks', []) if p.get('league') == 'NCAAB']
     sp, ml = wl([p for p in E if p.get('mk') == 's']), wl([p for p in E if p.get('mk') == 'm']); alt = [r for r in L('alt_ledger.json').get('rows', []) if r.get('status') == 'GRADED']
