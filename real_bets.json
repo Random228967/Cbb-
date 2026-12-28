@@ -4097,11 +4097,11 @@
    "odds": 111.0,
    "boost": "25% Profit Boost from -113",
    "wager": 25.0,
-   "net": 27.65,
+   "net": 27.75,
    "result": "W",
    "detail": "Won (5 receiving yards)",
-   "source": "box score Dec 27; stake and odds assumed from the app",
-   "notes": "PROVISIONAL: replace stake, odds and net from his next recording"
+   "source": "Dec 27 6:18 PM screen recording (stake, odds, payout); result from box score",
+   "notes": "Slip seen in the 6:18 PM recording"
   },
   {
    "date": "2026-12-27",
@@ -4126,7 +4126,7 @@
    "matchup": "MIL Bucks @ ORL Magic",
    "type": "Player props",
    "selection": "Tristan da Silva Under 14.5 Points",
-   "odds": -111.0,
+   "odds": -113.0,
    "boost": null,
    "wager": 30.0,
    "net": -30.0,
@@ -4148,8 +4148,8 @@
    "net": 29.41,
    "result": "W",
    "detail": "Won (19 points)",
-   "source": "box score Dec 27; $30 stake assumed, book and odds from the app",
-   "notes": "PROVISIONAL: replace stake, book, odds and net from his next recording. Ticked 7:50 AM ET"
+   "source": "Dec 27 6:18 PM screen recording (stake, odds, payout); result from box score",
+   "notes": "Slip seen in the 6:18 PM recording"
   },
   {
    "date": "2026-12-27",
@@ -4158,14 +4158,14 @@
    "matchup": "CHA Hornets @ MIA Heat",
    "type": "Player props",
    "selection": "Dennis Schroder Under 3.5 Rebounds",
-   "odds": -137.0,
+   "odds": -158.0,
    "boost": null,
    "wager": 30.0,
-   "net": 21.9,
+   "net": 18.98,
    "result": "W",
    "detail": "Won (2 rebounds)",
-   "source": "box score Dec 27; $30 stake assumed, book and odds from the app",
-   "notes": "PROVISIONAL: replace stake, book, odds and net from his next recording. Ticked 7:50 AM ET"
+   "source": "Dec 27 6:18 PM screen recording (stake, odds, payout); result from box score",
+   "notes": "Slip seen in the 6:18 PM recording"
   },
   {
    "date": "2026-12-27",
@@ -4180,8 +4180,8 @@
    "net": 25.64,
    "result": "W",
    "detail": "Won (3 rebounds)",
-   "source": "box score Dec 27; $30 stake assumed, book and odds from the app",
-   "notes": "PROVISIONAL: replace stake, book, odds and net from his next recording. Ticked 12:00 PM ET"
+   "source": "Dec 27 6:18 PM screen recording (stake, odds, payout); result from box score",
+   "notes": "Slip seen in the 6:18 PM recording"
   },
   {
    "date": "2026-12-27",
@@ -4190,14 +4190,14 @@
    "matchup": "MIL Bucks @ ORL Magic",
    "type": "Player props",
    "selection": "Nikola Vucevic Under 7.5 Rebounds",
-   "odds": 114.0,
+   "odds": 112.0,
    "boost": null,
    "wager": 30.0,
-   "net": 34.2,
+   "net": 33.6,
    "result": "W",
    "detail": "Won (7 rebounds)",
-   "source": "box score Dec 27; $30 stake assumed, book and odds from the app",
-   "notes": "PROVISIONAL: replace stake, book, odds and net from his next recording. Ticked 5:29 PM ET"
+   "source": "Dec 27 6:18 PM screen recording (stake, odds, payout); result from box score",
+   "notes": "Slip seen in the 6:18 PM recording"
   },
   {
    "date": "2026-12-27",
@@ -4214,6 +4214,54 @@
    "detail": "Won (4 rebounds)",
    "source": "box score Dec 27; $30 stake assumed, book and odds from the app",
    "notes": "PROVISIONAL: replace stake, book, odds and net from his next recording. Ticked 5:53 PM ET"
+  },
+  {
+   "date": "2026-12-27",
+   "book": "DraftKings",
+   "sport": "NBA",
+   "matchup": "MIN Timberwolves @ GSW Warriors",
+   "type": "Player props",
+   "selection": "Gui Santos Under 9.5 Points",
+   "odds": -106.0,
+   "boost": null,
+   "wager": 30.0,
+   "net": -30.0,
+   "result": "L",
+   "detail": "Lost (14 points, 4th quarter)",
+   "source": "Dec 27 6:18 PM screen recording (stake, odds, payout); result from box score",
+   "notes": "Placed 7:52 AM ET"
+  },
+  {
+   "date": "2026-12-27",
+   "book": "DraftKings",
+   "sport": "NBA",
+   "matchup": "Pacers @ Nuggets + 76ers @ Clippers",
+   "type": "Parlay",
+   "selection": "3 Pick SGPx: Pacers +21.5, Pacers-Nuggets Under 250.5, 76ers-Clippers Over 214.5",
+   "odds": 166.0,
+   "boost": "30% Boost from about +128",
+   "wager": 25.0,
+   "net": -25.0,
+   "result": "L",
+   "detail": "Lost (Pacers lost by 23)",
+   "source": "box score Dec 27; stake and odds from the app",
+   "notes": "PROVISIONAL: replace stake and odds from his next recording. Placed 2:01 PM ET"
+  },
+  {
+   "date": "2026-12-27",
+   "book": "DraftKings",
+   "sport": "NFL",
+   "matchup": "JAX Jaguars @ DAL Cowboys",
+   "type": "SGP",
+   "selection": "3 Pick SGP (live): Brevyn Spann-Ford Under 2.5 receptions, Parker Washington Under 3.5 receptions, Tyler Goodson Over 31.5 rushing yards",
+   "odds": 490.0,
+   "boost": "30% Boost",
+   "wager": 15.0,
+   "net": -15.0,
+   "result": "L",
+   "detail": "Lost (Spann-Ford has 4 catches)",
+   "source": "box score Dec 27; stake and minimum odds from the app",
+   "notes": "PROVISIONAL: replace stake and odds from his next recording. Ticked 10:07 PM ET"
   }
  ]
 }
