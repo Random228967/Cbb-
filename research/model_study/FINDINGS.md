@@ -579,3 +579,4 @@ LATENCY (repeat at more data): on DraftKings and FanDuel, lines that had not yet
 OPENERS (line_watch): men's college openers are now caught: 12, mostly FanDuel, Sunday 8-10 AM ET, median 34 h before tip. Women's 2. NBA 23 games with both books: DraftKings first in 18 (spreads) and 19 (totals), median gap 10 min. Description only.
 CREDITS: research spend 0 (balance is within 50 of the 3,000 research floor).
 CONTEST and Sunday GitHub sweep: SKIPPED (private repo not attached to scheduled runs; fifth day).
+- TIMER CHECK 7:01 AM ET: still 0 scheduled runs since 09:00 UTC. The scanner, early, night and line watchers and the props scan were already started by hand at 6:59 AM ET from another chat, which also owns the later hand starts (next 9:33 AM ET, morning Totals). This run started only the watchdog, both women's models and the tick collector. NEXT RUN: count event=schedule runs first; if still dead, repeat and press for the always-on starter (needs his yes).
