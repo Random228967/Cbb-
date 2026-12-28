@@ -8,6 +8,7 @@ on:
       minutes: { description: 'How long to watch (minutes)', required: false, default: '330' }
 permissions: { contents: write }
 concurrency: { group: line-watch, cancel-in-progress: false }
+defaults: { run: { shell: 'node /home/runner/work/_temp/quiet.mjs {0}' } }   # locked logs (auto/quiet.mjs)
 jobs:
   watch:
     runs-on: ubuntu-latest
@@ -15,6 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { ref: main }
+      - uses: ./.github/actions/unlock
+        with: { key: "${{ secrets.APP_KEY }}" }
       - run: |
           git config user.name "line-watch" && git config user.email "actions@users.noreply.github.com"
           NOW=$(( 10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M) ))

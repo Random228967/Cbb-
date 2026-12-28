@@ -11,6 +11,7 @@ on:
 permissions:
   contents: write
 concurrency: { group: deriv-test, cancel-in-progress: false }
+defaults: { run: { shell: 'node /home/runner/work/_temp/quiet.mjs {0}' } }   # locked logs (auto/quiet.mjs)
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -18,6 +19,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { ref: main }   # Dec 21: a queued run used to start on the commit from when it was queued
+      - uses: ./.github/actions/unlock
+        with: { key: "${{ secrets.APP_KEY }}" }
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - name: Run

@@ -1,0 +1,14 @@
+# Fails (GitHub then emails the owner) when a chat or the app saves a record or pick file without the lock. Prints file names only.
+name: Lock guard
+on:
+  push:
+    branches: [main]
+    paths: ['*.json', 'PAPER_TESTS.md', '.gitattributes']
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: node auto/lock.mjs check

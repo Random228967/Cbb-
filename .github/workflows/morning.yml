@@ -9,6 +9,7 @@ on:
   workflow_dispatch: {}
 permissions: { contents: write }
 concurrency: { group: morning, cancel-in-progress: false }
+defaults: { run: { shell: 'node /home/runner/work/_temp/quiet.mjs {0}' } }   # locked logs (auto/quiet.mjs)
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -16,6 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { ref: main }
+      - uses: ./.github/actions/unlock
+        with: { key: "${{ secrets.APP_KEY }}" }
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: npm install --no-save web-push@3 --silent || echo "web-push install failed (app alerts off)"

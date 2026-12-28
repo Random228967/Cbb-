@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: paper-tests, cancel-in-progress: false }
+defaults: { run: { shell: 'node /home/runner/work/_temp/quiet.mjs {0}' } }   # locked logs (auto/quiet.mjs)
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -16,6 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { ref: main }
+      - uses: ./.github/actions/unlock
+        with: { key: "${{ secrets.APP_KEY }}" }
       - run: |
           git config user.name "paper-tests" && git config user.email "actions@users.noreply.github.com"
           for i in 1 2 3 4 5 6; do

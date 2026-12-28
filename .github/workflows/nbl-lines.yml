@@ -5,9 +5,11 @@ on:
     - cron: '7,37 * * * *'
   workflow_dispatch: {}
   push:
+    branches: [main]
     paths: ['auto/nbl_lines.mjs', '.github/workflows/nbl-lines.yml']
 permissions: { contents: write }
 concurrency: { group: nbl-lines, cancel-in-progress: false }
+defaults: { run: { shell: 'node /home/runner/work/_temp/quiet.mjs {0}' } }   # locked logs (auto/quiet.mjs)
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -15,6 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { ref: main }
+      - uses: ./.github/actions/unlock
+        with: { key: "${{ secrets.APP_KEY }}" }
       - run: node auto/nbl_lines.mjs
         env: { ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}' }
       - run: |
