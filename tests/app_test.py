@@ -66,7 +66,7 @@ def fpdata():
     d['rows']=[mk('Fresh Guy'),mk('Stale Guy',priced_at=iso(-200)),mk('Started Guy',commence_time=iso(-15)),mk('Losing Guy',p_market=.49),mk('Pinny Guy',pin=dict(line=14.5,over=102,under=-136,fair=.462,ev=-.118)),mk('Waiting Guy',bet_state='wait',play_now=False,wait_reason='X questionable')]; d['generated_at']=iso(-5); d['alert_error']=None; return d
 with sync_playwright() as pw:
     print('--- normal'); a=App(pw,fp=fpdata()).go(); t=a.txt('#nuPicks'); a.p.screenshot(path='/tmp/t/picks.png',full_page=False)
-    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.36.1')
+    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.36.2')
     cards=a.p.eval_on_selector_all(':is(#nuPicks,#nuRest) > article','e=>e.map(x=>x.innerText)')
     c=lambda n: next((x for x in cards if f'Over {140+n}.5' in x),'')
     check('fresh 2.6% college bet is not called moved','moved' not in c(1),c(1)); check('break-even shown','Break-even price: -113' in c(1),c(1))
@@ -130,5 +130,12 @@ with sync_playwright() as pw:
 with sync_playwright() as pw:
     print('--- paper test list'); a=App(pw); a.files={'paper_tests.json':json.dumps({'groups':[{'title':'Running','tests':[dict(name='Test <b>A</b>',what='What it does',now='3-2',n=5,need=100)]}]})}; a.go(); a.tab('nuVResults')
     a.p.locator('#nuPaperList summary').click(); a.p.wait_for_timeout(200); t=a.txt('#nuPaperList'); check('paper tests listed and escaped','1 paper tests running' in t and 'Test <b>A</b>' in t and '5 of 100 graded' in t,t); a.p.evaluate("nuRenderResults()") if a.p.evaluate("typeof nuRenderResults")=='function' else None; check('list stays open',a.p.evaluate("document.querySelector('#nuPaperList').open")); a.close()
+with sync_playwright() as pw:
+    print('--- v10.36.2 bonus gray'); et=dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))); bt=lambda i:dict(id=f'b{i}',order=i,type='single',status='open',stake='$5',title=f'Boost {i}',game='A @ B',rule='r',legs=[dict(text='Leg',price='-110')],est_odds='+100',win='50%',why='w',steps=[])
+    a=App(pw); a.files={'bonus_today.json':json.dumps(dict(day=(et-dt.timedelta(days=1)).strftime('%Y-%m-%d'),until=(et+dt.timedelta(days=1)).strftime('%Y-%m-%d'),note='',footer='',tokens=[bt(1),bt(2)]))}; a.go(); a.tab('nuVBonus')
+    gray=lambda n: a.p.locator('#nuBonusBody article',has_text=f'Boost {n}').evaluate("e=>Number(getComputedStyle(e).opacity)<.6"); tk=lambda n,f: a.p.locator('#nuBonusBody article',has_text=f'Boost {n}').locator(f'[data-bonus-check="{f}"]')
+    check('unticked bonus is not gray',not gray(1) and not gray(2)); tk(1,'placed_at').click(); a.p.wait_for_timeout(300); a.p.screenshot(path='/tmp/t/bonus.png'); check('placed bonus grays out, others do not',gray(1) and not gray(2))
+    a.p.keyboard.press('Escape'); a.p.reload(); a.p.wait_for_timeout(3500); a.tab('nuVBonus'); check('still gray after a reload',gray(1) and not gray(2)); tk(1,'placed_at').click(); a.p.wait_for_timeout(300); check('un-ticked bonus is normal again',not gray(1))
+    tk(2,'missing_at').click(); a.p.wait_for_timeout(300); check('line-wasn\'t-there bonus grays out',gray(2)); check('bonus no page errors',not a.err,a.err); a.close()
 print('\nPASSED',ok,'FAILED',bad)
 sys.exit(1 if bad else 0)
