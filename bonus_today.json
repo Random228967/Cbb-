@@ -1,9 +1,37 @@
 {
  "day": "2026-12-27",
  "until": "2026-12-27",
- "note": "Only bet left tonight. Turn the 50% boost on before placing. No boost, no bet.",
+ "note": "Turn the boost on before placing. No boost, no bet.",
  "footer": "Your FanDuel 25% boost is used.",
  "tokens": [
+  {
+   "id": "dksgplive-1227",
+   "status": "open",
+   "type": "sgp",
+   "game": "Jaguars @ Cowboys, LIVE (halftime)",
+   "why": "",
+   "steps": [],
+   "order": -9,
+   "title": "DraftKings 30% NFL SGP Boost: bet $15 before the 2nd half",
+   "stake": "$15",
+   "rule": "One live same-game parlay. Take it only if the slip shows +470 or longer WITH the boost and all three lines still match. Otherwise skip.",
+   "legs": [
+    {
+     "text": "Brevyn Spann-Ford Under 2.5 receptions",
+     "price": "-140"
+    },
+    {
+     "text": "Brenton Strange Under 2.5 receptions",
+     "price": "-140"
+    },
+    {
+     "text": "Tyler Goodson Over 31.5 rushing yards",
+     "price": "-120"
+    }
+   ],
+   "est_odds": "need +470 or longer boosted",
+   "win": "about 19%"
+  },
   {
    "id": "fansgp50-1227",
    "status": "open",
