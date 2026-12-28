@@ -63,6 +63,13 @@ with BOTH repos added. Do not retry add_repo in a run; do not run the contest in
 - Advice stands: attempt bets within ~5 min of the alert (fill 12/12 vs 25/34 later).
 
 ## Open threads (in order; exact next step)
+0. DO FIRST - HIS REQUEST (asked Dec 27 night): ARE THE BOOSTED PARLAYS WORTH THE RISK? Analysis only, 0 credits, no rule change. It is not the run's one new idea. Write the rule before computing.
+   a) His real boosted bets (real_bets.json, boost_ledger.json): parlays vs straight bets: n, record, average odds, units and dollars, range, boost size, legs, same-game or not. Leave out PROVISIONAL and unsettled rows, or show them apart.
+   b) What each parlay was worth when placed: fair chance per leg (LOWER of market no-vig and past hit rate, legs' correlation included), the book's extra cut on same-game parlays, then the boost. Give the smallest boost that covers the cut, by book and by number of legs. Say where prices are missing.
+   c) Same token, same stake: best allowed parlay vs best allowed straight bet. Compare expected profit, win rate, longest losing run and chance of being down after 50 and 100 boosts. Note tokens that REQUIRE a parlay: there the choice is parlay or skip.
+   d) Count what they cost: price-check credits, and stakes above his $30 full bet.
+   Known so far, do not redo: straight boosts at -200 to -140 (B1/B2, EXPLORATION_LOG Dec 22), 25% check (Betting Lab lessons_learned), "profit-boost parlays" under Ruled out (say what that test covered and what it did not).
+   Answer him in plain words: take, skip or only when (boost size, legs, price). A new rule needs his yes. Then delete this item.
 1. W2 NCAAW MODEL PAPER TEST (auto/ncaaw_model.py, ncaaw-model.yml every 30 min, free) -> ncaaw_model.json / ncaaw_today.json (app tab "Women").
    2-2 (n=4), avg move +0.25. No games until ~Dec 28. Each run: record, share of lines unchanged at 7:30, avg move; pre-registered read in the file header
    (stop at 50 if move <= 0; read at 100). Each morning with games: WebSearch players missing for paper picks -> one-line sourced note in ncaaw_notes.json.
