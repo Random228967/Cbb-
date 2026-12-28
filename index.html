@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.35.0">
+<html lang="en" data-build="v10.35.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.35.0</title>
+  <title>CBB Deep Edge Engine — Build v10.35.1</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -360,7 +360,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.35.0</span>
+        <span class="badge-build" id="buildBadge">v10.35.1</span>
       </div>
     </div>
   </header>
@@ -436,7 +436,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.35.0';
+      var BUILD_VERSION = 'v10.35.1';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1318,6 +1318,7 @@
             (grp[k].bet ? (grp[k].small ? small : bets) : filt).push(grp[k].p);
           });
           var pinLed = Object.keys(grp).filter(function (k) { return grp[k].bet && grp[k].pinLed && bets.concat(small).indexOf(grp[k].p) >= 0; }).map(function (k) { return grp[k].p; });
+          state.nuSplit = { bets: bets, small: small, noLine: noLine, late: lateN, sent: Object.keys(grp).filter(function (k) { return grp[k].bet; }).reduce(function (m, k) { m[k] = 1; return m; }, {}) };   // v10.35.1: Results shows exactly these bets
           var B = t(bets), Sm = t(small), F = t(filt), P = t(pass), A = t(bets.concat(small, filt)), PL = t(pinLed);
           var smTxt = Sm.w + '–' + Sm.l + ' (' + fmtSigned(Sm.u * 0.5, 'u', 1) + ' at ½u)';
           $('nuRec').textContent = B.w + '–' + B.l;
@@ -1777,22 +1778,34 @@
         });
         return nuTestStats(rows, function (r) { return r.clv; });
       }
+      // v10.35.1 (user yes, Dec 27): bets that were sent and picks that were only tracked are separate cards. Real bets use the same list as the record on Picks, so the two never disagree.
+      function nuSentRow(name, list, u) {
+        var g = list.filter(function (p) { return p.status === 'WIN' || p.status === 'LOSS'; }), w = g.filter(function (p) { return p.status === 'WIN'; }).length, open = list.filter(function (p) { return p.status === 'OPEN'; }).length;
+        var un = u * g.reduce(function (s, p) { return s + (isNum(p.pnl) ? Number(p.pnl) : p.status === 'WIN' ? americanToDecimal(p.price) - 1 : -1); }, 0);
+        var c = g.filter(function (p) { return isNum(p.pin_close_fair); }).map(function (p) { return (p.pin_close_fair * americanToDecimal(isNum(p.slip_price) ? p.slip_price : p.price) - 1) * 100; });   // same measure as daily_status.py: the price on the bet slip, valued at Pinnacle's last line
+        var avg = c.length ? c.reduce(function (a, b) { return a + b; }, 0) / c.length : null, beat = c.length ? Math.round(100 * c.filter(function (v) { return v > 0; }).length / c.length) : null;
+        var v = c.length < 100 ? ['Too early to judge', '#9AA4B2'] : beat >= 52 && avg > 0 ? ['Beating the closing line', '#3DDC84'] : ['Not beating the closing line', '#FF7A6B'];
+        return '<div class="nu-li" style="display:block"><div style="display:flex;justify-content:space-between;gap:12px"><span>' + esc(name) + '</span><b class="' + (un > 0 ? 'nu-pos' : un < 0 ? 'nu-neg' : '') + '">' + w + '–' + (g.length - w) + ' · ' + fmtSigned(un, 'u', 1) + '</b></div><small style="display:block;color:' + v[1] + ';font-weight:600">' + v[0] + '</small>' +
+          '<small>' + (c.length ? 'Against Pinnacle\'s closing line: ' + fmtSigned(avg, '%', 1) + ' on average, better on ' + beat + '% (' + c.length + ' bets with a closing line)' : 'No closing lines yet') + (open ? ' · ' + open + ' open' : '') + '</small></div>';
+      }
       function nuTestHtml() {
-        var evP = (state.nuEv && state.nuEv.picks || []).filter(function (p) { return p.status !== 'VOID' && nuInTest(p); });
-        var pinP = (state.nuPin && state.nuPin.picks || []).filter(function (p) { return p.status !== 'VOID' && nuInTest(p); });
+        var S = state.nuSplit; if (!S) return '';
+        var key = function (p) { return String(p.pick_id).replace(/^(evp?|pass)_/, ''); }, paper = function (d) { return (d && d.picks || []).filter(function (p) { return p.status !== 'VOID' && !p.deleted && nuInTest(p) && !S.sent[key(p)]; }); };
+        var evP = paper(state.nuEv), pinP = paper(state.nuPin), out = [S.noLine ? S.noLine + ' where you marked the line as gone' : '', S.late ? S.late + ' ticked after the game started' : ''].filter(Boolean);
         var evClv = function (p) { return isNum(p.pin_clv_ev) ? p.pin_clv_ev * 100 : isNum(p.clv_ev) ? p.clv_ev * 100 : null; };
-        var pctFmt = function (v) { return fmtSigned(v, '%', 1); };
-        return '<div class="nu-group"><h3>300-pick test · since Dec 9, 7 PM ET</h3><div class="nu-box">' +
-          nuTestRow('+EV scanner: 8-book consensus', nuTestStats(evP, evClv), 'closing edge', pctFmt) +
-          nuTestRow('+EV scanner: Pinnacle method', nuTestStats(pinP, evClv), 'closing edge', pctFmt) +
+        var pctFmt = function (v) { return fmtSigned(v, '%', 1); }, fine = '<div class="nu-fine" style="text-align:left;margin-top:8px">';
+        return '<div class="nu-group" id="nuSentCard"><h3>Real bets · sent to you since Dec 9</h3><div class="nu-box">' + nuSentRow('Full bets', S.bets, 1) + (S.small.length ? nuSentRow('Small bets (½ unit)', S.small, 0.5) : '') + '</div>' +
+          fine + 'Bets the scanner sent you, each counted once, at the prices sent.' + (out.length ? ' Left out: ' + out.join(' and ') + '.' : '') + '</div></div>' +
+          '<div class="nu-group" id="nuPaperCard"><h3>Paper picks · never sent as bets</h3><div class="nu-box">' +
+          nuTestRow('8-book consensus', nuTestStats(evP, evClv), 'closing edge', pctFmt) +
+          nuTestRow('Pinnacle method', nuTestStats(pinP, evClv), 'closing edge', pctFmt) +
           (function () {
-            var picked = {}; evP.concat(pinP).forEach(function (p) { picked[String(p.pick_id).replace(/^evp?_/, '')] = 1; });
-            var passes = (state.nuPass && state.nuPass.picks || []).filter(function (p) { return p.status !== 'VOID' && nuInTest(p) && !picked[String(p.pick_id).replace(/^pass_/, '')]; });
+            var picked = {}; evP.concat(pinP).forEach(function (p) { picked[key(p)] = 1; });
+            var passes = paper(state.nuPass).filter(function (p) { return !picked[key(p)]; });
             return nuTestRow('Comparison: scanner passes (2–5% edge, not picked)', nuTestStats(passes, evClv), 'closing edge', pctFmt);
           })() +
-          '</div><div class="nu-fine" style="text-align:left;margin-top:8px">Beating the closing line is the early signal: after 100 picks, a strategy is on track if it beats the close on 52%+ of picks with a positive average. Win-loss needs the full 300. The passes row is a comparison only and is not part of the test.</div></div>';
+          '</div>' + fine + 'Tracked for testing only, at listed prices that often weren\'t really available. Picks can appear under both methods. A method is on track if, after 100 picks, it beats the closing line on 52%+ of them with a positive average. Win-loss needs the full 300.</div></div>';
       }
-      // ---- detailed log of every test pick ----
       function nuTestPicks() {
         var out = [], bn = function (k) { return nuBookName(k || ''); };
         var evPick = function (p, strat) {
