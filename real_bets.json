@@ -4102,6 +4102,22 @@
    "detail": "Won (5 receiving yards)",
    "source": "box score Dec 27; stake and odds assumed from the app",
    "notes": "PROVISIONAL: replace stake, odds and net from his next recording"
+  },
+  {
+   "date": "2026-12-27",
+   "book": "Fanatics",
+   "sport": "NFL",
+   "matchup": "JAX Jaguars @ DAL Cowboys",
+   "type": "SGP",
+   "selection": "4 Leg SGP: Jaguars Moneyline, Cowboys Total u30.5, Javonte Williams Receptions u2.5, Parker Washington Receptions u5.5",
+   "odds": 481.0,
+   "boost": "Boost from +385",
+   "wager": 25.0,
+   "net": 0.0,
+   "result": "O",
+   "detail": "Cashout (Even)",
+   "source": "slip screenshot Dec 27, cash-out confirmed in chat",
+   "notes": "Placed 4:02 PM ET. Cash-out offer shown was $25.00"
   }
  ]
 }
