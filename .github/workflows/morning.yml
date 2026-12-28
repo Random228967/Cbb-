@@ -1,10 +1,18 @@
-# Morning college totals (user yes, Dec 23 2026): live half bets, alerts to the app. Never places a bet. Rules are at the top of auto/morning.mjs.
+# Morning college totals (user yes, Dec 23 2026): live bets, alerts to the app. Never places a bet. Rules are at the top of auto/morning.mjs.
 name: Morning totals
 on:
   schedule:
-    - cron: '32,41,50,59 13 * 3,4 *'            # daylight time
-    - cron: '8,20,32,41,50,59 14 * 11,12,1-4 *' # 9:32 AM ET on, several tries because GitHub runs late
-    - cron: '8,20 15 * 11,12,1-4 *'
+    # Dec 28 (his yes): one look a day at 7:15 AM ET. The later times only matter if the first try had no fresh numbers or prices; morning.mjs stops after one good look and never looks after 9:55 AM.
+    - cron: '16 12 * 11,12,1-3 *'
+    - cron: '30 12 * 11,12,1-4 *'
+    - cron: '50 12 * 11,12,1-4 *'
+    - cron: '15 13 * 11,12,1-4 *'
+    - cron: '45 13 * 11,12,1-4 *'
+    - cron: '15 14 * 11,12,1-3 *'
+    - cron: '45 14 * 11,12,1-3 *'
+    - cron: '16 11 * 3,4 *'                     # daylight time
+    - cron: '30 11 * 3,4 *'
+    - cron: '50 11 * 3,4 *'
     - cron: '47 4,9 * 11,12,1-4 *'              # grade
   workflow_dispatch: { inputs: { sched: { description: 'Set by the starter only', required: false, default: '' } } }
 permissions: { contents: write }

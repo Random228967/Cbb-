@@ -1,14 +1,14 @@
-// MORNING TOTALS (user yes, Dec 23 2026): half bets ($15) on men's college totals. Own file, own record, own tab, own alert switch (auto/notify.json "morning_alerts"). NEVER places a bet.
+// MORNING TOTALS (user yes, Dec 23 2026): full bets ($30; his yes Dec 28, was $15) on men's college totals. Own file, own record, own tab, own alert switch (auto/notify.json "morning_alerts"). NEVER places a bet.
 // morning_numbers.json holds, per game, the highest total worth an Over and the lowest worth an Under. It is made fresh each morning elsewhere; without a fresh file nothing runs.
-// RULES (written before the first bet): 9:30-11:30 AM ET on game day only (later in the day tested at break-even); DraftKings, FanDuel or Fanatics; price -125 to +130; a live Odds API check must show the number (1 credit, max 4 a day, never below 3,000);
-// one bet per game; never the other side of a bet already given or ticked, and no second bet on the same side; 15+ min before tip. STOP by itself once 30 graded bets have an average line value of 0 or less. Look at $30 at 100 graded bets.
+// RULES (written before the first bet): ONE look a day on game day, at 7:15 AM ET or the first try after it that has fresh numbers and prices, never after 9:55 AM (his yes, Dec 28; was every ~10 min from 9:30 to 11:30. In 2,067 past games the first look won and later re-checks lost); DraftKings, FanDuel or Fanatics; price -125 to +130; a live Odds API check must show the number (1 credit, max 4 a day, never below 3,000);
+// one bet per game; never the other side of a bet already given or ticked, and no second bet on the same side; 15+ min before tip. STOP by itself once 30 graded bets have an average line value of 0 or less.
 import fs from 'node:fs';
 import { pushSend } from './push_lib.mjs';
 import { balance, BET_FLOOR, comma } from './credits.mjs';
 const F = 'morning_ledger.json', read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } }, env = process.env;
 const NOW = env.NOW ? new Date(env.NOW).getTime() : Date.now(), iso = (t = NOW) => new Date(t).toISOString(), NOTIFY = read('auto/notify.json', {}), DRY = !!env.DRY;
 const etp = (t) => Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(t)).map((x) => [x.type, x.value]));
-const E = etp(NOW), day = E.year + E.month + E.day, min = Number(E.hour) * 60 + Number(E.minute), STAKE = 15, BOOKS = ['draftkings', 'fanduel', 'fanatics'], NAME = { draftkings: 'DraftKings', fanduel: 'FanDuel', fanatics: 'Fanatics' };
+const E = etp(NOW), day = E.year + E.month + E.day, min = Number(E.hour) * 60 + Number(E.minute), STAKE = 30, FROM = 435, TO = 595, BOOKS = ['draftkings', 'fanduel', 'fanatics'], NAME = { draftkings: 'DraftKings', fanduel: 'FanDuel', fanatics: 'Fanatics' };
 export const toks = (x) => new Set(String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/'/g, '').replace(/\buniversity\b/g, ' ').replace(/\b(state|saint)\b/g, 'st').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean));
 const sim = (a, b) => { const n = [...a].filter((x) => b.has(x)).length; return n / Math.max(1, new Set([...a, ...b]).size); };
 export function find(g, L, h, a, t) {   // best game in list L for our game g (either home/away order)
@@ -28,7 +28,7 @@ export function clash(g, side, L) {   // bets already given or ticked on the sam
 const dec = (o) => 1 + (o > 0 ? o / 100 : 100 / -o);
 export function record(P) {
   const G = P.filter((p) => p.bet && ['WIN', 'LOSS', 'PUSH'].includes(p.status)), v = G.map((p) => p.clv).filter(Number.isFinite), n = v.length, m = n ? v.reduce((a, b) => a + b, 0) / n : null, se = n > 1 ? Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / (n - 1) / n) : null, r2 = (x) => x == null ? null : Math.round(x * 100) / 100;
-  return { w: G.filter((p) => p.status === 'WIN').length, l: G.filter((p) => p.status === 'LOSS').length, usd: r2(G.reduce((a, p) => a + p.pnl * STAKE, 0)), n: G.length, value: r2(m), lo: r2(se == null ? null : m - 1.645 * se), hi: r2(se == null ? null : m + 1.645 * se), stop: G.length >= 30 && m != null && m <= 0 };
+  return { w: G.filter((p) => p.status === 'WIN').length, l: G.filter((p) => p.status === 'LOSS').length, usd: r2(G.reduce((a, p) => a + p.pnl * (p.stake || 15), 0)), n: G.length, value: r2(m), lo: r2(se == null ? null : m - 1.645 * se), hi: r2(se == null ? null : m + 1.645 * se), stop: G.length >= 30 && m != null && m <= 0 };
 }
 export const J = async (u) => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0', accept: 'application/json' }, signal: AbortSignal.timeout(20000) }); if (r.ok) return r.json(); } catch (e) { /* retry */ } await new Promise((z) => setTimeout(z, 1200)); } return null; };
 async function free() {   // free feed: DraftKings and FanDuel totals now
@@ -55,19 +55,19 @@ export async function grade(led) {
 }
 export async function main() {
   const led = read(F, { schema: 'morning_v1', note: 'Morning college totals. The app never places a bet.', picks: [], credits: {}, today: {} }), N = read('morning_numbers.json', {}); await grade(led); led.record = record(led.picks);
-  const fresh = N.day === day && etp(N.made_at).year + etp(N.made_at).month + etp(N.made_at).day === day; if (led.today.day !== day) led.today = { day, checks: 0 }; const T = led.today; T.numbers = fresh ? N.games.length : null; T.stopped = led.record.stop || undefined;
-  if (min >= 570 && min <= 690 && fresh && !led.record.stop) {
+  const fresh = N.day === day && etp(N.made_at).year + etp(N.made_at).month + etp(N.made_at).day === day; if (led.today.day !== day) led.today = { day, checks: 0, looked: false }; const T = led.today; T.numbers = fresh ? N.games.length : null; T.stopped = led.record.stop || undefined;
+  if (min >= FROM && min <= TO && fresh && !led.record.stop && !T.looked) {
     const NC = read('bet_checks.json', {}).checks || {}, night = (read('night_ledger.json', {}).picks || []).filter((p) => p.bet && (NC['night|' + p.id]?.placed_at || !NC['night|' + p.id]?.missing_at)).concat((read('early_ledger.json', {}).picks || []).filter((p) => p.bet && (NC['early|' + p.id]?.placed_at || !NC['early|' + p.id]?.missing_at)));   // Dec 23: one bet per game, so a night-before bet blocks the morning one
     const up = N.games.filter((g) => new Date(g.t) - NOW > 15 * 60e3 && !night.some((p) => p.gid === g.id) && !led.picks.some((p) => p.gid === g.id && p.bet)), fr = await free();
     if (!fr) T.err = 'free price feed did not answer'; else {
-      delete T.err; T.checks++; T.at = iso(); const near = up.map((g) => { const x = find(g, fr, (z) => z.home, (z) => z.away, (z) => z.t); return x && choose(g, x.Q) ? g : null; }).filter(Boolean); T.priced = up.filter((g) => find(g, fr, (z) => z.home, (z) => z.away, (z) => z.t)?.Q.length).length; T.near = near.length;
-      if (near.length) { const lv = await live(led); if (lv.err) T.err = lv.err; else { const made = [], ctx = { ev: [...(read('ev_ledger.json', {}).picks || []), ...(read('ev_pin_ledger.json', {}).picks || [])],   /* Dec 25 fix: bets found only by the Pinnacle method count too */ argon: read('argon_ledger.json', {}).picks, checks: read('bet_checks.json', {}).checks };
+      delete T.err; T.checks++; T.at = iso(); const near = up.map((g) => { const x = find(g, fr, (z) => z.home, (z) => z.away, (z) => z.t); return x && choose(g, x.Q) ? g : null; }).filter(Boolean); T.priced = up.filter((g) => find(g, fr, (z) => z.home, (z) => z.away, (z) => z.t)?.Q.length).length; T.near = near.length; if (!near.length) T.looked = true;   // Dec 28: one look a day; a look that failed is tried again
+      if (near.length) { const lv = await live(led); if (lv.err) T.err = lv.err; else { T.looked = true; const made = [], ctx = { ev: [...(read('ev_ledger.json', {}).picks || []), ...(read('ev_pin_ledger.json', {}).picks || [])],   /* Dec 25 fix: bets found only by the Pinnacle method count too */ argon: read('argon_ledger.json', {}).picks, checks: read('bet_checks.json', {}).checks };
         for (const g of near) { const x = find(g, lv.games, (z) => z.home, (z) => z.away, (z) => z.t), b = x && choose(g, x.Q), old = led.picks.find((p) => p.gid === g.id);
           if (!b) { (T.gone = T.gone || {})[g.id] = `${g.away} @ ${g.home}`; continue; } if (T.gone) delete T.gone[g.id]; const block = clash(g, b.side, ctx); if (old) { if (block) continue; led.picks.splice(led.picks.indexOf(old), 1); }
           const p = { id: g.id + '_t', gid: g.id, day, commence_time: g.t, home: g.home, away: g.away, matchup: `${g.away} @ ${g.home}`, side: b.side, selection: (b.side === 'over' ? 'Over ' : 'Under ') + b.line, line: b.line, price: b.price, book: b.book, book_name: NAME[b.book], link: b.link, worst_line: b.side === 'over' ? g.over_at : g.under_at, worst_price: -125, stake: STAKE, bet: !block, block: block || undefined, missing: g.missing || 0, note: g.note || '', status: 'OPEN', logged_at: iso() }; led.picks.push(p); if (p.bet) made.push(p); }
         if (made.length) { const r = NOTIFY.alerts === 'paused' || NOTIFY.morning_alerts === 'paused' ? 'alerts paused' : DRY ? 'dry: sent 1/1' : await pushSend({ title: NOTIFY.title || 'Message', body: `Got ${made.length === 1 ? 'one' : made.length} this morning. Tap to see ${made.length === 1 ? 'it' : 'them'}.`, url: (NOTIFY.app_url || 'https://random228967.github.io/Cbb-/') + '#morning' }), ok = /sent [1-9]/.test(r); for (const p of made) if (ok) p.alerted_at = iso(); else p.alert_failed = r; console.log('alert:', r); if (!ok) console.log('::error::MORNING ALERT NOT DELIVERED:', r); } } }
     }
-  } else if (min >= 570 && min <= 690 && !fresh) { T.err = "today's numbers are not ready"; console.log('::warning::no fresh numbers for', day); }
+  } else if (min >= FROM && min <= TO && !fresh) { T.err = "today's numbers are not ready"; console.log('::warning::no fresh numbers for', day); }
   led.updated_at = iso(); fs.writeFileSync(F, JSON.stringify(led, null, 1)); console.log('morning', JSON.stringify(led.today), 'record', JSON.stringify(led.record), 'open', led.picks.filter((p) => p.status === 'OPEN').map((p) => p.matchup + ' ' + p.selection + ' ' + p.price + ' ' + p.book + (p.bet ? '' : ' [no bet: ' + p.block + ']')));
 }
 if (!env.TEST && /morning\.mjs$/.test(process.argv[1] || '')) await main();

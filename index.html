@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.36.0">
+<html lang="en" data-build="v10.36.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.36.0</title>
+  <title>CBB Deep Edge Engine — Build v10.36.1</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -360,7 +360,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.36.0</span>
+        <span class="badge-build" id="buildBadge">v10.36.1</span>
       </div>
     </div>
   </header>
@@ -436,7 +436,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.36.0';
+      var BUILD_VERSION = 'v10.36.1';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -2275,7 +2275,7 @@
         }
       function nuRenderMorning() {
         var d = state.nuMorn, el = $('nuMorning'); if (!el) return; var sub = 'color:#9AA4B2;font-size:15px;line-height:1.45';
-        var nd = state.nuNight; if (!d || !Array.isArray(d.picks)) { if (!nd || !Array.isArray(nd.picks)) { nuHTML(el, '<div style="' + sub + '">The first check is at 9:30 AM ET on the next game day.</div>'); return; } d = { picks: [] }; } if (!nd || !Array.isArray(nd.picks)) nd = { picks: [] }; var ed = state.nuEarly; if (!ed || !Array.isArray(ed.picks)) ed = { picks: [] };
+        var nd = state.nuNight; if (!d || !Array.isArray(d.picks)) { if (!nd || !Array.isArray(nd.picks)) { nuHTML(el, '<div style="' + sub + '">The first check is at 7:15 AM ET on the next game day.</div>'); return; } d = { picks: [] }; } if (!nd || !Array.isArray(nd.picks)) nd = { picks: [] }; var ed = state.nuEarly; if (!ed || !Array.isArray(ed.picks)) ed = { picks: [] };
         var now = Date.now(), day0 = nuDayStart(), CK = nuChecks(), T = d.today || {}, R = d.record || {}, row = function (k, v) { return '<tr><td style="padding:4px 8px 4px 0;color:#9AA4B2">' + k + '</td><td style="padding:4px 0;text-align:right">' + v + '</td></tr>'; }, h3 = function (t) { return '<div style="font-weight:700;font-size:17px;margin:20px 0 8px">' + t + '</div>'; };
         var isT = function (p) { return new Date(p.commence_time).getTime() >= day0; }, all = d.picks.concat(nd.picks, ed.picks), today = all.filter(isT).sort(function (x, y) { return new Date(x.commence_time) - new Date(y.commence_time); }), past = all.filter(function (p) { return !isT(p); }).sort(function (x, y) { return new Date(y.commence_time) - new Date(x.commence_time); }), usd = function (v) { return (v < 0 ? '−' : '+') + '$' + Math.abs(Number(v) || 0).toFixed(2); };
         var recCard = function (title, L, R, note) {
@@ -2283,13 +2283,13 @@
           return h3(title) + '<div class="nu-card" style="margin:0 0 12px"><table style="width:100%;border-collapse:collapse;font-size:15px">' + row('All bets given', '<b>' + (Number(R.w) || 0) + '–' + (Number(R.l) || 0) + '</b> ' + usd(R.usd)) + row('Bets you placed', '<b>' + n('WIN') + '–' + n('LOSS') + '</b> ' + usd(sum)) + row('Better than the close by', R.value == null ? '—' : fmtSigned(R.value, ' pts', 1)) + '</table><div style="margin-top:8px;' + sub + '">' + note + '</div></div>';
         };
         var NT = nd.today || {}, NR = nd.record || {}, tmw = new Date(Date.now() + 864e5).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }).replace(/-/g, ''), nOn = NT.day === tmw, nstat = NR.stop ? 'Stopped. After 30 bets it was not beating the closing line.' : !nOn ? 'Watching starts at 6:45 AM ET.' : (all.some(function (p) { return p.day === tmw; }) ? '' : 'No bets for tomorrow yet. ') + (Number(NT.openers) || 0) + ' new lines seen' + (NT.at ? ', last look saved ' + nuFpEtClock(NT.at) : '') + '.' + (NT.err ? ' Problem: ' + NT.err + '.' : '');
-        var on = T.day === String(todayEst()).replace(/-/g, ''), m = nuEtMin(), stat = R.stop ? 'Stopped. After 30 bets it was not beating the closing line.' : m < 570 ? 'Checks run from 9:30 to 11:30 AM ET.' : !on || !T.checks ? (T.err && on ? 'Not checked: ' + T.err + '.' : m > 690 ? 'No morning check was logged today.' : 'Waiting for the first check.') : (d.picks.some(isT) ? '' : 'No morning bets today. ') + 'Checked ' + (Number(T.priced) || 0) + ' games' + (T.at ? ' at ' + nuFpEtClock(T.at) : '') + '.' + (T.err ? ' Problem: ' + T.err + '.' : '');
+        var on = T.day === String(todayEst()).replace(/-/g, ''), m = nuEtMin(), stat = R.stop ? 'Stopped. After 30 bets it was not beating the closing line.' : m < 435 ? 'One look at 7:15 AM ET.' : !on || !T.checks ? (T.err && on ? 'Not checked: ' + T.err + '.' : m > 595 ? 'No morning check was logged today.' : 'Waiting for the first check.') : (d.picks.some(isT) ? '' : 'No morning bets today. ') + 'Checked ' + (Number(T.priced) || 0) + ' games' + (T.at ? ' at ' + nuFpEtClock(T.at) : '') + '.' + (T.err ? ' Problem: ' + T.err + '.' : '');
         var ET = ed.today || {}, ER = ed.record || {}, eOn = ET.day === String(todayEst()).replace(/-/g, ''), estat = ER.stop ? 'Stopped. After 30 bets it was not beating the closing line.' : !eOn ? 'Watching starts at 6:45 AM ET.' : (Number(ET.openers) || 0) + ' new lines seen 2 to 7 days ahead' + (ET.at ? ', last look saved ' + nuFpEtClock(ET.at) : '') + '.' + (ET.err ? ' Problem: ' + ET.err + '.' : '');
         var up = [d.updated_at, nd.updated_at, ed.updated_at].filter(Boolean).sort().pop(); $('nuMorningUpd').textContent = up ? 'Updated ' + nuFpEtClock(up) : '';
         nuHTML(el, '<div class="nu-card" style="margin:0 0 12px;font-size:16px;line-height:1.4"><b>Early:</b> ' + esc(estat) + '<div style="margin-top:6px"><b>Night before:</b> ' + esc(nstat) + '</div><div style="margin-top:6px"><b>Morning:</b> ' + esc(stat) + '</div></div>' + today.map(function (p) { return nuTotCard(p); }).join('') +
-          recCard('Early record', ed.picks, ER, 'Not tested this far ahead. The same method at past opening numbers went 1,040–741. Picks you asked me to add by hand are not in "All bets given".') + recCard('Night-before record', nd.picks, NR, 'On past opening numbers it went 1,040–741. Many openers move before you can bet them, so expect less live.') + recCard('Morning record', d.picks, R, 'On past morning prices it went 72–51. Expect less live. Each keeps its own record.') +
+          recCard('Early record', ed.picks, ER, 'Not tested this far ahead. The same method at past opening numbers went 1,040–741. Picks you asked me to add by hand are not in "All bets given".') + recCard('Night-before record', nd.picks, NR, 'On past opening numbers it went 1,040–741. Many openers move before you can bet them, so expect less live.') + recCard('Morning record', d.picks, R, 'One look at 7:15 AM went 173–119 on this season\'s past prices. Expect less live. Each keeps its own record.') +
           (past.length ? '<details style="margin-top:16px"><summary style="cursor:pointer;color:#9AA4B2;font-size:15px;padding:8px 0">Earlier picks (' + past.length + ')</summary>' + past.slice(0, 40).map(function (p) { return nuTotCard(p); }).join('') + '</details>' : '') +
-          '<details style="margin-top:8px"><summary style="cursor:pointer;color:#9AA4B2;font-size:15px;padding:8px 0">Rules</summary><div style="' + sub + '">$15 half bets on men\'s college totals. Early: opening lines 2 to 7 days ahead, only when neither team plays again first. Night before: opening lines at DraftKings and FanDuel. Morning: 9:30 to 11:30 AM ET. One bet per game. The price is checked live before you are alerted. Never the other side of a bet you already have. Each one stops by itself if 30 bets do not beat the closing line. $30 bets get a look at 100.</div></details>');
+          '<details style="margin-top:8px"><summary style="cursor:pointer;color:#9AA4B2;font-size:15px;padding:8px 0">Rules</summary><div style="' + sub + '">Men\'s college totals: $30 night before and morning, $15 early. Early: opening lines 2 to 7 days ahead, only when neither team plays again first. Night before: opening lines at DraftKings and FanDuel. Morning: one look at 7:15 AM ET. One bet per game. The price is checked live before you are alerted. Never the other side of a bet you already have. Each one stops by itself if 30 bets do not beat the closing line.</div></details>');
       }
       function nuRenderMeac() {
         var d = state.nuMeac, el = $('nuMeac'); if (!d || !el) return;
