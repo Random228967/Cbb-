@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.33.4">
+<html lang="en" data-build="v10.34">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.33.4</title>
+  <title>CBB Deep Edge Engine — Build v10.34</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -205,6 +205,10 @@
     .nu-nav button.on svg { background: #173A2B; }
     .nu-view { display: none; } .nu-view.on { display: block; }
     .nu-group { margin: 0 16px 24px; }
+    .nu-daily { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .nu-daily th, .nu-daily td { padding: 8px 2px; text-align: right; white-space: nowrap; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .nu-daily th { color: #9AA4B2; font-size: 12px; font-weight: 600; }
+    .nu-daily th:first-child, .nu-daily td:first-child { text-align: left; }
     .nu-box + h3 { margin-top: 20px !important; }
     .nu-group h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: #9AA4B2; }
     .nu-box { background: #171B22; border-radius: 16px; overflow: hidden; }
@@ -349,7 +353,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.33.4</span>
+        <span class="badge-build" id="buildBadge">v10.34</span>
       </div>
     </div>
   </header>
@@ -425,7 +429,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.33.4';
+      var BUILD_VERSION = 'v10.34';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1799,6 +1803,15 @@
         copyClipboard(lines.join('\n')).then(function (ok) { toast(ok ? 'Copied ' + (lines.length - 1) + ' picks as CSV.' : 'Copy failed.', ok ? '' : 'err'); });
       }
       function nuDay(d) { var t = new Date(String(d) + 'T12:00:00Z'); return isNaN(t) ? String(d) : t.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' }); }   // '2026-12-22' -> 'Dec 22'
+      // v10.34 (user request, Dec 27): win-loss and money by day with a running total, wins green and losses red. Built from real_bets.json, newest day on top.
+      function nuDailyHtml(B) {
+        var m = {}, t = 0, W = 0, L = 0, rows = [];
+        B.forEach(function (b) { var d = m[b.date] = m[b.date] || { w: 0, l: 0, n: 0 }; if (b.result === 'W') d.w++; else if (b.result === 'L') d.l++; d.n += Number(b.net) || 0; });
+        var usd = function (v) { v = Math.round(v * 100) / 100; return '<span class="' + (v > 0 ? 'nu-pos' : v < 0 ? 'nu-neg' : '') + '">' + (v < 0 ? '-$' : '+$') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</span>'; };
+        var wl = function (w, l) { return '<span class="nu-pos">' + w + '</span>–<span class="nu-neg">' + l + '</span>'; };
+        Object.keys(m).sort().forEach(function (k) { var d = m[k]; t += d.n; W += d.w; L += d.l; rows.push('<tr><td>' + esc(nuDay(k)) + '</td><td>' + wl(d.w, d.l) + '</td><td><b>' + usd(d.n) + '</b></td><td>' + usd(t) + '</td><td>' + wl(W, L) + '</td></tr>'); });
+        return '<details id="nuDaily"' + (state.nuDailyOpen ? ' open' : '') + ' style="margin-top:12px"><summary style="cursor:pointer;color:#8AB4F8;font-weight:600;padding:10px 0;font-size:16px">Day by day · ' + rows.length + ' days</summary><table class="nu-daily"><thead><tr><th>Day</th><th>W–L</th><th>Day $</th><th>Total $</th><th>Total W–L</th></tr></thead><tbody>' + rows.reverse().join('') + '</tbody></table></details>';
+      }
       function nuRealHtml() {
         var B = (state.nuReal && state.nuReal.bets) || []; if (!B.length) return '';
         var line = function (name, g, top) {
@@ -1811,7 +1824,7 @@
         var OPENB = B.filter(nuRealOpen); B = B.filter(function (b) { return !nuRealOpen(b); }); if (!B.length) return '';
         var by = function (k) { var m = {}; B.forEach(function (b) { (m[b[k]] = m[b[k]] || []).push(b); }); return Object.keys(m).sort(function (a, b) { return m[b].length - m[a].length; }).map(function (x) { return line(x, m[x]); }).join(''); };
         var since = B.reduce(function (a, b) { return b.date < a ? b.date : a; }, '9999');
-        return '<div class="nu-group"><h3>Your real record since ' + esc(nuDay(since)) + '</h3>' + line('All bets', B, true) +
+        return '<div class="nu-group"><h3>Your real record since ' + esc(nuDay(since)) + '</h3>' + line('All bets', B, true) + nuDailyHtml(B) +
           '<h3 style="margin-top:20px">By bet type</h3><div class="nu-box">' + by('type') + '</div><h3>By sportsbook</h3><div class="nu-box">' + by('book') + '</div><h3>By sport</h3><div class="nu-box">' + by('sport') + '</div>' +
           '<div class="nu-sub" style="padding:6px 4px;font-size:13px">Settled bets from your sportsbook histories. A cash-out that pays more than you bet counts as a win; pushes, voids and other cash-outs are the third number. ROI uses won and lost stakes only. Units count every bet as 1 unit, at the odds you got.' + (OPENB.length ? ' Pending: ' + OPENB.length + ' open ($' + Math.round(OPENB.reduce(function (t, b) { return t + (Number(b.wager) || 0); }, 0)) + ').' : '') + '</div></div>';
       }
@@ -1824,7 +1837,7 @@
             return '<div class="nu-li" style="display:block"><div style="font-weight:600">' + esc(t.name) + '</div><div style="color:#9AA4B2;font-size:15px;line-height:1.4;margin-top:4px">' + esc(t.what) + '</div>' + (t.now || t.need ? '<div style="font-size:15px;line-height:1.4;margin-top:4px">' + esc(t.now) + (t.need ? (t.now ? ' · ' : '') + (Number(t.n) || 0) + ' of ' + Number(t.need) + ' graded' : '') + '</div>' : '') + '</div>'; }).join('') + '</div>'; }).join('') + '</details>';
       }
       function nuRenderResults() {
-        var pl = $('nuPaperList'); if (pl) state.nuPaperOpen = pl.open;
+        var pl = $('nuPaperList'); if (pl) state.nuPaperOpen = pl.open; var dl = $('nuDaily'); if (dl) state.nuDailyOpen = dl.open;
         nuHTML($('nuResults'), nuPaperHtml() + nuOwnHtml() + nuRealHtml() + nuTestHtml() + nuLogHtml() + '<div style="height:90px"></div>');
       }
       function nuRenderSettings() {
