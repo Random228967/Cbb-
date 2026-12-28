@@ -70,3 +70,13 @@ TONIGHT'S ANGLE (schedule quirk): teams back from long breaks. poolgenius.teamra
 PAPER: "Inefficient Forecasts at the Sportsbook" (Management Science, 3,681 MLB games, 4 books): line moves tend to partly reverse. Baseball only; a lead for the spring, not for basketball.
 WHAT FAILED: contest and GitHub sweep (private repo not attached). OpenRouter not tried (review due ~Dec 29).
 NEXT ANGLES: NHL backup goalies, MLB move reversals (February), how fast FanDuel's first total follows DraftKings'.
+
+## 2026-12-28 (run 6)
+AIs/MODELS: matt-hardman15/sparvi-site (men's college) | found by search and named by Gemini | Gemini says 810 pre-game forecasts Nov 26 - Dec 23, average miss 9.4 vs 9.1 for the closing line | NOT verified (GitHub page reads were rate-limited) | if right: honest, not sharper than the close.
+  hburgoyne/nocap-sports, willyjo423/cbb-forecast, coreyw7/CBB-predictor PR 3 (live 2026-27 record) | found, not read (rate-limited) | read in the next sweep.
+FREE SOURCES: no new one. sharpfootballanalysis.com same-game parlay page: one 3-leg NFL slip priced at six books (DK +525, Fanatics +510, FanDuel +446 against about +700 to +714 for the legs multiplied). One slip, legs related, day not given.
+AIs ASKED: Gemini 3.8 Flash, 1 call with search. It called our boost formula wrong; checked: at fair odds win chance x payout = chance of losing, so the two formulas are the same. No closing-price study of NHL backup goalies found.
+TONIGHT'S ANGLE: NHL backup goalies. Only an Action Network opinion piece without returns or line data -> dropped; our own small paper test continues.
+OpenRouter: not tried (review due ~Dec 29).
+WHAT FAILED: contest and GitHub sweep (private repo), GitHub page reads (rate limit).
+NEXT ANGLES: the four unread projects above, MLB move reversals (February), how fast FanDuel's first total follows DraftKings'.

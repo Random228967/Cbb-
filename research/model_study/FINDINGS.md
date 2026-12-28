@@ -567,3 +567,15 @@ CONTEST: SKIPPED (private repo not attached; fourth day). Sunday GitHub sweep SK
 CHECKED: yesterday's credit-floor fix works in the daytime: the 12:07 PM ET live check returned HTTP 200 and read 3,509 credits left, 1 of 28 checks used that day.
 
 - Dec 27 (user yes): NFL wind rule skips SoFi Stadium. ESPN flags it as outdoor but the roof is fixed; Chiefs @ Chargers (Jan 2) showed a 10 mph forecast and could have sent a false alert. No past wind bet was there. NOT checked: whether the backtest (483 games) counted SoFi games as outdoor.
+
+## Dec 28, 2026 — daily run (Mon 4:55 AM ET). Records, bets and stakes for this day are in the locked research_private.json (findings).
+PROTECT: GitHub's scheduled jobs almost stopped after ~03:00 UTC (3 runs from 03:00 to 05:59 against ~40 on a normal night; 1 from 06:00 to 10:15 against ~35). It began before the 06:42 disable/enable and the 09:40 re-register push, so the lock switch alone does not explain it; cause not known.
+  Jobs started by hand still run. Missed free jobs were run by hand: live-tests grade, NBA props grade, alt-line grade, injury-report archive (Dec 27), season prop history (Dec 26-27). A one-time check is set for 7:01 AM ET to start the scanner if its timer is still dead. The watchdog runs on the same timers, so it could not warn about this.
+  No scanner, pricing or grading bug found. audit_ledgers: the only new rows are one pick graded at its live-checked price, by design.
+PRIVACY: the handoff note moved into the locked file; RESEARCH_STATE.md is now a pointer. Older entries in this folder still show past records in readable form (his call).
+STUDY BP1 (his request): are boosted parlays worth the risk? See EXPLORATION_LOG BP1. Short answer: straight bet by default.
+LATENCY (repeat at more data): on DraftKings and FanDuel, lines that had not yet followed a Pinnacle move still beat the closing LINE in 73% of games, but the bet was worth -1.9% +-0.4 after the price (n=786, 299 games; last part of the data 72%, -1.9%). Same verdict as before: ruled out.
+  Median life of an alert-size gap 6.3 min (n=157); 55% still open after 6 min, 29% after 15.
+OPENERS (line_watch): men's college openers are now caught: 12, mostly FanDuel, Sunday 8-10 AM ET, median 34 h before tip. Women's 2. NBA 23 games with both books: DraftKings first in 18 (spreads) and 19 (totals), median gap 10 min. Description only.
+CREDITS: research spend 0 (balance is within 50 of the 3,000 research floor).
+CONTEST and Sunday GitHub sweep: SKIPPED (private repo not attached to scheduled runs; fifth day).

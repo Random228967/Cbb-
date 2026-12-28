@@ -941,3 +941,11 @@ b) THE BOOK'S CUT: for each parlay with leg prices saved, cut = 1 - (base parlay
 c) SAME TOKEN: rerun t_boost.py (B1, Dec 21) unchanged for 1, 2, 3 legs (cross-game only), same days and books. Report ROI, win rate, SE at 0/25/30/50%. Then simulate 50 and 100 boosts ($25 each) from its bets: average, 5-95%, chance of being down, longest losing run (median).
 d) COST: credits used on boost checks on Dec 27 and stakes over $30.
 VERDICT RULE: 'take' only if expected value > 0 after the cut with a fair chance from other books; 'better straight' if the straight bet with the same token has at least equal expected value or loses < 3% less with a much higher win rate.
+BP1 RESULT (Dec 28; script boosted_parlays.py; his own record is in the locked file):
+- Same token, same days (t_boost.py unchanged, 104 days, cross-game, prices already used in B1, so not fresh). At a 30% boost: 1 leg expected +14.6%, actual +15.0% (SE 5.6), wins 52%; 2 legs +20.7% / +24.1% (10.3), 28%; 3 legs +23.0% / +13.1% (15.4), 13%. Without a boost: 0.0 / -1.0 / -2.2% expected, +0.4 / +1.8 / -10.1% actual.
+- 100 boosts of $25 at 30%: ends down 8% / 16% / 26% of the time; longest losing run about 5 / 11 / 20.
+- Book's extra cut, seven slips with saved leg prices: 0-1.2% cross-game (4), 2.8-3.6% on SGPx or SGP (3). Legs were mostly unrelated; related legs are cut more (one outside test: 22-33% under the product of the legs, part of it fair).
+- Break-even boost, ASSUMING each leg is 2.5% worse than fair: straight 4-7%, 2 legs 7-14%, 3 legs 11-21%, 3-leg SGP with a 5% cut 18-36%.
+- VERDICT: the extra expected value of a parlay over a straight bet with the same token (~6-8% of the stake) is not confirmed by results and costs half the win rate or more. Straight by default; parlay only when the token requires one. Not tested: his heavy-favorite alternate lines (no other-book prices saved).
+- What the older 'profit-boost parlays' line under Ruled out covered: cross-game parlays from B1 only; not same-game parlays or alternate lines.
+Looks added: 0 new rules (reused B1); tally unchanged (~292). No contest idea (private repo not attached).

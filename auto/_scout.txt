@@ -1,6 +1,0 @@
-Today is December 28, 2026. You are a skeptical sports-betting researcher. Use web search and give a link for every factual claim; say "not found" when you cannot verify.
-1) Sportsbook PROFIT BOOST tokens (25%, 30%, 50%, "parlay only, 3+ legs"). Claim to attack: "a boost is worth about (boost size) x (chance the bet loses) minus the book's cut, so cross-game parlays of 3 fairly priced legs are positive at 30%+, but a straight bet at the same payout is better because it pays the cut once." Where is this wrong? Any published measurements of the extra cut in same-game parlay prices at DraftKings or FanDuel (not state-wide hold numbers)?
-2) Any new (since Nov 2026) free public project or AI agent that posts dated, pre-game basketball or hockey forecasts and compares them with closing lines? Name, link, sample size.
-3) NHL: any study since 2020 of whether the closing moneyline misprices games with a backup goalie or on back-to-backs, using closing (not opening) prices? Sample size and result.
-4) GitHub Actions: known reasons scheduled (cron) workflows stop firing for hours after the workflow files were disabled, enabled and edited, and the reliable fix.
-Answer in under 500 words, plain text.
