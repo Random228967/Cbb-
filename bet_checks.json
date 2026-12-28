@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-28T00:19:26.275Z",
+ "updated_at": "2026-12-28T01:02:24.205Z",
  "note": "Ticked in the app: placed_at = you placed it, missing_at = the line was not at the book when you looked.",
  "checks": {
   "ev|NCAAB_389992_s_away": {
@@ -4919,6 +4919,40 @@
    "game": "Jaguars @ Cowboys, 8:20 PM",
    "stake": "$5",
    "bonus_id": "fansgp50-1227"
+  },
+  "fp|63b6ce78d173fb2b424ca34daf663502|Quentin Grimes|Under|20.5|player_points": {
+   "placed_at": "2026-12-28T01:02:22.849Z",
+   "updated_at": "2026-12-28T01:02:22.849Z",
+   "missing_at": null,
+   "row": {
+    "event_id": "63b6ce78d173fb2b424ca34daf663502",
+    "game": "Memphis Grizzlies @ Los Angeles Lakers",
+    "commence_time": "2026-12-28T02:10:00Z",
+    "player": "Quentin Grimes",
+    "team": "LAL",
+    "sport": "NBA",
+    "mk": "player_points",
+    "stat": "points",
+    "line": 20.5,
+    "side": "Under",
+    "proj": 14,
+    "edge": 0.655,
+    "mine": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -109,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400240417%232418661122_13L42648Q1175200708Q20",
+     "edge": 0.655
+    },
+    "best": {
+     "book": "draftkings",
+     "name": "DraftKings",
+     "price": -109,
+     "link": "https://sportsbook.draftkings.com/?outcomes=0QA400240417%232418661122_13L42648Q1175200708Q20"
+    }
+   },
+   "stake_u": 0.5,
+   "stake_usd": 15
   }
  }
 }
