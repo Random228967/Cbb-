@@ -5,6 +5,8 @@ on:
     - cron: '*/10 * * * *'
     - cron: '58 10,11 * * *'   # 6:58 AM ET (EDT / EST)
   workflow_dispatch:
+    inputs:
+      sched: { description: 'Set by the starter only', required: false, default: '' }
 permissions:
   actions: write
   contents: read

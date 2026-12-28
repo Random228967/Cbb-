@@ -5,6 +5,7 @@ on:
     - cron: '10 10 * * *'   # Dec 27: daily, saves the last 2 days' prop prices (research history; free, no Odds API credits)
   workflow_dispatch:
     inputs:
+      sched: { description: 'Set by the starter only', required: false, default: '' }
       from: { description: 'First game day (YYYY-MM-DD)', required: true, default: '2026-10-20' }
       to: { description: 'Last game day', required: true, default: '2026-12-20' }
       script: { description: 'season_props.mjs or prop_gap_life.mjs', required: false, default: 'season_props.mjs' }
@@ -27,8 +28,8 @@ jobs:
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
           FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
-          FROM_IN: ${{ inputs.from }}
-          TO_IN: ${{ inputs.to }}
+          FROM_IN: ${{ !inputs.sched && inputs.from || '' }}
+          TO_IN: ${{ !inputs.sched && inputs.to || '' }}
           SEASON: ${{ inputs.season || '2026' }}
           MAX_MIN: '10'
           NODE_OPTIONS: --max-old-space-size=11000
@@ -43,7 +44,7 @@ jobs:
             [ "$(cat /tmp/left)" = 0 ] && break; [ $bad -ge 4 ] && exit 1
           done
       - name: How long prices last (scheduled days only)
-        if: github.event_name == 'schedule'
+        if: (inputs.sched || github.event_name == 'schedule')
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
           MAX_MIN: '40'

@@ -9,6 +9,7 @@ on:
     - cron: '18 8 * * *'    # ~3:18 AM EST / 4:18 AM EDT grade. # Dec 18 fix: 08:xx UTC = before the 4:55 AM ET research run in both EST and EDT
   workflow_dispatch:
     inputs:
+      sched: { description: 'Set by the starter only', required: false, default: '' }
       mode: { description: 'snap or grade', required: true, default: 'snap' }
 permissions:
   contents: write
@@ -28,7 +29,7 @@ jobs:
         env:
           FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          MODE: ${{ inputs.mode || (github.event.schedule == '18 8 * * *' && 'grade' || 'snap') }}
+          MODE: ${{ !inputs.sched && inputs.mode || ((inputs.sched || github.event.schedule) == '18 8 * * *' && 'grade' || 'snap') }}
         run: node auto/fp_timing.mjs
       - name: Save
         run: |

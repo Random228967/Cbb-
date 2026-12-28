@@ -1,0 +1,22 @@
+# Starts the other jobs on time (user yes, Dec 28 2026). Rules are at the top of auto/starter.mjs. Never places a bet. Reads no locked file, so its log holds job names only.
+name: Starter
+on:
+  schedule:
+    - cron: '3,18,33,48 * * * *'   # brings it back if it ever stops; does nothing while one is running
+  workflow_dispatch:
+    inputs:
+      minutes: { description: 'How long to run (minutes)', required: false, default: '330' }
+permissions: { contents: write, actions: write }
+concurrency: { group: starter, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - env: { GITHUB_TOKEN: "${{ github.token }}", MINS: "${{ inputs.minutes || '330' }}" }
+        run: node auto/starter.mjs "$MINS"
+      - if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash auto/starter_alive.sh

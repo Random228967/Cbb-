@@ -8,3 +8,6 @@ runs:
     - shell: bash
       env: { APP_KEY: "${{ inputs.key }}" }
       run: node auto/lock.mjs setup && cp auto/quiet.mjs "$RUNNER_TEMP/quiet.mjs"   # then every later step prints its log scrambled
+    - if: github.event_name == 'schedule'   # GitHub's timers are the backup: when the starter (auto/starter.mjs) is alive it has started this job already
+      shell: bash
+      run: if [ "$(node auto/starter.mjs covered)" = yes ]; then echo "SKIP_JOB=1" >> "$GITHUB_ENV"; echo "The starter already runs this job on time, so this backup run does nothing."; fi

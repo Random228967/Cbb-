@@ -7,6 +7,7 @@ on:
     - cron: '2 8 * * *'                 # ~3:02 AM EST / 4:02 AM EDT grade. # Dec 18 fix: 08:xx UTC = before the 4:55 AM ET research run in both EST and EDT
   workflow_dispatch:
     inputs:
+      sched: { description: 'Set by the starter only', required: false, default: '' }
       mode: { description: 'scan or grade', required: true, default: 'scan' }
 permissions:
   contents: write
@@ -26,13 +27,13 @@ jobs:
       - name: Run
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          MODE: ${{ inputs.mode || (github.event.schedule == '2 8 * * *' && 'grade' || 'scan') }}
+          MODE: ${{ !inputs.sched && inputs.mode || ((inputs.sched || github.event.schedule) == '2 8 * * *' && 'grade' || 'scan') }}
         run: node auto/deriv_scan.mjs
         continue-on-error: true   # Dec 18 fix: separate steps; a crash in one no longer skips the other or the Save step
       - name: Props test
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          MODE: ${{ inputs.mode || (github.event.schedule == '2 8 * * *' && 'grade' || 'scan') }}
+          MODE: ${{ !inputs.sched && inputs.mode || ((inputs.sched || github.event.schedule) == '2 8 * * *' && 'grade' || 'scan') }}
         run: node auto/props_test.mjs
         continue-on-error: true
       - name: Save

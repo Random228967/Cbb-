@@ -5,7 +5,7 @@ ck() { if [ "$2" = 0 ]; then OK=$((OK+1)); echo "ok   $1"; else BAD=$((BAD+1)); 
 G='git -c user.name=t -c user.email=t@t'; PW="test $(node -p 'crypto.randomUUID()')"
 git clone -q --bare --single-branch "$SRC" "$T/hub.git"; B=$(git -C "$T/hub.git" symbolic-ref --short HEAD)
 # the switch: lock every file
-git clone -q "$T/hub.git" "$T/sw"; cd "$T/sw"; git rm -rqf --ignore-unmatch locktest; $G commit -qm x; node auto/lock.mjs check >/dev/null 2>&1; ck "guard fails while files are unlocked" $((! $?))
+git clone -q "$T/hub.git" "$T/sw"; cd "$T/sw"; for f in $(git ls-files | grep -E "^[^/]+\.json$|^PAPER_TESTS.md$"); do cp "$SRC/$f" "$f"; done; git add -A; git rm -rqf --ignore-unmatch locktest; $G commit -qm x; node auto/lock.mjs check >/dev/null 2>&1; ck "guard fails while files are unlocked" $((! $?))
 APP_KEY=$PW LOCK_KEY_FILE=$T/sk node auto/lock.mjs setup >/dev/null; git rm -rqf --ignore-unmatch locktest; git add --renormalize . ; $G commit -qm lock; node auto/lock.mjs check >/dev/null; ck "guard passes after the switch" $?; git push -q origin HEAD:"$B"
 # a chat
 export WRAPPED_FILE=$T/job LOCK_REPO=none/none   # never the real job

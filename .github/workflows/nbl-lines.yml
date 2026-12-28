@@ -3,7 +3,7 @@ name: NBL lines (paper)
 on:
   schedule:
     - cron: '7,37 * * * *'
-  workflow_dispatch: {}
+  workflow_dispatch: { inputs: { sched: { description: 'Set by the starter only', required: false, default: '' } } }
   push:
     branches: [main]
     paths: ['auto/nbl_lines.mjs', '.github/workflows/nbl-lines.yml']

@@ -3,6 +3,7 @@
 // Read a job's log with: node auto/lock.mjs log <run id>
 // Used as: defaults: run: shell: node /home/runner/work/_temp/quiet.mjs {0}   (the unlock action puts this file and lock.mjs there)
 import { spawn } from 'node:child_process'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
+if (process.env.SKIP_JOB === '1') { console.log('Step skipped: backup run.'); process.exit(0); }   // set by the unlock action
 const { seal, loadKey } = await import(pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)), 'lock.mjs')));
 let key; try { key = loadKey(); } catch (e) { console.log('::error::The lock key is missing, so this step was not run.'); process.exit(1); }
 const EVERY = Number(process.env.QUIET_EVERY_MS || 5 * 60e3), MAX = 256 * 1024;

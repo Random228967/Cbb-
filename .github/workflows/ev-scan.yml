@@ -56,5 +56,6 @@ jobs:
             # Dec 21 fix: run the newest code every pass (Dec 20: a window on 2-hour-old code sent a college spread bet after spreads went paper-only)
             { git fetch -q --depth=1 origin main && O=$(git rev-parse HEAD) && git reset -q --hard origin/main && { node --check auto/ev_scan.mjs || git reset -q --hard $O; }; } || echo "code refresh failed, using current copy"
             FULL=$F node auto/ev_scan.mjs || echo "pass $i failed, continuing"
+            [ $((i % 10)) -eq 0 ] && { bash auto/starter_alive.sh || true; }
             i=$((i+1)); sleep 120
           done

@@ -3,7 +3,7 @@ name: Watchdog
 on:
   schedule:
     - cron: '6,36 * * * *'
-  workflow_dispatch: {}
+  workflow_dispatch: { inputs: { sched: { description: 'Set by the starter only', required: false, default: '' } } }
 permissions: { contents: write }
 concurrency: { group: health, cancel-in-progress: false }
 defaults: { run: { shell: 'node /home/runner/work/_temp/quiet.mjs {0}' } }   # locked logs (auto/quiet.mjs)

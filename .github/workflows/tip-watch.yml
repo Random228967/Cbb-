@@ -5,6 +5,7 @@ on:
     - cron: '9,39 14-23,0-3 * 10-12,1-6 *'   # one long window at a time, about 10 AM to midnight ET; the next one waits its turn
   workflow_dispatch:
     inputs:
+      sched: { description: 'Set by the starter only', required: false, default: '' }
       minutes: { description: 'How long to watch (minutes)', required: false, default: '330' }
 permissions: { contents: read, actions: write }
 concurrency: { group: tip-watch, cancel-in-progress: false }

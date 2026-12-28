@@ -5,6 +5,7 @@ on:
     - cron: '14,44 11-23,0-4 * 11,12,1-4 *'   # one long window at a time, 6:45 AM - 11:55 PM ET
   workflow_dispatch:
     inputs:
+      sched: { description: 'Set by the starter only', required: false, default: '' }
       minutes: { description: 'How long to watch (minutes)', required: false, default: '330' }
 permissions: { contents: write }
 concurrency: { group: night, cancel-in-progress: false }
@@ -21,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: npm install --no-save web-push@3 --silent || echo "web-push install failed (app alerts off)"
-      - env: { ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}", GITHUB_TOKEN: "${{ github.token }}", MINS: "${{ inputs.minutes || '330' }}", EV: "${{ github.event_name }}" }
+      - env: { ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}", GITHUB_TOKEN: "${{ github.token }}", MINS: "${{ inputs.minutes || '330' }}", EV: "${{ inputs.sched && 'schedule' || github.event_name }}" }
         run: |
           git config user.name "night" && git config user.email "actions@users.noreply.github.com"
           NOW=$(( 10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M) ))

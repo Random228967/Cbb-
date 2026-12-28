@@ -7,6 +7,7 @@ on:
     - cron: '7,37 11-23,0-4 * * *'   # Dec 18: from 6:45 AM ET (the scanner logs its best AGREE picks 7-9 AM)
   workflow_dispatch:
     inputs:
+      sched: { description: 'Set by the starter only', required: false, default: '' }
       minutes: { description: 'Window length (minutes)', required: false, default: '330' }
       chunk: { description: 'Minutes per committed chunk', required: false, default: '60' }
 permissions:
@@ -27,7 +28,7 @@ jobs:
         with: { node-version: 22 }
       - name: Collect in chunks, commit each chunk
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          if [ "${{ inputs.sched && 'schedule' || github.event_name }}" = "schedule" ]; then
             NOW=$(( 10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M) ))
             { [ $NOW -ge 405 ] && [ $NOW -lt 1420 ]; } || { echo "Outside collect hours; skipping."; exit 0; }
           fi

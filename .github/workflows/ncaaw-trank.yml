@@ -6,7 +6,7 @@ on:
   push:
     branches: [main]
     paths: ['auto/ncaaw_trank.py']
-  workflow_dispatch: {}
+  workflow_dispatch: { inputs: { sched: { description: 'Set by the starter only', required: false, default: '' } } }
 permissions: { contents: write }
 concurrency: { group: ncaaw-trank, cancel-in-progress: false }
 defaults: { run: { shell: 'node /home/runner/work/_temp/quiet.mjs {0}' } }   # locked logs (auto/quiet.mjs)

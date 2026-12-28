@@ -6,6 +6,7 @@ on:
     - cron: '35 8 * * *'              # ~3:25 AM EST / 4:25 AM EDT grade (after the scanner graded the night's games). # Dec 18 fix: 08:xx UTC = before the 4:55 AM ET research run in both EST and EDT
   workflow_dispatch:
     inputs:
+      sched: { description: 'Set by the starter only', required: false, default: '' }
       mode: { description: 'scan or grade', required: true, default: 'scan' }
       minutes: { description: 'Window length for scan (minutes)', required: false, default: '330' }
 permissions:
@@ -28,7 +29,7 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
-          MODE: ${{ inputs.mode || (github.event.schedule == '35 8 * * *' && 'grade' || 'scan') }}
+          MODE: ${{ !inputs.sched && inputs.mode || ((inputs.sched || github.event.schedule) == '35 8 * * *' && 'grade' || 'scan') }}
         run: |
           git config user.name "inj-test" && git config user.email "actions@users.noreply.github.com"
           save() {
@@ -42,7 +43,7 @@ jobs:
             echo "::error::push to main failed after 8 attempts; inj_ledger.json NOT saved"; return 1
           }
           if [ "$MODE" = "grade" ]; then node auto/inj_test.mjs; save || exit 1; exit 0; fi
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          if [ "${{ inputs.sched && 'schedule' || github.event_name }}" = "schedule" ]; then
             NOW=$(( 10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M) ))
             { [ $NOW -ge 660 ] && [ $NOW -lt 1420 ]; } || { echo "Outside hours; skipping."; exit 0; }
           fi

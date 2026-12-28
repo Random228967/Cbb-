@@ -10,6 +10,7 @@ on:
     - cron: '12 8 * * *'    # ~3:12 AM EST / 4:12 AM EDT grade. # Dec 18 fix: 08:xx UTC = before the 4:55 AM ET research run in both EST and EDT
   workflow_dispatch:
     inputs:
+      sched: { description: 'Set by the starter only', required: false, default: '' }
       mode: { description: 'scan or grade', required: true, default: 'scan' }
 permissions:
   contents: write
@@ -30,7 +31,7 @@ jobs:
       - name: Run
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # decrypts the web-push keys, and (Dec 25) gets the bet-slip links for a real bet, 2 credits each
-          MODE: ${{ inputs.mode || (github.event.schedule == '12 8 * * *' && 'grade' || 'scan') }}
+          MODE: ${{ !inputs.sched && inputs.mode || ((inputs.sched || github.event.schedule) == '12 8 * * *' && 'grade' || 'scan') }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: node auto/live_tests.mjs
       - name: Save

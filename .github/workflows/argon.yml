@@ -6,7 +6,7 @@ on:
     - cron: '1,16,31,46 13-23 * 1-4,11,12 *'
     - cron: '1,16,31,46 0-4 * 1-4,11,12 *'
     - cron: '37 8 * 1-4,11,12 *'   # grade late games
-  workflow_dispatch: {}
+  workflow_dispatch: { inputs: { sched: { description: 'Set by the starter only', required: false, default: '' } } }
 permissions: { contents: write }
 concurrency: { group: argon, cancel-in-progress: false }
 defaults: { run: { shell: 'node /home/runner/work/_temp/quiet.mjs {0}' } }   # locked logs (auto/quiet.mjs)

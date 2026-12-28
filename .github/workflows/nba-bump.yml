@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths: ['auto/nba_bump.py', '.github/workflows/nba-bump.yml']
   workflow_dispatch:
+    inputs:
+      sched: { description: 'Set by the starter only', required: false, default: '' }
 permissions:
   contents: write
 concurrency: { group: nba-bump, cancel-in-progress: false }

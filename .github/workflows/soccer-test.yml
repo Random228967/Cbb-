@@ -8,6 +8,7 @@ on:
     - cron: '31 8 * * *'    # ~3:31 AM EST / 4:31 AM EDT grade. # Dec 18 fix: 08:xx UTC = before the 4:55 AM ET research run in both EST and EDT
   workflow_dispatch:
     inputs:
+      sched: { description: 'Set by the starter only', required: false, default: '' }
       mode: { description: 'scan or grade', required: true, default: 'scan' }
 permissions:
   contents: write
@@ -25,7 +26,7 @@ jobs:
         with: { node-version: 22 }
       - name: Run
         env:
-          MODE: ${{ inputs.mode || (github.event.schedule == '31 8 * * *' && 'grade' || 'scan') }}
+          MODE: ${{ !inputs.sched && inputs.mode || ((inputs.sched || github.event.schedule) == '31 8 * * *' && 'grade' || 'scan') }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: node auto/soccer_test.mjs
       - name: Save

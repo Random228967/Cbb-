@@ -5,6 +5,7 @@ on:
     - cron: '20 15 18,19 12 *'   # ~10:20 AM ET on Dec 18 and Dec 19 (only looks at games that have not started)
   workflow_dispatch:
     inputs:
+      sched: { description: 'Set by the starter only', required: false, default: '' }
       dry: { description: '1 = print only, no file change, no alert', required: false, default: '1' }
 permissions:
   contents: write
@@ -24,7 +25,7 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry || '' }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && !inputs.sched && inputs.dry || '' }}
         run: node auto/cfp_boost.mjs
       - name: Save
         run: |

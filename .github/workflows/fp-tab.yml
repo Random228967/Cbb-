@@ -23,6 +23,7 @@ on:
     - cron: '10,40 0-3 * * *'
   workflow_dispatch:
     inputs:
+      sched: { description: 'Set by the starter only', required: false, default: '' }
       mode: { description: 'scan, close or grade', required: true, default: 'scan' }
       cap: { description: 'one-off props credit cap for today (blank = 64)', required: false, default: '' }
       early: { description: '1 = morning preview, looks 18h ahead; tomorrow = all of tomorrow''s games (rows are not logged as test picks)', required: false, default: '' }
@@ -42,7 +43,7 @@ jobs:
         with: { key: "${{ secrets.APP_KEY }}" }
       - name: Anything to settle?
         id: sel
-        env: { S: "${{ (github.event.schedule == '10,40 15-23 * * *' || github.event.schedule == '10,40 0-3 * * *') && '1' || '' }}" }
+        env: { S: "${{ ((inputs.sched || github.event.schedule) == '10,40 15-23 * * *' || (inputs.sched || github.event.schedule) == '10,40 0-3 * * *') && '1' || '' }}" }
         run: |
           python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json, os, datetime as dt
@@ -70,9 +71,9 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           FP_DAY_CAP: ${{ inputs.cap }}
           EARLY: ${{ inputs.early }}
-          FP_NFL_HOURS: ${{ github.event.schedule == '50 11 * * *' && '16' || '' }}   # morning run looks 16 h ahead (through the night games); others 9 h
-          FP_NBA_HOURS: ${{ github.event.schedule == '50 11 * * *' && '17' || '' }}   # morning run: every NBA game today (late West-coast tips ~10:30 PM ET)
-          MODE: ${{ inputs.mode || (contains(fromJSON('["7 8 * * *","50 3 * * *","30 5 * * *","30 7 * * *"]'), github.event.schedule) && 'grade' || (contains(fromJSON('["35 23 * * *","35 2 * * *"]'), github.event.schedule) && 'close' || 'scan')) }}   # Dec 18: close mode
+          FP_NFL_HOURS: ${{ (inputs.sched || github.event.schedule) == '50 11 * * *' && '16' || '' }}   # morning run looks 16 h ahead (through the night games); others 9 h
+          FP_NBA_HOURS: ${{ (inputs.sched || github.event.schedule) == '50 11 * * *' && '17' || '' }}   # morning run: every NBA game today (late West-coast tips ~10:30 PM ET)
+          MODE: ${{ !inputs.sched && inputs.mode || (contains(fromJSON('["7 8 * * *","50 3 * * *","30 5 * * *","30 7 * * *"]'), (inputs.sched || github.event.schedule)) && 'grade' || (contains(fromJSON('["35 23 * * *","35 2 * * *"]'), (inputs.sched || github.event.schedule)) && 'close' || 'scan')) }}   # Dec 18: close mode
         run: node auto/fp_tab.mjs
       - name: Save
         if: steps.sel.outputs.go == 'yes'

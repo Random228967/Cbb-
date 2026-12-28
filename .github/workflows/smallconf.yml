@@ -7,7 +7,7 @@ on:
     - cron: '4,24,44 0-4,21-23 * 11,12,1-3 *'     # 4 PM to midnight EST: watch for new lines
     - cron: '14 12-20 * 11,12,1-3 *'              # hourly 7 AM to 3 PM EST: watch
   workflow_dispatch:
-    inputs: { mode: { description: 'full or watch', default: 'full' } }
+    inputs: { sched: { description: 'Set by the starter only', required: false, default: '' }, mode: { description: 'full or watch', default: 'full' } }
 permissions:
   contents: write
 concurrency: { group: smallconf, cancel-in-progress: false }
@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      MODE: ${{ github.event_name == 'schedule' && (startsWith(github.event.schedule, '37 9') || startsWith(github.event.schedule, '7 15')) && 'full' || github.event_name == 'schedule' && 'watch' || inputs.mode }}
+      MODE: ${{ (inputs.sched || github.event_name == 'schedule') && (startsWith((inputs.sched || github.event.schedule), '37 9') || startsWith((inputs.sched || github.event.schedule), '7 15')) && 'full' || (inputs.sched || github.event_name == 'schedule') && 'watch' || inputs.mode }}
     steps:
       - uses: actions/checkout@v5
         with: { ref: main }
