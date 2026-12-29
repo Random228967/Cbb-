@@ -1,0 +1,5 @@
+You are a sceptical sports-betting researcher. Be brief (max 350 words). Mark every fact with a source link, or write "no source".
+1) Men's college basketball totals: DraftKings often posts its first total about half an hour before FanDuel. When the two first numbers differ, whose first number tends to be closer to the closing line? Name any published study or dataset.
+2) Winter storms: do college teams that arrive on game day because of cancelled flights do worse against the closing line? Name any study, and say how a bettor could find out about the delay before the line moves using free public data.
+3) Name up to 3 free, public projects that log dated pre-game college basketball predictions AND compare them with the closing line. Give links. Do not invent any.
+4) Give the strongest reason each of ideas 1 and 2 would fail.
