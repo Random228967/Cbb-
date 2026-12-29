@@ -16,7 +16,7 @@ def rows():
     I = L('inj_ledger.json'); inj = wl(I.get('picks', [])); gap = wl([p for p in L('gap_ledger.json').get('picks', []) if (p.get('ev') or 0) >= .08]); T = wl(L('ev_testbooks_ledger.json').get('picks', []))
     ft = [r for r in L('fp_timing.json').get('rows', []) if r.get('status') in ('WIN', 'LOSS')]; dv, pr, so = (wl(L(f).get('picks', [])) for f in ('deriv_ledger.json', 'props_ledger.json', 'soccer_ledger.json'))
     lt = L('live_tests_ledger.json').get('picks', []); wind, goal = (wl([p for p in lt if p.get('test') == k]) for k in ('nfl_wind', 'nhl_goalie')); nr = wl([p for p in L('fp_ledger.json').get('picks', []) if p.get('new_rule')]); l3 = wl([p for p in L('fp_ledger.json').get('picks', []) if p.get('limit3')]); bump = (L('nba_bump.json').get('record') or {}).get('graded', 0)
-    ag = wl([p for p in L('argon_ledger.json').get('picks', []) if not p.get('old')]); R = lambda n, need: dict(n=n, need=need)
+    ag = wl([p for p in L('argon_ledger.json').get('picks', []) if p.get('v') == 'v2']); R = lambda n, need: dict(n=n, need=need)
     LT = [p for p in L('fp_ledger.json').get('limit_test', []) if not p.get('live')]; dc = lambda o: 1 + o / 100 if o > 0 else 1 + 100 / -o
     def lim(a):
         P = [p for p in LT if p['arm'] == a]; c = [p['close_p_market'] * dc(p['mine']['price']) - 1 for p in P if p.get('close_p_market') and not p.get('close_line_moved')]; w, l = wl(P); m = 100 * sum(c) / len(c) if c else 0
@@ -39,7 +39,7 @@ def rows():
       dict(name='NBA teammate props after an injury', what='Props right after a rotation player is ruled out', now=f"{I.get('events') if isinstance(I.get('events'), int) else len(I.get('events') or [])} of 20 injuries; props {txt(*inj)}", since='Dec', **R(sum(inj), None)),
       dict(name='Off-market NBA props', what='Props priced far from the other books (8%+ edge)', now=txt(*gap), since='Dec', **R(sum(gap), 100)),
       dict(name='Caesars and BetRivers prices', what='Would our rule find better prices there', now=txt(*T), since='Dec', **R(sum(T), None)),
-      dict(name='ARGON', what='Your uploaded method. Tracking only since Dec 26', now=txt(*ag), since='Dec 22', **R(sum(ag), 100))]),
+      dict(name='ARGON', what='Your new rules file: over 4% expected value, paper only', now=txt(*ag), since='Dec 29', **R(sum(ag), 100))]),
      ('Real money, still being judged', [
       dict(name='Morning totals', what='Men\'s college totals, $30, one look at 7:15 AM ET ($15 and 9:30 to 11:30 before Dec 29)', now=txt((L('morning_ledger.json').get('record') or {}).get('w', 0), (L('morning_ledger.json').get('record') or {}).get('l', 0)), since='Dec 23', **R((L('morning_ledger.json').get('record') or {}).get('n') or 0, 100)),
       dict(name='Night-before totals', what='Men\'s college totals, $30, at the opening number the day before', now=txt(NR.get('w', 0), NR.get('l', 0)), since='Dec 23', **R(NR.get('n') or 0, 100)),

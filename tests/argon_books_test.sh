@@ -8,7 +8,8 @@ d=json.load(open('argon_ledger.json')); P=d['picks']; assert P,'no picks'
 for p in P:
     assert set(p['books3'])=={'draftkings','fanduel','fanatics'}, p
     assert p['edge']==max(y['edge'] for y in p['books3'].values()) and p['books3'][p['book']]['line']==p['line'] and p['link'].startswith('https://sportsbook.'+p['book']), p
-    assert p['edge']>0.03 and p['wave']=='manual'
-D=list(d['days'].values())[0]; assert D['used']<=25 and D['checks']==1 and 'now' in D and 'w1' not in D and 'w2' not in D, D
+    assert p['edge']>0.04 and p['wave']=='manual' and p['v']=='v2' and p['paper']
+D=list(d['days'].values())[0]; V=D['v2']; assert V['used']<=25 and D['checks']==1 and 'now' in V and 'w1' not in V and 'w2' not in V, D
+assert len({p['gid'] for p in P})==len(P) and abs(V['used']-sum(p['stake'] for p in P))<1e-6
 print('PASS',[(p['selection'],p['book'],p['edge'],p['stake']) for p in P])
 P

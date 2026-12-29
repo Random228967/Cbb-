@@ -1,9 +1,10 @@
 // ARGON v7.4.0 (user request, Dec 22 2026): the uploaded "Men's College Basketball Betting Methodology", run as written, in its own tab.
 // Separate from every other scanner: own ledger, own alerts, own record. Never places a bet. 0 Odds API credits (free feeds only).
-// RULES (do not change without the user's yes): blend = 0.40 sharp + 0.60 model; edge = blend - implied at DraftKings; pick only above 3.0 points (user, Dec 29 2026; was 4.6);
-// favorites laying 20+ and totals in those games are skipped; half-Kelly on a $100 bankroll, $25 a day, at most $15 in wave 1 (9:30 AM ET), the rest in
-// wave 2 (3:00 PM ET); every pick carries a price limit; injury check about an hour before tip; boosts judged on the sharp price only.
-// SHARP = Pinnacle no-vig (power method), averaged with Kalshi on moneylines; the other US books' median (power) when Pinnacle has not posted.
+// RULES v2 (his instructions file, Dec 29 2026; PAPER ONLY; do not change without the user's yes): blend = 0.40 fair + 0.60 model; fair = multiplicative devig;
+// EV = blend x decimal - 1, times (1 - push rate) on whole-number lines; a pick needs EV over 4.0%. Games with a 20+ spread are skipped; totals are skipped at 16.5+;
+// moneylines beyond -400/+400 are skipped; one play per game (highest EV). Half-Kelly on $100, $25 a day, $15 in wave 1 (9:30 AM ET), rest in wave 2 (3:00 PM ET),
+// all stakes scaled down together to fit, nearest $0.10. Every pick carries the worst price that still clears. v1 picks (3.0/4.6 point edge) keep their own record.
+// SHARP = Pinnacle no-vig (multiplicative), averaged with Kalshi on moneylines; the other US books' median (multiplicative) when Pinnacle has not posted.
 // MODEL = plain average of every projection available for the game: Dimers (its own spread / total / moneyline chances), ESPN BPI (margin and win chance,
 // no totals) and MacFax adjusted offense/defense/tempo. Dimers plus at least one other is required, or the game is not a pick. BartTorvik blocks automated reading and
 // KenPom is paid, so neither is used. Injuries: Dimers says it counts player availability; the others do not. Missing regulars and news are flags.
@@ -15,8 +16,8 @@
 // MODE=auto decides by the ET clock. Helpers between the marks are copied unchanged from auto/ev_scan.mjs.
 import fs from 'node:fs';
 import { pushSend } from './push_lib.mjs';
-import { balance, BET_FLOOR } from './credits.mjs';
-const W_SHARP = 0.40, W_MODEL = 0.60, FLOOR = 0.030, CHALK = 20, BANK = 100, DAY_CAP = 25, W1_CAP = 15;
+import { balance } from './credits.mjs';
+const W_SHARP = 0.40, W_MODEL = 0.60, EV_FLOOR = 0.04, V1_FLOOR = 0.030, CHALK = 20, TOTAL_CHALK = 16.5, ML_MAX = 400, PAPER_FLOOR = 3000, BANK = 100, DAY_CAP = 25, W1_CAP = 15;
 const HCA = 3.0, SD_M = 11.1, SD_T = 16.6, MIN_SRC = 2, SLOPE = { s: 0.033, t: 0.026 }, MAXD = 3, SPORT = 'ncaa-basketball';
 const FILE = 'argon_ledger.json', RFILE = 'argon_ratings.json', CFILE = 'argon_sources.json', NOW = Number(process.env.NOW_MS) || Date.now();
 // ===== helpers from ev_scan.mjs =====
@@ -183,6 +184,11 @@ const read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } 
 const J = async (u, h = UA) => { for (let i = 0; i < 2; i++) { try { const r = await fetch(u, { headers: h, signal: AbortSignal.timeout(20000) }); if (r.ok) return await r.json(); if (r.status === 404) return null; } catch (e) {} await sleep(1000); } return null; };
 const T = async (u) => { try { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(20000) }); return r.ok ? await r.text() : ''; } catch (e) { return ''; } };
 const et = (t) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(t)).map((x) => [x.type, x.value])); return { day: p.year + p.month + p.day, min: Number(p.hour) * 60 + Number(p.minute) }; };
+const fair = (a, b) => { const p = imp(a), q = imp(b); return p / (p + q); };   // multiplicative devig
+// Push rate by closing spread (whole points) and by total, from 40,826 games 2019-2026 (odds-data sbr/). Only whole-number lines can push.
+const SPREAD_PUSH = [0, .0167, .045, .0411, .0351, .0434, .0344, .0478, .0333, .0261, .0259, .039, .0409, .0427, .0557, .0378, .0263, .0294, .0519, .0192];
+const pushRate = (mk, L) => mk === 'm' || !Number.isInteger(L) ? 0 : mk === 's' ? (SPREAD_PUSH[Math.abs(L)] ?? null) : L < 130 ? .0289 : L < 140 ? .0207 : L < 150 ? .0276 : L < 160 ? .0269 : .0138;
+const evOf = (p, price, pp) => (1 - pp) * (p * dec(price) - 1);   // p = chance of winning when it is not a push
 const r4 = (x) => Number(x.toFixed(4)), amS = (o) => (o > 0 ? '+' : '') + o;
 const Phi = (z) => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
 const power = (a, b) => { const p = imp(a), q = imp(b); if (p + q <= 1.00001) return p / (p + q); let lo = 1, hi = 16; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (p ** m + q ** m > 1) lo = m; else hi = m; } return p ** lo; };
@@ -228,9 +234,9 @@ function project(h, a, neutral) {
 }
 // ---------- sharp fair chance of the "home"/"over" side at line L ----------
 function at(mk, e, L) {   // e = [price,price] (m) or [line, price, price]
-  if (mk === 'm') return power(e[0], e[1]);
+  if (mk === 'm') return fair(e[0], e[1]);
   if (Math.abs(L - e[0]) > MAXD + 1e-9) return null;
-  return power(e[1], e[2]) + (mk === 's' ? SLOPE.s * effD(e[0], L) : -SLOPE.t * (L - e[0]));
+  return fair(e[1], e[2]) + (mk === 's' ? SLOPE.s * effD(e[0], L) : -SLOPE.t * (L - e[0]));
 }
 function sharp(G, mk, L) {
   const p = G.pin && G.pin[mk] ? at(mk, G.pin[mk], L) : null;
@@ -276,13 +282,16 @@ async function projections(games, C) {
   });
 }
 const label = (G, mk, side, line) => mk === 't' ? `${side === 'over' ? 'Over' : 'Under'} ${line}` : `${side === 'home' ? G.home : G.away}${mk === 'm' ? ' ML' : line === 0 ? ' PK' : ' ' + amS(line)}`;
-const limitOf = (blend) => { const q = blend - FLOOR; if (!(q > 0.01 && q < 0.99)) return null; const o = q >= 0.5 ? -100 * q / (1 - q) : 100 * (1 - q) / q; return Math.abs(o) < 100 ? 100 : q >= 0.5 ? -Math.floor(-o + 1e-9) : Math.ceil(o - 1e-9); };   // rounded so the edge is still 3.0+ at the limit
+const limitOf = (p, pp) => {   // worst American price that keeps EV over the floor
+  const pw = p * (1 - pp), pl = (1 - p) * (1 - pp); if (!(pw > 0.01)) return null; const b = (EV_FLOOR + pl) / pw;
+  return b >= 1 ? Math.ceil(100 * b + 1e-7) : -Math.ceil(100 / b - 1 - 1e-7) ;
+};
 // Dec 29 (user: check all 3 of his books and give a button). The price and line come from a live Odds API check of DraftKings, FanDuel and Fanatics
 // (3 credits a call, at most 8 calls a day, never below the credit floor). Sharp price and model are unchanged. No live check: DraftKings from the free feed.
 const BOOKS = ['draftkings', 'fanduel', 'fanatics'], LIVE_CAP = 8;
 async function liveBooks(D) {   // -> [{ home, away, start, bk }] or null
   if (!process.env.ODDS_API_KEY || NOTIFY.odds_api === 'off' || (D.checks || 0) >= LIVE_CAP) return null;
-  const left = await balance(); if (left != null && left <= BET_FLOOR + 10) return null;
+  const left = await balance(); if (left != null && left - 3 < PAPER_FLOOR) return null;   // paper tests stop at 3,000
   try {
     const r = await fetch(`https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?apiKey=${encodeURIComponent(process.env.ODDS_API_KEY)}&markets=h2h,spreads,totals&bookmakers=${BOOKS.join(',')}&oddsFormat=american&includeLinks=true`, { signal: AbortSignal.timeout(25000) });
     D.checks = (D.checks || 0) + 1; console.log('live check HTTP', r.status, 'credits left', r.headers.get('x-requests-remaining')); if (!r.ok) return null;
@@ -309,20 +318,22 @@ const quotes = (g, mk, side) => BOOKS.map((b) => price1(g, mk, side, b)).filter(
 const best = (q) => [...q].sort((x, y) => (y.edge ?? -9) - (x.edge ?? -9))[0] || null;
 const byBook = (q) => Object.fromEntries(q.map((o) => [o.book, { price: o.price, line: o.line, edge: o.edge ?? null, limit: o.limit ?? null, link: o.link }]));
 function price1(G, mk, side, book = 'draftkings') {   // everything ARGON needs for one side at that book's line
-  const bk = G.live ? G.live[book] : book === 'draftkings' ? G.books.draftkings : null, e = bk?.[mk]; if (!e) return null;
+  const bk = G.live ? G.live[book] : book !== 'fanatics' ? G.books[book] : null, e = bk?.[mk]; if (!e) return null;
   const A = side === 'home' || side === 'over', L = mk === 'm' ? null : e[0], price = mk === 'm' ? e[A ? 0 : 1] : e[A ? 1 : 2];
   const s = sharp(G, mk, L); if (!s) return null;
   const ps = Math.min(0.99, Math.max(0.01, A ? s.p : 1 - s.p)), line = mk === 'm' ? null : mk === 't' ? L : side === 'home' ? L : -L;
-  const o = { book, link: bk.link?.[mk]?.[A ? 0 : 1] || null, mk, side, line, price, p_sharp: r4(ps), sharp_src: s.src, raw_ev: r4(ps * dec(price) - 1), selection: label(G, mk, side, line) };
+  const pp = pushRate(mk, mk === 'm' ? null : L); if (pp == null) return null;
+  const o = { book, push: pp, link: bk.link?.[mk]?.[A ? 0 : 1] || null, mk, side, line, price, p_sharp: r4(ps), sharp_src: s.src, raw_ev: r4(evOf(ps, price, pp)), selection: label(G, mk, side, line) };
   const src = models(G, mk, L), v = Object.values(src); if (v.length) {
     const pH = v.reduce((a, b) => a + b, 0) / v.length, pm = A ? pH : 1 - pH, bl = W_SHARP * ps + W_MODEL * pm;
     o.src = Object.fromEntries(Object.entries(src).map(([k, x]) => [k, r4(A ? x : 1 - x)])); o.p_model = r4(pm); o.p_blend = r4(bl); o.implied = r4(imp(price));
-    if (v.length >= MIN_SRC && src.Dimers != null) { o.edge = r4(bl - imp(price)); o.limit = limitOf(o.p_blend); }
+    if (v.length >= MIN_SRC && src.Dimers != null && !(mk === 'm' && (price < -ML_MAX || price > ML_MAX))) { o.edge = r4(evOf(bl, price, pp)); o.pts = r4(bl - imp(price)); o.limit = limitOf(bl, pp); }   // edge = EV (v2)
   }
   return o;
 }
-const chalk = (G) => { const v = [G.books.draftkings?.s?.[0], G.pin?.s?.[0]].filter((x) => x != null); return v.some((x) => Math.abs(x) >= CHALK); };
-const half = (p, price) => { const b = dec(price) - 1; return Math.max(0, 0.5 * (b * p - (1 - p)) / b); };
+const spreadSize = (G) => Math.max(0, ...[G.books.draftkings?.s?.[0], G.books.fanduel?.s?.[0], G.pin?.s?.[0], ...Object.values(G.live || {}).map((B) => B.s?.[0])].filter((x) => x != null).map(Math.abs));
+const chalk = (G) => spreadSize(G) >= CHALK;
+const half = (p, price) => { const b = dec(price) - 1; return Math.max(0, 0.5 * (b * p - (1 - p)) / b); };   // same as 0.5 x EV / (b x (1 - push))
 // ---------- injuries and news: flags only ----------
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball';
 async function missing(tid) {   // players averaging 20+ minutes who sat out the latest game(s)
@@ -366,14 +377,14 @@ async function send(body, hash) {
 }
 async function main() {
   const rt = await refreshRatings(); setRatings(rt);
-  const D = led.days[day] = led.days[day] || { used: 0 }, B = await load(day), byId = new Map(B.G.map((g) => [g.gid, g]));
+  const D = led.days[day] = led.days[day] || { used: 0 }, D2 = D.v2 = D.v2 || { used: 0 }, B = await load(day), byId = new Map(B.G.map((g) => [g.gid, g]));
   const feedOk = B.G.length > 0 && !feedFail.size;
-  const wave = min >= 900 && min < 1410 ? 2 : min >= 570 && min < 900 ? 1 : 0, key = 'w' + wave, due = !!wave && !D[key] && feedOk;
+  const wave = min >= 900 && min < 1410 ? 2 : min >= 570 && min < 900 ? 1 : 0, key = 'w' + wave, due = !!wave && !D2[key] && feedOk;
   let C = read(CFILE, { day, g: {} }); if (C.day !== day) C = { day, g: {} };
   const next = B.G.filter((g) => start(g) > NOW + 10 * 60e3 && g.books.draftkings && !chalk(g)), pre = led.picks.filter((p) => p.status === 'OPEN' && !p.pretip && (start(p) - NOW) / 60e3 <= 62 && (start(p) - NOW) / 60e3 >= 5).map((p) => byId.get(p.gid)).filter(Boolean);
   const want_ = due || process.env.RUN_NOW === '1' ? next : [...new Set(pre)]; if (want_.length) { await projections(want_, C); fs.writeFileSync(CFILE, JSON.stringify(C)); }
   for (const g of B.G) { g.dim = C.g[g.gid]?.dim || null; g.bpi = C.g[g.gid]?.bpi || null; }
-  const runNow = process.env.RUN_NOW === '1', capped = runNow || (due && D.used < (wave === 1 ? W1_CAP : DAY_CAP));
+  const runNow = process.env.RUN_NOW === '1', capped = runNow || (due && D2.used < (wave === 1 ? W1_CAP : DAY_CAP));
   if (capped || pre.length) { const lv = await liveBooks(D); if (lv) { addLive(B.G, lv); D.live_at = new Date(NOW).toISOString(); } else console.log('no live 3-book check; DraftKings from the free feed'); }
   // 1) follow open picks: newest DraftKings price and sharp fair chance before tip (the last one is the close), then grade
   const old = {}; for (const p of led.picks) if (p.status === 'OPEN') {
@@ -382,8 +393,8 @@ async function main() {
     if (start(g) > NOW && !g.final) {
       p.commence_time = g.start; const s = sharp(g, p.mk, p.mk === 'm' ? null : p.mk === 't' ? p.line : p.side === 'home' ? p.line : -p.line), A = p.side === 'home' || p.side === 'over';
       if (s) { p.close_sharp = r4(A ? s.p : 1 - s.p); p.close_src = s.src; p.clv = r4(p.close_sharp * dec(p.price) - 1); }
-      const q = price1(g, p.mk, p.side, p.book); if (q && q.edge != null) p.now = { line: q.line, price: q.price, edge: q.edge ?? null, limit: q.limit ?? null, at: new Date(NOW).toISOString() };
-      if (g.live) { p.books3 = byBook(quotes(g, p.mk, p.side)); p.books3_at = new Date(NOW).toISOString(); }
+      const v2 = p.v === 'v2', q = price1(g, p.mk, p.side, p.book); if (q && q.edge != null) p.now = { line: q.line, price: q.price, edge: v2 ? q.edge : q.pts, limit: q.limit ?? null, at: new Date(NOW).toISOString() };
+      if (g.live || v2) { p.books3 = byBook(quotes(g, p.mk, p.side).map((o) => (v2 ? o : { ...o, edge: o.pts }))); p.books3_at = new Date(NOW).toISOString(); }
     } else if (g.final && Number.isFinite(g.hs) && Number.isFinite(g.as)) {
       const m = g.hs - g.as, r = p.mk === 't' ? (p.side === 'over' ? 1 : -1) * (g.hs + g.as - p.line) : (p.side === 'home' ? m : -m) + (p.mk === 's' ? p.line : 0);
       p.status = r > 0 ? 'WIN' : r < 0 ? 'LOSS' : 'PUSH'; p.pnl = Number((r > 0 ? p.stake * (dec(p.price) - 1) : r < 0 ? -p.stake : 0).toFixed(2)); p.score = `${g.away} ${g.as} @ ${g.home} ${g.hs}`; p.graded_at = new Date(NOW).toISOString(); delete p.now;
@@ -393,7 +404,7 @@ async function main() {
   for (const p of led.picks) if (p.status === 'OPEN' && !p.pretip && byId.has(p.gid)) {
     const left = (start(p) - NOW) / 60e3; if (left > 62 || left < 5) continue; const g = byId.get(p.gid), f = await flags(g), n = p.now;
     const had = new Set([...(p.flags?.home.miss || []), ...(p.flags?.away.miss || [])].map((x) => x[0]).concat([...(p.flags?.home.news || []), ...(p.flags?.away.news || [])].map((x) => x.title)));
-    const newF = [...f.home.miss, ...f.away.miss].some((x) => !had.has(x[0])) || [...f.home.news, ...f.away.news].some((x) => !had.has(x.title)), gone = !!n && !(n.edge > FLOOR);
+    const newF = [...f.home.miss, ...f.away.miss].some((x) => !had.has(x[0])) || [...f.home.news, ...f.away.news].some((x) => !had.has(x.title)), gone = !!n && !(n.edge > (p.v === 'v2' ? EV_FLOOR : V1_FLOOR));
     p.flags = f; p.pretip = { at: new Date(NOW).toISOString(), gone, news: newF };
     if (gone || newF) p.pretip.alert = await send(gone ? 'One from earlier is off now. Tap to see it.' : 'Update on one from earlier. Tap to see it.');
   }
@@ -401,8 +412,8 @@ async function main() {
   const soon = B.G.filter((g) => start(g) > NOW + 10 * 60e3 && (g.books.draftkings || g.live)), all = [], boost = []; let blocked = 0, norate = 0;
   for (const g of soon) {
     if (chalk(g)) { blocked++; continue; } if (!g.dim || !(g.bpi || g.proj)) norate++;
-    const c = []; for (const mk of ['s', 'm', 't']) for (const side of mk === 't' ? ['over', 'under'] : ['home', 'away']) { const q = quotes(g, mk, side), o = best(q); if (o) c.push({ g, ...o, books3: g.live ? byBook(q) : null }); }
-    all.push(...c.filter((x) => x.edge != null));
+    const c = []; for (const mk of ['s', 'm', 't']) for (const side of mk === 't' ? ['over', 'under'] : ['home', 'away']) { const q = quotes(g, mk, side), o = best(q); if (o) c.push({ g, ...o, books3: byBook(q) }); }
+    all.push(...c.filter((x) => x.edge != null && !(x.mk === 't' && spreadSize(g) >= TOTAL_CHALK)));
     const b = c.filter((x) => x.price <= 300 && !(x.mk === 'm' && x.price > 0 && x.price < 140) && x.raw_ev > -0.08).sort((x, y) => y.p_sharp * (dec(y.price) - 1) * 0.3 + y.raw_ev - x.p_sharp * (dec(x.price) - 1) * 0.3 - x.raw_ev)[0];
     if (b) boost.push(b);
   }
@@ -413,26 +424,26 @@ async function main() {
   let made = []; const ready = next.filter((g) => g.dim).length >= 0.4 * next.length || min >= (wave === 1 ? 660 : 1020);
   if (due && !ready && !runNow) console.log('wave', wave, 'waiting for Dimers');
   if (runNow || (due && ready)) {
-    const cap = runNow || wave !== 1 ? DAY_CAP : W1_CAP;
-    for (const x of all) {
-      if (!(x.edge > FLOOR)) break; const grp = x.mk === 't' ? 't' : 'g', id = `${x.g.gid}_${grp}`;
-      if (led.picks.some((p) => p.id === id)) continue;
-      const want = BANK * half(x.p_blend, x.price), stake = Math.floor(Math.min(want, cap - D.used) * 4 + 1e-6) / 4; if (stake < 1) { x.nobudget = true; continue; }
-      const { g, ...o } = x, p = { id, gid: g.gid, day, wave: runNow ? 'manual' : wave, commence_time: g.start, matchup: `${g.away} @ ${g.home}`, home: g.home, away: g.away, neutral: g.neutral, ...o, kelly: Number(want.toFixed(2)), stake, link: o.link || DKURL, books3_at: o.books3 ? new Date(NOW).toISOString() : undefined, logged_at: new Date(NOW).toISOString(), status: 'OPEN', pnl: 0 };
+    const cap = runNow || wave !== 1 ? DAY_CAP : W1_CAP, room = Math.max(0, cap - D2.used), taken = new Set(led.picks.map((p) => p.gid)), pickd = [];
+    for (const x of all) { if (!(x.edge > EV_FLOOR)) break; if (taken.has(x.g.gid)) continue; taken.add(x.g.gid); pickd.push({ x, want: BANK * half(x.p_blend, x.price) }); }   // one play per game, highest EV first
+    const sum = pickd.reduce((t, y) => t + y.want, 0), k = sum > room ? room / sum : 1;
+    for (const { x, want } of pickd) {
+      const stake = (k < 1 ? Math.floor(want * k * 10 + 1e-6) : Math.min(Math.round(want * 10), Math.floor((cap - D2.used) * 10 + 1e-6))) / 10; if (stake <= 0) { x.nobudget = true; continue; }
+      const { g, ...o } = x, p = { id: `${g.gid}_v2`, v: 'v2', paper: true, gid: g.gid, day, wave: runNow ? 'manual' : wave, commence_time: g.start, matchup: `${g.away} @ ${g.home}`, home: g.home, away: g.away, neutral: g.neutral, ...o, kelly: Number(want.toFixed(2)), stake, link: o.link || DKURL, books3_at: o.books3 ? new Date(NOW).toISOString() : undefined, logged_at: new Date(NOW).toISOString(), status: 'OPEN', pnl: 0 };
       p.flags = await flags(g).catch(() => ({ home: { miss: [], news: [] }, away: { miss: [], news: [] } }));
-      D.used = Number((D.used + stake).toFixed(2)); led.picks.push(p); made.push(p);
+      D2.used = Number((D2.used + stake).toFixed(2)); led.picks.push(p); made.push(p);
     }
-    D[runNow ? 'now' : key] = { at: new Date(NOW).toISOString(), games: soon.length, picks: made.length };
+    D2[runNow ? 'now' : key] = { at: new Date(NOW).toISOString(), games: soon.length, picks: made.length };
     if (made.length) { const r = await send(`Got ${made.length === 1 ? 'one' : made.length} for today. Tap to see ${made.length === 1 ? 'it' : 'them'}.`), ok = /sent [1-9]/.test(r) || /^dry/.test(r); for (const p of made) if (ok) p.alerted_at = new Date().toISOString(); else if (r !== 'alerts paused') p.alert_failed = r; console.log('alert:', r); if (!ok && r !== 'alerts paused') console.log('::error::ARGON ALERT NOT DELIVERED:', r); }
-  } else if (wave && !D[key]) console.log('wave', wave, 'waiting: feed not ready');
+  } else if (wave && !D2[key]) console.log('wave', wave, 'waiting: feed not ready');
   const slim = ({ g, ...o }) => ({ ...o, gid: g.gid, matchup: `${g.away} @ ${g.home}`, t: g.start });
-  const have = new Set(led.picks.map((p) => p.id)), seen = new Set();
-  led.board = { at: new Date(NOW).toISOString(), day, games: soon.length, blocked, norate, src: { dimers: soon.filter((g) => g.dim).length, bpi: soon.filter((g) => g.bpi).length, macfax: soon.filter((g) => g.proj).length }, off: Number(B.off.toFixed(1)), ratings: rt.date, ratings_err: rt.err || null, used: D.used, cap: DAY_CAP,
-    watch: all.filter((x) => { const k = `${x.g.gid}_${x.mk === 't' ? 't' : 'g'}`; if (have.has(k) || seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8).map((x) => ({ ...slim(x), why: x.edge > FLOOR ? (x.nobudget ? 'Daily budget used' : wave && D[key] && D[key].picks != null ? 'Cleared the floor after the wave' : 'Waiting for the next wave') : 'Below the 3.0% floor' })),
+  const have = new Set(led.picks.map((p) => p.gid)), seen = new Set();
+  led.board = { at: new Date(NOW).toISOString(), day, games: soon.length, blocked, norate, src: { dimers: soon.filter((g) => g.dim).length, bpi: soon.filter((g) => g.bpi).length, macfax: soon.filter((g) => g.proj).length }, off: Number(B.off.toFixed(1)), ratings: rt.date, ratings_err: rt.err || null, used: D2.used, cap: DAY_CAP, paper: true,
+    watch: all.filter((x) => { const k = `${x.g.gid}_${x.mk === 't' ? 't' : 'g'}`; if (have.has(x.g.gid) || seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8).map((x) => ({ ...slim(x), why: x.edge > EV_FLOOR ? (x.nobudget ? 'Daily budget used' : wave && D2[key] && D2[key].picks != null ? 'Cleared the floor after the wave' : 'Waiting for the next wave') : 'Below the 4.0% EV floor' })),
     boost: boost.sort((x, y) => y.p_sharp * dec(y.price) * 1 + y.p_sharp * (dec(y.price) - 1) * 0.3 - x.p_sharp * dec(x.price) - x.p_sharp * (dec(x.price) - 1) * 0.3).slice(0, 6).map(slim) };
   for (const k of Object.keys(led.days)) if (k < et(NOW - 30 * 86400e3).day) delete led.days[k];
   led.updated_at = new Date(NOW).toISOString(); fs.writeFileSync(FILE, JSON.stringify(led));
-  console.log(`argon ${day} ${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')} | games ${B.G.length}, to come ${soon.length}, 20+ skipped ${blocked}, no Dimers or only one projection ${norate}, Dimers ${soon.filter((g) => g.dim).length}, BPI ${soon.filter((g) => g.bpi).length}, MacFax ${soon.filter((g) => g.proj).length}, Pinnacle on ${soon.filter((g) => g.pin).length} | total offset ${B.off.toFixed(1)} | new picks ${made.length}, used $${D.used} | ratings ${rt.date}`);
+  console.log(`argon ${day} ${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')} | games ${B.G.length}, to come ${soon.length}, 20+ skipped ${blocked}, no Dimers or only one projection ${norate}, Dimers ${soon.filter((g) => g.dim).length}, BPI ${soon.filter((g) => g.bpi).length}, MacFax ${soon.filter((g) => g.proj).length}, Pinnacle on ${soon.filter((g) => g.pin).length} | total offset ${B.off.toFixed(1)} | new picks ${made.length}, used $${D2.used} | ratings ${rt.date}`);
   for (const p of made) console.log('PICK', p.matchup, p.selection, amS(p.price), 'sharp', p.p_sharp, 'model', p.p_model, JSON.stringify(p.src), 'blend', p.p_blend, 'edge', p.edge, '$' + p.stake, 'limit', p.limit);
   if (soon.some((g) => g.norate)) console.log('no rating for:', soon.filter((g) => g.norate).map((g) => [g.home, g.away].filter((n) => !rating(n)).join(' / ')).join(', '));
 }
