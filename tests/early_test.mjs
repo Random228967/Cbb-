@@ -25,4 +25,5 @@ fresh(); await M.look(L, at(0)); L.credits['20261225'] = 4; LINE = 144.5; await 
 fresh(); nums({ made_at: '2026-12-24T12:00:00Z' }); await M.look(L, at(0)); LINE = 144.5; await M.look(L, at(8)); ck('old numbers refused', !L.picks.length && n === 0 && /not ready/.test(L.today.err));
 fresh(); L.record = { stop: true }; await M.look(L, at(0)); LINE = 144.5; await M.look(L, at(8)); ck('stopped = no bet', !L.picks.length && n === 0);
 ck('hand-added pick is out of the record', M.record([{ bet: true, status: 'WIN', pnl: .9, clv: 2, by_hand: true }, { bet: true, status: 'LOSS', pnl: -1, clv: -1 }]).n === 1);
+fresh(); nums({ made_at: '2026-12-24T12:00:00Z' }); const ON = Date.parse('2026-12-25T08:00:00Z'); await M.look(L, ON); LINE = 144.5; await M.look(L, ON + 2 * 60e3); nums(); await M.look(L, Date.parse('2026-12-25T12:22:00Z')); ck('overnight line is bet when the numbers arrive', L.picks.length === 1 && L.picks[0].overnight === true, L.picks);
 console.log('FAILED', bad); process.exit(bad ? 1 : 0);

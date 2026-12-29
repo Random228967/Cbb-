@@ -1,6 +1,6 @@
 // NIGHT-BEFORE TOTALS (user yes, Dec 23 2026): full bets ($30; his yes Dec 28, was $15) on men's college totals at the opening number, the day before the game. Own file, record and alert switch (auto/notify.json "night_alerts"); shown in the Totals tab. NEVER places a bet.
 // night_numbers.json holds, per game tomorrow, the highest total worth an Over and the lowest worth an Under. Made each morning elsewhere; without a fresh file nothing is bet.
-// RULES (written before the first bet): look every ~1 min (Dec 28, was 2), 6:45 AM-11:55 PM ET, at tomorrow's games on the free feed. Only an opener we truly saw appear (we had looked in the 10 minutes before) at DraftKings or FanDuel, no more than 60 minutes ago, that qualifies AND still qualifies
+// RULES (written before the first bet): look every ~1 min (Dec 28, was 2), around the clock (Dec 28; was 6:45 AM-11:55 PM ET), at tomorrow's games on the free feed. Only an opener we truly saw appear (we had looked in the 10 minutes before) at DraftKings or FanDuel, no more than 60 minutes ago (or, if it appeared today before the numbers did, no more than 60 minutes after them), that qualifies AND still qualifies
 // at that book on a live Odds API check (1 credit, max 6 a day, 30 from Jan 1 2027 (his yes Dec 28), max 2 tries a game, never below 3,000). Price -125 to +130; one bet per game (blocks the morning bet too); never the other side of a bet already given or ticked. STOP by itself once 30 graded bets have an average line value of 0 or less.
 import fs from 'node:fs';
 import { execSync } from 'node:child_process';
@@ -29,6 +29,9 @@ export async function live(led, today, notify, cap = 6) {
     return { games: (await r.json()).map((g) => ({ home: g.home_team, away: g.away_team, t: g.commence_time, Q: (g.bookmakers || []).filter((b) => BOOKS.includes(b.key)).map((b) => { const m = (b.markets || []).find((x) => x.key === 'totals') || {}, o = (n) => (m.outcomes || []).find((x) => x.name === n) || {}, a = o('Over'), u = o('Under'); return { book: b.key, line: Number(a.point), over: a.price, under: u.point === a.point ? u.price : NaN, ol: a.link || m.link || b.link, ul: u.link || m.link || b.link }; }).filter((q) => Number.isFinite(q.line)) })) };
   } catch (e) { return { err: 'price check failed' }; }
 }
+// Dec 28 2026 (his request: close the overnight gap): a line we saw appear today BEFORE that day's numbers existed gets its 60 minutes from when the numbers arrived. Such picks are marked overnight.
+export const overnight = (o, N, now) => new Date(o.at) < new Date(N.made_at) && ymd(new Date(o.at).getTime()) === ymd(now);
+export const openFor = (o, N, now) => now - new Date(o.at) <= 60 * MIN || (overnight(o, N, now) && now - new Date(N.made_at) <= 60 * MIN);
 // One look. Returns {changed, made}: changed = worth saving, made = new bets to alert.
 export async function look(led, now) {
   const today = ymd(now), day = nextDay(today), N = read('night_numbers.json', {}), notify = read('auto/notify.json', {}); let changed = false; const made = [];
@@ -42,7 +45,7 @@ export async function look(led, now) {
   T.tries = T.tries || {}; const want = [], NC = read('bet_checks.json', {}).checks || {}, early = (read('early_ledger.json', {}).picks || []).filter((p) => p.bet && (NC['early|' + p.id]?.placed_at || !NC['early|' + p.id]?.missing_at));   // Dec 25: one bet per game, so an early bet blocks the night-before one
   for (const g of N.games) {
     if (early.some((p) => p.gid === g.id) || led.picks.some((p) => p.gid === g.id && (p.bet || p.block))) continue; const x = find(g, fr, (z) => z.home, (z) => z.away, (z) => z.t); if (!x) continue;
-    const ok = BOOKS.filter((b) => { const o = led.seen[x.id + '|' + b]; return o?.caught && now - new Date(o.at) <= 60 * MIN && x.Q[b] && choose(g, [o]) && choose(g, [x.Q[b]])?.side === choose(g, [o]).side; }), tr = T.tries[g.id] || { n: 0 };
+    const ok = BOOKS.filter((b) => { const o = led.seen[x.id + '|' + b]; return o?.caught && openFor(o, N, now) && x.Q[b] && choose(g, [o]) && choose(g, [x.Q[b]])?.side === choose(g, [o]).side; }), tr = T.tries[g.id] || { n: 0 };
     if (ok.length && tr.n < 2 && !(tr.at && now - new Date(tr.at) < 5 * MIN)) want.push({ g, ok, x, tr });
   }
   if (!want.length) return { changed, made };
@@ -52,7 +55,7 @@ export async function look(led, now) {
   for (const { g, ok, x, tr } of want) {
     T.tries[g.id] = { n: tr.n + 1, at: iso(now) }; const y = find(g, lv.games, (z) => z.home, (z) => z.away, (z) => z.t), b = y && choose(g, y.Q.filter((q) => ok.includes(q.book)));
     if (!b) { (T.gone = T.gone || {})[g.id] = `${g.away} @ ${g.home}`; continue; } if (T.gone) delete T.gone[g.id]; const block = clash(g, b.side, ctx), o = led.seen[x.id + '|' + b.book];
-    const p = { id: g.id + '_n', gid: g.id, day, commence_time: g.t, home: g.home, away: g.away, matchup: `${g.away} @ ${g.home}`, side: b.side, selection: (b.side === 'over' ? 'Over ' : 'Under ') + b.line, line: b.line, price: b.price, book: b.book, book_name: NAME[b.book], link: b.link, open_line: o.line, opened_at: o.at, worst_line: b.side === 'over' ? g.over_at : g.under_at, worst_price: -125, stake: STAKE, bet: !block, block: block || undefined, missing: g.missing || 0, status: 'OPEN', logged_at: iso(now) };
+    const p = { id: g.id + '_n', gid: g.id, day, commence_time: g.t, home: g.home, away: g.away, matchup: `${g.away} @ ${g.home}`, side: b.side, selection: (b.side === 'over' ? 'Over ' : 'Under ') + b.line, line: b.line, price: b.price, book: b.book, book_name: NAME[b.book], link: b.link, open_line: o.line, opened_at: o.at, worst_line: b.side === 'over' ? g.over_at : g.under_at, worst_price: -125, stake: STAKE, bet: !block, block: block || undefined, missing: g.missing || 0, overnight: overnight(o, N, now) || undefined, status: 'OPEN', logged_at: iso(now) };
     led.picks.push(p); if (p.bet) made.push(p);
   }
   return { changed, made };

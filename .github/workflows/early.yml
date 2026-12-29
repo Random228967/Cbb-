@@ -2,7 +2,7 @@
 name: Early totals
 on:
   schedule:
-    - cron: '4,34 11-23,0-4 * 11,12,1-4 *'   # one long window at a time, 6:45 AM - 11:55 PM ET
+    - cron: '4,34 * * 11,12,1-4 *'   # around the clock (Dec 28), one long window at a time
   workflow_dispatch:
     inputs:
       sched: { description: 'Set by the starter only', required: false, default: '' }
@@ -25,8 +25,5 @@ jobs:
       - env: { ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}", GITHUB_TOKEN: "${{ github.token }}", MINS: "${{ inputs.minutes || '330' }}", EV: "${{ inputs.sched && 'schedule' || github.event_name }}" }
         run: |
           git config user.name "early" && git config user.email "actions@users.noreply.github.com"
-          NOW=$(( 10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M) ))
-          [ "$EV" = "workflow_dispatch" ] || { [ $NOW -ge 400 ] && [ $NOW -lt 1420 ]; } || { echo "Outside watch hours."; exit 0; }
-          LEFT=$(( 1435 - NOW )); [ $LEFT -lt $MINS ] && MINS=$LEFT
           node auto/early.mjs $MINS save
 # timer re-registered Dec 28 2026

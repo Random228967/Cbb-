@@ -1,7 +1,7 @@
 // EARLY TOTALS (user yes, Dec 25 2026: "Make the early check push real bets"): $15 half bets on men's college totals 2 to 7 days before the game. Own file, record and alert switch (auto/notify.json "early_alerts"); shown in the Totals tab. NEVER places a bet.
 // Same rule as night.mjs, only further ahead, and not proven at this distance: he chose to go live before a paper test.
 // early_numbers.json (made each morning elsewhere) lists only games where neither team plays again before that game, so the numbers know as much as they did in the test.
-// RULES (written before the first automatic bet): look about every 2 min (Dec 28, was 8), 6:45 AM-11:55 PM ET. Only an opener we truly saw appear (we had looked in the 12 minutes before) at DraftKings or FanDuel, no more than 60 minutes ago, that qualifies AND still qualifies at that book on a live Odds API check
+// RULES (written before the first automatic bet): look about every 2 min (Dec 28, was 8), around the clock (Dec 28; was 6:45 AM-11:55 PM ET). Only an opener we truly saw appear (we had looked in the 12 minutes before) at DraftKings or FanDuel, no more than 60 minutes ago (or, if it appeared today before the numbers did, no more than 60 minutes after them), that qualifies AND still qualifies at that book on a live Odds API check
 // (1 credit, max 4 a day, 20 from Jan 1 2027 (his yes Dec 28), max 2 tries a game, never below 3,000). Price -125 to +130; one bet per game across Early, Night-before and Morning; never the other side of a bet already given or ticked. STOP by itself once 30 graded bets have an average line value of 0 or less.
 // A pick marked by_hand was added on his request, not by this rule: it is graded and shown, but left out of the record and the stop.
 import fs from 'node:fs';
@@ -9,7 +9,7 @@ import { execSync } from 'node:child_process';
 import { pushSend } from './push_lib.mjs';
 import { find, choose, clash, record as rec0, grade } from './morning.mjs';
 import { openerCap } from './credits.mjs';
-import { etp, nextDay, free, pull, live } from './night.mjs';
+import { etp, nextDay, free, pull, live, openFor, overnight } from './night.mjs';
 const F = 'early_ledger.json', FS = 'early_seen.json', env = process.env, STAKE = 15, NAME = { draftkings: 'DraftKings', fanduel: 'FanDuel' }, BOOKS = Object.keys(NAME), MIN = 60e3;
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } }, iso = (t) => new Date(t).toISOString(), ymd = (t) => { const e = etp(t); return e.year + e.month + e.day; };
 export const record = (P) => rec0(P.filter((p) => !p.by_hand));
@@ -30,7 +30,7 @@ export async function look(led, now) {
   T.tries = T.tries || {}; const want = [];
   for (const g of G) {
     if (!FR[g.d] || led.picks.some((p) => p.gid === g.id && (p.bet || p.block))) continue; const x = find(g, FR[g.d], (z) => z.home, (z) => z.away, (z) => z.t); if (!x) continue;
-    const ok = BOOKS.filter((b) => { const o = led.seen[x.id + '|' + b]; return o?.caught && now - new Date(o.at) <= 60 * MIN && x.Q[b] && choose(g, [o]) && choose(g, [x.Q[b]])?.side === choose(g, [o]).side; }), tr = T.tries[g.id] || { n: 0 };
+    const ok = BOOKS.filter((b) => { const o = led.seen[x.id + '|' + b]; return o?.caught && openFor(o, N, now) && x.Q[b] && choose(g, [o]) && choose(g, [x.Q[b]])?.side === choose(g, [o]).side; }), tr = T.tries[g.id] || { n: 0 };
     if (ok.length && tr.n < 2 && !(tr.at && now - new Date(tr.at) < 5 * MIN)) want.push({ g, ok, x, tr });
   }
   if (!want.length) return { changed, made };
@@ -40,7 +40,7 @@ export async function look(led, now) {
   for (const { g, ok, x, tr } of want) {
     T.tries[g.id] = { n: tr.n + 1, at: iso(now) }; const y = find(g, lv.games, (z) => z.home, (z) => z.away, (z) => z.t), b = y && choose(g, y.Q.filter((q) => ok.includes(q.book)));
     if (!b) { (T.gone = T.gone || {})[g.id] = `${g.away} @ ${g.home}`; continue; } if (T.gone) delete T.gone[g.id]; const block = clash(g, b.side, ctx), o = led.seen[x.id + '|' + b.book];
-    const p = { id: g.id + '_e', gid: g.id, day: g.d, commence_time: g.t, home: g.home, away: g.away, matchup: `${g.away} @ ${g.home}`, side: b.side, selection: (b.side === 'over' ? 'Over ' : 'Under ') + b.line, line: b.line, price: b.price, book: b.book, book_name: NAME[b.book], link: b.link, open_line: o.line, opened_at: o.at, worst_line: b.side === 'over' ? g.over_at : g.under_at, worst_price: -125, stake: STAKE, bet: !block, block: block || undefined, missing: g.missing || 0, status: 'OPEN', logged_at: iso(now) };
+    const p = { id: g.id + '_e', gid: g.id, day: g.d, commence_time: g.t, home: g.home, away: g.away, matchup: `${g.away} @ ${g.home}`, side: b.side, selection: (b.side === 'over' ? 'Over ' : 'Under ') + b.line, line: b.line, price: b.price, book: b.book, book_name: NAME[b.book], link: b.link, open_line: o.line, opened_at: o.at, worst_line: b.side === 'over' ? g.over_at : g.under_at, worst_price: -125, stake: STAKE, bet: !block, block: block || undefined, missing: g.missing || 0, overnight: overnight(o, N, now) || undefined, status: 'OPEN', logged_at: iso(now) };
     led.picks.push(p); if (p.bet) made.push(p);
   }
   return { changed, made };

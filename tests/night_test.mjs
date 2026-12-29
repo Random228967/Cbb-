@@ -29,4 +29,8 @@ fresh(); await M.look(L, at(0)); nums({ made_at: '2026-12-26T12:00:00Z' }); FREE
 fresh(); L.record = { stop: true }; await M.look(L, at(0)); FREE = DAY(144.5); await M.look(L, at(2)); ck('stopped = no check, no bet', n === 0 && !L.picks.length);
 fresh(); ok = false; await M.look(L, at(0)); ck('feed down = said out loud', /did not answer/.test(L.today.err)); ok = true; await M.look(L, at(2)); ck('and cleared when it is back', !L.today.err);
 ck('day roll', M.nextDay('20261231') === '20270101' && M.nextDay('20270228') === '20270301'); await M.look(L, Date.parse('2026-12-28T12:00:00Z')); ck('new day starts clean', L.today.day === '20261229' && L.today.looks === 1, L.today);
+const ON = Date.parse('2026-12-27T08:00:00Z'), made = Date.parse('2026-12-27T12:20:00Z');   // 3 AM ET: line posts before the numbers exist
+const night = async (when) => { fresh(); nums({ made_at: '2026-12-26T12:00:00Z' }); await M.look(L, ON); FREE = DAY(144.5); await M.look(L, ON + 60e3); nums(); await M.look(L, when); };
+await night(made + 2 * 60e3); ck('overnight line is bet when the numbers arrive', L.picks.length === 1 && L.picks[0].overnight === true, L.picks);
+await night(made + 70 * 60e3); ck('but not more than an hour after them', !L.picks.length && n === 0, L.picks);
 console.log('FAILED', bad); process.exit(bad ? 1 : 0);
