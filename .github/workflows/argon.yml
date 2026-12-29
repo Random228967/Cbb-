@@ -1,4 +1,4 @@
-# ARGON v7.4.0 (user request, Dec 22 2026): the uploaded college methodology in its own tab. Never places a bet. Free feeds only, 0 Odds API credits.
+# ARGON v7.4.0 (user request, Dec 22 2026): the uploaded college methodology in its own tab. Never places a bet. Free feeds only, 3 Odds API credits a live 3-book check (Dec 29).
 # auto/argon.mjs reads the ET clock: wave 1 from 9:30 AM, wave 2 from 3:00 PM, pre-tip checks about an hour before games, then grading.
 name: ARGON
 on:
@@ -6,7 +6,7 @@ on:
     - cron: '1,16,31,46 13-23 * 1-4,11,12 *'
     - cron: '1,16,31,46 0-4 * 1-4,11,12 *'
     - cron: '37 8 * 1-4,11,12 *'   # grade late games
-  workflow_dispatch: { inputs: { sched: { description: 'Set by the starter only', required: false, default: '' } } }
+  workflow_dispatch: { inputs: { sched: { description: 'Set by the starter only', required: false, default: '' }, run_now: { description: 'Price every game still to come right away', required: false, default: '' } } }
 permissions: { contents: write }
 concurrency: { group: argon, cancel-in-progress: false }
 defaults: { run: { shell: 'node /home/runner/work/_temp/quiet.mjs {0}' } }   # locked logs (auto/quiet.mjs)
@@ -26,6 +26,7 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # only decrypts the web-push keys; no Odds API calls here
           GITHUB_TOKEN: ${{ github.token }}
+          RUN_NOW: ${{ inputs.run_now }}
         run: node auto/argon.mjs
       - name: Save
         if: always()

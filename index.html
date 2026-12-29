@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.37.1">
+<html lang="en" data-build="v10.38.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.37.1</title>
+  <title>CBB Deep Edge Engine — Build v10.38.0</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -360,7 +360,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.37.1</span>
+        <span class="badge-build" id="buildBadge">v10.38.0</span>
       </div>
     </div>
   </header>
@@ -436,7 +436,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.37.1';
+      var BUILD_VERSION = 'v10.38.0';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -2233,19 +2233,39 @@
         if (!d || !Array.isArray(d.picks)) { nuHTML(el, '<div class="nu-sub" style="font-size:15px">ARGON has not run yet. The first scan is at 9:30 AM ET.</div>'); return; }
         var day0 = nuDayStart(), now = Date.now(), CK = nuChecks(), B = d.board || {}, sub = 'color:#9AA4B2;font-size:15px;line-height:1.45';
         var row = function (k, v) { return '<tr><td style="padding:4px 8px 4px 0;color:#9AA4B2">' + k + '</td><td style="padding:4px 0;text-align:right">' + v + '</td></tr>'; }, money = function (v) { return (v < 0 ? '−' : '+') + '$' + Math.abs(v).toFixed(2); };
+        // Dec 29 (user request): a button for each of his books on ARGON picks not started. Hidden if he holds the other side of that game.
+        var held = function (p) {
+          var T = String(p.matchup || '').toLowerCase().split(' @ ').map(function (x) { return x.split(' ')[0]; }), R = (state.nuReal && state.nuReal.bets) || [], day = new Date(p.commence_time).getTime();
+          return R.some(function (b) {
+            var m = String(b.matchup || '').toLowerCase(), s = String(b.selection || '').toLowerCase(), bt = new Date(b.date + 'T12:00:00').getTime();
+            if (b.sport !== 'NCAAB' || Math.abs(bt - day) > 8 * 864e5 || b.result === 'W' || b.result === 'L' || T.length < 2 || m.indexOf(T[0]) < 0 || m.indexOf(T[1]) < 0) return false;
+            if (p.mk === 't') return (p.side === 'over' && s.indexOf('under') === 0) || (p.side === 'under' && s.indexOf('over') === 0);
+            return !/^(over|under)/.test(s) && s.indexOf(T[p.side === 'home' ? 1 : 0]) !== 0;
+          });
+        };
+        var buttons = function (p) {
+          if (p.status !== 'OPEN' || new Date(p.commence_time).getTime() <= now) return '';
+          if (held(p)) return '<div style="' + sub + ';padding:0 0 10px">You have the other side of this game, so no button.</div>';
+          var b3 = p.books3 || {};
+          var out = ['draftkings', 'fanduel', 'fanatics'].map(function (b) {
+            var y = b3[b], ok = y && isNum(y.edge) && y.edge > 0.03, line = y && y.line != null ? (p.mk === 't' ? (p.side === 'over' ? 'O ' : 'U ') + y.line : (y.line > 0 ? '+' : '') + y.line) + ' ' : '';
+            return '<a href="' + esc((y && nuBookUrl(y.link)) || NU_HOME[b]) + '" target="_blank" rel="noopener" style="flex:1;min-width:0;text-align:center;text-decoration:none;border-radius:10px;padding:8px 4px;font-size:14px;line-height:1.35;border:1px solid ' + (ok ? '#23413A;background:#173A2B;color:#3DDC84' : '#232A35;color:#9AA4B2') + '"><b>' + NU_BOOKS[b] + '</b><br>' + (y ? esc(line + fmtOdds(y.price)) + '<br>' + (ok ? 'edge ' + (100 * y.edge).toFixed(1) + '%' : 'no bet') : 'check price') + '</a>';
+          }).join('');
+          return '<div style="display:flex;gap:8px;padding:0 0 4px">' + out + '</div><div style="' + sub + ';padding:0 0 10px">' + (p.books3_at ? 'Prices checked ' + esc(nuAgo(p.books3_at)) : 'No live 3-book price yet') + '</div>';
+        };
         var item = function (p) {
           var st = new Date(p.commence_time).getTime() <= now, R = { WIN: ['Won', '#3DDC84'], LOSS: ['Lost', '#FF8A8A'], PUSH: ['Push', '#9AA4B2'], VOID: ['Void', '#9AA4B2'] }[p.status] || [st ? 'Started' : 'Not started', '#9AA4B2'], won = p.status === 'WIN' || p.status === 'LOSS';
           var c = CK['argon|' + p.id] || {}, bits = [etTime(p.commence_time) + ' ET', nuMoney(Number(p.stake)) + ' stake', isNum(p.edge) ? 'edge ' + (100 * p.edge).toFixed(1) + '%' : '', p.score || '', c.placed_at ? 'you placed it' : c.missing_at ? 'line wasn\'t there, not counted' : '', p.old ? 'first build, not counted' : ''].filter(Boolean);
-          return '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #232A35"><div style="min-width:0"><div style="font-weight:600;font-size:16px">' + esc(p.selection) + ' ' + fmtOdds(p.price) + '</div><div style="' + sub + '">' + esc(p.matchup) + '<br>' + esc(bits.join(' · ')) + '</div></div><div style="flex:none;text-align:right;font-weight:700;font-size:16px;color:' + R[1] + '">' + R[0] + (won ? '<div style="font-size:15px;font-weight:600">' + money(Number(p.pnl) || 0) + '</div>' : '') + '</div></div>';
+          return '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #232A35"><div style="min-width:0"><div style="font-weight:600;font-size:16px">' + esc(p.selection) + ' ' + fmtOdds(p.price) + '</div><div style="' + sub + '">' + esc(p.matchup) + '<br>' + esc(bits.join(' · ')) + '</div></div><div style="flex:none;text-align:right;font-weight:700;font-size:16px;color:' + R[1] + '">' + R[0] + (won ? '<div style="font-size:15px;font-weight:600">' + money(Number(p.pnl) || 0) + '</div>' : '') + '</div></div>' + buttons(p);
         };
         var isToday = function (p) { return new Date(p.commence_time).getTime() >= day0; }, byT = function (k) { return function (a, b) { return k * (new Date(a.commence_time) - new Date(b.commence_time)); }; }, today = d.picks.filter(isToday).sort(byT(1)), past = d.picks.filter(function (p) { return !isToday(p); }).sort(byT(-1));
         var tot = function (L) { var o = { w: 0, l: 0, u: 0, c: 0, b: 0 }; L.forEach(function (p) { if (p.status === 'WIN') o.w++; else if (p.status === 'LOSS') o.l++; else if (p.status !== 'PUSH') return; o.u += Number(p.pnl) || 0; if (isNum(p.clv)) { o.c++; if (p.clv > 0) o.b++; } }); return o; };
         var A = tot(d.picks.filter(function (p) { return !p.old && !(CK['argon|' + p.id] || {}).missing_at; })), mine = d.picks.filter(function (p) { return (CK['argon|' + p.id] || {}).placed_at; }), M = tot(mine.map(function (p) { var x = nuMyBet('argon|' + p.id, CK['argon|' + p.id]); return x && x.own ? Object.assign({}, p, { status: x.status, pnl: x.pnl, stake: x.stake }) : p; }));
         $('nuArgonUpd').textContent = A.w + '–' + A.l + ', ' + money(A.u);
-        nuHTML(el, '<div class="nu-card" style="margin:0 0 12px"><table style="width:100%;border-collapse:collapse;font-size:15px">' + row('All ARGON picks', '<b>' + A.w + '–' + A.l + '</b> ' + money(A.u)) + (mine.length ? row('Bets you placed', '<b>' + M.w + '–' + M.l + '</b> ' + money(M.u)) : '') + row('Beat the closing price', A.c ? A.b + ' of ' + A.c : '—') + row('Last updated', B.at ? esc(nuAgo(B.at)) : '—') + '</table><div style="margin-top:8px;' + sub + '">Logged and graded by itself. No alerts and nothing to bet.</div></div>' +
+        nuHTML(el, '<div class="nu-card" style="margin:0 0 12px"><table style="width:100%;border-collapse:collapse;font-size:15px">' + row('All ARGON picks', '<b>' + A.w + '–' + A.l + '</b> ' + money(A.u)) + (mine.length ? row('Bets you placed', '<b>' + M.w + '–' + M.l + '</b> ' + money(M.u)) : '') + row('Beat the closing price', A.c ? A.b + ' of ' + A.c : '—') + row('Last updated', B.at ? esc(nuAgo(B.at)) : '—') + '</table><div style="margin-top:8px;' + sub + '">Logged and graded by itself. No alerts.</div></div>' +
           '<div style="font-weight:700;font-size:16px;margin:12px 0 6px">Today and coming up</div>' + (today.length ? today.map(item).join('') : '<div style="' + sub + '">No picks.</div>') +
           (past.length ? '<details style="margin-top:12px"><summary style="cursor:pointer;color:#9AA4B2;font-size:15px;padding:8px 0">Earlier picks (' + past.length + ')</summary>' + past.slice(0, 60).map(item).join('') + '</details>' : '') +
-          '<details style="margin-top:8px"><summary style="cursor:pointer;color:#9AA4B2;font-size:15px;padding:8px 0">How ARGON picks</summary><div style="' + sub + '">Win chance = 40% sharp price + 60% average of Dimers, ESPN BPI and MacFax. A pick needs Dimers and at least one other, and more than a 3.0% edge over DraftKings (4.6% before Dec 29). Games with a favorite of 20 or more are skipped. Stakes are half-Kelly on $100, up to $25 a day. In a past check with one ratings source, 226 picks went 111–115 (−5.9%).</div></details>');
+          '<details style="margin-top:8px"><summary style="cursor:pointer;color:#9AA4B2;font-size:15px;padding:8px 0">How ARGON picks</summary><div style="' + sub + '">Win chance = 40% sharp price + 60% average of Dimers, ESPN BPI and MacFax. A pick needs Dimers and at least one other, and more than a 3.0% edge at DraftKings, FanDuel or Fanatics (before Dec 29: 4.6%, DraftKings only). Games with a favorite of 20 or more are skipped. Stakes are half-Kelly on $100, up to $25 a day. In a past check with one ratings source, 226 picks went 111–115 (−5.9%).</div></details>');
       }
       // Dec 23 (user yes): morning college totals, live half bets -> morning_ledger.json (auto/morning.mjs). Own tab and record; Picks and ARGON never read it.
       // Dec 23 (user yes): night-before totals -> night_ledger.json (auto/night.mjs). Same tab, separate record.
