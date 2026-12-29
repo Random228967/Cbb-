@@ -869,7 +869,7 @@ const etDayOf = (t) => ymd(new Date(new Date(t).toLocaleString('en-US', { timeZo
 let dayStaked = (() => { const s = new Map(); for (const x of [...picks, ...ppicks]) if (x.bet && x.alerted_at && etDayOf(x.alerted_at) === etDay && Number.isFinite(Number(x.stake_u))) s.set(keyOf2(x.pick_id), Number(x.stake_u)); return [...s.values()].reduce((a, b) => a + b, 0); })();   // Dec 25 fix: each bet once. Most bets are in one ledger only, so halving the sum counted half of what was staked
 const gradedBets = (() => { const s = new Set(); for (const x of [...picks, ...ppicks]) if (x.bet && ['WIN', 'LOSS', 'PUSH'].includes(x.status)) s.add(`${x.commence_time}|${x.selection}`); return s.size; })();
 function stakeFor(kind, priceAm, pinP) {
-  const flat = kind === 'small' ? 0.5 : 1;
+  const flat = kind === 'small' || Number(priceAm) >= 120 ? 0.5 : 1;   // Dec 29 (user: "I want $30 to be the standard bet. Adjust other bet sizes from there"): $30 is about half-Kelly at -110 with a 3% edge; the same edge at +120 or longer is worth about $22 or less, so half a bet
   if (gradedBets < KELLY_AFTER || !(pinP > 0)) return { u: flat, sizing: 'flat' };
   const d = dec(priceAm), f = Math.max(0, (pinP * d - 1) / (d - 1));
   let u = Math.min(2, Math.max(0.5, Math.round(0.25 * f * BANK_U * (kind === 'small' ? 0.5 : 1) * 2) / 2));

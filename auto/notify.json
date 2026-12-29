@@ -27,6 +27,8 @@
   "night_note": "Dec 23, user yes: night-before college totals (auto/night.mjs), $30 bets (Dec 28, user yes; was $15) at the opening number, live-checked. Set night_alerts to \"paused\" to stop its alerts.",
   "early_alerts": "on",
   "early_note": "Dec 25, user yes: early college totals 2 to 7 days ahead (auto/early.mjs), $15 half bets at the opening number, live-checked. Set early_alerts to \"paused\" to stop.",
+  "bankroll_u": 60,
+  "sizing_note": "Dec 29, user: $30 is the standard bet; +120 or longer is a half bet ($15). bankroll_u = bankroll in $30 units, used only once 300 real bets are graded.",
   "ntfy_note": "Dec 20: ntfy text alerts off at the user request; alerts go through the app (web push, auto/push_lib.mjs). Set ntfy to \"on\" to bring them back.",
   "odds_api": "on",
   "odds_api_note": "Dec 22: switched off and back on the same day (user said yes to turning credits back on; they reset on the 1st). \"off\" = no job spends Odds API credits.",

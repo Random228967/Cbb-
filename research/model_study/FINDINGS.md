@@ -590,3 +590,5 @@ CONTEST and Sunday GitHub sweep: SKIPPED (private repo not attached to scheduled
   31 games opened with different totals: DraftKings moved toward FanDuel's first number in 23, FanDuel toward DraftKings' in 7. In most of them DraftKings had already moved before FanDuel posted, so this is mainly FanDuel copying a corrected number, not a bet. Only 8 were still bettable at DraftKings: 5 moved toward FanDuel, 1 away, 2 did not. Two days of games, latest price not always the close: too few to judge.
   Women's: DraftKings n=9, FanDuel n=5: too few. NBA n=32: first numbers match in most games; 88% of DraftKings totals last 5 minutes.
 - Credits: research 0.
+
+- STAKE RULE (Dec 29, user yes): $30 is the standard bet; a scanner bet at +120 or longer is a half bet, because the same edge is worth less at long odds (half-Kelly). auto/ev_scan.mjs stakeFor. Which picks qualify is unchanged.
