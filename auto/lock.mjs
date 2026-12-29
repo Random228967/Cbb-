@@ -37,9 +37,11 @@ function main([cmd, file]) {
     for (const l of api(`repos/${R}/actions/runs/${file}/jobs`, '--jq', '.jobs[]|"\\(.id) \\(.name)"').trim().split('\n')) { console.log('== ' + l); show(api(`repos/${R}/actions/jobs/${l.split(' ')[0]}/logs`)); } return;
   }
   const t = fs.readFileSync(0, 'utf8');
-  if (cmd === 'clean') process.stdout.write(isLocked(t) || !t ? t : seal(t, loadKey()));
+  if (cmd === 'clean') process.stdout.write(isLocked(t) || !t ? t : saved(file, t, loadKey()) || seal(t, loadKey()));
   else if (cmd === 'smudge') process.stdout.write(isLocked(t) ? open(t, loadKey()) : t);   // not locked yet (before the switch): passes through
   else { console.error('usage: setup | clean | smudge | check | log | wrap'); process.exit(2); }
 }
+// Dec 29 2026 fix: gzip bytes differ between Node versions, so the same text could scramble differently on two machines; git then saw a change that was not there and pull/push jammed. Same text as the saved copy = the saved copy, byte for byte.
+function saved(file, t, key) { for (const r of ['', 'HEAD']) { try { const b = g('cat-file', 'blob', `${r}:${file}`); if (isLocked(b) && open(b, key) === t) return b; } catch { /* new file, or saved with another key */ } } return null; }
 function locked() { const all = g('ls-files').split('\n').filter(Boolean); if (!all.length) return []; return execFileSync('git', ['check-attr', '--stdin', 'filter'], { input: all.join('\n'), encoding: 'utf8', maxBuffer: 1 << 28 }).split('\n').filter((l) => l.endsWith(': filter: lock')).map((l) => l.slice(0, -': filter: lock'.length)); }
 if (/lock\.mjs$/.test(process.argv[1] || '')) main(process.argv.slice(2));
