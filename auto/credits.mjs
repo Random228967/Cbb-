@@ -14,4 +14,6 @@ export const nflPropCap = (cap, now) => (lean(now) ? 0 : cap);      // NFL ranki
 export const paidCloseCap = (cap, now) => (lean(now) ? 0 : cap);    // closing prices for the record; Pinnacle's free close is still saved
 // May props buy another 4-credit game past the old 35-a-day cap? Normally 40 credits a day stay reserved for the live bet checks. Until Jan 1 those checks have their own last 100 credits (BET_FLOOR), so no second reserve is held back.
 export const propsMoreOk = ({ used, left, base, floor, days, now }) => used + 4 <= base || (left != null && (lean(now) ? left - 4 >= floor : left > floor + 40 * days));
+// Daily live checks for the college opener jobs (user yes, Dec 28 2026): night-before 6 -> 30, early 4 -> 20, from the Jan 1 reset. 1 credit a check.
+export const openerCap = (before, after, now = Date.now()) => (lean(now) ? before : after);
 export const comma = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ',');

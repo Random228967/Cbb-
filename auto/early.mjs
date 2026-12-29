@@ -1,15 +1,16 @@
 // EARLY TOTALS (user yes, Dec 25 2026: "Make the early check push real bets"): $15 half bets on men's college totals 2 to 7 days before the game. Own file, record and alert switch (auto/notify.json "early_alerts"); shown in the Totals tab. NEVER places a bet.
 // Same rule as night.mjs, only further ahead, and not proven at this distance: he chose to go live before a paper test.
 // early_numbers.json (made each morning elsewhere) lists only games where neither team plays again before that game, so the numbers know as much as they did in the test.
-// RULES (written before the first automatic bet): look about every 8 min, 6:45 AM-11:55 PM ET. Only an opener we truly saw appear (we had looked in the 12 minutes before) at DraftKings or FanDuel, no more than 60 minutes ago, that qualifies AND still qualifies at that book on a live Odds API check
-// (1 credit, max 4 a day, max 2 tries a game, never below 3,000). Price -125 to +130; one bet per game across Early, Night-before and Morning; never the other side of a bet already given or ticked. STOP by itself once 30 graded bets have an average line value of 0 or less.
+// RULES (written before the first automatic bet): look about every 2 min (Dec 28, was 8), 6:45 AM-11:55 PM ET. Only an opener we truly saw appear (we had looked in the 12 minutes before) at DraftKings or FanDuel, no more than 60 minutes ago, that qualifies AND still qualifies at that book on a live Odds API check
+// (1 credit, max 4 a day, 20 from Jan 1 2027 (his yes Dec 28), max 2 tries a game, never below 3,000). Price -125 to +130; one bet per game across Early, Night-before and Morning; never the other side of a bet already given or ticked. STOP by itself once 30 graded bets have an average line value of 0 or less.
 // A pick marked by_hand was added on his request, not by this rule: it is graded and shown, but left out of the record and the stop.
 import fs from 'node:fs';
 import { execSync } from 'node:child_process';
 import { pushSend } from './push_lib.mjs';
 import { find, choose, clash, record as rec0, grade } from './morning.mjs';
+import { openerCap } from './credits.mjs';
 import { etp, nextDay, free, pull, live } from './night.mjs';
-const F = 'early_ledger.json', FS = 'early_seen.json', env = process.env, STAKE = 15, NAME = { draftkings: 'DraftKings', fanduel: 'FanDuel' }, BOOKS = Object.keys(NAME), MIN = 60e3, CAP = 4;
+const F = 'early_ledger.json', FS = 'early_seen.json', env = process.env, STAKE = 15, NAME = { draftkings: 'DraftKings', fanduel: 'FanDuel' }, BOOKS = Object.keys(NAME), MIN = 60e3;
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } }, iso = (t) => new Date(t).toISOString(), ymd = (t) => { const e = etp(t); return e.year + e.month + e.day; };
 export const record = (P) => rec0(P.filter((p) => !p.by_hand));
 export const blank = () => ({ schema: 'early_v1', note: 'Early college totals, 2 to 7 days ahead. The app never places a bet.', picks: [], credits: {}, today: {}, seen: {}, looked: {} });
@@ -34,7 +35,7 @@ export async function look(led, now) {
   }
   if (!want.length) return { changed, made };
   if (!pull()) { T.err = 'could not load your latest bets'; return { changed, made }; }
-  const lv = await live(led, today, read('auto/notify.json', {}), CAP); T.checks = led.credits[today] || 0; changed = true; if (lv.err) { T.err = lv.err; if (lv.err === 'price check failed') for (const w of want) T.tries[w.g.id] = { n: w.tr.n + 1, at: iso(now) }; return { changed, made }; } delete T.err;
+  const lv = await live(led, today, read('auto/notify.json', {}), openerCap(4, 20, now)); T.checks = led.credits[today] || 0; changed = true; if (lv.err) { T.err = lv.err; if (lv.err === 'price check failed') for (const w of want) T.tries[w.g.id] = { n: w.tr.n + 1, at: iso(now) }; return { changed, made }; } delete T.err;
   const ctx = { ev: [...(read('ev_ledger.json', {}).picks || []), ...(read('ev_pin_ledger.json', {}).picks || [])], argon: read('argon_ledger.json', {}).picks, checks: read('bet_checks.json', {}).checks };
   for (const { g, ok, x, tr } of want) {
     T.tries[g.id] = { n: tr.n + 1, at: iso(now) }; const y = find(g, lv.games, (z) => z.home, (z) => z.away, (z) => z.t), b = y && choose(g, y.Q.filter((q) => ok.includes(q.book)));
@@ -54,7 +55,7 @@ async function main(minutes, save) {
   await grade(led); led.record = record(led.picks);
   for (;;) {
     const s0 = Date.now(); if (s0 - tp > 10 * MIN) { pull(); tp = s0; } try { const r = await look(led, s0); dirty ||= r.changed; if (r.made.length) { put(); try { await alert(r.made, Date.now()); } catch (e) { for (const p of r.made) p.alert_failed = String(e.message).slice(0, 80); console.log('::error::EARLY ALERT NOT DELIVERED:', e.message); } put(); for (const p of r.made) console.log('BET', p.matchup, p.selection, p.price, p.book); } } catch (e) { console.log('look error', e.message); led.today.err = 'a check failed'; dirty = true; }
-    const last = Date.now() + 8.5 * MIN >= end; if (last || (dirty && Date.now() - ts > 20 * MIN) || Date.now() - ts > 60 * MIN) put(); if (last) break; await new Promise((z) => setTimeout(z, Math.max(5000, 8 * MIN - (Date.now() - s0))));
+    const last = Date.now() + 2.5 * MIN >= end; if (last || (dirty && Date.now() - ts > 20 * MIN) || Date.now() - ts > 60 * MIN) put(); if (last) break; await new Promise((z) => setTimeout(z, Math.max(5000, 2 * MIN - (Date.now() - s0))));
   }
   console.log('early', JSON.stringify(led.today), 'record', JSON.stringify(led.record), 'openers seen', Object.keys(led.seen).length);
 }
