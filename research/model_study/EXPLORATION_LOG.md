@@ -949,3 +949,6 @@ BP1 RESULT (Dec 28; script boosted_parlays.py; his own record is in the locked f
 - VERDICT: the extra expected value of a parlay over a straight bet with the same token (~6-8% of the stake) is not confirmed by results and costs half the win rate or more. Straight by default; parlay only when the token requires one. Not tested: his heavy-favorite alternate lines (no other-book prices saved).
 - What the older 'profit-boost parlays' line under Ruled out covered: cross-game parlays from B1 only; not same-game parlays or alternate lines.
 Looks added: 0 new rules (reused B1); tally unchanged (~292). No contest idea (private repo not attached).
+
+### Dec 29, 2026 daily run
+No idea tested (contest needs the private repo). Looks added: 2 (first totals DK vs FD, and the still-bettable subset; see FINDINGS OP2). Tally ~294. Parked as a lead, not started.

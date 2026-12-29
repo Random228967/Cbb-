@@ -580,3 +580,13 @@ OPENERS (line_watch): men's college openers are now caught: 12, mostly FanDuel, 
 CREDITS: research spend 0 (balance is within 50 of the 3,000 research floor).
 CONTEST and Sunday GitHub sweep: SKIPPED (private repo not attached to scheduled runs; fifth day).
 - TIMER CHECK 7:01 AM ET: still 0 scheduled runs since 09:00 UTC. The scanner, early, night and line watchers and the props scan were already started by hand at 6:59 AM ET from another chat, which also owns the later hand starts (next 9:33 AM ET, morning Totals). This run started only the watchdog, both women's models and the tick collector. NEXT RUN: count event=schedule runs first; if still dead, repeat and press for the always-on starter (needs his yes).
+
+## 2026-12-29 daily run (public part; records are in the locked file)
+- BUG FIXED (lock): the scrambled files are compressed first, and Node versions compress the same text to different bytes. Git then showed a change that was not there (bet_checks.json), and pull --rebase in clear_bets.py stopped halfway. auto/lock.mjs now returns the saved bytes when the text is unchanged. Text that did change is still scrambled anew. lock_test.py 15/15, lock_chat_test.sh 23/23.
+- STARTER works: jobs ran on time overnight, no failures.
+- OP2 FIRST LINES (free feed, only lines truly caught appearing; men's games mostly Dec 28 for Dec 29; description, not a test):
+  men's totals, DraftKings n=52: median 26 h before tip; 77% still there after 5 minutes, 35% gone within 15 minutes, 52% within an hour. FanDuel n=62: 98% after 5 minutes, 10% gone within 15, 21% within an hour.
+  men's spreads: DraftKings gone within 15 minutes 18% (49), FanDuel 3% (62). DraftKings was first on 34 of 52 totals; median gap between the books 28 minutes. Busiest hours Mon 3 PM and 9 PM ET.
+  31 games opened with different totals: DraftKings moved toward FanDuel's first number in 23, FanDuel toward DraftKings' in 7. In most of them DraftKings had already moved before FanDuel posted, so this is mainly FanDuel copying a corrected number, not a bet. Only 8 were still bettable at DraftKings: 5 moved toward FanDuel, 1 away, 2 did not. Two days of games, latest price not always the close: too few to judge.
+  Women's: DraftKings n=9, FanDuel n=5: too few. NBA n=32: first numbers match in most games; 88% of DraftKings totals last 5 minutes.
+- Credits: research 0.

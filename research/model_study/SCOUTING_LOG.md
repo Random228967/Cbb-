@@ -1,6 +1,6 @@
 # Scouting log (new sources, AIs/agents, angles). One dated entry per run. Every 7th run: review, drop search methods that find nothing.
 Format per source: link | covers | history | update speed | terms for automated use | before the line moves? | sample pulled? | verdict.
-Search-method tally (method: runs tried / useful finds): web search 'open-source model + tracked record': 3/2 | ask Gemini for sources: 3/1 | OpenRouter free models: 3/0 (failed Dec 23, 24, 25 -> DROPPED; retry only at the 7th-run review)
+Search-method tally (method: runs tried / useful finds): web search 'open-source model + tracked record': 3/2 | ask Gemini for sources: 3/1 | OpenRouter free models: 4/1 (Dec 29: particle-ai/particle-1 answered usefully; Nemotron, Gemma, Intellect, Flint still fail)
 
 ## 2026-12-23 (run 1 of this log; earlier scouting lives in FINDINGS.md / EXPLORATION_LOG.md, e.g. E1-E4 NBA experts, Dec 22 NCAAW local news)
 NEW FREE SOURCE (usable): Talisman Red women's college ratings + game predictions | talismanred.com/ratings/whoops/predictions.shtml (+ wbb_rankings.txt) |
@@ -80,3 +80,13 @@ TONIGHT'S ANGLE: NHL backup goalies. Only an Action Network opinion piece withou
 OpenRouter: not tried (review due ~Dec 29).
 WHAT FAILED: contest and GitHub sweep (private repo), GitHub page reads (rate limit).
 NEXT ANGLES: the four unread projects above, MLB move reversals (February), how fast FanDuel's first total follows DraftKings'.
+
+## 2026-12-29 (run 7, with the 7-run review)
+AIs ASKED: Gemini 3.8 Flash (1 call with search) and OpenRouter free models. particle-ai/particle-1 gave a careful answer; liquid/lfm-3-1.7b answered but contradicts itself (too small to use); Nemotron 404, Gemma and Intellect rate-limited, two Flint models timed out.
+  All three: no published study on whether DraftKings' or FanDuel's first college total is closer to the close, and none on teams arriving on game day after cancelled flights. Gemini and Particle both name The Prediction Tracker (thepredictiontracker.com/basketball.php) as a public log of many models against the line -> still not opened here; a lead only.
+FREE SOURCES: no new one. codefixsolution.com guide to college prediction sites: written by the owner of one of them, no closing-line results -> not evidence.
+TONIGHT'S ANGLE (weather and travel): the Dec 28-29 nor'easter. No study found, a few games a year, and news of delays is public. What it is good for is protection: check that open bets' games are still on (Akron at UMass moved to Dec 30). Dropped as an edge.
+WHAT FAILED: contest and GitHub sweep (private repo not attached); one travel article could not be opened.
+7-RUN REVIEW: useful = Talisman Red (now collected), official NBA injury reports (now archived), honest public models that all fail to beat the close (saves us building the same). Not useful = asking AIs for studies (no usable source in 5 of 6 tries), leads that need a direct link, anything on GitHub outside this run's access.
+  From now on: one AI question a run at most, aimed at breaking our own findings; prefer sources we can record ourselves with a timestamp; no more 'find a tracked model' searches outside the Sunday sweep.
+NEXT ANGLES: MLB move reversals (February), first-total lead (parked), women's college availability by hand on busy days.
