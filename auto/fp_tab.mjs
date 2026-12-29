@@ -32,7 +32,7 @@ const NFL_POS = { QB: 'player_pass_yds', RB: 'player_rush_yds', WR: 'player_rece
 const NFL_MKT = { player_pass_yds: ['passing', 'YDS', 'Pass yds'], player_rush_yds: ['rushing', 'YDS', 'Rush yds'], player_reception_yds: ['receiving', 'YDS', 'Rec yds'] };
 const NFL_DEPTH = { QB: 24, RB: 36, WR: 48, TE: 18 };   // only players the analysts rank inside this (starters / real roles)
 const PROPS_HALF = (() => { try { return JSON.parse(fs.readFileSync('auto/notify.json', 'utf8')).nba_props_stake !== 'full'; } catch (e) { return true; } })();
-const PRICE_GATE = 0;   // Dec 28 (user: "only include bets I should make immediately"; was -3% since Dec 26, -2% since Dec 21): BET NOW only if our price is at least as good as the US books' no-vig price AND, when Pinnacle has the prop, as Pinnacle's no-vig price
+const PRICE_GATE = -0.03;   // Dec 28 evening (user: "Put it back to 3%"; was 0% since that morning, 3% since Dec 26, 2% since Dec 21): BET NOW only if our price is no worse than 3% below the US books' no-vig market price. Pinnacle's price is shown, never blocks
 const NFL_TOP = 10, NFL_MOVE = 3, NFL_REL = 0.15, NFL_PER_DAY = 20, NFL_DAY_CAP = nflPropCap(Number(env.FP_NFL_DAY_CAP || 6));   // Dec 21: 15 -> 6 (credit budget; 2 graded NFL props so far)
 const SETTLE = env.FP_SETTLE === '1';   // Dec 25: half-hourly run that only re-checks held props of games about to tip
 const TOMORROW = env.EARLY === 'tomorrow';   // Dec 24 (user request): evening preview of all of tomorrow's games, with tomorrow's projections. Preview rows never alert, count or become bets
@@ -260,7 +260,7 @@ const isBBrow = (r) => r.line > MIN_LINE && r.mine && r.mine.edge >= BB_EDGE && 
   // whose status could change his minutes, wait for the late-afternoon update (5 PM ET+); then the row becomes 'now' if the player himself is
   // clear and the re-checked price still passes. Fields per bet-button row: bet_state 'now'|'wait'|'out', wait_reason, bet_now_at, bet_note.
   const nowKeys = [], limNear = [];   // limNear: props held only by the live price limit (paper test)
-  let pinN = null;   // Dec 21 (user): every NBA prop is compared with Pinnacle's current line. Dec 28: a price worse than Pinnacle's fair price is no longer BET NOW.
+  let pinN = null;   // Dec 21 (user): every NBA prop is compared with Pinnacle's current line. Shown on the card; never changes bet_state (it blocked worse prices for part of Dec 28).
   try { const PP = await pinProps('NBA', cn); try { gapObserve(GAPJ, PP.ok ? PP : null, cn); } catch (e) { console.log('gap test error', String(e).slice(0, 120)); } if (PP.ok) { pinN = 0; for (const r of rows) { r.pin = pinCheck(r, PP, cn); if (r.pin) pinN++; } } else for (const r of rows) delete r.pin; console.log(`pinnacle check NBA: ${PP.ok ? `${PP.map.size} props posted, ${pinN} of ${rows.length} rows matched` : 'feed unavailable'}`); } catch (e) { console.log('pinnacle check error', String(e).slice(0, 100)); }
   {
     const projTs = proj && proj.last_updated_ts ? proj.last_updated_ts * 1000 : null;
@@ -297,10 +297,8 @@ const isBBrow = (r) => r.line > MIN_LINE && r.mine && r.mine.edge >= BB_EDGE && 
         if (self === 'out') { state = 'out'; reason = `${r.player} is out`; }
         else if (self === 'question') { state = 'wait'; reason = `${r.player} questionable`; }
         else if (!late && flagged(r.player)) { state = 'wait'; reason = `${r.player}: injury news (FantasyPros)`; }   // Dec 18: extra pre-5 PM caution from FP news
-        else if (r.p_market == null || r.p_market * dec(r.mine.price) - 1 < PRICE_GATE - 1e-9) { state = 'wait'; reason = r.p_market == null ? 'No fair market price to compare with' : `Price is ${(-100 * (r.p_market * dec(r.mine.price) - 1)).toFixed(1)}% worse than the market's fair price `;
+        else if (r.p_market == null || r.p_market * dec(r.mine.price) - 1 < PRICE_GATE - 1e-9) { state = 'wait'; reason = r.p_market == null ? 'No fair market price to compare with' : `Price is ${(-100 * (r.p_market * dec(r.mine.price) - 1)).toFixed(1)}% worse than the market's fair price (limit ${Math.round(-100 * PRICE_GATE)}%)`;
           if ((!teamQ || late) && Date.now() - Date.parse(r.priced_at) < 60 * 60e3 && limWorse(r, dec) != null) limNear.push(r); }   // same freshness and injury rules as Bet Now
-        else if (r.pin && r.pin.ev != null && r.pin.ev < PRICE_GATE - 1e-9) { state = 'wait'; reason = `Price is ${(-100 * r.pin.ev).toFixed(1)}% worse than Pinnacle's fair price`;
-          if ((!teamQ || late) && Date.now() - Date.parse(r.priced_at) < 60 * 60e3 && limWorse(r, dec) != null) limNear.push(r); }
         // Dec 21 fix: a prop only turns into BET NOW on a price checked in the last 60 min (Dec 20: three alerts went out on 3.5-hour-old prices).
         else if (!teamQ && Date.now() - Date.parse(r.priced_at) < 60 * 60e3) state = 'now';   // Dec 21 (2): rows already 'now' must meet the 60-min rule too (they stayed BET NOW on prices up to 8 h old)
         else if (!teamQ) { state = 'wait'; reason = 'Injuries are clear, but the price has not been re-checked in the last hour'; }

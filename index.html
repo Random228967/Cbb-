@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.36.2">
+<html lang="en" data-build="v10.37.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.36.2</title>
+  <title>CBB Deep Edge Engine — Build v10.37.0</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -301,7 +301,7 @@
     <section class="nu-view" id="nuVFp">
       <div class="nu-sec"><h2>FantasyPros</h2></div>
       <div class="nu-sub" style="padding:0 16px 10px;font-size:15px">No edge is proven yet on these props, so they are half bets.
-        <details><summary>What the labels mean</summary>FantasyPros projections next to the books' prop lines. NBA props marked BET NOW alert your phone; WAIT means an injury question is still open, the price is worse than fair, or it was last checked over an hour ago. NFL props are a test: never a bet, never an alert.</details></div>
+        <details><summary>What the labels mean</summary>FantasyPros projections next to the books' prop lines. NBA props marked BET NOW alert your phone; WAIT means an injury question is still open, the price is more than 3% worse than the market's fair price, or it was last checked over an hour ago. NFL props are a test: never a bet, never an alert.</details></div>
       <div class="nu-card" style="margin:0 16px 12px"><div class="nu-meta"><span>Props record</span><span id="nuFpUpd"></span></div><div id="nuFpRec" class="nu-sub" style="margin-top:6px">Loading…</div></div>
       <div class="nu-seg" id="nuFpTabs"><button type="button" class="on" data-fp="gaps">NBA props</button><button type="button" data-fp="nfl">NFL props</button><button type="button" data-fp="news">News</button><button type="button" data-fp="inj">Injuries</button></div>
       <div id="nuFpBody" style="padding:0 16px"></div>
@@ -360,7 +360,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.36.2</span>
+        <span class="badge-build" id="buildBadge">v10.37.0</span>
       </div>
     </div>
   </header>
@@ -436,7 +436,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.36.2';
+      var BUILD_VERSION = 'v10.37.0';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1466,12 +1466,12 @@
         return s === 'wait' || s === 'out' ? s : '';   // v10.36: no state from the feed = never a bet
       }
       // v10.36 (user request, Dec 28): "Bets to make" holds only bets worth making right now. The feed's BET NOW is checked again on the phone, because prices age between scans.
+      var FP_LIMIT = -0.03;   // v10.37 (user, Dec 28): same 3% limit as PRICE_GATE in auto/fp_tab.mjs. Change both together
       function nuFpHold(r) {
         if (!r || r.bet_state !== 'now') return '';
-        var m = r.mine && isNum(r.mine.price) ? Number(r.mine.price) : null, ev = m != null && isNum(r.p_market) ? r.p_market * americanToDecimal(m) - 1 : null, pe = r.pin && isNum(r.pin.ev) ? Number(r.pin.ev) : null, t = new Date(r.priced_at).getTime();
+        var m = r.mine && isNum(r.mine.price) ? Number(r.mine.price) : null, ev = m != null && isNum(r.p_market) ? r.p_market * americanToDecimal(m) - 1 : null, t = new Date(r.priced_at).getTime();
         if (ev == null) return 'No fair price to compare with';
-        if (ev < -1e-9) return 'Price is ' + (-100 * ev).toFixed(1) + '% worse than the market\'s fair price';
-        if (pe != null && pe < -1e-9) return 'Price is ' + (-100 * pe).toFixed(1) + '% worse than Pinnacle\'s fair price';
+        if (ev < FP_LIMIT - 1e-9) return 'Price is ' + (-100 * ev).toFixed(1) + '% worse than the market\'s fair price';
         if (!isFinite(t) || Date.now() - t >= 60 * 60e3) return 'Price was last checked over an hour ago';
         return '';
       }
@@ -1543,7 +1543,7 @@
         var b3 = r.books3 || {}, out = '';
         ['draftkings', 'fanduel', 'fanatics'].forEach(function (k) {
           var x = b3[k]; if (!x || x.price == null) return;
-          var d1 = americanToDecimal(Number(x.price)); if ((isNum(r.p_market) && r.p_market * d1 - 1 < -1e-9) || (r.pin && isNum(r.pin.fair) && r.pin.fair * d1 - 1 < -0.001)) return;   // v10.36: no button for a book whose price is worse than fair
+          var d1 = americanToDecimal(Number(x.price)); if (isNum(r.p_market) && r.p_market * d1 - 1 < FP_LIMIT - 1e-9) return;   // v10.36: no button for a book whose price fails the limit
           var href = x.link || NU_HOME[k] || '#';
           out += '<a class="nu-big" style="flex:1;margin:0;min-height:48px;height:auto;padding:8px 4px;font-size:15px;text-align:center" data-fp-book="' + k + '" data-fp-k="' + esc(nuFpKey(r)) + '" href="' + esc(safeHref(href)) + '" target="_blank" rel="noopener noreferrer">' + esc(nuBookName(k)) + ' ' + fmtOdds(x.price) + '</a>';
         });
@@ -1731,7 +1731,7 @@
           recR = recR.filter(function (r) { return !nuFpUserPlaced(r, true); });   // Dec 18: bets you already made are hidden here (they stay under "Bets you made")
           nDone = 0;
           html = '<div class="nu-h">Bets to make · ' + (recR.length - nDone) + (nDone ? ' <span style="color:#8B95A3;font-weight:400">(+ ' + nDone + ' you already bet, grayed out)</span>' : '') + '</div>' + (recR.length ? recR.map(safeCard).join('') : '<div class="nu-empty" style="margin-bottom:10px">No props meet the bet cut right now.</div>');
-          if (waitR.length) html += '<div class="nu-h">Waiting (injury news or a better price) · ' + waitR.length + '</div><div class="nu-sub" style="font-size:15px;margin-bottom:8px">Not bets right now. Held for the player\'s own injury news, a questionable teammate who plays 20+ minutes, a price worse than fair, or a price check over an hour old. Teammate holds are settled about an hour before tip. You\'ll get an alert when one turns into BET NOW.</div>' + waitR.map(safeCard).join('');
+          if (waitR.length) html += '<div class="nu-h">Waiting (injury news or a better price) · ' + waitR.length + '</div><div class="nu-sub" style="font-size:15px;margin-bottom:8px">Not bets right now. Held for the player\'s own injury news, a questionable teammate who plays 20+ minutes, a price more than 3% worse than fair, or a price check over an hour old. Teammate holds are settled about an hour before tip. You\'ll get an alert when one turns into BET NOW.</div>' + waitR.map(safeCard).join('');
           html += (MN.open || MN.done ? '<details style="margin:12px 0"><summary style="cursor:pointer;color:#8B95A3;font-weight:600">Bets you made</summary>' + MN.open + (MN.done ? '<div style="margin-top:8px">' + MN.done + '</div>' : '') + '</details>' : '');
           if (madeR.length) html += '<details style="margin:12px 0"><summary style="cursor:pointer;color:#8B95A3;font-weight:600">Recommended bets you already made · ' + madeR.length + '</summary><div style="margin-top:8px">' + madeR.map(safeCard).join('') + '</div></details>';
           html += '<div class="nu-h">Found, not recommended · ' + restR.length + '</div><div class="nu-sub" style="font-size:15px;margin-bottom:8px">FantasyPros disagrees with the line, but the edge is too small or the line too short to bet.</div>' + (restR.length ? restR.map(safeCard).join('') : '<div class="nu-empty">None.</div>');
