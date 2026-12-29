@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.37.0">
+<html lang="en" data-build="v10.37.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.37.0</title>
+  <title>CBB Deep Edge Engine — Build v10.37.1</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -360,7 +360,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.37.0</span>
+        <span class="badge-build" id="buildBadge">v10.37.1</span>
       </div>
     </div>
   </header>
@@ -436,7 +436,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.37.0';
+      var BUILD_VERSION = 'v10.37.1';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -2245,7 +2245,7 @@
         nuHTML(el, '<div class="nu-card" style="margin:0 0 12px"><table style="width:100%;border-collapse:collapse;font-size:15px">' + row('All ARGON picks', '<b>' + A.w + '–' + A.l + '</b> ' + money(A.u)) + (mine.length ? row('Bets you placed', '<b>' + M.w + '–' + M.l + '</b> ' + money(M.u)) : '') + row('Beat the closing price', A.c ? A.b + ' of ' + A.c : '—') + row('Last updated', B.at ? esc(nuAgo(B.at)) : '—') + '</table><div style="margin-top:8px;' + sub + '">Logged and graded by itself. No alerts and nothing to bet.</div></div>' +
           '<div style="font-weight:700;font-size:16px;margin:12px 0 6px">Today and coming up</div>' + (today.length ? today.map(item).join('') : '<div style="' + sub + '">No picks.</div>') +
           (past.length ? '<details style="margin-top:12px"><summary style="cursor:pointer;color:#9AA4B2;font-size:15px;padding:8px 0">Earlier picks (' + past.length + ')</summary>' + past.slice(0, 60).map(item).join('') + '</details>' : '') +
-          '<details style="margin-top:8px"><summary style="cursor:pointer;color:#9AA4B2;font-size:15px;padding:8px 0">How ARGON picks</summary><div style="' + sub + '">Win chance = 40% sharp price + 60% average of Dimers, ESPN BPI and MacFax. A pick needs Dimers and at least one other, and more than a 4.6% edge over DraftKings. Games with a favorite of 20 or more are skipped. Stakes are half-Kelly on $100, up to $25 a day. In a past check with one ratings source, 226 picks went 111–115 (−5.9%).</div></details>');
+          '<details style="margin-top:8px"><summary style="cursor:pointer;color:#9AA4B2;font-size:15px;padding:8px 0">How ARGON picks</summary><div style="' + sub + '">Win chance = 40% sharp price + 60% average of Dimers, ESPN BPI and MacFax. A pick needs Dimers and at least one other, and more than a 3.0% edge over DraftKings (4.6% before Dec 29). Games with a favorite of 20 or more are skipped. Stakes are half-Kelly on $100, up to $25 a day. In a past check with one ratings source, 226 picks went 111–115 (−5.9%).</div></details>');
       }
       // Dec 23 (user yes): morning college totals, live half bets -> morning_ledger.json (auto/morning.mjs). Own tab and record; Picks and ARGON never read it.
       // Dec 23 (user yes): night-before totals -> night_ledger.json (auto/night.mjs). Same tab, separate record.

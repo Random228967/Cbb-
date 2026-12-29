@@ -1,6 +1,6 @@
 // ARGON v7.4.0 (user request, Dec 22 2026): the uploaded "Men's College Basketball Betting Methodology", run as written, in its own tab.
 // Separate from every other scanner: own ledger, own alerts, own record. Never places a bet. 0 Odds API credits (free feeds only).
-// RULES (do not change without the user's yes): blend = 0.40 sharp + 0.60 model; edge = blend - implied at DraftKings; pick only above 4.6 points;
+// RULES (do not change without the user's yes): blend = 0.40 sharp + 0.60 model; edge = blend - implied at DraftKings; pick only above 3.0 points (user, Dec 29 2026; was 4.6);
 // favorites laying 20+ and totals in those games are skipped; half-Kelly on a $100 bankroll, $25 a day, at most $15 in wave 1 (9:30 AM ET), the rest in
 // wave 2 (3:00 PM ET); every pick carries a price limit; injury check about an hour before tip; boosts judged on the sharp price only.
 // SHARP = Pinnacle no-vig (power method), averaged with Kalshi on moneylines; the other US books' median (power) when Pinnacle has not posted.
@@ -15,7 +15,7 @@
 // MODE=auto decides by the ET clock. Helpers between the marks are copied unchanged from auto/ev_scan.mjs.
 import fs from 'node:fs';
 import { pushSend } from './push_lib.mjs';
-const W_SHARP = 0.40, W_MODEL = 0.60, FLOOR = 0.046, CHALK = 20, BANK = 100, DAY_CAP = 25, W1_CAP = 15;
+const W_SHARP = 0.40, W_MODEL = 0.60, FLOOR = 0.030, CHALK = 20, BANK = 100, DAY_CAP = 25, W1_CAP = 15;
 const HCA = 3.0, SD_M = 11.1, SD_T = 16.6, MIN_SRC = 2, SLOPE = { s: 0.033, t: 0.026 }, MAXD = 3, SPORT = 'ncaa-basketball';
 const FILE = 'argon_ledger.json', RFILE = 'argon_ratings.json', CFILE = 'argon_sources.json', NOW = Number(process.env.NOW_MS) || Date.now();
 // ===== helpers from ev_scan.mjs =====
@@ -275,7 +275,7 @@ async function projections(games, C) {
   });
 }
 const label = (G, mk, side, line) => mk === 't' ? `${side === 'over' ? 'Over' : 'Under'} ${line}` : `${side === 'home' ? G.home : G.away}${mk === 'm' ? ' ML' : line === 0 ? ' PK' : ' ' + amS(line)}`;
-const limitOf = (blend) => { const q = blend - FLOOR; if (!(q > 0.01 && q < 0.99)) return null; const o = q >= 0.5 ? -100 * q / (1 - q) : 100 * (1 - q) / q; return Math.abs(o) < 100 ? 100 : q >= 0.5 ? -Math.floor(-o + 1e-9) : Math.ceil(o - 1e-9); };   // rounded so the edge is still 4.6+ at the limit
+const limitOf = (blend) => { const q = blend - FLOOR; if (!(q > 0.01 && q < 0.99)) return null; const o = q >= 0.5 ? -100 * q / (1 - q) : 100 * (1 - q) / q; return Math.abs(o) < 100 ? 100 : q >= 0.5 ? -Math.floor(-o + 1e-9) : Math.ceil(o - 1e-9); };   // rounded so the edge is still 3.0+ at the limit
 function price1(G, mk, side) {   // everything ARGON needs for one side at DraftKings' line
   const e = G.books.draftkings?.[mk]; if (!e) return null;
   const A = side === 'home' || side === 'over', L = mk === 'm' ? null : e[0], price = mk === 'm' ? e[A ? 0 : 1] : e[A ? 1 : 2];
@@ -393,7 +393,7 @@ async function main() {
   const slim = ({ g, ...o }) => ({ ...o, gid: g.gid, matchup: `${g.away} @ ${g.home}`, t: g.start });
   const have = new Set(led.picks.map((p) => p.id)), seen = new Set();
   led.board = { at: new Date(NOW).toISOString(), day, games: soon.length, blocked, norate, src: { dimers: soon.filter((g) => g.dim).length, bpi: soon.filter((g) => g.bpi).length, macfax: soon.filter((g) => g.proj).length }, off: Number(B.off.toFixed(1)), ratings: rt.date, ratings_err: rt.err || null, used: D.used, cap: DAY_CAP,
-    watch: all.filter((x) => { const k = `${x.g.gid}_${x.mk === 't' ? 't' : 'g'}`; if (have.has(k) || seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8).map((x) => ({ ...slim(x), why: x.edge > FLOOR ? (x.nobudget ? 'Daily budget used' : wave && D[key] && D[key].picks != null ? 'Cleared the floor after the wave' : 'Waiting for the next wave') : 'Below the 4.6% floor' })),
+    watch: all.filter((x) => { const k = `${x.g.gid}_${x.mk === 't' ? 't' : 'g'}`; if (have.has(k) || seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8).map((x) => ({ ...slim(x), why: x.edge > FLOOR ? (x.nobudget ? 'Daily budget used' : wave && D[key] && D[key].picks != null ? 'Cleared the floor after the wave' : 'Waiting for the next wave') : 'Below the 3.0% floor' })),
     boost: boost.sort((x, y) => y.p_sharp * dec(y.price) * 1 + y.p_sharp * (dec(y.price) - 1) * 0.3 - x.p_sharp * dec(x.price) - x.p_sharp * (dec(x.price) - 1) * 0.3).slice(0, 6).map(slim) };
   for (const k of Object.keys(led.days)) if (k < et(NOW - 30 * 86400e3).day) delete led.days[k];
   led.updated_at = new Date(NOW).toISOString(); fs.writeFileSync(FILE, JSON.stringify(led));
