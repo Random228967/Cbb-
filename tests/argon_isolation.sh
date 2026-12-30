@@ -2,7 +2,7 @@
 # Runs the Picks scanner on the same mocked games with and without ARGON's files, and ARGON with and without the Picks files. Results must be identical.
 set -e; R=$(cd "$(dirname "$0")/.." && pwd); W=$(mktemp -d); mkdir $W/with $W/without
 for d in with without; do cp -r $R/auto $R/tests $W/$d/; done; cp $R/argon_*.json $W/with/; rm -f $W/without/auto/argon.mjs
-pick(){ (cd $W/$1; rm -f /tmp/scanner_test_state.json /tmp/oa_cache_* /tmp/ev_sent_alerts.json; GITHUB_REPOSITORY=a/b GITHUB_TOKEN=x ODDS_API_KEY=x node --import ./tests/scanner_mock.mjs auto/ev_scan.mjs >/dev/null 2>&1; python3 -c "
+pick(){ (cd $W/$1; rm -f /tmp/scanner_test_state.json /tmp/oa_cache_* /tmp/ev_sent_alerts.json; GITHUB_REPOSITORY=a/b GITHUB_TOKEN=x ODDS_API_KEY=x node --import ./tests/scanner_mock.mjs auto/ev_scan.mjs >/dev/null 2>&1; node $R/tests/open_state.mjs /tmp/scanner_test_state.json; python3 -c "
 import json,base64
 f=json.load(open('/tmp/scanner_test_state.json'))['files']
 print(sorted((n,[[p.get(k) for k in('pick_id','selection','price','fair_p','ev','pin_ev','bet','stake_u','bet_block')] for p in json.loads(base64.b64decode(c['c'])).get('picks',[])]) for n,c in f.items() if n.endswith('ledger.json')), 'argon' in str(sorted(f)))"); }

@@ -13,8 +13,8 @@ r("name:'Butler'},{alignment:'away',name:'Drake'","name:'Purdue'},{alignment:'aw
 r("{games:[{id:1,","{games:[{id:2,start_time:S,status:'scheduled',home_team_id:3,away_team_id:4,teams:[{id:3,full_name:'Purdue Boilermakers',location:'Purdue'},{id:4,full_name:'Iowa Hawkeyes',location:'Iowa'}],markets:{}},{id:1,")
 open(f,'w').write(s)
 P
-  BADSPORT=$1 GITHUB_REPOSITORY=a/b GITHUB_TOKEN=x ODDS_API_KEY=x node --import ./tests/scanner_mock.mjs auto/ev_scan.mjs > out.txt 2>&1
-  G=$(python3 -c "import json,base64; print(json.loads(base64.b64decode(json.load(open('st.json'))['files']['ev_ledger.json']['c']))['picks'][0].get('bet'))")
+  BADSPORT=$1 GITHUB_REPOSITORY=a/b GITHUB_TOKEN=x ODDS_API_KEY=x node --import ./tests/midday.mjs --import ./tests/scanner_mock.mjs auto/ev_scan.mjs > out.txt 2>&1
+  node tests/open_state.mjs st.json; G=$(python3 -c "import json,base64; print(json.loads(base64.b64decode(json.load(open('st.json'))['files']['ev_ledger.json']['c']))['picks'][0].get('bet'))")
   [ "$G" = "$2" ] && echo "PASS sport $1 feed down: college bet = $G" || { echo "FAIL sport $1 feed down: college bet = $G, expected $2"; bad=1; }
   cd $R; rm -rf "$W"
 done; exit $bad
