@@ -1154,3 +1154,6 @@ if (!DRY) {
     }
   } catch (e) { console.log('heartbeat error (scan unaffected):', e.message); }
 }
+
+// Dec 30 (user request): lines he ticked "Line wasn't there" are looked at again every pass (auto/line_back.mjs). Last on purpose: an error there can't touch the scan.
+if (!DRY) try { await (await import('./line_back.mjs')).main({ ev: picks, pin: ppicks }); } catch (e) { console.log('line back error (scan unaffected):', String(e.message).slice(0, 160)); }
