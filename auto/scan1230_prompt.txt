@@ -1,0 +1,10 @@
+You review the scan timetable of a sports-betting price scanner. Be blunt and brief (max 350 words). No invented facts.
+FACTS
+1) Game lines: a free-feed scanner loops every 154 seconds (34 s of work, 120 s of waiting), 7 AM to 11:45 PM ET. When a book's price is off the market, 24% of cases are gone after 3 minutes, 45% after 6, 54% after 9, 67% after 15 (n=198). A paid price check (1 credit) runs once per candidate. Plan: wait 60 s instead of 120 s.
+2) NBA player props: priced at about 6:50 AM and 9:20 AM ET, then again about 60 minutes before each tip. Paid, 4 credits a game each time. Replay of the rule on 481 games, value of the bet price against the last pre-tip no-vig price: first look 12 to 8 h before tip -0.7% (n=172) and -0.6% (n=92) in two periods; 1.5 to 0.75 h before tip only: -1.7% (n=288) and -1.9% (n=142).
+   Known flaw: the replay uses each day's LAST projections, which already know injury news that came out later in the day. That flatters early looks.
+3) The pre-tip look exists to react to late injury news (backup players' projections are raised).
+QUESTIONS
+A) Is the loop change worth it, and what could go wrong?
+B) Does fact 2 justify dropping or shrinking the pre-tip look? How would you remove the flaw with live data, and how many bets are needed?
+C) Name the one scan-time change you think has the best chance to add value that is not listed, and the cheapest test for it.
