@@ -197,3 +197,15 @@ except Exception as e: print('power CLV skipped:', e)
 try:
     import subprocess; print(subprocess.run(['python3','auto/clear_bets.py','push'],capture_output=True,text=True).stdout.strip())
 except Exception as e: print('YOUR BETS NOT CLEARED:',e)
+
+# SC1 (Dec 30): live read of early vs pre-tip NBA props, with the projection as it stood at that moment. Value = our price at BET NOW vs the US no-vig close at the same line. Read at 100 per group.
+try:
+    import json as _j, datetime as _d
+    _t=lambda x:_d.datetime.fromisoformat(x.replace('Z','+00:00')); _dc=lambda o:1+o/100 if o>0 else 1+100/-o; _G={'6+ h before tip':[],'2 to 6 h':[],'under 2 h':[]}
+    for p in _j.load(open('fp_ledger.json'))['picks']:
+        if p.get('sport','NBA')!='NBA' or not p.get('bet_now_at'): continue
+        h=(_t(p['commence_time'])-_t(p['bet_now_at'])).total_seconds()/3600; _G['6+ h before tip' if h>=6 else '2 to 6 h' if h>=2 else 'under 2 h'].append(p)
+    for k,P in _G.items():
+        c=[p['close_p_market']*_dc((p.get('mine') or p['best'])['price'])-1 for p in P if p.get('close_p_market') and p.get('close_line')==p['line']]; m=sum(c)/len(c) if c else 0; se=(sum((x-m)**2 for x in c)/max(1,len(c)-1)/len(c))**.5 if len(c)>1 else 0
+        print(f"PROP TIMING {k:16s} BET NOW n={len(P):3d} {sum(p['status']=='WIN' for p in P)}-{sum(p['status']=='LOSS' for p in P)} | price vs close {100*m:+.1f}% +-{164.5*se:.1f} (n={len(c)}, read at 100)")
+except Exception as e: print('prop timing not read:',e)

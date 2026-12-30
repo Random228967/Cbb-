@@ -1,5 +1,5 @@
 # Multi-sport +EV scanner (auto/ev_scan.mjs). Shadow picks + phone alerts; never places bets.
-# Started by ev-scan-keeper.yml. Runs 6:58 AM - 11:45 PM ET in long windows. Inside each: a pass every ~2 min, full sweep (both days + grading) every ~20 min. Each pass writes a heartbeat.
+# Started by ev-scan-keeper.yml. Runs 6:58 AM - 11:45 PM ET in long windows. Inside each: a pass about every 1.5 min (Dec 30, user asked for data-based scan times: 24% of price edges are gone within 3 minutes; was 2.5 min), full sweep (both days + grading) every ~25 min. Each pass writes a heartbeat.
 name: +EV scanner (shadow picks)
 on:
   # Starts come from ev-scan-keeper.yml (every 10 min). It queues at most ONE waiting run behind the running one,
@@ -52,10 +52,11 @@ jobs:
           [ $MID -lt $END ] && END=$MID
           i=0
           while [ $(date +%s) -lt $END ]; do
-            if [ $((i % 10)) -eq 0 ]; then F=1; else F=0; fi
+            if [ $((i % 16)) -eq 0 ]; then F=1; else F=0; fi
             # Dec 21 fix: run the newest code every pass (Dec 20: a window on 2-hour-old code sent a college spread bet after spreads went paper-only)
             { git fetch -q --depth=1 origin main && O=$(git rev-parse HEAD) && git reset -q --hard origin/main && { node --check auto/ev_scan.mjs || git reset -q --hard $O; }; } || echo "code refresh failed, using current copy"
-            FULL=$F node auto/ev_scan.mjs || echo "pass $i failed, continuing"
-            [ $((i % 10)) -eq 0 ] && { bash auto/starter_alive.sh || true; }
-            i=$((i+1)); sleep 120
+            W=60; ( set -o pipefail; FULL=$F node auto/ev_scan.mjs 2>&1 | tee /tmp/pass.txt ) || { echo "pass $i failed, continuing"; W=120; }
+            grep -qE "HTTP (403|429)" /tmp/pass.txt && W=180   # a feed or GitHub is limiting us: slow down until it clears
+            [ $((i % 16)) -eq 0 ] && { bash auto/starter_alive.sh || true; }
+            i=$((i+1)); sleep $W
           done

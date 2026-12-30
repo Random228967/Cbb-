@@ -129,7 +129,7 @@ async function anGames(sport, day) {
   const out = new Map(), lg = AN_LEAGUE[sport]; anCache.set(key, out); if (!lg) return out;
   let j = null;
   for (let a = 0; a < 3 && !j; a++) {
-    try { const r = await fetch(`https://api.actionnetwork.com/web/v2/scoreboard/${lg}?period=game&bookIds=${AN_PREF.join(',')}&date=${day}`, { headers: { ...UA, accept: 'application/json' } }); if (r.ok) j = await r.json(); } catch (e) { /* retry */ }
+    try { const r = await fetch(`https://api.actionnetwork.com/web/v2/scoreboard/${lg}?period=game&bookIds=${AN_PREF.join(',')}&date=${day}`, { headers: { ...UA, accept: 'application/json' } }); if (r.ok) j = await r.json(); else if (a === 2) console.log(`action network ${lg} ${day}: HTTP ${r.status}`); } catch (e) { /* retry */ }
     if (!j) await sleep(2000 * (a + 1));
   }
   if (!j) feedFail.add(`an|${sport}|${day}`);

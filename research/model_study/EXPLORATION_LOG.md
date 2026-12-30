@@ -952,3 +952,19 @@ Looks added: 0 new rules (reused B1); tally unchanged (~292). No contest idea (p
 
 ### Dec 29, 2026 daily run
 No idea tested (contest needs the private repo). Looks added: 2 (first totals DK vs FD, and the still-bettable subset; see FINDINGS OP2). Tally ~294. Parked as a lead, not started.
+
+### SC1 "BEST SCAN TIMES" (Dec 30, his request: optimize scan times from the data). Written BEFORE computing.
+Data: OddsPapi NBA prop history (papi_props, 14 looks per game, 12 h to 2 min before tip), live rule as of today (line 3+, model edge 35%+, gap 20%+, 20+ minutes, 4+ books, price no worse than 3% under the US no-vig median).
+Projections are the last ones of that day, so win rates of early looks are flattered; judge looks by value against the last pre-tip price first, units second.
+Per look: how many bets qualify, average value vs the last price, units. Per PAIR of looks (each game is priced twice a day, 4 credits each): distinct bets, value, units.
+Choose the best pair on games to Nov 30, 2026 (most units among pairs with value vs close no worse than the current pair's), score it once on Dec 1 on. The current pair is about 12 h and 1 h.
+CHANGE only if the new pair beats the current one on value vs close on the later games, with at least 30 bets, and not fewer units. Counts as 1 study, ~90 pairs searched.
+Scanner (game lines): his-book edges by ET hour logged, with true-close CLV; free feeds, so only the start and end of the day and the gap between looks can change.
+Openers: hours at which first college lines were caught, and how much of the day the watchers were not looking.
+SC1 RESULT (Dec 30; scan_times.py; 303 games Oct 20 - Nov 30, 178 games Dec 1 on; Jan-Apr 2026 has too few 4-book lines):
+- Props, value vs the last pre-tip price by first look: 12 to 8 h -0.7% [-1.4,+0.1] (172) / -0.6% [-1.7,+0.4] (92); 1 h -1.5% (192) / -1.7% (100). Bets seen only 1.5 to 0.75 h before tip: -1.7% / -1.9%.
+- Pairs: (12 h, 8 h) chosen on the first part; later games -0.3% [-1.5,+1.0] (74), +2.5u, against the current (12 h, 1 h) -1.3% [-1.9,-0.6] (126), -0.3u. It meets the written rule, BUT the projections are the day's last ones and already know later injury news, which flatters exactly the early looks. Three AI reviews (Gemini Pro, Gemini Flash, Particle) say the same: not enough to drop the pre-tip look. NOT CHANGED.
+  Live test instead: daily_status PROP TIMING lines, projection as it stood at the moment, read at 100 BET NOW props per group.
+- Scanner: 154 s per loop; price edges still open after 3 / 6 / 9 / 15 minutes: 76 / 55 / 46 / 33% (198). CHANGED (his request): wait 120 -> 60 s, about 94 s per loop; full sweep every 16 passes (~25 min, as before); waits 120 s after a crash and 180 s when a feed answers HTTP 403 or 429.
+- By ET hour, no hour of the scanner stands out beyond noise; quiet hours stay.
+Looks: 1 study, 78 pairs; tally ~295.

@@ -592,3 +592,7 @@ CONTEST and Sunday GitHub sweep: SKIPPED (private repo not attached to scheduled
 - Credits: research 0.
 
 - STAKE RULE (Dec 29, user yes): $30 is the standard bet; a scanner bet at +120 or longer is a half bet, because the same edge is worth less at long odds (half-Kelly). auto/ev_scan.mjs stakeFor. Which picks qualify is unchanged.
+
+## 2026-12-30 (night session with him): scan times
+- Scanner loop 154 s -> about 94 s (ev-scan.yml), with a brake for rate limits; Action Network errors now print their HTTP code. Reason: 24% of price edges are gone within 3 minutes. No rule, stake, hour or credit cap changed; live checks stay under their daily cap.
+- NBA props timing: early looks price better in the replay, but the replay knows later news. Tracked live from now on (PROP TIMING). See EXPLORATION_LOG SC1.
