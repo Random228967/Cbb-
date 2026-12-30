@@ -1,8 +1,8 @@
-// one-off: why the MacFax ratings refresh reads 0 teams
-const U=['https://macfax.usu.edu/ncaa/ratings','https://macfax.usu.edu/ncaa','https://macfax.usu.edu/robots.txt'];
-for (const u of U){try{const r=await fetch(u,{headers:{'User-Agent':'Mozilla/5.0 (personal research)'}});const raw=await r.text();const h=raw.replace(/\\"/g,'"').replace(/\\u0026/g,'&');
-console.log('##',u,r.status,r.url,'len',raw.length,'adjO',(h.match(/adjO/g)||[]).length,'teamId',(h.match(/"teamId"/g)||[]).length);
-const i=h.indexOf('"teamId"');console.log(i>=0?h.slice(i-50,i+1500):h.slice(0,900));
-const j=h.indexOf('adjO');if(j>=0)console.log('ADJO',h.slice(Math.max(0,j-700),j+400));
-console.log('seasons',[...new Set([...h.matchAll(/"season":"([^"]+)"/g)].map(m=>m[1]))].slice(0,8),'updated',(h.match(/[Ll]ast [Uu]pdated.{0,80}/)||[''])[0]);
-}catch(e){console.log(u,'ERR',e.message)}}
+process.env.ARGON_LIB='1';import fs from 'node:fs';const {ratingRows}=await import('./argon.mjs');
+const raw=await (await fetch('https://macfax.usu.edu/ncaa/ratings',{headers:{'user-agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'}})).text();
+const R=ratingRows(raw,'2026-27'),bad=ratingRows(raw,'2025-26');console.log('rows',R.length,'wrong season rows',bad.length,JSON.stringify(R.slice(0,3)));
+const cur=JSON.parse(fs.readFileSync('argon_ratings.json','utf8'));const N=new Set(Object.keys(cur.teams)),F=new Map(R);
+const AL={ 'Miami (FL)': 'Miami FL', 'NC State': 'N.C. State', 'Miami (OH)': 'Miami OH', 'McNeese': 'McNeese St.', 'Western Mich.': 'Western Michigan', 'Eastern Mich.': 'Eastern Michigan', 'Cal St. Northridge': 'CSUN', 'UMKC': 'Kansas City', 'SIU Edwardsville': 'SIUE', 'Southeast Missouri St.': 'Southeast Missouri', 'Nicholls St.': 'Nicholls', 'New Orleans': 'LSU New Orleans' };
+const G=new Map(R.map(([n,v])=>[AL[n]||n,v]));console.log('missing',[...N].filter(n=>!G.has(n)),'extra',[...G.keys()].filter(n=>!N.has(n)));
+let s=[0,0,0],n=0,mx=[0,''];for(const k of N){const g=G.get(k);if(!g)continue;n++;for(let i=0;i<3;i++)s[i]+=(g[i]-cur.teams[k][i])**2;const d=Math.abs(g[0]-cur.teams[k][0]);if(d>mx[0])mx=[d,k]}
+console.log('rms vs saved',s.map(x=>Math.sqrt(x/n).toFixed(2)),'n',n,'max',mx,'range ok',[...G.values()].every(v=>v[0]>80&&v[0]<140&&v[1]>85&&v[1]<135&&v[2]>58&&v[2]<80));

@@ -211,16 +211,28 @@ export function rating(full) {   // longest team name (or known short form) that
   for (const [a, to] of Object.entries(RAL)) { const q = rn(a); if (q.length > n && k.startsWith(q + ' ')) { b = to; n = q.length; } }
   return b && R.has(b) ? { key: b, v: R.get(b) } : null;
 }
+// MacFax ratings page, column layout (since about Dec 29 2026): {"teams":{"keys":[...],"columns":[[...],...]}} inside the page's script pieces. Returns [name, [adjO, adjD, tempo]]; empty when the page is for another season or does not add up.
+export function ratingRows(raw, season) {
+  let t = ''; for (const m of raw.matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/gs)) try { t += JSON.parse(m[1]); } catch {}
+  if (!new RegExp(`CBB(?:<!-- -->)? · ${season.replace('-', '[-\u2013]')}`).test(raw)) return [];   // the page's own heading names the season it shows
+  const i = t.indexOf('{"keys":["teamId","teamName"'); if (i < 0) return [];
+  let d = 0, q = false, j = i; for (; j < t.length; j++) { const c = t[j]; if (q) { if (c === '\\') j++; else if (c === '"') q = false; } else if (c === '"') q = true; else if (c === '{' || c === '[') d++; else if ((c === '}' || c === ']') && !--d) break; }
+  let o; try { o = JSON.parse(t.slice(i, j + 1)); } catch { return []; }
+  const col = (k) => o.columns?.[o.keys.indexOf(k)], [n, a, b, c] = ['teamName', 'adjO', 'adjD', 'adjTempo'].map(col);
+  if (![n, a, b, c].every((x) => Array.isArray(x) && x.length === n?.length)) return [];
+  return n.map((x, k) => [x, [+a[k], +b[k], +c[k]]]);
+}
 async function refreshRatings() {
   const cur = read(RFILE, null); if (!cur) throw new Error('argon_ratings.json missing');
   const today = et(NOW).day, iso = `${today.slice(0, 4)}-${today.slice(4, 6)}-${today.slice(6)}`;
   if (cur.date !== iso && cur.tried !== iso + (et(NOW).min >= 900 ? 'b' : 'a') && !process.env.NO_RATINGS) {
     cur.tried = iso + (et(NOW).min >= 900 ? 'b' : 'a');
-    const html = (await T('https://macfax.usu.edu/ncaa/ratings')).replace(/\\"/g, '"').replace(/\\u0026/g, '&');
+    const raw = await T('https://macfax.usu.edu/ncaa/ratings'), html = raw.replace(/\\"/g, '"').replace(/\\u0026/g, '&');
     const AL = { 'Miami (FL)': 'Miami FL', 'NC State': 'N.C. State', 'Miami (OH)': 'Miami OH', 'McNeese': 'McNeese St.', 'Western Mich.': 'Western Michigan', 'Eastern Mich.': 'Eastern Michigan', 'Cal St. Northridge': 'CSUN', 'UMKC': 'Kansas City', 'SIU Edwardsville': 'SIUE', 'Southeast Missouri St.': 'Southeast Missouri', 'Nicholls St.': 'Nicholls', 'New Orleans': 'LSU New Orleans' };
     const re = /\{"teamId":"[^"]+","teamName":"([^"]+)","teamNameAlt":\[[^\]]*\],"conference":"[^"]*".*?"season":"([^"]+)".*?"adjO":([\d.]+),"adjD":([\d.]+),"adjTempo":([\d.]+)/g;
     const y = Number(today.slice(0, 4)) - (Number(today.slice(4, 6)) < 7 ? 1 : 0), season = `${y}-${String(y + 1).slice(2)}`, fresh = {}; let m;
     while ((m = re.exec(html))) if (m[2] === season) fresh[AL[m[1]] || m[1]] = [+m[3], +m[4], +m[5]];
+    if (!Object.keys(fresh).length) for (const [n, v] of ratingRows(raw, season)) fresh[AL[n] || n] = v;   // Dec 30 2026: the page now sends its table column by column
     const names = Object.keys(cur.teams), okv = Object.values(fresh).every((v) => v[0] > 80 && v[0] < 140 && v[1] > 85 && v[1] < 135 && v[2] > 58 && v[2] < 80);
     const rms = Math.sqrt(names.reduce((s, k) => s + ((fresh[k]?.[0] ?? 999) - cur.teams[k][0]) ** 2, 0) / names.length);
     if (Object.keys(fresh).length === names.length && names.every((k) => fresh[k]) && okv && rms <= 6) { cur.teams = fresh; cur.date = iso; delete cur.err; } else cur.err = `refresh failed ${iso}: ${Object.keys(fresh).length} teams read`;
