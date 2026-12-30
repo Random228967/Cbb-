@@ -7,9 +7,9 @@ const sp = mode === 'cfb' ? 'americanfootball_ncaaf' : 'basketball_nba', [ev, le
 const now = Date.now(), soon = ev.filter((g) => Date.parse(g.commence_time) > now + 10 * 60e3 && Date.parse(g.commence_time) < now + 40 * 3600e3);
 for (const g of soon) console.log('EV', g.commence_time, g.away_team, '@', g.home_team, g.id);
 if (mode !== 'list') {
-  if (oddsOff || !(left > PROP_FLOOR + 60)) { console.log('XX stop: credits', left, 'floor', PROP_FLOOR); process.exit(0); }
+  if (oddsOff || !(left > PROP_FLOOR + (mode === 'cfb' ? 25 : 60))) { console.log('XX stop: credits', left, 'floor', PROP_FLOOR); process.exit(0); }
   const T = soon.filter((g) => mode === 'cfb' ? /Miami Hurricanes/.test(g.away_team + g.home_team) && /Utah/.test(g.away_team + g.home_team) : (pick || ' ').split(',').map((x) => x || ' ').some((n) => (g.away_team + g.home_team).includes(n)));
-  const MK = mode === 'pra' ? 'player_points_rebounds_assists' : mode === 'cfb' ? 'h2h,spreads,totals,alternate_spreads,alternate_totals,team_totals,player_pass_yds,player_rush_yds,player_reception_yds,player_receptions,player_pass_tds,player_anytime_td' : 'h2h,spreads,totals,alternate_spreads,alternate_totals,player_points,player_rebounds,player_assists,player_threes';
+  const MK = mode === 'pra' ? 'player_points_rebounds_assists' : mode === 'cfb' ? 'h2h,spreads,totals,alternate_spreads,alternate_totals' : 'h2h,spreads,totals,alternate_spreads,alternate_totals,player_points,player_rebounds,player_assists,player_threes';
   const out = [];
   for (const g of T.slice(0, 10)) {
     const [e] = await J(`${sp}/events/${g.id}/odds?markets=${MK}&bookmakers=${BK}&oddsFormat=american&includeLinks=true`), m = {};
