@@ -3,10 +3,11 @@ import json,sys; src=open(__file__.replace('bonus','argon_app')).read().split("w
 from zoneinfo import ZoneInfo
 day=dt.datetime.now(ZoneInfo('America/New_York')).strftime('%Y-%m-%d'); U='https://sportsbook.fanduel.com/addToBetslip?marketId=42.1&selectionId=2'
 tok=lambda i,**k:dict(dict(id=i,order=1,title='Token '+i,status='open',type='single',stake='$25 max',game='A @ B',rule='r',legs=[dict(text='Team '+i,price='+270',link=U)],est_odds='+270',win='44%',why='',steps=[]),**k)
-FILES={'bonus_today.json':dict(day=day,until=day,note='n',footer='f',tokens=[tok('a'),tok('b',legs=[dict(text='<b>x</b>',price='-110',link='javascript:alert(1)')])])}
+FILES={'bonus_today.json':dict(day=day,until=day,note='n',footer='f',tokens=[tok('a',bet_from=dt.datetime.now(dt.timezone.utc).replace(year=2020).isoformat()),tok('early',bet_from='2099-01-01T00:00:00Z',legs=[dict(text='Team early',price='-110')]),tok('b',legs=[dict(text='<b>x</b>',price='-110',link='javascript:alert(1)')])])}
 with sync_playwright() as pw:
     s=run(pw,led,ck={}); p=s['p']
-    p.click('[data-nu="nuVBonus"]'); p.wait_for_timeout(400); key='bonus|'+day+'|a'; bx=lambda f:p.locator('#nuBonusBody [data-bonus-key="%s"][data-bonus-check="%s"]'%(key,f))
+    pk=p.text_content('#nuVPicks'); check('on Picks when it is time','Team a' in pk); check('off Picks before bet_from','Team early' not in pk)
+    p.click('[data-nu="nuVBonus"]'); p.wait_for_timeout(400); check('early pick still on Bonuses','Team early' in p.text_content('#nuBonusBody')); key='bonus|'+day+'|a'; bx=lambda f:p.locator('#nuBonusBody [data-bonus-key="%s"][data-bonus-check="%s"]'%(key,f))
     check('make bet link',p.locator('#nuBonusBody a[href="'+U+'"]').count()==1); h=p.inner_html('#nuBonusBody'); check('no script link, text escaped','javascript:' not in h and '<b>x</b>' not in h)
     bx('placed_at').check(); p.wait_for_timeout(2600); check('tick stays, no popup',bx('placed_at').is_checked() and not p.evaluate("document.body.classList.contains('nu-open')"))
     g=[x[1]['checks'][key] for x in s['puts'] if 'bet_checks' in x[0] and key in x[1].get('checks',{})]; check('saved to GitHub',bool(g) and g[-1].get('placed_at') and g[-1].get('selection')=='Team a',g)
