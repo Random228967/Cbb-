@@ -596,3 +596,10 @@ CONTEST and Sunday GitHub sweep: SKIPPED (private repo not attached to scheduled
 ## 2026-12-30 (night session with him): scan times
 - Scanner loop 154 s -> about 94 s (ev-scan.yml), with a brake for rate limits; Action Network errors now print their HTTP code. Reason: 24% of price edges are gone within 3 minutes. No rule, stake, hour or credit cap changed; live checks stay under their daily cap.
 - NBA props timing: early looks price better in the replay, but the replay knows later news. Tracked live from now on (PROP TIMING). See EXPLORATION_LOG SC1.
+
+## 2026-12-30 daily run (public part; records are in the locked file)
+- BUG FIXED (ARGON): the MacFax ratings page changed its table layout (now sent column by column), so the refresh read 0 teams and ARGON kept its Dec 28 ratings. auto/argon.mjs reads both layouts, and only when the page heading names this season. Checked: 365 of 365 teams matched, offence ratings differ from the saved ones by 0.13 on average (rms), wrong season returns nothing; live run saved Dec 30 ratings. No rule, stake or alert changed.
+- TESTS FIXED: small_bet_gate.sh and argon_isolation.sh failed since the lock because they read scrambled files (tests/open_state.mjs opens them); the first also failed in quiet hours (tests/midday.mjs). Both pass.
+- J8 RE-TEST FAIL (674 NBA props): public projections add nothing to the price. UB1 FAIL (21,002 props): Unders win about 1 point more than priced, still about -2.5% after the vig. See EXPLORATION_LOG.
+- 'Who moved last' filter: rule not met, closed.
+- Credits: research 0.

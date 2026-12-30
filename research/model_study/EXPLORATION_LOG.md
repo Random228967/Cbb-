@@ -968,3 +968,19 @@ SC1 RESULT (Dec 30; scan_times.py; 303 games Oct 20 - Nov 30, 178 games Dec 1 on
 - Scanner: 154 s per loop; price edges still open after 3 / 6 / 9 / 15 minutes: 76 / 55 / 46 / 33% (198). CHANGED (his request): wait 120 -> 60 s, about 94 s per loop; full sweep every 16 passes (~25 min, as before); waits 120 s after a crash and 180 s when a feed answers HTTP 403 or 429.
 - By ET hour, no hour of the scanner stands out beyond noise; quiet hours stay.
 Looks: 1 study, 78 pairs; tally ~295.
+
+### Dec 30, 2026 daily run
+J8 RE-TEST (pre-registered Dec 21; script j8_retest.py; public projections against market prices, not anyone's bets): FAIL. NBA props Dec 21-28, FantasyPros side 10-35% off the line: n=674, 51 games, won 49.0% against 48.5% in the no-vig price, +0.5 pts, by-game 90% [-1.8, +3.0]. Needed +3 with the interval above 0; about +2.3 only pays the vig.
+  By gap: 10-20% -1.2 (234), 20-35% +1.4 (440), 35%+ -0.5 (97). J8 is closed: do not rerun on this source. Looks: 1 (the re-test).
+  Description after the result (prompted by a Gemini critique: projections are averages, lines are middles): Over side -2.8 pts (328), Under side +3.6 pts (346) = in both halves the Under came in about 3 pts more often than priced, whichever side the projection took.
+UB1 "ARE NBA PROP UNDERS UNDERPRICED FOR EVERYONE?" Written BEFORE computing. A kill-check of that leftover, on data J8 did not use for it. Not a contest idea (private repo not attached).
+  Data: OddsPapi NBA prop history (papi_props), last saved look before tip, 4+ US books at the most-quoted line, points / rebounds / assists / threes, every player with minutes. No projection used.
+  Measure: Under result minus the median no-vig Under price; and profit of the Under at the best of DraftKings, FanDuel, Fanatics. Parts: everything to Nov 30, 2026, then Dec 1 on. Dec 21-28 overlaps J8, so Dec 1-20 is also shown alone.
+  PASS (as a lead for a paper test only): Under profit above 0 with the by-game 90% interval above 0 in BOTH parts. By stat and by line size = description. 1 look.
+UB1 RESULT (prop_unders.py): FAIL. Unders win a little more often than priced, but not enough to pay the vig.
+  To Nov 30: n=13,670 (380 games), Under 52.0% against 51.0% priced, +1.0 pt [+0.3, +1.8]; profit at the best of his books -2.5% [-4.0, -1.0].
+  Dec 1 on: n=7,332 (178 games), +1.2 [+0.1, +2.2]; profit -2.4% [-4.3, -0.4]. Dec 1-20 alone: +0.4, profit -3.9%.
+  Description: rebounds +1.7, assists +1.4, points +1.0, threes +0.3; lines 3 to 8 +1.9 (profit -1.0% [-2.7, +0.7]), under 3 +0.1. Limits: players with no name match or no minutes are left out; 1.5% or so of price is what separates the best cell from break-even.
+  What it is good for: an Over starts about 1 point behind and an Under about 1 point ahead of the no-vig price, at the same listed value. Not a rule.
+EXECUTION THREAD 4 READ (pre-registered: 'book moved last' CLV < 0 AND 'Pinnacle moved last' > 0, 15+ each): 17 at -1.4%, 28 at -0.7%. The second half is not met -> NO filter proposed, thread closed.
+Contest: skipped (private repo not attached). Looks today: 2 (J8 re-test, UB1) plus 1 description split. Tally ~297.

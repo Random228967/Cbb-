@@ -19,7 +19,7 @@ for r in R.values():
     if r['mk'] not in IX: miss[r['mk']]+=1; continue
     v=b[0][IX[r['mk']]]
     if v==r['line']: continue
-    out.append((r['game']+d,d,(v>r['line'])==(r['side']=='Over'),r['p_market'],r['p_model'],abs(r['gap']),r['mk']))
+    out.append((r['game']+d,d,(v>r['line'])==(r['side']=='Over'),r['p_market'],r['p_model'],abs(r['gap']),r['mk'],r['side']))
 print('versions',nv,'props',len(R),'graded',len(out),dict(miss)); rng=np.random.default_rng(0)
 def show(n,S):
     if not S: print(n,'n=0'); return
@@ -30,3 +30,5 @@ def show(n,S):
 show('MAIN gap 10-35%',[a for a in out if .1<=a[5]<.35])
 for lo,hi in((0,.1),(.1,.2),(.2,.35),(.35,9)): show(f'gap {lo}-{hi}',[a for a in out if lo<=a[5]<hi])
 print(sorted(collections.Counter(a[1] for a in out).items()))
+# Added after the result (Gemini's critique: projections are averages, lines are middles, so Overs could look too good). Description, not a new rule.
+for sd in('Over','Under'): show(f'gap 10-35% {sd}',[a for a in out if .1<=a[5]<.35 and a[7]==sd])

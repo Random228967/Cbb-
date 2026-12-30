@@ -90,3 +90,11 @@ WHAT FAILED: contest and GitHub sweep (private repo not attached); one travel ar
 7-RUN REVIEW: useful = Talisman Red (now collected), official NBA injury reports (now archived), honest public models that all fail to beat the close (saves us building the same). Not useful = asking AIs for studies (no usable source in 5 of 6 tries), leads that need a direct link, anything on GitHub outside this run's access.
   From now on: one AI question a run at most, aimed at breaking our own findings; prefer sources we can record ourselves with a timestamp; no more 'find a tracked model' searches outside the Sunday sweep.
 NEXT ANGLES: MLB move reversals (February), first-total lead (parked), women's college availability by hand on busy days.
+
+## 2026-12-30 (run 8)
+AIs ASKED: Gemini 3.8 Flash, 1 call with search, asked to break the J8 re-test. Useful: projections are averages and lines are middles, so split Overs and Unders. That split led to UB1 (Unders ~1 point better than priced, not enough). It found no published test of public NBA projections against closing prop prices, and none on early-tip college totals.
+AIs/MODELS: no new one (GitHub sweep still blocked).
+FREE SOURCES: no new one. MacFax changed its ratings page; our reader is fixed.
+TONIGHT'S ANGLE (schedule quirk): college games before 1 PM local (New Year's Eve and Day). No study found by search or Gemini; the one paper that came up (UNC Charlotte 2016-012) is about point shaving. Dropped, not tested by us.
+WHAT FAILED: contest and GitHub sweep (private repo not attached); searches for same-day women's injury news returned old seasons.
+NEXT ANGLES: MLB move reversals (February), first-total lead (parked), women's availability by hand on busy days.
