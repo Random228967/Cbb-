@@ -1,0 +1,5 @@
+const K=process.env.ODDS_API_KEY,S='https://api.the-odds-api.com/v4/sports';
+const r0=await fetch(`${S}?apiKey=${K}`);const left=+r0.headers.get('x-requests-remaining');console.log('QQ left',left);if(!(left>2625)){console.log('QQ STOP');process.exit(0)}
+const g=(await(await fetch(`${S}/americanfootball_ncaaf/events?apiKey=${K}`)).json()).find(g=>/Utah Utes/.test(g.home_team+g.away_team));console.log('QQ',g.commence_time,g.away_team,'@',g.home_team);
+const r=await fetch(`${S}/americanfootball_ncaaf/events/${g.id}/odds?apiKey=${K}&regions=us,eu&markets=h2h,spreads,totals&oddsFormat=american&includeLinks=true`);const j=await r.json();console.log('QQ left',r.headers.get('x-requests-remaining'));
+for(const b of j.bookmakers)for(const m of b.markets){console.log('QQ',b.key,m.key,(m.last_update||'').slice(11,16),m.outcomes.map(o=>`${o.name.split(' ')[0]} ${o.point??''} ${o.price}`).join(' / '));if(b.key==='draftkings'||b.key==='fanduel')for(const o of m.outcomes)console.log('QL',b.key,m.key,o.name,o.point??'',o.link)}
