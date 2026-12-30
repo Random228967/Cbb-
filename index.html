@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.39.1">
+<html lang="en" data-build="v10.39.2">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.39.1</title>
+  <title>CBB Deep Edge Engine — Build v10.39.2</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -360,7 +360,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.39.1</span>
+        <span class="badge-build" id="buildBadge">v10.39.2</span>
       </div>
     </div>
   </header>
@@ -436,7 +436,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.39.1';
+      var BUILD_VERSION = 'v10.39.2';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1036,7 +1036,7 @@
         safe(function () { var gr = {}; ((state.nuFpLed && state.nuFpLed.picks) || []).forEach(function (p) { if (p.status !== 'OPEN') gr[nuFpKey(p)] = 1; });
           ((state.nuFp && state.nuFp.rows) || []).forEach(function (r) { safe(function () { if ((nuFpBetNow(r) || (CK['fp|' + nuFpKey(r)] || {}).placed_at) && r.gap > 0 && up(r.commence_time) && !gr[nuFpKey(r)] && !nuFpOtherSide(r)) add('fp', 'fp|' + nuFpKey(r), [r.player, r.side, r.line, FP_STAT[r.stat] || r.stat].join(' '), r.commence_time, function () { return nuFpCard(r); }, !nuFpUserPlaced(r, true)); }); }); });
         safe(function () { nuTotPicks().forEach(function (p) { if (p.bet && p.status === 'OPEN' && up(p.commence_time) && !nuTotLate(p)) { var k = nuTotKey(p); add(k.split('|')[0], k, p.selection, p.commence_time, function () { return nuTotCard(p, NU_TAB[k.split('|')[0]][0]); }, true); } }); });
-        safe(function () { var d = state.nuBonus; if (!nuBonusLive(d)) return; (d.tokens || []).forEach(function (t) { var e = nuBonusEnd(t, d); if ((t.legs || []).length && !/used|expired|skip|done|closed/i.test(t.status || '') && (e == null || e > now)) add('bonus', 'bonus|' + d.day + '|' + t.id, t.title, e == null ? null : new Date(e).toISOString(), function () { return nuBonusCard(t, d); }, true); }); });
+        safe(function () { var d = state.nuBonus; if (!nuBonusLive(d)) return; (d.tokens || []).forEach(function (t) { var e = nuBonusEnd(t, d); if ((t.legs || []).length && !/used|expired|skip|done|closed/i.test(t.status || '') && !nuBonusEarly(t, now) && (e == null || e > now)) add('bonus', 'bonus|' + d.day + '|' + t.id, t.title, e == null ? null : new Date(e).toISOString(), function () { return nuBonusCard(t, d); }, true); }); });
         return out;
       }
       function nuEvOld(x) { var t = new Date(x.betAt || 0).getTime(); return t > 0 && Date.now() - t >= 60 * 60e3; }   // v10.36: sent over an hour ago = no longer a bet to make now
@@ -1866,7 +1866,7 @@
       }
       function nuDay(d) { var t = new Date(String(d) + 'T12:00:00Z'); return isNaN(t) ? String(d) : t.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' }); }   // '2026-12-22' -> 'Dec 22'
       // v10.34 (user request, Dec 27): win-loss and money by day with a running total, wins green and losses red. Built from real_bets.json, newest day on top.
-      // v10.39.1 (user yes, Dec 30): the real record starts Nov 27, 2026, the day the app was created. King of the Court bets stay out of win-loss; their money still counts.
+      // v10.39.2 (user yes, Dec 30): the real record starts Nov 27, 2026, the day the app was created. King of the Court bets stay out of win-loss; their money still counts.
       var REAL_FROM = '2026-11-27'; function nuKotc(b) { return /king of the court|\bKOTC\b/i.test(String(b.boost || '') + ' ' + String(b.selection || '')); }
       function nuDailyHtml(B) {
         var m = {}, t = 0, W = 0, L = 0, rows = [];
@@ -2351,6 +2351,8 @@
       // Dec 16: Bonuses tab -> bonus_today.json (written by Claude each day the user shares his sportsbook boosts). Never bets.
       function nuBonusLive(d) { var t = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); return !!(d && d.day && t >= d.day && t <= (d.until || d.day)); }
       // v10.33: a boost has no start time in the file, only words like "bet before 5:00 PM" or "today 8:00 PM". Once that time passes it leaves Picks (it stays on Bonuses).
+      // v10.39.2 (user request, Dec 30): a boost pick stays off Picks until bet_from (ISO time), when it is time to bet it. It is always on Bonuses.
+      function nuBonusEarly(t, now) { var f = t && t.bet_from ? new Date(t.bet_from).getTime() : 0; return f > 0 && f > now; }
       function nuBonusEnd(t, d) {
         var a = String(t.title || '') + ' ' + String(t.rule || ''), g = String(t.game || ''), m = /before (\d{1,2})(?::(\d\d))? ?([AP])M/i.exec(a) || /(?:today|tonight)\D{0,12}?(\d{1,2})(?::(\d\d))? ?([AP])M/i.exec(g); if (!m) return null;
         var today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); if (today > d.day) return /today|tonight/i.test(g) ? 0 : null;
