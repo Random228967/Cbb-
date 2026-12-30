@@ -105,7 +105,7 @@ try:
         if _r:
             m = sum(_r) / len(_r)
             print(f"25-ALERT RULE (Dec 18; acted on Dec 21-22, totals re-opened by the user Dec 22): {len(_r)} verified DK/FD AGREE alerts, true-close CLV {m:+.3f}")
-            for k, v in sorted(_rm.items()): print(f"   {k}: n={len(v)} mean {sum(v)/len(v):+.3f}")
+            for k, v in sorted(_rm.items()): _m = sum(v)/len(v); _h = 1.645*(sum((x-_m)**2 for x in v)/max(1,len(v)-1)/len(v))**.5; print(f"   {k}: n={len(v)} mean {_m:+.3f} (90% {_m-_h:+.3f} to {_m+_h:+.3f}, median {sorted(v)[len(v)//2]:+.3f}, worst {min(v):+.3f})")
 except Exception as e:
     print('true-close CLV check skipped:', e)
 
