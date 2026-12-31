@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.42.4">
+<html lang="en" data-build="v10.42.5">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.42.4</title>
+  <title>CBB Deep Edge Engine — Build v10.42.5</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -363,7 +363,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.42.4</span>
+        <span class="badge-build" id="buildBadge">v10.42.5</span>
       </div>
     </div>
   </header>
@@ -439,7 +439,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.42.4';
+      var BUILD_VERSION = 'v10.42.5';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1378,8 +1378,8 @@
           var now2 = isNum(b.ev) && x.pcf != null ? x.pcf * americanToDecimal(x.price) - 1 : null; x.edgeNow = now2; x.moved = now2 != null && now2 < min - 0.005;
           if (nuCheckInfo[x.key]) { nuCheckInfo[x.key].book = b.book; nuCheckInfo[x.key].price = Number(b.price); }
         });
-        out.forEach(function (x) {   // v10.42.3 (user, Dec 31): a bigger bet (auto/bet_rules.mjs) goes back to 1 unit when the edge is under 6% now
-          if (x.tier !== 'Bet' || !(x.stakeU > 1) || !isNum(x.edgeNow) || x.edgeNow >= 0.06 || (nuChecksRO()[x.key] || {}).placed_at) return;
+        out.forEach(function (x) {   // v10.42.3 (user, Dec 31): a bigger bet (auto/bet_rules.mjs) goes back to 1 unit when the edge is under 6% (or, v10.42.5, over 15%: probably an old price) now
+          if (x.tier !== 'Bet' || !(x.stakeU > 1) || !isNum(x.edgeNow) || (x.edgeNow >= 0.06 && x.edgeNow <= 0.15) || (nuChecksRO()[x.key] || {}).placed_at) return;
           x.stakeU = 1; if (nuCheckInfo[x.key]) nuCheckInfo[x.key].stake_usd = nuUnit();
         });
         // newest first: when the bet signal went out (bets) or when the pick was first found
@@ -1391,6 +1391,7 @@
       function nuBetAdvice(x) {
         if (x.started) return '<div class="nu-sub" style="margin-top:4px;color:#FF8A8A;font-weight:600">This game has started. Don\'t bet it.</div>';
         var h = '';
+        if (x.src === 'ev' && !x.moved && Math.max(Number(x.edge) || 0, isNum(x.edgeNow) ? 100 * x.edgeNow : 0) > 15) h = '<div class="nu-warn"><b>Check the price first.</b> An edge over 15% is usually an old price. Bet it only if ' + esc(nuBookName(x.book)) + ' still shows this line and price, and never more than ' + nuMoney(nuUnit()) + '.</div>';
         if (x.moved) h = '<div class="nu-warn">' + (x.edgeNow == null || x.edgeNow < 0.01 ? '<b>Skip it.</b> The market moved against this bet, so the edge is gone' + (x.edgeNow == null || x.edgeNow <= -0.1 ? '' : ' (now ' + (x.edgeNow * 100).toFixed(1) + '%)') + '. It stays logged and graded at the signal price.' : 'The line moved; edge is down to about ' + (x.edgeNow * 100).toFixed(1) + '%.') + '</div>';
         if (x.beP > 0 && x.beP < 1 && !(x.moved && (x.edgeNow == null || x.edgeNow < 0.01))) h += '<div class="nu-sub" style="margin-top:4px">Break-even price: <b style="color:#E9EDF2">' + nuAm(x.beP) + '</b>. Skip it if your book shows that or worse, or a different line.</div>';
         var t = new Date(x.betAt || 0).getTime(), m = isFinite(t) && t > 0 ? Math.round((Date.now() - t) / 60000) : null;
@@ -1527,7 +1528,7 @@
           var live = !x.started, cls = (!live || placedAt || missingAt ? ' done' : ' bet') + (placedAt || missingAt ? ' nu-checked' : '');
           var clock = function (t) { return esc(nuAgo(t).replace(/ \(.*\)$/, '')); };
           return '<article class="nu-card' + cls + '"><div class="nu-meta"><span>' + esc(x.league + (x.when ? ' · ' + x.when : '')) + '</span>' +
-            (live ? (list === 'ev' && !placedAt && (nuEvOld(x) || (x.moved && (x.edgeNow == null || x.edgeNow < 0.01))) ? '<span class="nu-tag" style="background:#232A35;color:#E9EDF2">' + (nuEvOld(x) ? 'TOO OLD' : 'SKIP') + '</span>' : x.small ? '<span class="nu-tag" style="background:#3A3214;color:#FFD166">SMALL BET · ' + stakeTxt(x.stakeU) + '</span>' : '<span class="nu-tag bet">BET · ' + stakeTxt(x.stakeU) + '</span>') : resTag(x)) + '</div>' +
+            (live ? (list === 'ev' && !placedAt && (nuEvOld(x) || (x.moved && (x.edgeNow == null || x.edgeNow < 0.01))) ? '<span class="nu-tag" style="background:#232A35;color:#E9EDF2">' + (nuEvOld(x) ? 'TOO OLD' : 'SKIP') + '</span>' : x.small ? '<span class="nu-tag" style="background:#3A3214;color:#FFD166">SMALL BET · ' + stakeTxt(x.stakeU) + '</span>' : x.stakeU > 1 && !placedAt && !missingAt ? '<span class="nu-tag gold">BET MORE · ' + nuMoney(nuUnit() * nuStakeU(x.stakeU)) + '</span>' : '<span class="nu-tag bet">BET · ' + stakeTxt(x.stakeU) + '</span>') : resTag(x)) + '</div>' +
             '<div class="nu-pick">' + esc(x.pick) + '</div><div class="nu-game">' + esc(x.game) + '</div>' +
             (x.found ? '<div class="nu-sub" style="margin-top:4px">' + (x.betAt && x.betAt !== x.found ? 'Bet signal ' + esc(nuAgo(x.betAt)) + ' · first found ' + clock(x.found) : 'Found ' + esc(nuAgo(x.found))) +
               (x.verified ? ' · line confirmed live at ' + esc(nuBookName(x.book)) : '') + '</div>' : '') +
