@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.40.0">
+<html lang="en" data-build="v10.41.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.40.0</title>
+  <title>CBB Deep Edge Engine — Build v10.41.0</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -284,6 +284,7 @@
     <section class="nu-view on" id="nuVPicks">
       <div class="nu-sec"><h2>Bets to make</h2><span class="nu-sub" id="nuCount"></span></div>
       <div class="nu-list" id="nuPicks"></div>
+      <div id="nuLive" style="padding:0 16px"></div>
       <div id="nuToday" style="padding:0 16px"></div>
       <div class="nu-list" id="nuRest"></div>
       <div class="nu-rec" style="margin-top:18px" aria-label="Record">
@@ -362,7 +363,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.40.0</span>
+        <span class="badge-build" id="buildBadge">v10.41.0</span>
       </div>
     </div>
   </header>
@@ -438,7 +439,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.40.0';
+      var BUILD_VERSION = 'v10.41.0';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1078,13 +1079,144 @@
         out = out.filter(function (x) { return x.day >= old; });
         ((state.nuReal && state.nuReal.bets) || []).forEach(function (b) {
           if (!b.date || b.date < old) return; var best = null, sc = 0; out.forEach(function (x) { if (x.real || x.day < b.date || new Date(x.day) - new Date(b.date) > 2 * 864e5) return; var v = nuSameBet(x, b); if (v > sc) { sc = v; best = x; } });
-          var open = nuRealOpen(b), R = { real: 'real|' + b.date + '|' + b.book + '|' + b.selection, sel: b.selection, game: b.matchup, book: b.book, price: b.odds, stake: Number(b.wager) || 0 };
+          var open = nuRealOpen(b), R = { real: 'real|' + b.date + '|' + b.book + '|' + b.selection, sel: b.selection, game: b.matchup, book: b.book, price: b.odds, stake: Number(b.wager) || 0, sport: b.sport };
           if (!best) { best = { key: R.real, src: 'real', from: 'Your upload', day: b.date, start: null, status: 'OPEN', pnl: 0 }; out.push(best); }
           if (!open) { R.status = b.result === 'W' ? 'WIN' : b.result === 'L' ? 'LOSS' : 'PUSH'; R.word = b.result === 'O' ? b.detail : ''; R.pnl = Number(b.net) || 0; }
           Object.assign(best, R);
         });
         var keep = cl.keep || [], thr = cl.through || etd(now - 864e5);
         return out.filter(function (x) { return x.day > thr || x.status === 'OPEN' || keep.indexOf(x.real) >= 0 || keep.indexOf(x.key) >= 0; }).filter(function (x) { return x.status !== 'OPEN' || x.day >= etd(now - 36 * 3600e3); });
+      }
+      // v10.41 (user request, Dec 30): live bars. While a game with one of your open bets is on, the score comes from ESPN (free, straight to this phone) and each bet gets a red, yellow or green bar.
+      // The colour is an estimate: what he has so far + a normal pace for the time left, against your line. It never changes a result; a leg it can't read for certain says so.
+      var LV = { on: {}, sb: {}, sum: {}, busy: false }, LV_URL = 'https://site.api.espn.com/apis/site/v2/sports/';
+      var LV_LG = {   // path, extra query, periods, minutes a period, spread of the final margin, of the total, lowest believable game total
+        NBA: ['basketball/nba', '', 4, 12, 13, 18, 150], NCAAM: ['basketball/mens-college-basketball', '&groups=50&limit=500', 2, 20, 11, 16, 90], NCAAW: ['basketball/womens-college-basketball', '&groups=50&limit=500', 4, 10, 12, 16, 80],
+        NFL: ['football/nfl', '', 4, 15, 13, 13, 20], NCAAF: ['football/college-football', '&groups=80&limit=300', 4, 15, 15, 15, 25], NHL: ['hockey/nhl', '', 3, 20, 2.3, 2.3, 3.5] };
+      var LV_STAT = [[/^(points|pts)?\s*(\+|and|&)?\s*(rebounds|rebs?)\s*(\+|and|&)\s*(assists|asts?)$/i, 'PRA'], [/^(points|pts)\s*(\+|and|&)\s*(rebounds|rebs?)$/i, 'PR'], [/^(points|pts)\s*(\+|and|&)\s*(assists|asts?)$/i, 'PA'], [/^(points|pts)$/i, 'PTS'], [/^(rebounds|rebs?)$/i, 'REB'], [/^(assists|asts?)$/i, 'AST'], [/^(made )?(threes|3-?pointers( made)?|3-?pt( made)?)( made)?$/i, '3PT'],
+        [/^pass(ing)? (yards|yds)$/i, 'passing.YDS'], [/^rush(ing)? (yards|yds)$/i, 'rushing.YDS'], [/^(receiving|reception|rec) (yards|yds)$/i, 'receiving.YDS'], [/^receptions?$/i, 'receiving.REC'], [/^pass(ing)? (touchdowns|tds)$/i, 'passing.TD']];
+      var LV_ADD = { PRA: ['PTS', 'REB', 'AST'], PR: ['PTS', 'REB'], PA: ['PTS', 'AST'], RA: ['REB', 'AST'] };
+      function lvStat(t) { t = String(t || '').trim(); if (/^(rebounds|rebs?)\s*(\+|and|&)\s*(assists|asts?)$/i.test(t)) return 'RA'; for (var i = 0; i < LV_STAT.length; i++) if (LV_STAT[i][0].test(t)) return LV_STAT[i][1]; return null; }
+      function lvNorm(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\[w\]/g, ' ').replace(/#\d+\s/g, ' ').replace(/&/g, ' and ').replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+      function lvTeam(txt, t) {   // 0 to 1: how sure this text is this ESPN team
+        var a = lvNorm(txt), st = function (s) { return lvNorm(s).replace(/\bst$/, 'state'); }; if (!a) return 0; var L = [t.displayName, t.shortDisplayName, t.location, t.name, t.abbreviation].map(st); a = st(a); if (L.indexOf(a) >= 0) return 1;
+        var w = a.split(' '); if (t.name && w.length > 1 && lvNorm(t.name) && a.slice(-lvNorm(t.name).length - 1) === ' ' + lvNorm(t.name) && (w[0] === lvNorm(t.abbreviation) || lvNorm(t.location).split(' ').map(function (x) { return x[0]; }).join('').indexOf(w[0]) === 0 || lvNorm(t.location).replace(/ /g, '').slice(0, 2) === w[0].slice(0, 2))) return 0.95;   // 'SA Spurs', 'WAS Wizards'
+        var F = st(t.displayName).split(' '), hit = w.filter(function (x) { return x.length > 1 && F.indexOf(x) >= 0; }).length; return Math.min(0.8, 2 * hit / (w.length + st(t.location || t.displayName).split(' ').length));
+      }
+      function lvOnly(txt, evs) {   // the one game a team plays in: { ev, side }, or null when it is not certain
+        var H = []; evs.forEach(function (e) { ['away', 'home'].forEach(function (s) { if (lvTeam(txt, e[s]) >= 0.9) H.push({ ev: e, side: s }); }); }); return H.length === 1 ? H[0] : null;
+      }
+      function lvFind(a, h, evs) {
+        var R = evs.map(function (e) { var f = function (x, y) { var p = lvTeam(x, e.away), q = lvTeam(y, e.home); return Math.min(p, q) >= 0.34 ? p + q : 0; }; return { ev: e, v: Math.max(f(a, h), f(h, a)) }; }).sort(function (x, y) { return y.v - x.v; });
+        return R[0] && R[0].v >= 1.3 && !(R[1] && R[0].v - R[1].v < 0.15) ? R[0].ev : null;
+      }
+      function lvEvent(id, c, date) {   // one shape for the scoreboard and the game page
+        var o = { id: String(id), date: date || c.date, state: c.status.type.state, st: c.status }; (c.competitors || []).forEach(function (x) { o[x.homeAway] = Object.assign({}, x.team, { score: Number(x.score) || 0 }); }); return o.home && o.away ? o : null;
+      }
+      function lvDone(ev, lg) {   // share of the game played, 0 to 1
+        var G = LV_LG[lg], s = ev.st || {}, d = String((s.type || {}).detail || (s.type || {}).shortDetail || ''); if (ev.state === 'post') return 1; if (ev.state !== 'in') return 0; if (/half ?time/i.test(d)) return 0.5;
+        var m = d.match(/(\d+):(\d+)/), q = Number(s.period) || Number((d.match(/(\d)(?:st|nd|rd|th)/) || [])[1]) || (/\bOT\b/i.test(d) ? G[2] + 1 : 0), ck = String(s.displayClock || '').match(/^(\d+):(\d+)/) || m, left = ck ? Number(ck[1]) + Number(ck[2]) / 60 : /^\d+(\.\d+)?$/.test(String(s.displayClock || '')) ? Number(s.displayClock) / 60 : /end/i.test(d) ? 0 : G[3];
+        if (!q) return 0; if (q > G[2]) return 0.98; return Math.max(0, Math.min(0.995, (q - 1 + 1 - Math.min(left, G[3]) / G[3]) / G[2]));
+      }
+      function lvPhi(z) { var t = 1 / (1 + 0.2316419 * Math.abs(z)), p = 0.3989423 * Math.exp(-z * z / 2) * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; }
+      function lvZ(p) { var a = -4, b = 4; for (var i = 0; i < 40; i++) { var m = (a + b) / 2; if (lvPhi(m) < p) a = m; else b = m; } return a; }
+      // 'Collin Murray-Boyles Under 15.5 Points' -> what to count. null = not certain, so no bar.
+      function lvLeg(t, par) {
+        var s = String(t || '').replace(/[−–]/g, '-').replace(/\((?!\+)[^)]*\)/g, ' ').replace(/\[W\]/g, ' ').replace(/\s+/g, ' ').trim(), m; if (/quarter|\bhalf\b|\b[1-4][hq]\b|\b[hq][1-4]\b|period|inning|first|race to|margin|double|decision/i.test(s)) return null;
+        if ((m = s.match(/^(.+?) (Over|Under) (\d+(?:\.\d+)?) ([A-Za-z0-9].*)$/i)) && lvStat(m[4])) return { k: 'p', who: m[1], over: /over/i.test(m[2]), line: +m[3], stat: lvStat(m[4]) };
+        if ((m = s.match(/^(.+?) (\d+)\+ ([A-Za-z0-9].*)$/)) && lvStat(m[3])) return { k: 'p', who: m[1], over: true, line: +m[2] - 0.5, stat: lvStat(m[3]), plus: m[2] + '+' };
+        if ((m = s.match(/^(?:(.*?) )?(Over|Under) (\d+(?:\.\d+)?)$/i))) return { k: 't', who: m[1] || '', over: /over/i.test(m[2]), line: +m[3], par: par };
+        if ((m = s.match(/^(.+?) ([+-]\d+(?:\.\d+)?)$/)) && Math.abs(+m[2]) < 100) return { k: 's', who: m[1], line: +m[2] };
+        if ((m = s.match(/^(.+?) (?:ML|money ?line|to win)$/i))) return { k: 'm', who: m[1], line: 0 };
+        return null;
+      }
+      function lvLegs(x) {   // [{ txt, leg }]
+        var s = String(x.sel || '').replace(/(points|pts|rebounds|rebs?) \+ (?=(rebounds|rebs?|assists|asts?)\b)/gi, '$1 and ').replace(/(points|pts) and (rebounds|rebs?) \+ (?=assists|asts?)/gi, '$1 and $2 and '), m = s.match(/^(?:\d+[\s-]*(?:pick|leg)s? )?(?:sgpx?|(?:same game )?parlay)\b[^:]*:\s*(.+)$/i), body = m ? m[1] : s;
+        var P = m && body.indexOf(', ') > 0 ? body.split(', ') : body.split(' + '); return P.map(function (t) { return { txt: t.trim(), leg: lvLeg(t, P.length > 1) }; });
+      }
+      function lvLeague(x) {
+        var c = nuChecksRO()[x.key] || {}, l = String(x.sport || c.league || (c.row || {}).sport || (/^(night|early|morning|argon|meac|smallconf)\|/.test(x.key || '') ? 'NCAAM' : '')).toUpperCase(); if (/\[W\]/.test(x.sel + x.game)) return ['NCAAW'];
+        l = { NCAAB: 'NCAAM', CFB: 'NCAAF', WNCAAB: 'NCAAW' }[l] || l; return LV_LG[l] ? [l] : /^(UFC|MMA|BOX|SOCC|TENN|MLB|GOLF)/.test(l) ? [] : ['NBA', 'NFL', 'NHL'];
+      }
+      async function lvGet(path) { var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 12000); try { var r = await fetch(LV_URL + path, { signal: c.signal }); if (!r.ok) throw new Error('ESPN ' + r.status); return await r.json(); } finally { clearTimeout(t); } }
+      async function lvBoard(lg, day) {   // the day's games, asked for again at most every 5 minutes
+        var k = lg + day, o = LV.sb[k]; if (o && Date.now() - o.at < 5 * 60e3) return o.ev;
+        try { var j = await lvGet(LV_LG[lg][0] + '/scoreboard?dates=' + day.replace(/-/g, '') + LV_LG[lg][1]); o = LV.sb[k] = { at: Date.now(), ev: (j.events || []).map(function (e) { return lvEvent(e.id, Object.assign({}, e.competitions[0], { status: e.competitions[0].status || e.status }), e.date); }).filter(Boolean) }; o.ev.forEach(function (e) { e.lg = lg; }); return o.ev; } catch (e) { if (o) return o.ev; throw e; }
+      }
+      async function lvGame(ev) {   // score, clock and box score, fresh every round; a finished game is not asked for again
+        var o = LV.sum[ev.id]; if (o && (o.ev.state === 'post' && o.end || Date.now() - o.at < 12000)) return o;
+        try {
+          var j = await lvGet(LV_LG[ev.lg][0] + '/summary?event=' + ev.id), c = j.header && j.header.competitions && j.header.competitions[0], e = c && c.status && lvEvent(ev.id, c, ev.date) || ev, P = [];
+          e.lg = ev.lg; ['home', 'away'].forEach(function (s) { e[s] = Object.assign({}, ev[s], e[s]); });
+          ((j.boxscore || {}).players || []).forEach(function (t) { (t.statistics || []).forEach(function (g) { (g.athletes || []).forEach(function (a) { var n = lvNorm((a.athlete || {}).displayName), p = P.filter(function (y) { return y.n === n && y.tid === (t.team || {}).id; })[0]; if (!p) P.push(p = { n: n, tid: (t.team || {}).id, v: {}, dnp: true }); if ((a.stats || []).length) { p.dnp = false; (g.labels || []).forEach(function (l, i) { p.v[(/football/.test(LV_LG[ev.lg][0]) ? g.name + '.' : '') + l] = parseInt(String(a.stats[i]).replace(/,/g, ''), 10) || 0; }); } }); }); });
+          return LV.sum[ev.id] = { at: Date.now(), ev: e, P: P, end: !!(e.state === 'post' && o && o.ev.state === 'post') };
+        } catch (er) { if (o) return o; throw er; }
+      }
+      function lvWho(name, G) {   // the player in these games, or null when none or more than one fits
+        var sf = / (jr|sr|ii|iii|iv)$/, n = lvNorm(name).replace(sf, ''), w = n.split(' '), A = []; G.forEach(function (g) { g.P.forEach(function (p) { A.push({ g: g, p: p, n: p.n.replace(sf, '') }); }); });
+        var H = A.filter(function (a) { return a.n === n; }); if (!H.length) H = A.filter(function (a) { return a.n.replace(/ /g, '') === w.join(''); }); if (!H.length && w.length > 1) H = A.filter(function (a) { var b = a.n.split(' '); return b[b.length - 1] === w[w.length - 1] && b[0][0] === w[0][0] && (b[0].indexOf(w[0]) === 0 || w[0].indexOf(b[0]) === 0); });
+        return H.length === 1 ? H[0] : null;
+      }
+      // One leg against its game -> { p: chance 0-1, fill, mark, now, word, col }
+      function lvScore(leg, g, side, pl, price) {
+        var ev = g.ev, G = LV_LG[ev.lg], f = lvDone(ev, ev.lg), end = ev.state === 'post', left = 1 - f, L = leg.line, o = { ev: ev, leg: leg }, p, cur, over = leg.over;
+        if (leg.k === 'p' || leg.k === 't' || leg.k === 'tt') {
+          if (leg.k === 'p') { if (pl.p.dnp && end) { o.word = 'Did not play'; o.col = 'g'; o.now = 'No stats'; return o; } cur = (LV_ADD[leg.stat] || [leg.stat]).reduce(function (a, k) { return a + (pl.p.v[k] || 0); }, 0); }
+          else cur = leg.k === 'tt' ? ev[side].score : ev.home.score + ev.away.score;
+          var rest = left * (f > 0 ? (leg.k === 'p' ? f : f * 0.5) * (cur / f) + (1 - (leg.k === 'p' ? f : f * 0.5)) * L : L), yds = /YDS/.test(leg.stat || ''), sd = leg.k === 'p' ? (yds ? L * 0.45 * Math.sqrt(left) : Math.sqrt((/^P/.test(leg.stat) ? 2.3 : 1.2) * Math.max(L, 1) * left)) : G[5] * (leg.k === 'tt' ? 0.65 : 1) * Math.sqrt(left);
+          var hit = cur > L && !yds; p = lvPhi((cur + rest - L) / Math.max(sd, 0.01)); if (hit) p = 1; if (!over) p = 1 - p;
+          if (end || hit) { o.over = true; o.res = cur === L ? 'P' : (cur > L) === over ? 'W' : 'L'; }
+          o.fill = Math.min(1, cur / (L * 1.25)); o.mark = 0.8; o.now = String(cur); o.at = leg.plus || String(L);
+        } else {
+          var m = ev[side].score - ev[side === 'home' ? 'away' : 'home'].score, sdm = G[4], base = leg.k === 's' ? -L : isNum(price) ? sdm * lvZ(Math.max(0.05, Math.min(0.95, price < 0 ? -price / (100 - price) : 100 / (Number(price) + 100)))) : 0, cov = m + L;
+          p = lvPhi((m + left * base + L) / Math.max(sdm * Math.sqrt(left), 0.01)); if (end) { o.over = true; o.res = cov > 0 ? 'W' : cov < 0 ? 'L' : 'P'; }
+          o.fill = Math.max(0.03, Math.min(1, 0.5 + cov / (4 * sdm))); o.mark = 0.5; o.now = m > 0 ? 'Up ' + m : m < 0 ? 'Down ' + -m : 'Tied'; o.at = leg.k === 's' ? 'needs ' + (L > 0 ? 'to lose by under ' + L : 'to win by over ' + -L) : 'needs the win';
+          if (leg.k === 's' && L > 0 && L < 1) o.at = 'needs a win or tie';
+        }
+        o.p = p; if (o.over) { o.col = o.res === 'W' ? 'w' : o.res === 'L' ? 'l' : 'g'; o.word = o.res === 'W' ? (end ? 'Won' : 'Hit') : o.res === 'L' ? (end ? 'Lost' : 'Missed') : 'Push'; } else { o.col = p >= 0.58 ? 'w' : p >= 0.4 ? 'y' : 'l'; o.word = { w: 'On track', y: 'Close', l: 'Behind' }[o.col]; }
+        return o;
+      }
+      async function lvBet(x) {   // -> [{ txt, r }] for a bet whose game is on (or just ended), null when no game of it has started
+        var etd = function (t) { return new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }, now = Date.now(), lgs = lvLeague(x), days = x.start ? [etd(x.start)] : [x.day, etd(now)].filter(function (d, i, a) { return d && d <= etd(now) && a.indexOf(d) === i; }), ls = lvLegs(x), evs = [], all = [];
+        if (!lgs.length || !days.length || !ls.some(function (l) { return l.leg; })) return null;
+        var gm = String(x.game || '').replace(/\s+(tonight|today)?\s*\d{1,2}:\d{2}\s*[AP]M/gi, '').replace(/,?\s*tonight\b/gi, '').split(/\s*\/\s*|,\s*|\s+\+\s+/).map(function (g) { return g.split(/\s+(?:@|vs\.?|at)\s+/i); }).filter(function (g) { return g.length === 2; });
+        for (var d = 0; d < days.length && !evs.length; d++) {
+          var B = [], er = null; for (var i = 0; i < lgs.length; i++) try { B = B.concat(await lvBoard(lgs[i], days[d])); } catch (e) { er = e; } if (er && !B.length) throw er;
+          all = all.concat(B); gm.forEach(function (g) { var e = lvFind(g[0], g[1], B); if (e && evs.indexOf(e) < 0) evs.push(e); });
+        }
+        if (x.start) evs = evs.filter(function (e) { return Math.abs(new Date(e.date) - new Date(x.start)) < 12 * 3600e3; });
+        var pool = evs.length ? evs : gm.length ? [] : all, spot = ls.map(function (l) {   // which game each leg is in
+          var g = l.leg; if (!g) return null; if (g.k === 's' || g.k === 'm') return lvOnly(g.who, pool);
+          if (g.k === 't' && evs.length > 1) { var P = g.who.split(/\s*-\s*|\s+@\s+/), H = P.map(function (q) { return lvOnly(q, pool); }).filter(Boolean); return H.length && H.every(function (h) { return h.ev === H[0].ev; }) ? H[0] : null; }
+          return evs.length === 1 ? { ev: evs[0] } : g.k === 'p' && evs.length ? { many: evs } : null;
+        });
+        var need = []; spot.forEach(function (s) { (s ? s.many || [s.ev] : []).forEach(function (e) { if (need.indexOf(e) < 0) need.push(e); }); });
+        var G = {}; await Promise.all(need.map(async function (e) { if (e.state !== 'pre' || new Date(e.date).getTime() <= now) G[e.id] = await lvGame(e); })); var on = Object.keys(G).filter(function (k) { return G[k].ev.state !== 'pre'; }); if (!on.length) return null;
+        return { live: on.some(function (k) { return G[k].ev.state === 'in'; }), at: Math.min.apply(null, on.map(function (k) { return G[k].at; })), legs: ls.map(function (l, i) {
+          var s = spot[i], g = l.leg, o = { txt: l.txt }; if (!g || !s) return o;
+          if (g.k === 'p') { var Gs = (s.many || [s.ev]).map(function (e) { return G[e.id]; }).filter(function (v) { return v && v.ev.state !== 'pre'; }); if (!Gs.length) { o.wait = true; return o; } var w = lvWho(g.who, Gs), tm = !w && g.stat === 'PTS' && lvOnly(g.who, Gs.map(function (v) { return v.ev; })); if (tm) { o.r = lvScore(Object.assign({}, g, { k: 'tt' }), G[tm.ev.id], tm.side); return o; } if (!w) { o.lost = s.many ? '' : 'Not in the box score yet'; return o; } o.r = lvScore(g, w.g, null, w); return o; }
+          var V = G[s.ev.id]; if (!V || V.ev.state === 'pre') { o.wait = true; return o; } var lg = V.ev.lg;
+          if (g.k === 't') { if (g.line < LV_LG[lg][6] || g.par && !g.who && /football/.test(LV_LG[lg][0])) return o; if (g.who && !/[@-]| vs /.test(g.who)) return o; }   // too small for a game total: it is some player's or team's number, so no guess
+          o.r = lvScore(g, V, s.side, null, ls.length === 1 ? x.price : null); return o;
+        }) };
+      }
+      function lvAll() { return state.nuEv ? nuDayBets().filter(function (x) { return x.status === 'OPEN' && (!x.start || new Date(x.start).getTime() <= Date.now()); }) : []; }
+      async function lvTick() {
+        if (LV.busy || document.visibilityState !== 'visible' || !nuShown('nuVPicks') || !$('nuLive')) return; LV.busy = true;
+        try { var B = lvAll(), on = {}, bad = 0; for (var i = 0; i < B.length; i++) { try { var r = await lvBet(B[i]); if (r) on[B[i].key] = r; } catch (e) { bad++; if (LV.on[B[i].key]) on[B[i].key] = LV.on[B[i].key]; console.log('live', e.message); } } LV.on = on; LV.bad = bad; } catch (e) { console.log('live', e); } finally { LV.busy = false; }
+        try { lvDraw(); } catch (e) { console.log('live draw', e); }
+      }
+      function lvDraw() {
+        var el = $('nuLive'); if (!el) return; var C = { w: '#3DDC84', y: '#FFC857', l: '#FF6B6B', g: '#9AA4B2' }, sub = 'color:#9AA4B2;font-size:15px;line-height:1.4', B = lvAll().filter(function (x) { return LV.on[x.key]; }).sort(function (a, b) { return LV.on[b.key].live - LV.on[a.key].live; });
+        var game = function (ev) { var d = (ev.st.type || {}).shortDetail || (ev.st.type || {}).detail || ''; return esc((ev.away.abbreviation || ev.away.shortDisplayName) + ' ' + ev.away.score + ', ' + (ev.home.abbreviation || ev.home.shortDisplayName) + ' ' + ev.home.score + ' · ' + d); };
+        var bar = function (l, one) {
+          var r = l.r; if (!r) return '<div style="margin-top:10px">' + (one ? '' : '<div style="font-size:15px;font-weight:600">' + esc(l.txt) + '</div>') + '<div style="' + sub + '">' + (l.wait ? 'Not started' : l.lost || 'No live bar for this one') + '</div></div>'; var c = C[r.col];
+          return '<div class="lv-leg" data-col="' + r.col + '" style="margin-top:10px">' + (one ? '' : '<div style="font-size:15px;font-weight:600;line-height:1.35">' + esc(l.txt) + '</div>') +
+            (r.fill == null ? '' : '<div role="img" aria-label="' + esc(r.now + ', ' + r.at + ', ' + r.word) + '" style="position:relative;height:12px;margin:8px 0 6px;border-radius:6px;background:#2F3845"><div style="position:absolute;left:0;top:0;bottom:0;width:' + (100 * r.fill).toFixed(1) + '%;border-radius:6px;background:' + c + ';transition:width .6s"></div><div style="position:absolute;left:' + 100 * r.mark + '%;top:-4px;bottom:-4px;width:3px;margin-left:-1px;border-radius:2px;background:#E9EDF2"></div></div>') +
+            '<div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:1.4"><span><b style="font-size:16px">' + esc(r.now) + '</b>' + (r.at ? ' <span style="color:#9AA4B2">' + esc(r.leg.k === 's' || r.leg.k === 'm' ? '· ' + r.at : '/ ' + r.at) + '</span>' : '') + '</span><b style="flex:none;color:' + c + '">' + r.word + '</b></div><div style="' + sub + '">' + game(r.ev) + '</div></div>';
+        };
+        var old = B.length ? Math.max.apply(null, B.map(function (x) { return LV.on[x.key].live ? Date.now() - LV.on[x.key].at : 0; })) : 0;
+        nuHTML(el, !B.length ? '' : '<div class="nu-card" style="margin:0 0 12px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px"><b>Live</b><span style="' + sub + '">' + (old > 90000 ? 'Scores are ' + Math.round(old / 60000 + 0.3) + ' min old' : '') + '</span></div>' + B.map(function (x, i) { var v = LV.on[x.key], one = v.legs.length === 1; return '<div style="padding:12px 0' + (i ? ';margin-top:12px;border-top:1px solid #2F3845' : '') + '"><div style="font-weight:600;font-size:16px;line-height:1.35">' + (one ? esc(x.sel) : v.legs.length + ' legs') + (isNum(x.price) ? ' ' + fmtOdds(x.price) : '') + ' · ' + nuMoney(x.stake) + '</div>' + v.legs.map(function (l) { return bar(l, one); }).join('') + '</div>'; }).join('') + '</div>');
       }
       function nuRenderToday() {
         var el = $('nuToday'); if (!el || !state.nuEv) return; var B = nuDayBets(), t = function (x) { return x.start ? new Date(x.start).getTime() : new Date(x.day + 'T23:59:00Z').getTime(); }, open = B.filter(function (x) { return x.status === 'OPEN'; }).sort(function (a, b) { return t(a) - t(b); }), done = B.filter(function (x) { return x.status !== 'OPEN'; }).sort(function (a, b) { return t(b) - t(a); }), W = nuWaiting(), shut = !state.nuTodayOpen;   // v10.33.1 (user request, Dec 26): starts closed, below the bets to make; opens only by his tap
@@ -2463,6 +2595,7 @@
         document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { nuRenderSafe(); nuLoadEv(); } });
         window.addEventListener('pageshow', function () { nuRenderSafe(); nuLoadEv(); });   // iPhone home-screen app resuming from the background
         setInterval(function () { if (document.visibilityState === 'visible') nuRenderSafe(); }, 30000);
+        setTimeout(lvTick, 2500); setInterval(lvTick, 20000); document.addEventListener('visibilitychange', lvTick);   // live bars
         $('nuUpdBar').addEventListener('click', function () { location.replace(location.pathname + '?v=' + encodeURIComponent($('nuUpdBar').getAttribute('data-v') || Date.now()) + location.hash); });
         setTimeout(nuCheckVersion, 4000); setInterval(nuCheckVersion, 10 * 60000);
         document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { nuCheckVersion(); nuLoadEv(); } });
