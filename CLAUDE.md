@@ -12,3 +12,6 @@ Then work normally: git scrambles them again when you commit. If it fails, stop 
 - When you add bets from a screen recording or history, match on `bet_id` first, then book + date + stake + odds. Update the existing row; never add the same bet twice. Copy the `bet_id` in when you can read it.
 - Screens it could not read wait in `bet_inbox.json`. When he asks, or when you next update his bets, read those texts, add the bet by hand and set `done: true`. Never guess a number: ask him.
 - It never places a bet.
+
+## Going live
+- Standing permission from the user (Dec 31 2026): once the tests pass, push app changes he asked for to `main` without asking first. Then tell him what changed and the new version number.
