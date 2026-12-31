@@ -603,3 +603,10 @@ CONTEST and Sunday GitHub sweep: SKIPPED (private repo not attached to scheduled
 - J8 RE-TEST FAIL (674 NBA props): public projections add nothing to the price. UB1 FAIL (21,002 props): Unders win about 1 point more than priced, still about -2.5% after the vig. See EXPLORATION_LOG.
 - 'Who moved last' filter: rule not met, closed.
 - Credits: research 0.
+
+## 2026-12-31 daily run (public part; records are in the locked file)
+- BUG FIXED (ARGON): the MacFax ratings page dropped the heading that named its season, so today's refresh read 0 teams and ARGON kept the Dec 30 ratings. The reader now also accepts the page's own 'current season' marker together with a 'Through <date>' no older than 14 days. Checked on the live page: 365 of 365 teams; asking for last season or a stale date returns nothing. No rule, stake or alert changed.
+- PR1: Pinnacle's basketball moves do not go back on average (730 moves), so edges priced just after a move are not overstated for that reason. See EXPLORATION_LOG.
+- Scanner speed (first full day after the change): 222 passes in the morning window (about 93 s each), 190 in the afternoon and evening one; no 403, 429 or failed pass.
+- Gap life rerun: median 6.3 minutes (n=217), 53% open after 6 minutes, 31% after 15. Unchanged.
+- Credits: research 0.

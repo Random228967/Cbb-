@@ -988,3 +988,14 @@ Contest: skipped (private repo not attached). Looks today: 2 (J8 re-test, UB1) p
 ### Dec 31, 2026 (night, his request): 4,805-rule screen
 Script ideas_screen.py, rule in its header: choose on early games, judge once on later ones. 4,416 grid rules plus rules written blind by seven AIs. 1,689 had 100+ early bets, 394 passed early, 16 passed later. The later games were partly seen in earlier studies.
 Prop survivors are one known idea (a book paying more than the other books' fair price) whose value is about zero one look later. Line survivors are moneylines better than Pinnacle. No new rule. Details are in the locked file.
+
+### Dec 31, 2026 daily run
+PR1 "DO PINNACLE MOVES PARTLY GO BACK?" Written BEFORE computing. A check on our own pricing, not a contest idea (private repo not attached): every edge is priced at Pinnacle's number a few minutes after it moved, so if basketball moves partly reverse, our edges are overstated.
+  Data: tick archive (Pinnacle, NBA and men's college, spreads and totals), number adjusted for its price (0.03 a point spreads, 0.022 totals). Event: first time per game and market the adjusted number is 0.75+ away from where it was 30 minutes earlier, 60+ minutes before tip.
+  Measure: from the number 5 minutes after the event to the last one before tip, signed in the direction of the move (0 = fair, minus = goes back). Average by game, 90% interval. Parts: to Dec 23, then Dec 24 on.
+  PASS (= our edges need a haircut, to be proposed): average below 0 with the interval below 0 in BOTH parts and at least 15% of the move. By market and league = description. 1 look.
+PR1 RESULT (pin_reversal.py): FAIL, no haircut. To Dec 23: 513 moves, 377 games, average move 1.20, later +0.07 [-0.05, +0.19]. Dec 24 to 30: 217 moves, 148 games, 1.15, later -0.01 [-0.19, +0.17].
+  Description (4 cells, no correction for looking at four): NBA spreads -0.42 [-0.76, -0.08] (66, went back), NBA totals -0.07 (114), college spreads -0.06 (202), college totals +0.22 [+0.08, +0.37] (348, kept going). Not rules: 0.2 points of a total is worth about half a percent, less than the vig.
+  Limits: 5-minute-old numbers, first move per game and market only, two weeks of games; games not started yet were left out.
+FIRST TOTALS, DK vs FD (parked lead), interim count only: 5 finished games since Dec 30 where DraftKings' first total still stood when FanDuel posted a different one; average move toward FanDuel's number -0.4 points. 11 more not played yet. Rule stays: dead at 30 if under 1 point.
+Contest: skipped (private repo not attached). Looks today: 1 (PR1) plus 1 description split. Tally ~299, plus the 4,805-rule screen.

@@ -98,3 +98,11 @@ FREE SOURCES: no new one. MacFax changed its ratings page; our reader is fixed.
 TONIGHT'S ANGLE (schedule quirk): college games before 1 PM local (New Year's Eve and Day). No study found by search or Gemini; the one paper that came up (UNC Charlotte 2016-012) is about point shaving. Dropped, not tested by us.
 WHAT FAILED: contest and GitHub sweep (private repo not attached); searches for same-day women's injury news returned old seasons.
 NEXT ANGLES: MLB move reversals (February), first-total lead (parked), women's availability by hand on busy days.
+
+## 2026-12-31 (run 9)
+AIs ASKED: Gemini 3.8 Flash, 1 call with search, asked to break the latency finding. Useful: 'Pinnacle overshoots and comes back' -> tested the same day (PR1), not true on average. It knows no published 2023-26 study of US retail prices against Pinnacle's close for college totals. Its claim that another vig method is worth +1.2 to +2.5% on totals is not backed by any source; not used.
+AIs/MODELS: no new one (GitHub sweep still blocked).
+FREE SOURCES: teamrankings.com/ncb/odds-movement/over-under/results | men's college totals since 2008, results by size of the open-to-close move | 83,630 games, overs 50.0% | read by hand through the page reader; no book named, no prices, terms for automated use not checked -> background only: after a move the close is fair.
+TONIGHT'S ANGLE (New Year's Eve games): school previews (Southern Indiana, Xavier, Syracuse) as a source of absences. Three pages read, none named a missing player -> previews are not an injury source.
+WHAT FAILED: contest and GitHub sweep (private repo not attached).
+NEXT ANGLES: MLB move reversals (February), college totals that keep moving (needs a fresh month of ticks), women's availability by hand on busy days.
