@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.42.3">
+<html lang="en" data-build="v10.42.4">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.41.0</title>
+  <title>CBB Deep Edge Engine — Build v10.42.4</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -363,7 +363,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.41.0</span>
+        <span class="badge-build" id="buildBadge">v10.42.4</span>
       </div>
     </div>
   </header>
@@ -439,7 +439,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.42.3';
+      var BUILD_VERSION = 'v10.42.4';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1571,9 +1571,10 @@
       var nuFpView = 'gaps';
       var FP_STAT = { points: 'Points', rebounds: 'Rebounds', assists: 'Assists', three_points_made: '3-pointers' };
       var FP_NFL = { player_pass_yds: 'Pass yds', player_rush_yds: 'Rush yds', player_reception_yds: 'Rec yds', player_receptions: 'Receptions' };
-      function nuFpEdgeTag(e) {
-        var c = e >= 0.15 ? '#3DDC84' : e >= 0.05 ? '#FFB86B' : '#9AA4B2';
-        return '<span class="nu-tag" style="color:' + c + ';border-color:' + c + '">Model edge ' + (e >= 0 ? '+' : '') + (e * 100).toFixed(0) + '%</span>';
+      function nuFpFairTag(r) {   // v10.42.4 (user, Dec 31): the price against the books' fair chance, not the model's edge (the model claims far more than its picks win)
+        var m = r.mine || r.best || {}; if (!isNum(m.price) || !isNum(r.p_market)) return '<span class="nu-tag" style="color:#9AA4B2;border-color:#9AA4B2">No fair price</span>';
+        var ev = Number((100 * (r.p_market * americanToDecimal(Number(m.price)) - 1)).toFixed(1)), c = ev >= 0 ? '#3DDC84' : ev >= 100 * FP_LIMIT ? '#9AA4B2' : '#FFB86B';
+        return '<span class="nu-tag" style="color:' + c + ';border-color:' + c + '">' + (ev === 0 ? 'Matches books\' fair price' : Math.abs(ev).toFixed(1) + '% ' + (ev > 0 ? 'better' : 'worse') + ' than books\' fair') + '</span>';
       }
       function nuFpStrTag(r) {
         var c = r.rel >= 0.25 ? '#3DDC84' : r.rel >= 0.15 ? '#FFB86B' : '#9AA4B2';
@@ -1828,11 +1829,11 @@
           (st === 'out' ? '<div class="nu-sub" style="margin-top:6px;color:#FF8A8A">' + esc(r.wait_reason || 'Ruled out') + '. Don\'t bet.</div>' : '') +
           (r.bet_note && st === 'now' ? '<div class="nu-warn" style="font-weight:700">⚠ ' + esc(r.bet_note) + '. Check before betting.</div>' : '') + (r.note ? '<div class="nu-sub" style="margin-top:4px">' + esc(r.note) + '</div>' : '') + (r.fyi && st === 'now' ? '<div class="nu-sub" style="margin-top:4px">' + esc(r.fyi) + '</div>' : '');
         return '<article class="nu-card done" style="margin-bottom:10px;' + bg + '"><div class="nu-meta"><span>NBA · ' + esc(t) + ' · ' + esc(r.team || '') + '</span></div>' +
-          '<div class="nu-tags">' + lbl + nuFpEdgeTag(r.mine ? r.mine.edge : r.edge) + (since ? '<span>' + since + '</span>' : '') + '</div>' +
+          '<div class="nu-tags">' + lbl + nuFpFairTag(r) + (since ? '<span>' + since + '</span>' : '') + '</div>' +
           '<div class="nu-pick" style="font-size:19px">' + esc(r.player) + ' ' + esc(r.side) + ' ' + r.line + ' ' + esc(FP_STAT[r.stat] || r.stat) + '</div>' +
           '<div class="nu-game">' + esc(r.game) + '</div>' + nuBackNote('fp|' + nuFpKey(r), r.commence_time) + why +
           '<dl class="nu-facts">' + fact('Projection', '<b>' + esc(r.proj) + '</b> (' + (r.gap * 100).toFixed(0) + '% ' + (r.side === 'Over' ? 'above' : 'below') + ' the line)') + fact('Minutes', esc(r.minutes)) +
-          fact('Books\' fair chance', (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%')) + fact('FantasyPros chance', Math.round(r.p_model * 100) + '%') +
+          fact('Books\' fair chance', '<b>' + (r.p_market == null ? '—' : Math.round(r.p_market * 100) + '%') + '</b>') + fact('Model\'s guess', Math.round(r.p_model * 100) + '% <span style="color:#9AA4B2">(has run too high)</span>') +
           fact('Best price', fmtOdds((r.best || {}).price) + ' ' + esc((r.best || {}).name || '')) + fact('Your books', r.mine ? fmtOdds(r.mine.price) + ' ' + esc(r.mine.name) : 'not offered') + '</dl>' + nuFpPin(r) + (st === 'now' ? nuFpAge(r) : '') + (placedNow ? '<div style="margin-top:6px;font-weight:700;color:#3DDC84">✓ YOU ALREADY BET THIS — don\'t bet again</div>' : '') + (nuFpMakeBet(r) ? '<div class="nu-sub" style="margin-top:6px">Recommended <b>' + nuFpRecAt(r.rec_at || r.priced_at) + '</b></div>' : '') + nuFpMakeBet(r) + nuFpBetBox(r, st === 'now') + '</article>';
       }
       function nuFpBetNow(r) { return nuFpState(r) === 'now'; }   // a prop to bet now (FP tab and Picks use the same rule)
