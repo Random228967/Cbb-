@@ -14,4 +14,4 @@ jobs:
         run: |
           mkdir -p /tmp/mp
           for y in 2022 2023 2024 2025 2026; do [ -s /tmp/mp/$y.zip ] || curl -fsS -m 300 -o /tmp/mp/$y.zip https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/skaters/$y.zip; [ -s /tmp/mp/shots_$y.zip ] || curl -fsS -m 300 -o /tmp/mp/shots_$y.zip https://peter-tanner.com/moneypuck/downloads/shots_$y.zip; sleep 5; done; ls -la /tmp/mp
-      - run: cd auto && python3 -c "import nhl_sog as n; s=n.injuries(); print(\"RES injuries listed\", len(s), sorted(s)[:3])"
+      - run: node research/nhl_sog/probe_props.mjs
