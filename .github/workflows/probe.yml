@@ -2,18 +2,6 @@ name: NHL shots free tests (side branch only)
 on: { workflow_dispatch: {} }
 permissions: { contents: write }
 jobs:
-  prices:
-    runs-on: ubuntu-latest
-    timeout-minutes: 55
-    steps:
-      - uses: actions/checkout@v5
-      - run: git clone -q --depth 1 --branch odds-data https://github.com/${{ github.repository }} /tmp/od
-      - uses: actions/setup-node@v5
-        with: { node-version: 22 }
-      - run: node research/nhl_sog/espn_pull.mjs /tmp/od/research/espn2/nhl
-      - run: |
-          git config user.name "nhl-sog" && git config user.email "actions@users.noreply.github.com"; git add research/nhl_sog/espn_props.json.gz && git commit -q -m "NHL shots free past prices"
-          for i in 1 2 3 4; do git pull -q --rebase origin claude/nhl-sog && git push -q origin HEAD:claude/nhl-sog && exit 0; sleep 5; done; exit 1
   signals:
     runs-on: ubuntu-latest
     timeout-minutes: 55
@@ -28,7 +16,7 @@ jobs:
           for y in 2022 2023 2024 2025 2026; do [ -s /tmp/mp/$y.zip ] || curl -fsS -m 300 -o /tmp/mp/$y.zip https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/skaters/$y.zip; [ -s /tmp/mp/shots_$y.zip ] || curl -fsS -m 300 -o /tmp/mp/shots_$y.zip https://peter-tanner.com/moneypuck/downloads/shots_$y.zip; sleep 5; done; ls -la /tmp/mp
       - run: git clone -q --depth 1 --branch odds-data https://github.com/${{ github.repository }} /tmp/od
       - run: pip install -q numpy
-      - run: python3 research/nhl_sog/feat.py /tmp/od
+      - run: python3 research/nhl_sog/fit_live.py
       - run: |
-          git config user.name "nhl-sog" && git config user.email "actions@users.noreply.github.com"; git add research/nhl_sog/feat.csv.gz research/nhl_sog/weights.json && git commit -q -m "NHL shots signals"
+          git config user.name "nhl-sog" && git config user.email "actions@users.noreply.github.com"; git add research/nhl_sog/live_mu.csv.gz research/nhl_sog/sig.json && git commit -q -m "NHL shots signals"
           for i in 1 2 3 4; do git pull -q --rebase origin claude/nhl-sog && git push -q origin HEAD:claude/nhl-sog && exit 0; sleep 5; done; exit 1
