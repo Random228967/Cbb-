@@ -1,15 +1,17 @@
-name: NHL shots data pull (side branch only)
+name: NHL shots benchmark (side branch only)
 on: { workflow_dispatch: {} }
-permissions: { contents: write }
+permissions: { contents: read }
 jobs:
   pull:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with: { node-version: 22 }
-      - run: node auto/nhl_sog_pull.mjs
-      - run: |
-          git config user.name "nhl-sog" && git config user.email "actions@users.noreply.github.com"
-          git add research/nhl_sog && git commit -q -m "NHL public game logs" && git push -q origin HEAD:claude/nhl-sog
+      - uses: actions/cache@v4
+        id: c
+        with: { path: /tmp/mp, key: mp-skaters-20261231 }
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/mp
+          for y in 2022 2023 2024 2025 2026; do curl -fsS -m 300 -o /tmp/mp/$y.zip https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/skaters/$y.zip; sleep 5; done; ls -la /tmp/mp
+      - run: python3 research/nhl_sog/bench.py /tmp/mp
