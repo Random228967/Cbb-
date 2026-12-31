@@ -1009,3 +1009,12 @@ DK1 RESULT (dk_vs_fd_totals.py): explanation FAILS. Pinnacle moved toward DraftK
   Value at Pinnacle's close: DraftKings +1.3% [-0.3, +3.0], FanDuel +0.6% [-0.8, +2.0]; difference +0.7 [-0.7, +2.2]. So nothing here says DraftKings totals are worse.
   Description: gaps of 4%+ kept +3.0% at both books (22 and 30), 2.5-4% about zero (+0.3% on 37, -0.6% on 59). Limits: free-feed prices, not checked at the book; two weeks.
   Tally ~301 (1 look, 1 description split).
+
+### IR1 "HOW LONG DO TEAMMATES' PROPS STAY UP AFTER A PLAYER IS RULED OUT?" (Dec 31, 2026, his request in chat). Written BEFORE pulling any prop price around the reports.
+Not a repeat: D23a-2 (official report, sides and totals: Pinnacle first 41 of 53, dead) and S4 (off-market prop gaps after a teammate is out: +0.6% [-7.7,+9.1]) looked at other bets. This is the plain bet: teammates' Points Over at the standing price.
+Events: NBA official 15-minute reports, Mar 1 - Apr 12 and Oct 20 - Dec 30, 2026. Player projected 24+ minutes goes from Questionable, Probable or Available to Out, 10 min to 10 h before tip. Doubtful to Out = description only. Two players of one team in one report = one event.
+Bets: every teammate (other than those out) with a two-sided Points line and 18+ projected minutes. Over at the best of DraftKings, FanDuel, Fanatics (their main line) as it stood D minutes after the report time.
+Value: chance of the Over at the last price before tip, from the median of all OTHER books (line moved into points with the usual spread of a player's scoring), times the price, minus 1. Averaged by event.
+MAIN: D = 2 minutes (about 1 for the report to be readable, 30 seconds for him, some for us). PASS as a lead = average above 0 with the by-event 90% interval above 0 in BOTH parts (Mar-Apr with Oct-Nov; Dec).
+Also shown: D = 0, 1, 3, 5, 10, and -60, -30, -15, -5 = what a source that much faster would have been worth (an upper limit: a real source is not always first and is sometimes wrong). How much of the move by tip had happened at each time, by book.
+Description: rebounds, assists, threes; Doubtful to Out; results of the bets. 1 look. A pass only leads to a paper test.
