@@ -212,9 +212,13 @@ export function rating(full) {   // longest team name (or known short form) that
   return b && R.has(b) ? { key: b, v: R.get(b) } : null;
 }
 // MacFax ratings page, column layout (since about Dec 29 2026): {"teams":{"keys":[...],"columns":[[...],...]}} inside the page's script pieces. Returns [name, [adjO, adjD, tempo]]; empty when the page is for another season or does not add up.
-export function ratingRows(raw, season) {
+export function ratingRows(raw, season, now = NOW) {
   let t = ''; for (const m of raw.matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/gs)) try { t += JSON.parse(m[1]); } catch {}
-  if (!new RegExp(`CBB(?:<!-- -->)? · ${season.replace('-', '[-\u2013]')}`).test(raw)) return [];   // the page's own heading names the season it shows
+  // Which season is shown: the old heading named it. Since Dec 31 2026 the page only says "Through Dec 29" and lists the seasons, so then: the current season must be ours AND that date must be within the last 14 days (either side of New Year).
+  const named = new RegExp(`CBB(?:<!-- -->)? · ${season.replace('-', '[-\u2013]')}`).test(raw);
+  const cur = (t.match(/"display_name":"([^"]+)","is_current":true/) || [])[1], thru = (t.match(/"children":"Through ([A-Z][a-z]{2,8} \d{1,2})"/) || [])[1], y = new Date(now).getUTCFullYear();
+  const age = thru ? Math.min(...[y, y - 1].map((v) => (now - Date.parse(`${thru} ${v} UTC`)) / 864e5).filter((v) => v > -1)) : Infinity;
+  if (!named && !(cur && cur.replace('\u2013', '-') === season && age <= 14)) return [];
   const i = t.indexOf('{"keys":["teamId","teamName"'); if (i < 0) return [];
   let d = 0, q = false, j = i; for (; j < t.length; j++) { const c = t[j]; if (q) { if (c === '\\') j++; else if (c === '"') q = false; } else if (c === '"') q = true; else if (c === '{' || c === '[') d++; else if ((c === '}' || c === ']') && !--d) break; }
   let o; try { o = JSON.parse(t.slice(i, j + 1)); } catch { return []; }
