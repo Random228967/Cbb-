@@ -984,3 +984,7 @@ UB1 RESULT (prop_unders.py): FAIL. Unders win a little more often than priced, b
   What it is good for: an Over starts about 1 point behind and an Under about 1 point ahead of the no-vig price, at the same listed value. Not a rule.
 EXECUTION THREAD 4 READ (pre-registered: 'book moved last' CLV < 0 AND 'Pinnacle moved last' > 0, 15+ each): 17 at -1.4%, 28 at -0.7%. The second half is not met -> NO filter proposed, thread closed.
 Contest: skipped (private repo not attached). Looks today: 2 (J8 re-test, UB1) plus 1 description split. Tally ~297.
+
+### Dec 31, 2026 (night, his request): 4,805-rule screen
+Script ideas_screen.py, rule in its header: choose on early games, judge once on later ones. 4,416 grid rules plus rules written blind by seven AIs. 1,689 had 100+ early bets, 394 passed early, 16 passed later. The later games were partly seen in earlier studies.
+Prop survivors are one known idea (a book paying more than the other books' fair price) whose value is about zero one look later. Line survivors are moneylines better than Pinnacle. No new rule. Details are in the locked file.
