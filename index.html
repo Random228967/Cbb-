@@ -973,7 +973,7 @@
       function nuDirty(on) { try { if (on) localStorage.setItem('nu_checks_dirty', '1'); else localStorage.removeItem('nu_checks_dirty'); } catch (e) {} nuDirty.v = !!on; }
       function nuIsDirty() { try { return localStorage.getItem('nu_checks_dirty') === '1' || !!nuDirty.v; } catch (e) { return !!nuDirty.v; } }
       function nuPushIfDirty() { if (nuIsDirty() && !nuPushChecks.busy && S.githubPat && String(S.githubRepo || '').indexOf('/') !== -1) nuPushChecks(); }
-      var nuCheckTimer = null, nuCheckInfo = {}, nuTestOpen = false;
+      var nuCheckTimer = null, nuCheckInfo = {}, nuTestOpen = false, nuOtherOpen = false;
       function nuSetCheck(key, field, on) {
         var m = nuChecks(), e = m[key] || {}, ts = new Date().toISOString();
         e[field] = on ? ts : null; e.updated_at = ts;
@@ -1157,6 +1157,7 @@
         var H = A.filter(function (a) { return a.n === n; }); if (!H.length) H = A.filter(function (a) { return a.n.replace(/ /g, '') === w.join(''); }); if (!H.length && w.length > 1) H = A.filter(function (a) { var b = a.n.split(' '); return b[b.length - 1] === w[w.length - 1] && b[0][0] === w[0][0] && (b[0].indexOf(w[0]) === 0 || w[0].indexOf(b[0]) === 0); });
         return H.length === 1 ? H[0] : null;
       }
+      function lvNeed(g) { return g.k === 'm' ? 'needs the win' : g.line > 0 && g.line < 1 ? 'needs a win or tie' : 'needs ' + (g.line > 0 ? 'to lose by under ' + g.line : 'to win by over ' + -g.line); }
       // One leg against its game -> { p: chance 0-1, fill, mark, now, word, col }
       function lvScore(leg, g, side, pl, price) {
         var ev = g.ev, G = LV_LG[ev.lg], f = lvDone(ev, ev.lg), end = ev.state === 'post', left = 1 - f, L = leg.line, o = { ev: ev, leg: leg }, p, cur, over = leg.over;
@@ -1170,10 +1171,9 @@
         } else {
           var m = ev[side].score - ev[side === 'home' ? 'away' : 'home'].score, sdm = G[4], base = leg.k === 's' ? -L : isNum(price) ? sdm * lvZ(Math.max(0.05, Math.min(0.95, price < 0 ? -price / (100 - price) : 100 / (Number(price) + 100)))) : 0, cov = m + L;
           p = lvPhi((m + left * base + L) / Math.max(sdm * Math.sqrt(left), 0.01)); if (end) { o.over = true; o.res = cov > 0 ? 'W' : cov < 0 ? 'L' : 'P'; }
-          o.fill = Math.max(0.03, Math.min(1, 0.5 + cov / (4 * sdm))); o.mark = 0.5; o.now = m > 0 ? 'Up ' + m : m < 0 ? 'Down ' + -m : 'Tied'; o.at = leg.k === 's' ? 'needs ' + (L > 0 ? 'to lose by under ' + L : 'to win by over ' + -L) : 'needs the win';
-          if (leg.k === 's' && L > 0 && L < 1) o.at = 'needs a win or tie';
+          o.fill = Math.max(0.03, Math.min(1, 0.5 + cov / (4 * sdm))); o.mark = 0.5; o.now = m > 0 ? 'Up ' + m : m < 0 ? 'Down ' + -m : 'Tied'; o.at = lvNeed(leg);
         }
-        o.p = p; if (o.over) { o.col = o.res === 'W' ? 'w' : o.res === 'L' ? 'l' : 'g'; o.word = o.res === 'W' ? (end ? 'Won' : 'Hit') : o.res === 'L' ? (end ? 'Lost' : 'Missed') : 'Push'; } else { o.col = p >= 0.58 ? 'w' : p >= 0.4 ? 'y' : 'l'; o.word = { w: 'On track', y: '50/50', l: 'Behind' }[o.col]; }
+        o.p = p; if (o.over) { o.col = o.res === 'W' ? 'w' : o.res === 'L' ? 'l' : 'g'; o.word = o.res === 'W' ? 'Win' : o.res === 'L' ? 'Lost' : 'Push'; } else { o.col = p >= 0.58 ? 'w' : p >= 0.4 ? 'y' : 'l'; o.word = { w: 'On track', y: '50/50', l: 'Behind' }[o.col]; }
         return o;
       }
       async function lvBet(x) {   // -> [{ txt, r }] for a bet whose game is on (or just ended), null when no game of it has started
@@ -1193,7 +1193,7 @@
         var need = []; spot.forEach(function (s) { (s ? s.many || [s.ev] : []).forEach(function (e) { if (need.indexOf(e) < 0) need.push(e); }); });
         var G = {}; await Promise.all(need.map(async function (e) { if (e.state !== 'pre' || new Date(e.date).getTime() <= now) G[e.id] = await lvGame(e); })); var on = Object.keys(G).filter(function (k) { return G[k].ev.state !== 'pre'; }); if (!on.length) { var pre = need.map(function (e) { return e.date; }).sort()[0]; if (pre) LV.pre[x.key] = pre; return null; }   // its first game's start time, for the list
         return { live: on.some(function (k) { return G[k].ev.state === 'in'; }), at: Math.min.apply(null, on.map(function (k) { return G[k].at; })), legs: ls.map(function (l, i) {
-          var s = spot[i], g = l.leg, o = { txt: l.txt }; if (!g || !s) return o;
+          var s = spot[i], g = l.leg, o = { txt: l.txt, leg: g }; if (!g || !s) return o;
           if (g.k === 'p') { var Gs = (s.many || [s.ev]).map(function (e) { return G[e.id]; }).filter(function (v) { return v && v.ev.state !== 'pre'; }); if (!Gs.length) { o.wait = true; return o; } var w = lvWho(g.who, Gs), tm = !w && g.stat === 'PTS' && lvOnly(g.who, Gs.map(function (v) { return v.ev; })); if (tm) { o.r = lvScore(Object.assign({}, g, { k: 'tt' }), G[tm.ev.id], tm.side); return o; } if (!w) { o.lost = s.many ? '' : 'Not in the box score yet'; return o; } o.r = lvScore(g, w.g, null, w); return o; }
           var V = G[s.ev.id]; if (!V || V.ev.state === 'pre') { o.wait = true; return o; } var lg = V.ev.lg;
           if (g.k === 't') { if (g.line < LV_LG[lg][6] || g.par && !g.who && /football/.test(LV_LG[lg][0])) return o; if (g.who && !/[@-]| vs /.test(g.who)) return o; }   // too small for a game total: it is some player's or team's number, so no guess
@@ -1209,8 +1209,14 @@
       function lvBars(v) {   // the bar tracker for one bet, used in the Open list
         var game = function (ev) { var d = (ev.st.type || {}).shortDetail || (ev.st.type || {}).detail || ''; return esc((ev.away.abbreviation || ev.away.shortDisplayName) + ' ' + ev.away.score + ', ' + (ev.home.abbreviation || ev.home.shortDisplayName) + ' ' + ev.home.score + ' · ' + d); };
         var C = { w: '#3DDC84', y: '#FFC857', l: '#FF6B6B', g: '#9AA4B2' }, sub = 'color:#9AA4B2;font-size:15px;line-height:1.4';
+        var gray = function (l, one) {   // same shape as a live bar, all gray, until the game starts
+          var g = l.leg, num = g && (g.k === 'p' || g.k === 't');
+          return '<div class="lv-wait" style="margin-top:10px">' + (one ? '' : '<div style="font-size:15px;font-weight:600;line-height:1.35;color:#9AA4B2">' + esc(l.txt) + '</div>') +
+            '<div aria-hidden="true" style="position:relative;height:12px;margin:8px 0 6px;border-radius:6px;background:#2F3845">' + (g ? '<div style="position:absolute;left:' + (num ? 80 : 50) + '%;top:-4px;bottom:-4px;width:3px;margin-left:-1px;border-radius:2px;background:#6B7685"></div>' : '') + '</div>' +
+            '<div style="display:flex;justify-content:space-between;gap:12px;' + sub + '"><span>' + (num ? '<b style="font-size:16px">0</b> / ' + esc(g.plus || String(g.line)) : g ? esc(lvNeed(g)) : '') + '</span><b style="flex:none">' + esc(l.word || 'Not started') + '</b></div></div>';
+        };
         var bar = function (l, one) {
-          var r = l.r; if (!r) return '<div style="margin-top:10px">' + (one ? '' : '<div style="font-size:15px;font-weight:600">' + esc(l.txt) + '</div>') + '<div style="' + sub + '">' + (l.wait ? 'Not started' : l.lost || 'No live bar for this one') + '</div></div>'; var c = C[r.col];
+          var r = l.r; if (!r && l.wait) return gray(l, one); if (!r) return '<div style="margin-top:10px">' + (one ? '' : '<div style="font-size:15px;font-weight:600">' + esc(l.txt) + '</div>') + '<div style="' + sub + '">' + (l.lost || 'No live bar for this one') + '</div></div>'; var c = C[r.col];
           return '<div class="lv-leg" data-col="' + r.col + '" style="margin-top:10px">' + (one ? '' : '<div style="font-size:15px;font-weight:600;line-height:1.35">' + esc(l.txt) + '</div>') +
             (r.fill == null ? '' : '<div role="img" aria-label="' + esc(r.now + ', ' + r.at + ', ' + r.word) + '" style="position:relative;height:12px;margin:8px 0 6px;border-radius:6px;background:#2F3845"><div style="position:absolute;left:0;top:0;bottom:0;width:' + (100 * r.fill).toFixed(1) + '%;border-radius:6px;background:' + c + ';transition:width .6s"></div><div style="position:absolute;left:' + 100 * r.mark + '%;top:-4px;bottom:-4px;width:3px;margin-left:-1px;border-radius:2px;background:#E9EDF2"></div></div>') +
             '<div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:1.4"><span><b style="font-size:16px">' + esc(r.now) + '</b>' + (r.at ? ' <span style="color:#9AA4B2">' + esc(r.leg.k === 's' || r.leg.k === 'm' ? '· ' + r.at : '/ ' + r.at) + '</span>' : '') + '</span><b style="flex:none;color:' + c + '">' + r.word + '</b></div><div style="' + sub + '">' + game(r.ev) + '</div></div>';
@@ -1219,37 +1225,40 @@
       }
       function lvDraw() { nuRenderToday(); }
       function lvSettled(x) {   // won or lost already? His upload or the graded pick first; else the live score, as soon as it can't change (an over that is in, an under that is gone, one lost parlay leg)
-        if (x.status !== 'OPEN') return { s: x.status, word: { WIN: 'Won', LOSS: 'Lost', PUSH: x.word || 'Push', VOID: 'Void' }[x.status] };
+        if (x.status !== 'OPEN') return { s: x.status, word: { WIN: 'Win', LOSS: 'Lost', PUSH: x.word || 'Push', VOID: 'Void' }[x.status] };
         var v = LV.on[x.key], R = v ? v.legs.map(function (l) { return l.r || {}; }) : []; if (!R.length) return null; var all = function (w) { return R.every(function (r) { return r.res === w; }); };
-        if (R.some(function (r) { return r.res === 'L'; })) return { s: 'LOSS', word: 'Lost' }; if (all('W')) return { s: 'WIN', word: 'Won' }; if (all('P')) return { s: 'PUSH', word: 'Push' };
+        if (R.some(function (r) { return r.res === 'L'; })) return { s: 'LOSS', word: 'Lost' }; if (all('W')) return { s: 'WIN', word: 'Win' }; if (all('P')) return { s: 'PUSH', word: 'Push' };
         return R.length === 1 && R[0].word === 'Did not play' ? { s: 'VOID', word: 'Did not play' } : null;
       }
       // v10.42.10 (user request, Dec 31): one list, "Open". Live bets first, then won and lost ones, then bets that have not started. Replaces the Live card and the Your bets box.
       function nuRenderToday() {
-        var el = $('nuLive'); if (!el || !state.nuEv) return; var now = Date.now(), sub = 'color:#9AA4B2;font-size:15px;line-height:1.4', today = new Date(now).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+        var el = $('nuLive'); if (!el || !state.nuEv) return; var thr = (state.nuClear || {}).through, now = Date.now(), sub = 'color:#9AA4B2;font-size:15px;line-height:1.4', today = new Date(now).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
         var B = nuDayBets().filter(function (x) { return x.src !== 'night'; }).map(function (x) {
           var v = LV.on[x.key], at = x.start || LV.pre[x.key] || null, d = lvSettled(x), t = at ? new Date(at).getTime() : null;
           return { x: x, v: v, d: d, at: at, t: t == null ? (x.day < today ? 0 : Infinity) : t, g: d ? 2 : v && v.live ? 0 : v || (t != null ? t <= now : x.day < today) ? 1 : 3 };   // 0 live, 1 started without a live score, 2 settled, 3 not started
         }).sort(function (a, b) { return a.g - b.g || (a.t === b.t ? 0 : (a.g === 2 ? -1 : 1) * (a.t < b.t ? -1 : 1)); });
+        B = B.filter(function (o) { return !(o.x.status === 'OPEN' && o.d && thr && o.x.day <= thr); });   // cleared overnight: also a bet whose final score settled it before the graders did
+        var n = function (k) { return B.filter(function (o) { return o.d && o.d.s === k; }).length; }, rec = n('WIN') + '-' + n('LOSS') + (n('PUSH') ? '-' + n('PUSH') : '') + ', ' + B.filter(function (o) { return !o.d; }).length + ' Open';   // the day's record
         var old = B.reduce(function (m, o) { return o.g === 0 ? Math.max(m, now - o.v.at) : m; }, 0);
-        var head = function (x, one) { return '<div style="font-weight:600;font-size:16px;line-height:1.35;overflow-wrap:anywhere">' + (one === false ? LV.on[x.key].legs.length + ' legs' : esc(x.sel)) + (isNum(x.price) ? ' ' + fmtOdds(x.price) : '') + ' · ' + nuMoney(x.stake) + '</div>'; };
+        var head = function (x, legs, gray) { return '<div style="font-weight:600;font-size:16px;line-height:1.35;overflow-wrap:anywhere' + (gray ? ';color:#9AA4B2' : '') + '">' + (legs > 1 ? legs + ' legs' : esc(x.sel)) + (isNum(x.price) ? ' ' + fmtOdds(x.price) : '') + ' · ' + nuMoney(x.stake) + '</div>'; };
         var settled = function (o) {
           var x = o.x, c = { WIN: ['w', '#3DDC84', '61,220,132', 'M5 12.5l4.5 4.5L19 7.5'], LOSS: ['l', '#FF6B6B', '255,107,107', 'M7 7l10 10M17 7L7 17'] }[o.d.s] || ['g', '#9AA4B2', '154,164,178', 'M6 12h12'];
           var ev = function (r) { return r.ev.away.abbreviation + ' ' + r.ev.away.score + ', ' + r.ev.home.abbreviation + ' ' + r.ev.home.score; }, L = o.v ? o.v.legs : [], one = L.length === 1 && L[0].r;
           var info = one ? esc(one.now + (one.at && one.leg.k !== 's' && one.leg.k !== 'm' ? ' / ' + one.at : '') + ' · ' + ev(one)) : L.length ? L.map(function (l) { return esc(l.txt + (l.r ? ': ' + l.r.word : '')); }).join('<br>') : esc(x.game);
           return '<div class="op-row op-done" data-g="2" data-res="' + c[0] + '" style="display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px;border-radius:12px;background:rgba(' + c[2] + ',.13);box-shadow:inset 0 0 0 1px rgba(' + c[2] + ',.4)">' +
             '<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" style="flex:none;border-radius:50%;background:' + c[1] + '"><path d="' + c[3] + '" fill="none" stroke="#0E1116" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-            '<div style="flex:1;min-width:0">' + head(x, L.length > 1 ? false : true) + '<div style="' + sub + ';overflow-wrap:anywhere">' + info + '</div></div>' +
+            '<div style="flex:1;min-width:0">' + head(x, L.length) + '<div style="' + sub + ';overflow-wrap:anywhere">' + info + '</div></div>' +
             '<div style="flex:none;max-width:88px;text-align:right;font-weight:700;font-size:16px;color:' + c[1] + '">' + esc(o.d.word) + (x.status !== 'OPEN' && x.pnl ? '<div style="font-size:15px;font-weight:600">' + (x.pnl < 0 ? '−' : '+') + '$' + Math.abs(x.pnl).toFixed(2) + '</div>' : '') + '</div></div>';
         };
         var row = function (o, i) {
           if (o.g === 2) return settled(o); var x = o.x, v = o.v, ed = x.own && !x.real && NU_TAB[x.src], first = !i || B[i - 1].g === 2;
+          // not started, or no score to follow: the same bars in gray
+          var w = v ? null : { legs: lvLegs(x).map(function (l) { return { txt: l.txt, leg: l.leg, wait: true, word: o.g === 3 && o.at ? 'Not started' : 'No live score' }; }) }, D = v || w;
           var when = o.g === 3 ? (o.at ? (o.t <= now ? 'About to start' : 'Starts ' + etTime(o.at) + ' ET') : 'Waiting for the result') : 'Started, waiting for the result';
-          return '<div class="op-row" data-g="' + o.g + '" style="padding:12px 0' + (first ? '' : ';border-top:1px solid #2F3845') + '"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div style="flex:1;min-width:0">' + head(x, !v || v.legs.length === 1) +
-            (v ? '' : '<div style="' + sub + '">' + esc(x.game) + (x.game ? '<br>' : '') + esc([when, nuBookName(x.book)].filter(Boolean).join(' · ')) + '</div>') + '</div>' +
-            (ed ? '<button type="button" data-today-edit="' + esc(x.key) + '" aria-label="Edit ' + esc(x.sel) + '" style="flex:none;min-width:48px;min-height:44px;margin:-10px 0;border:0;background:none;color:#8AB4F8;font:600 15px Inter,sans-serif;text-align:right;padding:0">Edit</button>' : '') + '</div>' + (v ? lvBars(v) : '') + '</div>';
+          return '<div class="op-row" data-g="' + o.g + '" style="padding:12px 0' + (first ? '' : ';border-top:1px solid #2F3845') + '"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div style="flex:1;min-width:0">' + head(x, D.legs.length, !v) + '</div>' +
+            (ed ? '<button type="button" data-today-edit="' + esc(x.key) + '" aria-label="Edit ' + esc(x.sel) + '" style="flex:none;min-width:48px;min-height:44px;margin:-10px 0;border:0;background:none;color:#8AB4F8;font:600 15px Inter,sans-serif;text-align:right;padding:0">Edit</button>' : '') + '</div>' + lvBars(D) + (v ? '' : '<div style="' + sub + '">' + esc([x.game, when].filter(Boolean).join(' · ')) + '</div>') + '</div>';
         };
-        nuHTML(el, !B.length ? '' : '<div class="nu-card" id="nuOpenBox" style="margin:0 0 12px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px"><b>Open</b><span style="' + sub + '">' + (old > 90000 ? 'Scores are ' + Math.round(old / 60000 + 0.3) + ' min old' : '') + '</span></div>' + B.map(row).join('') + '</div>');
+        nuHTML(el, !B.length ? '' : '<div class="nu-card" id="nuOpenBox" style="margin:0 0 12px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px"><span><b>Open</b> <span id="nuDayRec" style="margin-left:6px;font-weight:600;color:#9AA4B2">' + rec + '</span></span><span style="' + sub + '">' + (old > 90000 ? 'Scores are ' + Math.round(old / 60000 + 0.3) + ' min old' : '') + '</span></div>' + B.map(row).join('') + '</div>');
       }
       function nuOwnHtml() {   // Results: bets where you entered your own number
         var B = nuMyBets().filter(function (x) { return x.own && !x.late; }), G = B.filter(function (x) { return x.status === 'WIN' || x.status === 'LOSS'; }), rec = function (L) { var n = L.reduce(function (a, x) { return a + (x.pnl || 0); }, 0); return '<b>' + L.filter(function (x) { return x.status === 'WIN'; }).length + '–' + L.filter(function (x) { return x.status === 'LOSS'; }).length + '</b> ' + (n < 0 ? '−' : '+') + '$' + Math.abs(n).toFixed(2); };
@@ -1535,7 +1544,7 @@
           if (x.status === 'PUSH' || x.status === 'VOID') return '<span class="nu-tag" style="background:#232A35;color:#E9EDF2">' + x.status + '</span>';
           return '<span class="nu-tag" style="background:#232A35;color:#AEB6C2">STARTED</span>';
         };
-        var td = $('nuTestDetails'); if (td) nuTestOpen = td.open;
+        var td = $('nuTestDetails'); if (td) nuTestOpen = td.open; var od = $('nuOther'); if (od) nuOtherOpen = od.open;
         var stakeTxt = function (u) { u = nuStakeU(u); return Math.abs(u - 0.5) < 1e-9 ? '½u' : (Math.round(u * 100) / 100) + 'u'; };
         var card = function (x, i, list) {
           if (x.tier === 'Test') return '<article class="nu-card" style="opacity:.6"><div class="nu-meta"><span>' + esc(x.league + (x.when ? ' · ' + x.when : '')) + '</span>' + (x.started ? resTag(x) : '<span class="nu-tag" style="background:#232A35;color:#AEB6C2">TEST ONLY</span>') + '</div>' +
@@ -1575,9 +1584,9 @@
         var nPl = nuList.filter(function (x) { return !x.started && (CKs[x.key] || {}).placed_at; }).length + other.filter(function (x) { return x.placed; }).length, nSt = nuList.filter(function (x) { return x.started; }).length, draw = function (L) { return L.map(function (x) { return x.h(); }).join(''); };
         $('nuCount').textContent = need.length + ' to bet' + (nPl ? ' · ' + nPl + ' placed' : '') + (nSt ? ' · ' + nSt + ' started' : '');
         nuHTML($('nuPicks'), (need.length ? draw(need) : '<div class="nu-empty">' + (!state.nuEv ? 'Loading your bets…' : 'Nothing to bet right now.<br>You\'ll get an app alert when a bet qualifies. The scanner runs 7:15 AM to midnight ET; most bets show up in the morning.') + '</div>'));
-        nuHTML($('nuRest'), (rest.length ? '<div class="nu-h">Already placed, skipped, too old or started</div>' + draw(rest) : '') +
+        nuHTML($('nuRest'), (rest.length ? '<details id="nuOther"' + (nuOtherOpen ? ' open' : '') + '><summary class="nu-sub" style="cursor:pointer;min-height:44px;display:list-item;padding:10px 0">Other bets (' + rest.length + ') · placed, skipped, too old or started</summary><div style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:8px">' + draw(rest) + '</div></details>' : '') +
           (nuList.length ? '<div class="nu-fine">Full bets: both pricing methods agree. ½ bets rest on one method or a special rule. Real edge is about 2-3%, less than shown. Check the price in the sportsbook before betting.</div>' : '') +
-          (testList.length ? '<details id="nuTestDetails" style="margin-top:14px"' + (nuTestOpen ? ' open' : '') + '><summary class="nu-sub" style="cursor:pointer;padding:6px 0">Logged for the test only (' + testList.length + ') · don\'t bet these</summary><div style="display:grid;gap:10px;margin-top:8px">' +
+          (testList.length ? '<details id="nuTestDetails" style="margin-top:14px"' + (nuTestOpen ? ' open' : '') + '><summary class="nu-sub" style="cursor:pointer;padding:6px 0">Logged for the test only (' + testList.length + ') · don\'t bet these</summary><div style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:8px">' +
             testList.map(function (x, i) { try { return card(x, i, 'test'); } catch (e) { return ''; } }).join('') + '</div></details>' : ''));
         try { nuSheetRefresh(); nuNotice(); } catch (e) { console.log('nu notice', e); }
         try { if (nuShown('nuVResults')) nuRenderResults(); } catch (e) { console.log('nu results', e); }   // v10.18: hidden tabs are drawn when opened
@@ -2602,7 +2611,7 @@
         var openFrom = function (e) { var b = e.target.closest('[data-nu-open]'); if (!b) return; var v = b.getAttribute('data-nu-open').split(':'); var x = nuList[Number(v[1])]; if (x) nuOpenSheet(x); };
         var nuBoth = function (ev, f, cap) { [$('nuPicks'), $('nuRest')].forEach(function (el) { el.addEventListener(ev, f, cap); }); };   // bets to make, and the ones already handled
         nuBoth('click', function (e) { openFrom(e); });
-        nuBoth('toggle', function (e) { if (e.target && e.target.id === 'nuTestDetails') nuTestOpen = e.target.open; }, true);
+        nuBoth('toggle', function (e) { if (e.target && e.target.id === 'nuTestDetails') nuTestOpen = e.target.open; if (e.target && e.target.id === 'nuOther') nuOtherOpen = e.target.open; }, true);
         nuBoth('change', function (e) { var c = e.target.closest('[data-nu-check]'); if (!c) return; nuSetCheck(c.getAttribute('data-nu-key'), c.getAttribute('data-nu-check'), c.checked); nuRenderSafe(); });
         nuBoth('change', function (e) {   // totals and boosts drawn on Picks
           var c = e.target.closest('[data-morning-check],[data-bonus-check]'); if (!c) return; var k = c.hasAttribute('data-morning-check') ? 'morning' : 'bonus';

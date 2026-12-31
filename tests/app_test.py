@@ -24,6 +24,7 @@ class App:
         s.c=s.b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='allow'); s.mode=mode; s.puts=[]; s.fp=fp; s.err=[]; s.files={}
         s.c.route(re.compile(r'https://(api\.github\.com|raw\.githubusercontent\.com)/.*'),s.gh); s.c.route(re.compile(r'https://fonts\..*'),lambda r:r.abort())
         s.c.add_init_script("if(!localStorage.getItem('cbb_keys_v1')){localStorage.setItem('cbb_keys_v1',JSON.stringify({githubPat:%s}));%s}"%(json.dumps(token),ls or ''))
+        s.c.add_init_script("new MutationObserver(()=>{const d=document.getElementById('nuOther');if(d&&!d.open&&!window.keepShut)d.open=true}).observe(document,{childList:true,subtree:true})")   # 'Other bets' starts closed; opened here so its cards can be clicked
         s.p=s.c.new_page(); s.p.on('pageerror',lambda e:s.err.append(str(e)))
     def body(s,path):
         if path in s.files: return s.files[path]
@@ -72,14 +73,15 @@ def quiet():   # made-up boosts (one open, one used) and no real totals or goali
 with sync_playwright() as pw:
     print('--- normal'); a=App(pw,fp=fpdata()); a.files=quiet(); a.go(); t=a.txt('#nuPicks'); a.p.screenshot(path='/tmp/t/picks.png',full_page=False)
     check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.42.10')
-    cards=a.p.eval_on_selector_all(':is(#nuPicks,#nuRest) > article','e=>e.map(x=>x.innerText)')
+    cards=a.p.eval_on_selector_all(':is(#nuPicks,#nuOther > div) > article','e=>e.map(x=>x.innerText)')
     c=lambda n: next((x for x in cards if f'Over {140+n}.5' in x),'')
     check('fresh 2.6% college bet is not called moved','moved' not in c(1),c(1)); check('break-even shown','Break-even price: -113' in c(1),c(1))
     check('moved bet says skip','Skip it' in c(2),c(2)); check('started bet has no make-bet button','Make ' not in c(3),c(3)); check('old signal warned','ago. Fewer than half' in c(5),c(5)); check('skip-text bet shows skip','Skip it' in c(6),c(6))
     check('undelivered alert banner','did not reach your phone' in a.txt('#nuNote'),a.txt('#nuNote')); check('count',a.txt('#nuCount').startswith('5 to bet'),a.txt('#nuCount'))
     y=a.p.evaluate("document.querySelector('#nuPicks article').getBoundingClientRect().top"); check('first bet is visible without scrolling',y<420,y)
+    check('Other bets open: page still fits the phone',a.p.locator('#nuOther[open]').count()==1 and a.p.evaluate('document.documentElement.scrollWidth')<=391,a.p.evaluate('document.documentElement.scrollWidth'))
     # sheet
-    a.p.locator(':is(#nuPicks,#nuRest) > article',has_text='Over 142.5').locator('[data-nu-open]').click(); a.p.wait_for_timeout(300); check('sheet shows skip warning','Skip it' in a.txt('#nuSheet'),a.txt('#nuSheet')); a.p.keyboard.press('Escape'); check('escape closes sheet',not a.p.evaluate("document.body.classList.contains('nu-open')"))
+    a.p.locator(':is(#nuPicks,#nuOther > div) > article',has_text='Over 142.5').locator('[data-nu-open]').click(); a.p.wait_for_timeout(300); check('sheet shows skip warning','Skip it' in a.txt('#nuSheet'),a.txt('#nuSheet')); a.p.keyboard.press('Escape'); check('escape closes sheet',not a.p.evaluate("document.body.classList.contains('nu-open')"))
     # exclusive ticks
     k='ev|NCAAB_test1_t_over'; box=lambda f:a.p.locator(f'[data-nu-check="{f}"][data-nu-key="{k}"]')
     box('placed_at').check(); a.p.wait_for_timeout(200); box('missing_at').check(); a.p.wait_for_timeout(300); st=a.p.evaluate("JSON.parse(localStorage.nu_checks)['%s']"%k); check('placed and missing never both',bool(st['missing_at']) and not st['placed_at'],st)

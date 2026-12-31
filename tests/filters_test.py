@@ -27,7 +27,7 @@ with sync_playwright() as pw:
     t=a.txt('#nuPicks'); rows=a.p.evaluate("[...document.querySelectorAll('#nuTestDetails article')].map(x=>x.innerText)") or []
     why=lambda n:next((r for r in rows if f'Pick{n} ' in r),'(missing) '+t[:900])
     for n,w in((1,'Waiting for a live check'),(2,"Pinnacle's edge is too small"),(3,"other books don't show enough edge"),(4,'has not priced this line'),(5,'College spreads are paper-only'),(6,'College moneylines are paper-only'),(7,"Pinnacle's edge is too small"),(8,'Waiting for a live check'),(9,'Line moved against it'),(10,"other books don't show enough edge")): check(f'test-only reason {n}: {w}',w in why(n),why(n))
-    card=lambda n:next((x for x in a.p.eval_on_selector_all(':is(#nuPicks,#nuRest) > article','e=>e.map(x=>x.innerText)') if f'Pick{n} ' in x),'')
+    card=lambda n:next((x for x in a.p.eval_on_selector_all(':is(#nuPicks,#nuOther > div) > article','e=>e.map(x=>x.innerText)') if f'Pick{n} ' in x),'')
     check('Pinnacle at another line does not say skip',card(11) and 'Skip it.' not in card(11),card(11)); check('edge uses the price you were sent to',card(12) and 'Skip it.' not in card(12) and 'moved' not in card(12),card(12)); check('voided copy does not hide a live bet',card(13)!='')
     y=a.txt('#nuLive'); check('open uploads count as open',all(a.p.locator('#nuLive .op-row',has_text=n).get_attribute('data-g')=='3' for n in('Parlay open','Cash open')) and a.p.locator('#nuLive [data-res="w"]').count()==2,y)
     check('ticked paper prop gets its result',a.p.locator('#nuLive .op-row',has_text='Paper Guy').get_attribute('data-res')=='w',y); check('to-bet props match the Props tab','Fresh Guy' in t and 'No Gap' not in t and 'Both Sides Under' not in t,t[:900])

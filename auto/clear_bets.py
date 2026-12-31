@@ -1,5 +1,5 @@
-# Clears yesterday's finished bets off the "Your bets" card (user request, Dec 23 2026). Run by the nightly research: daily_status.py calls it.
-# Writes your_bets.json only: bets dated up to "through" leave the card. Bets with no result yet are listed in "keep" and stay until the run after they settle. No record is changed. Use: python3 auto/clear_bets.py [push]
+# Clears yesterday's finished bets off the "Open" list on Picks (user request, Dec 23 2026). Run by the nightly research: daily_status.py calls it.
+# Writes your_bets.json only: bets dated up to "through" leave the list. Bets with no result yet are listed in "keep" and stay until the run after they settle. No record is changed. Use: python3 auto/clear_bets.py [push]
 import json,re,sys,subprocess,datetime as dt
 from zoneinfo import ZoneInfo
 L=lambda f,d:(json.load(open(f)) if __import__('os').path.exists(f) else d)
@@ -30,7 +30,7 @@ def build(now,real,checks,ledgers):
     done=lambda k:k in bd or any(p.get('status') in('WIN','LOSS','PUSH','VOID') for p in ledgers(k))
     for k,c in checks.items():
         if c.get('placed_at') and c['placed_at'][:10]>=old and not done(k): keep.append(k)
-    return dict(note='The Your bets card hides finished bets dated up to "through". "keep" had no result yet at that time.',through=through,keep=keep,cleared_at=now.strftime('%Y-%m-%dT%H:%M:%SZ'))
+    return dict(note='The Open list on Picks hides finished bets dated up to "through". "keep" had no result yet at that time.',through=through,keep=keep,cleared_at=now.strftime('%Y-%m-%dT%H:%M:%SZ'))
 def ledgers(k):
     s,i=k.split('|',1)
     if s=='ev': return [p for f in('ev_ledger.json','ev_pin_ledger.json','live_tests_ledger.json') for p in L(f,{}).get('picks',[]) if str(p.get('pick_id'))==i or str(p.get('pick_id','')).replace('evp_','',1).replace('ev_','',1)==i]
