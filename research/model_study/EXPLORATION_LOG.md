@@ -1049,3 +1049,9 @@ LATE1 RESULT (late_props.py; 229 saved versions of the list, 42 late bets): his 
   L3, replay, looks under 2 h, 752 props: questionable 20+ minute teammate 157-156 (-0.3%), none 230-209 (+3.8%): same direction, difference inside the noise. Our Overs when that teammate PLAYED: 40-52, -12.7% [-29,+5], value -2.5% [-3.5,-1.5]; when he sat 41-39. Unders when he played 36-26. In his own 12 holds the losses were mostly Unders (1-6), so the two do not match in detail.
   Passed only late or earlier too: no difference. Price moved 2+ points against us since the first look: 124-133 (-4.5%) against 260-231 for the rest.
   Tally ~322.
+
+### TE1 "DO COLLEGE TOTALS NEED A 4% EDGE?" (Dec 31, 2026). Written BEFORE pulling or computing. The rule went live today from 41 alerts, on the rows that suggested it; this is its first outside test.
+Fresh data: Odds API history, men's college totals, about 37 days of Jan 4 - Mar 8, 2026 never pulled before, looks at 10:00, 13:00, 16:00, 18:30 and 20:30 ET (leftover December credits, his OK). Older pulls (80 days with totals) are the second sample.
+Bet: at each look, the best DraftKings, FanDuel or Fanatics total with a value of 2.5%+ against Pinnacle's no-vig price at the same look (0.026 a point, lines within 2 points) and 1%+ against the median of 3+ other US books; first look per game and side, 10+ min before tip.
+Judge: value at the last look before tip (Pinnacle), by-game 90% interval; results as description. Groups: 2.5-4% and 4%+.
+KEEP 4% if, on the fresh days, the 4%+ group is above the 2.5-4% group and 4%+ is above 0. GO BACK to 2.5% if the 2.5-4% group is above 0 with its interval above 0. Anything else = keep and say it is open. Also shown: by book, 6%+. 1 look.

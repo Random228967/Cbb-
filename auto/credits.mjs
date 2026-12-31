@@ -6,7 +6,12 @@ export async function balance() {   // -> credits left, or null when the read fa
 }
 // Credit limits. User yes, Dec 27 2026: 2,500 instead of 3,000 through Dec 31 (the balance starts over on Jan 1), back to 3,000 by itself after that.
 // BET_FLOOR = scanner and Totals live checks. PROP_FLOOR = props and boosts: 2,600 until Dec 31, when he said yes to 2,300 for that day (props were stuck at 2,597 and the balance starts over at 7 PM ET). Paper tests keep their own 3,000.
-export const floors = (now = Date.now()) => now < Date.UTC(2027, 0, 1) ? { bet: 2500, prop: 2300 } : { bet: 3000, prop: 3000 };
+// Dec 31 2026, 3:35 PM ET (user: "No reason to be left with credits right?"): what is left at the reset is lost, so bets may use nearly all of it. Lasts until 7 AM ET Jan 1, in case the reset comes later than 7 PM ET (the provider gives no hour).
+export const LAST_CALL = [Date.UTC(2026, 11, 31, 20, 30), Date.UTC(2027, 0, 1, 12)];
+export const lastCall = (now = Date.now()) => now >= LAST_CALL[0] && now < LAST_CALL[1];
+export const floors = (now = Date.now()) => lastCall(now) ? { bet: 50, prop: 150 } : now < Date.UTC(2027, 0, 1) ? { bet: 2500, prop: 2300 } : { bet: 3000, prop: 3000 };
+// Daily props caps for the rest of Dec 31 (ET day): the normal ones were almost used up by 3 PM.
+export const lastCallCap = (cap, high, now = Date.now()) => (now >= LAST_CALL[0] && now < Date.UTC(2027, 0, 1, 5) ? Math.max(cap, high) : cap);
 export const { bet: BET_FLOOR, prop: PROP_FLOOR } = floors();
 // Dec 28 2026 (user: "miss as few bets as possible due to reduced credits"): until the Jan 1 reset, props spend only on scans that can become a bet.
 export const lean = (now = Date.now()) => now < Date.UTC(2027, 0, 1);

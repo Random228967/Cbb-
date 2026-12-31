@@ -10,7 +10,7 @@
 import { ODDS_API_KEY, oddsOff } from './odds_switch.mjs';
 import fs from 'node:fs';
 import { propsFull, fpPaper } from './bet_rules.mjs';
-import { PROP_FLOOR, nflPropCap, paidCloseCap, propsMoreOk } from './credits.mjs';
+import { PROP_FLOOR, nflPropCap, paidCloseCap, propsMoreOk, lastCallCap } from './credits.mjs';
 import { pinProps, pinCheck } from './pin_props.mjs';   // Dec 21: Pinnacle's own props as a price check (information only)
 import { split as injSplit, nickKey, tipSoon, SETTLE_MIN, lateClear } from './prop_injury.mjs';   // Dec 25 (user yes): narrower injury hold
 import { tipScan } from './tip_scan.mjs';   // Dec 25 (user yes): full re-scan about an hour before tip
@@ -25,7 +25,7 @@ const MINE = ['draftkings', 'fanduel', 'fanatics'];
 const BNAME = { draftkings: 'DraftKings', fanduel: 'FanDuel', fanatics: 'Fanatics', betmgm: 'BetMGM', williamhill_us: 'Caesars', betrivers: 'BetRivers', espnbet: 'ESPN Bet' };
 // market -> [FantasyPros field, ESPN box label, variance factor (stat variance ~ k x mean)]
 const MK = { player_points: ['points', 'PTS', 2.2], player_rebounds: ['rebounds', 'REB', 1.3], player_assists: ['assists', 'AST', 1.4], player_threes: ['three_points_made', '3PT', 1.3] };
-const LOG_EDGE = 0.10, LOG_GAP = 0.20, LOG_MIN = 20, LOG_PER_DAY = 15, DAY_CAP = Number(env.FP_DAY_CAP || 64), BASE_CAP = 35, FLOOR = PROP_FLOOR;   // Dec 23 (user: "increase the limit to not miss games"): 35 -> 64 = 16 games, a full night. See moreOk
+const LOG_EDGE = 0.10, LOG_GAP = 0.20, LOG_MIN = 20, LOG_PER_DAY = 15, DAY_CAP = lastCallCap(Number(env.FP_DAY_CAP || 64), 160), BASE_CAP = 35, FLOOR = PROP_FLOOR;   // Dec 23 (user: "increase the limit to not miss games"): 35 -> 64 = 16 games, a full night. See moreOk
 // Games past the old 35-credit cap are bought only while the balance leaves 40 credits a day for the live bet checks until the reset on the 1st.
 const daysToReset = () => { const d = new Date(), n = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); return Math.max(1, Math.ceil((n - d) / 864e5)); }, moreOk = (used, left) => propsMoreOk({ used, left, base: BASE_CAP, floor: FLOOR, days: daysToReset() });   // Dec 28: no double reserve until Jan 1
 // NFL: position -> prop market; market -> [ESPN box group, ESPN label]
@@ -141,10 +141,10 @@ const isBBrow = (r) => r.line > MIN_LINE && r.mine && r.mine.edge >= BB_EDGE && 
     const earlyDone = (early[day] ||= []);
     // Dec 16: carried-over bet-button rows were priced once and never re-checked. Re-price them (only their markets, own credit cap) every scan so
     // lines that moved are updated and a prop that is no longer a bet loses its Bet button / PLAY NOW flag.
-    const REF_CAP = Number(env.FP_REFRESH_CAP || 24); led.credits_ref = led.credits_ref || {}; led.credits_ref[day] = led.credits_ref[day] || 0; led.fp_refreshed = led.fp_refreshed || {};
+    const REF_CAP = lastCallCap(Number(env.FP_REFRESH_CAP || 24), 120); led.credits_ref = led.credits_ref || {}; led.credits_ref[day] = led.credits_ref[day] || 0; led.fp_refreshed = led.fp_refreshed || {};
     for (const d of Object.keys(led.credits_ref)) if (d < day) delete led.credits_ref[d];
     // Dec 18: from 5 PM ET, games with 'wait' rows can be re-priced from their own allowance even when the other caps are used up
-    const LATE_CAP = Number(env.FP_LATE_CAP || 20); led.credits_late = led.credits_late || {}; for (const d of Object.keys(led.credits_late)) if (d < day) delete led.credits_late[d]; led.credits_late[day] ||= 0;
+    const LATE_CAP = lastCallCap(Number(env.FP_LATE_CAP || 20), 80); led.credits_late = led.credits_late || {}; for (const d of Object.keys(led.credits_late)) if (d < day) delete led.credits_late[d]; led.credits_late[day] ||= 0;
     const etMinOf = (t) => { const [h, m] = new Date(t).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', hour: '2-digit', minute: '2-digit' }).split(':').map(Number); return h * 60 + m; };
     const waitGames = new Set(prior.filter((r) => r.bet_state === 'wait' || r.bet_state === 'now').map((r) => r.event_id));
     led.fp_tip = led.fp_tip || {}; for (const d of Object.keys(led.fp_tip)) if (d < day) delete led.fp_tip[d]; const tipDone = (led.fp_tip[day] ||= []);
