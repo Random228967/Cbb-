@@ -64,14 +64,19 @@ def fpdata():
     def mk(n,**k):
         r=copy.deepcopy(base); r.update(dict(player=n,event_id='E'+n[:2],mk='player_points',stat='points',side='Over',line=14.5,proj=22,gap=.5,minutes=32,n_books=6,p_model=.8,p_market=.56,edge=.5,commence_time=iso(300),bet_state='now',play_now=True,stake='$20',priced_at=iso(-10),bet_now_at=iso(-10),mine=dict(book='draftkings',name='DraftKings',price=-110,edge=.5,link='https://sportsbook.draftkings.com/?outcomes=1'),best=dict(book='betmgm',name='BetMGM',price=-105),books3={'draftkings':{'price':-110,'link':'https://sportsbook.draftkings.com/?outcomes=1'},'fanduel':{'price':-118,'link':'https://sportsbook.fanduel.com/addToBetslip?marketId=1&selectionId=2'}},pin=None)); r.pop('wait_reason',None); r.pop('checked_live',None); r.update(k); return r
     d['rows']=[mk('Fresh Guy',p_market=.53,pin=dict(line=14.5,over=102,under=-136,fair=.462,ev=-.118)),mk('Stale Guy',priced_at=iso(-200)),mk('Started Guy',commence_time=iso(-15)),mk('Losing Guy',p_market=.49),mk('Edge Guy',p_market=.505),mk('Waiting Guy',bet_state='wait',play_now=False,wait_reason='X questionable')]; d['generated_at']=iso(-5); d['alert_error']=None; return d
+def quiet():   # made-up boosts (one open, one used) and no real totals or goalie bets, so the day's real bets can't change the 'to bet' count
+    et=dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))); day=lambda n:(et+dt.timedelta(days=n)).strftime('%Y-%m-%d')
+    tok=lambda i,st:dict(id=f'q{i}',order=i,type='single',status=st,stake='$5',title=f'Made-up boost {i}',game='A @ B',rule='r',legs=[dict(text='Leg',price='-110')],est_odds='+100',win='50%',why='w',steps=[])
+    f={n:json.dumps({'picks':[]}) for n in('morning_ledger.json','night_ledger.json','early_ledger.json','live_tests_ledger.json')}
+    f['bonus_today.json']=json.dumps(dict(day=day(-1),until=day(1),note='',footer='',tokens=[tok(1,'open'),tok(2,'used')])); return f
 with sync_playwright() as pw:
-    print('--- normal'); a=App(pw,fp=fpdata()).go(); t=a.txt('#nuPicks'); a.p.screenshot(path='/tmp/t/picks.png',full_page=False)
+    print('--- normal'); a=App(pw,fp=fpdata()); a.files=quiet(); a.go(); t=a.txt('#nuPicks'); a.p.screenshot(path='/tmp/t/picks.png',full_page=False)
     check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.42.3')
     cards=a.p.eval_on_selector_all(':is(#nuPicks,#nuRest) > article','e=>e.map(x=>x.innerText)')
     c=lambda n: next((x for x in cards if f'Over {140+n}.5' in x),'')
     check('fresh 2.6% college bet is not called moved','moved' not in c(1),c(1)); check('break-even shown','Break-even price: -113' in c(1),c(1))
     check('moved bet says skip','Skip it' in c(2),c(2)); check('started bet has no make-bet button','Make ' not in c(3),c(3)); check('old signal warned','ago. Fewer than half' in c(5),c(5)); check('skip-text bet shows skip','Skip it' in c(6),c(6))
-    check('undelivered alert banner','did not reach your phone' in a.txt('#nuNote'),a.txt('#nuNote')); check('count',a.txt('#nuCount').startswith('4 to bet'),a.txt('#nuCount'))
+    check('undelivered alert banner','did not reach your phone' in a.txt('#nuNote'),a.txt('#nuNote')); check('count',a.txt('#nuCount').startswith('5 to bet'),a.txt('#nuCount'))
     y=a.p.evaluate("document.querySelector('#nuPicks article').getBoundingClientRect().top"); check('first bet is visible without scrolling',y<420,y)
     # sheet
     a.p.locator(':is(#nuPicks,#nuRest) > article',has_text='Over 142.5').locator('[data-nu-open]').click(); a.p.wait_for_timeout(300); check('sheet shows skip warning','Skip it' in a.txt('#nuSheet'),a.txt('#nuSheet')); a.p.keyboard.press('Escape'); check('escape closes sheet',not a.p.evaluate("document.body.classList.contains('nu-open')"))
