@@ -23,7 +23,7 @@ jobs:
         with: { node-version: 22 }
       - name: Pull
         env: { ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}', SPORT: '${{ inputs.sport }}', DATES: '${{ inputs.dates }}', TIMES: '${{ inputs.times }}', FLOOR: '${{ inputs.floor }}', MARKETS: '${{ inputs.markets }}', OUT: '${{ github.workspace }}/out' }
-        run: mkdir -p out && node app/auto/hist_pull.mjs
+        run: mkdir -p out && cd app && node auto/hist_pull.mjs   # Dec 31: from app/, so the credits switch in auto/notify.json is found
       - name: Commit to odds-data
         run: |
           for i in 1 2 3 4 5 6; do
