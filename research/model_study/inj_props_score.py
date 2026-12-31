@@ -42,7 +42,7 @@ for (fx, tm, t), es in sorted(grp.items()):
                 now = cons(B, k, b); vis = (1 - Phi((B[b][0] - (now if now is not None else B[b][0])) / sd(B[b][0], k))) * B[b][1]
                 if best is None or vis > best[0]: best = (vis, p * B[b][1] - 1, B[b][0], B[b][1], b)
             if best: r['off'][o] = best[1:]
-        b = box.get(d, {}).get(n); r['res'] = b[{'P': 4, 'R': 5, 'A': 6, 'T': 7}[s]] if b and len(b) > 7 else None
+        b = box.get(d, {}).get(n); r['res'] = b[{'P': 3, 'R': 4, 'A': 5, 'T': 6}[s]] if b and len(b) > 7 else None
         R.append(r)
 print('games', len(F), 'events used', len({r['ev'] for r in R}), 'props', len(R), 'sample box row', next(iter(next(iter(box.values())).values())))
 def show(lab, rows, o):
