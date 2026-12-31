@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.41.4">
+<html lang="en" data-build="v10.42.0">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -439,7 +439,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.41.4';
+      var BUILD_VERSION = 'v10.42.0';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -2343,15 +2343,27 @@
             '<a class="nu-big" style="margin-top:8px;min-height:44px;height:auto;padding:8px;font-size:15px" href="' + esc(safeHref(url)) + '" target="_blank" rel="noopener noreferrer">Open ' + esc(nuBookName(k)) + '</a></div>';
         };
         var live = function (v) { return (v || []).filter(function (x) { return new Date(x.start).getTime() > now + 5 * 60e3; }); };
+        // Dec 31: three-leg slips for parlay boosts (auto/boost_board.mjs parlays). Different games only; the price must be checked on the slip.
+        var slip = function (b, k) {
+          var P = b.parlays || {}, one = function (x, name) {
+            if (!x || !x.legs || x.legs.some(function (l) { return new Date(l.start).getTime() < now + 5 * 60e3; })) return '';
+            return '<div style="border-top:1px solid #232A35;padding:10px 0"><div style="display:flex;justify-content:space-between;gap:10px;font-size:17px;font-weight:600"><span>' + name + '</span><span style="white-space:nowrap">' + fmtOdds(x.price) + '</span></div>' +
+              x.legs.map(function (l) { return '<div style="font-size:15px;margin-top:6px"><b>' + esc(l.pick) + '</b> ' + fmtOdds(l.price) + '<div style="' + sub + '">' + esc(l.game) + ' · ' + esc(new Date(l.start).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' })) + ' ET</div></div>'; }).join('') +
+              '<div style="font-size:15px;margin-top:6px">Wins about ' + Math.round(100 * x.p) + '% · before the boost the slip must pay ' + fmtOdds(x.min_price) + ' or better<br><span style="color:#3DDC84">Edge: ' + (x.ev30 >= 0 ? '+' : '') + Math.round(100 * x.ev30) + '% with a 30% boost, ' + (x.ev50 >= 0 ? '+' : '') + Math.round(100 * x.ev50) + '% with 50%</span></div>' +
+              '<a class="nu-big" style="margin-top:8px;min-height:44px;height:auto;padding:8px;font-size:15px" href="' + esc(safeHref(NU_HOME[k])) + '" target="_blank" rel="noopener noreferrer">Open ' + esc(nuBookName(k)) + '</a></div>';
+          }, h = one(P.safer, 'Wins more often') + one(P.bigger, 'Pays more');
+          return h ? '<div style="font-weight:600;margin:12px 0 4px">Boost needs a 3-leg parlay</div>' + h : '';
+        };
         var books = ['draftkings', 'fanduel', 'fanatics'].map(function (k) {
           var b = d.books[k] || {}, g = live(b.games).concat(live(b.any)), p = live(b.props);
           return '<details style="margin-top:8px;border:1px solid #232A35;border-radius:14px;padding:10px 12px"><summary style="cursor:pointer;font-weight:700;font-size:17px;padding:4px 0">' + esc(nuBookName(k)) + ' · ' + (g.length + p.length) + '</summary>' +
             (g.length ? '<div style="font-weight:600;margin:8px 0 4px">Boost works on game bets</div>' + g.map(function (x) { return line(x, k); }).join('') : '') +
             (p.length ? '<div style="font-weight:600;margin:12px 0 4px">Boost is for NBA player props</div>' + p.map(function (x) { return line(x, k); }).join('') : '') +
-            (g.length + p.length ? '' : '<div style="' + sub + '">Nothing priced fairly enough right now. Check back later.</div>') + '</details>';
+            slip(b, k) +
+            (g.length + p.length || slip(b, k) ? '' : '<div style="' + sub + '">Nothing priced fairly enough right now. Check back later.</div>') + '</details>';
         }).join('');
         var open = Array.prototype.map.call(el.querySelectorAll('details'), function (x) { return x.open; });
-        el.innerHTML = '<div class="nu-card" style="margin-bottom:14px"><div class="nu-pick" style="font-size:20px">Got a profit boost?</div><div style="' + sub + ';margin-top:4px">Use it on one of these as a single bet. Stake $25 or the boost\'s max, whichever is less. <b style="color:#FFB86B">No boost, no bet:</b> without one these lose a little.</div>' + books +
+        el.innerHTML = '<div class="nu-card" style="margin-bottom:14px"><div class="nu-pick" style="font-size:20px">Got a profit boost?</div><div style="' + sub + ';margin-top:4px">Use it on one of these as a single bet, or on a 3-leg slip if the boost requires a parlay. Stake $25 or the boost\'s max, whichever is less. <b style="color:#FFB86B">No boost, no bet:</b> without one these lose a little.</div>' + books +
           '<div style="' + sub + ';margin-top:8px' + (age > 90 ? ';color:#FFB86B' : '') + '">' + (age > 90 ? 'Prices are old. ' : '') + 'Updated ' + nuAgo(d.updated_at) + '</div></div>';
         Array.prototype.forEach.call(el.querySelectorAll('details'), function (x, i) { if (open[i]) x.open = true; });
       }

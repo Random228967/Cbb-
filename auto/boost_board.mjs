@@ -50,7 +50,7 @@ export function props(rows, now = Date.now()) {
 export function legs(all, book, now = Date.now()) {
   const o = [];
   for (const g of all) { const t = new Date(g.start).getTime(), B = g.alt?.[book]; if (!B || t < now + 20 * 60e3 || t > now + 24 * 3600e3) continue;
-    const add = (mk, i, pick, pr, pin, us) => { if (!pin || us.length < 3 || pr < -260 || pr > 170) return; const fair = Math.min(i ? fairLow(pin[1], pin[0]) : fairLow(pin[0], pin[1]), med(us.map((v) => (imp(v[i])) / (imp(v[0]) + imp(v[1]))))), ev = fair * dec(pr) - 1; if (ev >= -0.025 && ev <= 0.05) o.push({ mk, pick, game: `${g.away} @ ${g.home}`, lg: g.lg, start: g.start, price: pr, p: +fair.toFixed(4), ev: +ev.toFixed(4) }); };
+    const add = (mk, i, pick, pr, pin, us) => { if (!pin || us.length < 3 || pr < -400 || pr > 170) return; const fair = Math.min(i ? fairLow(pin[1], pin[0]) : fairLow(pin[0], pin[1]), med(us.map((v) => (imp(v[i])) / (imp(v[0]) + imp(v[1]))))), ev = fair * dec(pr) - 1; if (ev >= -0.035 && ev <= 0.05) o.push({ mk, pick, game: `${g.away} @ ${g.home}`, lg: g.lg, start: g.start, price: pr, p: +fair.toFixed(4), ev: +ev.toFixed(4) }); };
     const oth = (k, line) => Object.entries(g.alt).filter(([b, v]) => b !== book && v[k] && (line == null || v[k][0] === line)).map(([, v]) => (line == null ? v[k] : v[k].slice(1)));
     if (B.m) for (const i of [0, 1]) add('m', i, `${i ? g.away : g.home} to win`, B.m[i], g.ml, oth('m'));
     if (B.s) { const L = B.s[0], q = g.flip ? g.sp?.[-L] && [g.sp[-L][1], g.sp[-L][0]] : g.sp?.[L]; for (const i of [0, 1]) { const x = i ? -L : L; add('s', i, `${i ? g.away : g.home} ${x > 0 ? '+' : ''}${x || 'PK'}`, B.s[i + 1], q, oth('s', L)); } }
@@ -58,7 +58,7 @@ export function legs(all, book, now = Date.now()) {
   return o.sort((a, b) => b.ev - a.ev);
 }
 export function parlays(all, book, now) {   // the safer slip (+100 to +220) and the bigger one (+221 to +700), best value at a 50% boost
-  const L = legs(all, book, now).slice(0, 30), C = { safer: null, bigger: null };
+  const L = legs(all, book, now).slice(0, 45), C = { safer: null, bigger: null };
   for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) for (let k = j + 1; k < L.length; k++) { const v = [L[i], L[j], L[k]]; if (new Set(v.map((x) => x.game)).size < 3) continue;
     const d = v.reduce((a, x) => a * dec(x.price), 1), p = v.reduce((a, x) => a * x.p, 1), am = amer(d), w = am < 100 || am > 700 ? null : am <= 220 ? 'safer' : 'bigger'; if (!w) continue; const at = (b) => p * (1 + (d - 1) * (1 + b)) - 1;
     if (!C[w] || at(.5) > C[w].ev50) C[w] = { legs: v, price: am, min_price: amer(1 + (d - 1) * 0.95), p: +p.toFixed(4), ev30: +at(.3).toFixed(4), ev50: +at(.5).toFixed(4) }; }
