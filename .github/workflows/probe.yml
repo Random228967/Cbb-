@@ -1,34 +1,15 @@
-name: probe odds sources
-on:
-  workflow_dispatch:
-    inputs:
-      hist:
-        description: historical date YYYYMMDD to probe
-        default: '20240115'
-      script:
-        description: script in auto/
-        default: probe_sources.mjs
-      args:
-        description: arguments for the script (e.g. gemini.mjs prompt file + 'search')
-        default: ''
-defaults: { run: { shell: 'node /home/runner/work/_temp/quiet.mjs {0}' } }   # locked logs (auto/quiet.mjs)
+name: NHL shots data pull (side branch only)
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
 jobs:
-  probe:
+  pull:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/unlock
-        with: { key: "${{ secrets.APP_KEY }}" }
-      - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - run: npm install --no-save web-push@3 --silent || echo "web-push install failed (app alerts off)"
-      - run: node auto/${{ github.event.inputs.script || 'probe_sources.mjs' }} || echo "::warning::one-off research script crashed (nothing in the app uses it)"   # Dec 22: no failure e-mails for test scripts
-        env:
-          HIST: ${{ github.event.inputs.hist }}
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
-          FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          ARGS: ${{ github.event.inputs.args }}
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: node auto/nhl_sog_pull.mjs
+      - run: |
+          git config user.name "nhl-sog" && git config user.email "actions@users.noreply.github.com"
+          git add research/nhl_sog && git commit -q -m "NHL public game logs" && git push -q origin HEAD:claude/nhl-sog
