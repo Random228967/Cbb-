@@ -34,6 +34,7 @@ for f in glob.glob(f'{OD}/research/espn2/nhl/*.gz'):
         dd = f"{e['day'][:4]}-{e['day'][4:6]}-{e['day'][6:]}"; O[(dd, h)] = (w, o.get('close_total')); O[(dd, a)] = (1 - w, o.get('close_total'))
 tg = spine[['game_id', 'team', 'game_date']].drop_duplicates(['game_id', 'team']); v = [O.get((str(x.game_date)[:10], x.team), (np.nan, np.nan)) for x in tg.itertuples()]
 tg['pregame_win_prob'] = [x[0] for x in v]; tg['pregame_total'] = pd.to_numeric([x[1] for x in v]); ctx = tg.drop(columns='game_date').merge(G, on=['game_id', 'team'], how='left'); say('game lines found', round(ctx.pregame_win_prob.notna().mean(), 3), 'goalies', round(ctx.opp_starter_goalie_id.notna().mean(), 3))
+ctx['pregame_win_prob'] = ctx.pregame_win_prob.fillna(.5); ctx['pregame_total'] = ctx.pregame_total.fillna(6.)   # as written, one missing moneyline crashes the whole slate
 cfg = ice.IceEdgeV3Config()
 def walk(spine, sk, tag):
     P = ice.build_v3_feature_panel(spine, sk, gm, ctx, cfg); say(tag, 'panel', len(P)); P['ym'] = P.game_date.dt.to_period('M'); out = []
