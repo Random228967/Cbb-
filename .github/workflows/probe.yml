@@ -1,24 +1,14 @@
-name: NHL shots backtest (side branch only)
+name: NHL shots price sample (side branch only)
 on: { workflow_dispatch: {} }
 permissions: { contents: write }
 jobs:
   pull:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/cache@v4
-        id: c
-        with: { path: /tmp/mp, key: mp-both-20261231 , restore-keys: mp-skaters-20261231 }
-      - if: steps.c.outputs.cache-hit != 'true'
-        run: |
-          mkdir -p /tmp/mp
-          for y in 2022 2023 2024 2025 2026; do [ -s /tmp/mp/$y.zip ] || curl -fsS -m 300 -o /tmp/mp/$y.zip https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/skaters/$y.zip; [ -s /tmp/mp/shots_$y.zip ] || curl -fsS -m 300 -o /tmp/mp/shots_$y.zip https://peter-tanner.com/moneypuck/downloads/shots_$y.zip; sleep 5; done; ls -la /tmp/mp
-      - run: git clone -q --depth 1 --branch odds-data https://github.com/${{ github.repository }} /tmp/od && pip install -q lightgbm scikit-learn pandas scipy requests
+      - run: node research/nhl_sog/odds_sample.mjs
+        env: { ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}" }
       - run: |
-          curl -s -m 30 -G 'https://api.nhle.com/stats/rest/en/skater/timeonice' --data-urlencode 'isAggregate=false' --data-urlencode 'isGame=true' --data-urlencode 'start=0' --data-urlencode 'limit=25' --data-urlencode 'sort=[{"property":"gameDate","direction":"ASC"},{"property":"playerId","direction":"ASC"}]' --data-urlencode 'cayenneExp=gameDate<="2026-12-05 23:59:59" and gameDate>="2026-12-05" and gameTypeId=2' > /tmp/t.json
-          python3 -c "import json;d=json.load(open('/tmp/t.json'))['data'];print(sorted(d[0]));[print('TOI',{k:v for k,v in r.items() if 'imeOnIce' in k}) for r in d if (r.get('otTimeOnIce') or 0)>0][:5]" || head -c 300 /tmp/t.json
-      - run: python3 research/nhl_sog/bt_ice.py /tmp/od
-      - run: |
-          cp /tmp/preds.csv.gz research/nhl_sog/preds.csv.gz; git config user.name "nhl-sog" && git config user.email "actions@users.noreply.github.com"
-          git add research/nhl_sog/preds.csv.gz && git commit -q -m "NHL shots backtest projections" && git push -q origin HEAD:claude/nhl-sog
+          git config user.name "nhl-sog" && git config user.email "actions@users.noreply.github.com"
+          git add research/nhl_sog/odds_sample.json && git commit -q -m "NHL shots past price sample" && git push -q origin HEAD:claude/nhl-sog
