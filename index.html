@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.41.0">
+<html lang="en" data-build="v10.41.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -439,7 +439,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.41.0';
+      var BUILD_VERSION = 'v10.41.1';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1173,7 +1173,7 @@
           o.fill = Math.max(0.03, Math.min(1, 0.5 + cov / (4 * sdm))); o.mark = 0.5; o.now = m > 0 ? 'Up ' + m : m < 0 ? 'Down ' + -m : 'Tied'; o.at = leg.k === 's' ? 'needs ' + (L > 0 ? 'to lose by under ' + L : 'to win by over ' + -L) : 'needs the win';
           if (leg.k === 's' && L > 0 && L < 1) o.at = 'needs a win or tie';
         }
-        o.p = p; if (o.over) { o.col = o.res === 'W' ? 'w' : o.res === 'L' ? 'l' : 'g'; o.word = o.res === 'W' ? (end ? 'Won' : 'Hit') : o.res === 'L' ? (end ? 'Lost' : 'Missed') : 'Push'; } else { o.col = p >= 0.58 ? 'w' : p >= 0.4 ? 'y' : 'l'; o.word = { w: 'On track', y: 'Close', l: 'Behind' }[o.col]; }
+        o.p = p; if (o.over) { o.col = o.res === 'W' ? 'w' : o.res === 'L' ? 'l' : 'g'; o.word = o.res === 'W' ? (end ? 'Won' : 'Hit') : o.res === 'L' ? (end ? 'Lost' : 'Missed') : 'Push'; } else { o.col = p >= 0.58 ? 'w' : p >= 0.4 ? 'y' : 'l'; o.word = { w: 'On track', y: '50/50', l: 'Behind' }[o.col]; }
         return o;
       }
       async function lvBet(x) {   // -> [{ txt, r }] for a bet whose game is on (or just ended), null when no game of it has started
