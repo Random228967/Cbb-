@@ -70,7 +70,7 @@ if __name__ == '__main__':
     print('B. WHAT SETS HIS BETS APART (placed)')
     for k in feats(X[0]): line(k, [r for r in X if feats(r)[k]]); line('   not', [r for r in X if not feats(r)[k]])
     # ---------- C: never-bet props under the app's rule ----------
-    H = [12, 10, 8, 6, 5, 4, 3, 2, 1.5, 1, .75, .5, .25, .03]; Q = []
+    H = [12, 10, 8, 6, 5, 4, 3, 2, 1.5, 1, .75, .5, .25, .03]; Q = []; LATER = []   # LATER = looks under 2 h of props that already passed earlier (for LATE1)
     for f, (d, g, by) in G.items():
         if d not in fps: continue
         per = 'A' if d < '2026-08' else 'B' if d <= '2026-12-12' else 'C'; bx = {cn(b[2]): b for b in json.load(open(f'{D}/box/{d}.json'))}; nb = 2 if per == 'A' else 4
@@ -84,14 +84,14 @@ if __name__ == '__main__':
                 L = max(o, key=lambda l: (len(o[l]), -abs(.5 - st.median([nv(*v) for v in o[l].values()])))); c = o[L]
                 if L < 3 or len(c) < nb: continue
                 mu = r[2 + IX[s]]; j = 0 if mu >= L else 1
-                if j in got: continue
+                if j in got and h >= 2: continue
                 my = [(c[b][j], b) for b in MINE if b in c]
                 if not my: continue
                 pr, b = max(my); fo = st.median([nv(*v) for v in c.values()]); fj = fo if j == 0 else 1 - fo; ev = fj * pr - 1; gap = abs(mu - L) / max(L, .5)
                 if pover(mu, L, K[s])[j] * pr - 1 < .35 or gap < .2 or ev < -.03 or not 1.4 <= pr <= 3.5: continue
-                got.add(j); x = q[3 + IX[s]]; po, mv = close(LN, L, K[s]); oth = [nv(*v) if j == 0 else 1 - nv(*v) for b2, v in c.items() if b2 != b]
+                new = j not in got; got.add(j); x = q[3 + IX[s]]; po, mv = close(LN, L, K[s]); oth = [nv(*v) if j == 0 else 1 - nv(*v) for b2, v in c.items() if b2 != b]
                 p0, m0 = next(((a, m) for i2 in range(0, i) for a, m in [fair(LN, L, K[s], i2)] if a is not None), (None, 0)); tm = TM.get(r[1])
-                Q.append(dict(per=per, g=g['id'], s=s, j=j, L=L, pr=pr, gap=gap, min=r[6], ev=ev, h=h, w=0 if x == L else (pr - 1 if (x > L) == (j == 0) else -1), cv=None if po is None else (po if j == 0 else 1 - po) * pr - 1, off=(st.median(oth) * pr - 1) if oth else 0,
+                (Q if new else LATER).append(dict(per=per, d=d, p=p, tm=tm, tip=g['tip'], first=new, mvs=None if p0 is None else (fo - p0) * (1 if j == 0 else -1), g=g['id'], s=s, j=j, L=L, pr=pr, gap=gap, min=r[6], ev=ev, h=h, w=0 if x == L else (pr - 1 if (x > L) == (j == 0) else -1), cv=None if po is None else (po if j == 0 else 1 - po) * pr - 1, off=(st.median(oth) * pr - 1) if oth else 0,
                               mvb=0 if p0 is None else ((fo - p0) * (1 if j == 0 else -1) > .02), home=bool(tm and g['home'].endswith(tm)), jump=jump(p, d, s, mu, j)))
     print("C. NEVER-BET PROPS UNDER THE APP'S RULE (first look that qualifies)"); PER = dict(A='Jan-Apr', B='Oct 20-Dec 12', C='Dec 13 on (his period)')
     for a, n in PER.items(): line(n, [r for r in Q if r['per'] == a])
@@ -99,6 +99,7 @@ if __name__ == '__main__':
         print(k); v = {}
         for a in 'AB': v[a] = (line(f'   {PER[a]}', [r for r in Q if r['per'] == a and feats(r)[k]]), line('      without', [r for r in Q if r['per'] == a and not feats(r)[k]]))
         ok = all(v[a][0] and v[a][0][0] > 0 and v[a][0][1] > 0 and v[a][1] and v[a][0][0] > v[a][1][0] for a in 'AB'); print('   ==>', 'HOLDS' if ok else 'does not hold')
+    ALL = Q + LATER
     print('D1. JUMP BY TIME OF THE LOOK (every look on its own, one per game, player, stat)')
     for a in 'AB':
         for lo, hi, n in ((6, 99, '6+ h'), (2, 6, '2-6 h'), (0, 2, 'under 2 h')):
@@ -113,7 +114,7 @@ if __name__ == '__main__':
         Y.append(dict(g=p['event_id'], w=p['pnl'], cv=cv, jump=jump(cn(p['player']), d, s, p['proj'], j), pl=bool(p.get('user_placed')), rule=p['line'] >= 3 and (p.get('mine') or {}).get('edge', 0) >= .35, j=j))
     for v in (True, False):
         n = 'JUMP' if v else 'no jump'; line(f'all picks, {n}', [r for r in Y if r['jump'] == v]); line(f'  lines 3+ and edge 35%+, {n}', [r for r in Y if r['jump'] == v and r['rule']]); line(f'  he placed, {n}', [r for r in Y if r['jump'] == v and r['pl']]); line(f'  he did not place, {n}', [r for r in Y if r['jump'] == v and not r['pl']])
-    json.dump([{k: r[k] for k in ('per', 'h', 'jump', 'w', 'cv', 'j', 's', 'g')} for r in Q], open('/tmp/why.json', 'w'))
+    json.dump([{k: r.get(k) for k in ('per', 'h', 'jump', 'w', 'cv', 'j', 's', 'g', 'd', 'p', 'tm', 'tip', 'L', 'pr', 'first', 'mvs')} for r in ALL], open('/tmp/why.json', 'w'))
     print('D4. WINS AGAINST THE CLOSING CHANCE')
     def d4(lab, R):
         R = [r for r in R if r['cv'] is not None and r['w'] != 0]; x = [(r['w'] > 0) - (r['cv'] + 1) / r['pr'] - (.01 if r['j'] else -.01) for r in R]; a, z = ci(x, [r['g'] for r in R])
