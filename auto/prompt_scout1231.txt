@@ -1,0 +1,6 @@
+You are a sceptical sports-betting quant. Try to BREAK this finding; do not flatter it.
+Finding (public price data, US college basketball and NBA, Dec 2026): when Pinnacle moves a spread or total and DraftKings or FanDuel has not followed yet, the unmoved US line later "beats the closing line" in 73% of games, but valued at Pinnacle's no-vig closing price the bet is worth -1.9% (+-0.4) after the price paid (n=786 observations, 299 games). Typical gap lasts 6 minutes.
+1) Give the three most likely reasons a stale line can beat the closing number 73% of the time and still lose, and for each a test that uses only timestamped open/close prices of both books.
+2) Is there published, checkable evidence (paper, author, year) that bets placed at US retail books against Pinnacle's later close are profitable for college basketball TOTALS in 2023-2026? If none, say none.
+3) Name one adjustment to the way we value a line difference (half-points, key numbers, push chance, vig split) that would most likely change the -1.9%, and its likely size.
+Keep it under 350 words. Say plainly when you do not know. Do not invent sources.
