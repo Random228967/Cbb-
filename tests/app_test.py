@@ -71,7 +71,7 @@ def quiet():   # made-up boosts (one open, one used) and no real totals or goali
     f['bonus_today.json']=json.dumps(dict(day=day(-1),until=day(1),note='',footer='',tokens=[tok(1,'open'),tok(2,'used')])); return f
 with sync_playwright() as pw:
     print('--- normal'); a=App(pw,fp=fpdata()); a.files=quiet(); a.go(); t=a.txt('#nuPicks'); a.p.screenshot(path='/tmp/t/picks.png',full_page=False)
-    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.42.8')
+    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.42.9')
     cards=a.p.eval_on_selector_all(':is(#nuPicks,#nuRest) > article','e=>e.map(x=>x.innerText)')
     c=lambda n: next((x for x in cards if f'Over {140+n}.5' in x),'')
     check('fresh 2.6% college bet is not called moved','moved' not in c(1),c(1)); check('break-even shown','Break-even price: -113' in c(1),c(1))
@@ -140,8 +140,8 @@ with sync_playwright() as pw:
     a.files={'ev_ledger.json':json.dumps(e)}; a.go(); c1=a.p.locator(':is(#nuPicks,#nuRest) .nu-card',has_text='Over 141.5'); check('unchecked total warns','Not checked live' in c1.inner_text(),c1.inner_text()); c1.locator('[data-nu-open]').click(); a.p.wait_for_timeout(400); sh=a.txt('#nuSheet'); check('game page link is not called a slip','Opens this game in FanDuel' in sh and 'in your slip.' not in sh,sh); check('FanDuel button opens the game page','e-v-e-36462643' in a.p.get_attribute('[data-ev-book="fanduel"]','href')); a.close()
     a=App(pw); a.go(); a.p.screenshot(path='/tmp/t/picks.png'); a.tab('nuVResults'); a.p.locator('#nuWbbBox > summary').click(); a.p.wait_for_timeout(300); a.p.screenshot(path='/tmp/t/women.png'); a.close()
 with sync_playwright() as pw:
-    print('--- paper test list'); a=App(pw); a.files={'paper_tests.json':json.dumps({'groups':[{'title':'Running','tests':[dict(name='Test <b>A</b>',what='What it does',now='3-2',n=5,need=100)]}]})}; a.go(); a.tab('nuVResults')
-    a.p.locator('#nuPaperList summary').click(); a.p.wait_for_timeout(200); t=a.txt('#nuPaperList'); check('paper tests listed and escaped','1 paper tests running' in t and 'Test <b>A</b>' in t and '5 of 100 graded' in t,t); a.p.evaluate("nuRenderResults()") if a.p.evaluate("typeof nuRenderResults")=='function' else None; check('list stays open',a.p.evaluate("document.querySelector('#nuPaperList').open")); a.close()
+    print('--- paper test list'); a=App(pw); a.files={'paper_tests.json':json.dumps({'groups':[{'title':'Running','tests':[dict(name='Test <b>A</b>',what='What it does',now='3-2',n=5,need=100,picks=[dict(title='Open',rows=['Guy <i>X</i> Over 2.5 shots'])])]}]})}; a.go(); a.tab('nuVResults')
+    a.p.locator('#nuPaperList summary').click(); a.p.wait_for_timeout(200); t=a.txt('#nuPaperList'); check('paper tests listed and escaped','1 paper tests running' in t and 'Test <b>A</b>' in t and '5 of 100 graded' in t,t); check('paper picks listed and escaped','Guy <i>X</i> Over 2.5 shots' in t,t); a.p.evaluate("nuRenderResults()") if a.p.evaluate("typeof nuRenderResults")=='function' else None; check('list stays open',a.p.evaluate("document.querySelector('#nuPaperList').open")); a.close()
 with sync_playwright() as pw:
     print('--- v10.37.0 bonus gray'); et=dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))); bt=lambda i:dict(id=f'b{i}',order=i,type='single',status='open',stake='$5',title=f'Boost {i}',game='A @ B',rule='r',legs=[dict(text='Leg',price='-110')],est_odds='+100',win='50%',why='w',steps=[])
     a=App(pw); a.files={'bonus_today.json':json.dumps(dict(day=(et-dt.timedelta(days=1)).strftime('%Y-%m-%d'),until=(et+dt.timedelta(days=1)).strftime('%Y-%m-%d'),note='',footer='',tokens=[bt(1),bt(2)]))}; a.go(); a.tab('nuVBonus')

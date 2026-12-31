@@ -21,6 +21,10 @@ def rows():
     def lim(a):
         P = [p for p in LT if p['arm'] == a]; c = [p['close_p_market'] * dc(p['mine']['price']) - 1 for p in P if p.get('close_p_market') and not p.get('close_line_moved')]; w, l = wl(P); m = 100 * sum(c) / len(c) if c else 0
         return dict(now=txt(w, l, f"{sum(p.get('pnl') or 0 for p in P):+.1f} units" + (f", {abs(m):.1f}% {'better' if m > 0 else 'worse'} than the last price seen" if c else '')) + (f". {sum(p['status'] == 'OPEN' for p in P)} open" if any(p['status'] == 'OPEN' for p in P) else ''), **R(w + l, 100))
+    SG = L('nhl_sog_ledger.json'); sr, sc = SG.get('record') or {}, SG.get('compare') or {}; am = lambda o: f'{o:+d}'; BK = dict(draftkings='DraftKings', fanduel='FanDuel', fanatics='Fanatics')
+    sgl = lambda p: f"{p['player']} {p['side']} {p['line']} shots, {am(p['price'])} {BK.get(p['book'], p['book'])} ({p['game']})" + (f". {'Won' if p['status'] == 'WIN' else 'Lost'}, had {p['shots']}" if p['status'] in ('WIN', 'LOSS') else '. Did not play' if p['status'] == 'VOID' else '')
+    sgo = sorted((p for p in SG.get('picks', []) if p['status'] == 'OPEN'), key=lambda p: p['commence_time']); sgd = max((p['day'] for p in SG.get('picks', []) if p['status'] != 'OPEN'), default=None); sgp = [('Open', [sgl(p) for p in sgo]), ('Last graded night', [sgl(p) for p in SG.get('picks', []) if p['status'] != 'OPEN' and p['day'] == sgd])]
+    sgx = '; '.join(x for x in (f"{sr['units']:+.1f} units" if sr.get('n') else '', f"{abs(100 * sr['clv']):.1f}% {'better' if sr['clv'] > 0 else 'worse'} than the closing price" if sr.get('clv') is not None else '') if x)
     NB, NR, ER = L('nba_paper.json'), L('night_ledger.json').get('record') or {}, L('early_ledger.json').get('record') or {}
     return [
      ('Running', [
@@ -40,7 +44,8 @@ def rows():
       dict(name='NBA teammate props after an injury', what='Props right after a rotation player is ruled out', now=f"{I.get('events') if isinstance(I.get('events'), int) else len(I.get('events') or [])} of 20 injuries; props {txt(*inj)}", since='Dec', **R(sum(inj), None)),
       dict(name='Off-market NBA props', what='Props priced far from the other books (8%+ edge)', now=txt(*gap), since='Dec', **R(sum(gap), 100)),
       dict(name='Caesars and BetRivers prices', what='Would our rule find better prices there', now=txt(*T), since='Dec', **R(sum(T), None)),
-      dict(name='ARGON', what='Your new rules file: over 4% expected value, paper only', now=txt(*ag), since='Dec 29', **R(sum(ag), 100))]),
+      dict(name='ARGON', what='Your new rules file: over 4% expected value, paper only', now=txt(*ag), since='Dec 29', **R(sum(ag), 100)),
+      dict(name='NHL shots on goal', what='From your Gemini module, with a simpler shots number that tested better. Picks 3.2%+ better than fair at your 3 books. Skips anyone on the injury list. No bets. Stats: MoneyPuck.com', now=txt(sr.get('w', 0), sr.get('l', 0), sgx) + (f". Our number was {'closer' if sc['model'] < sc['market'] else 'less close'} than the books' over {sc['n']} players" if sc.get('n', 0) >= 300 else ''), since='Dec 31', picks=[dict(title=t, rows=x[:12]) for t, x in sgp if x], **R(sr.get('n') or 0, 100))]),
      ('Real money, still being judged', [
       dict(name='Morning totals', what='Men\'s college totals, $30, one look at 7:15 AM ET ($15 and 9:30 to 11:30 before Dec 29)', now=txt((L('morning_ledger.json').get('record') or {}).get('w', 0), (L('morning_ledger.json').get('record') or {}).get('l', 0)), since='Dec 23', **R((L('morning_ledger.json').get('record') or {}).get('n') or 0, 100)),
       dict(name='Night-before totals', what='Men\'s college totals, $30, at the opening number the day before', now=txt(NR.get('w', 0), NR.get('l', 0)), since='Dec 23', **R(NR.get('n') or 0, 100)),
