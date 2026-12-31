@@ -193,11 +193,12 @@ const isBBrow = (r) => r.line > MIN_LINE && r.mine && r.mine.edge >= BB_EDGE && 
             const p = side === 'Over' ? pr.over : pr.under, edge = p * dec(x[side]) - 1;
             const gap = (mu - L) / Math.max(L, 0.5) * (side === 'Over' ? 1 : -1);
             const B3 = {}; for (const b of ['draftkings', 'fanduel', 'fanatics']) if (books[b] && books[b][side] != null) B3[b] = { price: books[b][side], link: lk[`${player}|${line}|${b}|${side}`] || null };   // Dec 18: one button per book, so you can bet where you have funds
+            const A3 = {}; for (const b of ['draftkings', 'fanduel', 'fanatics']) if (!B3[b]) { const alt = Object.entries(lines).filter(([l, y]) => Number(l) !== L && y[b]?.[side] != null).sort((u, w) => Math.abs(Number(u[0]) - L) - Math.abs(Number(w[0]) - L))[0]; if (alt) A3[b] = { line: Number(alt[0]), price: alt[1][b][side] }; }   // Dec 31 (user): show all three books; this one is on another line
             rows.push({ sport: 'NBA', game: `${g.away_team} @ ${g.home_team}`, commence_time: g.commence_time, event_id: g.id, player, team: fp.team_id, mk: mkey, stat: field, line: L, side, proj: Number(mu.toFixed(1)), minutes: Number(mins.toFixed(1)),
               gap: Number(gap.toFixed(3)), p_model: Number(p.toFixed(3)), p_market: mkt == null ? null : Number((side === 'Over' ? mkt : 1 - mkt).toFixed(3)),
               best: { book: bk, name: BNAME[bk], price: x[side], link: lk[`${player}|${line}|${bk}|${side}`] || null },
               mine: mine ? { book: mine[0], name: BNAME[mine[0]], price: mine[1][side], edge: Number((p * dec(mine[1][side]) - 1).toFixed(3)), link: lk[`${player}|${line}|${mine[0]}|${side}`] || null } : null,
-              edge: Number(edge.toFixed(3)), n_books: Object.keys(books).length, books3: B3, priced_at: new Date().toISOString(), ...(EARLY ? { early: true } : {}) });
+              edge: Number(edge.toFixed(3)), n_books: Object.keys(books).length, books3: B3, ...(Object.keys(A3).length ? { books3_alt: A3 } : {}), priced_at: new Date().toISOString(), ...(EARLY ? { early: true } : {}) });
             bumpTags(rows[rows.length - 1], fp);
           }
         }
