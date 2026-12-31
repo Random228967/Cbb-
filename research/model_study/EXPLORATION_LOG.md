@@ -999,3 +999,13 @@ PR1 RESULT (pin_reversal.py): FAIL, no haircut. To Dec 23: 513 moves, 377 games,
   Limits: 5-minute-old numbers, first move per game and market only, two weeks of games; games not started yet were left out.
 FIRST TOTALS, DK vs FD (parked lead), interim count only: 5 finished games since Dec 30 where DraftKings' first total still stood when FanDuel posted a different one; average move toward FanDuel's number -0.4 points. 11 more not played yet. Rule stays: dead at 30 if under 1 point.
 Contest: skipped (private repo not attached). Looks today: 1 (PR1) plus 1 description split. Tally ~299, plus the 4,805-rule screen.
+
+### Dec 31, 2026 (chat, his question: why would DraftKings totals do worse than FanDuel's?)
+DK1 "IS PINNACLE MORE LIKELY TO MOVE TOWARD DRAFTKINGS THAN TOWARD FANDUEL?" Written BEFORE computing.
+  Data: tick archive from Dec 14, men's college totals. Event, per game and book: first time 10+ min before tip when a side is worth 2.5%+ against Pinnacle's no-vig price (0.026 a point, lines within 2 points) and still is 90 seconds later.
+  Measure: gap in price-adjusted points at that moment; then how many points Pinnacle moved toward the book by tip, and how many the book moved toward Pinnacle. Also the bet's value at Pinnacle's close.
+  EXPLANATION HOLDS if Pinnacle's move toward the book is larger for DraftKings than FanDuel with the 90% interval (games resampled) above 0. Description: value at the close by book, and for 2.5-4% against 4%+. 1 look. It cannot change the live rule by itself.
+DK1 RESULT (dk_vs_fd_totals.py): explanation FAILS. Pinnacle moved toward DraftKings +0.55 points (59 gaps) and toward FanDuel +0.65 (89); difference -0.10 [-0.40, +0.20]. Both books moved about 0.55 toward Pinnacle.
+  Value at Pinnacle's close: DraftKings +1.3% [-0.3, +3.0], FanDuel +0.6% [-0.8, +2.0]; difference +0.7 [-0.7, +2.2]. So nothing here says DraftKings totals are worse.
+  Description: gaps of 4%+ kept +3.0% at both books (22 and 30), 2.5-4% about zero (+0.3% on 37, -0.6% on 59). Limits: free-feed prices, not checked at the book; two weeks.
+  Tally ~301 (1 look, 1 description split).
