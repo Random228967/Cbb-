@@ -9,6 +9,7 @@
 // MODE=grade: grades fp_ledger.json from ESPN box scores.
 import { ODDS_API_KEY, oddsOff } from './odds_switch.mjs';
 import fs from 'node:fs';
+import { propsFull } from './bet_rules.mjs';
 import { PROP_FLOOR, nflPropCap, paidCloseCap, propsMoreOk } from './credits.mjs';
 import { pinProps, pinCheck } from './pin_props.mjs';   // Dec 21: Pinnacle's own props as a price check (information only)
 import { split as injSplit, nickKey, tipSoon, SETTLE_MIN } from './prop_injury.mjs';   // Dec 25 (user yes): narrower injury hold
@@ -31,7 +32,7 @@ const daysToReset = () => { const d = new Date(), n = Date.UTC(d.getUTCFullYear(
 const NFL_POS = { QB: 'player_pass_yds', RB: 'player_rush_yds', WR: 'player_reception_yds', TE: 'player_reception_yds' };
 const NFL_MKT = { player_pass_yds: ['passing', 'YDS', 'Pass yds'], player_rush_yds: ['rushing', 'YDS', 'Rush yds'], player_reception_yds: ['receiving', 'YDS', 'Rec yds'] };
 const NFL_DEPTH = { QB: 24, RB: 36, WR: 48, TE: 18 };   // only players the analysts rank inside this (starters / real roles)
-const PROPS_HALF = (() => { try { return JSON.parse(fs.readFileSync('auto/notify.json', 'utf8')).nba_props_stake !== 'full'; } catch (e) { return true; } })();
+const PROPS_HALF = (() => { try { return !propsFull(JSON.parse(fs.readFileSync('auto/notify.json', 'utf8'))); } catch (e) { return true; } })();
 const PRICE_GATE = -0.03;   // Dec 28 evening (user: "Put it back to 3%"; was 0% since that morning, 3% since Dec 26, 2% since Dec 21): BET NOW only if our price is no worse than 3% below the US books' no-vig market price. Pinnacle's price is shown, never blocks
 const NFL_TOP = 10, NFL_MOVE = 3, NFL_REL = 0.15, NFL_PER_DAY = 20, NFL_DAY_CAP = nflPropCap(Number(env.FP_NFL_DAY_CAP || 6));   // Dec 21: 15 -> 6 (credit budget; 2 graded NFL props so far)
 const SETTLE = env.FP_SETTLE === '1';   // Dec 25: half-hourly run that only re-checks held props of games about to tip
@@ -315,7 +316,7 @@ const isBBrow = (r) => r.line > MIN_LINE && r.mine && r.mine.edge >= BB_EDGE && 
       if (reason) r.wait_reason = reason; else delete r.wait_reason;
       if (note) r.bet_note = note; else delete r.bet_note;
       if (state === 'now') {
-        r.stake = PROPS_HALF ? '$15' : '$30'; r.stake_u = PROPS_HALF ? 0.5 : 1;   // Dec 21 (user): a full bet is $30. Dec 23 (user yes): NBA props were half bets. Dec 31 (user): $30 on every NBA prop, bumped ones too (notify.json nba_props_stake)
+        r.stake = PROPS_HALF ? '$15' : '$30'; r.stake_u = PROPS_HALF ? 0.5 : 1;   // Dec 21 (user): a full bet is $30. Dec 23 (user yes): NBA props were half bets. Dec 31 (user): $30 that day, bumped ones too (bet_rules.mjs propsFull)
         if (r.bumped) { r.bet_note = `${r.bet_note ? r.bet_note + '. ' : ''}My backup bump is in this number (${r.bumped.join(', ')} out)`; }
         r.bet_now_at = (o && o.bet_now_at) || new Date().toISOString();
         if (r.priced_at >= RUN_START) r.checked_live = `${hm} ET: ${BNAME[r.mine.book]} ${r.mine.price > 0 ? '+' : ''}${r.mine.price}`;

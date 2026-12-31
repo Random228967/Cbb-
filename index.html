@@ -303,7 +303,7 @@
     </section>
     <section class="nu-view" id="nuVFp">
       <div class="nu-sec"><h2>FantasyPros</h2></div>
-      <div class="nu-sub" style="padding:0 16px 10px;font-size:15px">No edge is proven yet on these props. Each bet is $30.
+      <div class="nu-sub" style="padding:0 16px 10px;font-size:15px">No edge is proven yet on these props. Each card shows how much to bet.
         <details><summary>What the labels mean</summary>FantasyPros projections next to the books' prop lines. NBA props marked BET NOW alert your phone; WAIT means an injury question is still open, the price is more than 3% worse than the market's fair price, or it was last checked over an hour ago. NFL props are a test: never a bet, never an alert.</details></div>
       <div class="nu-card" style="margin:0 16px 12px"><div class="nu-meta"><span>Props record</span><span id="nuFpUpd"></span></div><div id="nuFpRec" class="nu-sub" style="margin-top:6px">Loading…</div></div>
       <div class="nu-seg" id="nuFpTabs"><button type="button" class="on" data-fp="gaps">NBA props</button><button type="button" data-fp="nfl">NFL props</button><button type="button" data-fp="news">News</button><button type="button" data-fp="inj">Injuries</button></div>
@@ -1377,6 +1377,10 @@
           x.alts = Object.keys(B3).filter(function (k) { return k !== b.book; }).map(function (k) { return { book: k, odds: B3[k].price, line: B3[k].line, ev: null, link: nuBookUrl(B3[k].link), exact: true }; });
           var now2 = isNum(b.ev) && x.pcf != null ? x.pcf * americanToDecimal(x.price) - 1 : null; x.edgeNow = now2; x.moved = now2 != null && now2 < min - 0.005;
           if (nuCheckInfo[x.key]) { nuCheckInfo[x.key].book = b.book; nuCheckInfo[x.key].price = Number(b.price); }
+        });
+        out.forEach(function (x) {   // v10.42.2 (user, Dec 31): a bigger bet (auto/bet_rules.mjs) goes back to 1 unit when the edge is under 6% now
+          if (x.tier !== 'Bet' || !(x.stakeU > 1) || !isNum(x.edgeNow) || x.edgeNow >= 0.06 || (nuChecksRO()[x.key] || {}).placed_at) return;
+          x.stakeU = 1; if (nuCheckInfo[x.key]) nuCheckInfo[x.key].stake_usd = nuUnit();
         });
         // newest first: when the bet signal went out (bets) or when the pick was first found
         var tOf = function (x) { var t = new Date(x.betAt || x.found || x.start || 0).getTime(); return isFinite(t) ? t : 0; };

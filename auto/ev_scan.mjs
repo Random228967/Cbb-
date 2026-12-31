@@ -9,7 +9,7 @@ import { isLocked, open, seal, loadKey } from './lock.mjs';
 import fs from 'node:fs';
 import { pushSend } from './push_lib.mjs';   // Dec 20: app web-push alongside ntfy
 import { balance, BET_FLOOR } from './credits.mjs';
-import { needEdge, DK_TOTAL_MIN } from './bet_rules.mjs';
+import { needEdge, DK_TOTAL_MIN, bigBet, BIG_U } from './bet_rules.mjs';
 
 const env = process.env;
 const REPO = env.GITHUB_REPOSITORY, TOKEN = env.GITHUB_TOKEN, BRANCH = env.GITHUB_REF_NAME || 'main';
@@ -905,7 +905,8 @@ for (const { k, g, p, cons, pin, pinP, gap, kind } of cands) {
   // Longshot cap (approved Dec 13): college moneylines of +400 and longer lost 22-57% at the close over 20,000 games.
   if (p.league === 'NCAAB' && p.mk === 'm' && Number(pick.price) > ML_CAP) { block(g, `college moneyline longer than +${ML_CAP} (longshot cap)`); blocks++; continue; }
   if (kind === 'pin' && pick.ev > PIN_LED_MAX) { block(g, `edge ${(100 * pick.ev).toFixed(1)}% vs Pinnacle is too big to trust (likely a bad line)`); blocks++; continue; }
-  const ts = new Date().toISOString(), st = stakeFor(kind, pick.price, pinP), stake = st.u, ids = [];
+  const ts = new Date().toISOString(), st = stakeFor(kind, pick.price, pinP); if (st.sizing === 'flat' && st.u === 1 && bigBet({ league: p.league, mk: p.mk, kind, verified, edge: pick.ev })) Object.assign(st, { u: BIG_U, sizing: 'big edge' });   // Dec 31 (user): bet more on a big edge (bet_rules.mjs)
+  const stake = st.u, ids = [];
   // Dec 26 fix (user: the Fanatics button was blank): keep the price and slip link of EVERY one of his books from this same live check, not only the chosen one. Display only.
   const books3 = lv.free ? null : Object.fromEntries(Object.entries(lv.byBook).map(([b, y]) => [b, { price: y.price, line: p.line ?? null, link: y.link || null }]));
   for (const r of ['c', 'p']) if (g[r]) {
@@ -974,7 +975,7 @@ if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
       `${p.matchup} (${p.league}), ${start} ET`,
       `${p.book_name} ${am(p.price)} | fair ${am(fairOdds)} (${p.fair_src === 'pinnacle' ? 'Pinnacle' : '8-book consensus'})`,
       `Est. edge: Pinnacle ${pinEv == null ? 'n/a' : (100 * pinEv).toFixed(1) + '%'}, consensus ${consEv == null ? 'n/a' : (100 * consEv).toFixed(1) + '%'}${both ? ' (both agree)' : ''}`,
-      `Stake: ${p.stake_u}u (${p.sizing === 'kelly' ? 'quarter-Kelly' : 'flat until 300 graded bets'})`,
+      `Stake: ${p.stake_u}u (${p.sizing === 'kelly' ? 'quarter-Kelly' : p.sizing === 'big edge' ? 'bigger bet: big edge' : 'flat until 300 graded bets'})`,
       p.slip_link ? `Tap to open ${p.book_name} with this bet in your slip.` : `Tap to open ${p.book_name}.`,
       `Real edge is usually ~1/3 of the estimate. Check the price in the app first. Nothing is bet unless you place it.`,
     ].join('\n');
@@ -990,7 +991,7 @@ if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
       : { Title: `Bet? ${p.selection} ${am(p.price)} @ ${p.book_name}`, Tags: 'moneybag', Priority: (both || p.both_agree) ? 'high' : 'default', Click: click,
           Actions: p.slip_link ? `view, Make bet (opens bet slip), ${p.slip_link}` : `view, Open ${p.book_name}, ${p.event_link || bookUrl(p.book, p.league)}` };
     const sentAt = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });   // Dec 18: shows if the phone got it late
-    const text = discreet ? (p.bet_kind === 'small' || Number(p.stake_u) === 0.5 ? `Got a ½ bet for ${timeOnly} (sent ${sentAt}). Tap to see it.` : `Got one for ${timeOnly} (sent ${sentAt}). Tap to see it.`) : body;   // Dec 18: say '½ bet' (user request)
+    const text = discreet ? (p.bet_kind === 'small' || Number(p.stake_u) === 0.5 ? `Got a ½ bet for ${timeOnly} (sent ${sentAt}). Tap to see it.` : p.sizing === 'big edge' ? `Got a bigger one (${p.stake_u}u) for ${timeOnly} (sent ${sentAt}). Tap to see it.` : `Got one for ${timeOnly} (sent ${sentAt}). Tap to see it.`) : body;   // Dec 18: say '½ bet' (user request)
     try {
       if (NOTIFY.ntfy !== 'off') await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: text, headers });   // Dec 20: ntfy off, app web-push only
     } catch (e) { console.log('ntfy failed', e.message); }

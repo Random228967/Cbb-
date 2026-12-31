@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import { find, toks, okPrice } from './morning.mjs';
 import { balance, BET_FLOOR, PROP_FLOOR, lean } from './credits.mjs';
-import { needEdge } from './bet_rules.mjs';
+import { needEdge, propsFull } from './bet_rules.mjs';
 import { pushSend } from './push_lib.mjs';
 import { isLocked, open, seal, loadKey } from './lock.mjs';
 const MIN = 60e3, env = process.env, MINE = ['draftkings', 'fanduel', 'fanatics'], NAME = { draftkings: 'DraftKings', fanduel: 'FanDuel', fanatics: 'Fanatics' };
@@ -135,7 +135,7 @@ export async function look({ checks, D, st, now, notify = {}, io }) {
     const j = await pay('prop', `https://api.the-odds-api.com/v4/sports/basketball_nba/events/${encodeURIComponent(ev)}/odds?apiKey=${encodeURIComponent(env.ODDS_API_KEY || '')}&bookmakers=draftkings,fanduel,fanatics,betmgm,williamhill_us,betrivers,espnbet&markets=${mks.join(',')}&oddsFormat=american&includeLinks=true&includeSids=true`);
     for (const it of due) { it.w.at = iso(now); if (!j) continue; const o = propOffer(it, j, D.props || [], now); if (o.gone) { gone(it); continue; } if (o.why) { why(it, o.why); continue; } if (!it.ready()) continue;
       if (espn === undefined) espn = await io.injuries(); const h = injuryHold(it, D.props || [], espn); if (h) { why(it, h); continue; }
-      const half = notify.nba_props_stake !== 'full'; o.row.stake = half ? '$15' : '$30'; o.row.stake_u = half ? 0.5 : 1; ret(it, { book: o.row.mine.book, line: it.line, price: o.row.mine.price, link: o.row.mine.link, row: o.row }); }
+      const half = !propsFull(notify, now); o.row.stake = half ? '$15' : '$30'; o.row.stake_u = half ? 0.5 : 1; ret(it, { book: o.row.mine.book, line: it.line, price: o.row.mine.price, link: o.row.mine.link, row: o.row }); }
   }
   return { back, changed, items };
 }
