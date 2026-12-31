@@ -15,7 +15,7 @@ def rows():
     sp, ml = wl([p for p in E if p.get('mk') == 's']), wl([p for p in E if p.get('mk') == 'm']); alt = [r for r in L('alt_ledger.json').get('rows', []) if r.get('status') == 'GRADED']
     I = L('inj_ledger.json'); inj = wl(I.get('picks', [])); gap = wl([p for p in L('gap_ledger.json').get('picks', []) if (p.get('ev') or 0) >= .08]); T = wl(L('ev_testbooks_ledger.json').get('picks', []))
     ft = [r for r in L('fp_timing.json').get('rows', []) if r.get('status') in ('WIN', 'LOSS')]; dv, pr, so = (wl(L(f).get('picks', [])) for f in ('deriv_ledger.json', 'props_ledger.json', 'soccer_ledger.json'))
-    lt = L('live_tests_ledger.json').get('picks', []); wind, goal = (wl([p for p in lt if p.get('test') == k]) for k in ('nfl_wind', 'nhl_goalie')); nr = wl([p for p in L('fp_ledger.json').get('picks', []) if p.get('new_rule')]); l3 = wl([p for p in L('fp_ledger.json').get('picks', []) if p.get('limit3')]); bump = (L('nba_bump.json').get('record') or {}).get('graded', 0)
+    lt = L('live_tests_ledger.json').get('picks', []); wind, goal = (wl([p for p in lt if p.get('test') == k]) for k in ('nfl_wind', 'nhl_goalie')); nr = wl([p for p in L('fp_ledger.json').get('picks', []) if p.get('new_rule')]); l3 = wl([p for p in L('fp_ledger.json').get('picks', []) if p.get('limit3')]); fpp = wl([p for p in L('fp_ledger.json').get('picks', []) if p.get('fp_paper')]); bump = (L('nba_bump.json').get('record') or {}).get('graded', 0)
     ag = wl([p for p in L('argon_ledger.json').get('picks', []) if p.get('v') == 'v2']); R = lambda n, need: dict(n=n, need=need)
     LT = [p for p in L('fp_ledger.json').get('limit_test', []) if not p.get('live')]; dc = lambda o: 1 + o / 100 if o > 0 else 1 + 100 / -o
     def lim(a):
@@ -46,7 +46,8 @@ def rows():
       dict(name='Night-before totals', what='Men\'s college totals, $30, at the opening number the day before', now=txt(NR.get('w', 0), NR.get('l', 0)), since='Dec 23', **R(NR.get('n') or 0, 100)),
       dict(name='Early totals', what='Men\'s college totals, $15, at the opening number 2 to 7 days before. Went live without a paper test', now=txt(ER.get('w', 0), ER.get('l', 0)), since='Dec 25', **R(ER.get('n') or 0, 100)),
       dict(name='NBA props, new injury rule', what='Props the old injury rule would have held, half stake ($30 on Dec 31)', now=txt(*nr), since='Dec 25', **R(sum(nr), 100)),
-      dict(name='NBA props, 3% price limit', what='Live half bets 2% to 3% worse than fair ($30 on Dec 31). Failed its past test, live at your request (paused for part of Dec 28)', now=txt(*l3), since='Dec 26', **R(sum(l3), 100)),
+      dict(name='NBA props picked by FantasyPros', what='Projection far from the line and a price no more than 3% worse than fair. Was live; paper since Dec 31 at your request, until an analysis shows an edge', now=txt(*fpp), since='Dec 31', **R(sum(fpp), 100)),
+      dict(name='NBA props, 3% price limit', what='Picks 2% to 3% worse than fair (live until Dec 31, paper now). Failed its past test', now=txt(*l3), since='Dec 26', **R(sum(l3), 100)),
       dict(name='NBA props, 3% limit on paper (Dec 28 only)', what='Props held back while the limit was 0% for one day. Closed. No bets', since='Dec 28', **lim(3)),
       dict(name='NBA backup bump', what='Role players when a regular is out, half stake ($30 on Dec 31)', now=f'{bump} graded', since='Dec 22', **R(bump, 100)),
       dict(name='NFL wind unders', what='Half bets at 10+ mph wind', now=txt(*wind), since='Dec 13', **R(sum(wind), None)),

@@ -18,6 +18,8 @@
   "nba_props_stake": "half",
   "nba_props_full_until": "2027-01-01T08:00:00Z",
   "nba_props_note": "Dec 23, user yes: NBA prop bets were $15. Dec 31, user: $30 on every NBA prop for that day only (nba_props_full_until, 3 AM ET Jan 1), then $15 again. \"full\" = $30 always.",
+  "nba_fp_props": "paper",
+  "nba_fp_props_note": "Dec 31, user: NBA props picked from the FantasyPros number are paper only (logged and graded, no BET NOW, no alert, no stake) until a data-backed analysis is done. Set to \"live\" to bring them back. A prop method with its own proof is separate from this switch.",
   "health_alerts": "on",
   "health_note": "Dec 23, user yes: one alert when a job stops, numbers are missing or an alert was not delivered (auto/health.mjs). Set to \"paused\" to stop.",
   "argon_alerts": "paused",

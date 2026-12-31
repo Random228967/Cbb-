@@ -7,4 +7,6 @@ export const needEdge = (p, book, base) => (p.league === 'NCAAB' && p.mk === 't'
 export const BIG_EDGE = 0.06, BIG_MAX = 0.15, BIG_U = 1.5;
 export const bigBet = ({ league, mk, kind, verified, edge }) => league === 'NCAAB' && mk === 't' && kind === 'full' && verified === true && edge >= BIG_EDGE && edge <= BIG_MAX;
 // NBA prop stake: $30 when notify.json nba_props_stake is "full" or until nba_props_full_until, else $15.
+// NBA props picked from the FantasyPros number: paper only unless notify.json nba_fp_props is "live" (user, Dec 31 2026).
+export const fpPaper = (n) => n?.nba_fp_props !== 'live';
 export const propsFull = (n, now = Date.now()) => n?.nba_props_stake === 'full' || now < (Date.parse(n?.nba_props_full_until || '') || 0);

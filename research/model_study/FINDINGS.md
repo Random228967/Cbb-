@@ -612,3 +612,4 @@ CONTEST and Sunday GitHub sweep: SKIPPED (private repo not attached to scheduled
 - Credits: research 0.
 - RULE (user yes, Dec 31): the scanner bets a men's college total at DraftKings only at a 4%+ edge; FanDuel and Fanatics stay at 2.5%. auto/bet_rules.mjs, test tests/dk_total_gate.sh. App v10.42.1 shows the right reason for a pick held back by it.
 - RULE CHANGED (user yes, Dec 31, later the same day): scanner college totals need a 4%+ edge at every book, not only DraftKings (study DK1: DraftKings was not the problem). Test tests/total_edge_gate.sh; app v10.42.3.
+- RULE CHANGED (user, Dec 31): NBA props picked from the FantasyPros number are paper only (notify.json nba_fp_props). App v10.42.6: they left the Picks tab and are marked PAPER TEST on the FP tab; no alert, no stake. 'Line wasn't there' no longer brings them back.

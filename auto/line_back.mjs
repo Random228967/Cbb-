@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import { find, toks, okPrice } from './morning.mjs';
 import { balance, BET_FLOOR, PROP_FLOOR, lean } from './credits.mjs';
-import { needEdge, propsFull } from './bet_rules.mjs';
+import { needEdge, propsFull, fpPaper } from './bet_rules.mjs';
 import { pushSend } from './push_lib.mjs';
 import { isLocked, open, seal, loadKey } from './lock.mjs';
 const MIN = 60e3, env = process.env, MINE = ['draftkings', 'fanduel', 'fanatics'], NAME = { draftkings: 'DraftKings', fanduel: 'FanDuel', fanatics: 'Fanatics' };
@@ -106,7 +106,7 @@ export function taken(it, checks, D) {
 }
 // ---- one look ----  io: {odds(url) -> {ok, j, last}, left() -> credits left or null, cache}
 export async function look({ checks, D, st, now, notify = {}, io }) {
-  const day = ymd(now), items = watched(checks, D, now), back = []; let changed = false; st.w ||= {}; st.credits ||= {};
+  const day = ymd(now), items = watched(checks, D, now).filter((x) => x.kind !== 'prop' || !fpPaper(notify)), back = []; let changed = false; st.w ||= {}; st.credits ||= {};
   for (const k of Object.keys(st.credits)) if (k < day) { delete st.credits[k]; changed = true; }
   for (const k of Object.keys(st.w)) if (new Date(st.w[k].t || 0) < now) { delete st.w[k]; changed = true; }
   if (!items.length) return { back, changed, items }; const used = (st.credits[day] ||= { game: 0, prop: 0 }), cap = caps(now), CK = { ...checks };

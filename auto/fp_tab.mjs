@@ -9,7 +9,7 @@
 // MODE=grade: grades fp_ledger.json from ESPN box scores.
 import { ODDS_API_KEY, oddsOff } from './odds_switch.mjs';
 import fs from 'node:fs';
-import { propsFull } from './bet_rules.mjs';
+import { propsFull, fpPaper } from './bet_rules.mjs';
 import { PROP_FLOOR, nflPropCap, paidCloseCap, propsMoreOk } from './credits.mjs';
 import { pinProps, pinCheck } from './pin_props.mjs';   // Dec 21: Pinnacle's own props as a price check (information only)
 import { split as injSplit, nickKey, tipSoon, SETTLE_MIN } from './prop_injury.mjs';   // Dec 25 (user yes): narrower injury hold
@@ -32,6 +32,7 @@ const daysToReset = () => { const d = new Date(), n = Date.UTC(d.getUTCFullYear(
 const NFL_POS = { QB: 'player_pass_yds', RB: 'player_rush_yds', WR: 'player_reception_yds', TE: 'player_reception_yds' };
 const NFL_MKT = { player_pass_yds: ['passing', 'YDS', 'Pass yds'], player_rush_yds: ['rushing', 'YDS', 'Rush yds'], player_reception_yds: ['receiving', 'YDS', 'Rec yds'] };
 const NFL_DEPTH = { QB: 24, RB: 36, WR: 48, TE: 18 };   // only players the analysts rank inside this (starters / real roles)
+const FP_PAPER = (() => { try { return fpPaper(JSON.parse(fs.readFileSync('auto/notify.json', 'utf8'))); } catch (e) { return true; } })();   // Dec 31 (user): FantasyPros picks are paper until the analysis is done. bet_state 'now' then means "passes every rule"; the app shows it as a paper pick
 const PROPS_HALF = (() => { try { return !propsFull(JSON.parse(fs.readFileSync('auto/notify.json', 'utf8'))); } catch (e) { return true; } })();
 const PRICE_GATE = -0.03;   // Dec 28 evening (user: "Put it back to 3%"; was 0% since that morning, 3% since Dec 26, 2% since Dec 21): BET NOW only if our price is no worse than 3% below the US books' no-vig market price. Pinnacle's price is shown, never blocks
 const NFL_TOP = 10, NFL_MOVE = 3, NFL_REL = 0.15, NFL_PER_DAY = 20, NFL_DAY_CAP = nflPropCap(Number(env.FP_NFL_DAY_CAP || 6));   // Dec 21: 15 -> 6 (credit budget; 2 graded NFL props so far)
@@ -317,6 +318,7 @@ const isBBrow = (r) => r.line > MIN_LINE && r.mine && r.mine.edge >= BB_EDGE && 
       if (note) r.bet_note = note; else delete r.bet_note;
       if (state === 'now') {
         r.stake = PROPS_HALF ? '$15' : '$30'; r.stake_u = PROPS_HALF ? 0.5 : 1;   // Dec 21 (user): a full bet is $30. Dec 23 (user yes): NBA props were half bets. Dec 31 (user): $30 that day, bumped ones too (bet_rules.mjs propsFull)
+        if (FP_PAPER) { delete r.stake; delete r.stake_u; }
         if (r.bumped) { r.bet_note = `${r.bet_note ? r.bet_note + '. ' : ''}My backup bump is in this number (${r.bumped.join(', ')} out)`; }
         r.bet_now_at = (o && o.bet_now_at) || new Date().toISOString();
         if (r.priced_at >= RUN_START) r.checked_live = `${hm} ET: ${BNAME[r.mine.book]} ${r.mine.price > 0 ? '+' : ''}${r.mine.price}`;
@@ -426,6 +428,12 @@ const isBBrow = (r) => r.line > MIN_LINE && r.mine && r.mine.edge >= BB_EDGE && 
     if (!p) { have.add(id); led.picks.push(p = { pick_id: id, ...r, logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0 }); }
     if (p.status === 'OPEN' && !p.new_rule) Object.assign(p, { new_rule: true, new_rule_at: new Date().toISOString(), new_rule_price: r.mine.price, new_rule_line: r.line });
   }
+  // Dec 31 (user): every pick that passes all the rules while they are paper gets its own record (fp_paper: true), at the price seen then.
+  if (FP_PAPER) for (const r of nowKeys) {
+    const id = `fp_${day}_${pn(r.player).replace(/ /g, '_')}_${r.mk}_${r.side}`; let p = led.picks.find((x) => x.pick_id === id);
+    if (!p) { have.add(id); led.picks.push(p = { pick_id: id, ...r, logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0 }); }
+    if (p.status === 'OPEN' && !p.fp_paper) Object.assign(p, { fp_paper: true, fp_paper_at: new Date().toISOString(), fp_paper_price: r.mine.price, fp_paper_line: r.line, fp_paper_p_market: r.p_market ?? null });
+  }
   // Dec 26: live bets the old 2% limit would have blocked (2-3% worse than fair) get their own record (limit3: true). Reviewed at 100 graded.
   for (const r of nowKeys) { const ev = limWorse(r, dec); if (ev == null || ev >= -0.02 - 1e-9) continue;
     const id = `fp_${day}_${pn(r.player).replace(/ /g, '_')}_${r.mk}_${r.side}`; let p = led.picks.find((x) => x.pick_id === id);
@@ -456,7 +464,8 @@ const isBBrow = (r) => r.line > MIN_LINE && r.mine && r.mine.edge >= BB_EDGE && 
     const hm = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
     let pushed = false;
     const worse = fresh.filter((r) => r.pin && r.pin.ev != null && r.pin.ev < -0.07).length, pinNote = worse ? `, ${worse} priced worse than Pinnacle` : '';
-    if (fresh.length && NTFY && NOTIFY.alerts !== 'paused' && etMinNow >= 418 && etMinNow < 1425) {
+    if (FP_PAPER && fresh.length) console.log(`fp paper: ${fresh.length} new paper picks, no alert`);
+    if (!FP_PAPER && fresh.length && NTFY && NOTIFY.alerts !== 'paused' && etMinNow >= 418 && etMinNow < 1425) {
       const res = NOTIFY.ntfy === 'off' ? { ok: true } : await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', body: `Props: ${fresh.length} bet now (sent ${hm} ET)${pinNote}. Tap to see.`, headers: { Title: NOTIFY.title || 'Message', Priority: 'high', Click: NOTIFY.app_click || NOTIFY.app_url || 'https://random228967.github.io/Cbb-/' } });
       const pr = await pushSend({ title: NOTIFY.title || 'Message', body: `Props: ${fresh.length} bet now (sent ${hm} ET)${pinNote}. Tap to see.`, url: NOTIFY.app_click || NOTIFY.app_url || 'https://random228967.github.io/Cbb-/' });
       console.log(pr); if (/sent [1-9]/.test(pr)) lastAlert = new Date().toISOString(); pushed = /sent [1-9]/.test(pr) || (NOTIFY.ntfy !== 'off' && res.ok);
@@ -465,7 +474,7 @@ const isBBrow = (r) => r.line > MIN_LINE && r.mine && r.mine.edge >= BB_EDGE && 
     if (pushed || !fresh.length) for (const r of fresh) sent.push(`${r.player}|${r.mk}|${r.side}|${r.line}`);   // not pushed (paused / hours / failure): try again next scan
     console.log(`fp bet-now alert: ${fresh.length} newly bet now, push ${pushed ? 'sent' : 'not sent'}`);
   } catch (e) { console.log('fp bet-now alert error', String(e).slice(0, 120)); }
-  const out = { alert_error: alertError, last_alert_at: lastAlert, generated_at: new Date().toISOString(), proj_updated: proj && proj.last_updated_ts ? new Date(proj.last_updated_ts * 1000).toISOString() : null, proj_count: proj ? proj.count : 0,
+  const out = { paper: FP_PAPER, alert_error: alertError, last_alert_at: lastAlert, generated_at: new Date().toISOString(), proj_updated: proj && proj.last_updated_ts ? new Date(proj.last_updated_ts * 1000).toISOString() : null, proj_count: proj ? proj.count : 0,
     rows: rows.filter((r, i) => i < 60 || r.bet_state), rows_total: rows.length, nfl: nflInfo || read('fp_today.json', {}).nfl || null, nfl_rows: nflRows.slice(0, 80), news: [...news(nbaNews, 'NBA'), ...news(nflNews, 'NFL')].sort((a, b) => String(b.created).localeCompare(String(a.created))).slice(0, 60) };
   fs.writeFileSync('fp_today.json', JSON.stringify(out));
   console.log(`fp scan: ${P.size} projections, ${rows.length} prop comparisons, NFL ${nflGames.length} games / ${nflRows.length} ranked players with props (week ${nflInfo && nflInfo.week}, ranked ${nflInfo && nflInfo.ranked}), ${led.picks.filter((p) => p.status === 'OPEN').length} open test picks, credits today ${led.credits[day]}+${led.credits_nfl[day]}, left ${left}`);
