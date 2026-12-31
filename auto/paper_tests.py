@@ -49,8 +49,8 @@ def rows():
       dict(name='Off-market NBA props', what='Props priced far from the other books (8%+ edge)', now=txt(*gap), since='Dec', **R(sum(gap), 100)),
       dict(name='Caesars and BetRivers prices', what='Would our rule find better prices there', now=txt(*T), since='Dec', **R(sum(T), None)),
       dict(name='ARGON', what='Your new rules file: over 4% expected value, paper only', now=txt(*ag), since='Dec 29', **R(sum(ag), 100)),
-      dict(name='NHL shots, opening price', what="Our shots number against DraftKings' first price of the day. Past test Oct to Dec: 527-371, +10.9%, but the rule was chosen on those games. Skips the injury list. No bets. Stats: MoneyPuck.com", **so_),
-      dict(name='NHL shots, near game time', what='Same number, 3.2%+ better than the other books at your 3 books, 1 to 3 hours before the game. Skips the injury list. No bets. Stats: MoneyPuck.com', **sb_)]),
+      dict(name='NHL shots, opening price', what="Our shots number against DraftKings' first price of the day. Past test Oct to Dec: 527-371, +10.9%, but the rule was chosen on those games. No picks on injured players. No bets. Stats: MoneyPuck.com", **so_),
+      dict(name='NHL shots, near game time', what='Same number, 3.2%+ better than the other books at your 3 books, 1 to 3 hours before the game. No picks on injured players. No bets. Stats: MoneyPuck.com', **sb_)]),
      ('Real money, still being judged', [
       dict(name='Morning totals', what='Men\'s college totals, $30, one look at 7:15 AM ET ($15 and 9:30 to 11:30 before Dec 29)', now=txt((L('morning_ledger.json').get('record') or {}).get('w', 0), (L('morning_ledger.json').get('record') or {}).get('l', 0)), since='Dec 23', **R((L('morning_ledger.json').get('record') or {}).get('n') or 0, 100)),
       dict(name='Night-before totals', what='Men\'s college totals, $30, at the opening number the day before', now=txt(NR.get('w', 0), NR.get('l', 0)), since='Dec 23', **R(NR.get('n') or 0, 100)),
