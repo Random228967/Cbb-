@@ -2,7 +2,8 @@
 import json, random, collections, re
 random.seed(5); B = json.load(open('real_bets.json'))['bets']
 dec = lambda o: 1 + o / 100 if o > 0 else 1 + 100 / -o
-S = [b for b in B if b.get('net') is not None and b['result'] in ('W', 'L')]
+canceled = lambda b: bool(re.search(r'cash(ed)?[\s-]*out', f"{b.get('detail')} {b.get('selection')}", re.I)) and (b.get('wager') or 0) > 0 and abs(b.get('net') or 0) <= .05 * b['wager'] + 1e-9   # his rule, Dec 31: cashed out for about the stake = canceled, never counted (same as nuCanceled in index.html)
+S = [b for b in B if b.get('net') is not None and b['result'] in ('W', 'L') and not canceled(b)]
 print('results', collections.Counter(b['result'] for b in B), 'dates', min(b['date'] for b in B), max(b['date'] for b in B))
 def be(b): return 1 / dec(b['odds']) if b.get('odds') else None
 def line(lbl, X, mn=1):
