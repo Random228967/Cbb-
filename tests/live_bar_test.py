@@ -29,6 +29,7 @@ def cols(p): return p.evaluate("Object.fromEntries([...document.querySelectorAll
 with sync_playwright() as pw:
     s=run(pw,led,ck={}); p=esc(s); p.wait_for_timeout(2500); c=cards(p); k=cols(p); by=lambda w:next((v for q,v in c.items() if q.endswith('$'+str(w))),''); p.locator('#nuLive').screenshot(path='/tmp/t/live.png')
     check('his screenshot: 4 of 15.5 under, 2nd quarter = green','4 / 15.5' in by(30) and 'On track' in by(30) and 'WSH 33, TOR 44 · 8:33 - 2' in by(30) and k['30']=='w',by(30))
+    p.click('#nuTodayBox > summary'); t=p.inner_text('#nuToday'); check('Your bets shows the same bars',p.locator('#nuToday .lv-leg').count()==p.locator('#nuLive .lv-leg').count()>0 and '4 / 15.5' in t,t[:300]); p.locator('#nuTodayBox').screenshot(path='/tmp/t/your.png'); p.click('#nuTodayBox > summary')
     check('over already passed = hit, green','Hit' in by(31) and k['31']=='w',by(31)); check('unknown player: no guess','Not in the box score yet' in by(32) and k['32']=='',by(32)); check('has not come in yet: 0','0 / 5.5' in by(33),by(33))
     check('spread far from covering = red','Down 11' in by(34) and 'lose by under 3.5' in by(34) and k['34']=='l',(by(34),k['34'])); check('finished over, Jr. with a dot','18 / 12.5' in by(35) and 'Won' in by(35),by(35))
     check('each parlay leg has its own bar, later game waits',by(36).startswith('3 legs') and k['36'][0]=='w' and len(k['36'])==2 and 'Not started' in by(36) and '77 / 232.5' in by(36),(by(36),k['36']))
