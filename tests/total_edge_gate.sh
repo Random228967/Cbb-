@@ -1,5 +1,5 @@
 #!/bin/bash
-# Dec 31 2026 rule: a men's college total at DraftKings needs a 4% edge, FanDuel 2.5%. Runs a copy of the scanner on mocked games: bash tests/dk_total_gate.sh
+# Dec 31 2026 rule: a men's college total needs a 4% edge at every book. Runs a copy of the scanner on mocked games: bash tests/total_edge_gate.sh
 R=$(cd "$(dirname "$0")/.." && pwd); bad=0
 # name | book with the soft line | its Over price in the free feed | its live price (blank = same) | Pinnacle total | expected bet
 while IFS='|' read -r n b pr lp pl want su; do W=$(mktemp -d); cp -r $R/auto $R/tests $W/; cd $W; rm -f /tmp/oa_cache_* /tmp/ev_sent_alerts.json
@@ -22,9 +22,11 @@ print(p[0].get('bet') if p else 'nopick', '|', 'stake', p[0].get('stake_u') if p
   [ "${G%% |*}" = "$want" ] && { [ -z "$su" ] || [[ "$G" == *"stake $su |"* ]]; } && echo "PASS $n: $G" || { echo "FAIL $n (want $want): $G"; tail -15 out.txt; bad=1; }
   cd $R; rm -rf "$W"
 done <<'T'
-FanDuel about 3%|fanduel|-115||150.5|True
+FanDuel about 3%, not bet and not checked|fanduel|-115||150.5|None
 DraftKings about 3%, not bet and not checked|draftkings|-115||150.5|None
+FanDuel 5%+|fanduel|-110||150.5|True
 DraftKings 5%+|draftkings|-110||150.5|True
+FanDuel 5% in the feed, 3% live|fanduel|-110|-115|150.5|None
 DraftKings 5% in the feed, 3% live|draftkings|-110|-115|150.5|None
 Under 6%, normal size|fanduel|-110||150.5|True|1
 6%+ (user, Dec 31): 1.5 units|fanduel|-104||150.5|True|1.5

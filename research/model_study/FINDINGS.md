@@ -611,3 +611,4 @@ CONTEST and Sunday GitHub sweep: SKIPPED (private repo not attached to scheduled
 - Gap life rerun: median 6.3 minutes (n=217), 53% open after 6 minutes, 31% after 15. Unchanged.
 - Credits: research 0.
 - RULE (user yes, Dec 31): the scanner bets a men's college total at DraftKings only at a 4%+ edge; FanDuel and Fanatics stay at 2.5%. auto/bet_rules.mjs, test tests/dk_total_gate.sh. App v10.42.1 shows the right reason for a pick held back by it.
+- RULE CHANGED (user yes, Dec 31, later the same day): scanner college totals need a 4%+ edge at every book, not only DraftKings (study DK1: DraftKings was not the problem). Test tests/total_edge_gate.sh; app v10.42.3.

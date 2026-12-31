@@ -9,7 +9,7 @@ import { isLocked, open, seal, loadKey } from './lock.mjs';
 import fs from 'node:fs';
 import { pushSend } from './push_lib.mjs';   // Dec 20: app web-push alongside ntfy
 import { balance, BET_FLOOR } from './credits.mjs';
-import { needEdge, DK_TOTAL_MIN, bigBet, BIG_U } from './bet_rules.mjs';
+import { needEdge, bigBet, BIG_U } from './bet_rules.mjs';
 
 const env = process.env;
 const REPO = env.GITHUB_REPOSITORY, TOKEN = env.GITHUB_TOKEN, BRANCH = env.GITHUB_REF_NAME || 'main';
@@ -707,10 +707,10 @@ for (const [k, g] of QUIET ? [] : groups) {
   if (kind !== 'small' && (!pinSeenGame.has(p.sport + String(p.gid)) || !(pinNow.has(p.pick_id) || fresh.includes(p) || freshP.includes(p)))) continue;   // re-checked on the next pass that sees Pinnacle (no bet_block note: it isn't a verdict)
   const pinP = p.pin_close_fair ?? (kind === 'small' ? p.fair_p : p === q ? q.fair_p : (pin + 1) / dec(p.price));
   if (pinP * dec(p.price) - 1 < (kind === 'pin' ? PIN_LED_MIN : AGREE_LEAGUES.has(p.league) ? AGREE_PIN : 0.03)) continue;            // Pinnacle has moved against it since
-  // Dec 31 (user yes): a college total at DraftKings needs 4% (bet_rules.mjs). Below that, go on only if FanDuel or Fanatics has the same line at a good enough price in the free feed. No verdict and no paid check: looked at again next pass.
-  if (needEdge(p, p.book, 0) === DK_TOTAL_MIN && pinP * dec(p.price) - 1 < DK_TOTAL_MIN) {
-    const sn = (c && c.snapshot) || {}, okAt = (b) => { const e = sn[b], o = e && Number(e[0]) === Number(p.line) ? e[p.side === 'over' ? 1 : 2] : null; return o != null && pinP * dec(o) - 1 >= AGREE_PIN; };
-    if (!okAt('fanduel') && !okAt('fanatics')) { console.log('  DraftKings total under 4%, not a bet yet:', p.selection); continue; }
+  // Dec 31 (user yes): a college total needs 4% (bet_rules.mjs). When none of his books reaches it in the free feed: no verdict and no paid check, looked at again next pass.
+  if (needEdge(p, p.book, 0) > 0 && pinP * dec(p.price) - 1 < needEdge(p, p.book, 0)) {
+    const sn = (c && c.snapshot) || {}, okAt = (b) => { const e = sn[b], o = e && Number(e[0]) === Number(p.line) ? e[p.side === 'over' ? 1 : 2] : null; return o != null && pinP * dec(o) - 1 >= needEdge(p, b, 0); };
+    if (!['draftkings', 'fanduel', 'fanatics'].some(okAt)) { console.log('  college total under 4%, not a bet yet:', p.selection); continue; }
   }
   const gap = lineGap(c && c.snapshot ? c : q, q, p);
   if (gap > MAX_GAP + 1e-9) { block(g, `line ${gap} pts from the other books' median (books split or bad feed line; bets this far off had no edge in the backtest)`); blocks++; continue; }
@@ -897,8 +897,8 @@ for (const { k, g, p, cons, pin, pinP, gap, kind } of cands) {
   if (pick && pick.b === 'fanatics') { const alt = pool.find((x) => x.b !== 'fanatics' && okAt(x) && x.ev >= pick.ev - 0.01); if (alt) pick = alt; }   // one-tap slip
   if (!pick) {
     const own = lv.byBook[p.book];
-    const dkLow = pool.find((x) => x.ev >= need);
-    block(g, dkLow ? `DraftKings total at ${(100 * dkLow.ev).toFixed(1)}%: needs 4%+ there` : own ? `${p.book_name} price is now ${own.price > 0 ? '+' : ''}${own.price}; edge gone`
+    const low = pool.find((x) => x.ev >= need);
+    block(g, low ? `edge is ${(100 * low.ev).toFixed(1)}% at the live price; college totals need 4%+` : own ? `${p.book_name} price is now ${own.price > 0 ? '+' : ''}${own.price}; edge gone`
       : `${p.book_name} does not offer ${p.selection} right now (feed line was stale or gone)` + (lv.proxyLine != null && Number(lv.proxyLine) !== Number(p.line) ? `; your books are at ${lv.proxyLine}` : ''));
     blocks++; continue;
   }

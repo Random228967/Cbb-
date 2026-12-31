@@ -13,7 +13,7 @@ gone=copy.deepcopy(base); gone.update(player='No Gap',event_id='EN',gap=-.2)
 FPD['rows']=[base,other,gone]
 paper=dict(event_id='EP',player='Paper Guy',side='Over',line=9.5,mk='player_points',stat='points',paper=True,status='WIN',pnl=.9,price=-110,book='draftkings',commence_time=iso(-200),logged_at=iso(-400),sport='NBA')
 tick=lambda **k:dict(dict(placed_at=iso(-5),updated_at=iso(-5),missing_at=None,price=-110,book='draftkings'),**k)
-C=[P(1,ev=.02,pin_ev=.03),P(2,ev=.02,pin_ev=.01),P(3,ev=.005,pin_ev=.04),P(4,pin_ev=None),P(5,mk='s'),P(6,mk='m',line=None),P(7,lg='NBA',ev=.06,pin_ev=.04),P(8,lg='NBA',ev=.06,pin_ev=.06),P(9,lg='NBA',ev=.06,pin_ev=.06,pin_close_fair=.50),
+C=[P(1,ev=.02,pin_ev=.045),P(2,ev=.02,pin_ev=.03),P(3,ev=.005,pin_ev=.04),P(4,pin_ev=None),P(5,mk='s'),P(6,mk='m',line=None),P(7,lg='NBA',ev=.06,pin_ev=.04),P(8,lg='NBA',ev=.06,pin_ev=.06),P(9,lg='NBA',ev=.06,pin_ev=.06,pin_close_fair=.50),
    P(10,lg='NBA',line=34.5,ev=.06,pin_ev=None),P(11,**BET),P(12,**dict(BET,slip_price=100,pin_close_fair=.515)),P(13,status='VOID')]
 Q=[P(10,'q',lg='NBA',line=32.5,ev=.06,cons_ev=.01),P(11,'q',line=141.5,ev=.01,pin_close_fair=.40),P(13,'q',**BET)]
 rb=lambda sel,**k:dict(dict(date=D,book='DraftKings',sport='NBA',matchup='X @ Y',type='Totals',selection=sel,odds=-110,wager=30,net=0,result='O',detail='Open'),**k)
