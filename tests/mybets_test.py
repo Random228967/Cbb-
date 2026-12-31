@@ -14,6 +14,9 @@ CK={'argon|ar1':tick(selection='Butler Bulldogs +4.5',line=4.5,price=-110,book='
  'ev|NCAAB_z9_t_over':tick(selection='Over 146.5',line=146.5,price=-110,book='fanduel',matchup='Away9 @ Home9',commence_time=iso(200),league='NCAAB')}
 FILES={'bonus_today.json':dict(day='2020-01-01',tokens=[]),'argon_ledger.json':AR,'early_ledger.json':dict(picks=[]),'night_ledger.json':NIGHT,'morning_ledger.json':dict(picks=[],today={},record={}),'ev_ledger.json':dict(picks=[EV(8),EV(9)],last_run=iso(-1)),'ev_pin_ledger.json':dict(picks=[]),'health.json':dict(problems=[dict(id='night',text='The <b>night</b> watcher stopped.',since=iso(-30)),dict(id='scanner',text='SCANNERDUP',since=iso(-30))]),'fp_today.json':dict(rows=[],generated_at=iso(-5)),'fp_ledger.json':dict(picks=[]),'live_tests_ledger.json':dict(picks=[]),'real_bets.json':dict(bets=[]),'your_bets.json':dict(through='2020-01-01',keep=[])}
 with sync_playwright() as pw:
+    # v10.41.3 (user request, Dec 30): no "Add my number" on bets without his own number; Edit stays where he entered one
+    s=run(pw,led,ck=CK); check('no "Add my number"','Add my number' not in s['p'].text_content('#nuToday') and s['p'].locator('[data-today-edit]').count()==0); s['b'].close()
+    CK['argon|ar1']['got']=dict(line=4.5,price=-110,stake=6.25,book='draftkings',at=iso(-400)); CK['ev|NCAAB_z9_t_over']['got']=dict(line=146.5,price=-110,stake=30,book='fanduel',at=iso(-400))
     s=run(pw,led,ck=CK); p=s['p']
     if p.evaluate("document.body.classList.contains('nu-open')"): p.keyboard.press('Escape')
     p.click('[data-nu="nuVPicks"]'); p.wait_for_timeout(300); p.screenshot(path='/tmp/t/b0.png'); t=p.inner_text('#nuToday')
@@ -32,7 +35,7 @@ with sync_playwright() as pw:
     p.click('[data-nu="nuVPicks"]'); p.locator('#nuTodayBox summary').click(); check('small phone fits',p.evaluate("document.documentElement.scrollWidth<=321")); s['b'].close()
     # v10.31: every bet of the day, result shown, cleared overnight
     D=now.astimezone(ZoneInfo('America/New_York')).date(); d0=D.isoformat(); rb=lambda sel,**k:dict(dict(date=d0,book='DraftKings',sport='NBA',matchup='Away9 @ Home9',type='Totals',selection=sel,odds=-110,wager=30,net=27.27,result='W',detail='Won'),**k)
-    bon='bonus|'+d0+'|x'; noon=dt.datetime(D.year,D.month,D.day,12,tzinfo=ZoneInfo('America/New_York')).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'); CK2={'ev|NCAAB_z9_t_over':dict(CK['ev|NCAAB_z9_t_over'],book='draftkings',commence_time=noon),bon:tick(selection='Utah Jazz to win',price='+270',stake='$25 max')}
+    bon='bonus|'+d0+'|x'; noon=dt.datetime(D.year,D.month,D.day,12,tzinfo=ZoneInfo('America/New_York')).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'); CK2={'ev|NCAAB_z9_t_over':dict(CK['ev|NCAAB_z9_t_over'],got=None,book='draftkings',commence_time=noon),bon:tick(selection='Utah Jazz to win',price='+270',stake='$25 max')}
     FILES['ev_ledger.json']=dict(picks=[EV(9,commence_time=noon)],last_run=iso(-1)); FILES['night_ledger.json']=dict(picks=[]); FILES['argon_ledger.json']=dict(led,picks=[]); FILES['your_bets.json']=dict(through=(D-dt.timedelta(days=1)).isoformat(),keep=[])
     FILES['real_bets.json']=dict(bets=[rb('Away9 @ Home9 Over 147.5'),rb('Away9 @ Home9 Under 160.5',result='L',net=-30,detail='Lost'),rb('Incarnate Word [W] +17.5',matchup='Incarnate Word @ SMU',result='O',detail='Open',net=0),rb('Old bet +3',date=(D-dt.timedelta(days=1)).isoformat())])
     s=run(pw,led,ck=CK2); p=s['p']; 
