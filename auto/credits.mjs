@@ -5,8 +5,8 @@ export async function balance() {   // -> credits left, or null when the read fa
   try { const r = await fetch(`https://api.the-odds-api.com/v4/sports/?apiKey=${encodeURIComponent(process.env.ODDS_API_KEY)}`, { signal: AbortSignal.timeout(15000) }); const h = r.headers.get('x-requests-remaining'), v = h == null || h === '' ? NaN : Number(h); return r.ok && Number.isFinite(v) ? v : null; } catch (e) { return null; }
 }
 // Credit limits. User yes, Dec 27 2026: 2,500 instead of 3,000 through Dec 31 (the balance starts over on Jan 1), back to 3,000 by itself after that.
-// BET_FLOOR = scanner and Totals live checks. PROP_FLOOR = props and boosts: until Jan 1 they stop 100 credits earlier, so the last ones go to the bets above. Paper tests keep their own 3,000.
-export const floors = (now = Date.now()) => now < Date.UTC(2027, 0, 1) ? { bet: 2500, prop: 2600 } : { bet: 3000, prop: 3000 };
+// BET_FLOOR = scanner and Totals live checks. PROP_FLOOR = props and boosts: 2,600 until Dec 31, when he said yes to 2,300 for that day (props were stuck at 2,597 and the balance starts over at 7 PM ET). Paper tests keep their own 3,000.
+export const floors = (now = Date.now()) => now < Date.UTC(2027, 0, 1) ? { bet: 2500, prop: 2300 } : { bet: 3000, prop: 3000 };
 export const { bet: BET_FLOOR, prop: PROP_FLOOR } = floors();
 // Dec 28 2026 (user: "miss as few bets as possible due to reduced credits"): until the Jan 1 reset, props spend only on scans that can become a bet.
 export const lean = (now = Date.now()) => now < Date.UTC(2027, 0, 1);
