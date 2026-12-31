@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import { find, toks, okPrice } from './morning.mjs';
 import { balance, BET_FLOOR, PROP_FLOOR, lean } from './credits.mjs';
+import { needEdge } from './bet_rules.mjs';
 import { pushSend } from './push_lib.mjs';
 import { isLocked, open, seal, loadKey } from './lock.mjs';
 const MIN = 60e3, env = process.env, MINE = ['draftkings', 'fanduel', 'fanatics'], NAME = { draftkings: 'DraftKings', fanduel: 'FanDuel', fanatics: 'Fanatics' };
@@ -53,7 +54,7 @@ export function fits(it, Q, all) {   // -> offers at his books that are still th
       if (it.line != null && Number(line) !== it.line) continue;
       if (it.kind === 'rule') { if (imp(price) > imp(it.was) + 0.01) continue; ev = null; }
       else if (it.bad) continue;
-      else if (it.fair != null) { ev = it.fair * dec(price) - 1; if (ev < (it.lg === 'NCAAB' ? 0.025 : 0.03)) continue; }
+      else if (it.fair != null) { ev = it.fair * dec(price) - 1; if (ev < needEdge({ league: it.lg, mk: it.mk }, b, it.lg === 'NCAAB' ? 0.025 : 0.03)) continue; }
       else {   // the scanner's half-bet rule: Pinnacle has no price, so compare with at least 4 other books now
         const X = Object.entries(all || {}).filter(([k, y]) => k !== b && good(y[1]) && good(y[2])); if (X.length < 4) continue;
         if (it.mk === 'm') { ev = median(X.map(([, y]) => imp(y[1]) / (imp(y[1]) + imp(y[2])))) * dec(price) - 1; if (ev < 0.05) continue; }

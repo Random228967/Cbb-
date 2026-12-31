@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.42.0">
+<html lang="en" data-build="v10.42.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -439,7 +439,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.42.0';
+      var BUILD_VERSION = 'v10.42.1';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1286,13 +1286,13 @@
           .formatToParts(new Date(guess)).forEach(function (x) { q[x.type] = Number(x.value); });
         return base + (guess - Date.UTC(q.year, q.month - 1, q.day, q.hour % 24, q.minute, q.second));
       }
-      // v10.31.3: why a logged pick is not a bet. Same entry rules as auto/ev_scan.mjs, each checked on one copy: 5%+ from both methods, or for college totals 2.5%+ from Pinnacle and 1%+ from the other books.
+      // v10.31.3: why a logged pick is not a bet. Same entry rules as auto/ev_scan.mjs, each checked on one copy: 5%+ from both methods, or for college totals 2.5%+ from Pinnacle (4%+ at DraftKings, Dec 31) and 1%+ from the other books.
       function nuWhyNot(c, q, moved) {
         var p = c || q, cb = p.league === 'NCAAB';
         if (p.league === 'NFL' || p.league === 'NCAAF') return 'Football: untested';
         if (cb && p.mk === 's') return 'College spreads are paper-only for now';
         if (cb && p.mk === 'm') return 'College moneylines are paper-only for now';
-        var R = []; if (c) R.push({ cons: c.ev, pin: c.pin_ev, np: cb ? 0.025 : 0.05, nc: cb ? 0.01 : 0.05 }); if (q) R.push({ cons: q.cons_ev, pin: q.ev, np: 0.05, nc: 0.05 });
+        var R = []; if (c) R.push({ cons: c.ev, pin: c.pin_ev, np: cb ? (p.mk === 't' && c.book === 'draftkings' ? 0.04 : 0.025) : 0.05, nc: cb ? 0.01 : 0.05 }); if (q) R.push({ cons: q.cons_ev, pin: q.ev, np: 0.05, nc: 0.05 });
         var ge = function (v, n) { return isNum(v) && Number(v) >= n; };
         if (R.some(function (r) { return ge(r.cons, r.nc) && ge(r.pin, r.np); })) return moved ? 'Line moved against it' : 'Waiting for a live check at the book';
         if (R.some(function (r) { return ge(r.pin, r.np); })) return 'The other books don\'t show enough edge';
