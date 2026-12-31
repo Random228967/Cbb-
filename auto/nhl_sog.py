@@ -10,7 +10,7 @@ import json, os, re, sys, math, csv, io, zipfile, itertools, collections, unicod
 from zoneinfo import ZoneInfo
 ET, LF, RF = ZoneInfo('America/New_York'), 'nhl_sog_ledger.json', 'nhl_sog_ratings.json'
 HR, HT, HTP, K, W, OFF, HOME, AWAY, NBR = 80, 8, 1.5, 150, .4, .5, 1.0036, .9645, 20      # chosen on 2023-25 only
-SIG = [0] * 9   # const, teammates out, power-play mates out, recent power play, tired, opponent tired, defenseman, back after 10+ days, player level (fitted on 2023-25 only)
+SIG = [-0.0543, 0.3956, 0.1037, 0.1215, -0.035, 0.0186, 0.0332, -0.0524, 0.0677]   # const, teammates out, power-play mates out, recent power play, tired, opponent tired, defenseman, back after 10+ days, player level (fitted on 2023-25 only)
 FILL = dict(F=9.5, D=14.); TRUST, EDGE, CAP, FLOOR, DAYCAP, MAXGAP = .45, .032, 190, 3000, 30, .18
 OPEN_TRUST, OPEN_EDGE = .5, .02   # chosen Dec 31 2026 on DraftKings openers Oct-Dec 2026, so only games after that count as evidence
 MINE = ('draftkings', 'fanduel', 'fanatics'); BOOKS = MINE + ('betmgm', 'williamhill_us', 'betrivers', 'espnbet', 'hardrockbet', 'betonlineag', 'pinnacle')
