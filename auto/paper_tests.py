@@ -45,10 +45,10 @@ def rows():
       dict(name='Morning totals', what='Men\'s college totals, $30, one look at 7:15 AM ET ($15 and 9:30 to 11:30 before Dec 29)', now=txt((L('morning_ledger.json').get('record') or {}).get('w', 0), (L('morning_ledger.json').get('record') or {}).get('l', 0)), since='Dec 23', **R((L('morning_ledger.json').get('record') or {}).get('n') or 0, 100)),
       dict(name='Night-before totals', what='Men\'s college totals, $30, at the opening number the day before', now=txt(NR.get('w', 0), NR.get('l', 0)), since='Dec 23', **R(NR.get('n') or 0, 100)),
       dict(name='Early totals', what='Men\'s college totals, $15, at the opening number 2 to 7 days before. Went live without a paper test', now=txt(ER.get('w', 0), ER.get('l', 0)), since='Dec 25', **R(ER.get('n') or 0, 100)),
-      dict(name='NBA props, new injury rule', what='Props the old injury rule would have held, half stake', now=txt(*nr), since='Dec 25', **R(sum(nr), 100)),
-      dict(name='NBA props, 3% price limit', what='Live half bets 2% to 3% worse than fair. Failed its past test, live at your request (paused for part of Dec 28)', now=txt(*l3), since='Dec 26', **R(sum(l3), 100)),
+      dict(name='NBA props, new injury rule', what='Props the old injury rule would have held, $30 ($15 before Dec 31)', now=txt(*nr), since='Dec 25', **R(sum(nr), 100)),
+      dict(name='NBA props, 3% price limit', what='Live bets 2% to 3% worse than fair, $30 ($15 before Dec 31). Failed its past test, live at your request (paused for part of Dec 28)', now=txt(*l3), since='Dec 26', **R(sum(l3), 100)),
       dict(name='NBA props, 3% limit on paper (Dec 28 only)', what='Props held back while the limit was 0% for one day. Closed. No bets', since='Dec 28', **lim(3)),
-      dict(name='NBA backup bump', what='Role players when a regular is out, half stake', now=f'{bump} graded', since='Dec 22', **R(bump, 100)),
+      dict(name='NBA backup bump', what='Role players when a regular is out, $30 ($15 before Dec 31)', now=f'{bump} graded', since='Dec 22', **R(bump, 100)),
       dict(name='NFL wind unders', what='Half bets at 10+ mph wind', now=txt(*wind), since='Dec 13', **R(sum(wind), None)),
       dict(name='NHL backup goalies', what='Half bets against a backup goalie', now=txt(*goal), since='Dec 13', **R(sum(goal), None))]),
      ('Collecting data only', [

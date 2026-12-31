@@ -98,8 +98,8 @@ if (MODE === 'scan') {
   const nflNews = await fpGet('/nfl/news?limit=30');
   const P = new Map();
   for (const p of (proj && proj.player) || []) P.set(pn(p.name), p);
-  // Dec 22 (user-approved): backup-minutes bump, LIVE at half stake. auto/nba_bump.py lists role players whose 28+ min teammate is newly out.
-  // Fitted Jan-Apr 2026; offline check was weak, so these are half bets. A list older than 30 min is ignored.
+  // Dec 22 (user-approved): backup-minutes bump, LIVE (half stake until Dec 31, then the normal prop stake). auto/nba_bump.py lists role players whose 28+ min teammate is newly out.
+  // Fitted Jan-Apr 2026; offline check was weak. A list older than 30 min is ignored.
   const BUMP = { minutes: 1.06, points: 0.75, rebounds: 0.18, assists: 0.23, three_points_made: 0.01 };
   const bumpToday = read('nba_bump.json', {}).today || {}, AVG = Date.now() - Date.parse(bumpToday.at || 0) < 6 * 3600e3 ? bumpToday.avg || null : null;
   if (Date.now() - Date.parse(bumpToday.at || 0) < 30 * 60e3) {
@@ -315,8 +315,8 @@ const isBBrow = (r) => r.line > MIN_LINE && r.mine && r.mine.edge >= BB_EDGE && 
       if (reason) r.wait_reason = reason; else delete r.wait_reason;
       if (note) r.bet_note = note; else delete r.bet_note;
       if (state === 'now') {
-        r.stake = PROPS_HALF ? '$15' : '$30'; r.stake_u = PROPS_HALF ? 0.5 : 1;   // Dec 21 (user): a full bet is $30. Dec 23 (user yes): NBA props are half bets until they beat the closing line
-        if (r.bumped) { r.stake = '$15'; r.stake_u = 0.5; r.bet_note = `${r.bet_note ? r.bet_note + '. ' : ''}Half bet: my backup bump is in this number (${r.bumped.join(', ')} out)`; }
+        r.stake = PROPS_HALF ? '$15' : '$30'; r.stake_u = PROPS_HALF ? 0.5 : 1;   // Dec 21 (user): a full bet is $30. Dec 23 (user yes): NBA props were half bets. Dec 31 (user): $30 on every NBA prop, bumped ones too (notify.json nba_props_stake)
+        if (r.bumped) { r.bet_note = `${r.bet_note ? r.bet_note + '. ' : ''}My backup bump is in this number (${r.bumped.join(', ')} out)`; }
         r.bet_now_at = (o && o.bet_now_at) || new Date().toISOString();
         if (r.priced_at >= RUN_START) r.checked_live = `${hm} ET: ${BNAME[r.mine.book]} ${r.mine.price > 0 ? '+' : ''}${r.mine.price}`;
         nowKeys.push(r);
