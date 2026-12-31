@@ -11,7 +11,7 @@ def rows():
     W = (L('ncaaw_model.json').get('record') or {}).get('main') or {}; A = L('ncaaw_absence.json'); AR, H = A.get('record') or {}, A.get('hindsight') or {}; O = L('line_watch_full.json').get('record') or {}
     Q = L('line_watch_full.json').get('openers') or []
     TR = {k: ((L('ncaaw_trank.json').get('record') or {}).get(k) or {}) for k in ('open', 'blend', 'morning')}
-    S = (L('smallconf_ledger.json').get('record') or {}).get('all') or {}; M = L('meac_ledger.json').get('record') or {}; E = [p for p in L('ev_ledger.json').get('picks', []) if p.get('league') == 'NCAAB']
+    S = (L('smallconf_ledger.json').get('record') or {}).get('all') or {}; SS = (L('smallconf_ledger.json').get('record') or {}).get('spreads') or {}; M = L('meac_ledger.json').get('record') or {}; E = [p for p in L('ev_ledger.json').get('picks', []) if p.get('league') == 'NCAAB']
     sp, ml = wl([p for p in E if p.get('mk') == 's']), wl([p for p in E if p.get('mk') == 'm']); alt = [r for r in L('alt_ledger.json').get('rows', []) if r.get('status') == 'GRADED']
     I = L('inj_ledger.json'); inj = wl(I.get('picks', [])); gap = wl([p for p in L('gap_ledger.json').get('picks', []) if (p.get('ev') or 0) >= .08]); T = wl(L('ev_testbooks_ledger.json').get('picks', []))
     ft = [r for r in L('fp_timing.json').get('rows', []) if r.get('status') in ('WIN', 'LOSS')]; dv, pr, so = (wl(L(f).get('picks', [])) for f in ('deriv_ledger.json', 'props_ledger.json', 'soccer_ledger.json'))
@@ -31,6 +31,7 @@ def rows():
       dict(name="Women's model 2, game morning", what="Same time and prices as Women's model, to compare the two", now=txt(TR['morning'].get('w', 0), TR['morning'].get('l', 0), mv(TR['morning'])), since='Dec 25', **R(TR['morning'].get('n') or 0, 100)),
       dict(name="Women's stars sitting out", what='Bet against a team when news says a star is out before tip', now=txt(AR.get('w', 0), AR.get('l', 0), mv(AR)) + (f". Stars who sat out: {H['stars_out']}, news reached us first on {H['flagged_before_tip']}" if H.get('stars_out') else ''), since='Dec 23', **R(AR.get('n') or 0, 100)),
       dict(name='Small-conference totals (MEAC included)', what='Our total at the first DraftKings number, 3+ points off', now=txt(S.get('w', 0), S.get('l', 0)), since='Dec 23', **R(S.get('n') or 0, 100)),
+      dict(name='Small-conference spreads (MEAC included)', what='Our spread at the first DraftKings number, 3+ points off. Past test: 62-56, no profit, failed', now=txt(SS.get('w', 0), SS.get('l', 0)), since='Dec 31', **R(SS.get('n') or 0, 100)),
       dict(name='MEAC ratings, first version', what='Older MEAC number from scores only', now=txt(M.get('w', 0), M.get('l', 0)), since='Dec 21', **R(M.get('w', 0) + M.get('l', 0), 100)),
       dict(name="Men's college spreads", what='Same price rule as totals, no bets', now=txt(*sp), since='Dec 20', **R(sum(sp), None)),
       dict(name='Alternate lines', what='Whether another line at the same book is a better price on our picks', now=f'{len(alt)} picks checked', since='Dec', **R(len(alt), None)),

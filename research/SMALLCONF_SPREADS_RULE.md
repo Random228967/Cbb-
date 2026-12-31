@@ -19,3 +19,12 @@ Dec 31, 2026, his request. Paper only: no bets, no alerts, no Odds API credits. 
 
 **Live paper test:** first DraftKings spread the watcher sees, same 3+ gap and 5+ games. Read at 100 graded, separate from totals. Runs whatever the backtest says, because he asked for both. Real money needs all four above on the paper picks, and his yes.
 **Counts as one new idea.** No other cut will be tried.
+
+## Result (Dec 31, 2026): failed, passed 1 of 4
+Added after the run; nothing above changed. Prices: DraftKings openers from the saved sportsbook archive, games to Dec 12, 2026. Closing value is against DraftKings' close (no Pinnacle spreads in that archive).
+- Share of the gap that showed up 0.176 (range 0.01 to 0.34), SD 10.92, 3,074 games.
+- **2025-26 and 2026-27:** 62-56, 52.5% (range 45.6% to 59.3%), average odds 1.89, break-even 53.0%, -0.5% (range -13.7% to +12.5%). +0.98 points against the close (range +0.69 to +1.29). Log loss 0.6919 against 0.6974.
+- 2023-24: 97-84, +2.2%. 2024-25: 64-61, -2.7%. MEAC, four seasons: 4-4.
+- A point worse than the opener: 59-59, -5.3%. Saved DraftKings prices from 9 AM on (30 days): 26-25, -4.2%, log loss worse than the market.
+- 2+ cut in 2025-26: 151-161 (Dec 23 count was 157-166).
+- Code check: totals at 3+ in 2025-26 came out 241-199 here, 280-208 on Dec 23. The lines and conference grouping differ, so the counts do not match exactly.
