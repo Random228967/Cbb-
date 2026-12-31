@@ -3,7 +3,7 @@ name: NHL shots paper test
 on:
   schedule:
     - cron: '25 12 * * *'   # 7:25 AM ET: grade last night, rebuild ratings
-    - cron: '25 0,1,2,3,15,16,17,18,19,20,21,22,23 * * *'   # hourly looks, 75 to 200 minutes before each game, then once near puck drop
+    - cron: '25 0-11,13-23 * * *'   # hourly: DraftKings' first price from ESPN (free); other books 75 to 200 minutes before each game, then once near puck drop
   workflow_dispatch:
     inputs:
       sched: { description: 'Set by the starter only', required: false, default: '' }
