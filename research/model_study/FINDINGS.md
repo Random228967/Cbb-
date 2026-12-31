@@ -615,3 +615,8 @@ CONTEST and Sunday GitHub sweep: SKIPPED (private repo not attached to scheduled
 - RULE CHANGED (user, Dec 31): NBA props picked from the FantasyPros number are paper only (notify.json nba_fp_props). App v10.42.6: they left the Picks tab and are marked PAPER TEST on the FP tab; no alert, no stake. 'Line wasn't there' no longer brings them back.
 - RULE CHANGED BACK (user, Dec 31, about 20 minutes later): NBA props from the FantasyPros number are BET NOW again, $30 each (notify.json nba_fp_props live, nba_props_stake full), after study WHY1.
 - RULE (user yes, Dec 31): an NBA prop held for a questionable 20+ minute teammate that clears under 2 hours before tip is a paper pick, not a bet (study LATE1; auto/prop_injury.mjs lateClear). App v10.42.8.
+
+## Dec 31, 2026: NHL shots on goal (branch claude/nhl-sog, research/nhl_sog)
+- FREE PRICE HISTORY: ESPN core API `.../events/{id}/competitions/{id}/odds/{100|58}/propBets?limit=1000` keeps past player props with opening and latest price. Shots on goal: DraftKings (100) all of 2026-27, almost none Dec 2025-Apr 2026; ESPN BET (58) Oct-Nov 2025, where the "latest" price is after the game, so use the opening one. DraftKings rows have no side: the over comes first. Likely works for other props and sports.
+- Projection beats DraftKings' opening shots price but is not proven against the last price before puck drop, and showed nothing on ESPN BET. Paper tests: opening price (free feed) and near game time.
+- Tested and dropped: opposing goalie, win chance, game total. Teammates out matters little once recent ice time is known.
