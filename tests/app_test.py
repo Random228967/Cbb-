@@ -11,7 +11,7 @@ def check(name,c,info=''):
     if c: ok+=1; print('PASS',name)
     else: bad.append(name); print('FAIL',name,str(info)[:400])
 def evdata():
-    ev=load('ev_ledger.json'); base=[p for p in ev['picks'] if p.get('bet')][-1]
+    ev=load('ev_ledger.json'); base=dict([p for p in ev['picks'] if p.get('bet')][-1],books3=None)   # books3: the newest real bet's own prices would replace the mocked ones
     def mk(i,**k): 
         p=copy.deepcopy(base); 
         for x in('skip_alerted_at','edge_now','alert_failed','note','pin_clv_ev','clv_ev'): p.pop(x,None)

@@ -15,6 +15,7 @@ for f in ('/tmp/scanner_test_state.json','/tmp/ev_sent_alerts.json','/tmp/oa_cac
     if os.path.exists(f): os.remove(f)
 env=dict(os.environ,GITHUB_TOKEN='x',GH_TOKEN='x',GITHUB_REPOSITORY='a/b',ODDS_API_KEY='x',NTFY_TOPIC='')
 r=subprocess.run(['node','--import','./tests/scanner_mock.mjs','auto/ev_scan.mjs'],cwd=W,env=env,capture_output=True,text=True,timeout=120)
+if os.path.exists('/tmp/scanner_test_state.json'): subprocess.run(['node',ROOT+'tests/open_state.mjs','/tmp/scanner_test_state.json'],check=True)   # the scanner saves locked files
 st=json.load(open('/tmp/scanner_test_state.json')) if os.path.exists('/tmp/scanner_test_state.json') else {'files':{}}
 P=[p for f in ('ev_ledger.json','ev_pin_ledger.json') if f in st['files'] for p in json.loads(base64.b64decode(st['files'][f]['c']))['picks'] if p.get('bet')]
 check('scanner made a bet',P,r.stdout[-900:]+r.stderr[-500:])

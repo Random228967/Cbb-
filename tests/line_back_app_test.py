@@ -1,8 +1,8 @@
 # "Line wasn't there" on every bet card on Picks, and lines that come back (v10.40): python3 tests/line_back_app_test.py  (mocked GitHub)
 import json,sys; src=open(__file__.replace('line_back_app','app')).read().split("with sync_playwright() as pw:")[0].replace('8124','8147'); exec(compile(src,'x','exec'))
-T=dict(id='n1_n',gid='n1',day=(now+dt.timedelta(days=1)).strftime('%Y%m%d'),commence_time=iso(1500),home='Dayton',away='Lions',matchup='Lions @ Dayton',side='under',selection='Under 144.5',line=144.5,price=-110,book='fanduel',book_name='FanDuel',link='',worst_line=143.5,worst_price=-125,stake=15,bet=True,missing=0,status='OPEN',logged_at=iso(-10))
-base={'live_tests_ledger.json':dict(picks=[]),'morning_ledger.json':dict(picks=[]),'night_ledger.json':dict(picks=[T]),'early_ledger.json':dict(picks=[]),'bonus_today.json':dict(day='2020-01-01',tokens=[]),'fp_ledger.json':dict(picks=[]),'real_bets.json':dict(bets=[])}
-FK='fp|EFr|Fresh Guy|Over|14.5|player_points'; EK='ev|NCAAB_test7_t_over'; NK='night|n1_n'
+T=dict(id='n1_e',gid='n1',day=(now+dt.timedelta(days=1)).strftime('%Y%m%d'),commence_time=iso(1500),home='Dayton',away='Lions',matchup='Lions @ Dayton',side='under',selection='Under 144.5',line=144.5,price=-110,book='fanduel',book_name='FanDuel',link='',worst_line=143.5,worst_price=-125,stake=15,bet=True,missing=0,status='OPEN',logged_at=iso(-10))
+base={'live_tests_ledger.json':dict(picks=[]),'morning_ledger.json':dict(picks=[]),'night_ledger.json':dict(picks=[]),'early_ledger.json':dict(picks=[T]),'bonus_today.json':dict(day='2020-01-01',tokens=[]),'fp_ledger.json':dict(picks=[]),'real_bets.json':dict(bets=[])}
+FK='fp|EFr|Fresh Guy|Over|14.5|player_points'; EK='ev|NCAAB_test7_t_over'; NK='early|n1_e'
 def app(pw,ck,fp=None):
     a=App(pw,fp=fp or fpdata()); a.files={**{k:json.dumps(v) for k,v in base.items()},'bet_checks.json':json.dumps(dict(checks=ck))}; return a.go(4500)
 with sync_playwright() as pw:
