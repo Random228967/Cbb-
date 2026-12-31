@@ -1,4 +1,4 @@
-import { split, tipSoon, nickKey } from '../auto/prop_injury.mjs';
+import { split, tipSoon, nickKey, lateClear } from '../auto/prop_injury.mjs';
 let bad = 0; const ok = (n, c) => { console.log(c ? 'ok  ' : 'FAIL', n); if (!c) bad++; };
 const avgs = { knicks: { 'josh hart': 34, 'jalen brunson': 36, 'tyler kolek': 11 }, spurs: { 'victor wembanyama': 32, 'maliq brown': 10 } }, none = () => null;
 const q = (name) => ({ name, label: name, kind: 'question' }), S = (k, s, a = avgs, pm = none) => split({ me: 'josh hart', teams: { knicks: k, spurs: s }, avgs: a, projMin: pm });
@@ -12,4 +12,12 @@ x = S([q('tyler kolek')], [q('maliq brown')], null); ok('minutes missing: hold e
 x = S([q('josh hart')], []); ok('player himself is handled separately', !x.all.length);
 const n = Date.now(); ok('60 min to tip settles', tipSoon(n + 60 * 60e3, n)); ok('90 min does not', !tipSoon(n + 90 * 60e3, n)); ok('started does not', !tipSoon(n - 1, n));
 ok('76ers key', nickKey('Philadelphia 76ers') === 'ers' && nickKey('Portland Trail Blazers') === 'blazers');
+{ const tip = 1e12, at = (min) => tip - min * 60e3, L = (e, state, question, min) => lateClear(e, { state, question, tip, now: at(min) }); let v;
+v = L(undefined, 'now', false, 60); ok('never held: a bet', !v.paper && !v.e);
+v = L(undefined, 'wait', true, 300); v = L(v.e, 'now', false, 200); ok('held, cleared 200 min before: a bet', !v.paper); v = L(v.e, 'now', false, 30); ok('and it stays a bet', !v.paper);
+v = L({ held: at(300) }, 'now', false, 70); ok('held, cleared 70 min before: paper', v.paper); v = L(v.e, 'now', false, 20); ok('and it stays paper', v.paper);
+v = L(v.e, 'wait', false, 65); ok('waiting on price is not a pick', !v.paper);
+v = L({ held: at(500), cleared: at(400) }, 'wait', true, 180); v = L(v.e, 'now', false, 60); ok('held again, cleared late: paper', v.paper);
+v = L(undefined, 'now', true, 60); ok('still questionable close to tip: paper', v.paper);
+v = L(undefined, 'wait', false, 90); ok('a price hold leaves no mark', !v.e); }
 process.exit(bad ? 1 : 0);

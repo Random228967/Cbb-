@@ -19,3 +19,14 @@ export function split({ me, teams, avgs, projMin }) {
   }
   return { side, hold, note, all };
 }
+// Dec 31 (user yes): a prop held for a questionable teammate who plays 20+ minutes, and cleared less than 2 hours before tip, is a paper pick, not a bet
+// (his bets of that kind went 3-9 against 16-14 for his other late bets; study LATE1). Cleared earlier than that = a normal bet, and it stays one.
+// e = what is remembered for this prop ({ held, cleared } ms) or undefined. question = such a teammate is questionable right now. Returns { e, paper }.
+export const LATE_CLEAR_MIN = 120;
+export function lateClear(e, { state, question, tip, now = Date.now() }) {
+  if (state === 'wait' && question) return { e: { held: now }, paper: false };          // on hold (again)
+  if (state === 'now' && question && !e) e = { held: now };                              // first seen close to tip and still open
+  if (state !== 'now' || !e) return { e, paper: false };
+  if (!e.cleared) e = { ...e, cleared: now };
+  return { e, paper: tip - e.cleared < LATE_CLEAR_MIN * 60e3 };
+}

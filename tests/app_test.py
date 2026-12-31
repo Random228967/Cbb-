@@ -71,7 +71,7 @@ def quiet():   # made-up boosts (one open, one used) and no real totals or goali
     f['bonus_today.json']=json.dumps(dict(day=day(-1),until=day(1),note='',footer='',tokens=[tok(1,'open'),tok(2,'used')])); return f
 with sync_playwright() as pw:
     print('--- normal'); a=App(pw,fp=fpdata()); a.files=quiet(); a.go(); t=a.txt('#nuPicks'); a.p.screenshot(path='/tmp/t/picks.png',full_page=False)
-    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.42.7')
+    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.42.8')
     cards=a.p.eval_on_selector_all(':is(#nuPicks,#nuRest) > article','e=>e.map(x=>x.innerText)')
     c=lambda n: next((x for x in cards if f'Over {140+n}.5' in x),'')
     check('fresh 2.6% college bet is not called moved','moved' not in c(1),c(1)); check('break-even shown','Break-even price: -113' in c(1),c(1))
@@ -152,5 +152,8 @@ with sync_playwright() as pw:
 with sync_playwright() as pw:
     print('--- v10.42.6 FantasyPros props are paper'); d=fpdata(); d['paper']=True; a=App(pw,fp=d); a.files=quiet(); a.go(); t=a.txt('#nuPicks'); check('paper prop is not on Picks','Fresh Guy' not in t and 'BET NOW' not in t,t[:300])
     a.tab('nuVFp'); f=a.txt('#nuFpBody'); check('paper prop is on the FP tab, marked, no button','Fresh Guy' in f and 'PAPER TEST' in f.upper() and 'BET NOW' not in f and not a.p.locator('#nuFpBody a.nu-big').count(),f[:400]); card=a.p.locator('#nuFpBody article',has_text='Fresh Guy').inner_text(); check('all three books on the card, also past the price limit','DraftKings' in card and 'FanDuel' in card and '-118' in card.replace('\u2212','-') and 'Fanatics' in card and 'not offered' in card and 'worse than fair' in card,card); a.p.locator('#nuFpBody article',has_text='Fresh Guy').screenshot(path='/tmp/t/prop.png'); check('no bets heading','Paper test picks' in f and 'Bets to make' not in f,f[:200]); check('paper props no page errors',not a.err,a.err); a.close()
+with sync_playwright() as pw:
+    print('--- v10.42.8 injury-held late props are paper'); d=fpdata(); fg=next(r for r in d['rows'] if r['player']=='Fresh Guy'); next(r for r in d['rows'] if r['player']=='Edge Guy').update(p_market=.53); fg.update(paper_only=True,paper_why='Held for a questionable teammate until under 2 hours before tip'); a=App(pw,fp=d); a.files=quiet(); a.go(); t=a.txt('#nuPicks'); check('held-late prop is not on Picks, others stay','Fresh Guy' not in t and 'Edge Guy' in t and 'BET NOW' in t,t[:400])
+    a.tab('nuVFp'); f=a.txt('#nuFpBody'); card=a.p.locator('#nuFpBody article',has_text='Fresh Guy').inner_text(); check('held-late prop marked paper, no button','PAPER TEST' in card.upper() and 'Held for a questionable' in card and not a.p.locator('#nuFpBody article',has_text='Fresh Guy').locator('a.nu-big').count() and 'Bets to make' in f and 'Paper test picks' in f,card); check('held-late no page errors',not a.err,a.err); a.close()
 print('\nPASSED',ok,'FAILED',bad)
 sys.exit(1 if bad else 0)

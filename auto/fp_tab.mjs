@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import { propsFull, fpPaper } from './bet_rules.mjs';
 import { PROP_FLOOR, nflPropCap, paidCloseCap, propsMoreOk } from './credits.mjs';
 import { pinProps, pinCheck } from './pin_props.mjs';   // Dec 21: Pinnacle's own props as a price check (information only)
-import { split as injSplit, nickKey, tipSoon, SETTLE_MIN } from './prop_injury.mjs';   // Dec 25 (user yes): narrower injury hold
+import { split as injSplit, nickKey, tipSoon, SETTLE_MIN, lateClear } from './prop_injury.mjs';   // Dec 25 (user yes): narrower injury hold
 import { tipScan } from './tip_scan.mjs';   // Dec 25 (user yes): full re-scan about an hour before tip
 import { limitLog, worse as limWorse } from './limit_test.mjs';   // Dec 26 (user): 3% and 4% price limits, paper only
 import { observe as gapObserve, grade as gapGrade, openDays as gapDays } from './gap_test.mjs';   // Dec 22: off-market price paper test (no extra credits, never alerts)
@@ -262,6 +262,7 @@ const isBBrow = (r) => r.line > MIN_LINE && r.mine && r.mine.edge >= BB_EDGE && 
   // Dec 18 (user-approved): BET NOW only for bet-button props with no injury questions on either team. Questionable players, or teammates
   // whose status could change his minutes, wait for the late-afternoon update (5 PM ET+); then the row becomes 'now' if the player himself is
   // clear and the re-checked price still passes. Fields per bet-button row: bet_state 'now'|'wait'|'out', wait_reason, bet_now_at, bet_note.
+  for (const [k, e] of Object.entries(led.inj_held || {})) if (Date.now() - e.held > 36 * 3600e3) delete led.inj_held[k];
   const nowKeys = [], limNear = [];   // limNear: props held only by the live price limit (paper test)
   let pinN = null;   // Dec 21 (user): every NBA prop is compared with Pinnacle's current line. Shown on the card; never changes bet_state (it blocked worse prices for part of Dec 28).
   try { const PP = await pinProps('NBA', cn); try { gapObserve(GAPJ, PP.ok ? PP : null, cn); } catch (e) { console.log('gap test error', String(e).slice(0, 120)); } if (PP.ok) { pinN = 0; for (const r of rows) { r.pin = pinCheck(r, PP, cn); if (r.pin) pinN++; } } else for (const r of rows) delete r.pin; console.log(`pinnacle check NBA: ${PP.ok ? `${PP.map.size} props posted, ${pinN} of ${rows.length} rows matched` : 'feed unavailable'}`); } catch (e) { console.log('pinnacle check error', String(e).slice(0, 100)); }
@@ -273,12 +274,12 @@ const isBBrow = (r) => r.line > MIN_LINE && r.mine && r.mine.edge >= BB_EDGE && 
     const hm = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
     const short = (a) => a.slice(0, 3).join(', ') + (a.length > 3 ? ` +${a.length - 3} more` : '');
     for (const r of rows) {
-      const clear = () => { for (const k of ['bet_state', 'wait_reason', 'bet_now_at', 'bet_note', 'play_now', 'stake', 'stake_u', 'old_rule_hold', 'fyi']) delete r[k]; };
+      const clear = () => { for (const k of ['bet_state', 'wait_reason', 'bet_now_at', 'bet_note', 'play_now', 'stake', 'stake_u', 'old_rule_hold', 'fyi', 'paper_only', 'paper_why']) delete r[k]; };
       const ps = placedSide[`${r.event_id}|${r.player}|${r.mk}`];
       if (r.early && isBBrow(r) && !(ps && ps !== r.side)) { clear(); r.bet_state = 'wait'; r.play_now = false; r.wait_reason = 'Preview only: price and injuries get re-checked on game day'; continue; }   // Dec 24 fix: without a state the app showed a plain Bet button on previews
       if (r.early || !isBBrow(r) || (ps && ps !== r.side)) { clear(); continue; }
       const o = pkPrior.get(`${r.event_id}|${r.player}|${r.mk}|${r.side}|${r.line}`);
-      let state, reason = null, note = null;
+      let state, reason = null, note = null, question = false;
       if (!espnInj) { state = 'wait'; reason = 'ESPN injury report unavailable this run'; }
       else {
         const [aw, hmT] = String(r.game).split(' @ '), me = cn(r.player), list = {}, late = tipSoon(r.commence_time);
@@ -296,6 +297,7 @@ const isBBrow = (r) => r.line > MIN_LINE && r.mine && r.mine.edge >= BB_EDGE && 
         }
         const X = injSplit({ me, teams: list, avgs: AVG, projMin: (n) => { const p = P.get(pn(n)); return p ? Number(p.minutes) : null; } });
         const teamQ = [...(X.hold.q.length ? [`Questionable: ${short(X.hold.q)}`] : []), ...(X.hold.fresh.length ? [`new absence: ${short(X.hold.fresh)}`] : [])].join('; ');
+        question = X.hold.q.length > 0;
         r.old_rule_hold = X.all.length > 0 && !LATE;   // would the old rule still be holding this? (for the separate record)
         if (self === 'out') { state = 'out'; reason = `${r.player} is out`; }
         else if (self === 'question') { state = 'wait'; reason = `${r.player} questionable`; }
@@ -315,11 +317,15 @@ const isBBrow = (r) => r.line > MIN_LINE && r.mine && r.mine.edge >= BB_EDGE && 
         if (skipWhy) { state = 'out'; reason = skipWhy; r.manual_skip = true; note = null; }
       } catch (e) { /* no skip file */ }
       r.bet_state = state; r.play_now = state === 'now';
+      {   // Dec 31 (user yes): held for a questionable key teammate and cleared under 2 h before tip = paper (prop_injury.mjs lateClear). Remembered per player, stat and side, so a moved line does not lose it
+        const k = `${r.event_id}|${r.player}|${r.mk}|${r.side}`, H = (led.inj_held ||= {}), v = lateClear(H[k], { state, question: question && (state === 'now' || /^Questionable:/.test(reason || '')), tip: new Date(r.commence_time).getTime() });
+        if (v.e) H[k] = v.e; if (v.paper) { r.paper_only = true; r.paper_why = 'Held for a questionable teammate until under 2 hours before tip'; } else { delete r.paper_only; delete r.paper_why; }
+      }
       if (reason) r.wait_reason = reason; else delete r.wait_reason;
       if (note) r.bet_note = note; else delete r.bet_note;
       if (state === 'now') {
         r.stake = PROPS_HALF ? '$15' : '$30'; r.stake_u = PROPS_HALF ? 0.5 : 1;   // Dec 21 (user): a full bet is $30. Dec 23 (user yes): NBA props were half bets. Dec 31 (user): $30 that day, bumped ones too (bet_rules.mjs propsFull)
-        if (FP_PAPER) { delete r.stake; delete r.stake_u; }
+        if (FP_PAPER || r.paper_only) { delete r.stake; delete r.stake_u; }
         if (r.bumped) { r.bet_note = `${r.bet_note ? r.bet_note + '. ' : ''}My backup bump is in this number (${r.bumped.join(', ')} out)`; }
         r.bet_now_at = (o && o.bet_now_at) || new Date().toISOString();
         if (r.priced_at >= RUN_START) r.checked_live = `${hm} ET: ${BNAME[r.mine.book]} ${r.mine.price > 0 ? '+' : ''}${r.mine.price}`;
@@ -430,10 +436,10 @@ const isBBrow = (r) => r.line > MIN_LINE && r.mine && r.mine.edge >= BB_EDGE && 
     if (p.status === 'OPEN' && !p.new_rule) Object.assign(p, { new_rule: true, new_rule_at: new Date().toISOString(), new_rule_price: r.mine.price, new_rule_line: r.line });
   }
   // Dec 31 (user): every pick that passes all the rules while they are paper gets its own record (fp_paper: true), at the price seen then.
-  if (FP_PAPER) for (const r of nowKeys) {
+  for (const r of nowKeys) if (FP_PAPER || r.paper_only) {
     const id = `fp_${day}_${pn(r.player).replace(/ /g, '_')}_${r.mk}_${r.side}`; let p = led.picks.find((x) => x.pick_id === id);
     if (!p) { have.add(id); led.picks.push(p = { pick_id: id, ...r, logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0 }); }
-    if (p.status === 'OPEN' && !p.fp_paper) Object.assign(p, { fp_paper: true, fp_paper_at: new Date().toISOString(), fp_paper_price: r.mine.price, fp_paper_line: r.line, fp_paper_p_market: r.p_market ?? null });
+    if (p.status === 'OPEN' && !p.fp_paper) Object.assign(p, { fp_paper: true, ...(r.paper_only ? { inj_paper: true } : {}), fp_paper_at: new Date().toISOString(), fp_paper_price: r.mine.price, fp_paper_line: r.line, fp_paper_p_market: r.p_market ?? null });
   }
   // Dec 26: live bets the old 2% limit would have blocked (2-3% worse than fair) get their own record (limit3: true). Reviewed at 100 graded.
   for (const r of nowKeys) { const ev = limWorse(r, dec); if (ev == null || ev >= -0.02 - 1e-9) continue;
@@ -460,7 +466,7 @@ const isBBrow = (r) => r.line > MIN_LINE && r.mine && r.mine.edge >= BB_EDGE && 
     const NOTIFY = read('auto/notify.json', {}), NTFY = env.NTFY_TOPIC || NOTIFY.ntfy_topic;
     led.fp_alerted = led.fp_alerted || {}; for (const d of Object.keys(led.fp_alerted)) if (d < day) delete led.fp_alerted[d];
     const sent = (led.fp_alerted[day] ||= []);
-    const fresh = nowKeys.filter((r) => new Date(r.commence_time) - Date.now() > 10 * 60e3 && !sent.includes(`${r.player}|${r.mk}|${r.side}|${r.line}`) && !sent.includes(`${r.player}|${r.mk}|${r.side}`)
+    const fresh = nowKeys.filter((r) => !r.paper_only && new Date(r.commence_time) - Date.now() > 10 * 60e3 && !sent.includes(`${r.player}|${r.mk}|${r.side}|${r.line}`) && !sent.includes(`${r.player}|${r.mk}|${r.side}`)
       && !led.picks.some((p) => p.user_placed && p.event_id === r.event_id && cn(p.player) === cn(r.player) && p.mk === r.mk && p.side === r.side));   // Dec 21 fix: no second alert for a prop already bet when only the line moved
     const hm = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
     let pushed = false;

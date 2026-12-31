@@ -92,6 +92,7 @@ export function propOffer(it, J, rows, now) {   // J = the event's live odds. ->
   for (const f of ['early', 'wait_reason', 'bet_note', 'fyi', 'pin', 'old_rule_hold', 'manual_skip', 'one_off']) delete row[f]; return { row };
 }
 export function injuryHold(it, rows, espn) {   // -> reason or null. He must be clear himself; a hold the props job already has on him counts too
+  if (rows.some((r) => r.event_id === it.ev && flat(r.player) === flat(it.player) && r.mk === it.mk && r.paper_only)) return 'paper pick (cleared late after an injury hold)';
   if (!Array.isArray(espn?.injuries)) return 'injury report unavailable';
   for (const t of espn.injuries) for (const e of t.injuries || []) if (flat(e.athlete?.displayName) === flat(it.player)) { const c = String(e.shortComment || e.longComment || ''); if (/^out$/i.test(e.status || '') || !/(?<!not )\bavailable\b|\bprobable\b|will play|cleared to play|will return/i.test(c)) return 'injury report'; }
   return rows.some((r) => r.event_id === it.ev && r.player === it.player && (r.bet_state === 'out' || (r.bet_state === 'wait' && /uestionable|new absence|injury news/.test(r.wait_reason || '')))) ? 'injury hold' : null;

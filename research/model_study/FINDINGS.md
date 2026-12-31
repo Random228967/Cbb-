@@ -614,3 +614,4 @@ CONTEST and Sunday GitHub sweep: SKIPPED (private repo not attached to scheduled
 - RULE CHANGED (user yes, Dec 31, later the same day): scanner college totals need a 4%+ edge at every book, not only DraftKings (study DK1: DraftKings was not the problem). Test tests/total_edge_gate.sh; app v10.42.3.
 - RULE CHANGED (user, Dec 31): NBA props picked from the FantasyPros number are paper only (notify.json nba_fp_props). App v10.42.6: they left the Picks tab and are marked PAPER TEST on the FP tab; no alert, no stake. 'Line wasn't there' no longer brings them back.
 - RULE CHANGED BACK (user, Dec 31, about 20 minutes later): NBA props from the FantasyPros number are BET NOW again, $30 each (notify.json nba_fp_props live, nba_props_stake full), after study WHY1.
+- RULE (user yes, Dec 31): an NBA prop held for a questionable 20+ minute teammate that clears under 2 hours before tip is a paper pick, not a bet (study LATE1; auto/prop_injury.mjs lateClear). App v10.42.8.
