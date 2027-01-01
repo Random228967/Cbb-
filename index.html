@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.42.16">
+<html lang="en" data-build="v10.42.17">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.42.16</title>
+  <title>CBB Deep Edge Engine — Build v10.42.17</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -363,7 +363,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.42.16</span>
+        <span class="badge-build" id="buildBadge">v10.42.17</span>
       </div>
     </div>
   </header>
@@ -439,7 +439,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.42.16';
+      var BUILD_VERSION = 'v10.42.17';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1126,7 +1126,7 @@
       function lvZ(p) { var a = -4, b = 4; for (var i = 0; i < 40; i++) { var m = (a + b) / 2; if (lvPhi(m) < p) a = m; else b = m; } return a; }
       // 'Collin Murray-Boyles Under 15.5 Points' -> what to count. null = not certain, so no bar.
       function lvLeg(t, par) {
-        var s = String(t || '').replace(/[−–]/g, '-').replace(/\((?!\+)[^)]*\)/g, ' ').replace(/\[W\]/g, ' ').replace(/\s+/g, ' ').trim(), m; if (/quarter|\bhalf\b|\b[1-4][hq]\b|\b[hq][1-4]\b|period|inning|first|race to|margin|double|decision/i.test(s)) return null;
+        var s = String(t || '').replace(/[−–]/g, '-').replace(/\((?!\+)[^)]*\)/g, ' ').replace(/\[W\]/g, ' ').replace(/\s+/g, ' ').trim(), m; s = s.replace(/^(.+? (?:[+-]\d+(?:\.\d+)?|ML|money ?line|to win)) (?:vs\.?|at|@) .+$/i, '$1'); if (/quarter|\bhalf\b|\b[1-4][hq]\b|\b[hq][1-4]\b|period|inning|first|race to|margin|double|decision/i.test(s)) return null;
         if ((m = s.match(/^(.+?) (Over|Under) (\d+(?:\.\d+)?) ([A-Za-z0-9].*)$/i)) && lvStat(m[4])) return { k: 'p', who: m[1], over: /over/i.test(m[2]), line: +m[3], stat: lvStat(m[4]) };
         if ((m = s.match(/^(.+?) (\d+)\+ ([A-Za-z0-9].*)$/)) && lvStat(m[3])) return { k: 'p', who: m[1], over: true, line: +m[2] - 0.5, stat: lvStat(m[3]), plus: m[2] + '+' };
         if ((m = s.match(/^(?:(.*?) )?(Over|Under) (\d+(?:\.\d+)?)$/i))) return { k: 't', who: m[1] || '', over: /over/i.test(m[2]), line: +m[3], par: par };
@@ -1140,6 +1140,8 @@
       }
       function lvLeague(x) {
         var c = nuChecksRO()[x.key] || {}, l = String(x.sport || c.league || (c.row || {}).sport || (/^(night|early|morning|argon|meac|smallconf)\|/.test(x.key || '') ? 'NCAAM' : '')).toUpperCase(); if (/\[W\]/.test(x.sel + x.game)) return ['NCAAW'];
+        if (!l && /^bonus\|/.test(x.key || '')) { var t = [c.title, x.game, x.sel].join(' ');   // v10.42.17: a boost carries no sport, so college football was never looked up
+          return /soccer|premier league|both teams to score/i.test(t) ? [] : /\bNBA\b/.test(t) ? ['NBA'] : /\bNFL\b/.test(t) ? ['NFL'] : /\bNHL\b|hockey|winter classic/i.test(t) ? ['NHL'] : /college football|\bCFP\b|\bbowl\b/i.test(t) ? ['NCAAF'] : ['NBA', 'NFL', 'NHL', 'NCAAF']; }
         l = { NCAAB: 'NCAAM', CFB: 'NCAAF', WNCAAB: 'NCAAW' }[l] || l; return LV_LG[l] ? [l] : /^(UFC|MMA|BOX|SOCC|TENN|MLB|GOLF)/.test(l) ? [] : ['NBA', 'NFL', 'NHL'];
       }
       async function lvGet(path) { var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 12000); try { var r = await fetch(LV_URL + path, { signal: c.signal }); if (!r.ok) throw new Error('ESPN ' + r.status); return await r.json(); } finally { clearTimeout(t); } }
@@ -1181,9 +1183,9 @@
         return o;
       }
       async function lvBet(x) {   // -> [{ txt, r }] for a bet whose game is on (or just ended), null when no game of it has started
-        var etd = function (t) { return new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }, now = Date.now(), lgs = lvLeague(x), days = x.start ? [etd(x.start)] : [x.day, etd(now)].filter(function (d, i, a) { return d && d <= etd(now) && a.indexOf(d) === i; }), ls = lvLegs(x), evs = [], all = [];
+        var etd = function (t) { return new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }, now = Date.now(), lgs = lvLeague(x), days = x.start ? [etd(x.start)] : (lgs.indexOf('NCAAF') >= 0 && x.day ? [0, 1, 2, 3].map(function (i) { return new Date(new Date(x.day + 'T12:00:00Z').getTime() + i * 864e5).toISOString().slice(0, 10); }) : [x.day, etd(now)]).filter(function (d, i, a) { return d && d <= etd(now) && a.indexOf(d) === i; }), ls = lvLegs(x), evs = [], all = [];
         if (!lgs.length || !days.length || !ls.some(function (l) { return l.leg; })) return null;
-        var gm = String(x.game || '').replace(/\s+(tonight|today)?\s*\d{1,2}:\d{2}\s*[AP]M/gi, '').replace(/,?\s*tonight\b/gi, '').split(/\s*\/\s*|,\s*|\s+\+\s+/).map(function (g) { return g.split(/\s+(?:@|vs\.?|at)\s+/i); }).filter(function (g) { return g.length === 2; });
+        var gm = String(x.game || '').replace(/\s+(tonight|today|mon|tue|wed|thu|fri|sat|sun)?\s*\d{1,2}:\d{2}\s*[AP]M/gi, '').replace(/,?\s*tonight\b/gi, '').split(/\s*\/\s*|,\s*|\s+\+\s+/).map(function (g) { return g.split(/\s+(?:@|vs\.?|at)\s+/i); }).filter(function (g) { return g.length === 2; });
         for (var d = 0; d < days.length && !evs.length; d++) {
           var B = [], er = null; for (var i = 0; i < lgs.length; i++) try { B = B.concat(await lvBoard(lgs[i], days[d])); } catch (e) { er = e; } if (er && !B.length) throw er;
           all = all.concat(B); gm.forEach(function (g) { var e = lvFind(g[0], g[1], B); if (e && evs.indexOf(e) < 0) evs.push(e); });
@@ -1191,13 +1193,13 @@
         if (x.start) evs = evs.filter(function (e) { return Math.abs(new Date(e.date) - new Date(x.start)) < 12 * 3600e3; });
         var pool = evs.length ? evs : gm.length ? [] : all, spot = ls.map(function (l) {   // which game each leg is in
           var g = l.leg; if (!g) return null; if (g.k === 's' || g.k === 'm') return lvOnly(g.who, pool);
-          if (g.k === 't' && evs.length > 1) { var P = g.who.split(/\s*-\s*|\s+@\s+/), H = P.map(function (q) { return lvOnly(q, pool); }).filter(Boolean); return H.length && H.every(function (h) { return h.ev === H[0].ev; }) ? H[0] : null; }
+          if (g.k === 't' && evs.length !== 1 && g.who) { var P = g.who.split(/\s*-\s*|\s+@\s+/), H = P.map(function (q) { return lvOnly(q, pool); }).filter(Boolean); return H.length && H.every(function (h) { return h.ev === H[0].ev; }) ? H[0] : null; }
           return evs.length === 1 ? { ev: evs[0] } : g.k === 'p' && evs.length ? { many: evs } : null;
         });
         var need = []; spot.forEach(function (s) { (s ? s.many || [s.ev] : []).forEach(function (e) { if (need.indexOf(e) < 0) need.push(e); }); });
         var G = {}; await Promise.all(need.map(async function (e) { if (e.state !== 'pre' || new Date(e.date).getTime() <= now) G[e.id] = await lvGame(e); })); var on = Object.keys(G).filter(function (k) { return G[k].ev.state !== 'pre'; }); if (!on.length) { var pre = need.map(function (e) { return e.date; }).sort()[0]; if (pre) LV.pre[x.key] = pre; return null; }   // its first game's start time, for the list
         return { live: on.some(function (k) { return G[k].ev.state === 'in'; }), at: Math.min.apply(null, on.map(function (k) { return G[k].at; })), legs: ls.map(function (l, i) {
-          var s = spot[i], g = l.leg, o = { txt: l.txt, leg: g }; if (!g || !s) return o;
+          var s = spot[i], g = l.leg, o = { txt: l.txt, leg: g }; if (!g) return o; if (!s) { if (ls.length > 1) { o.wait = true; o.word = 'No score yet'; } return o; }
           if (g.k === 'p') { var Gs = (s.many || [s.ev]).map(function (e) { return G[e.id]; }).filter(function (v) { return v && v.ev.state !== 'pre'; }); if (!Gs.length) { o.wait = true; return o; } var w = lvWho(g.who, Gs), tm = !w && g.stat === 'PTS' && lvOnly(g.who, Gs.map(function (v) { return v.ev; })); if (tm) { o.r = lvScore(Object.assign({}, g, { k: 'tt' }), G[tm.ev.id], tm.side); return o; } if (!w) { o.lost = s.many ? '' : 'Not in the box score yet'; return o; } o.r = lvScore(g, w.g, null, w); return o; }
           var V = G[s.ev.id]; if (!V || V.ev.state === 'pre') { o.wait = true; return o; } var lg = V.ev.lg;
           if (g.k === 't') { if (g.line < LV_LG[lg][6] || g.par && !g.who && /football/.test(LV_LG[lg][0])) return o; if (g.who && !/[@-]| vs /.test(g.who)) return o; }   // too small for a game total: it is some player's or team's number, so no guess
