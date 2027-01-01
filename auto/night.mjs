@@ -61,7 +61,7 @@ export async function look(led, now) {
   return { changed, made };
 }
 export async function alert(made, now) {
-  const n = read('auto/notify.json', {}), r = n.alerts === 'paused' || n.night_alerts === 'paused' ? 'alerts paused' : env.DRY ? 'dry: sent 1/1' : await pushSend({ title: n.title || 'Message', body: `Got ${made.length === 1 ? 'one' : made.length} for tomorrow. Tap to see ${made.length === 1 ? 'it' : 'them'}.`, url: (n.app_url || 'https://random228967.github.io/Cbb-/') + '#morning' }), ok = /sent [1-9]/.test(r);
+  const n = read('auto/notify.json', {}), r = n.alerts === 'paused' || n.night_alerts === 'paused' ? 'alerts paused' : env.DRY ? 'dry: sent 1/1' : await pushSend({ title: n.title || 'Message', body: `Got ${made.length === 1 ? 'one' : made.length} for tomorrow. Tap to see ${made.length === 1 ? 'it' : 'them'}.`, url: (n.app_url || 'https://random228967.github.io/Cbb-/') + '#night' }), ok = /sent [1-9]/.test(r);
   for (const p of made) if (ok) p.alerted_at = iso(now); else p.alert_failed = r; console.log('alert:', r); if (!ok) console.log('::error::NIGHT ALERT NOT DELIVERED:', r);
 }
 async function main(minutes, save) {

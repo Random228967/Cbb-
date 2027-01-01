@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.42.14">
+<html lang="en" data-build="v10.42.15">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.42.14</title>
+  <title>CBB Deep Edge Engine — Build v10.42.15</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -363,7 +363,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.42.14</span>
+        <span class="badge-build" id="buildBadge">v10.42.15</span>
       </div>
     </div>
   </header>
@@ -439,7 +439,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.42.14';
+      var BUILD_VERSION = 'v10.42.15';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -2221,6 +2221,11 @@
           try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
           if (!nuOn()) { document.body.classList.remove('classic-from-nu'); document.body.classList.add('nu-on'); }
           nuCloseSheet(); document.querySelector('[data-nu="nuVResults"]').click(); $('nuArgonBox').open = true; setTimeout(function () { nuLoadEv(true); }, 1500); setTimeout(function () { nuLoadEv(true); }, 25000); return true;
+        }
+        if (h.indexOf('#night') === 0) {   // v10.42.15: night-before bets are not on Picks (v10.41.4), so their alert opens the Totals tab, where the bet is
+          try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+          if (!nuOn()) { document.body.classList.remove('classic-from-nu'); document.body.classList.add('nu-on'); }
+          nuCloseSheet(); document.querySelector('[data-nu="nuVMorning"]').click(); setTimeout(function () { nuLoadEv(true); }, 1500); setTimeout(function () { nuLoadEv(true); }, 25000); return true;
         }
         if (h.indexOf('#morning') === 0) {   // v10.33: a totals alert opens Picks, where every bet to make is listed
           try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
