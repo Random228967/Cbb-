@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.42.13">
+<html lang="en" data-build="v10.42.14">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.42.13</title>
+  <title>CBB Deep Edge Engine — Build v10.42.14</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -363,7 +363,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.42.13</span>
+        <span class="badge-build" id="buildBadge">v10.42.14</span>
       </div>
     </div>
   </header>
@@ -439,7 +439,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.42.13';
+      var BUILD_VERSION = 'v10.42.14';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -2603,7 +2603,7 @@
       // Dec 16: Bonuses tab -> bonus_today.json (written by Claude each day the user shares his sportsbook boosts). Never bets.
       function nuBonusLive(d) { var t = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); return !!(d && d.day && t >= d.day && t <= (d.until || d.day)); }
       // v10.33: a boost has no start time in the file, only words like "bet before 5:00 PM" or "today 8:00 PM". Once that time passes it leaves Picks (it stays on Bonuses).
-      // v10.39.2 (user request, Dec 30): a boost pick stays off Picks until bet_from (ISO time), when it is time to bet it. It is always on Bonuses.
+      // v10.39.2 (user request, Dec 30): a boost pick stays off Picks until bet_from (ISO time), when it is time to bet it. v10.42.14 (user request, Jan 1): it stays off Bonuses too, and a boost whose bet time has passed leaves both.
       function nuBonusEarly(t, now) { var f = t && t.bet_from ? new Date(t.bet_from).getTime() : 0; return f > 0 && f > now; }
       function nuBonusEnd(t, d) {
         var a = String(t.title || '') + ' ' + String(t.rule || ''), g = String(t.game || ''), m = /before (\d{1,2})(?::(\d\d))? ?([AP])M/i.exec(a) || /(?:today|tonight)\D{0,12}?(\d{1,2})(?::(\d\d))? ?([AP])M/i.exec(g); if (!m) return null;
@@ -2627,8 +2627,8 @@
         var todayET = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
         if (d.day && (todayET < d.day || todayET > (d.until || d.day))) { $('nuBonusDay').textContent = ''; $('nuBonusNote').textContent = ''; $('nuBonusBody').innerHTML = '<div class="nu-sub" style="padding:12px">No boost picks for today yet. Yesterday\'s are hidden. Send me a boost screenshot and I will add picks.</div>'; return; }
         $('nuBonusDay').textContent = d.day ? nuDay(d.day) : ''; $('nuBonusNote').textContent = d.note || '';
-        $('nuBonusBody').innerHTML = (d.tokens || []).map(function (t) { return nuBonusCard(t, d);
-        }).join('') + '<div class="nu-sub" style="padding:4px 4px 12px">' + esc(d.footer || '') + '</div>';
+        var now = Date.now(), open = (d.tokens || []).filter(function (t) { var e = nuBonusEnd(t, d); return !nuBonusEarly(t, now) && (e == null || e > now); });
+        $('nuBonusBody').innerHTML = (open.length ? open.map(function (t) { return nuBonusCard(t, d); }).join('') : '<div class="nu-sub" style="padding:12px">No boost bets to make right now. The next one shows here when it is time.</div>') + '<div class="nu-sub" style="padding:4px 4px 12px">' + esc(d.footer || '') + '</div>';
       }
       function nuInit() {
         if (!document.getElementById('nu')) return;
