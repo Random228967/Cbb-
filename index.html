@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.42.11">
+<html lang="en" data-build="v10.42.12">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.42.11</title>
+  <title>CBB Deep Edge Engine — Build v10.42.12</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -362,7 +362,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.42.11</span>
+        <span class="badge-build" id="buildBadge">v10.42.12</span>
       </div>
     </div>
   </header>
@@ -438,7 +438,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.42.11';
+      var BUILD_VERSION = 'v10.42.12';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1071,7 +1071,8 @@
       }
       function nuRealOpen(b) { return b.result !== 'W' && b.result !== 'L' && /^open\b/i.test(String(b.detail || '')); }   // v10.31.3: also 'Open (to pay $70.25)', which used to count as finished
       // v10.42.11 (user request, Dec 31): cashed out for almost exactly what he bet (within 5%) = a bet placed by mistake and canceled. It is in no win, loss, push, stake or unit count; any cents won or lost stay in the money.
-      function nuCanceled(b) { return /cash(ed)?[\s-]*out/i.test(String(b.detail || '') + ' ' + String(b.selection || '')) && Number(b.wager) > 0 && Math.abs(Number(b.net) || 0) <= 0.05 * Number(b.wager) + 1e-9; }
+      // v10.42.12 (user request, Jan 1): a row marked skip (a free play he does not want counted) is in no count either; its net is saved as 0.
+      function nuCanceled(b) { return b.skip === true || /cash(ed)?[\s-]*out/i.test(String(b.detail || '') + ' ' + String(b.selection || '')) && Number(b.wager) > 0 && Math.abs(Number(b.net) || 0) <= 0.05 * Number(b.wager) + 1e-9; }
       function nuDayBets() {
         var ck = nuChecks(), etd = function (t) { return new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }, cl = state.nuClear || {}, now = Date.now(), old = etd(now - 3 * 864e5), out = nuMyBets().map(function (x) { x.day = etd(x.start); x.from = NU_TAB[x.src][0]; return x; });
         Object.keys(ck).forEach(function (k) {
