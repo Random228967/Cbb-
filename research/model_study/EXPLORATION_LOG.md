@@ -1064,3 +1064,6 @@ Data: ESPN's free DraftKings first and last price, Oct 7 - Dec 30, 2026; our pro
 Base rule, already running on paper: half trust in our number, 2%+ edge, price within 190, gap to market at most 18 points, one bet a player. Its two settings were picked on all of these dates, so the later period is not fully clean: say so.
 Cuts, chosen on games before Dec 15, judged once from Dec 15: minimum edge 2/4/6%; side; line 1.5 / 2.5 / 3.5+; forward or defenseman; home; back-to-back; power-play share. About 15 looks. A cut wins only with 200+ early bets, and on the later games 100+ bets, value above 0 with its by-game 90% interval above 0.
 Also by-game intervals for the result, and the same bet made at the LAST price (does the edge survive to puck drop?).
+SOG1 FOLLOW-UP, written after the first read and BEFORE computing these:
+(H1) hindsight: the backtest projection knows which teammates were missing that night; at the first price nobody does. Redo with the projection that ignores teammates. (H2) settings never fitted on these prices: the near-game rule's 45% trust and 3.2% edge, on all dates. (H3) when does the price change last, for the bets: share already final by 7 AM ET, and value and result by that split.
+The signal is real only if H1 and H2 both keep value above 0 with the interval above 0.
