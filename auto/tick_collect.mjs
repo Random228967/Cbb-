@@ -77,12 +77,12 @@ async function sbr(sport) {
 // Dec 18: SportsbookReview's boards went empty for NCAAB/NBA/NHL on Dec 16 (only NFL left), so the US-book timeline stopped.
 // Action Network's public scoreboard (same source as the scanner's fallback) is recorded every pass as well. Ticks keep s:'sbr' so the
 // analysis scripts work unchanged; the game id is 'an<id>' (provenance). Fanatics is left out (Dec 16 audit: its prices on this feed are stale).
-const AN_LEAGUE = { 'ncaa-basketball': 'ncaab', 'nba-basketball': 'nba', 'nhl-hockey': 'nhl', 'nfl-football': 'nfl' };
+const AN_LEAGUE = { 'ncaa-basketball': 'ncaab', 'nba-basketball': 'nba', 'nhl-hockey': 'nhl', 'nfl-football': 'nfl', 'womens-college': 'ncaaw' };   // Jan 1 2027: women's college too (BetMGM and BetRivers against his books, his request)
 const AN_BOOK = { 68: 'draftkings', 1997: 'draftkings', 1968: 'fanduel', 69: 'fanduel', 1368: 'betmgm', 75: 'betmgm', 1969: 'caesars', 123: 'caesars', 1964: 'bet_rivers_co', 71: 'bet_rivers_co', 79: 'bet365' };
 const AN_PREF = [68, 1968, 69, 1368, 75, 1969, 123, 1964, 71, 79];
 let anLogged = 0;
 async function an(sport) {
-  const lg = SPORTS[sport], now = Date.now();
+  const lg = SPORTS[sport] || 'NCAAW', now = Date.now();
   const etH = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }).format(new Date()));
   const days = [etDay(), ...(etH >= 17 ? [etDay(new Date(Date.now() + 24 * 3600e3))] : [])].map((d) => d.replace(/-/g, ''));
   for (const day of days) {
@@ -170,6 +170,7 @@ const end = Date.now() + MINUTES * 60e3;
 let pass = 0;
 while (Date.now() < end) {
   const t0 = Date.now();
+  try { await an('womens-college'); } catch (e) { console.log('an women', e.message); }
   for (const sp of Object.keys(SPORTS)) {
     try { await pin(sp); } catch (e) { console.log('pin', sp, e.message); }   // Pinnacle first: it is the reference we time the books against
     try { await sbr(sp); } catch (e) { console.log('sbr', sp, e.message); }

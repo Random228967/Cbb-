@@ -124,3 +124,8 @@ PAID: minmaxxxer full Pinnacle history, 340,421 games with spreads and totals; p
 TONIGHT'S ANGLE (arena conditions): empty student sections over winter break. samford.edu study, 19,285 games 2017-21: home win rate fell almost 5 points without crowds in 2020-21, nothing on the spread. Not tested by us; may enter the contest.
 WHAT FAILED: one Gemini answer cut off by our length limit (fixed in the private helper).
 NEXT ANGLES: winter-break crowds, MLB move reversals (February), women's prices later in the morning with the new history.
+
+## 2027-01-01 (chat, his question: bonuses, maximums, limits at BetMGM and BetRivers)
+- BetMGM MD first bet offer, official page: md.betmgm.com/en/engage/lan/sports/first-bet-offer. Up to $1,500 back in bonus bets, 7 days.
+- BetRivers MD: sportsbookreview.com/bonuses/betrivers-promo-code (up to $500, 30 days) and bettingusa.com/sports/reviews/betrivers-sportsbook (14 days; boosts 20 to 50%, max bet $25, max extra $250). playnj.com/reviews/betrivers-sportsbook: 20% boost by weekday (New Jersey page).
+- Limits: oddsassist.com reviews of both books; betsuite.ai/blog/how-to-avoid-getting-limited gives BetMGM days to 5 weeks and BetRivers 24 hours to 2 months, calls it 'rough folklore, not data'. Massachusetts review: about 0.64% of accounts limited (ibebet.com, secondary source). No hard data on speed by book found.

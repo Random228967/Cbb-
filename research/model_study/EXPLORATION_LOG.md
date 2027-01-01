@@ -1105,3 +1105,7 @@ SOG5 RESULT (sog5_books.py, sog5_hold.py; 295 games, judge = DraftKings' last pr
 ### Jan 1, 2027, second daily run
 contest idea 0101-c1, private: FAIL. contest idea 0101-g1, private: dropped before testing. FIRST TOTALS, DK vs FD (parked lead): closed, too few cases.
 Tally: ~419 + 3 (rule, one description cut, one control) = ~422 looks, plus 60 tuning settings on earlier seasons and the 4,805 screened rules of Dec 31.
+  PAPER TEST (his yes, Jan 1): BetMGM and BetRivers morning shots, SOG5 rule unchanged (2%+), 7:25 AM ET and 8:25 when a book had no prices. Value against DraftKings' last price. Each book: dead at 50 graded if average value <= 0; at 100 it passes only with the average above 0 and its by-day 90% interval above 0.
+
+### BOOKS2 "WOULD BETMGM OR BETRIVERS PAY MORE ON THE BETS HE ALREADY MAKES?" (Jan 1, 2027, his request). Descriptive, no rule.
+more_books.py, free data. All NBA props we logged (295 with a price at the time): same line at BetRivers 228, pays more 70, +0.72% a bet if the better price is taken; BetMGM 127 / 30 / +0.23%; Caesars 220 / 33 / +0.19%. Men's college totals (38 alerts): almost never better, because we only bet when his book is the one that is off. Whole NBA prop market (417 games, 2 h before tip): BetMGM beats the best of his three on 26% of shared lines, BetRivers 24%, Caesars 12%, but is about 2.2 to 2.5% lower on average, so it helps only when comparing prices. Snapshots can be up to 2 hours old.

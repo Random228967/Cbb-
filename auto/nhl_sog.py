@@ -13,6 +13,7 @@ HR, HT, HTP, K, W, OFF, HOME, AWAY, NBR = 80, 8, 1.5, 150, .4, .5, 1.0036, .9645
 SIG = [-0.0543, 0.3956, 0.1037, 0.1215, -0.035, 0.0186, 0.0332, -0.0524, 0.0677]   # const, teammates out, power-play mates out, recent power play, tired, opponent tired, defenseman, back after 10+ days, player level (fitted on 2023-25 only)
 FILL = dict(F=9.5, D=14.); TRUST, EDGE, CAP, FLOOR, DAYCAP, MAXGAP = .45, .032, 190, 3000, 30, .18
 SEVEN_EDGE = .04   # third test, from Jan 1 2027: read once at 150 graded (works only if average value is above 0 with its by-day 90% interval above 0), dead at 75 if average value <= 0
+AM_BOOKS, AM_EDGE, AM_CAP = {'betmgm': 'mgm', 'betrivers': 'rivers'}, .02, 20   # fourth test (his yes, Jan 1 2027, study SOG5): BetMGM and BetRivers at 7:25 AM ET, and 8:25 when one had no prices yet. Each book: dead at 50 graded if average value <= 0, read at 100. At most 20 credits a morning
 OPEN_TRUST, OPEN_EDGE = .5, .02   # chosen Dec 31 2026 on DraftKings openers Oct-Dec 2026, so only games after that count as evidence
 MINE = ('draftkings', 'fanduel', 'fanatics'); BOOKS = MINE + ('betmgm', 'williamhill_us', 'betrivers', 'espnbet', 'hardrockbet', 'betonlineag', 'pinnacle')
 FIX = {'L.A': 'LAK', 'N.J': 'NJD', 'S.J': 'SJS', 'T.B': 'TBL'}
@@ -192,6 +193,45 @@ def seven(g, D, RT, inj, now):   # Jan 1 2027 (study SOG2): DraftKings' price st
         f = 1 / (1 + math.exp(-(lgt(m) + OPEN_TRUST * (lgt(mod) - lgt(m))))); e, side, pr = max((f * dec(o) - 1, 'Over', o), ((1 - f) * dec(u) - 1, 'Under', u)); i = f"nhlsog_seven_{g['id']}_{p['id']}"
         if e >= SEVEN_EDGE and abs(pr) <= CAP and i not in have: N.append(dict(arm='seven', pick_id=i, event=g['id'], player=p['n'], espn=a, pid=p['id'], team=p['t'], day=day, game=f"{g['a']} @ {g['h']}", commence_time=g['start'], line=line, side=side, book='draftkings', price=pr, first_price=o0 if side == 'Over' else u0, model=round(mod if side == 'Over' else 1 - mod, 4), market=round(m if side == 'Over' else 1 - m, 4), edge=round(e, 4), logged_at=now, status='OPEN'))
     return N, s
+def am_picks(ev, g, book, RT, inj, now):   # one bet a player at the book's main line; same rule as the past study
+    B, N, s, day = {}, [], collections.Counter(), eastern(g['start'])
+    for (name, line), bk in board(ev).items():
+        if book in bk and (name not in B or abs(shin(*bk[book]) - .5) < abs(shin(*B[name][1]) - .5)): B[name] = (line, bk[book])
+    for name, (line, (o, u)) in B.items():
+        p = who(name, (g['h'], g['a']), RT); no = able(name, p, day, inj)
+        if no: s[no] += 1; continue
+        mod, m = p_over(project(p, g['h'], g['a'], day, RT, inj), line), shin(o, u); s['checked'] += 1
+        if abs(mod - m) > MAXGAP: s['too far from the market'] += 1; continue
+        f = 1 / (1 + math.exp(-(lgt(m) + OPEN_TRUST * (lgt(mod) - lgt(m))))); e, side, pr = max((f * dec(o) - 1, 'Over', o), ((1 - f) * dec(u) - 1, 'Under', u))
+        if e >= AM_EDGE and abs(pr) <= CAP: N.append(dict(arm=AM_BOOKS[book], pick_id=f"nhlsog_{AM_BOOKS[book]}_{g['id']}_{p['id']}", event=g['id'], player=p['n'], pid=p['id'], team=p['t'], day=day, game=f"{g['a']} @ {g['h']}", commence_time=g['start'], line=line, side=side, book=book, price=pr, model=round(mod if side == 'Over' else 1 - mod, 4), market=round(m if side == 'Over' else 1 - m, 4), edge=round(e, 4), logged_at=now, status='OPEN'))
+    return N, s
+def am_look(D, RT, inj, n, now, key):   # 7 and 8 AM ET only
+    today = n.astimezone(ET).strftime('%Y-%m-%d')
+    if n.astimezone(ET).hour not in (7, 8) or not key or not inj or L('auto/notify.json', {}).get('odds_api') == 'off': return
+    A = D.setdefault('am', {}); A = D['am'] = A if A.get('day') == today else dict(day=today, used=0, seen={})
+    GS = {(g['h'], g['a']): g for g in games(n) if eastern(g['start']) == today}; api = 'https://api.the-odds-api.com/v4/sports/icehockey_nhl/events'; b, hd = get(f'{api}?apiKey={key}'); left = float(hd.get('x-requests-remaining') or 0)
+    for e in json.loads(b):
+        g = GS.get((code(e['home_team']), code(e['away_team']))); todo = [k for k in AM_BOOKS if g and k not in A['seen'].get(g['id'], [])]
+        if not todo or (dt.datetime.fromisoformat(g['start'].replace('Z', '+00:00')) - n).total_seconds() < 75 * 60: continue
+        if left - 1 < FLOOR or A['used'] >= AM_CAP: print('morning look: credit limit reached'); break
+        r, hd = get(f"{api}/{e['id']}/odds?" + urllib.parse.urlencode(dict(apiKey=key, bookmakers=','.join(BOOKS), markets='player_shots_on_goal', oddsFormat='american'))); left = float(hd.get('x-requests-remaining') or 0); A['used'] += int(float(hd.get('x-requests-last') or 0)); ev = json.loads(r); up = {k for v in board(ev).values() for k in v}
+        for k in todo:
+            if k not in up: print('morning look', g['a'], '@', g['h'], k, 'no Over/Under prices'); continue
+            N, s = am_picks(ev, g, k, RT, inj, now); D['picks'] += N; A['seen'].setdefault(g['id'], []).append(k); print('morning look', g['a'], '@', g['h'], k, len(N), 'picks |', dict(s))
+    print('morning look credits', A['used'], 'left', left)
+def inv(p, line):   # expected shots that give this chance of the over
+    lo, hi = .05, 12
+    for _ in range(50): m = (lo + hi) / 2; lo, hi = (m, hi) if p_over(m, line) < p else (lo, m)
+    return m
+def close_dk(g, P, D, RT):   # BetMGM and BetRivers picks against DraftKings' last price, moved to our line when the line differs
+    M = {}
+    for (a, line), v in dk(g['id']).items():
+        p = who(name_of(a, D), (g['h'], g['a']), RT); m = shin(v[0], v[1])
+        if p and (p['id'] not in M or abs(m - .5) < abs(M[p['id']][1] - .5)): M[p['id']] = (line, m)
+    for p in P:
+        p['closed'] = True; x = M.get(p['pid'])
+        if not x: p['close_note'] = 'line gone'; continue
+        m = x[1] if x[0] == p['line'] else p_over(inv(x[1], x[0]), p['line']); m = m if p['side'] == 'Over' else 1 - m; p.update(close_fair=round(m, 4), close_line=x[0], clv=round(m * dec(p['price']) - 1, 4))
 def close_open(g, P):
     B = dk(g['id'])
     for p in P:
@@ -218,7 +258,7 @@ def grade(D, R, today):
         s = X.get((o['d'], o['p']))
         if s is not None: y = s > o['line']; C['n'] += 1; C['market'] -= math.log(o['k'] if y else 1 - o['k']); C['model'] -= math.log(o['m'] if y else 1 - o['m'])
         elif (o['d'], o['t']) not in TD and o['d'] >= old: keep.append(o)
-    D['obs'] = keep; D['record'], D['record_open'], D['record_seven'] = (record([p for p in D['picks'] if p.get('arm', 'books') == a and p['status'] in ('WIN', 'LOSS')]) for a in ('books', 'open', 'seven')); return n
+    D['obs'] = keep; D['record'], D['record_open'], D['record_seven'], D['record_mgm'], D['record_rivers'] = (record([p for p in D['picks'] if p.get('arm', 'books') == a and p['status'] in ('WIN', 'LOSS')]) for a in ('books', 'open', 'seven', 'mgm', 'rivers')); return n
 def record(G):
     c = [p['clv'] for p in G if p.get('clv') is not None]
     return dict(w=sum(p['status'] == 'WIN' for p in G), l=sum(p['status'] == 'LOSS' for p in G), n=len(G), units=round(sum(p['pnl'] for p in G), 2), clv=round(sum(c) / len(c), 4) if c else None, clv_n=len(c), beat=round(sum(x > 0 for x in c) / len(c), 3) if c else None)
@@ -240,6 +280,8 @@ def main(mode):
                 if eastern(g['start']) != today or (dt.datetime.fromisoformat(g['start'].replace('Z', '+00:00')) - n).total_seconds() < 75 * 60: continue
                 if 6 <= n.astimezone(ET).hour < 9: N, s = seven(g, D, T, inj, now); D['picks'] += N; print('7 AM', g['a'], '@', g['h'], len(N), 'picks |', dict(s))
         except Exception as x: print('7 AM look failed:', repr(x)[:200])
+        try: am_look(D, T, inj, n, now, os.environ.get('ODDS_API_KEY'))
+        except Exception as x: print('morning look failed:', re.sub(r'apiKey=\w+', 'apiKey=***', repr(x))[:200])
     else:
         RT = L(RF, None); key = os.environ.get('ODDS_API_KEY'); off = L('auto/notify.json', {}).get('odds_api') == 'off'
         if not RT: print('no ratings yet'); return
@@ -254,8 +296,10 @@ def main(mode):
                 if m > 75 and inj:
                     N, s = openers(g, D, RT, inj, now, S)
                     if s: D['picks'] += N; print('opener', g['a'], '@', g['h'], round(m / 60, 1), 'hours out |', len(N), 'picks |', dict(s))
-                elif P and 3 < m <= 75: close_open(g, P); print('opener close', g['a'], '@', g['h'], len(P))
+                elif P and 3 < m <= 75: am = [p for p in P if p['arm'] in AM_BOOKS.values()]; close_open(g, [p for p in P if p not in am]); close_dk(g, am, D, RT); print('opener close', g['a'], '@', g['h'], len(P))
         except Exception as x: print('free feed problem, will try again next hour:', repr(x)[:200])
+        try: am_look(D, RT, inj, n, now, key)
+        except Exception as x: print('morning look failed:', re.sub(r'apiKey=\w+', 'apiKey=***', repr(x))[:200])
         if not key or off: print('Odds API off: only the free test ran'); D['updated_at'] = now; json.dump(D, open(LF, 'w'), indent=1); return
         api = 'https://api.the-odds-api.com/v4/sports/icehockey_nhl/events'; b, hd = get(f'{api}?apiKey={key}'); left = float(hd.get('x-requests-remaining') or 0); used = D['credits'].get(today, 0); mins = lambda e: (dt.datetime.fromisoformat(e['commence_time'].replace('Z', '+00:00')) - n).total_seconds() / 60
         for e in json.loads(b):
