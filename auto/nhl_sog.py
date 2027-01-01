@@ -6,7 +6,7 @@
 # Two tests: 'books' = 3.2%+ better than the other books near game time (Odds API); 'open' = DraftKings' first price of the day from ESPN's free feed, 0 credits.
 # Stats: MoneyPuck.com (free for non-commercial use with credit). Raw files are never saved here. Odds API: 1 credit per game, 1 more near puck drop only for games with a pick.
 # MODE=daily: grade, then rebuild ratings. MODE=scan: look at prices.
-import json, os, re, sys, math, csv, io, zipfile, itertools, collections, unicodedata, statistics as st, datetime as dt, urllib.request, urllib.parse
+import json, os, re, sys, math, csv, io, zipfile, itertools, collections, unicodedata, statistics as st, datetime as dt, urllib.request, urllib.parse, urllib.error
 from zoneinfo import ZoneInfo
 ET, LF, RF = ZoneInfo('America/New_York'), 'nhl_sog_ledger.json', 'nhl_sog_ratings.json'
 HR, HT, HTP, K, W, OFF, HOME, AWAY, NBR = 80, 8, 1.5, 150, .4, .5, 1.0036, .9645, 20      # chosen on 2023-25 only
@@ -153,7 +153,11 @@ def games(n):
     return list(o.values())
 def dk(gid):   # {(ESPN player id, line): (over, under, first over, first under)}. DraftKings rows carry no side; the over comes first (checked against 400 paid prices)
     G = {}
-    for x in json.loads(get(f'{CORE}/events/{gid}/competitions/{gid}/odds/100/propBets?limit=1000')[0]).get('items', []):
+    try: items = json.loads(get(f'{CORE}/events/{gid}/competitions/{gid}/odds/100/propBets?limit=1000')[0]).get('items', [])
+    except urllib.error.HTTPError as x:
+        if x.code == 404: return {}   # Jan 1 2027 fix: no props posted for this game yet; before, one such game stopped the check of every other game
+        raise
+    for x in items:
         a = re.search(r'athletes/(\d+)', (x.get('athlete') or {}).get('$ref', '')); t = x.get('odds', {})
         if x.get('type', {}).get('id') == '42' and a: G.setdefault(a[1], []).append((t.get('total', {}).get('value'), amer(t.get('american', {}).get('value')), t.get('total', {}).get('open'), amer(t.get('american', {}).get('open'))))
     return {(a, float(v[0][0])): (v[0][1], v[1][1], v[0][3], v[1][3]) for a, v in G.items() if len(v) == 2 and v[0][0] and v[0][0] == v[1][0] and v[0][1] and v[1][1] and float(v[0][0]) % 1 == .5}
