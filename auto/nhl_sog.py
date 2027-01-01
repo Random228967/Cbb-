@@ -307,7 +307,9 @@ def main(mode):
             if not first and not last: continue
             if left - 1 < FLOOR or used >= DAYCAP: print('credit limit reached:', left, 'left,', used, 'used today'); break
             if first and not inj: continue
-            r, hd = get(f"{api}/{e['id']}/odds?" + urllib.parse.urlencode(dict(apiKey=key, bookmakers=','.join(BOOKS), markets='player_shots_on_goal', oddsFormat='american'))); left = float(hd.get('x-requests-remaining') or 0); used += int(float(hd.get('x-requests-last') or 0)); ev = json.loads(r)
+            try:   # Jan 1 fix: one bad answer no longer loses the credit count and picks of the whole run
+                r, hd = get(f"{api}/{e['id']}/odds?" + urllib.parse.urlencode(dict(apiKey=key, bookmakers=','.join(BOOKS), markets='player_shots_on_goal', oddsFormat='american'))); left = float(hd.get('x-requests-remaining') or 0); used += int(float(hd.get('x-requests-last') or 0)); ev = json.loads(r)
+            except Exception as x: print('odds look failed, game skipped:', re.sub(r'apiKey=\w+', 'apiKey=***', repr(x))[:200]); continue
             if last: close(ev, P); print('close', e['away_team'], '@', e['home_team'], len(P)); continue
             if not board(ev): print('no shots prices yet', e['away_team'], '@', e['home_team']); continue
             N, O, s = look(ev, RT, inj, now); D['picks'] += N; D['obs'] += O; D['looks'][e['id']] = now; print(e['away_team'], '@', e['home_team'], round(m), 'min out |', len(N), 'picks |', len(O), 'players compared |', dict(s))

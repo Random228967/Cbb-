@@ -404,7 +404,7 @@ for (const [p, T] of [...picks.map((x) => [x, touched]), ...ppicks.map((x) => [x
   if (!G.final || !Number.isFinite(G.hs) || !Number.isFinite(G.as)) { if (now - new Date(p.commence_time).getTime() > 3 * 86400e3) { if (p.bet) { if (!p.note) { p.note = 'no final score after 3 days: check your sportsbook and grade by hand'; T.set(p.pick_id, p); } continue; } p.status = 'VOID'; p.note = 'no final score after 3 days (postponed/cancelled)'; T.set(p.pick_id, p); } continue; }
   const mk = p.mk, m = G.hs - G.as, tot = G.hs + G.as;
   let r;
-  if (mk === 'x') r = p.side === 'draw' ? (m === 0 ? 1 : -1) : p.side === 'home' ? m : -m;
+  if (mk === 'x') r = p.side === 'draw' ? (m === 0 ? 1 : -1) : m === 0 ? -1 : p.side === 'home' ? m : -m;   // Jan 1 fix: in a 3-way market a draw loses a bet on either team
   else if (mk === 'm') r = p.side === 'home' ? m : -m;
   else if (mk === 's') r = (p.side === 'home' ? m : -m) + Number(p.line);
   else r = p.side === 'over' ? tot - Number(p.line) : Number(p.line) - tot;

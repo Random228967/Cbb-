@@ -122,6 +122,6 @@ export function merge(R, rows) {
 export function fillGame(row, checks, now = Date.now()) {
   const m = String(row.matchup).match(/^([A-Z]{2,5}) @ ([A-Z]{2,5})$/); if (!m || row.type !== 'Totals') return row;
   const fits = (ab, name) => { const s = String(name).toLowerCase(), w = s.split(/\s+/), a = ab.toLowerCase(); return s.replace(/[^a-z]/g, '').startsWith(a) || w.map((x) => x[0]).join('').startsWith(a) || (w.length > 1 && w.slice(0, a.length - 1).map((x) => x[0]).join('') === a.slice(0, -1) && a.endsWith('u')); };
-  const side = row.selection.match(/(Over|Under) [\d.]+$/), c = Object.values(checks || {}).filter((x) => x.placed_at && now - new Date(x.placed_at) < 8 * 864e5).map((x) => ({ g: x.matchup || x.game || '', s: x.selection || '', l: x.league })).filter((x) => { const [a, h] = x.g.split(' @ '); return h && x.s.startsWith(side[1]) && fits(m[1], a) && fits(m[2], h); }), g = [...new Set(c.map((x) => x.g))];
+  const side = row.selection.match(/(Over|Under) [\d.]+$/); if (!side) return row; const c = Object.values(checks || {}).filter((x) => x.placed_at && now - new Date(x.placed_at) < 8 * 864e5).map((x) => ({ g: x.matchup || x.game || '', s: x.selection || '', l: x.league })).filter((x) => { const [a, h] = x.g.split(' @ '); return h && x.s.startsWith(side[1]) && fits(m[1], a) && fits(m[2], h); }), g = [...new Set(c.map((x) => x.g))];
   if (g.length !== 1) return row; const lg = c[0].l; return { ...row, matchup: g[0], selection: `${g[0]} ${side[0]}`, sport: { NCAAB: 'NCAAM' }[lg] || lg || row.sport };
 }
