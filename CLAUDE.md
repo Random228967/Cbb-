@@ -13,6 +13,12 @@ Then work normally: git scrambles them again when you commit. If it fails, stop 
 - Screens it could not read wait in `bet_inbox.json`. When he asks, or when you next update his bets, read those texts, add the bet by hand and set `done: true`. Never guess a number: ask him.
 - It never places a bet.
 
+## Every real bet: on Picks, with an alert (user rule, Jan 1 2027; overrides every older rule)
+- Every real-money bet (any stake, any tab, boosts included) must show on Picks while it is time to bet it, and must send a phone alert. No exceptions for a new bet type. This replaces the Dec 30 request to keep night-before totals off Picks.
+- "Time to bet it": a boost with a later `bet_from` joins Picks, and alerts, at that time. Paper picks never do either.
+- Picks is built by `nuBetItems()` and `nuCollect()` in `index.html`. The safety net is `unsent()` in `auto/health.mjs`: every 30 minutes it alerts any open Totals bet or boost that has no delivered alert. Adding a real bet type means adding it to both, with a test.
+- If a chat already alerted him about a boost, set `alerted_at` on that token in `bonus_today.json` so he is not alerted twice.
+
 ## Going live
 - Standing permission from the user (Dec 31 2026): once the tests pass, push app changes he asked for to `main` without asking first. Then tell him what changed and the new version number.
 
