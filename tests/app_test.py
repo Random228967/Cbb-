@@ -34,6 +34,8 @@ class App:
         if path=='fp_today.json': return json.dumps(s.fp or load(path))
         if path=='status/ev_scan.json': return json.dumps({'last_run':iso(-1 if s.mode!='deadscan' else -120)})
         if path=='ev_pass_ledger.json' and s.mode=='deadscan': return json.dumps({'picks':[],'last_run':iso(-120)})
+        if path=='bet_checks.json':   # his real ticks on the same line as a made-up bet would hide it
+            c=load(path); c['checks']={k:v for k,v in c['checks'].items() if 'Over 14' not in str(v.get('selection'))}; return json.dumps(c)
         try: return open(ROOT+path).read()
         except Exception: return None
     def gh(s,r):
@@ -72,7 +74,7 @@ def quiet():   # made-up boosts (one open, one used) and no real totals or goali
     f['bonus_today.json']=json.dumps(dict(day=day(-1),until=day(1),note='',footer='',tokens=[tok(1,'open'),tok(2,'used')])); return f
 with sync_playwright() as pw:
     print('--- normal'); a=App(pw,fp=fpdata()); a.files=quiet(); a.go(); t=a.txt('#nuPicks'); a.p.screenshot(path='/tmp/t/picks.png',full_page=False)
-    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.42.12')
+    check('no page errors',not a.err,a.err); check('version',a.p.evaluate('document.documentElement.dataset.build')=='v10.42.13')
     cards=a.p.eval_on_selector_all(':is(#nuPicks,#nuOther > div) > article','e=>e.map(x=>x.innerText)')
     c=lambda n: next((x for x in cards if f'Over {140+n}.5' in x),'')
     check('fresh 2.6% college bet is not called moved','moved' not in c(1),c(1)); check('break-even shown','Break-even price: -113' in c(1),c(1))
@@ -104,7 +106,7 @@ with sync_playwright() as pw:
     a.p.wait_for_timeout(800); a.mode='down'; a.c.set_offline(True); a.p.goto('http://127.0.0.1:8124/index.html'); a.p.wait_for_timeout(3500); check('opens offline with bets','Over 144.5' in a.txt('#nuPicks') and 'Over 141.5' in a.txt('#nuRest')); a.tab('nuVFp'); check('props available offline','Stale Guy' in a.txt('#nuFpBody')); check('offline warned','reach GitHub' in a.txt('#nuErrBar'),a.txt('#nuErrBar')); a.close()
     print('--- token refused'); a=App(pw,mode='401').go(); check('401: picks still load','Over 141.5' in a.txt('#nuPicks')); check('401: told why','token was refused' in a.txt('#nuNote'),a.txt('#nuNote')); check('401: never writes ledger',not a.puts); a.close()
     a=App(pw,mode='403').go(); check('rate limit: picks still load','Over 141.5' in a.txt('#nuPicks')); check('rate limit: token not blamed','token' not in a.txt('#nuNote')); a.close()
-    a=App(pw,mode='deadscan').go(); check('dead scanner warned','has not run for 1' in a.txt('#nuNote')); a.close()
+    a=App(pw,mode='deadscan').go(); from zoneinfo import ZoneInfo; z=dt.datetime.now(ZoneInfo('America/New_York')); mn=z.hour*60+z.minute; check('dead scanner warned (8 AM to 11:30 PM only)',('has not run for 1' in a.txt('#nuNote'))==(480<=mn<1410)); a.close()
     print('--- unreadable checkmark file'); a=App(pw,mode='emptychecks').go(); a.p.locator('[data-nu-check="placed_at"]').first.check(); a.p.wait_for_timeout(7000); check('unreadable file is never overwritten',not [x for x in a.puts if x[0]=='bet_checks.json'],a.puts); a.close()
     print('--- +EV off'); a=App(pw,ls="localStorage.setItem('cbb_settings_v8',JSON.stringify({evMode:0,githubRepo:'Random228967/Cbb-'}))",fp=fpdata()).go(); a.tab('nuVFp'); check('props load with +EV off','Fresh Guy' in a.txt('#nuFpBody'),a.txt('#nuFpBody')[:100]); a.close()
     print('--- alert link'); a=App(pw); d=dict(s='Over 142.5',g='A @ B',l='NCAAB',t=iso(300),p=-110,b='fanduel',f=.53,e=2.6,su=1,k='NCAAB_test2_t_over',u='https://evil.example.com/x',ln=142.5,a=[]); h=base64.b64encode(json.dumps(d).encode()).decode().replace('+','-').replace('/','_').rstrip('=')

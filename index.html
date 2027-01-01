@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.42.12">
+<html lang="en" data-build="v10.42.13">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.42.12</title>
+  <title>CBB Deep Edge Engine — Build v10.42.13</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -316,6 +316,7 @@
     </section>
     <section class="nu-view" id="nuVBonus">
       <div class="nu-sec"><h2>Bonuses</h2><span class="nu-sub" id="nuBonusDay"></span></div>
+      <div id="nuPromo" style="padding:0 16px"></div>
       <div id="nuBoost" style="padding:0 16px"></div>
       <div class="nu-sub" style="padding:0 16px 10px;font-size:15px" id="nuBonusNote">Loading…</div>
       <div id="nuBonusBody" style="padding:0 16px"></div>
@@ -362,7 +363,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.42.12</span>
+        <span class="badge-build" id="buildBadge">v10.42.13</span>
       </div>
     </div>
   </header>
@@ -438,7 +439,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.42.12';
+      var BUILD_VERSION = 'v10.42.13';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -2269,7 +2270,7 @@
         [d && d.rows, d && d.nfl_rows, d && d.picks].forEach(function (L) { if (Array.isArray(L)) L.forEach(function (r) { if (!r) return; F.forEach(function (f) { if (typeof r[f] === 'string') { var n = Number(r[f]); r[f] = r[f].trim() !== '' && isFinite(n) ? n : null; } }); if (r.one_off) r.one_off.stake = Number(r.one_off.stake) || 0; }); });
         return d;
       }
-      var NU_KEEP = { 'fp_today.json': 'nuFp', 'fp_ledger.json': 'nuFpLed', 'live_tests_ledger.json': 'nuLive', 'bonus_today.json': 'nuBonus', 'real_bets.json': 'nuReal', 'deriv_ledger.json': 'nuDeriv', 'props_ledger.json': 'nuProps', 'meac_ledger.json': 'nuMeac', 'smallconf_ledger.json': 'nuSmall', 'boost_board.json': 'nuBoost', 'ncaaw_today.json': 'nuWbb', 'argon_ledger.json': 'nuArgon', 'paper_tests.json': 'nuTests', 'morning_ledger.json': 'nuMorn', 'night_ledger.json': 'nuNight', 'early_ledger.json': 'nuEarly', 'health.json': 'nuHealth', 'your_bets.json': 'nuClear' };
+      var NU_KEEP = { 'fp_today.json': 'nuFp', 'fp_ledger.json': 'nuFpLed', 'live_tests_ledger.json': 'nuLive', 'bonus_today.json': 'nuBonus', 'real_bets.json': 'nuReal', 'deriv_ledger.json': 'nuDeriv', 'props_ledger.json': 'nuProps', 'meac_ledger.json': 'nuMeac', 'smallconf_ledger.json': 'nuSmall', 'boost_board.json': 'nuBoost', 'bonus_inbox.json': 'nuPromo', 'ncaaw_today.json': 'nuWbb', 'argon_ledger.json': 'nuArgon', 'paper_tests.json': 'nuTests', 'morning_ledger.json': 'nuMorn', 'night_ledger.json': 'nuNight', 'early_ledger.json': 'nuEarly', 'health.json': 'nuHealth', 'your_bets.json': 'nuClear' };
       function nuKeep(name, obj) { try { if (window.caches && NU_KEEP[name]) caches.open('deep-edge-data').then(function (c) { return c.put('./kept/' + name, new Response(JSON.stringify(obj), { headers: { 'content-type': 'application/json' } })); }).catch(function () {}); } catch (e) {} }
       async function nuKeepLoad() {   // v10.18: props, bonuses and results show right away (and offline); fresh data replaces them
         if (!window.caches) return; var got = 0;
@@ -2294,7 +2295,7 @@
           var errs = [];   // v10.17.6: a failed GitHub read is shown on screen (it used to look like '0-0, no bets today')
           var get = function (f, ref) { return ghRaw(f, ref).then(function (x) { if (!x.same) { fresh++; if (x.data) nuKeep(f, x.data); } return x.data; }).catch(function (e) { console.log('nu ' + f, e.message); errs.push(f + ': ' + e.message); errLog('load', f + ': ' + e.message); return undefined; }); };
           var hb = get('status/ev_scan.json', 'odds-data');
-          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json'), Promise.resolve(null), get('fp_today.json'), get('fp_ledger.json'), get('live_tests_ledger.json'), get('bonus_today.json'), get('real_bets.json'), get('meac_ledger.json'), get('boost_board.json'), get('ncaaw_today.json'), get('argon_ledger.json'), get('smallconf_ledger.json'), get('paper_tests.json'), get('morning_ledger.json'), get('night_ledger.json'), get('health.json'), get('your_bets.json'), get('early_ledger.json')]);
+          var res = await Promise.all([get('ev_ledger.json'), get('ev_pin_ledger.json'), get('ev_pass_ledger.json'), hb, get('deriv_ledger.json'), get('props_ledger.json'), Promise.resolve(null), get('fp_today.json'), get('fp_ledger.json'), get('live_tests_ledger.json'), get('bonus_today.json'), get('real_bets.json'), get('meac_ledger.json'), get('boost_board.json'), get('ncaaw_today.json'), get('argon_ledger.json'), get('smallconf_ledger.json'), get('paper_tests.json'), get('morning_ledger.json'), get('night_ledger.json'), get('health.json'), get('your_bets.json'), get('early_ledger.json'), get('bonus_inbox.json')]);
           try { var eb = $('nuErrBar'); if (eb) { var core = res[0] === undefined || res[7] === undefined; var have = state.nuEv && state.nuEv.picks && state.nuEv.picks.length;
             if (core && /locked/.test(String(errs[0] || ''))) eb.style.display = 'none';   // the password card explains it
             else if (core) { eb.textContent = 'Can\'t reach GitHub right now (' + String(errs[0] || '').replace(/^[^:]*: /, '').slice(0, 80) + '). ' + (have ? 'Showing the last data saved on this phone; check prices in your book.' : 'Picks and records are NOT loaded: this does not mean there are no bets. Try again in a few minutes.'); eb.style.display = 'block'; }
@@ -2305,6 +2306,7 @@
           if (res[15]) state.nuArgon = res[15];
           try { nuRenderArgon(); } catch (e) { console.log('nu argon', e); }
           try { nuRenderWbb(); } catch (e) { console.log('nu wbb', e); }
+          if (res[23]) state.nuPromo = res[23];
           if (res[13]) { state.nuBoost = res[13]; try { nuRenderBoost(); } catch (e) { console.log('nu boost', e); } }
           if (res[16]) state.nuSmall = res[16];
           if (res[17]) state.nuTests = res[17];
@@ -2381,8 +2383,34 @@
         } catch (e) { toast('Scan failed: ' + e.message, 'err'); }
         finally { nuScanBusy = false; setL('Scan now'); }
       }
+      // Jan 1 2027 (user yes): boosts read from his promos pages with one tap -> bonus_inbox.json (auto/promo_text.mjs), each matched with the best bet on the boost board. Never bets.
+      // Best = highest value with that boost on, in the right sport, at or above its minimum odds, at that book, never in a game he already bet today.
+      function nuPromoPick(o, B, mine, now) {
+        if (o.kind !== 'boost' || !o.pct || o.live || o.type === 'sgp') return null;
+        var ok = function (x) { return x && x.price != null && new Date(x.start).getTime() > now + 5 * 60e3 && (!o.lg || x.lg === o.lg) && mine.indexOf(x.game) < 0; };
+        var ev = function (p, price) { return p * (1 + (americanToDecimal(price) - 1) * (1 + o.pct / 100)) - 1; }, longer = function (price) { return o.min_odds == null || americanToDecimal(price) >= americanToDecimal(o.min_odds); };
+        if (o.type === 'parlay') {
+          if (o.legs && o.legs > 3) return null;
+          return ['safer', 'bigger'].map(function (k) { return (B.parlays || {})[k]; }).filter(function (x) { return x && x.legs && x.legs.every(ok) && longer(x.price); }).map(function (x) { return { legs: x.legs, price: x.price, need: x.min_price, p: x.p, ev: ev(x.p, x.price) }; }).sort(function (a, b) { return b.ev - a.ev; }).filter(function (x) { return x.ev > 0; })[0] || null;
+        }
+        return (o.props ? B.props || [] : (B.games || []).concat(B.any || [])).filter(function (x) { return ok(x) && longer(x.price); }).map(function (x) { return { legs: [x], price: x.price, need: x.ok_to, p: x.p, ev: ev(x.p, x.price) }; }).filter(function (x) { return x.ev > 0; }).sort(function (a, b) { return b.ev - a.ev; })[0] || null;
+      }
+      function nuRenderPromo() {
+        var el = $('nuPromo'), d = state.nuPromo; if (!el) return; var today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+        if (!d || d.day !== today || !(d.offers || []).length) { el.innerHTML = ''; return; }
+        var now = Date.now(), sub = 'color:#9AA4B2;font-size:15px;line-height:1.45', ck = nuChecksRO(), mine = Object.keys(ck).filter(function (k) { return ck[k] && ck[k].placed_at; }).map(function (k) { return ck[k].matchup || ck[k].game || ''; });
+        var KIND = { single: 'single bet', parlay: 'parlay', sgp: 'same-game parlay' };
+        el.innerHTML = '<div class="nu-card" style="margin-bottom:14px"><div class="nu-pick" style="font-size:20px">Your bonuses today</div><div style="' + sub + '">Read from your screens. Check the bonus rules before you bet.</div>' + d.offers.map(function (o) {
+          var k = { DraftKings: 'draftkings', FanDuel: 'fanduel', Fanatics: 'fanatics' }[o.book], B = ((state.nuBoost || {}).books || {})[k], x = B ? nuPromoPick(o, B, mine, now) : null;
+          var facts = [o.lg, KIND[o.type], o.min_odds != null ? 'odds ' + fmtOdds(o.min_odds) + ' or longer' : '', o.max ? 'max $' + o.max : '', o.ends].filter(Boolean), miss = [o.book ? '' : 'sportsbook', o.kind === 'boost' && !o.pct ? 'boost size' : '', o.kind === 'boost' && !o.lg ? 'sport' : '', o.kind === 'boost' && !o.type ? 'single or parlay' : ''].filter(Boolean);
+          var body = x ? x.legs.map(function (l) { return '<div style="font-size:17px;margin-top:6px"><b>' + esc(l.pick) + '</b> ' + fmtOdds(l.price) + '<div style="' + sub + '">' + esc(l.game) + ' · ' + esc(new Date(l.start).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' })) + ' ET</div></div>'; }).join('') + '<div style="font-size:15px;margin-top:6px">Before the boost, take ' + fmtOdds(x.need) + ' or better. Wins about ' + Math.round(100 * x.p) + '%.<br><span style="color:#3DDC84">Edge with the boost: +' + (100 * x.ev).toFixed(0) + '%</span></div><a class="nu-big" style="margin-top:8px;min-height:44px;height:auto;padding:8px;font-size:15px" href="' + esc(safeHref(x.legs.length === 1 && x.legs[0].link || NU_HOME[k])) + '" target="_blank" rel="noopener noreferrer">Open ' + esc(nuBookName(k)) + '</a>'
+            : '<div style="font-size:15px;margin-top:6px;color:#FFB86B">' + (o.live ? 'Live only. Skip it, unless it is for a game-leader bet.' : o.kind !== 'boost' || o.type === 'sgp' ? 'No automatic pick for this kind. Ask Claude.' : 'No good bet for this one right now. Check back later.') + '</div>';
+          return '<div style="border-top:1px solid #232A35;padding:10px 0;margin-top:8px"><div style="font-weight:700;font-size:17px">' + esc((o.book ? o.book + ': ' : '') + o.title) + '</div>' + (facts.length ? '<div style="' + sub + '">' + esc(facts.join(' · ')) + '</div>' : '') + (miss.length ? '<div style="' + sub + '">Could not read: ' + miss.join(', ') + '</div>' : '') + body + '</div>';
+        }).join('') + '</div>';
+      }
       // Dec 21: BOOST PICKER -> boost_board.json (auto/boost_board.mjs, free data). Fairest-priced favorite at each book to use a profit boost on. Never bets.
       function nuRenderBoost() {
+        try { nuRenderPromo(); } catch (e) { console.log('nu promo', e); }
         var d = state.nuBoost, el = $('nuBoost'); if (!d || !d.books || !el) return;
         var now = Date.now(), age = (now - new Date(d.updated_at).getTime()) / 60000, sub = 'color:#8B95A3;font-size:15px;line-height:1.45';
         var pct = function (p, price, b) { var dd = americanToDecimal(price); return Math.round(100 * (p * (1 + (dd - 1) * (1 + b)) - 1)); };
