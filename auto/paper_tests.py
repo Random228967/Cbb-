@@ -24,7 +24,7 @@ def rows():
     SG = L('nhl_sog_ledger.json'); sc = SG.get('compare') or {}; am = lambda o: f'{o:+d}'; BK = dict(draftkings='DraftKings', fanduel='FanDuel', fanatics='Fanatics')
     sgl = lambda p: f"{p['player']} {p['side']} {p['line']} shots, {am(p['price'])} {BK.get(p['book'], p['book'])} ({p['game']})" + (f". {'Won' if p['status'] == 'WIN' else 'Lost'}, had {p['shots']}" if p['status'] in ('WIN', 'LOSS') else '. Did not play' if p['status'] == 'VOID' else '')
     def sgr(arm):
-        r = SG.get('record_open' if arm == 'open' else 'record') or {}; Q = [p for p in SG.get('picks', []) if p.get('arm', 'books') == arm]; d = max((p['day'] for p in Q if p['status'] != 'OPEN'), default=None)
+        r = SG.get({'open': 'record_open', 'seven': 'record_seven'}.get(arm, 'record')) or {}; Q = [p for p in SG.get('picks', []) if p.get('arm', 'books') == arm]; d = max((p['day'] for p in Q if p['status'] != 'OPEN'), default=None)
         x = '; '.join(x for x in (f"{r['units']:+.1f} units" if r.get('n') else '', f"{abs(100 * r['clv']):.1f}% {'better' if r['clv'] > 0 else 'worse'} than the closing price" if r.get('clv') is not None else '') if x)
         pk = [('Open', [sgl(p) for p in sorted((p for p in Q if p['status'] == 'OPEN'), key=lambda p: p['commence_time'])]), ('Last graded night', [sgl(p) for p in Q if p['status'] != 'OPEN' and p['day'] == d])]
         return dict(now=txt(r.get('w', 0), r.get('l', 0), x), picks=[dict(title=t, rows=v[:15]) for t, v in pk if v], since='Dec 31', **R(r.get('n') or 0, 100))
@@ -50,6 +50,7 @@ def rows():
       dict(name='Caesars and BetRivers prices', what='Would our rule find better prices there', now=txt(*T), since='Dec', **R(sum(T), None)),
       dict(name='ARGON', what='Your new rules file: over 4% expected value, paper only', now=txt(*ag), since='Dec 29', **R(sum(ag), 100)),
       dict(name='NHL shots, opening price', what="Our shots number against DraftKings' first price of the day. Past test Oct to Dec: 527-371, +10.9%, but the rule was chosen on those games. No picks on injured players. No bets. Stats: MoneyPuck.com", **so_),
+      dict(name='NHL shots, 7 AM price', what="DraftKings' price still up at about 7:25 AM ET, 4%+ edge. Past test Nov 20 to Dec 30: 67-44, worth 1.1% against the last price, just short of our bar. Read at 150, stops at 75 if it is not ahead of the last price. No bets. Stats: MoneyPuck.com", **{**sgr('seven'), 'since': 'Jan 1', **R((SG.get('record_seven') or {}).get('n') or 0, 150)}),
       dict(name='NHL shots, near game time', what='Same number, 3.2%+ better than the other books at your 3 books, 1 to 3 hours before the game. No picks on injured players. No bets. Stats: MoneyPuck.com', **sb_)]),
      ('Real money, still being judged', [
       dict(name='Morning totals', what='Men\'s college totals, $30, one look at 7:15 AM ET ($15 and 9:30 to 11:30 before Dec 29)', now=txt((L('morning_ledger.json').get('record') or {}).get('w', 0), (L('morning_ledger.json').get('record') or {}).get('l', 0)), since='Dec 23', **R((L('morning_ledger.json').get('record') or {}).get('n') or 0, 100)),

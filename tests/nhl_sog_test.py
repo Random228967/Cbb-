@@ -19,4 +19,7 @@ def fake(u, t=60):
     import json
     return (json.dumps(dict(items=[item(1, '+105', '+115'), item(1, '-130', '-140'), item(2, 'EVEN', 'EVEN')])).encode() if 'propBets' in u else json.dumps(dict(displayName='Sebastian Aho')).encode()), {}
 n.get = fake; g = dict(id='77', start='2026-12-31T00:10Z', h='CAR', a='PIT'); D2 = dict(open_seen={}, names={}); N2, s2 = n.openers(g, D2, RT, INJ, '2026-12-30T10:00Z'); ok('opening price test picks the over at the price now', len(N2) == 1 and N2[0]['side'] == 'Over' and N2[0]['price'] == 105 and N2[0]['first_price'] == 115 and N2[0]['arm'] == 'open', N2); ok('each player judged once', n.openers(g, D2, RT, INJ, 'x')[0] == []); n.close_open(g, N2); ok('free closing price', N2[0]['closed'] and N2[0]['clv'] is not None)
+D3 = dict(names={}, picks=[]); N3, s3 = n.seven(g, D3, RT, INJ, 'now'); ok('7 AM test needs 4%+', all(p['edge'] >= .04 and p['arm'] == 'seven' for p in N3) and s3['checked'] == 1, (N3, s3)); n.SEVEN_EDGE = .0; N4, _ = n.seven(g, D3, RT, INJ, 'now'); D3['picks'] = N4; ok('7 AM pick made once', len(N4) == 1 and n.seven(g, D3, RT, INJ, 'now')[0] == [], N4)
+def gone(u, t=60): raise n.urllib.error.HTTPError(u, 404, 'x', {}, None)
+n.get = gone; ok('a game without prices is skipped, not an error', n.dk('1') == {})
 sys.exit(ok.bad)

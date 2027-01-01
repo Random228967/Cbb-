@@ -12,6 +12,7 @@ ET, LF, RF = ZoneInfo('America/New_York'), 'nhl_sog_ledger.json', 'nhl_sog_ratin
 HR, HT, HTP, K, W, OFF, HOME, AWAY, NBR = 80, 8, 1.5, 150, .4, .5, 1.0036, .9645, 20      # chosen on 2023-25 only
 SIG = [-0.0543, 0.3956, 0.1037, 0.1215, -0.035, 0.0186, 0.0332, -0.0524, 0.0677]   # const, teammates out, power-play mates out, recent power play, tired, opponent tired, defenseman, back after 10+ days, player level (fitted on 2023-25 only)
 FILL = dict(F=9.5, D=14.); TRUST, EDGE, CAP, FLOOR, DAYCAP, MAXGAP = .45, .032, 190, 3000, 30, .18
+SEVEN_EDGE = .04   # third test, from Jan 1 2027: read once at 150 graded (works only if average value is above 0 with its by-day 90% interval above 0), dead at 75 if average value <= 0
 OPEN_TRUST, OPEN_EDGE = .5, .02   # chosen Dec 31 2026 on DraftKings openers Oct-Dec 2026, so only games after that count as evidence
 MINE = ('draftkings', 'fanduel', 'fanatics'); BOOKS = MINE + ('betmgm', 'williamhill_us', 'betrivers', 'espnbet', 'hardrockbet', 'betonlineag', 'pinnacle')
 FIX = {'L.A': 'LAK', 'N.J': 'NJD', 'S.J': 'SJS', 'T.B': 'TBL'}
@@ -179,6 +180,18 @@ def openers(g, D, RT, inj, now, S=()):   # each player once, at the first price 
             e = x * dec(pr) - 1
             if e >= OPEN_EDGE and abs(pr) <= CAP: N.append(dict(arm='open', pick_id=f"nhlsog_open_{g['id']}_{p['id']}", event=g['id'], player=p['n'], espn=a, pid=p['id'], team=p['t'], day=day, game=f"{g['a']} @ {g['h']}", commence_time=g['start'], line=line, side=side, book='draftkings', price=pr, first_price=fst, proj=round(mu, 2), model=round(mod if side == 'Over' else 1 - mod, 4), market=round(mk, 4), edge=round(e, 4), logged_at=now, status='OPEN'))
     return N, s
+def seven(g, D, RT, inj, now):   # Jan 1 2027 (study SOG2): DraftKings' price still up at about 7:25 AM ET, 4%+ edge. One look a day, one bet a player, free feed
+    N, s, day = [], collections.Counter(), eastern(g['start']); M = {}; have = {p['pick_id'] for p in D['picks']}
+    for (a, line), v in dk(g['id']).items():
+        if a not in M or abs(shin(v[0], v[1]) - .5) < abs(shin(*M[a][1][:2]) - .5): M[a] = (line, v)
+    for a, (line, (o, u, o0, u0)) in M.items():
+        name = name_of(a, D); p = who(name, (g['h'], g['a']), RT); no = able(name, p, day, inj)
+        if no: s[no] += 1; continue
+        mod, m = p_over(project(p, g['h'], g['a'], day, RT, inj), line), shin(o, u); s['checked'] += 1
+        if abs(mod - m) > MAXGAP: s['too far from the market'] += 1; continue
+        f = 1 / (1 + math.exp(-(lgt(m) + OPEN_TRUST * (lgt(mod) - lgt(m))))); e, side, pr = max((f * dec(o) - 1, 'Over', o), ((1 - f) * dec(u) - 1, 'Under', u)); i = f"nhlsog_seven_{g['id']}_{p['id']}"
+        if e >= SEVEN_EDGE and abs(pr) <= CAP and i not in have: N.append(dict(arm='seven', pick_id=i, event=g['id'], player=p['n'], espn=a, pid=p['id'], team=p['t'], day=day, game=f"{g['a']} @ {g['h']}", commence_time=g['start'], line=line, side=side, book='draftkings', price=pr, first_price=o0 if side == 'Over' else u0, model=round(mod if side == 'Over' else 1 - mod, 4), market=round(m if side == 'Over' else 1 - m, 4), edge=round(e, 4), logged_at=now, status='OPEN'))
+    return N, s
 def close_open(g, P):
     B = dk(g['id'])
     for p in P:
@@ -205,7 +218,7 @@ def grade(D, R, today):
         s = X.get((o['d'], o['p']))
         if s is not None: y = s > o['line']; C['n'] += 1; C['market'] -= math.log(o['k'] if y else 1 - o['k']); C['model'] -= math.log(o['m'] if y else 1 - o['m'])
         elif (o['d'], o['t']) not in TD and o['d'] >= old: keep.append(o)
-    D['obs'] = keep; D['record'], D['record_open'] = (record([p for p in D['picks'] if p.get('arm', 'books') == a and p['status'] in ('WIN', 'LOSS')]) for a in ('books', 'open')); return n
+    D['obs'] = keep; D['record'], D['record_open'], D['record_seven'] = (record([p for p in D['picks'] if p.get('arm', 'books') == a and p['status'] in ('WIN', 'LOSS')]) for a in ('books', 'open', 'seven')); return n
 def record(G):
     c = [p['clv'] for p in G if p.get('clv') is not None]
     return dict(w=sum(p['status'] == 'WIN' for p in G), l=sum(p['status'] == 'LOSS' for p in G), n=len(G), units=round(sum(p['pnl'] for p in G), 2), clv=round(sum(c) / len(c), 4) if c else None, clv_n=len(c), beat=round(sum(x > 0 for x in c) / len(c), 3) if c else None)
@@ -220,7 +233,13 @@ def main(mode):
         y = n.year if n.month >= 9 else n.year - 1; R = []
         for s in (y - 1, y): X = rows_from(get(f'https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/skaters/{s}.zip', 300)[0], s); print(s, len(X), 'skater games'); R += X
         g = grade(D, [r for r in R if r['y'] == y], today); T = ratings(build(R), y, now); json.dump(T, open(RF, 'w'), separators=(',', ':')); D['looks'], D['open_seen'] = ({k: v for k, v in D[z].items() if (v['at'] if isinstance(v, dict) else v) >= str(n - dt.timedelta(4))[:10]} for z in ('looks', 'open_seen'))
-        D['picks'] = [p for p in D['picks'] if p['status'] == 'OPEN'] + sorted((p for p in D['picks'] if p['status'] != 'OPEN'), key=lambda p: p['commence_time'])[-1500:]; print('graded', g, '| ratings', len(T['players']), 'players through', T['through'], 'drift', T['adj'], '| record', D['record'], '| openers', D['record_open'])
+        D['picks'] = [p for p in D['picks'] if p['status'] == 'OPEN'] + sorted((p for p in D['picks'] if p['status'] != 'OPEN'), key=lambda p: p['commence_time'])[-1500:]; print('graded', g, '| ratings', len(T['players']), 'players through', T['through'], 'drift', T['adj'], '| record', D['record'], '| openers', D['record_open'], '| 7 AM', D['record_seven'])
+        try:   # the 7 AM look comes right after the new ratings; a problem here never loses the grades
+            T, inj = json.loads(json.dumps(T)), None; inj = injuries(T)
+            for g in games(n):
+                if eastern(g['start']) != today or (dt.datetime.fromisoformat(g['start'].replace('Z', '+00:00')) - n).total_seconds() < 75 * 60: continue
+                if 6 <= n.astimezone(ET).hour < 9: N, s = seven(g, D, T, inj, now); D['picks'] += N; print('7 AM', g['a'], '@', g['h'], len(N), 'picks |', dict(s))
+        except Exception as x: print('7 AM look failed:', repr(x)[:200])
     else:
         RT = L(RF, None); key = os.environ.get('ODDS_API_KEY'); off = L('auto/notify.json', {}).get('odds_api') == 'off'
         if not RT: print('no ratings yet'); return
