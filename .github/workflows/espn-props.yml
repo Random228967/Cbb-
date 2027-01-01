@@ -1,0 +1,27 @@
+# RESEARCH ONLY (Jan 1 2027): free player prop price history from ESPN's public feed -> odds-data papi_props/espn/. Started by hand. No key, no credits, no bets, no alerts.
+name: Free prop history (research)
+on:
+  workflow_dispatch:
+    inputs:
+      from: { description: 'First game day (YYYY-MM-DD)', required: true, default: '2026-10-07' }
+      to: { description: 'Last game day', required: true, default: '2026-12-31' }
+      sports: { description: 'nhl,nba,nfl,ncaab,cfb', required: true, default: 'nhl' }
+permissions: { contents: write }
+concurrency: { group: 'espn-props-${{ inputs.sports }}', cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main, path: app }
+      - uses: actions/checkout@v5
+        with: { ref: odds-data, path: od, fetch-depth: 1 }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: node app/auto/espn_all_props.mjs
+        env: { FROM: '${{ inputs.from }}', TO: '${{ inputs.to }}', SPORTS: '${{ inputs.sports }}', MAX_MIN: '50', OUT: '${{ github.workspace }}/od/papi_props/espn' }
+      - name: Save
+        run: |
+          cd od; git config user.name "espn-props"; git config user.email "actions@users.noreply.github.com"; git add papi_props/espn; git diff --cached --quiet && exit 0; git commit -q -m "free prop history"
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase -X theirs origin odds-data && git push -q origin HEAD:odds-data && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done; exit 1
