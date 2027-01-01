@@ -113,3 +113,14 @@ FREE SOURCES: OddsPapi history also covers NHL player props with times at DraftK
 TONIGHT'S ANGLE (arena conditions): official scorers count shots differently by arena (arXiv 1412.1035). Tested on this season: no gain (RINK1).
 WHAT FAILED: contest and GitHub sweep (private repo not attached); a web search for when books post shots props returned only pick articles.
 NEXT ANGLES: how early Fanatics and FanDuel post other NHL props, MLB move reversals (February), first-total lead (parked).
+
+## 2027-01-01 (run 11, 9 AM ET, first run with the private repo)
+GITHUB SWEEP (makes up for Dec 27): 6,627 repos, 199 new, 15 looked up, 14 read.
+FREE SOURCES: jaredpatchett/WCBB-Model data/hist_odds | women's college spreads and totals, DraftKings, FanDuel, Fanatics and others | 298 days Nov 2024 - Dec 13 2026, 3-5 looks a day, then 2 a day in logs/odds_log.jsonl | no license, copied from The Odds API -> read only, never republish | sample: 152 game rows over 5 days, median look 139 min before tip | good for tests, too slow for alerts.
+  willyjo423/sportslines | every change of the 7-9 book middle since Nov 1 2026, several sports | no license shown | our own logs are finer. minmaxxxer/pinnacle-historical-odds | MIT | Pinnacle open and close winner prices 2024-25, 20,401 games, no college.
+AIs/MODELS: jaredpatchett women's model, graded against near-tip lines at 3+ points: spreads 86-66 and totals 76-79 in 2026-27 (the season it was not tuned on). hburgoyne/nocap-sports: predictions saved since Dec 27; says closing odds beat all its models. gwjp19/LeAI-NCAAB-Predictor: log loss 0.558 vs 0.552 for Polymarket an hour before tip. None sharper than the market. The-Mech-Model is gone.
+AIs ASKED: Gemini, in the private contest only.
+PAID: minmaxxxer full Pinnacle history, 340,421 games with spreads and totals; price not checked. Closest free: our archive since Dec 14 and ESPN open/close.
+TONIGHT'S ANGLE (arena conditions): empty student sections over winter break. samford.edu study, 19,285 games 2017-21: home win rate fell almost 5 points without crowds in 2020-21, nothing on the spread. Not tested by us; may enter the contest.
+WHAT FAILED: one Gemini answer cut off by our length limit (fixed in the private helper).
+NEXT ANGLES: winter-break crowds, MLB move reversals (February), women's prices later in the morning with the new history.

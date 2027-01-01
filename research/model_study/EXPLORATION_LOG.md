@@ -1101,3 +1101,7 @@ SOG5 RESULT (sog5_books.py, sog5_hold.py; 295 games, judge = DraftKings' last pr
   BetMGM PASSES the written bar in waking hours: posts 3 to 9 AM ET (7 AM or later in 105 of 295 games). At 7 AM +1.1% [+0.4,+1.8] (199), 131-106; first price when posted 7 AM or later +3.4% [+2.3,+4.6] (138), 92-84. Five minutes later still +1.0% [+0.1,+1.7] and +1.4% [+0.4,+2.5]. But the results are about break-even (+3.5% at 7 AM, -2.1% late posts, -6.9% after 5 minutes; all ranges include 0). By 9 AM -1.0%, 11 AM -2.5%.
   Pinnacle: no value at any time (first -1.2%, 7 AM -1.8%). DraftKings and Fanatics as in SOG2. Caesars: 41 games, too few. FanDuel 'N+ shots' Overs: value +3.7% at 7 AM but 34 bets in 41 days, too few. BetRivers: this source has only its Overs, so the Unders we want cannot be checked; it posts mostly 7 to 10 AM ET.
   About 60 looks, so a pass = candidate for a paper test, which waits on his yes (BetMGM is not one of his books; needs Odds API credits, estimated up to 20 a day).
+
+### Jan 1, 2027, second daily run
+contest idea 0101-c1, private: FAIL. contest idea 0101-g1, private: dropped before testing. FIRST TOTALS, DK vs FD (parked lead): closed, too few cases.
+Tally: ~419 + 3 (rule, one description cut, one control) = ~422 looks, plus 60 tuning settings on earlier seasons and the 4,805 screened rules of Dec 31.

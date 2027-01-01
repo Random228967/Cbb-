@@ -631,3 +631,9 @@ CONTEST and Sunday GitHub sweep: SKIPPED (private repo not attached to scheduled
 - BUG FIXED (paper test only): in auto/nhl_sog.py one game without prices stopped the free check of every other game for most of the night. Test added.
 - NEW DATA (free): DraftKings first and last prop prices with box scores for 597 NHL and 506 NBA games; timed shots prices for 303 NHL games. espn-props.yml, odds-data papi_props/espn and papi_props/nhl.
 - Credits: research 0.
+
+## 2027-01-01, second daily run, 9 AM ET (public part)
+- The scheduled run can reach the private research repo again: idea contest and GitHub sweep are running.
+- Contest idea 0101-c1, private: fail. The parked first-totals lead (DraftKings against FanDuel) is closed: too few cases.
+- NEW FREE SOURCE (read only, no license): github.com/jaredpatchett/WCBB-Model data/hist_odds, women's college spreads and totals at the US books, 3 to 5 looks a day since Nov 2024.
+- No change to any live rule. Credits: research 0.
