@@ -1,7 +1,7 @@
 {
 "schema": "line_watch_lines_v1",
 "note": "Sportsbook lines only.",
-"updated_at": "2027-01-01T04:54:30Z",
+"updated_at": "2027-01-01T11:59:12Z",
 "games": {
 "M302644": {
 "lg": "M",
@@ -24130,8 +24130,8 @@
 ],
 "cur": [
 3.5,
--110,
--110
+-106,
+-114
 ],
 "ch": null,
 "l5": [
@@ -24140,7 +24140,7 @@
 -110
 ],
 "n": 0,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
 },
 "t": {
 "t0": "2026-12-31T19:07:25Z",
@@ -24151,7 +24151,7 @@
 -105
 ],
 "cur": [
-134.5,
+133.5,
 -110,
 -110
 ],
@@ -24161,8 +24161,8 @@
 -115,
 -105
 ],
-"n": 1,
-"at": "2027-01-01T04:54:28Z"
+"n": 2,
+"at": "2027-01-01T11:59:11Z"
 }
 },
 "draftkings": {
@@ -24175,18 +24175,18 @@
 -108
 ],
 "cur": [
-3.5,
--107,
--113
+4.5,
+-117,
+-103
 ],
-"ch": null,
+"ch": 960.5,
 "l5": [
 3.5,
 -112,
 -108
 ],
-"n": 0,
-"at": "2027-01-01T04:54:28Z"
+"n": 1,
+"at": "2027-01-01T11:59:11Z"
 },
 "t": {
 "t0": "2026-12-31T19:38:40Z",
@@ -24197,9 +24197,9 @@
 -106
 ],
 "cur": [
-134.5,
--112,
--108
+133.5,
+-111,
+-109
 ],
 "ch": 21.2,
 "l5": [
@@ -24207,8 +24207,8 @@
 -114,
 -106
 ],
-"n": 1,
-"at": "2027-01-01T04:54:28Z"
+"n": 4,
+"at": "2027-01-01T11:59:11Z"
 }
 }
 }
@@ -24229,7 +24229,7 @@
 -102
 ],
 "cur": [
--4.5,
+-5.5,
 -110,
 -110
 ],
@@ -24239,8 +24239,8 @@
 -120,
 -102
 ],
-"n": 1,
-"at": "2027-01-01T04:54:28Z"
+"n": 3,
+"at": "2027-01-01T11:59:11Z"
 },
 "t": {
 "t0": "2026-12-31T19:07:25Z",
@@ -24251,9 +24251,9 @@
 -105
 ],
 "cur": [
-154.5,
--110,
--110
+152.5,
+-115,
+-105
 ],
 "ch": 311.8,
 "l5": [
@@ -24261,8 +24261,8 @@
 -115,
 -105
 ],
-"n": 1,
-"at": "2027-01-01T04:54:28Z"
+"n": 2,
+"at": "2027-01-01T11:59:11Z"
 }
 },
 "draftkings": {
@@ -24275,18 +24275,18 @@
 -114
 ],
 "cur": [
--4.5,
--111,
--109
+-5.5,
+-106,
+-114
 ],
-"ch": null,
+"ch": 960.5,
 "l5": [
 -4.5,
 -106,
 -114
 ],
-"n": 0,
-"at": "2027-01-01T04:54:28Z"
+"n": 1,
+"at": "2027-01-01T11:59:11Z"
 },
 "t": {
 "t0": "2026-12-31T19:38:40Z",
@@ -24297,9 +24297,9 @@
 -109
 ],
 "cur": [
-155.5,
--106,
--114
+153.5,
+-107,
+-113
 ],
 "ch": 10.0,
 "l5": [
@@ -24307,8 +24307,8 @@
 -111,
 -109
 ],
-"n": 5,
-"at": "2027-01-01T04:54:28Z"
+"n": 6,
+"at": "2027-01-01T11:59:11Z"
 }
 }
 }
@@ -24329,7 +24329,7 @@
 -102
 ],
 "cur": [
--11.5,
+-12.5,
 -110,
 -110
 ],
@@ -24339,8 +24339,8 @@
 -120,
 -102
 ],
-"n": 1,
-"at": "2027-01-01T04:54:28Z"
+"n": 2,
+"at": "2027-01-01T11:59:11Z"
 },
 "t": {
 "t0": "2026-12-31T19:07:25Z",
@@ -24351,9 +24351,9 @@
 -105
 ],
 "cur": [
-131.5,
--110,
--110
+130.5,
+-115,
+-105
 ],
 "ch": 45.0,
 "l5": [
@@ -24361,8 +24361,8 @@
 -115,
 -105
 ],
-"n": 4,
-"at": "2027-01-01T04:54:28Z"
+"n": 5,
+"at": "2027-01-01T11:59:11Z"
 }
 },
 "draftkings": {
@@ -24375,9 +24375,9 @@
 -115
 ],
 "cur": [
--11.5,
--111,
--109
+-12.5,
+-114,
+-106
 ],
 "ch": 21.2,
 "l5": [
@@ -24385,8 +24385,8 @@
 -105,
 -115
 ],
-"n": 1,
-"at": "2027-01-01T04:54:28Z"
+"n": 2,
+"at": "2027-01-01T11:59:11Z"
 },
 "t": {
 "t0": "2026-12-31T19:38:40Z",
@@ -24408,7 +24408,7 @@
 -109
 ],
 "n": 4,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
 }
 }
 }
@@ -24440,7 +24440,7 @@
 -102
 ],
 "n": 0,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
 },
 "t": {
 "t0": "2026-12-31T19:07:25Z",
@@ -24451,9 +24451,9 @@
 -115
 ],
 "cur": [
-132.5,
--110,
--110
+130.5,
+-108,
+-112
 ],
 "ch": 128.7,
 "l5": [
@@ -24461,8 +24461,8 @@
 -105,
 -115
 ],
-"n": 4,
-"at": "2027-01-01T04:54:28Z"
+"n": 5,
+"at": "2027-01-01T11:59:11Z"
 }
 },
 "draftkings": {
@@ -24486,7 +24486,7 @@
 -111
 ],
 "n": 1,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
 },
 "t": {
 "t0": "2026-12-31T19:38:40Z",
@@ -24497,9 +24497,9 @@
 -114
 ],
 "cur": [
-133.5,
--111,
--109
+130.5,
+-114,
+-106
 ],
 "ch": 21.2,
 "l5": [
@@ -24507,8 +24507,8 @@
 -106,
 -114
 ],
-"n": 8,
-"at": "2027-01-01T04:54:28Z"
+"n": 9,
+"at": "2027-01-01T11:59:11Z"
 }
 }
 }
@@ -24540,7 +24540,7 @@
 -115
 ],
 "n": 0,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
 },
 "t": {
 "t0": "2027-01-01T03:10:29Z",
@@ -24552,8 +24552,8 @@
 ],
 "cur": [
 144.5,
--108,
--111
+-107,
+-113
 ],
 "ch": 21.3,
 "l5": [
@@ -24562,7 +24562,53 @@
 -109
 ],
 "n": 1,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2027-01-01T11:39:11Z",
+"caught": false,
+"first": [
+-1.5,
+-110,
+-110
+],
+"cur": [
+-1.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+-1.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2027-01-01T11:59:11Z"
+},
+"t": {
+"t0": "2027-01-01T11:39:11Z",
+"caught": false,
+"first": [
+143.5,
+-110,
+-110
+],
+"cur": [
+143.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+143.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2027-01-01T11:59:11Z"
 }
 }
 }
@@ -24584,8 +24630,8 @@
 ],
 "cur": [
 -5.5,
--110,
--110
+-112,
+-108
 ],
 "ch": null,
 "l5": [
@@ -24594,7 +24640,7 @@
 -110
 ],
 "n": 0,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
 },
 "t": {
 "t0": "2027-01-01T03:10:29Z",
@@ -24606,8 +24652,8 @@
 ],
 "cur": [
 156.5,
--108,
--112
+-113,
+-107
 ],
 "ch": null,
 "l5": [
@@ -24616,7 +24662,53 @@
 -110
 ],
 "n": 0,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2027-01-01T11:39:11Z",
+"caught": false,
+"first": [
+-5.5,
+-110,
+-110
+],
+"cur": [
+-5.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+-5.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2027-01-01T11:59:11Z"
+},
+"t": {
+"t0": "2027-01-01T11:39:11Z",
+"caught": false,
+"first": [
+156.5,
+-110,
+-110
+],
+"cur": [
+156.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+156.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2027-01-01T11:59:11Z"
 }
 }
 }
@@ -24648,7 +24740,7 @@
 -102
 ],
 "n": 1,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
 },
 "t": {
 "t0": "2026-12-31T19:07:25Z",
@@ -24670,7 +24762,7 @@
 -110
 ],
 "n": 0,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
 }
 },
 "draftkings": {
@@ -24694,7 +24786,7 @@
 -107
 ],
 "n": 0,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
 },
 "t": {
 "t0": "2026-12-31T19:38:40Z",
@@ -24706,8 +24798,8 @@
 ],
 "cur": [
 162.5,
--107,
--113
+-112,
+-108
 ],
 "ch": 21.2,
 "l5": [
@@ -24716,7 +24808,7 @@
 -110
 ],
 "n": 6,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
 }
 }
 }
@@ -24748,7 +24840,7 @@
 -105
 ],
 "n": 1,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
 },
 "t": {
 "t0": "2026-12-31T19:07:25Z",
@@ -24770,7 +24862,7 @@
 -105
 ],
 "n": 2,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
 }
 },
 "draftkings": {
@@ -24783,9 +24875,9 @@
 -104
 ],
 "cur": [
--16.5,
--108,
--112
+-15.5,
+-116,
+-104
 ],
 "ch": 21.2,
 "l5": [
@@ -24793,8 +24885,8 @@
 -116,
 -104
 ],
-"n": 2,
-"at": "2027-01-01T04:54:28Z"
+"n": 3,
+"at": "2027-01-01T11:59:11Z"
 },
 "t": {
 "t0": "2026-12-31T19:38:40Z",
@@ -24816,7 +24908,7 @@
 -109
 ],
 "n": 2,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
 }
 }
 }
@@ -24838,8 +24930,8 @@
 ],
 "cur": [
 -1.5,
--116,
--104
+-110,
+-110
 ],
 "ch": null,
 "l5": [
@@ -24848,7 +24940,7 @@
 -108
 ],
 "n": 0,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
 },
 "t": {
 "t0": "2027-01-01T03:10:29Z",
@@ -24860,8 +24952,8 @@
 ],
 "cur": [
 139.5,
--113,
--107
+-107,
+-113
 ],
 "ch": null,
 "l5": [
@@ -24870,7 +24962,53 @@
 -111
 ],
 "n": 0,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2027-01-01T11:39:11Z",
+"caught": false,
+"first": [
+-2.5,
+-108,
+-112
+],
+"cur": [
+-2.5,
+-108,
+-112
+],
+"ch": null,
+"l5": [
+-2.5,
+-108,
+-112
+],
+"n": 0,
+"at": "2027-01-01T11:59:11Z"
+},
+"t": {
+"t0": "2027-01-01T11:39:11Z",
+"caught": false,
+"first": [
+139.5,
+-110,
+-110
+],
+"cur": [
+139.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+139.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2027-01-01T11:59:11Z"
 }
 }
 }
@@ -24902,7 +25040,7 @@
 -100
 ],
 "n": 0,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
 },
 "t": {
 "t0": "2026-12-31T19:07:25Z",
@@ -24924,7 +25062,7 @@
 -110
 ],
 "n": 0,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
 }
 },
 "draftkings": {
@@ -24948,7 +25086,7 @@
 -106
 ],
 "n": 0,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
 },
 "t": {
 "t0": "2026-12-31T19:38:40Z",
@@ -24970,7 +25108,7 @@
 -114
 ],
 "n": 0,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
 }
 }
 }
@@ -24991,18 +25129,18 @@
 -109
 ],
 "cur": [
--5.5,
--111,
--109
+-3.5,
+-103,
+-118
 ],
-"ch": null,
+"ch": 507.5,
 "l5": [
 -5.5,
 -111,
 -109
 ],
-"n": 0,
-"at": "2027-01-01T04:54:28Z"
+"n": 1,
+"at": "2027-01-01T11:59:11Z"
 },
 "t": {
 "t0": "2027-01-01T03:11:43Z",
@@ -25013,18 +25151,64 @@
 -110
 ],
 "cur": [
-165.5,
--110,
--110
+161.5,
+-112,
+-108
 ],
-"ch": null,
+"ch": 507.5,
 "l5": [
 165.5,
 -110,
 -110
 ],
+"n": 1,
+"at": "2027-01-01T11:59:11Z"
+}
+},
+"fanduel": {
+"s": {
+"t0": "2027-01-01T11:39:11Z",
+"caught": false,
+"first": [
+-3.5,
+-110,
+-110
+],
+"cur": [
+-3.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+-3.5,
+-110,
+-110
+],
 "n": 0,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
+},
+"t": {
+"t0": "2027-01-01T11:39:11Z",
+"caught": false,
+"first": [
+161.5,
+-110,
+-110
+],
+"cur": [
+161.5,
+-110,
+-110
+],
+"ch": null,
+"l5": [
+161.5,
+-110,
+-110
+],
+"n": 0,
+"at": "2027-01-01T11:59:11Z"
 }
 }
 }
@@ -25056,7 +25240,7 @@
 -106
 ],
 "n": 0,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
 },
 "t": {
 "t0": "2026-12-31T19:07:25Z",
@@ -25067,18 +25251,18 @@
 -110
 ],
 "cur": [
-140.5,
--110,
--110
+139.5,
+-115,
+-105
 ],
-"ch": null,
+"ch": 991.8,
 "l5": [
 140.5,
 -110,
 -110
 ],
-"n": 0,
-"at": "2027-01-01T04:54:28Z"
+"n": 1,
+"at": "2027-01-01T11:59:11Z"
 }
 },
 "draftkings": {
@@ -25092,8 +25276,8 @@
 ],
 "cur": [
 9.5,
--107,
--113
+-113,
+-107
 ],
 "ch": null,
 "l5": [
@@ -25102,7 +25286,7 @@
 -113
 ],
 "n": 0,
-"at": "2027-01-01T04:54:28Z"
+"at": "2027-01-01T11:59:11Z"
 },
 "t": {
 "t0": "2026-12-31T19:38:40Z",
@@ -25113,9 +25297,9 @@
 -110
 ],
 "cur": [
-140.5,
--105,
--116
+139.5,
+-108,
+-112
 ],
 "ch": 21.2,
 "l5": [
@@ -25123,8 +25307,8 @@
 -110,
 -110
 ],
-"n": 2,
-"at": "2027-01-01T04:54:28Z"
+"n": 3,
+"at": "2027-01-01T11:59:11Z"
 }
 }
 }
@@ -25272,8 +25456,8 @@
 ],
 "cur": [
 12.5,
--110,
--110
+-105,
+-115
 ],
 "ch": 34.0,
 "l5": [
@@ -25282,7 +25466,7 @@
 -110
 ],
 "n": 1,
-"at": "2027-01-01T04:54:30Z"
+"at": "2027-01-01T11:59:12Z"
 },
 "t": {
 "t0": "2027-01-01T03:50:30Z",
@@ -25294,17 +25478,17 @@
 ],
 "cur": [
 218.5,
--110,
--110
+-105,
+-115
 ],
-"ch": null,
+"ch": 468.7,
 "l5": [
 218.5,
 -110,
 -110
 ],
-"n": 0,
-"at": "2027-01-01T04:54:30Z"
+"n": 2,
+"at": "2027-01-01T11:59:12Z"
 }
 },
 "fanduel": {
@@ -25318,8 +25502,8 @@
 ],
 "cur": [
 12.5,
--112,
--108
+-106,
+-114
 ],
 "ch": null,
 "l5": [
@@ -25328,7 +25512,7 @@
 -108
 ],
 "n": 0,
-"at": "2027-01-01T04:54:30Z"
+"at": "2027-01-01T11:59:12Z"
 },
 "t": {
 "t0": "2027-01-01T04:08:00Z",
@@ -25340,8 +25524,8 @@
 ],
 "cur": [
 217.5,
--110,
--110
+-114,
+-106
 ],
 "ch": null,
 "l5": [
@@ -25350,7 +25534,7 @@
 -110
 ],
 "n": 0,
-"at": "2027-01-01T04:54:30Z"
+"at": "2027-01-01T11:59:12Z"
 }
 }
 }
@@ -25372,8 +25556,8 @@
 ],
 "cur": [
 -7.5,
--109,
--111
+-105,
+-115
 ],
 "ch": null,
 "l5": [
@@ -25382,7 +25566,7 @@
 -115
 ],
 "n": 0,
-"at": "2027-01-01T04:54:30Z"
+"at": "2027-01-01T11:59:12Z"
 },
 "t": {
 "t0": "2027-01-01T03:24:16Z",
@@ -25393,18 +25577,18 @@
 -110
 ],
 "cur": [
-210.5,
--110,
--110
+211.5,
+-108,
+-112
 ],
-"ch": null,
+"ch": 495.0,
 "l5": [
 210.5,
 -110,
 -110
 ],
-"n": 0,
-"at": "2027-01-01T04:54:30Z"
+"n": 1,
+"at": "2027-01-01T11:59:12Z"
 }
 },
 "fanduel": {
@@ -25428,7 +25612,7 @@
 -114
 ],
 "n": 0,
-"at": "2027-01-01T04:54:30Z"
+"at": "2027-01-01T11:59:12Z"
 },
 "t": {
 "t0": "2027-01-01T03:36:45Z",
@@ -25439,18 +25623,18 @@
 -110
 ],
 "cur": [
-209.5,
+210.5,
 -110,
 -110
 ],
-"ch": null,
+"ch": 482.5,
 "l5": [
 209.5,
 -110,
 -110
 ],
-"n": 0,
-"at": "2027-01-01T04:54:30Z"
+"n": 1,
+"at": "2027-01-01T11:59:12Z"
 }
 }
 }
@@ -25482,7 +25666,7 @@
 -106
 ],
 "n": 1,
-"at": "2027-01-01T04:54:30Z"
+"at": "2027-01-01T11:59:12Z"
 },
 "t": {
 "t0": "2027-01-01T03:37:59Z",
@@ -25504,7 +25688,7 @@
 -106
 ],
 "n": 0,
-"at": "2027-01-01T04:54:30Z"
+"at": "2027-01-01T11:59:12Z"
 }
 },
 "fanduel": {
@@ -25528,7 +25712,7 @@
 -110
 ],
 "n": 0,
-"at": "2027-01-01T04:54:30Z"
+"at": "2027-01-01T11:59:12Z"
 },
 "t": {
 "t0": "2027-01-01T03:37:59Z",
@@ -25539,18 +25723,18 @@
 -106
 ],
 "cur": [
-216.5,
--114,
--106
+217.5,
+-108,
+-112
 ],
-"ch": null,
+"ch": 481.2,
 "l5": [
 216.5,
 -114,
 -106
 ],
-"n": 0,
-"at": "2027-01-01T04:54:30Z"
+"n": 1,
+"at": "2027-01-01T11:59:12Z"
 }
 }
 }
@@ -25572,8 +25756,8 @@
 ],
 "cur": [
 10.5,
--105,
--115
+-104,
+-118
 ],
 "ch": null,
 "l5": [
@@ -25582,7 +25766,7 @@
 -115
 ],
 "n": 0,
-"at": "2027-01-01T04:54:30Z"
+"at": "2027-01-01T11:59:12Z"
 },
 "t": {
 "t0": "2027-01-01T02:10:32Z",
@@ -25593,18 +25777,18 @@
 -110
 ],
 "cur": [
-225.5,
--114,
--106
+226.5,
+-110,
+-110
 ],
-"ch": null,
+"ch": 568.7,
 "l5": [
 225.5,
 -110,
 -110
 ],
-"n": 0,
-"at": "2027-01-01T04:54:30Z"
+"n": 1,
+"at": "2027-01-01T11:59:12Z"
 }
 },
 "draftkings": {
@@ -25628,7 +25812,7 @@
 -110
 ],
 "n": 0,
-"at": "2027-01-01T04:54:30Z"
+"at": "2027-01-01T11:59:12Z"
 },
 "t": {
 "t0": "2027-01-01T02:15:30Z",
@@ -25650,7 +25834,7 @@
 -110
 ],
 "n": 1,
-"at": "2027-01-01T04:54:30Z"
+"at": "2027-01-01T11:59:12Z"
 }
 }
 }
@@ -25671,9 +25855,9 @@
 -110
 ],
 "cur": [
--15.5,
--108,
--112
+-14.5,
+-114,
+-106
 ],
 "ch": 151.3,
 "l5": [
@@ -25681,8 +25865,8 @@
 -110,
 -110
 ],
-"n": 1,
-"at": "2027-01-01T04:54:30Z"
+"n": 2,
+"at": "2027-01-01T11:59:12Z"
 },
 "t": {
 "t0": "2027-01-01T00:08:00Z",
@@ -25693,9 +25877,9 @@
 -110
 ],
 "cur": [
-221.5,
--105,
--115
+220.5,
+-112,
+-108
 ],
 "ch": 97.5,
 "l5": [
@@ -25703,8 +25887,8 @@
 -110,
 -110
 ],
-"n": 2,
-"at": "2027-01-01T04:54:30Z"
+"n": 3,
+"at": "2027-01-01T11:59:12Z"
 }
 },
 "fanduel": {
@@ -25718,8 +25902,8 @@
 ],
 "cur": [
 -15.5,
--110,
--110
+-106,
+-114
 ],
 "ch": null,
 "l5": [
@@ -25728,7 +25912,7 @@
 -110
 ],
 "n": 0,
-"at": "2027-01-01T04:54:30Z"
+"at": "2027-01-01T11:59:12Z"
 },
 "t": {
 "t0": "2027-01-01T00:08:00Z",
@@ -25750,7 +25934,7 @@
 -110
 ],
 "n": 2,
-"at": "2027-01-01T04:54:30Z"
+"at": "2027-01-01T11:59:12Z"
 }
 }
 }
@@ -25771,18 +25955,18 @@
 -110
 ],
 "cur": [
-7.5,
--110,
--110
+8.5,
+-108,
+-111
 ],
-"ch": null,
+"ch": 645.0,
 "l5": [
 7.5,
 -114,
 -106
 ],
-"n": 0,
-"at": "2027-01-01T04:54:30Z"
+"n": 1,
+"at": "2027-01-01T11:59:12Z"
 },
 "t": {
 "t0": "2027-01-01T00:54:15Z",
@@ -25793,9 +25977,9 @@
 -110
 ],
 "cur": [
-224.5,
--110,
--110
+225.5,
+-107,
+-113
 ],
 "ch": 215.3,
 "l5": [
@@ -25803,8 +25987,8 @@
 -110,
 -110
 ],
-"n": 1,
-"at": "2027-01-01T04:54:30Z"
+"n": 2,
+"at": "2027-01-01T11:59:12Z"
 }
 },
 "fanduel": {
@@ -25817,9 +26001,9 @@
 -110
 ],
 "cur": [
-7.5,
--114,
--106
+8.5,
+-110,
+-110
 ],
 "ch": 191.5,
 "l5": [
@@ -25827,8 +26011,8 @@
 -110,
 -110
 ],
-"n": 1,
-"at": "2027-01-01T04:54:30Z"
+"n": 2,
+"at": "2027-01-01T11:59:12Z"
 },
 "t": {
 "t0": "2027-01-01T01:11:45Z",
@@ -25839,21 +26023,1848 @@
 -110
 ],
 "cur": [
-224.5,
+225.5,
 -110,
 -110
 ],
-"ch": null,
+"ch": 627.5,
 "l5": [
 224.5,
 -110,
 -110
 ],
-"n": 0,
-"at": "2027-01-01T04:54:30Z"
+"n": 1,
+"at": "2027-01-01T11:59:12Z"
 }
 }
 }
+},
+"M298674": {
+"lg": "M",
+"t": "2027-01-02T17:00:00.000Z",
+"h": "UMass Lowell River Hawks",
+"a": "New Hampshire Wildcats",
+"bk": {}
+},
+"M298695": {
+"lg": "M",
+"t": "2027-01-02T17:00:00.000Z",
+"h": "Syracuse Orange",
+"a": "Georgia Tech Yellow Jackets",
+"bk": {}
+},
+"M298713": {
+"lg": "M",
+"t": "2027-01-02T17:00:00.000Z",
+"h": "Campbell Fighting Camels",
+"a": "Towson Tigers",
+"bk": {}
+},
+"M301340": {
+"lg": "M",
+"t": "2027-01-02T17:00:00.000Z",
+"h": "Xavier Musketeers",
+"a": "Seton Hall Pirates",
+"bk": {}
+},
+"M301587": {
+"lg": "M",
+"t": "2027-01-02T17:00:00.000Z",
+"h": "Purdue Boilermakers",
+"a": "Rutgers Scarlet Knights",
+"bk": {}
+},
+"M301590": {
+"lg": "M",
+"t": "2027-01-02T17:00:00.000Z",
+"h": "Iowa Hawkeyes",
+"a": "Ohio State Buckeyes",
+"bk": {}
+},
+"M301846": {
+"lg": "M",
+"t": "2027-01-02T17:00:00.000Z",
+"h": "Baylor Bears",
+"a": "Kansas State Wildcats",
+"bk": {}
+},
+"M301851": {
+"lg": "M",
+"t": "2027-01-02T17:00:00.000Z",
+"h": "Cincinnati Bearcats",
+"a": "Texas Tech Red Raiders",
+"bk": {}
+},
+"M301854": {
+"lg": "M",
+"t": "2027-01-02T17:00:00.000Z",
+"h": "Iowa State Cyclones",
+"a": "Arizona Wildcats",
+"bk": {}
+},
+"M302690": {
+"lg": "M",
+"t": "2027-01-02T17:30:00.000Z",
+"h": "VCU Rams",
+"a": "Duquesne Dukes",
+"bk": {}
+},
+"M298651": {
+"lg": "M",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "North Carolina State Wolfpack",
+"a": "Clemson Tigers",
+"bk": {}
+},
+"M298653": {
+"lg": "M",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "Lafayette Leopards",
+"a": "Colgate Raiders",
+"bk": {}
+},
+"M298659": {
+"lg": "M",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "Georgia State Panthers",
+"a": "Louisiana Ragin' Cajuns",
+"bk": {}
+},
+"M298671": {
+"lg": "M",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "Ole Miss Rebels",
+"a": "Georgia Bulldogs",
+"bk": {}
+},
+"M298675": {
+"lg": "M",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "The Citadel Bulldogs",
+"a": "Chattanooga Mocs",
+"bk": {}
+},
+"M298700": {
+"lg": "M",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "Appalachian State Mountaineers",
+"a": "South Alabama Jaguars",
+"bk": {}
+},
+"M298708": {
+"lg": "M",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "New Haven Chargers",
+"a": "Mercyhurst Lakers",
+"bk": {}
+},
+"M298719": {
+"lg": "M",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "Western Carolina Catamounts",
+"a": "VMI Keydets",
+"bk": {}
+},
+"M298720": {
+"lg": "M",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "Coastal Carolina Chanticleers",
+"a": "Louisiana-Monroe Warhawks",
+"bk": {}
+},
+"M298721": {
+"lg": "M",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "UMBC Retrievers",
+"a": "N.J.I.T. Highlanders",
+"bk": {}
+},
+"M298724": {
+"lg": "M",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "LIU Sharks",
+"a": "Le Moyne Dolphins",
+"bk": {}
+},
+"M301847": {
+"lg": "M",
+"t": "2027-01-02T18:30:00.000Z",
+"h": "Kansas Jayhawks",
+"a": "West Virginia Mountaineers",
+"bk": {}
+},
+"M298649": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Kent State Golden Flashes",
+"a": "Buffalo Bulls",
+"bk": {}
+},
+"M298656": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Hofstra Pride",
+"a": "Stony Brook Seawolves",
+"bk": {}
+},
+"M298660": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Kennesaw State Owls",
+"a": "Middle Tennessee Blue Raiders",
+"bk": {}
+},
+"M298669": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "UNC Greensboro Spartans",
+"a": "Wofford Terriers",
+"bk": {}
+},
+"M298672": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Akron Zips",
+"a": "Western Michigan Broncos",
+"bk": {}
+},
+"M298684": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Massachusetts Minutemen",
+"a": "Ball State Cardinals",
+"bk": {}
+},
+"M298686": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "William & Mary Tribe",
+"a": "Elon Phoenix",
+"bk": {}
+},
+"M298690": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Chicago State Cougars",
+"a": "Central Connecticut State Blue Devils",
+"bk": {}
+},
+"M298693": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Navy Midshipmen",
+"a": "Bucknell Bison",
+"bk": {}
+},
+"M298694": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Miami (OH) RedHawks",
+"a": "Eastern Michigan Eagles",
+"bk": {}
+},
+"M298698": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Bowling Green Falcons",
+"a": "Ohio Bobcats",
+"bk": {}
+},
+"M298701": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Old Dominion Monarchs",
+"a": "Louisiana Tech Bulldogs",
+"bk": {}
+},
+"M298704": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Pittsburgh Panthers",
+"a": "Miami (FL) Hurricanes",
+"bk": {}
+},
+"M298710": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Lehigh Mountain Hawks",
+"a": "Boston University Terriers",
+"bk": {}
+},
+"M298722": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "American Eagles",
+"a": "Holy Cross Crusaders",
+"bk": {}
+},
+"M298723": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Binghamton Bearcats",
+"a": "Vermont Catamounts",
+"bk": {}
+},
+"M298725": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Stetson Hatters",
+"a": "Texas-Arlington Mavericks",
+"bk": {}
+},
+"M298726": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Hampton Pirates",
+"a": "Drexel Dragons",
+"bk": {}
+},
+"M298727": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Stonehill Skyhawks",
+"a": "Wagner Seahawks",
+"bk": {}
+},
+"M298728": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Queens Royals",
+"a": "Eastern Kentucky Colonels",
+"bk": {}
+},
+"M298729": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "James Madison Dukes",
+"a": "Troy Trojans",
+"bk": {}
+},
+"M301341": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "DePaul Blue Demons",
+"a": "Providence Friars",
+"bk": {}
+},
+"M301342": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Bellarmine Knights",
+"a": "West Georgia Wolves",
+"bk": {}
+},
+"M301583": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Indiana Hoosiers",
+"a": "USC Trojans",
+"bk": {}
+},
+"M301588": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Penn State Nittany Lions",
+"a": "Oregon Ducks",
+"bk": {}
+},
+"M301589": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Michigan Wolverines",
+"a": "Washington Huskies",
+"bk": {}
+},
+"M301855": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Northern Iowa Panthers",
+"a": "Evansville Purple Aces",
+"bk": {}
+},
+"M302411": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Norfolk State Spartans",
+"a": "North Carolina Central Eagles",
+"bk": {}
+},
+"M302893": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "UAB Blazers",
+"a": "East Carolina Pirates",
+"bk": {}
+},
+"M302894": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Temple Owls",
+"a": "UTSA Roadrunners",
+"bk": {}
+},
+"M303562": {
+"lg": "M",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "West Florida Argonauts",
+"a": "Austin Peay Governors",
+"bk": {}
+},
+"M298714": {
+"lg": "M",
+"t": "2027-01-02T19:15:00.000Z",
+"h": "Duke Blue Devils",
+"a": "California Bears",
+"bk": {}
+},
+"M302694": {
+"lg": "M",
+"t": "2027-01-02T19:30:00.000Z",
+"h": "Davidson Wildcats",
+"a": "Dayton Flyers",
+"bk": {}
+},
+"M298654": {
+"lg": "M",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "Central Michigan Chippewas",
+"a": "Toledo Rockets",
+"bk": {}
+},
+"M298670": {
+"lg": "M",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "Georgia Southern Eagles",
+"a": "Southern Miss Golden Eagles",
+"bk": {}
+},
+"M301850": {
+"lg": "M",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "Valparaiso Beacons",
+"a": "Southern Illinois Salukis",
+"bk": {}
+},
+"M298647": {
+"lg": "M",
+"t": "2027-01-02T20:30:00.000Z",
+"h": "Wake Forest Demon Deacons",
+"a": "Virginia Tech Hokies",
+"bk": {}
+},
+"M298702": {
+"lg": "M",
+"t": "2027-01-02T20:30:00.000Z",
+"h": "Florida A&M Rattlers",
+"a": "Bethune-Cookman Wildcats",
+"bk": {}
+},
+"M298709": {
+"lg": "M",
+"t": "2027-01-02T20:30:00.000Z",
+"h": "LSU Tigers",
+"a": "South Carolina Gamecocks",
+"bk": {}
+},
+"M298716": {
+"lg": "M",
+"t": "2027-01-02T20:30:00.000Z",
+"h": "Sam Houston Bearkats",
+"a": "Florida International Golden Panthers",
+"bk": {}
+},
+"M301585": {
+"lg": "M",
+"t": "2027-01-02T20:45:00.000Z",
+"h": "Nebraska Cornhuskers",
+"a": "Michigan State Spartans",
+"bk": {}
+},
+"M298658": {
+"lg": "M",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Bryant Bulldogs",
+"a": "Maine Black Bears",
+"bk": {}
+},
+"M298663": {
+"lg": "M",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Charleston Cougars",
+"a": "North Carolina A&T Aggies",
+"bk": {}
+},
+"M298677": {
+"lg": "M",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Montana Grizzlies",
+"a": "Portland State Vikings",
+"bk": {}
+},
+"M298679": {
+"lg": "M",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Oklahoma Sooners",
+"a": "Kentucky Wildcats",
+"bk": {}
+},
+"M298680": {
+"lg": "M",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Furman Paladins",
+"a": "Tennessee Tech Golden Eagles",
+"bk": {}
+},
+"M298688": {
+"lg": "M",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Arkansas Razorbacks",
+"a": "Missouri Tigers",
+"bk": {}
+},
+"M298691": {
+"lg": "M",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Alcorn State Braves",
+"a": "Jackson State Tigers",
+"bk": {}
+},
+"M298705": {
+"lg": "M",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Marshall Thundering Herd",
+"a": "Arkansas State Red Wolves",
+"bk": {}
+},
+"M298711": {
+"lg": "M",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Boston College Eagles",
+"a": "North Carolina Tar Heels",
+"bk": {}
+},
+"M298717": {
+"lg": "M",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "UC Riverside Highlanders",
+"a": "UC Santa Barbara Gauchos",
+"bk": {}
+},
+"M298730": {
+"lg": "M",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Utah Valley Wolverines",
+"a": "Cal State Northridge Matadors",
+"bk": {}
+},
+"M298732": {
+"lg": "M",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Alabama State Hornets",
+"a": "Mississippi Valley State Delta Devils",
+"bk": {}
+},
+"M299865": {
+"lg": "M",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "New Mexico State Aggies",
+"a": "Missouri State Bears",
+"bk": {}
+},
+"M301852": {
+"lg": "M",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "UCF Knights",
+"a": "Utah Utes",
+"bk": {}
+},
+"M302689": {
+"lg": "M",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "La Salle Explorers",
+"a": "Fordham Rams",
+"bk": {}
+},
+"M302691": {
+"lg": "M",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "George Washington Colonials",
+"a": "Saint Joseph's (PA) Hawks",
+"bk": {}
+},
+"M302693": {
+"lg": "M",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Saint Louis Billikens",
+"a": "St. Bonaventure Bonnies",
+"bk": {}
+},
+"M303299": {
+"lg": "M",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Morgan State Bears",
+"a": "Maryland-Eastern Shore Hawks",
+"bk": {}
+},
+"M298655": {
+"lg": "M",
+"t": "2027-01-02T21:30:00.000Z",
+"h": "Southeast Missouri State Redhawks",
+"a": "Southern Indiana Screaming Eagles",
+"bk": {}
+},
+"M298685": {
+"lg": "M",
+"t": "2027-01-02T21:30:00.000Z",
+"h": "Houston Christian Huskies",
+"a": "Incarnate Word Cardinals",
+"bk": {}
+},
+"M298731": {
+"lg": "M",
+"t": "2027-01-02T21:30:00.000Z",
+"h": "Western Illinois Leathernecks",
+"a": "SIU-Edwardsville Cougars",
+"bk": {}
+},
+"M298733": {
+"lg": "M",
+"t": "2027-01-02T21:30:00.000Z",
+"h": "Eastern Illinois Panthers",
+"a": "Tennessee State Tigers",
+"bk": {}
+},
+"M298734": {
+"lg": "M",
+"t": "2027-01-02T21:30:00.000Z",
+"h": "Northwestern State Demons",
+"a": "LSU New Orleans Privateers",
+"bk": {}
+},
+"M298735": {
+"lg": "M",
+"t": "2027-01-02T21:30:00.000Z",
+"h": "Lindenwood Lions",
+"a": "Tennessee-Martin Skyhawks",
+"bk": {}
+},
+"M302688": {
+"lg": "M",
+"t": "2027-01-02T21:30:00.000Z",
+"h": "Rhode Island Rams",
+"a": "George Mason Patriots",
+"bk": {}
+},
+"M303383": {
+"lg": "M",
+"t": "2027-01-02T21:30:00.000Z",
+"h": "Howard Bison",
+"a": "South Carolina State Bulldogs",
+"bk": {}
+},
+"M298650": {
+"lg": "M",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "San Jose State Spartans",
+"a": "Hawaii Warriors",
+"bk": {}
+},
+"M298661": {
+"lg": "M",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Eastern Washington Eagles",
+"a": "Utah Tech Trailblazers",
+"bk": {}
+},
+"M298664": {
+"lg": "M",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Loyola (MD) Greyhounds",
+"a": "Army Black Knights",
+"bk": {}
+},
+"M298687": {
+"lg": "M",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Texas Southern Tigers",
+"a": "Southern University Jaguars",
+"bk": {}
+},
+"M298689": {
+"lg": "M",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Alabama A&M Bulldogs",
+"a": "Arkansas-Pine Bluff Golden Lions",
+"bk": {}
+},
+"M298696": {
+"lg": "M",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Idaho Vandals",
+"a": "Southern Utah Thunderbirds",
+"bk": {}
+},
+"M298712": {
+"lg": "M",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Samford Bulldogs",
+"a": "East Tennessee State Buccaneers",
+"bk": {}
+},
+"M298736": {
+"lg": "M",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Jacksonville State Gamecocks",
+"a": "Western Kentucky Hilltoppers",
+"bk": {}
+},
+"M298737": {
+"lg": "M",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Lipscomb Bisons",
+"a": "North Alabama Lions",
+"bk": {}
+},
+"M301849": {
+"lg": "M",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Illinois State Redbirds",
+"a": "Indiana State Sycamores",
+"bk": {}
+},
+"M302412": {
+"lg": "M",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Coppin State Eagles",
+"a": "Delaware State Hornets",
+"bk": {}
+},
+"M302447": {
+"lg": "M",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Tarleton State Texans",
+"a": "North Florida Ospreys",
+"bk": {}
+},
+"M298662": {
+"lg": "M",
+"t": "2027-01-02T22:30:00.000Z",
+"h": "Prairie View A&M Panthers",
+"a": "Grambling State Tigers",
+"bk": {}
+},
+"M298738": {
+"lg": "M",
+"t": "2027-01-02T22:30:00.000Z",
+"h": "Stephen F. Austin Lumberjacks",
+"a": "Southeastern Louisiana Lions",
+"bk": {}
+},
+"M298739": {
+"lg": "M",
+"t": "2027-01-02T22:30:00.000Z",
+"h": "Texas Rio Grande Valley Vaqueros",
+"a": "Texas A&M-CC Islanders",
+"bk": {}
+},
+"M298652": {
+"lg": "M",
+"t": "2027-01-02T23:00:00.000Z",
+"h": "Mississippi State Bulldogs",
+"a": "Alabama Crimson Tide",
+"bk": {}
+},
+"M298666": {
+"lg": "M",
+"t": "2027-01-02T23:00:00.000Z",
+"h": "Virginia Cavaliers",
+"a": "Southern Methodist Mustangs",
+"bk": {}
+},
+"M298668": {
+"lg": "M",
+"t": "2027-01-02T23:00:00.000Z",
+"h": "Louisville Cardinals",
+"a": "Stanford Cardinal",
+"bk": {}
+},
+"M298692": {
+"lg": "M",
+"t": "2027-01-02T23:00:00.000Z",
+"h": "Texas Longhorns",
+"a": "Florida Gators",
+"bk": {}
+},
+"M298707": {
+"lg": "M",
+"t": "2027-01-02T23:00:00.000Z",
+"h": "East Texas A&M Lions",
+"a": "Nicholls State Colonels",
+"bk": {}
+},
+"M298718": {
+"lg": "M",
+"t": "2027-01-02T23:00:00.000Z",
+"h": "Liberty Flames",
+"a": "Delaware Fightin Blue Hens",
+"bk": {}
+},
+"M298740": {
+"lg": "M",
+"t": "2027-01-02T23:00:00.000Z",
+"h": "Idaho State Bengals",
+"a": "Northern Arizona Lumberjacks",
+"bk": {}
+},
+"M301586": {
+"lg": "M",
+"t": "2027-01-02T23:00:00.000Z",
+"h": "Maryland Terrapins",
+"a": "UCLA Bruins",
+"bk": {}
+},
+"M302692": {
+"lg": "M",
+"t": "2027-01-02T23:00:00.000Z",
+"h": "Richmond Spiders",
+"a": "Loyola (IL) Ramblers",
+"bk": {}
+},
+"M298673": {
+"lg": "M",
+"t": "2027-01-03T00:00:00.000Z",
+"h": "Pacific Tigers",
+"a": "Santa Clara Broncos",
+"bk": {}
+},
+"M298682": {
+"lg": "M",
+"t": "2027-01-03T00:00:00.000Z",
+"h": "San Francisco Dons",
+"a": "Denver Pioneers",
+"bk": {}
+},
+"M298699": {
+"lg": "M",
+"t": "2027-01-03T00:00:00.000Z",
+"h": "UNC Wilmington Seahawks",
+"a": "Northeastern Huskies",
+"bk": {}
+},
+"M298715": {
+"lg": "M",
+"t": "2027-01-03T00:00:00.000Z",
+"h": "Abilene Christian Wildcats",
+"a": "Jacksonville Dolphins",
+"bk": {}
+},
+"M298741": {
+"lg": "M",
+"t": "2027-01-03T00:00:00.000Z",
+"h": "Cal State Fullerton Titans",
+"a": "UC Irvine Anteaters",
+"bk": {}
+},
+"M298648": {
+"lg": "M",
+"t": "2027-01-03T01:00:00.000Z",
+"h": "Little Rock Trojans",
+"a": "Florida Gulf Coast Eagles",
+"bk": {}
+},
+"M298665": {
+"lg": "M",
+"t": "2027-01-03T01:00:00.000Z",
+"h": "UC Davis Aggies",
+"a": "Grand Canyon Antelopes",
+"bk": {}
+},
+"M298667": {
+"lg": "M",
+"t": "2027-01-03T01:00:00.000Z",
+"h": "Tennessee Volunteers",
+"a": "Vanderbilt Commodores",
+"bk": {}
+},
+"M298681": {
+"lg": "M",
+"t": "2027-01-03T01:00:00.000Z",
+"h": "McNeese Cowboys",
+"a": "Lamar Cardinals",
+"bk": {}
+},
+"M298683": {
+"lg": "M",
+"t": "2027-01-03T01:00:00.000Z",
+"h": "UNLV Rebels",
+"a": "North Dakota Fighting Hawks",
+"bk": {}
+},
+"M298703": {
+"lg": "M",
+"t": "2027-01-03T01:00:00.000Z",
+"h": "Portland Pilots",
+"a": "Pepperdine Waves",
+"bk": {}
+},
+"M298706": {
+"lg": "M",
+"t": "2027-01-03T01:00:00.000Z",
+"h": "UTEP Miners",
+"a": "New Mexico Lobos",
+"bk": {}
+},
+"M298742": {
+"lg": "M",
+"t": "2027-01-03T01:00:00.000Z",
+"h": "Montana State Bobcats",
+"a": "Northern Colorado Bears",
+"bk": {}
+},
+"M298743": {
+"lg": "M",
+"t": "2027-01-03T01:00:00.000Z",
+"h": "California Baptist Lancers",
+"a": "Cal Poly Mustangs",
+"bk": {}
+},
+"M301584": {
+"lg": "M",
+"t": "2027-01-03T01:00:00.000Z",
+"h": "Wisconsin Badgers",
+"a": "Illinois Fighting Illini",
+"bk": {}
+},
+"M301853": {
+"lg": "M",
+"t": "2027-01-03T01:00:00.000Z",
+"h": "Houston Cougars",
+"a": "TCU Horned Frogs",
+"bk": {}
+},
+"M301856": {
+"lg": "M",
+"t": "2027-01-03T01:00:00.000Z",
+"h": "Oklahoma State Cowboys",
+"a": "Colorado Buffaloes",
+"bk": {}
+},
+"M298678": {
+"lg": "M",
+"t": "2027-01-03T01:15:00.000Z",
+"h": "Wyoming Cowboys",
+"a": "Nevada Wolf Pack",
+"bk": {}
+},
+"M298657": {
+"lg": "M",
+"t": "2027-01-03T01:30:00.000Z",
+"h": "Texas A&M Aggies",
+"a": "Auburn Tigers",
+"bk": {}
+},
+"M298697": {
+"lg": "M",
+"t": "2027-01-03T02:00:00.000Z",
+"h": "Long Beach State 49ers",
+"a": "UC San Diego Tritons",
+"bk": {}
+},
+"M298646": {
+"lg": "M",
+"t": "2027-01-03T03:00:00.000Z",
+"h": "Saint Mary's Gaels",
+"a": "San Diego Toreros",
+"bk": {}
+},
+"M298676": {
+"lg": "M",
+"t": "2027-01-03T03:00:00.000Z",
+"h": "Seattle Redhawks",
+"a": "Loyola Marymount Lions",
+"bk": {}
+},
+"M298744": {
+"lg": "M",
+"t": "2027-01-03T03:00:00.000Z",
+"h": "Sacramento State Hornets",
+"a": "Cal State Bakersfield Roadrunners",
+"bk": {}
+},
+"M301848": {
+"lg": "M",
+"t": "2027-01-03T03:00:00.000Z",
+"h": "Arizona State Sun Devils",
+"a": "BYU Cougars",
+"bk": {}
+},
+"W306139": {
+"lg": "W",
+"t": "2027-01-02T16:00:00.000Z",
+"h": "Norfolk State Spartans",
+"a": "North Carolina Central Eagles",
+"bk": {}
+},
+"W306122": {
+"lg": "W",
+"t": "2027-01-02T17:00:00.000Z",
+"h": "Florida International Panthers",
+"a": "New Mexico State Aggies",
+"bk": {}
+},
+"W306121": {
+"lg": "W",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "Western Michigan Broncos",
+"a": "Eastern Michigan Eagles",
+"bk": {}
+},
+"W306123": {
+"lg": "W",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "Furman Paladins",
+"a": "Wofford Terriers",
+"bk": {}
+},
+"W306124": {
+"lg": "W",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "Ohio Bobcats",
+"a": "Bowling Green Falcons",
+"bk": {}
+},
+"W306125": {
+"lg": "W",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "Army Black Knights",
+"a": "Loyola (MD) Greyhounds",
+"bk": {}
+},
+"W306126": {
+"lg": "W",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "Maine Black Bears",
+"a": "Bryant Bulldogs",
+"bk": {}
+},
+"W306127": {
+"lg": "W",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "St. Bonaventure Bonnies",
+"a": "Richmond Spiders",
+"bk": {}
+},
+"W306128": {
+"lg": "W",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "Florida A&M Rattlers",
+"a": "Bethune-Cookman Wildcats",
+"bk": {}
+},
+"W306129": {
+"lg": "W",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "Central Connecticut State Blue Devils",
+"a": "Chicago State Cougars",
+"bk": {}
+},
+"W306130": {
+"lg": "W",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "UCF Knights",
+"a": "Arizona State Sun Devils",
+"bk": {}
+},
+"W306131": {
+"lg": "W",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "Northern Kentucky Norse",
+"a": "Youngstown State Penguins",
+"bk": {}
+},
+"W306132": {
+"lg": "W",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "Ball State Cardinals",
+"a": "Central Michigan Chippewas",
+"bk": {}
+},
+"W306133": {
+"lg": "W",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "Le Moyne Dolphins",
+"a": "Mercyhurst Lakers",
+"bk": {}
+},
+"W306187": {
+"lg": "W",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "Louisiana-Monroe Warhawks",
+"a": "Coastal Carolina Chanticleers",
+"bk": {}
+},
+"W306191": {
+"lg": "W",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "Louisiana Tech Lady Techsters",
+"a": "Old Dominion Monarchs",
+"bk": {}
+},
+"W306110": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "South Florida Bulls",
+"a": "UTSA Roadrunners",
+"bk": {}
+},
+"W306114": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Gardner-Webb Runnin' Bulldogs",
+"a": "UNC Asheville Bulldogs",
+"bk": {}
+},
+"W306119": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Charlotte 49ers",
+"a": "Tulane Green Wave",
+"bk": {}
+},
+"W306134": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "St. John's Red Storm",
+"a": "Villanova Wildcats",
+"bk": {}
+},
+"W306135": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Missouri State Lady Bears",
+"a": "Sam Houston Bearkats",
+"bk": {}
+},
+"W306136": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Wright State Raiders",
+"a": "Oakland Golden Grizzlies",
+"bk": {}
+},
+"W306137": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "McNeese Cowgirls",
+"a": "Lamar Cardinals",
+"bk": {}
+},
+"W306138": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Lindenwood Lions",
+"a": "Tennessee-Martin Skyhawks",
+"bk": {}
+},
+"W306140": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Alcorn State Lady Braves",
+"a": "Jackson State Tigers",
+"bk": {}
+},
+"W306141": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Eastern Kentucky Colonels",
+"a": "Queens Royals",
+"bk": {}
+},
+"W306142": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Howard Bison",
+"a": "South Carolina State Lady Bulldogs",
+"bk": {}
+},
+"W306143": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Jacksonville Dolphins",
+"a": "Abilene Christian Wildcats",
+"bk": {}
+},
+"W306144": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "West Georgia Wolves",
+"a": "Bellarmine Knights",
+"bk": {}
+},
+"W306145": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Louisiana Ragin' Cajuns",
+"a": "Georgia State Panthers",
+"bk": {}
+},
+"W306146": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Harvard Crimson",
+"a": "Dartmouth Big Green",
+"bk": {}
+},
+"W306147": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Morgan State Lady Bears",
+"a": "Maryland-Eastern Shore Hawks",
+"bk": {}
+},
+"W306148": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Mercer Bears",
+"a": "Chattanooga Mocs",
+"bk": {}
+},
+"W306149": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Holy Cross Crusaders",
+"a": "American Eagles",
+"bk": {}
+},
+"W306150": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Coppin State Eagles",
+"a": "Delaware State Hornets",
+"bk": {}
+},
+"W306151": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Eastern Illinois Panthers",
+"a": "Tennessee State Tigers",
+"bk": {}
+},
+"W306153": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Northwestern State Lady Demons",
+"a": "LSU New Orleans Privateers",
+"bk": {}
+},
+"W306154": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Wagner Seahawks",
+"a": "Stonehill Skyhawks",
+"bk": {}
+},
+"W306155": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Western Illinois Leathernecks",
+"a": "SIU-Edwardsville Cougars",
+"bk": {}
+},
+"W306156": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Bucknell Bison",
+"a": "Navy Midshipmen",
+"bk": {}
+},
+"W306157": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "North Florida Ospreys",
+"a": "Texas-Arlington Mavericks",
+"bk": {}
+},
+"W306158": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Houston Christian Huskies",
+"a": "Incarnate Word Cardinals",
+"bk": {}
+},
+"W306159": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Charleston Southern Buccaneers",
+"a": "High Point Panthers",
+"bk": {}
+},
+"W306160": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Vermont Catamounts",
+"a": "Binghamton Bearcats",
+"bk": {}
+},
+"W306161": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Delaware Blue Hens",
+"a": "Liberty Lady Flames",
+"bk": {}
+},
+"W306162": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Colgate Raiders",
+"a": "Lafayette Leopards",
+"bk": {}
+},
+"W306163": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Florida Gulf Coast Eagles",
+"a": "Little Rock Trojans",
+"bk": {}
+},
+"W306164": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Alabama State Hornets",
+"a": "Mississippi Valley State Devilettes",
+"bk": {}
+},
+"W306165": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Boston University Terriers",
+"a": "Lehigh Mountain Hawks",
+"bk": {}
+},
+"W306166": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Rutgers Scarlet Knights",
+"a": "Illinois Fighting Illini",
+"bk": {}
+},
+"W306167": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "South Alabama Jaguars",
+"a": "Appalachian State Mountaineers",
+"bk": {}
+},
+"W306168": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Presbyterian Blue Hose",
+"a": "Radford Highlanders",
+"bk": {}
+},
+"W306169": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Samford Bulldogs",
+"a": "UNC Greensboro Spartans",
+"bk": {}
+},
+"W306170": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Georgetown Hoyas",
+"a": "Creighton Bluejays",
+"bk": {}
+},
+"W306171": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Duquesne Dukes",
+"a": "VCU Rams",
+"bk": {}
+},
+"W306172": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Green Bay Phoenix",
+"a": "Purdue Fort Wayne Mastodons",
+"bk": {}
+},
+"W306173": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Buffalo Bulls",
+"a": "Miami (OH) RedHawks",
+"bk": {}
+},
+"W306174": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Loyola Chicago Ramblers",
+"a": "Saint Louis Billikens",
+"bk": {}
+},
+"W306175": {
+"lg": "W",
+"t": "2027-01-02T19:00:00.000Z",
+"h": "Southeast Missouri State Redhawks",
+"a": "Southern Indiana Screaming Eagles",
+"bk": {}
+},
+"W306111": {
+"lg": "W",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "Texas Southern Tigers",
+"a": "Southern University Jaguars",
+"bk": {}
+},
+"W306118": {
+"lg": "W",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "Arkansas State Red Wolves",
+"a": "Marshall Thundering Herd",
+"bk": {}
+},
+"W306120": {
+"lg": "W",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "Prairie View A&M Panthers",
+"a": "Grambling State Lady Tigers",
+"bk": {}
+},
+"W306176": {
+"lg": "W",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "Southern Miss Lady Eagles",
+"a": "Georgia Southern Eagles",
+"bk": {}
+},
+"W306177": {
+"lg": "W",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "Stephen F. Austin Ladyjacks",
+"a": "Southeastern Louisiana Lady Lions",
+"bk": {}
+},
+"W306178": {
+"lg": "W",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "Utah Tech Trailblazers",
+"a": "Eastern Washington Eagles",
+"bk": {}
+},
+"W306179": {
+"lg": "W",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "Texas Rio Grande Valley Vaqueros",
+"a": "Texas A&M-Corpus Christi Islanders",
+"bk": {}
+},
+"W306180": {
+"lg": "W",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "George Mason Patriots",
+"a": "Rhode Island Rams",
+"bk": {}
+},
+"W306181": {
+"lg": "W",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "Fordham Rams",
+"a": "La Salle Explorers",
+"bk": {}
+},
+"W306182": {
+"lg": "W",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "Austin Peay Governors",
+"a": "West Florida Argonauts",
+"bk": {}
+},
+"W306183": {
+"lg": "W",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "Wichita State Shockers",
+"a": "UAB Blazers",
+"bk": {}
+},
+"W306184": {
+"lg": "W",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "New Mexico Lobos",
+"a": "San Jose State Spartans",
+"bk": {}
+},
+"W306185": {
+"lg": "W",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "Milwaukee Panthers",
+"a": "Cleveland State Vikings",
+"bk": {}
+},
+"W306186": {
+"lg": "W",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "Alabama A&M Bulldogs",
+"a": "Arkansas-Pine Bluff Golden Lions",
+"bk": {}
+},
+"W306188": {
+"lg": "W",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "Western Kentucky Lady Toppers",
+"a": "Kennesaw State Owls",
+"bk": {}
+},
+"W306189": {
+"lg": "W",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "Air Force Falcons",
+"a": "Grand Canyon Antelopes",
+"bk": {}
+},
+"W306190": {
+"lg": "W",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "North Alabama Lions",
+"a": "Lipscomb Bisons",
+"bk": {}
+},
+"W306222": {
+"lg": "W",
+"t": "2027-01-02T20:00:00.000Z",
+"h": "Middle Tennessee Blue Raiders",
+"a": "Jacksonville State Gamecocks",
+"bk": {}
+},
+"W306192": {
+"lg": "W",
+"t": "2027-01-02T20:30:00.000Z",
+"h": "East Texas A&M Lions",
+"a": "Nicholls State Colonels",
+"bk": {}
+},
+"W306112": {
+"lg": "W",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Santa Clara Broncos",
+"a": "Portland Pilots",
+"bk": {}
+},
+"W306117": {
+"lg": "W",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Denver Pioneers",
+"a": "Pacific Tigers",
+"bk": {}
+},
+"W306193": {
+"lg": "W",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "USC Upstate Spartans",
+"a": "Winthrop Eagles",
+"bk": {}
+},
+"W306194": {
+"lg": "W",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Robert Morris Colonials",
+"a": "Northern Illinois Huskies",
+"bk": {}
+},
+"W306195": {
+"lg": "W",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Northern Arizona Lumberjacks",
+"a": "Idaho State Bengals",
+"bk": {}
+},
+"W306196": {
+"lg": "W",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Ohio State Buckeyes",
+"a": "Maryland Terrapins",
+"bk": {}
+},
+"W306197": {
+"lg": "W",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Southern Utah Thunderbirds",
+"a": "Idaho Vandals",
+"bk": {}
+},
+"W306198": {
+"lg": "W",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Northern Colorado Bears",
+"a": "Montana State Bobcats",
+"bk": {}
+},
+"W306199": {
+"lg": "W",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "East Tennessee State Buccaneers",
+"a": "Western Carolina Catamounts",
+"bk": {}
+},
+"W306200": {
+"lg": "W",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "BYU Cougars",
+"a": "Houston Cougars",
+"bk": {}
+},
+"W306201": {
+"lg": "W",
+"t": "2027-01-02T21:00:00.000Z",
+"h": "Akron Zips",
+"a": "UMass Minutewomen",
+"bk": {}
+},
+"W306202": {
+"lg": "W",
+"t": "2027-01-02T21:33:00.000Z",
+"h": "Troy Trojans",
+"a": "James Madison Dukes",
+"bk": {}
+},
+"W306113": {
+"lg": "W",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Nevada Wolf Pack",
+"a": "Wyoming Cowgirls",
+"bk": {}
+},
+"W306115": {
+"lg": "W",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Temple Owls",
+"a": "Rice Owls",
+"bk": {}
+},
+"W306116": {
+"lg": "W",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Pepperdine Waves",
+"a": "Seattle Redhawks",
+"bk": {}
+},
+"W306152": {
+"lg": "W",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "LIU Sharks",
+"a": "New Haven Chargers",
+"bk": {}
+},
+"W306203": {
+"lg": "W",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "USC Trojans",
+"a": "Northwestern Wildcats",
+"bk": {}
+},
+"W306204": {
+"lg": "W",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "UC Santa Barbara Gauchos",
+"a": "UC Riverside Highlanders",
+"bk": {}
+},
+"W306205": {
+"lg": "W",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "UC Davis Aggies",
+"a": "Hawai'i Rainbow Wahine",
+"bk": {}
+},
+"W306206": {
+"lg": "W",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Portland State Vikings",
+"a": "Montana Lady Griz",
+"bk": {}
+},
+"W306207": {
+"lg": "W",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "San Diego Toreros",
+"a": "San Francisco Dons",
+"bk": {}
+},
+"W306208": {
+"lg": "W",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Washington Huskies",
+"a": "Wisconsin Badgers",
+"bk": {}
+},
+"W306209": {
+"lg": "W",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Loyola Marymount Lions",
+"a": "Saint Mary's Gaels",
+"bk": {}
+},
+"W306210": {
+"lg": "W",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Cal State Northridge Matadors",
+"a": "Utah Valley Wolverines",
+"bk": {}
+},
+"W306211": {
+"lg": "W",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Cal Poly Mustangs",
+"a": "California Baptist Lancers",
+"bk": {}
+},
+"W306212": {
+"lg": "W",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Cal State Bakersfield Roadrunners",
+"a": "Sacramento State Hornets",
+"bk": {}
+},
+"W306213": {
+"lg": "W",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Gonzaga Bulldogs",
+"a": "St. Thomas Tommies",
+"bk": {}
+},
+"W306214": {
+"lg": "W",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "UC Irvine Anteaters",
+"a": "Cal State Fullerton Titans",
+"bk": {}
+},
+"W306215": {
+"lg": "W",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "UNLV Lady Rebels",
+"a": "UTEP Miners",
+"bk": {}
+},
+"W306216": {
+"lg": "W",
+"t": "2027-01-02T23:00:00.000Z",
+"h": "Minnesota Golden Gophers",
+"a": "Indiana Hoosiers",
+"bk": {}
+},
+"W306217": {
+"lg": "W",
+"t": "2027-01-02T23:00:00.000Z",
+"h": "Colorado Buffaloes",
+"a": "Baylor Bears",
+"bk": {}
+},
+"W306218": {
+"lg": "W",
+"t": "2027-01-02T23:30:00.000Z",
+"h": "Cincinnati Bearcats",
+"a": "Kansas Jayhawks",
+"bk": {}
+},
+"W306219": {
+"lg": "W",
+"t": "2027-01-03T00:00:00.000Z",
+"h": "UC San Diego Tritons",
+"a": "Long Beach State Beach",
+"bk": {}
+},
+"W306220": {
+"lg": "W",
+"t": "2027-01-03T00:00:00.000Z",
+"h": "Utah Utes",
+"a": "Kansas State Wildcats",
+"bk": {}
+},
+"W306221": {
+"lg": "W",
+"t": "2027-01-03T00:00:00.000Z",
+"h": "TCU Horned Frogs",
+"a": "Texas Tech Lady Raiders",
+"bk": {}
+},
+"W306223": {
+"lg": "W",
+"t": "2027-01-03T01:00:00.000Z",
+"h": "UCLA Bruins",
+"a": "Nebraska Cornhuskers",
+"bk": {}
+},
+"B295693": {
+"lg": "B",
+"t": "2027-01-02T18:00:00.000Z",
+"h": "Charlotte Hornets",
+"a": "Cleveland Cavaliers",
+"bk": {}
+},
+"B295694": {
+"lg": "B",
+"t": "2027-01-02T22:00:00.000Z",
+"h": "Denver Nuggets",
+"a": "New York Knicks",
+"bk": {}
+},
+"B295695": {
+"lg": "B",
+"t": "2027-01-03T00:00:00.000Z",
+"h": "Indiana Pacers",
+"a": "Minnesota Timberwolves",
+"bk": {}
+},
+"B295696": {
+"lg": "B",
+"t": "2027-01-03T00:00:00.000Z",
+"h": "New Orleans Pelicans",
+"a": "Miami Heat",
+"bk": {}
+},
+"B295697": {
+"lg": "B",
+"t": "2027-01-03T00:30:00.000Z",
+"h": "Atlanta Hawks",
+"a": "Dallas Mavericks",
+"bk": {}
+},
+"B295698": {
+"lg": "B",
+"t": "2027-01-03T01:00:00.000Z",
+"h": "Chicago Bulls",
+"a": "Los Angeles Lakers",
+"bk": {}
+},
+"B295699": {
+"lg": "B",
+"t": "2027-01-03T01:00:00.000Z",
+"h": "Oklahoma City Thunder",
+"a": "Utah Jazz",
+"bk": {}
+},
+"B295700": {
+"lg": "B",
+"t": "2027-01-03T01:30:00.000Z",
+"h": "Golden State Warriors",
+"a": "Brooklyn Nets",
+"bk": {}
+},
+"B295701": {
+"lg": "B",
+"t": "2027-01-03T02:00:00.000Z",
+"h": "Phoenix Suns",
+"a": "Sacramento Kings",
+"bk": {}
+},
+"B295702": {
+"lg": "B",
+"t": "2027-01-03T03:00:00.000Z",
+"h": "Portland Trail Blazers",
+"a": "Boston Celtics",
+"bk": {}
 }
 }
 }
