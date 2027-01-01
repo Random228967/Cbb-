@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.42.15">
+<html lang="en" data-build="v10.42.16">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.42.15</title>
+  <title>CBB Deep Edge Engine — Build v10.42.16</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -363,7 +363,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.42.15</span>
+        <span class="badge-build" id="buildBadge">v10.42.16</span>
       </div>
     </div>
   </header>
@@ -439,7 +439,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.42.15';
+      var BUILD_VERSION = 'v10.42.16';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1044,7 +1044,7 @@
         m[key] = e; nuSaveChecks(m); nuSetCheck.gen = (nuSetCheck.gen || 0) + 1; nuDirty(true); clearTimeout(nuCheckTimer); nuCheckTimer = setTimeout(nuPushIfDirty, 1200); nuRedrawBets();
       }
       function nuRedrawBets() { nuRenderSafe(); try { nuRenderArgon(); nuRenderMorning(); nuRenderFp(); nuRenderResults(); } catch (e) { console.log('nu redraw', e); } }
-      // v10.41.4 (user request, Dec 30): night-before totals are not shown on Picks (cards, Your bets, counts); they stay on the Totals tab.
+      // v10.42.16 (user request, Jan 1): night-before totals are on Picks again (cards, open list, counts), and on the Totals tab. v10.41.4 had taken them off Picks.
       // v10.33 (user request, Dec 26): EVERY bet that still needs you, from every tab, with the card to draw. ARGON is tracking only, so it is not here.
       // done = ticked in the last 12 hours: it stays below the open ones for a while, so a wrong tick can be undone from Picks.
       function nuBetItems() {
@@ -1052,7 +1052,7 @@
         var add = function (src, key, sel, start, card, ok) { var c = CK[key] || {}, at = c.placed_at || c.missing_at; if (at ? now - new Date(at).getTime() < 12 * 3600e3 : ok) out.push({ src: src, key: key, sel: sel, start: start, done: !!at, placed: !!c.placed_at, card: card }); };
         safe(function () { var gr = {}; ((state.nuFpLed && state.nuFpLed.picks) || []).forEach(function (p) { if (p.status !== 'OPEN') gr[nuFpKey(p)] = 1; });
           nuFpAll().forEach(function (r) { safe(function () { var ckr = CK['fp|' + nuFpKey(r)] || {}; if ((nuFpBetNow(r) || ckr.placed_at || ckr.missing_at) && r.gap > 0 && up(r.commence_time) && !gr[nuFpKey(r)] && !nuFpOtherSide(r)) add('fp', 'fp|' + nuFpKey(r), [r.player, r.side, r.line, FP_STAT[r.stat] || r.stat].join(' '), r.commence_time, function () { return nuFpCard(r); }, !nuFpUserPlaced(r, true)); }); }); });
-        safe(function () { nuTotPicks().forEach(function (p) { if (p.bet && !/_n$/.test(p.id) && p.status === 'OPEN' && up(p.commence_time) && !nuTotLate(p)) { var k = nuTotKey(p); add(k.split('|')[0], k, p.selection, p.commence_time, function () { return nuTotCard(p, NU_TAB[k.split('|')[0]][0]); }, true); } }); });
+        safe(function () { nuTotPicks().forEach(function (p) { if (p.bet && p.status === 'OPEN' && up(p.commence_time) && !nuTotLate(p)) { var k = nuTotKey(p); add(k.split('|')[0], k, p.selection, p.commence_time, function () { return nuTotCard(p, NU_TAB[k.split('|')[0]][0]); }, true); } }); });
         safe(function () { var d = state.nuBonus; if (!nuBonusLive(d)) return; (d.tokens || []).forEach(function (t) { var e = nuBonusEnd(t, d); if ((t.legs || []).length && !/used|expired|skip|done|closed/i.test(t.status || '') && !nuBonusEarly(t, now) && (e == null || e > now)) add('bonus', 'bonus|' + d.day + '|' + t.id, t.title, e == null ? null : new Date(e).toISOString(), function () { return nuBonusCard(t, d); }, true); }); });
         return out;
       }
@@ -1237,7 +1237,7 @@
       // v10.42.10 (user request, Dec 31): one list, "Open". Live bets first, then won and lost ones, then bets that have not started. Replaces the Live card and the Your bets box.
       function nuRenderToday() {
         var el = $('nuLive'); if (!el || !state.nuEv) return; var thr = (state.nuClear || {}).through, now = Date.now(), sub = 'color:#9AA4B2;font-size:15px;line-height:1.4', today = new Date(now).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
-        var B = nuDayBets().filter(function (x) { return x.src !== 'night'; }).map(function (x) {
+        var B = nuDayBets().map(function (x) {
           var v = LV.on[x.key], at = x.start || LV.pre[x.key] || null, d = lvSettled(x), t = at ? new Date(at).getTime() : null;
           return { x: x, v: v, d: d, at: at, t: t == null ? (x.day < today ? 0 : Infinity) : t, g: d ? 2 : v && v.live ? 0 : v || (t != null ? t <= now : x.day < today) ? 1 : 3 };   // 0 live, 1 started without a live score, 2 settled, 3 not started
         }).sort(function (a, b) { return a.g - b.g || (a.t === b.t ? 0 : (a.g === 2 ? -1 : 1) * (a.t < b.t ? -1 : 1)); });
@@ -2222,12 +2222,7 @@
           if (!nuOn()) { document.body.classList.remove('classic-from-nu'); document.body.classList.add('nu-on'); }
           nuCloseSheet(); document.querySelector('[data-nu="nuVResults"]').click(); $('nuArgonBox').open = true; setTimeout(function () { nuLoadEv(true); }, 1500); setTimeout(function () { nuLoadEv(true); }, 25000); return true;
         }
-        if (h.indexOf('#night') === 0) {   // v10.42.15: night-before bets are not on Picks (v10.41.4), so their alert opens the Totals tab, where the bet is
-          try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-          if (!nuOn()) { document.body.classList.remove('classic-from-nu'); document.body.classList.add('nu-on'); }
-          nuCloseSheet(); document.querySelector('[data-nu="nuVMorning"]').click(); setTimeout(function () { nuLoadEv(true); }, 1500); setTimeout(function () { nuLoadEv(true); }, 25000); return true;
-        }
-        if (h.indexOf('#morning') === 0) {   // v10.33: a totals alert opens Picks, where every bet to make is listed
+        if (h.indexOf('#morning') === 0 || h.indexOf('#night') === 0) {   // v10.33: a totals alert opens Picks, where every bet to make is listed
           try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
           if (!nuOn()) { document.body.classList.remove('classic-from-nu'); document.body.classList.add('nu-on'); }
           nuCloseSheet(); document.querySelector('[data-nu="nuVPicks"]').click(); setTimeout(function () { nuLoadEv(true); }, 1500); setTimeout(function () { nuLoadEv(true); }, 25000); return true;
