@@ -623,3 +623,11 @@ CONTEST and Sunday GitHub sweep: SKIPPED (private repo not attached to scheduled
 
 ## 2027-01-01
 - RULE (user yes): scanner men's college totals are half bets until 30 alerts under the 4% rule beat Pinnacle's close on average; the 1.5-unit size is off. auto/bet_rules.mjs, test tests/total_edge_gate.sh. Night, morning and early totals unchanged.
+
+## 2027-01-01 daily run (public part; records are in the locked file)
+- NHL SHOTS ON GOAL (SOG1, SOG2): our projection beats DraftKings' first price, confirmed with timed prices and judged by another book, but DraftKings posts around 3 AM ET and the edge is gone by 7 AM at the normal setting. A stricter 7 AM version is now a free paper test (read once at 150).
+- OTHER PROPS (PROP2): 72 looks at NBA and NHL first prices, none passed. Soft first prices are not general; the shots projection is what matters.
+- ARENA COUNTING (RINK1): fail.
+- BUG FIXED (paper test only): in auto/nhl_sog.py one game without prices stopped the free check of every other game for most of the night. Test added.
+- NEW DATA (free): DraftKings first and last prop prices with box scores for 597 NHL and 506 NBA games; timed shots prices for 303 NHL games. espn-props.yml, odds-data papi_props/espn and papi_props/nhl.
+- Credits: research 0.

@@ -106,3 +106,10 @@ FREE SOURCES: teamrankings.com/ncb/odds-movement/over-under/results | men's coll
 TONIGHT'S ANGLE (New Year's Eve games): school previews (Southern Indiana, Xavier, Syracuse) as a source of absences. Three pages read, none named a missing player -> previews are not an injury source.
 WHAT FAILED: contest and GitHub sweep (private repo not attached).
 NEXT ANGLES: MLB move reversals (February), college totals that keep moving (needs a fresh month of ticks), women's availability by hand on busy days.
+
+## 2027-01-01 (run 10)
+AIs ASKED: one question to the panel (2 Gemini and 8 free OpenRouter models answered in about 5 minutes), asked to break the hockey shots finding. Useful: judge by another book and group by day -> done the same day, the finding held. Warning worth keeping: limits on overnight props may be $10 to $50 (their claim, not checked).
+FREE SOURCES: OddsPapi history also covers NHL player props with times at DraftKings and Fanatics (real sample pulled, 303 games). ESPN's prop feed covers NHL and NBA with prices, NFL with lines only, colleges nothing. NHL's api-web.nhle.com and Natural Stat Trick were named by the AIs: terms not checked, not used.
+TONIGHT'S ANGLE (arena conditions): official scorers count shots differently by arena (arXiv 1412.1035). Tested on this season: no gain (RINK1).
+WHAT FAILED: contest and GitHub sweep (private repo not attached); a web search for when books post shots props returned only pick articles.
+NEXT ANGLES: how early Fanatics and FanDuel post other NHL props, MLB move reversals (February), first-total lead (parked).
