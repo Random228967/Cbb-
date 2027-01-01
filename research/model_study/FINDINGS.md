@@ -620,3 +620,6 @@ CONTEST and Sunday GitHub sweep: SKIPPED (private repo not attached to scheduled
 - FREE PRICE HISTORY: ESPN core API `.../events/{id}/competitions/{id}/odds/{100|58}/propBets?limit=1000` keeps past player props with opening and latest price. Shots on goal: DraftKings (100) all of 2026-27, almost none Dec 2025-Apr 2026; ESPN BET (58) Oct-Nov 2025, where the "latest" price is after the game, so use the opening one. DraftKings rows have no side: the over comes first. Likely works for other props and sports.
 - Projection beats DraftKings' opening shots price but is not proven against the last price before puck drop, and showed nothing on ESPN BET. Paper tests: opening price (free feed) and near game time.
 - Tested and dropped: opposing goalie, win chance, game total. Teammates out matters little once recent ice time is known.
+
+## 2027-01-01
+- RULE (user yes): scanner men's college totals are half bets until 30 alerts under the 4% rule beat Pinnacle's close on average; the 1.5-unit size is off. auto/bet_rules.mjs, test tests/total_edge_gate.sh. Night, morning and early totals unchanged.

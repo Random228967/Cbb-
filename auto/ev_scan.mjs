@@ -9,7 +9,7 @@ import { isLocked, open, seal, loadKey } from './lock.mjs';
 import fs from 'node:fs';
 import { pushSend } from './push_lib.mjs';   // Dec 20: app web-push alongside ntfy
 import { balance, BET_FLOOR } from './credits.mjs';
-import { needEdge, bigBet, BIG_U } from './bet_rules.mjs';
+import { needEdge, bigBet, BIG_U, totalStake } from './bet_rules.mjs';
 
 const env = process.env;
 const REPO = env.GITHUB_REPOSITORY, TOKEN = env.GITHUB_TOKEN, BRANCH = env.GITHUB_REF_NAME || 'main';
@@ -905,7 +905,7 @@ for (const { k, g, p, cons, pin, pinP, gap, kind } of cands) {
   // Longshot cap (approved Dec 13): college moneylines of +400 and longer lost 22-57% at the close over 20,000 games.
   if (p.league === 'NCAAB' && p.mk === 'm' && Number(pick.price) > ML_CAP) { block(g, `college moneyline longer than +${ML_CAP} (longshot cap)`); blocks++; continue; }
   if (kind === 'pin' && pick.ev > PIN_LED_MAX) { block(g, `edge ${(100 * pick.ev).toFixed(1)}% vs Pinnacle is too big to trust (likely a bad line)`); blocks++; continue; }
-  const ts = new Date().toISOString(), st = stakeFor(kind, pick.price, pinP); if (st.sizing === 'flat' && st.u === 1 && bigBet({ league: p.league, mk: p.mk, kind, verified, edge: pick.ev })) Object.assign(st, { u: BIG_U, sizing: 'big edge' });   // Dec 31 (user): bet more on a big edge (bet_rules.mjs)
+  const ts = new Date().toISOString(), st = stakeFor(kind, pick.price, pinP); if (st.sizing === 'flat' && st.u === 1 && bigBet({ league: p.league, mk: p.mk, kind, verified, edge: pick.ev })) Object.assign(st, { u: BIG_U, sizing: 'big edge' }); else if (totalStake(p, st.u) !== st.u) Object.assign(st, { u: totalStake(p, st.u), sizing: 'totals half' });   // Dec 31 (user): bet more on a big edge (bet_rules.mjs)
   const stake = st.u, ids = [];
   // Dec 26 fix (user: the Fanatics button was blank): keep the price and slip link of EVERY one of his books from this same live check, not only the chosen one. Display only.
   const books3 = lv.free ? null : Object.fromEntries(Object.entries(lv.byBook).map(([b, y]) => [b, { price: y.price, line: p.line ?? null, link: y.link || null }]));
@@ -975,7 +975,7 @@ if (NTFY && !DRY && NOTIFY.alerts !== 'paused') {
       `${p.matchup} (${p.league}), ${start} ET`,
       `${p.book_name} ${am(p.price)} | fair ${am(fairOdds)} (${p.fair_src === 'pinnacle' ? 'Pinnacle' : '8-book consensus'})`,
       `Est. edge: Pinnacle ${pinEv == null ? 'n/a' : (100 * pinEv).toFixed(1) + '%'}, consensus ${consEv == null ? 'n/a' : (100 * consEv).toFixed(1) + '%'}${both ? ' (both agree)' : ''}`,
-      `Stake: ${p.stake_u}u (${p.sizing === 'kelly' ? 'quarter-Kelly' : p.sizing === 'big edge' ? 'bigger bet: big edge' : 'flat until 300 graded bets'})`,
+      `Stake: ${p.stake_u}u (${p.sizing === 'kelly' ? 'quarter-Kelly' : p.sizing === 'big edge' ? 'bigger bet: big edge' : p.sizing === 'totals half' ? 'college totals: half bets until they beat the close' : 'flat until 300 graded bets'})`,
       p.slip_link ? `Tap to open ${p.book_name} with this bet in your slip.` : `Tap to open ${p.book_name}.`,
       `Real edge is usually ~1/3 of the estimate. Check the price in the app first. Nothing is bet unless you place it.`,
     ].join('\n');

@@ -24,12 +24,12 @@ print(p[0].get('bet') if p else 'nopick', '|', 'stake', p[0].get('stake_u') if p
 done <<'T'
 FanDuel about 3%, not bet and not checked|fanduel|-115||150.5|None
 DraftKings about 3%, not bet and not checked|draftkings|-115||150.5|None
-FanDuel 5%+|fanduel|-110||150.5|True
-DraftKings 5%+|draftkings|-110||150.5|True
+FanDuel 5%+, half bet (Jan 1)|fanduel|-110||150.5|True|0.5
+DraftKings 5%+, half bet|draftkings|-110||150.5|True|0.5
 FanDuel 5% in the feed, 3% live|fanduel|-110|-115|150.5|None
 DraftKings 5% in the feed, 3% live|draftkings|-110|-115|150.5|None
-Under 6%, normal size|fanduel|-110||150.5|True|1
-6%+ (user, Dec 31): 1.5 units|fanduel|-104||150.5|True|1.5
-6%+ in the feed, 5% live: normal size|fanduel|-104|-110|150.5|True|1
+Under 6%, half bet|fanduel|-110||150.5|True|0.5
+6%+: bigger size is off, half bet|fanduel|-104||150.5|True|0.5
+6%+ in the feed, 5% live: half bet|fanduel|-104|-110|150.5|True|0.5
 T
 exit $bad
