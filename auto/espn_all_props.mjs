@@ -4,7 +4,7 @@ const SP = { nhl: ['hockey', 'nhl', ''], nba: ['basketball', 'nba', ''], nfl: ['
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), END = Date.now() + +(process.env.MAX_MIN || 50) * 6e4; let bad = 0;
 const J = async (u) => { for (let a = 0; a < 4; a++) { try { const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0 (Deep Edge research)', accept: 'application/json' }, signal: AbortSignal.timeout(25000) }); if (r.status === 404) return null; if (r.ok) return await r.json(); if ((r.status === 429 || r.status === 403) && ++bad > 20) throw new Error('stop'); } catch (e) { if (e.message === 'stop') throw e; } await sleep(2000 * (a + 1)); } return null; };
 const pool = async (L, f) => { const q = [...L]; await Promise.all([0, 1, 2, 3].map(async () => { while (q.length && Date.now() < END) { await f(q.shift()); await sleep(100); } })); };
-const D = process.env.OUT || 'od/papi_props/espn'; fs.mkdirSync(D, { recursive: true }); 
+let T; const D = process.env.OUT || 'od/papi_props/espn'; fs.mkdirSync(D, { recursive: true }); 
 for (const s of (process.env.SPORTS || 'nhl,nba,nfl,ncaab,cfb').split(',')) {
   const [a, b, g] = SP[s], days = []; for (let t = Date.parse(process.env.FROM); t <= Date.parse(process.env.TO); t += 864e5) days.push(new Date(t).toISOString().slice(0, 10).replace(/-/g, ''));
   const F = {}, file = (d) => `${D}/${s}_${d.slice(0, 6)}.jsonl.gz`, load = (d) => F[file(d)] ??= fs.existsSync(file(d)) ? new Map(gunzipSync(fs.readFileSync(file(d))).toString().split('\n').filter(Boolean).map((l) => [JSON.parse(l).id, l])) : new Map();
