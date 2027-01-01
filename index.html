@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.42.17">
+<html lang="en" data-build="v10.42.18">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.42.17</title>
+  <title>CBB Deep Edge Engine — Build v10.42.18</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -363,7 +363,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.42.17</span>
+        <span class="badge-build" id="buildBadge">v10.42.18</span>
       </div>
     </div>
   </header>
@@ -439,7 +439,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.42.17';
+      var BUILD_VERSION = 'v10.42.18';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1093,7 +1093,7 @@
       }
       // v10.41 (user request, Dec 30): live bars. While a game with one of your open bets is on, the score comes from ESPN (free, straight to this phone) and each bet gets a red, yellow or green bar.
       // The colour is an estimate: what he has so far + a normal pace for the time left, against your line. It never changes a result; a leg it can't read for certain says so.
-      var LV = { on: {}, pre: {}, sb: {}, sum: {}, busy: false }, LV_URL = 'https://site.api.espn.com/apis/site/v2/sports/';
+      var LV = { on: {}, pre: {}, sb: {}, sum: {}, ask: {}, net: [], run: 0, busy: false }, LV_URL = 'https://site.api.espn.com/apis/site/v2/sports/';
       var LV_LG = {   // path, extra query, periods, minutes a period, spread of the final margin, of the total, lowest believable game total
         NBA: ['basketball/nba', '', 4, 12, 13, 18, 150], NCAAM: ['basketball/mens-college-basketball', '&groups=50&limit=500', 2, 20, 11, 16, 90], NCAAW: ['basketball/womens-college-basketball', '&groups=50&limit=500', 4, 10, 12, 16, 80],
         NFL: ['football/nfl', '', 4, 15, 13, 13, 20], NCAAF: ['football/college-football', '&groups=80&limit=300', 4, 15, 15, 15, 25], NHL: ['hockey/nhl', '', 3, 20, 2.3, 2.3, 3.5] };
@@ -1144,18 +1144,28 @@
           return /soccer|premier league|both teams to score/i.test(t) ? [] : /\bNBA\b/.test(t) ? ['NBA'] : /\bNFL\b/.test(t) ? ['NFL'] : /\bNHL\b|hockey|winter classic/i.test(t) ? ['NHL'] : /college football|\bCFP\b|\bbowl\b/i.test(t) ? ['NCAAF'] : ['NBA', 'NFL', 'NHL', 'NCAAF']; }
         l = { NCAAB: 'NCAAM', CFB: 'NCAAF', WNCAAB: 'NCAAW' }[l] || l; return LV_LG[l] ? [l] : /^(UFC|MMA|BOX|SOCC|TENN|MLB|GOLF)/.test(l) ? [] : ['NBA', 'NFL', 'NHL'];
       }
-      async function lvGet(path) { var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 12000); try { var r = await fetch(LV_URL + path, { signal: c.signal }); if (!r.ok) throw new Error('ESPN ' + r.status); return await r.json(); } finally { clearTimeout(t); } }
-      async function lvBoard(lg, day) {   // the day's games, asked for again at most every 5 minutes
-        var k = lg + day, o = LV.sb[k]; if (o && Date.now() - o.at < 5 * 60e3) return o.ev;
-        try { var j = await lvGet(LV_LG[lg][0] + '/scoreboard?dates=' + day.replace(/-/g, '') + LV_LG[lg][1]); o = LV.sb[k] = { at: Date.now(), ev: (j.events || []).map(function (e) { return lvEvent(e.id, Object.assign({}, e.competitions[0], { status: e.competitions[0].status || e.status }), e.date); }).filter(Boolean) }; o.ev.forEach(function (e) { e.lg = lg; }); return o.ev; } catch (e) { if (o) return o.ev; throw e; }
+      async function lvGet(path) { var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 8000); LV.net.push(c); try { var r = await fetch(LV_URL + path, { signal: c.signal, cache: 'no-store' }); if (!r.ok) throw new Error('ESPN ' + r.status); return await r.json(); } finally { clearTimeout(t); LV.net = LV.net.filter(function (x) { return x !== c; }); } }
+      function lvClean(k, p) { var q = p.finally(function () { if (LV.ask[k] === q) delete LV.ask[k]; }); return q; }
+      function lvOnce(k, f) { return LV.ask[k] || (LV.ask[k] = lvClean(k, f())); }   // bets on the same game share one request
+      function lvBoard(lg, day, age) { return lvOnce(lg + day + (age || ''), function () { return lvBoard1(lg, day, age || 5 * 60e3); }); }
+      function lvGame(ev) { return lvOnce('g' + ev.id, function () { return lvGame1(ev); }); }
+      async function lvBoard1(lg, day, age) {   // the day's games: every 5 minutes, or every round while one of his games is on
+        var k = lg + day, o = LV.sb[k]; if (o && Date.now() - o.at < age) return o.ev;
+        try { var j = await lvGet(LV_LG[lg][0] + '/scoreboard?dates=' + day.replace(/-/g, '') + LV_LG[lg][1]); o = LV.sb[k] = { at: Date.now(), ev: (j.events || []).map(function (e) { return lvEvent(e.id, Object.assign({}, e.competitions[0], { status: e.competitions[0].status || e.status }), e.date); }).filter(Boolean) }; o.ev.forEach(function (e) { e.lg = lg; e.day = day; }); return o.ev; } catch (e) { if (o) return o.ev; throw e; }
       }
-      async function lvGame(ev) {   // score, clock and box score, fresh every round; a finished game is not asked for again
-        var o = LV.sum[ev.id]; if (o && (o.ev.state === 'post' && o.end || Date.now() - o.at < 12000)) return o;
+      async function lvAhead(e) {   // v10.42.18: ESPN's scoreboard runs 10 to 20 seconds ahead of its game page, so the score and clock come from whichever is further along
+        try {
+          var B = await lvBoard(e.lg, e.day, 4000), sb = LV.sb[e.lg + e.day], b = B.filter(function (y) { return y.id === e.id; })[0], rank = { pre: 0, in: 1, post: 2 }; if (!b || !sb || Date.now() - sb.at > 15000) return e;
+          var d = rank[b.state] - rank[e.state] || lvDone(b, e.lg) - lvDone(e, e.lg); return d >= 0 ? b : e;
+        } catch (er) { return e; }
+      }
+      async function lvGame1(ev) {   // score, clock and box score, fresh every round; a finished game is not asked for again
+        var o = LV.sum[ev.id]; if (o && (o.ev.state === 'post' && o.end || Date.now() - o.at < 4000)) return o;
         try {
           var j = await lvGet(LV_LG[ev.lg][0] + '/summary?event=' + ev.id), c = j.header && j.header.competitions && j.header.competitions[0], e = c && c.status && lvEvent(ev.id, c, ev.date) || ev, P = [];
-          e.lg = ev.lg; ['home', 'away'].forEach(function (s) { e[s] = Object.assign({}, ev[s], e[s]); });
+          e.lg = ev.lg; e.day = ev.day; ['home', 'away'].forEach(function (s) { e[s] = Object.assign({}, ev[s], e[s]); });
           ((j.boxscore || {}).players || []).forEach(function (t) { (t.statistics || []).forEach(function (g) { (g.athletes || []).forEach(function (a) { var n = lvNorm((a.athlete || {}).displayName), p = P.filter(function (y) { return y.n === n && y.tid === (t.team || {}).id; })[0]; if (!p) P.push(p = { n: n, tid: (t.team || {}).id, v: {}, dnp: true }); if ((a.stats || []).length) { p.dnp = false; (g.labels || []).forEach(function (l, i) { p.v[(/football/.test(LV_LG[ev.lg][0]) ? g.name + '.' : '') + l] = parseInt(String(a.stats[i]).replace(/,/g, ''), 10) || 0; }); } }); }); });
-          return LV.sum[ev.id] = { at: Date.now(), ev: e, P: P, end: !!(e.state === 'post' && o && o.ev.state === 'post') };
+          return LV.sum[ev.id] = { at: Date.now(), ev: e.state === 'post' ? e : await lvAhead(e), box: e, P: P, end: !!(e.state === 'post' && o && o.box.state === 'post') };
         } catch (er) { if (o) return o; throw er; }
       }
       function lvWho(name, G) {   // the player in these games, or null when none or more than one fits
@@ -1166,7 +1176,8 @@
       function lvNeed(g) { return g.k === 'm' ? 'needs the win' : g.line > 0 && g.line < 1 ? 'needs a win or tie' : 'needs ' + (g.line > 0 ? 'to lose by under ' + g.line : 'to win by over ' + -g.line); }
       // One leg against its game -> { p: chance 0-1, fill, mark, now, word, col }
       function lvScore(leg, g, side, pl, price) {
-        var ev = g.ev, G = LV_LG[ev.lg], f = lvDone(ev, ev.lg), end = ev.state === 'post', left = 1 - f, L = leg.line, o = { ev: ev, leg: leg }, p, cur, over = leg.over;
+        var ev = leg.k === 'p' && g.ev.state === 'post' ? g.box : g.ev, G = LV_LG[ev.lg],   // a player bet is final only when his box score is
+          f = lvDone(ev, ev.lg), end = ev.state === 'post', left = 1 - f, L = leg.line, o = { ev: ev, leg: leg }, p, cur, over = leg.over;
         if (leg.k === 'p' || leg.k === 't' || leg.k === 'tt') {
           if (leg.k === 'p') { if (pl.p.dnp && end) { o.word = 'Did not play'; o.col = 'g'; o.now = 'No stats'; return o; } cur = (LV_ADD[leg.stat] || [leg.stat]).reduce(function (a, k) { return a + (pl.p.v[k] || 0); }, 0); }
           else cur = leg.k === 'tt' ? ev[side].score : ev.home.score + ev.away.score;
@@ -1207,10 +1218,21 @@
         }) };
       }
       function lvAll() { return state.nuEv ? nuDayBets().filter(function (x) { return x.status === 'OPEN' && (!x.start || new Date(x.start).getTime() <= Date.now()); }) : []; }
+      // v10.42.18: every bet is checked at the same time and shown as soon as its own game answers, so one slow game can't hold up the rest.
       async function lvTick() {
-        if (LV.busy || document.visibilityState !== 'visible' || !nuShown('nuVPicks') || !$('nuLive')) return; LV.busy = true;
-        try { var B = lvAll(), on = {}, bad = 0; for (var i = 0; i < B.length; i++) { try { var r = await lvBet(B[i]); if (r) on[B[i].key] = r; } catch (e) { bad++; if (LV.on[B[i].key]) on[B[i].key] = LV.on[B[i].key]; console.log('live', e.message); } } LV.on = on; LV.bad = bad; } catch (e) { console.log('live', e); } finally { LV.busy = false; }
-        try { lvDraw(); } catch (e) { console.log('live draw', e); }
+        if (LV.busy || document.visibilityState !== 'visible' || !nuShown('nuVPicks') || !$('nuLive')) return; LV.busy = true; var run = ++LV.run;
+        try {
+          var B = lvAll(), keys = B.map(function (x) { return x.key; }), bad = 0; Object.keys(LV.on).forEach(function (k) { if (keys.indexOf(k) < 0) delete LV.on[k]; });
+          await Promise.all(B.map(async function (x) {
+            try { var r = await lvBet(x); if (run !== LV.run) return; if (r) LV.on[x.key] = r; else delete LV.on[x.key]; lvSoon(); } catch (e) { bad++; console.log('live', e.message); }   // no answer: the last bars stay
+          }));
+          if (run === LV.run) LV.bad = bad;
+        } catch (e) { console.log('live', e); } finally { if (run === LV.run) LV.busy = false; }
+        if (run === LV.run) lvSoon();
+      }
+      function lvSoon() { if (LV.draw) return; LV.draw = setTimeout(function () { LV.draw = null; try { lvDraw(); } catch (e) { console.log('live draw', e); } }, 60); }
+      function lvWake() {   // back in the app: requests the phone froze are dropped and the scores are asked for again right away
+        if (document.visibilityState !== 'visible') return; LV.run++; LV.net.forEach(function (c) { c.abort(); }); LV.ask = {}; Object.keys(LV.sb).forEach(function (k) { LV.sb[k].at = 0; }); LV.busy = false; lvTick();
       }
       function lvBars(v) {   // the bar tracker for one bet, used in the Open list
         var game = function (ev) { var d = (ev.st.type || {}).shortDetail || (ev.st.type || {}).detail || ''; return esc((ev.away.abbreviation || ev.away.shortDisplayName) + ' ' + ev.away.score + ', ' + (ev.home.abbreviation || ev.home.shortDisplayName) + ' ' + ev.home.score + ' · ' + d); };
@@ -2693,7 +2715,7 @@
         document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { nuRenderSafe(); nuLoadEv(); } });
         window.addEventListener('pageshow', function () { nuRenderSafe(); nuLoadEv(); });   // iPhone home-screen app resuming from the background
         setInterval(function () { if (document.visibilityState === 'visible') nuRenderSafe(); }, 30000);
-        setTimeout(lvTick, 2500); setInterval(lvTick, 20000); document.addEventListener('visibilitychange', lvTick);   // live bars
+        setTimeout(lvTick, 2500); setInterval(lvTick, 10000); document.addEventListener('visibilitychange', lvWake); window.addEventListener('pageshow', function (e) { if (e.persisted) lvWake(); }); window.addEventListener('online', lvWake);   // live bars
         $('nuUpdBar').addEventListener('click', function () { location.replace(location.pathname + '?v=' + encodeURIComponent($('nuUpdBar').getAttribute('data-v') || Date.now()) + location.hash); });
         setTimeout(nuCheckVersion, 4000); setInterval(nuCheckVersion, 10 * 60000);
         document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { nuCheckVersion(); nuLoadEv(); } });
