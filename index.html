@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v10.42.18">
+<html lang="en" data-build="v10.42.19">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>CBB Deep Edge Engine — Build v10.42.18</title>
+  <title>CBB Deep Edge Engine — Build v10.42.19</title>
   <style>
     /* CBB DEEP EDGE ENGINE v10.15.0 — EV tiers, sharp-fair anchor, ratings model, AI news adjuster, learning ledger, CLV + segment tracking, opener strategy, one row per bet
        Zero-CDN self-contained dark terminal stylesheet */
@@ -363,7 +363,7 @@
         </div>
       </div>
       <div class="header-row">
-        <span class="badge-build" id="buildBadge">v10.42.18</span>
+        <span class="badge-build" id="buildBadge">v10.42.19</span>
       </div>
     </div>
   </header>
@@ -439,7 +439,7 @@
     (function () {
       'use strict';
 
-      var BUILD_VERSION = 'v10.42.18';
+      var BUILD_VERSION = 'v10.42.19';
       // v10.18: the last 25 errors are kept on this phone so a problem can be reported with one tap (Settings > Copy problem report). No keys inside.
       function errLog(kind, msg) {
         try { var a = JSON.parse(localStorage.getItem('nu_errs') || '[]'); msg = String(msg || '').replace(/(apiKey=|ghp_|github_pat_|Bearer )[A-Za-z0-9_\-]+/g, '$1***').slice(0, 240); var l = a[a.length - 1]; if (l && l.m === msg) { l.n = (l.n || 1) + 1; l.t = new Date().toISOString(); } else a.push({ t: new Date().toISOString(), k: kind, m: msg, v: BUILD_VERSION }); localStorage.setItem('nu_errs', JSON.stringify(a.slice(-25))); } catch (e) {}
@@ -1153,7 +1153,7 @@
         var k = lg + day, o = LV.sb[k]; if (o && Date.now() - o.at < age) return o.ev;
         try { var j = await lvGet(LV_LG[lg][0] + '/scoreboard?dates=' + day.replace(/-/g, '') + LV_LG[lg][1]); o = LV.sb[k] = { at: Date.now(), ev: (j.events || []).map(function (e) { return lvEvent(e.id, Object.assign({}, e.competitions[0], { status: e.competitions[0].status || e.status }), e.date); }).filter(Boolean) }; o.ev.forEach(function (e) { e.lg = lg; e.day = day; }); return o.ev; } catch (e) { if (o) return o.ev; throw e; }
       }
-      async function lvAhead(e) {   // v10.42.18: ESPN's scoreboard runs 10 to 20 seconds ahead of its game page, so the score and clock come from whichever is further along
+      async function lvAhead(e) {   // v10.42.19: ESPN's scoreboard runs 10 to 20 seconds ahead of its game page, so the score and clock come from whichever is further along
         try {
           var B = await lvBoard(e.lg, e.day, 4000), sb = LV.sb[e.lg + e.day], b = B.filter(function (y) { return y.id === e.id; })[0], rank = { pre: 0, in: 1, post: 2 }; if (!b || !sb || Date.now() - sb.at > 15000) return e;
           var d = rank[b.state] - rank[e.state] || lvDone(b, e.lg) - lvDone(e, e.lg); return d >= 0 ? b : e;
@@ -1209,7 +1209,7 @@
         });
         var need = []; spot.forEach(function (s) { (s ? s.many || [s.ev] : []).forEach(function (e) { if (need.indexOf(e) < 0) need.push(e); }); });
         var G = {}; await Promise.all(need.map(async function (e) { if (e.state !== 'pre' || new Date(e.date).getTime() <= now) G[e.id] = await lvGame(e); })); var on = Object.keys(G).filter(function (k) { return G[k].ev.state !== 'pre'; }); if (!on.length) { var pre = need.map(function (e) { return e.date; }).sort()[0]; if (pre) LV.pre[x.key] = pre; return null; }   // its first game's start time, for the list
-        return { live: on.some(function (k) { return G[k].ev.state === 'in'; }), at: Math.min.apply(null, on.map(function (k) { return G[k].at; })), legs: ls.map(function (l, i) {
+        return { live: on.some(function (k) { return G[k].ev.state === 'in'; }), at: Math.min.apply(null, on.filter(function (k, i, a) { return G[k].ev.state === 'in' || !a.some(function (q) { return G[q].ev.state === 'in'; }); }).map(function (k) { return G[k].at; })), legs: ls.map(function (l, i) {
           var s = spot[i], g = l.leg, o = { txt: l.txt, leg: g }; if (!g) return o; if (!s) { if (ls.length > 1) { o.wait = true; o.word = 'No score yet'; } return o; }
           if (g.k === 'p') { var Gs = (s.many || [s.ev]).map(function (e) { return G[e.id]; }).filter(function (v) { return v && v.ev.state !== 'pre'; }); if (!Gs.length) { o.wait = true; return o; } var w = lvWho(g.who, Gs), tm = !w && g.stat === 'PTS' && lvOnly(g.who, Gs.map(function (v) { return v.ev; })); if (tm) { o.r = lvScore(Object.assign({}, g, { k: 'tt' }), G[tm.ev.id], tm.side); return o; } if (!w) { o.lost = s.many ? '' : 'Not in the box score yet'; return o; } o.r = lvScore(g, w.g, null, w); return o; }
           var V = G[s.ev.id]; if (!V || V.ev.state === 'pre') { o.wait = true; return o; } var lg = V.ev.lg;
@@ -1218,7 +1218,7 @@
         }) };
       }
       function lvAll() { return state.nuEv ? nuDayBets().filter(function (x) { return x.status === 'OPEN' && (!x.start || new Date(x.start).getTime() <= Date.now()); }) : []; }
-      // v10.42.18: every bet is checked at the same time and shown as soon as its own game answers, so one slow game can't hold up the rest.
+      // v10.42.19: every bet is checked at the same time and shown as soon as its own game answers, so one slow game can't hold up the rest.
       async function lvTick() {
         if (LV.busy || document.visibilityState !== 'visible' || !nuShown('nuVPicks') || !$('nuLive')) return; LV.busy = true; var run = ++LV.run;
         try {
