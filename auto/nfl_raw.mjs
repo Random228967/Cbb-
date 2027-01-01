@@ -1,0 +1,4 @@
+// one-off research probe (Jan 1 2027): what does one NFL prop row look like in ESPN's free feed?
+const J = async (u) => { const r = await fetch(u); return r.ok ? r.json() : null; };
+const s = await J('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261227');
+for (const e of (s?.events || []).slice(0, 2)) { const b = `https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/${e.id}/competitions/${e.id}/odds`; const j = await J(`${b}/100/propBets?limit=1000`); const x = (j?.items || []).filter((q) => /Total Receiving|Total Receptions/.test(q.type?.name)); console.log('RES', e.id, j?.count, JSON.stringify(x.slice(0, 3)).slice(0, 2500)); const o = await J(`${b}?limit=50`); console.log('RES books', JSON.stringify((o?.items || []).map((q) => [q.provider?.id, q.provider?.name]))); }
