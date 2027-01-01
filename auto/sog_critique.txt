@@ -1,0 +1,7 @@
+You are a skeptical sports betting researcher. Attack this finding; be specific and short (max 350 words). Do not praise.
+FINDING (NHL player shots on goal, Over/Under, one US sportsbook, 2026-27 season):
+- A simple projection (ice time, shot and attempt rates, opponent, home/away; settings chosen on 2023-25 games only) is blended 50/50 in log-odds with the book's no-vig price. Bet when the blended edge is 2%+ (price between -190 and +190).
+- At the book's FIRST price (posted around 3 AM Eastern): 394 bets in 41 days, 57.9% wins, +9.6% return [90% +1.7,+17.1], value vs the same book's last pre-game no-vig price +1.6% [+0.8,+2.3]. 97% of bets are Unders. The 50/50 blend and 2% were picked on prices from Oct-Dec 2026, overlapping these dates. Blindly betting every Under at the first price loses about 3 to 9%.
+- The price still standing at 7 AM: value -0.1% with a 2% edge; with a 4%+ edge 108 bets, value +1.1% [90% -0.1,+2.3], return +16.7% [+2.5,+31.0]. This was one of 3 follow-up looks after about 40 others.
+- The same rule applied to prices near game time has value of about -6%.
+QUESTIONS: 1) What is the single most likely way this is an illusion or cannot be turned into money? 2) Is the same book's own last price a fair judge for shots props, and what would be better? 3) Name one free, public, automated-use-allowed source that would improve a shots projection before the morning (give the link, or say you do not know one). 4) What exact stopping rule would you set for a paper test of the 7 AM, 4%+ version?
