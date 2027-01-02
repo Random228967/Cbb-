@@ -22,7 +22,7 @@ export const WAIT = 30 * MIN, STOP = 10 * MIN;
 const AN = { NCAAB: 'ncaab', NBA: 'nba', WNBA: 'wnba', NHL: 'nhl', NFL: 'nfl', NCAAF: 'ncaaf', MLB: 'mlb' }, OA = { NCAAB: 'basketball_ncaab', NBA: 'basketball_nba', WNBA: 'basketball_wnba', NHL: 'icehockey_nhl', NFL: 'americanfootball_nfl', NCAAF: 'americanfootball_ncaaf', MLB: 'baseball_mlb' }, OAM = { s: 'spreads', t: 'totals', m: 'h2h' };
 const AN_BOOK = { 68: 'draftkings', 1997: 'draftkings', 1968: 'fanduel', 69: 'fanduel', 1368: 'betmgm', 75: 'betmgm', 1969: 'caesars', 123: 'caesars', 1964: 'bet_rivers_co', 71: 'bet_rivers_co', 79: 'bet365' }, AN_PREF = [68, 1968, 69, 1368, 75, 1969, 123, 1964, 71, 79];   // same list as auto/ev_scan.mjs
 const la = (x) => String(x || '').replace(/^los angeles\b/i, 'LA'), sim = (a, b) => { const A = toks(la(a)), B = toks(la(b)); return [...A].filter((x) => B.has(x)).length / Math.max(1, new Set([...A, ...B]).size); };
-const match = (it, L) => find({ t: it.t, home: la(it.home), away: la(it.away) }, L, (x) => la(x.home), (x) => la(x.away), (x) => x.t);
+export const match = (it, L) => find({ t: it.t, home: la(it.home), away: la(it.away) }, L, (x) => la(x.home), (x) => la(x.away), (x) => x.t);
 const http = (u, ms = 20000) => fetch(u, { headers: { 'user-agent': 'Mozilla/5.0', accept: 'application/json' }, signal: AbortSignal.timeout(ms) });
 
 // ---- what he is waiting for ----
@@ -143,6 +143,18 @@ export async function look({ checks, D, st, now, notify = {}, io }) {
 // Puts the returned bets into a fresh copy of the ticks. A tick he changed meanwhile wins. -> keys really returned
 export function apply(data, back, now) { const did = []; for (const b of back) { const e = data.checks?.[b.key]; if (!e || e.placed_at || e.missing_at !== b.tick) continue; data.checks[b.key] = { ...e, missing_at: null, missed_at: b.tick, back: b.back, updated_at: iso(now) }; did.push(b.key); } return did; }
 
+// reads the newest copy from GitHub, edits it and saves it. Shared with auto/remind.mjs
+export const save = (() => {
+  const U = `https://api.github.com/repos/${env.GITHUB_REPOSITORY}/contents/`, H = { Authorization: `Bearer ${env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json' }, wait = (ms) => new Promise((z) => setTimeout(z, ms));
+  return async (file, edit) => {   // edit(fresh copy or null) -> new content, or null for nothing to save
+    for (let i = 0; i < 5; i++) { if (i) await wait(800 * i + Math.random() * 800);
+      const r = await fetch(U + file + '?ref=main', { headers: H, signal: AbortSignal.timeout(20000) }).catch(() => null); if (!r || (!r.ok && r.status !== 404)) continue;
+      let sha, data = null; if (r.ok) { const j = await r.json(); sha = j.sha; let t = Buffer.from(j.content || '', 'base64').toString('utf8'); if (!t.trim()) { const b = await fetch(`https://api.github.com/repos/${env.GITHUB_REPOSITORY}/git/blobs/${sha}`, { headers: H, signal: AbortSignal.timeout(20000) }).catch(() => null); if (b?.ok) t = Buffer.from((await b.json()).content || '', 'base64').toString('utf8'); } if (!t.trim()) continue; data = JSON.parse(isLocked(t) ? open(t, loadKey()) : t); }   // an unreadable copy is never written over
+      const out = edit(data); if (!out) return true;
+      const w = await fetch(U + file, { method: 'PUT', headers: H, body: JSON.stringify({ message: 'Line check', branch: 'main', content: Buffer.from(seal(JSON.stringify(out, null, 1), loadKey())).toString('base64'), ...(sha ? { sha } : {}) }), signal: AbortSignal.timeout(20000) }).catch(() => null); if (w?.ok) return true;
+    } return false;
+  };
+})();
 export async function main({ ev, pin } = {}) {
   const now = Date.now(), notify = read('auto/notify.json', {}), checks = read('bet_checks.json', {}).checks || {}, st = read('line_back.json', { schema: 'line_back_v1', note: "Lines ticked \"Line wasn't there\" and what the app has seen since (auto/line_back.mjs).", w: {}, credits: {} }), P = (f) => read(f, {}).picks || [];
   if (!st.alert_due && !Object.values(checks).some((c) => c && c.missing_at && !c.placed_at) && !Object.keys(st.w || {}).length) return;
@@ -152,15 +164,6 @@ export async function main({ ev, pin } = {}) {
     left: balance, injuries: async () => { try { const r = await http('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries'); return r.ok ? await r.json() : null; } catch (e) { return null; } },
     odds: env.ODDS_API_KEY ? async (u) => { try { const r = await http(u, 25000), n = r.headers.get('x-requests-last'); return { ok: r.ok, j: r.ok ? await r.json() : null, last: n == null || n === '' ? 1 : Number(n) }; } catch (e) { return { ok: false, last: 1 }; } } : null };
   const R = await look({ checks, D, st, now, notify, io }); if (R.items.length) console.log(`line back: watching ${R.items.length}, back ${R.back.length}, credits today ${JSON.stringify(st.credits[ymd(now)])}`);
-  const U = `https://api.github.com/repos/${env.GITHUB_REPOSITORY}/contents/`, H = { Authorization: `Bearer ${env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json' }, wait = (ms) => new Promise((z) => setTimeout(z, ms));
-  const save = async (file, edit) => {   // edit(fresh copy or null) -> new content, or null for nothing to save
-    for (let i = 0; i < 5; i++) { if (i) await wait(800 * i + Math.random() * 800);
-      const r = await fetch(U + file + '?ref=main', { headers: H, signal: AbortSignal.timeout(20000) }).catch(() => null); if (!r || (!r.ok && r.status !== 404)) continue;
-      let sha, data = null; if (r.ok) { const j = await r.json(); sha = j.sha; let t = Buffer.from(j.content || '', 'base64').toString('utf8'); if (!t.trim()) { const b = await fetch(`https://api.github.com/repos/${env.GITHUB_REPOSITORY}/git/blobs/${sha}`, { headers: H, signal: AbortSignal.timeout(20000) }).catch(() => null); if (b?.ok) t = Buffer.from((await b.json()).content || '', 'base64').toString('utf8'); } if (!t.trim()) continue; data = JSON.parse(isLocked(t) ? open(t, loadKey()) : t); }   // an unreadable copy is never written over
-      const out = edit(data); if (!out) return true;
-      const w = await fetch(U + file, { method: 'PUT', headers: H, body: JSON.stringify({ message: 'Line check', branch: 'main', content: Buffer.from(seal(JSON.stringify(out, null, 1), loadKey())).toString('base64'), ...(sha ? { sha } : {}) }), signal: AbortSignal.timeout(20000) }).catch(() => null); if (w?.ok) return true;
-    } return false;
-  };
   let did = []; if (R.back.length) { const ok = await save('bet_checks.json', (d) => { if (!d) return null; did = apply(d, R.back, Date.now()); if (!did.length) return null; d.updated_at = iso(Date.now()); return d; }); if (!ok) { did = []; console.log('::warning::a line came back but the tick could not be saved; trying again next pass'); }
     if (!ok) for (const b of R.back) st.w[b.key].backs--; }
   const due = st.alert_due && now - new Date(st.alert_due.at) < 60 * MIN ? st.alert_due.n : 0, n = did.length + due, had = !!st.alert_due, first = due ? st.alert_due.at : iso(now); delete st.alert_due;

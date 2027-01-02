@@ -1165,3 +1165,5 @@ if (!DRY) {
 
 // Dec 30 (user request): lines he ticked "Line wasn't there" are looked at again every pass (auto/line_back.mjs). Last on purpose: an error there can't touch the scan.
 if (!DRY) try { await (await import('./line_back.mjs')).main({ ev: picks, pin: ppicks }); } catch (e) { console.log('line back error (scan unaffected):', String(e.message).slice(0, 160)); }
+// Jan 2 2027 (his yes): one reminder about 4 minutes after a bet alert he has not ticked, only if the price is still there (auto/remind.mjs).
+if (!DRY) try { await (await import('./remind.mjs')).main({ ev: picks, pin: ppicks }); } catch (e) { console.log('reminder error (scan unaffected):', String(e.message).slice(0, 160)); }

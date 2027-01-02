@@ -27,6 +27,7 @@
   "morning_alerts": "on",
   "morning_note": "Dec 23, user yes: Morning totals tab (auto/morning.mjs), live-checked. Dec 28, user yes: $30, one look at 7:15 AM ET. Set morning_alerts to \"paused\" to stop its alerts.",
   "night_alerts": "on",
+  "remind_alerts": "on",
   "night_note": "Dec 23, user yes: night-before college totals (auto/night.mjs), $30 bets (Dec 28, user yes; was $15) at the opening number, live-checked. Set night_alerts to \"paused\" to stop its alerts.",
   "early_alerts": "on",
   "early_note": "Dec 25, user yes: early college totals 2 to 7 days ahead (auto/early.mjs), $15 half bets at the opening number, live-checked. Set early_alerts to \"paused\" to stop.",
