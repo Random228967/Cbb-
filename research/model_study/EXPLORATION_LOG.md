@@ -1109,3 +1109,8 @@ Tally: ~419 + 3 (rule, one description cut, one control) = ~422 looks, plus 60 t
 
 ### BOOKS2 "WOULD BETMGM OR BETRIVERS PAY MORE ON THE BETS HE ALREADY MAKES?" (Jan 1, 2027, his request). Descriptive, no rule.
 more_books.py, free data. All NBA props we logged (295 with a price at the time): same line at BetRivers 228, pays more 70, +0.72% a bet if the better price is taken; BetMGM 127 / 30 / +0.23%; Caesars 220 / 33 / +0.19%. Men's college totals (38 alerts): almost never better, because we only bet when his book is the one that is off. Whole NBA prop market (417 games, 2 h before tip): BetMGM beats the best of his three on 26% of shared lines, BetRivers 24%, Caesars 12%, but is about 2.2 to 2.5% lower on average, so it helps only when comparing prices. Snapshots can be up to 2 hours old.
+
+### Jan 2, 2027, daily run
+contest idea 0102-c1, private: FAIL. contest idea 0102-g1, private: dropped before testing.
+Winter-break crowds (men's): not tested. No study against the closing spread found; attendance pages that were named do not allow automated reading.
+Tally: ~445 (handoff note, end of Jan 1) + 3 (1 look, 2 controls) = ~448 looks, plus 9 tuning settings on earlier seasons.

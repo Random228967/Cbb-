@@ -129,3 +129,12 @@ NEXT ANGLES: winter-break crowds, MLB move reversals (February), women's prices 
 - BetMGM MD first bet offer, official page: md.betmgm.com/en/engage/lan/sports/first-bet-offer. Up to $1,500 back in bonus bets, 7 days.
 - BetRivers MD: sportsbookreview.com/bonuses/betrivers-promo-code (up to $500, 30 days) and bettingusa.com/sports/reviews/betrivers-sportsbook (14 days; boosts 20 to 50%, max bet $25, max extra $250). playnj.com/reviews/betrivers-sportsbook: 20% boost by weekday (New Jersey page).
 - Limits: oddsassist.com reviews of both books; betsuite.ai/blog/how-to-avoid-getting-limited gives BetMGM days to 5 weeks and BetRivers 24 hours to 2 months, calls it 'rough folklore, not data'. Massachusetts review: about 0.64% of accounts limited (ibebet.com, secondary source). No hard data on speed by book found.
+
+## 2027-01-02 (run 12)
+AIs ASKED: Gemini 3.8 Flash, 1 call with search, asked to break tonight's angle. Its answer: no published test against the closing spread. Its source terms were not checked by us.
+AIs/MODELS: no new one. GitHub sweep is due Sunday Jan 3.
+FREE SOURCES: thesportstack.io/cbb/studies/home-court-advantage-college-basketball | own rating model, 5,736 games in 2025-26 with a market close | home teams underrated 1.57 points Nov-Dec, overrated 1.33 from Jan 1, by ITS model, not by the spread; adding crowd size did not help its spread error (9.362 against 9.322) | data source not named -> background only. Women's open and close spreads 2024 to 2027 pulled free from ESPN (kept privately): about 800 DraftKings games a season.
+TONIGHT'S ANGLE (arena conditions): students away over winter break. Why the market might miss it: the home edge is set for a season, not by week. Against it: no study versus the spread, no usable free attendance or term-date source found, and the one public model that added crowd size got slightly worse. Dropped as an edge, not tested by us.
+WHAT FAILED: women's injury news search found one season-ending case (Indiana, hurt Nov 9), too old to help.
+PAID: none.
+NEXT ANGLES: women's prices later in the morning with the public archive, MLB move reversals (February), how early Fanatics and FanDuel post other NHL props.

@@ -637,3 +637,9 @@ CONTEST and Sunday GitHub sweep: SKIPPED (private repo not attached to scheduled
 - Contest idea 0101-c1, private: fail. The parked first-totals lead (DraftKings against FanDuel) is closed: too few cases.
 - NEW FREE SOURCE (read only, no license): github.com/jaredpatchett/WCBB-Model data/hist_odds, women's college spreads and totals at the US books, 3 to 5 looks a day since Nov 2024.
 - No change to any live rule. Credits: research 0.
+
+## 2027-01-02 daily run (public part; records are in the locked file)
+- PROTECT: no live bug found. Starter and watchdog clean. One NBA prop had waited for a result because the player was ruled out ill before tip; set to void.
+- CHECKED: Pinnacle matched 137 of 185 games in the scanner. Not a naming bug: Pinnacle really had not listed the others that evening. Five schools are spelled differently there (UCF, UTSA, Louisiana, Ole Miss, SMU), and each game still matches through the other team and the start time. Two such schools in one game would be missed; not changed, rare.
+- CHECKED: the two half bets logged at 21:54 UTC on Jan 1 went out before Pinnacle listed those games (first seen about 01:00 UTC on Jan 2), as the rule says.
+- Contest idea 0102-c1, private: fail. No change to any live rule. Credits: research 0.
