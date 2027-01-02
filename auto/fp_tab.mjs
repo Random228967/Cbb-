@@ -14,6 +14,7 @@ import { PROP_FLOOR, nflPropCap, paidCloseCap, propsMoreOk, lastCallCap } from '
 import { pinProps, pinCheck } from './pin_props.mjs';   // Dec 21: Pinnacle's own props as a price check (information only)
 import { split as injSplit, nickKey, tipSoon, SETTLE_MIN, lateClear } from './prop_injury.mjs';   // Dec 25 (user yes): narrower injury hold
 import { tipScan } from './tip_scan.mjs';   // Dec 25 (user yes): full re-scan about an hour before tip
+import { minutesTag } from './minutes_test.mjs';   // Jan 1 2027 (user yes): paper test, tags only
 import { limitLog, worse as limWorse } from './limit_test.mjs';   // Dec 26 (user): 3% and 4% price limits, paper only
 import { observe as gapObserve, grade as gapGrade, openDays as gapDays } from './gap_test.mjs';   // Dec 22: off-market price paper test (no extra credits, never alerts)
 const GAPJ = [];
@@ -447,6 +448,7 @@ const isBBrow = (r) => r.line > MIN_LINE && r.mine && r.mine.edge >= BB_EDGE && 
     if (!p) { have.add(id); led.picks.push(p = { pick_id: id, ...r, logged_at: new Date().toISOString(), status: 'OPEN', pnl: 0 }); }
     if (p.status === 'OPEN' && !p.limit3) Object.assign(p, { limit3: true, limit3_at: new Date().toISOString(), limit3_price: r.mine.price, limit3_line: r.line, limit3_ev: Number(ev.toFixed(4)) });
   }
+  try { console.log('minutes paper test: ' + minutesTag({ picks: led.picks, last3: AVG ? bumpToday.last3 : null, now: nowKeys, day, cn }) + ' Unders tagged'); } catch (e) { console.log('minutes test error', String(e).slice(0, 120)); }
   // Dec 20 PAPER TEST: 3-book props that pass every other recommendation rule. Not a bet recommendation; graded separately (paper:'3-book')
   // so we can decide whether the 4-book minimum should drop to 3. Capped at 10 per day.
   let paperToday = led.picks.filter((p) => p.pick_id.startsWith(`fp3_${day}_`)).length;

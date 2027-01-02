@@ -21,6 +21,13 @@ def rows():
     def lim(a):
         P = [p for p in LT if p['arm'] == a]; c = [p['close_p_market'] * dc(p['mine']['price']) - 1 for p in P if p.get('close_p_market') and not p.get('close_line_moved')]; w, l = wl(P); m = 100 * sum(c) / len(c) if c else 0
         return dict(now=txt(w, l, f"{sum(p.get('pnl') or 0 for p in P):+.1f} units" + (f", {abs(m):.1f}% {'better' if m > 0 else 'worse'} than the last price seen" if c else '')) + (f". {sum(p['status'] == 'OPEN' for p in P)} open" if any(p['status'] == 'OPEN' for p in P) else ''), **R(w + l, 100))
+    def mins():
+        U = [p for p in L('fp_ledger.json').get('picks', []) if p.get('min3') is not None]; A, B = [p for p in U if p.get('min_up')], [p for p in U if not p.get('min_up')]
+        def one(P):
+            w, l = wl(P); c = [p['close_p_market'] * dc((p.get('mine') or p['best'])['price']) - 1 for p in P if p['status'] in ('WIN', 'LOSS') and p.get('close_p_market') and not p.get('close_line_moved')]; m = 100 * sum(c) / len(c) if c else 0
+            return txt(w, l, f"{sum(dc((p.get('mine') or p['best'])['price']) - 1 if p['status'] == 'WIN' else -1 if p['status'] == 'LOSS' else 0 for p in P):+.1f} units" + (f", {abs(m):.1f}% {'better' if m > 0 else 'worse'} than the last price seen" if c else ''))
+        return (f'Flagged: {one(A)}. Other Unders: {one(B)}' if U else 'No results yet'), sum(wl(A))
+    mt = mins()
     SG = L('nhl_sog_ledger.json'); sc = SG.get('compare') or {}; am = lambda o: f'{o:+d}'; BK = dict(draftkings='DraftKings', fanduel='FanDuel', fanatics='Fanatics', betmgm='BetMGM', betrivers='BetRivers')
     sgl = lambda p: f"{p['player']} {p['side']} {p['line']} shots, {am(p['price'])} {BK.get(p['book'], p['book'])} ({p['game']})" + (f". {'Won' if p['status'] == 'WIN' else 'Lost'}, had {p['shots']}" if p['status'] in ('WIN', 'LOSS') else '. Did not play' if p['status'] == 'VOID' else '')
     def sgr(arm):
@@ -45,6 +52,7 @@ def rows():
       dict(name='Alternate lines', what='Whether another line at the same book is a better price on our picks', now=f'{len(alt)} picks checked', since='Dec', **R(len(alt), None)),
       dict(name='NBA opening totals', what='College totals method on NBA first lines. Past test: 133-115, no proven edge', now=txt(NB.get('w', 0), NB.get('l', 0), mv(NB)) + (f". Saw {NB['caught']} of {NB['games']} games open" if NB.get('games') else ''), since='Dec 23', **R(NB.get('w', 0) + NB.get('l', 0), 100)),
       dict(name='NBA props, 4% price limit', what='Props priced 3% to 4% worse than fair. No bets. Past test of these: 137-122 but 2.9% worse than the close, failed', since='Dec 26', **lim(4)),
+      dict(name='NBA Unders, minutes check', what='Unders on players averaging 5+ more minutes in their last 3 games than projected, against all other Unders. Would skipping them help? Nothing is skipped yet', now=mt[0], since='Jan 2', **R(mt[1], 100)),
       dict(name='NBA teammate props after an injury', what='Props right after a rotation player is ruled out', now=f"{I.get('events') if isinstance(I.get('events'), int) else len(I.get('events') or [])} of 20 injuries; props {txt(*inj)}", since='Dec', **R(sum(inj), None)),
       dict(name='Off-market NBA props', what='Props priced far from the other books (8%+ edge)', now=txt(*gap), since='Dec', **R(sum(gap), 100)),
       dict(name='Caesars and BetRivers prices', what='Would our rule find better prices there', now=txt(*T), since='Dec', **R(sum(T), None)),
@@ -58,11 +66,11 @@ def rows():
       dict(name='Morning totals', what='Men\'s college totals, $30, one look at 7:15 AM ET ($15 and 9:30 to 11:30 before Dec 29)', now=txt((L('morning_ledger.json').get('record') or {}).get('w', 0), (L('morning_ledger.json').get('record') or {}).get('l', 0)), since='Dec 23', **R((L('morning_ledger.json').get('record') or {}).get('n') or 0, 100)),
       dict(name='Night-before totals', what='Men\'s college totals, $30, at the opening number the day before', now=txt(NR.get('w', 0), NR.get('l', 0)), since='Dec 23', **R(NR.get('n') or 0, 100)),
       dict(name='Early totals', what='Men\'s college totals, $15, at the opening number 2 to 7 days before. Went live without a paper test', now=txt(ER.get('w', 0), ER.get('l', 0)), since='Dec 25', **R(ER.get('n') or 0, 100)),
-      dict(name='NBA props, new injury rule', what='Props the old injury rule would have held, $30 bets', now=txt(*nr), since='Dec 25', **R(sum(nr), 100)),
+      dict(name='NBA props, new injury rule', what='Props the old injury rule would have held, $15 bets since Jan 1', now=txt(*nr), since='Dec 25', **R(sum(nr), 100)),
       dict(name='NBA props held for injury news', what='Held for a questionable key teammate and cleared under 2 hours before tip. Tracked, not bet', now=txt(*ihp), since='Dec 31', **R(sum(ihp), 100)),
       dict(name='NBA props, 3% price limit', what='Picks 2% to 3% worse than fair (live). Failed its past test', now=txt(*l3), since='Dec 26', **R(sum(l3), 100)),
       dict(name='NBA props, 3% limit on paper (Dec 28 only)', what='Props held back while the limit was 0% for one day. Closed. No bets', since='Dec 28', **lim(3)),
-      dict(name='NBA backup bump', what='Role players when a regular is out, $30 bets', now=f'{bump} graded', since='Dec 22', **R(bump, 100)),
+      dict(name='NBA backup bump', what='Role players when a regular is out, $15 bets since Jan 1', now=f'{bump} graded', since='Dec 22', **R(bump, 100)),
       dict(name='NFL wind unders', what='Half bets at 10+ mph wind', now=txt(*wind), since='Dec 13', **R(sum(wind), None)),
       dict(name='NHL backup goalies', what='Half bets against a backup goalie', now=txt(*goal), since='Dec 13', **R(sum(goal), None))]),
      ('Collecting data only', [

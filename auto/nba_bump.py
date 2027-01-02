@@ -58,12 +58,14 @@ inj = J(API + '/injuries'); OUT = {}
 for t in (inj or {}).get('injuries', []):
     for e in t.get('injuries', []):
         if str(e.get('status', '')).lower() == 'out': OUT.setdefault(cn(t['displayName']).split()[-1], []).append(cn((e.get('athlete') or {}).get('displayName')))
+LAST3 = {}   # Jan 1 2027: average minutes of each player's last 3 games played, for the minutes paper test (auto/minutes_test.mjs)
 def recent(tid):
     ev = games(tid)[-12:]; H = {}
     for _, eid in ev:
         for n, q in box(eid).get(tid, {}).items():
             if q['MIN'] > 0: H.setdefault(n, []).append((eid, q['MIN']))
     avg = {n: sum(m for _, m in v[-8:]) / len(v[-8:]) for n, v in H.items() if len(v) >= 4}
+    LAST3[tid] = {n: round(sum(m for _, m in v[-3:]) / 3, 1) for n, v in H.items() if len(v) >= 3}
     return avg, {n for n, v in H.items() if ev and v[-1][0] == ev[-1][1]}
 def Phi(z): return 0.5 * (1 + math.erf(z / math.sqrt(2)))
 def prob(mu, line, side, k):
@@ -86,7 +88,7 @@ for e in (J(f'{API}/scoreboard?dates={et_day}') or {}).get('events', []):
             for n, a in avg.items():
                 if 10 <= a < 28 and n not in OUT.get(nick, []): TODAY[n] = missing
 nk = {tid: n for n, tid in TEAMS.items()}
-D['today'] = dict(at=iso, players=TODAY, avg={nk[t]: {n: round(a, 1) for n, a in v[0].items()} for t, v in INFO.items() if t in nk and v[0]})   # Dec 25: usual minutes (last 8 games) for the prop injury hold (auto/prop_injury.mjs)
+D['today'] = dict(at=iso, players=TODAY, avg={nk[t]: {n: round(a, 1) for n, a in v[0].items()} for t, v in INFO.items() if t in nk and v[0]}, last3={nk[t]: v for t, v in LAST3.items() if t in nk and v})   # Dec 25: usual minutes (last 8 games) for the prop injury hold (auto/prop_injury.mjs)
 for r in rows:
     if r.get('sport') != 'NBA' or r.get('mk') not in BUMP or when(r['commence_time']) <= now: continue
     name = cn(r['player'])
